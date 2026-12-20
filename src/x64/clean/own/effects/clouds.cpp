@@ -1,4 +1,5 @@
 // clouds.cpp - puffs of clouds: how they are laid out, lit, sorted and drawn; how clouds drift with the wind.
+#include "../shared/owners.h"
 #include "cloud_puffs.h"
 #include "own/native64/marshal_cloud_puffs.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -81,7 +82,7 @@ void Cloud::setMaterial() {
     const Colour4 &a = sky.ambientColour, &b = l.ambientOfScene;
     l.ambient = {a.red * b.red, a.green * b.green, a.blue * b.blue, a.alpha * b.alpha};
     set(exe::fn::effects::colourOfMaterial, "cCloudAmbientColor", &l.ambient);
-    void* renderer = global<Ref<void>>(exe::var::ship::updateSubmarine).get();
+    void* renderer = owners::renderService<Ref<void>>().get();
     const auto bind = [material](u32 slot, u32 texture) { call(exe::fn::material::setTextureSlot, material, {slot, texture}); };
     bind(3, call(exe::fn::effects::mapShadow, renderer));
     bind(4, call(exe::fn::effects::shipShadow, renderer));
@@ -115,7 +116,7 @@ void Sky::step(SceneNode* camera, float seconds) {
 namespace bridge {
 Puff* makePuff(s32 number, Vec3 place, float angle, float size) {
     constexpr int kMake = 3;
-    return callVirtual<Puff*>(global<Ref<void>>(exe::var::effects::puffFactory).get(), kMake, {number, &place, angle, size});
+    return callVirtual<Puff*>(owners::puffFactory<Ref<void>>().get(), kMake, {number, &place, angle, size});
 }
 void letGoPuff(Puff* puff) { letGoOf(native64::shellAddress(puff)); }
 void releaseBlock(u32 block) { release32(block); }

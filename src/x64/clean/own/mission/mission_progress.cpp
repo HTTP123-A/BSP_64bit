@@ -1,4 +1,5 @@
 // mission_progress.cpp - reading, writing and adding to the missions of a profile.
+#include "../shared/owners.h"
 #include "mission_progress.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -97,7 +98,7 @@ void MissionProgress::commit(const String& name, const ScoreRecord& record) {
     PlayedMission& mission = missionOf(name);
     mission.sum.add(record);
     ++mission.count;
-    if (theGame().sessionMode == kAlone) {
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kAlone) {
         s32& best = valueOf(bestAlone, name);
         best = std::max(best, record.total);
     } else if (countsOnline()) valueOf(sumOnline, name) += record.total;

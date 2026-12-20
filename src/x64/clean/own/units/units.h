@@ -107,7 +107,7 @@ struct Game {
 };
 AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, chosenClasses, 0x18F0); AT(Game, world, 0x19CC); AT(Game, effectRoot, 0x19EC); AT(Game, sessionMode, 0x1FE4);
 AT(Game, scoring, 0x21A0); AT(Game, sounds, 0x21D0);
-inline Game* theGame() { return global<Ref<Game>>(exe::var::theGame).get(); }
+
 
 // ---- things done in many places
 inline void refresh(Entity* entity) { if (!entity->poseIsFresh) call(exe::fn::entity::refreshWorld, entity); }

@@ -1,5 +1,6 @@
 // local_player_role_slot.cpp - the role slot test of a unit (the exe name: isLocalPlayersRoleSlot): false for slots 8 and up
 // and for a slot whose player is present (in the other mode: when the view's player is present); true otherwise.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -23,14 +24,14 @@ u32 isLocalPlayersRoleSlot(const RoleUnit* self) {
     const auto answer = [](u32 eax, bool yes) { return (eax & ~0xFFu) | (yes ? 1u : 0u); };
     const s32 slot = self->roleSlot;
     if (slot >= 8) return answer(cpu().eax, false);
-    const u32 gameAddress = global<u32>(::game::exe::var::theGame);
+    const u32 gameAddress = owners::game<u32>();
     const Game* game = x32::gp<const Game>(gameAddress);
     if (!game) return answer(gameAddress, true);
     if (game->perSlotPlayers != 0) {
         const Player* player = game->players[slot].get();
         return answer(addressOf(player), !player || player->present == 0);
     }
-    const u32 viewAddress = global<u32>(::game::exe::var::view);
+    const u32 viewAddress = owners::view<u32>();
     const View* view = x32::gp<const View>(viewAddress);
     if (!view || !view->player) return answer(viewAddress, true);
     return answer(view->player.address, view->player.get()->present == 0);

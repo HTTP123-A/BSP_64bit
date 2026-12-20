@@ -1,5 +1,6 @@
 // gun_fire.h - one shot: the barrel, the scatter, the effects, and the thing that flies.
 #pragma once
+#include "../shared/owners.h"
 #include "gun.h"
 #include "muzzle_flame.h"
 #include "missiles/missile_flight.h"
@@ -192,7 +193,7 @@ inline void startMuzzleFire(Gun* gun, const Matrix& muzzle) {
     letGo(effect);
 }
 inline void startAtCamera(const Gun* gun) {                                  // only for the player who fires
-    Entity* const camera = game()->camera;
+    Entity* const camera = static_cast<Game*>(owners::game<Ptr32<Game>>())->camera;
     if (camera == nullptr || gun->ammunition->playerFireEffect == nullptr) return;
     const Matrix place = matrixOf(kUpright, positionOf(camera));
     Effect* const effect = startEffect(gun->ammunition->playerFireEffect, &place);
@@ -200,11 +201,11 @@ inline void startAtCamera(const Gun* gun) {                                  // 
     letGo(effect);
 }
 inline void shake(const Gun* gun) {
-    if (gun->ammunition->cameraShake == 0.0f || game()->camera == nullptr) return;
-    const Actor* steered = playerObject();
+    if (gun->ammunition->cameraShake == 0.0f || static_cast<Game*>(owners::game<Ptr32<Game>>())->camera == nullptr) return;
+    const Actor* steered = static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>());
     if (steered == nullptr) return;
     if (isKind(steered, kSquadron)) steered = static_cast<const Squadron*>(steered)->leader;
-    if (gun->unit == steered) shakeCamera(game()->camera, gun->ammunition->cameraShake);
+    if (gun->unit == steered) shakeCamera(static_cast<Game*>(owners::game<Ptr32<Game>>())->camera, gun->ammunition->cameraShake);
 }
 inline void holdOthersBack(const Gun* gun) {                                 // the guns of a ship do not fire all at once
     Unit* const unit = gun->unit;
@@ -244,7 +245,7 @@ inline void sendShot(const Gun* gun) {
 }
 inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* inGun, const Vec3* wanted, bool isLast) {
     const int32_t player = gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun) ? gun->unit->gunPlayer : gun->controllingPlayer;
-    const bool isOwn = player == game()->localPlayer;
+    const bool isOwn = player == static_cast<Game*>(owners::game<Ptr32<Game>>())->localPlayer;
     const Matrix muzzle = flameInMuzzle(*inGun);                             // turned: the flame lies along the barrel
     if (gun->triggerHeld != 0) {
         startSteadyFire(gun, muzzle);
@@ -274,7 +275,7 @@ inline void setUsualLook(Shot* shot) {
     setLook(shot, &one, &still);
 }
 inline bool isNearPlayersShip(const Gun* gun) {
-    Actor* const player = playerObject();
+    Actor* const player = static_cast<Actor*>(owners::playerObject<Ptr32<Actor>>());
     if (gun->ammunitionIndex != 0 || player == nullptr || !isKind(player, kShip)) return false;
     return length2(gun->shotPlace - positionOf(player)) < 150.0f * 150.0f && gun->unit != player;
 }

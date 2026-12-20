@@ -1,4 +1,5 @@
 // updates.cpp - what some families do in every frame besides moving: the water on a submarine and its periscope, the ramp of a landing craft, the fires of a damaged fort.
+#include "../shared/owners.h"
 #include "site_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -108,9 +109,9 @@ void updateSubmarine(Submarine* s, float seconds) {
     thiscall<void, ::game::exe::fn::unit::update>(s, seconds);
     const Vec3 place = s->place();
     if (place.y > -15.0f && place.y < -3.0f && s->lastPlace.y < place.y && randomBits(1) % 15 == 0) thiscall<void, ::game::exe::fn::shipSystems::sinkSprayEffect>(s->body.get());         // spray
-    auto* const camera = reinterpret_cast<SceneNode*>(theGame()->sceneCamera.get());
+    auto* const camera = reinterpret_cast<SceneNode*>(owners::game<Ref<Game>>().get()->sceneCamera.get());
     const Vec3 eye = worldOf(camera).place;
-    if (eye.y < 0.0f && s->lastCamera.y > 0.0f) thiscall<void, ::game::exe::fn::ship::updateSubmarine>(global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get());        // ? the camera dived: sounds change
+    if (eye.y < 0.0f && s->lastCamera.y > 0.0f) thiscall<void, ::game::exe::fn::ship::updateSubmarine>(owners::renderService<Ref<void>>().get());        // ? the camera dived: sounds change
     showFoam(s, seconds);
     s->lastPlace = s->place();
     s->lastCamera = eye;
@@ -167,7 +168,7 @@ void updateLandingShip(LandingShip* ship, float seconds) {
     if (!isAlive(ship)) return;
     if (!isGuest() && ship->landingPlace) waitOnBeach(ship, seconds);
     if (!ship->rampIsDown && !ship->landingPlace && vcall<bool, exe::slot::ship::mayBeCaptured>(ship))
-        if (const void* const base = vcall<const void*, exe::slot::unit::base>(ship); base && !vcall<bool, exe::slot::base::isPlayers>(base)) thiscall<void, ::game::exe::fn::warningManager::reportCaptureShip>(events(), 0, ship);      // warning: go and take it
+        if (const void* const base = vcall<const void*, exe::slot::unit::base>(ship); base && !vcall<bool, exe::slot::base::isPlayers>(base)) thiscall<void, ::game::exe::fn::warningManager::reportCaptureShip>(owners::missionEvents<Ref<void>>().get(), 0, ship);      // warning: go and take it
     const float before = ship->rampShare;
     if (!ship->rampIsDown) ship->rampShare = before > 0.0f ? std::max(before - seconds / ship->rampSeconds, 0.0f) : before;
     else if (before < 1.0f) ship->rampShare = std::min(before + seconds / ship->rampSeconds, 1.0f);
@@ -185,7 +186,7 @@ void stepFire(Fort* fort, Counted<CountedObject>& fire, float seconds) {
 struct FortClass { union { FIELD(0x28, Ref<Vec3>, firePlaces); FIELD(0x2C, s32, firePlaceCount); FIELD(0x154, Ref<Counted<CountedObject>>, fires); FIELD(0x158, Ref<Counted<CountedObject>>, firesEnd); FIELD(0x170, float, fireChance); }; };
 void mayCatchFire(Fort* fort) {
     const auto* const kind = reinterpret_cast<const FortClass*>(fort->fortClass.get());
-    const s32 mode = theGame()->sessionMode;                                  // 745CC9: only alone (0) or as the host (1)
+    const s32 mode = owners::game<Ref<Game>>().get()->sessionMode;                                  // 745CC9: only alone (0) or as the host (1)
     if (fort->isDead || !(kind->fireChance > 0.0f) || !(fort->firePause > 0.0f) || (mode != 0 && mode != 1)) return;
     const float damage = std::min((fort->fullHealth - fort->health) / fort->fullHealth, 1.0f);
     if (damage * (kind->fireChance * 0.01f) <= randomForShow(0.0f, 1.0f) || kind->fires.get() == kind->firesEnd.get()) return;

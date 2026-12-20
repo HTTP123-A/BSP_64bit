@@ -133,13 +133,16 @@ void PilotPlan_ResetCommandTimer(PilotPlan* self) {
 
 // 941370
 s32 function_941370(Object_7* self, s32 arg1) {
-    return arg1 * 16 + self->field_4;
+    checked::checkIndexShift<4>(self, u32(arg1));
+    return s32((u32(arg1) << 4) + u32(self->field_4));
 }
 
 // 9439B0
 Object_9* function_9439B0(Object_8* self, Object_9* object, s32 arg2, Object_10* object2) {
+    checked::checkIteratorNode(u32(arg2), addressOf(object2));
+    const bool erase = object2 != self->field_4.get();
     auto* child_0 = object2->field_0.get();
-    if (object2 != self->field_4.get()) {
+    if (erase) {
         (*object2->field_4.get()).address = addressOf(child_0);
         object2->field_0->field_4.address = object2->field_4.address;
         exe::free(object2);

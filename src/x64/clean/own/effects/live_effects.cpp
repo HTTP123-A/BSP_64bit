@@ -1,4 +1,5 @@
 // live_effects.cpp - the list of all effects in the world, how an effect is made, and how its parts are found and stopped.
+#include "../shared/owners.h"
 #include "effect_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -155,7 +156,7 @@ Ref<Effect>* createAt(Ref<Effect>* out, SceneNode* other, EffectKind* kind, cons
     {
         const Guard guard(effectLock());
         startMatrix().place.v = *place;
-        if (kind && call<bool>(exe::fn::effects::isNearEnough, kind, {place, world()->camera})) answer(out, makeEffect(kind, nullptr, other, false, isStopped, unknown24));
+        if (kind && call<bool>(exe::fn::effects::isNearEnough, kind, {place, owners::game<Ref<World>>().get()->camera})) answer(out, makeEffect(kind, nullptr, other, false, isStopped, unknown24));
         else out->address = 0;
     }
     drop(kind);
@@ -171,7 +172,7 @@ Ref<Effect>* createOn(Ref<Effect>* out, SceneNode* parent, EffectKind* kind, con
             Vec3 inWorld;
             const Vec3* tested = place;
             if (isLocal) tested = &(inWorld = parent->world().pose().toWorld(*place));
-            if (call<bool>(exe::fn::effects::isNearEnough, kind, {tested, world()->camera})) answer(out, makeEffect(kind, parent, nullptr, isLocal, isStopped, unknown24));
+            if (call<bool>(exe::fn::effects::isNearEnough, kind, {tested, owners::game<Ref<World>>().get()->camera})) answer(out, makeEffect(kind, parent, nullptr, isLocal, isStopped, unknown24));
             else out->address = 0;
         }
     }
@@ -218,7 +219,7 @@ void destroyEffects(LiveEffects* all) {
     }
     all->effects.destroy();
     all->toDelete.destroy();                                              // 4C5940: nodes still in the ring are freed too
-    global<u32>(::game::exe::var::effects::liveEffectsSlot) = 0;
+    owners::liveEffectsPlace<u32>() = 0;
     all->table = exe::vtable::NoTable;
 }
 // the list of parts with work is the game's own list of words with an unsigned count (866A10 / 866B00), walked by 32-bit addresses
@@ -273,21 +274,21 @@ template <u32 TABLE, u32 OBJECT> GameLock* deleteLock(GameLock* object, u32 flag
     return object;
 }
 u32* deleteJobs(u32* object, u32 flags) {
-    forgetObject<exe::var::effects::jobObject>(object + 1);
+    forgetObject<owners::effectJobPlace()>(object + 1);
     if (flags & 1) release(object);
     return object;
 }
 u32* deleteJobsBySecondBase(u32* secondBase, u32 flags) { return deleteJobs(secondBase - 1, flags); }
 
 x32::Rep rows[] = {
-    {0x865FB0, "effect_list", "forgetEffectLock", GAME_MEMBER(forgetObject<exe::var::effects::effectLockObject>)},
-    {0x866040, "effect_list", "forgetJobLock", GAME_MEMBER(forgetObject<exe::var::effects::jobLockObject>)},
+    {0x865FB0, "effect_list", "forgetEffectLock", GAME_MEMBER(forgetObject<owners::effectLockPlace()>)},
+    {0x866040, "effect_list", "forgetJobLock", GAME_MEMBER(forgetObject<owners::jobLockPlace()>)},
     {0x866230, "effect_list", "constructEffectLock", GAME_MEMBER(constructLock<exe::vtable::EffectLock>)},
     {0x8662B0, "effect_list", "constructJobLock", GAME_MEMBER(constructLock<exe::vtable::JobLock>)},
     {0x8663D0, "effect_list", "deleteJobsBySecondBase", GAME_MEMBER(deleteJobsBySecondBase)},
     {0x866400, "effect_list", "deleteJobs", GAME_MEMBER(deleteJobs)},
-    {0x866790, "effect_list", "deleteJobLock", GAME_MEMBER((deleteLock<exe::vtable::JobLock, exe::var::effects::jobLockObject>))},
-    {0x8669D0, "effect_list", "deleteEffectLock", GAME_MEMBER((deleteLock<exe::vtable::EffectLock, exe::var::effects::effectLockObject>))},
+    {0x866790, "effect_list", "deleteJobLock", GAME_MEMBER((deleteLock<exe::vtable::JobLock, owners::jobLockPlace()>))},
+    {0x8669D0, "effect_list", "deleteEffectLock", GAME_MEMBER((deleteLock<exe::vtable::EffectLock, owners::effectLockPlace()>))},
     {0x866A10, "effect_list", "addJob", GAME_MEMBER(addJob)},
     {0x866B00, "effect_list", "removeJob", GAME_MEMBER(removeJob)},
     {0x866CD0, "effect_list", "partNamed", GAME_MEMBER(partNamed)},

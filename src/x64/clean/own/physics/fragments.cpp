@@ -1,4 +1,5 @@
 // fragments.cpp - pieces that fly off a broken unit: each gets a body of its own that falls, floats and sinks.
+#include "../shared/owners.h"
 #include "physics.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "physics_calls.h"
@@ -46,7 +47,7 @@ struct Fading { Ref<void> part; float secondsLeft; };
 struct Fragments { Vector<Fading> fading; Vector<Fragment> flying; };
 
 World* battleWorld() {
-    const Battle* battle = global<Ref<Battle>>(::game::exe::var::theGame).get();
+    const Battle* battle = owners::game<Ref<Battle>>().get();
     return battle ? battle->world.get() : nullptr;
 }
 

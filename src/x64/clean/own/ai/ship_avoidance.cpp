@@ -1,6 +1,7 @@
 // ship_avoidance.cpp (module hot_ship_ai) - the ship AI's hot, small functions (Linux server profile 16.12: the ship AI's update cluster is the largest piece of the
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
+#include "../shared/owners.h"
 #include "../hot_node.h"
 #include "../guest_field.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -965,7 +966,7 @@ u32 prePass(Cpu& c, Brain& b, float seconds) {
             const float range2 = R(p(double(range) * range));
             const float pad = R(p(double(b.shotPeriod) + kShotPeriodPad));
             const float reach = R(p(p(double(shape.extentB) + shape.extentA) + pad));
-            world = x32::gp<GameView>(global<u32>(exe::var::theGame))->world.get();
+            world = x32::gp<GameView>(owners::game<u32>())->world.get();
             ListEntry* entry = world->shots.get();
             for (s32 n = world->shotCount; n > 0; --n, entry = entry->next.get()) {
                 const u32 shotAt = entry->item;
@@ -989,7 +990,7 @@ u32 prePass(Cpu& c, Brain& b, float seconds) {
         if (friendsNow) {                                                 // 0x9F1861: friends near in height and in reach
             UnitView& ship = *b.ship.get();
             if (!ship.worldIsFresh) callGame(c, exe::fn::entity::refreshWorld, {}, addressOf(&ship));
-            world = x32::gp<GameView>(global<u32>(exe::var::theGame))->world.get();
+            world = x32::gp<GameView>(owners::game<u32>())->world.get();
             const float shipX = ship.x, shipZ = ship.z;
             ListEntry* entry = world->friends.get();
             for (s32 n = world->friendCount; n > 0; --n, entry = entry->next.get()) {
@@ -1159,7 +1160,7 @@ float ramp(Cpu& c, float x0, float y0, float x1, float y1, float x) {    // math
 double rampX87(Cpu& c, float x0, float y0, float x1, float y1, float x) { // the same, used on the x87 stack
     return callX87(c, exe::fn::math::rampThroughTwo, {bitsOf(x0), bitsOf(y0), bitsOf(x1), bitsOf(y1), bitsOf(x)}, 0);
 }
-u32 gameWorld() { return x32::gp<GameView>(global<u32>(exe::var::theGame))->world.address; }
+u32 gameWorld() { return x32::gp<GameView>(owners::game<u32>())->world.address; }
 
 // state 6 (the plane does not fly itself); eax = the control part's answer when nothing is done, else the last callee's
 u32 holdOffGround(Cpu& c, PilotBot& bot, AvoidTerrainFrame& f, const X87& p, u32 eax) {
@@ -1884,9 +1885,9 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
             f.direction[1] = unit[1];
             for (bool again = true; again;) {                             // 0x9EEB80: again from the first ship after each push
                 again = false;
-                const s32 count = x32::gp<GameView>(global<u32>(exe::var::theGame))->world->friendCount;
+                const s32 count = x32::gp<GameView>(owners::game<u32>())->world->friendCount;
                 for (s32 i = 0; i < count; ++i) {
-                    WorldView& world = *x32::gp<GameView>(global<u32>(exe::var::theGame))->world.get();
+                    WorldView& world = *x32::gp<GameView>(owners::game<u32>())->world.get();
                     const u32 otherAt = k.word(exe::fn::other::BSP_LinkedList_ElementAt, {static_cast<u32>(i)}, addressOf(&world.friendCount));   // the list at +60h
                     if (!otherAt || !(k.word(slotOf(otherAt, exe::slot::entity::isKind), {static_cast<u32>(kFriendKind)}, otherAt) & 0xFF)) continue;
                     if (otherAt == ai.ship.address) continue;

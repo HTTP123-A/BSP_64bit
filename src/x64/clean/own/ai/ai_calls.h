@@ -1,14 +1,15 @@
 // ai_calls.h - functions and variables of the game that the commander uses, by name. With the rows tables of this folder the only place with addresses.
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ai_objects.h"
 #include "../exe/addresses.h"
 
 namespace game::ai {
 
-inline Game* theGame() { return global<Ref<Game>>(::game::exe::var::theGame).get(); }
+
 inline float gameTime() { return global<float>(::game::exe::var::gameTime); }
-inline const UnitChain& chainOf(ChainKind kind) { return theGame()->world->chains[kind]; }
+inline const UnitChain& chainOf(ChainKind kind) { return owners::game<Ref<Game>>().get()->world->chains[kind]; }
 inline const Vec3& nowhere() { return global<Vec3>(::game::exe::var::nowhere); }              // (0, 0, 0)
 
 // ---- the groups
@@ -16,7 +17,7 @@ inline Groups& allGroups() { return global<Groups>(::game::exe::var::ai::allGrou
 inline Groups& emptiedGroups() { return global<Groups>(::game::exe::var::ai::deletedValue); }          // deleted by the next pass
 inline Groups& groupsOfParty(s32 party) { return global<Groups>(::game::exe::var::ai::groupsOfPartyValue + 12 * party); }
 inline Groups& groupsOfSide(s32 side) { return global<Groups>(::game::exe::var::ai::groupsOfSideValue + 12 * side); }
-inline Ref<Group>& shownGroup() { return global<Ref<Group>>(::game::exe::var::ai::onValue); }     // on the debug screen
+
 inline Group* newGroup(Unit* first) { return call<Group*>(::game::exe::fn::aiGroup::construct, allocate(sizeof(Group)), {first}); }
 
 // ---- observers
@@ -50,7 +51,7 @@ inline Director* directorOf(const Unit* unit) { return callVirtual<Director*>(un
 inline const Target* orderedTarget(Director* director) { return callVia<const Target*>(k3_0071EB60, ::game::exe::fn::planes::orderedTarget, director); }
 inline u32 orderNow(Director* director) { return callVia<u32>(k3_0071BE40, ::game::exe::fn::director::currentOrder, director); }
 inline s32 reconLevel(const Unit* unit) { return callVia<s32>(k3_00779D00, ::game::exe::fn::unit::reconRecordValue, unit); }                                          // ? what the enemy knows about it
-inline bool isInSet(s32 side, const Unit* unit) { return call<bool>(::game::exe::fn::hud::isTarget, theGame()->sightings[side], {unit}); }   // ?
+inline bool isInSet(s32 side, const Unit* unit) { return call<bool>(::game::exe::fn::hud::isTarget, owners::game<Ref<Game>>().get()->sightings[side], {unit}); }   // ?
 inline void joinFormation(Unit* ship, Unit* leader) { call(::game::exe::fn::entity::requestJoinFormation, ship, {leader}); }
 inline void setFormationShape(Formation* formation, s32 shape) { call(::game::exe::fn::unitGroup::applyFormationShape, formation, {shape}); }
 inline FormationPlace* placeInFormation(Formation* formation, const Unit* member) { return callVia<FormationPlace*>(k3_0070D080, ::game::exe::fn::formation::stationOf, formation, {member}); }
@@ -96,7 +97,7 @@ inline void sendMessage(Unit* unit, const UnitMessage* message, Receivers receiv
 inline const CommanderTuning& tuning() { return *callVia<const CommanderTuning*>(k3_00A371A0, ::game::exe::fn::ai::activeModeTuning, 0); }
 inline float randomBetween(float least, float most) { return callFloat(::game::exe::fn::random::between, 1, {least, most}); }
 inline float randomShare() { return callFloatVia(k3_00BD2F40, ::game::exe::fn::effects::randomFraction, 1); }
-inline s32 gameMode() { return callVia<s32>(k3_004BCA50, ::game::exe::fn::session::gameMode, theGame()); }
+inline s32 gameMode() { return callVia<s32>(k3_004BCA50, ::game::exe::fn::session::gameMode, owners::game<Ref<Game>>().get()); }
 inline s32 sideOfParty(s32 party) { return callVia<s32>(k3_009FFD60, ::game::exe::fn::game::playerSlotTeam, party); }
 inline bool isWorthCaution(Group* group, const Vec3* place) { return call<bool>(::game::exe::fn::aiGroup::shouldRouteCautiously, group, {place}); }            // ? enemies stand on the way
 inline s32* counterOf(void* map, s32 key) { return callVia<s32*>(k3_00625900, ::game::exe::fn::ai::counterOfCall, map, {&key}); }
@@ -123,7 +124,7 @@ inline void collectSpawnSites(s32 side, SpawnSites* out, s32 party) { callRegist
 inline bool chooseAndSpawn(Planner* planner, const Vec3* place, Vector<Ref<Unit>>* sites, float budget, const UnitValues* candidates, const String* reason, s32 flag) {
     return call<bool>(::game::exe::fn::aiPlanner::chooseSpawnComposition, planner, {place, sites, budget, candidates, reason, flag});
 }
-inline float waitingRequests(s32 party) { return callFloatVia(k3_00946970, ::game::exe::fn::spawnManager::sumRequestValue, global<Ref<void>>(::game::exe::var::units::spawnManager), {party}); }          // ? worth of the units already asked for
+inline float waitingRequests(s32 party) { return callFloatVia(k3_00946970, ::game::exe::fn::spawnManager::sumRequestValue, owners::spawnManager<Ref<void>>(), {party}); }          // ? worth of the units already asked for
 inline bool spawningIsOff() { return global<u8>(::game::exe::var::ai::slotsChanged) != 0; }            // ? debug switch
 inline void collectCandidates(s32 enemySide, bool fromSites, bool fromUnits, UnitValues* out, s32 kind) { callRegistersVia<u32>(k3_00A08420, ::game::exe::fn::ai::collectCandidateRecords, enemySide, fromSites, {fromUnits, out, 0, kind}); }
 
@@ -147,9 +148,9 @@ inline void listSupplies(const Unit* site, List<s32>* out, s32 side) { call(::ga
 
 // ---- powerups of a party
 struct Powerup { u32 unknown00; Ref<PowerupClass> type; };
-inline void* powerups() { return global<Ref<void>>(::game::exe::var::modifiers).get(); }
-inline void listReadyPowerups(s32 party, Vector<Ref<Powerup>>* out) { callVia<u32>(k3_008EA0C0, ::game::exe::fn::powerUpManager::listReadyItems, powerups(), {party, out}); }
-inline void usePowerup(Powerup* powerup, s32 party, const Unit* target) { call(::game::exe::fn::powerups::use, powerups(), {powerup, party, target}); }
+
+inline void listReadyPowerups(s32 party, Vector<Ref<Powerup>>* out) { callVia<u32>(k3_008EA0C0, ::game::exe::fn::powerUpManager::listReadyItems, owners::modifiers<Ref<void>>().get(), {party, out}); }
+inline void usePowerup(Powerup* powerup, s32 party, const Unit* target) { call(::game::exe::fn::powerups::use, owners::modifiers<Ref<void>>().get(), {powerup, party, target}); }
 
 // ---- what a mission script wrote into the table of a unit
 struct ScriptValue { u32 fields[5]; };

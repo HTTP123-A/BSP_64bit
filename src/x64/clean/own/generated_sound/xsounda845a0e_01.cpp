@@ -1,6 +1,7 @@
 // xsounda845a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda845a0e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda845a0e {
@@ -74,7 +75,7 @@ void SoundResourceCache_RemoveByAlias_Provisional(SoundResourceCache* self, Stri
             if (characters) break;
         }
         else {
-            auto* object = &soundResourceCacheRecord_4->field_C;
+            auto* object = as<decltype(soundResourceCacheRecord_4->field_C)>(advance(soundResourceCacheRecord_4, 12));
             bool leave = false;
             char* stricmp{};
             SoundResourceCacheRecord* soundResourceCacheRecord_8{};
@@ -85,7 +86,9 @@ void SoundResourceCache_RemoveByAlias_Provisional(SoundResourceCache* self, Stri
                 auto* child_02 = child_0->field_0.get();
                 for (;;) {
                     leave2 = false;
+                    checked::checkIterator(addressOf(advance(object, -4)) == addressOf(advance(object, -4)));
                     if (child_02 == child_0) break;
+                    checked::checkIterator(child_02 != object->field_0.get());
                     soundResourceCacheRecord_8 = child_02->soundResourceCacheRecord_8.get();
                     length2 = pointer<SoundResourceCacheRecord>(string3.length);
                     if (soundResourceCacheRecord_8 == length2) {
@@ -103,6 +106,7 @@ void SoundResourceCache_RemoveByAlias_Provisional(SoundResourceCache* self, Stri
                             break;
                         }
                     }
+                    checked::checkIterator(child_02 != object->field_0.get());
                     child_02 = child_02->field_0.get();
                 }
                 if (leave2) {

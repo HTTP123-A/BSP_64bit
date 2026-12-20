@@ -1,4 +1,5 @@
 // effect_running_parts.cpp - the running parts of an effect: how each begins, goes on and ends. Models, sounds and trace lines are mostly in the module effect_cpp.
+#include "../shared/owners.h"
 #include "effect_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -70,7 +71,7 @@ FlarePart* constructFlare(FlarePart* part, const PartKind* kind, Effect* effect)
     part->flare.address = 0;
     return part;
 }
-void updateFlare(FlarePart* part, float seconds, u32) { if (part->flare) call(::game::exe::fn::effects::updateFlare, part->flare, {world()->camera, seconds}); }
+void updateFlare(FlarePart* part, float seconds, u32) { if (part->flare) call(::game::exe::fn::effects::updateFlare, part->flare, {owners::game<Ref<World>>().get()->camera, seconds}); }
 void stopFlare(FlarePart* part) { endNode(part->flare); }
 bool isFlareDone(FlarePart* part) { return !part->flare || call<bool>(::game::exe::fn::effects::flareIsDone, part->flare); }
 
@@ -92,7 +93,7 @@ void destroyDrops(DropsPart* part) {
 struct SplashPart : Part { Ref<void> ring; };
 void destroySplash(SplashPart* part) {
     useTable(part, exe::vtable::EffectsSplash);
-    const World* w = world();
+    const World* w = owners::game<Ref<World>>().get();
     if (w->ocean && part->ring) call(::game::exe::fn::effects::removeRing, w->ocean->waves, {part->ring});
     part->destroy();
 }
@@ -124,7 +125,7 @@ void updateLight(LightPart* part, float seconds, u32) {                   // fol
     const auto& kind = *static_cast<const LightKind*>(part->kind.get());
     const Vec3 place = part->effect->place();
     callVirtual(&light, kSetPlace, {&place});
-    call(::game::exe::fn::effects::addLight, &light, {world()->root});
+    call(::game::exe::fn::effects::addLight, &light, {owners::game<Ref<World>>().get()->root});
     light.radius = std::max(kSmallestRadius, part->secondsLeft / kind.seconds * kind.radius);
     part->secondsLeft = std::max(part->secondsLeft - seconds, 0.0f);
 }
@@ -172,7 +173,7 @@ ForcePart* constructConstantForce(ForcePart* part, const ForceKind* kind, Effect
     return part;
 }
 float nearness(const Effect& effect, float reach) {                       // 1 at the player's unit, 0 from reach on
-    Target* player = world()->player.get();
+    Target* player = owners::game<Ref<World>>().get()->player.get();
     if (!player) return 0.0f;
     const Vec3 place = effect.place();
     if (!player->poseIsFresh) call(::game::exe::fn::entity::refreshWorld, player);
@@ -207,7 +208,7 @@ bool isTraceLineDone(const TraceLinePart* part) { return !part->line || !part->l
 void setTraceLineOpacity(TraceLinePart* part, float opacity) { if (part->line) part->line->opacity = opacity; }
 void stopTraceLine(TraceLinePart* part) { if (part->line) part->line->runsAlone = 1; }                                        // it fades out by itself
 void showTraceLine(TraceLinePart* part) {
-    const u32 root = world()->root.address;
+    const u32 root = owners::game<Ref<World>>().get()->root.address;
     if (part->line && part->line->root.address == root) call(::game::exe::fn::ship::initModel, part->line, {root});
 }
 TraceNode* deleteTraceNode(TraceNode* node, u32 flags) {

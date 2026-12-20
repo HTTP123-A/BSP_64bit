@@ -1,5 +1,6 @@
 // xrenderb3c4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb3c4c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -221,6 +222,7 @@ void CockpitHelper_BeginFrame(CockpitHelper* self, Camera* camera, u32) {
             if (object_12->field_C != 0 && object_12->field_D != 0 && lightingOwner) {
                 auto* child_1C = lightingOwner->field_1C.get();
                 auto* child_1C2 = (*child_1C).get();
+                checked::checkIterator(addressOf(child_1C2) != addressOf(child_1C));
                 auto* shadowMapOwner = exe::Light_GetShadowMapOwner(child_1C2->light_8);
                 if (shadowMapOwner) {
                     auto* result = callVirtual<Object_15*>(self->sceneNode_8.get(), 17, {&local});

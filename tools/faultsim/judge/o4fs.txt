@@ -8,3 +8,4 @@ o4fs40	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poi
 o4fs41	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_twin.py patch_caseshow.py
 o4fs42	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_callmatch.py
 o4fs43	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_callmatch.py patch_twin.py patch_caseshow.py patch_onetext.py
+o4fs44	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_callmatch.py patch_twin.py patch_caseshow.py patch_onetext.py patch_twinshared.py

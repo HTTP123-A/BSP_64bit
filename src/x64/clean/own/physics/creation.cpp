@@ -19,9 +19,13 @@ constexpr s32 kPairsAtStart = 1000;
 
 template <class T> T* zeroed(T* memory) { return static_cast<T*>(std::memset(static_cast<void*>(memory), 0, sizeof(T))); }
 template <class T> void start(Pool<T>& pool) {
-    zeroed(&pool);
+    pool.pages = {};
+    pool.head.previous.address = pool.tail.next.address = 0;
+    pool.count = 0;
     setRef(pool.head.next, &pool.tail);
     setRef(pool.tail.previous, &pool.head);
+    pool.firstFree.address = 0;
+    pool.addPage();
 }
 template <class T> void drop(Array<T>& list) {
     release(list.items.get());
@@ -40,11 +44,13 @@ template <class T> void reserve(Array<T>& list, s32 count) {
     list.capacity = count;
 }
 BroadPhase* startBroadPhase(BroadPhase* b) {
-    zeroed(b)->table.address = ::game::exe::vtable::BroadPhase;
+    b->table.address = ::game::exe::vtable::BroadPhase;
     for (Pool<Bound>& axis : b->bounds) start(axis);
     start(b->pairs);
     start(b->movable);
     start(b->fixed);
+    b->added = {};
+    b->added.reserve(500);
     return b;
 }
 template <class T> void freePages(Pool<T>& pool) {                     // as 40B590: the pages and their list go, the fields stay
@@ -60,11 +66,11 @@ void endBroadPhase(BroadPhase* b) {                                       // as 
     b->table.address = ::game::exe::vtable::PhysicsBase;               // the base class destructor runs last
 }
 ManifoldPool* startManifolds(World* world) {
-    ManifoldPool* m = zeroed(static_cast<ManifoldPool*>(allocate(sizeof(ManifoldPool))));
+    ManifoldPool* m = static_cast<ManifoldPool*>(allocate(sizeof(ManifoldPool)));
     start(*static_cast<Pool<Manifold>*>(m));
-    setRef(m->world, world);
     constexpr u32 kSpins = 10000;                                         // as C38070
     call(global<u32>(::game::exe::var::imports::initializeCriticalSectionAndSpinCount), 0, {&m->lock, kSpins});
+    setRef(m->world, world);
     return m;
 }
 void endManifolds(ManifoldPool* m) {                                      // as 406F20: the lock ends, the pages and their list are freed, the fields stay

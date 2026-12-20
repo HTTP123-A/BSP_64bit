@@ -1,5 +1,6 @@
 // screen_base.cpp - what all screens of the menus and the HUD have in common. A screen has a number; the table exe::var::screens::table finds it by that number.
 // Functions of its table: 0 number, 1 "opens and closes itself", 3 delete, 4 register, 5 load the layout, 6 enter, 7 exit, 8 update, 9 its pages.
+#include "../../shared/owners.h"
 #include "../menu.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -151,7 +152,7 @@ void forgetOverlayUnit(Observer* part, u32 gone) {                        // the
     target.address = 0;
 }
 void forgetControlledUnit(Observer* part, u32 gone) {
-    if (gone != global<u32>(exe::var::playerObject)) return;
+    if (gone != owners::playerObject<u32>()) return;
     field<u32>(part, 0x14) = 0;
     callVia<u32>(k3_004C0890, ::game::exe::fn::planes::setControlledUnit, 0);                                                    // the player controls nothing
     field<u8>(part, 0xBA) = 0;
@@ -369,13 +370,13 @@ x32::Rep rows[] = {
     MENU_ROW(0x644A20, forgetControlledUnit),
     MENU_ROW(0x68DF50, forgetAlways),
     // one-of-a-kind objects
-    MENU_ROW(0x425A80, clearSingleton<0xE17664>),
-    MENU_ROW(0x4B4E00, clearSingleton<0xE198D0>),
-    MENU_ROW(0x4F93A0, clearSingleton<0xE18D4C>),
-    MENU_ROW(0x517CF0, clearSingleton<0xE18D80>),
-    MENU_ROW(0x530CC0, clearSingleton<0xE18E6C>),
-    MENU_ROW(0x6FB8F0, clearSingleton<0xE19AAC>),
-    MENU_ROW(0xAC31F0, clearSingleton<0xF8BF44>),
+    MENU_ROW(0x425A80, clearSingleton<owners::profileHintsPlace()>),
+    MENU_ROW(0x4B4E00, clearSingleton<owners::awardTrackerPlace()>),
+    MENU_ROW(0x4F93A0, clearSingleton<owners::loadingQueuePlace()>),
+    MENU_ROW(0x517CF0, clearSingleton<owners::screenClientPlace()>),
+    MENU_ROW(0x530CC0, clearSingleton<owners::promptScreenPlace()>),
+    MENU_ROW(0x6FB8F0, clearSingleton<owners::libraryClientPlace()>),
+    MENU_ROW(0xAC31F0, clearSingleton<owners::fontsPlace()>),
 };
 extern "C" const x32::Fn k3a_004B6E30 = (game::entryOf<x32::CC_THISCALL, &markVisibleAndEnter>()); extern "C" void k3_004B6E30(x32::Cpu& c) { k3a_004B6E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F7180 = (game::entryOf<x32::CC_THISCALL, &constructBase>()); extern "C" void k3_004F7180(x32::Cpu& c) { k3a_004F7180(c); }   // K3 direct target

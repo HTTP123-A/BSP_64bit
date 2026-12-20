@@ -1,5 +1,6 @@
 // xrender480690_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender480690_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -531,10 +532,14 @@ void SceneRenderer_DrawStatsOverlay(SceneRenderer* self) {
     if (self->field_681 == 0) return;
     auto* renderStats_8 = as<MaterialRecord>(self->field_68C.renderStats_8.get());
     auto* object = &self->field_68C;
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(renderStats_8));
     auto* renderStats_4 = object->renderStats_4.get();
+    checked::checkIteratorRange(addressOf(renderStats_4), at<u32>(object, 8));
+    checked::checkIterator(addressOf(object) == addressOf(object));
     const s32 value = s32(addressOf(renderStats_8) - addressOf(renderStats_4)) / 300;
     exe::RenderStats_SortRecords(renderStats_4, renderStats_8, value);
     auto* renderStats_42 = object->renderStats_4.get();
+    checked::checkIteratorRange(addressOf(renderStats_42), at<u32>(object, 8));
     u32 value2 = 20u;
     DiagnosticSink* diagnosticSink = nullptr;
     s32 value3 = 0;
@@ -546,18 +551,25 @@ void SceneRenderer_DrawStatsOverlay(SceneRenderer* self) {
     String* substring{};
     for (;;) {
         auto* renderStats_82 = object->renderStats_8.get();
+        checked::checkIteratorRange(at<u32>(object, 4), addressOf(renderStats_82));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (renderStats_42 == renderStats_82) {
             exe::DiagnosticSink_GetOrCreate(diagnosticSink);
             exe::function_4B47E0();
             return;
         }
         const s32 value_6A4 = self->field_6A4;
-        auto* statsFilterName = exe::SceneRenderer_FindStatsFilterName(self, local, &renderStats_42->name);
+        const u32 filter = addressOf(self) + 0x69Cu;
+        checked::checkIteratorRange(at<u32>(filter, 4), u32(value_6A4));
+        checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
+        auto* statsFilterName = exe::SceneRenderer_FindStatsFilterName(self, local, advance(renderStats_42, 0x11C));
+        checked::checkIteratorOwner(at<u32>(statsFilterName, 0), filter);
         if (statsFilterName->field_4 != value_6A4) {
             s32 value4 = value3 * 500;
-            auto* object2 = &renderStats_42->drawCalls;
+            auto* object2 = pointer<decltype(renderStats_42->drawCalls)>(addressOf(renderStats_42) + 4u);
             u32 value5 = 0u;
             do {
+                checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
                 name = exe::Effect_GetName(part<s32>(renderStats_42->effect, 0));
                 string.length = 0;
                 string.characters.address = 0;
@@ -568,11 +580,30 @@ void SceneRenderer_DrawStatsOverlay(SceneRenderer* self) {
                     string.assign(*substring);
                     string2.destroy();
                 }
+                checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
                 if (object2->materialRecord_0) {
+                    if (addressOf(renderStats_42) >= at<u32>(object, 8)) {
+                        checked::checkIterator(false);
+                        if (addressOf(renderStats_42) >= at<u32>(object, 8)) {
+                            checked::checkIterator(false);
+                            if (addressOf(renderStats_42) >= at<u32>(object, 8)) {
+                                checked::checkIterator(false);
+                                checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
+                            }
+                        }
+                    }
+                    checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
                     exe::DiagnosticSink_GetOrCreate(0);
                     exe::function_4B47E0();
                     value2 += 18;
+                    checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
+                    checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
                     diagnosticSink = advance(diagnosticSink, object2->field_38);
+                    if (addressOf(renderStats_42) >= at<u32>(object, 8)) {
+                        checked::checkIterator(false);
+                        checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
+                    }
+                    checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
                 }
                 if (value2 >= 600u) {
                     ++value3;
@@ -584,7 +615,8 @@ void SceneRenderer_DrawStatsOverlay(SceneRenderer* self) {
                 object2 = advance(object2, 4);
             } while (value5 < 14u);
         }
-        ++renderStats_42;
+        checked::checkIterator(addressOf(renderStats_42) < at<u32>(object, 8));
+        renderStats_42 = advance(renderStats_42, 300);
     }
 }
 

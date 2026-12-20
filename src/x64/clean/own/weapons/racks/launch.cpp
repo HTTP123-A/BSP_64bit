@@ -1,4 +1,5 @@
 // launch.cpp - how shots and flying bombs come into the world: their classes from the Lua table Bullets, the objects themselves, planes that are bombs.
+#include "../../shared/owners.h"
 #include "../../shared/strings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "saved_table.h"
@@ -8,7 +9,7 @@ namespace weapons::racks {
 namespace {
 namespace start {
 }  // namespace start
-u32 gameField(u32 offset) { return global<u32>(global<u32>(exe::var::theGame) + offset); }
+u32 gameField(u32 offset) { return global<u32>(owners::game<u32>() + offset); }
 template <class T> T& fieldOf(Entity* e, u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(e) + offset); }
 float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 1, {low, high}); }
 
@@ -123,7 +124,7 @@ CountedClass& cachedClass(s32 id) {
 }
 CountedObject* loadClass(s32 id) {
     LuaValue globals, bullets, entry, type;
-    call(exe::fn::lua::globals, global<u32>(exe::var::theGame) + 0x1A0C, {&globals});
+    call(exe::fn::lua::globals, owners::game<u32>() + 0x1A0C, {&globals});
     call(exe::fn::lua::byName, &globals, {&bullets, "Bullets"});
     call(exe::fn::lua::byIndex, &bullets, {&entry, id});
     call(exe::fn::lua::byName, &entry, {&type, "Type"});

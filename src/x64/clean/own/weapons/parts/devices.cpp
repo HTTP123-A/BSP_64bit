@@ -1,4 +1,5 @@
 // devices.cpp - what units ask about their weapons, catapults when they come into the world, the steady effects of guns, the wake of a torpedo.
+#include "../../shared/owners.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
@@ -42,7 +43,7 @@ bool flakRange(void* cls) {
 void initTorpedoBoat(Unit* boat) {
     constexpr u32 kHoldsFormation = 4;                                    // ? bit
     call(exe::fn::ship::init, boat);
-    if (global<u8>(global<u32>(exe::var::theGame) + 0x19D0)) {
+    if (global<u8>(owners::game<u32>() + 0x19D0)) {
         void* director = at<Ref<void>>(boat, 0x738).get();
         call(exe::fn::director::orderFlags, director, {at<u32>(director, 0x1CC) & ~kHoldsFormation});
     }
@@ -59,12 +60,12 @@ void replaceFlyingBomb(Entity* plane, s32 number) {
     };
     at<s32>(plane, 0x6B8) = number;
     struct PlaceInList { u32 before; Ref<PlaceInList> next; Ref<Entity> entity; };
-    const void* world = at<Ref<void>>(&global<u8>(global<u32>(exe::var::theGame)), 0x19CC).get();
+    const void* world = at<Ref<void>>(&global<u8>(owners::game<u32>()), 0x19CC).get();
     const PlaceInList* place = at<Ref<PlaceInList>>(world, 0x238).get();
     while (place && at<s32>(place->entity.get(), 0x484) != number) place = place->next.get();
     if (!place) return;
     Entity* bomb = place->entity.get();
-    void* screens = global<Ref<void>>(exe::var::view).get();
+    void* screens = owners::view<Ref<void>>().get();
     if (at<s32>(screens, 0x20) == kFollowsUnit) {
         const void* camera = at<Ref<void>>(at<Ref<void>>(screens, 0x8C).get(), 0x4C).get();
         if (camera && at<Ref<Entity>>(camera, 0x398).get() == bomb) call(exe::fn::unit::show, at<u32>(screens, 0x40), {callVirtual(plane, 80)});

@@ -2,6 +2,7 @@
 // speed follow the pilot's lever, the engines start and fall quiet with the flight state, each engine turns with the power, and
 // the four sounds get their values: the engine (volume, Doppler pitch, "rpm", "load", "Pass" when the plane flies by the camera),
 // the dive siren and two sounds that follow the plane's speed share in a dive.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
@@ -308,7 +309,7 @@ float engineVolume(const X87& r, Engines* self, bool loud, const Tuning* tuning,
 // Doppler: how fast the plane comes nearer to the camera, against the speed of sound, held to the mission's limits; the plane's
 // place one step ago comes from its velocity relative to the camera's
 void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuning, Work& w) {
-    const Camera* listener = global<Ref<Game>>(var::theGame)->camera.get();
+    const Camera* listener = owners::game<Ref<Game>>()->camera.get();
     Plane* plane = self->plane.get();
     const u32 velocity = callVirtual(plane, kVelocitySlot, {&w.offset});
     w.place = difference(r, *x32::gp<Vec3>(velocity), listener->velocity);
@@ -322,7 +323,7 @@ void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuni
     freshWorld(plane, w);
     w.place = plane->world.place.v;
 
-    Camera* camera = global<Ref<Game>>(var::theGame)->camera.get();
+    Camera* camera = owners::game<Ref<Game>>()->camera.get();
     if (!(camera->flags & kCameraWorldFresh)) call(fn::node::refreshWorld, camera);
     w.step = {x87Copy(camera->place.x), x87Copy(camera->place.y), x87Copy(camera->place.z)};
     w.offset = difference(r, w.before, w.step);
@@ -335,7 +336,7 @@ void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuni
     w.offset.z = w.scratch;
     w.distanceNow = lengthOf(r, w.offset, w.distanceNow);
 
-    const Sounds* sounds = global<Ref<Sounds>>(var::mission::sounds).get();
+    const Sounds* sounds = owners::sounds<Ref<Sounds>>().get();
     const double closing = r(r(r(double(w.power) - w.distanceNow) / seconds) / sounds->soundSpeed);
     float doppler = sounds->dopplerHigh;
     w.before.x = doppler;
@@ -362,7 +363,7 @@ float passValue(const X87& r, Engines* self, Work& w) {
         nearestIn = r(double(w.before.x) / squared);
     }
     w.before.x = rounded(nearestIn);
-    const Sounds* sounds = global<Ref<Sounds>>(var::mission::sounds).get();
+    const Sounds* sounds = owners::sounds<Ref<Sounds>>().get();
     w.load = rounded(r(double(w.before.x) - r(double(sounds->passTime) * dbl(rdata::rdata_D7A280))));
     w.distanceNow = w.load > 0.0 ? w.load : fl(rdata::rdata_D7A208) - w.load;   // -0 - load
     if (!(dbl(rdata::rdata_D04368) > w.distanceNow)) return 0.0f;

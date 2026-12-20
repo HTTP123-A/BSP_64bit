@@ -1,4 +1,5 @@
 // marker_drawing.cpp - puts the widgets of one marker into their places: four corners around a unit in view, or an arrow with texts beside it.
+#include "../../shared/owners.h"
 #include "marker_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -19,7 +20,7 @@ void setPlace(Widget* w, const Vec3& place) { call(exe::fn::widget::setPlace, w,
 void clampToScreen(float* x, float* y) { callRegisters(exe::fn::hud::clamp, x, y); }
 Widget* childOf(const Ref<Widget>& w, const char* name) { const OwnedString text(name); return call<Widget*>(exe::fn::widget::findChild, w, {&text, 1}); }
 float widthOfText(const Widget* text) { return field<float>(text, 0x114) / 960.0f; }
-bool isNear(const Unit* unit) { return object<Unit>(exe::var::playerObject) && call<bool>(exe::fn::hud::isNear, hudScreen(0x48), {unit}); }
+bool isNear(const Unit* unit) { return owners::playerObject<hot::Ref<Unit>>().get() && call<bool>(exe::fn::hud::isNear, hudScreen(0x48), {unit}); }
 s32 iconOf(const Unit* unit) { return callRegisters<s32>(exe::fn::hud::iconOfUnit, partyOf(unit), 0); }
 bool isOut(const Unit* unit) { return is(unit, kCanBeOut) && unit->isOut; }                               // drawn in grey
 bool sameSize(const Vec2& a, const Vec2& b) { return a.x == b.x && a.y == b.y; }
@@ -93,7 +94,7 @@ void drawBox(Marker* m, Vec2* corners, s32 colour, bool isChosen, bool nameIsAbo
         setLocalPlace(building, {corners[4].x, corners[4].y, 0});
         setFrame(childOf(m->building, "commandbuilding_Icon"), unit->party);
         for (const Ref<Widget>& part : m->closeParts[colour]) show(part, isChosen);
-        hasDetails = object<Unit>(exe::var::playerObject) != unit;
+        hasDetails = owners::playerObject<hot::Ref<Unit>>().get() != unit;
     } else {
         hide(m->building);
         for (const Ref<Widget>& part : m->closeParts[colour]) show(part, true);

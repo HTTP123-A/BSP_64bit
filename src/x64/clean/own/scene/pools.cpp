@@ -1,4 +1,5 @@
 // pools.cpp - taking and giving back nodes, models, groups ... from their pools, and the small functions around them. Which class has which pool: pool_rows.inc.
+#include "../shared/owners.h"
 #include "pools.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -10,7 +11,7 @@ struct AnyBlock {};
 using AnyPool = Pool<AnyBlock>;
 
 template <u32 TABLE> AnyPool* construct(AnyPool* self) {
-    auto& newest = global<Ref<PoolHead>>(::game::exe::var::scene::newestPool);
+    auto& newest = owners::newestPoolPlace<Ref<PoolHead>>();
     self->newer.address = 0;
     self->older = newest;
     if (newest) newest->newer.address = addressOf(self);
@@ -30,7 +31,7 @@ void destroy(AnyPool* self) {
     call(global<u32>(::game::exe::var::scene::endLock), 0, {&self->lock});
     self->table = ::game::exe::var::scene::poolBase;
     if (self->newer) self->newer->older = self->older;
-    else global<Ref<PoolHead>>(::game::exe::var::scene::newestPool) = self->older;
+    else owners::newestPoolPlace<Ref<PoolHead>>() = self->older;
     if (self->older) self->older->newer = self->newer;
 }
 template <class BLOCK> BLOCK* startBlock(BLOCK* self, u32 number) { self->start(number); return self; }

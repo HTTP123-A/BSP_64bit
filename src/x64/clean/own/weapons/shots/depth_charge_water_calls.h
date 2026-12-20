@@ -1,9 +1,10 @@
 #pragma once
+#include "../../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "depth_charge_water_types.h"
 
 namespace game::weapon_depth_charge_water {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 namespace exe {
 inline void EntityPose_RefreshWorld(Word self) { callVia<u32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, self); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }

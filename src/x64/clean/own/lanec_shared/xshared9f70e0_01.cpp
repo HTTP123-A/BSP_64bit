@@ -1,5 +1,6 @@
 // xshared9f70e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared9f70e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -461,7 +462,8 @@ float function_9FFF70(Object_26* self, float x1) {
         x = 0.0f;
         for (;;) {
             const u32 value2 = value + 1;
-            x = float(self->field_4.get()[s32(value)]->field_124) + x;
+            checked::checkIndex<4>(self, value);
+            x = float((*advance(self->field_4, s32(value * 4)))->field_124) + x;
             if (value2 >= exe::function_9413B0(self)) break;
             value = value2;
         }
@@ -471,8 +473,8 @@ float function_9FFF70(Object_26* self, float x1) {
 
 // A001D0
 s32 function_A001D0(Object_28* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + arg1 * 20;
+    checked::checkIndex<20>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 20);
 }
 
 // A00800

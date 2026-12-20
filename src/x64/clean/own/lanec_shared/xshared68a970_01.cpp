@@ -1,5 +1,6 @@
 // xshared68a970_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared68a970_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -88,8 +89,8 @@ void ignore_argument_004f16f0(u32) {
 
 // 6BA7B0
 s32 function_6BA7B0(Object_7* self, s32 index) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + index * 20;
+    checked::checkIndex<20>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 20);
 }
 
 // 6BBBD0
@@ -257,6 +258,7 @@ SessionMessage* function_6BEDF0(SessionMessage* self, u32 arg1) {
 
 // 6BFB30
 Object_27* function_6BFB30(Object_26* self, Object_27* object, s32 arg2, Object_28* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);

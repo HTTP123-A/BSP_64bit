@@ -1,4 +1,5 @@
 // widget_basics.cpp - what every widget has: place, size, flags, the area that answers to the pointer, fades; and the short functions of the GuiManager.
+#include "../../shared/owners.h"
 #include "widget_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -62,7 +63,7 @@ void pointerOver(Widget* w, u32) {
         return;
     }
     callVirtual(listener, 0, {w});
-    const auto* mouse = call<const u8*>(::game::exe::fn::menu::device, object<void>(exe::var::inputDevices), {1, 0});
+    const auto* mouse = call<const u8*>(::game::exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {1, 0});
     if (!mouse) return;
     for (u32 button = 0; button < 2; ++button)
         if (mouse[0xC + button] && !mouse[0x10C + button]) callVirtual(w->listener.get(), static_cast<int>(1 + button), {w});
@@ -115,7 +116,7 @@ void pointerPicture(Manager* m, s32 picture) {
 void movePointer(Manager* m, float x, float y) { m->pointerPlace = {x, y}; moveTo(m->pointer.get(), x, y); }
 void showSafeZone(Manager* m, bool on) {                                  // two pictures: for normal and for wide screens
     if (on == (m->safeZoneShown != 0)) return;
-    if (on) show(m->safeZone[field<u8>(object<void>(::game::exe::var::application), 0xD) ? 1 : 0], true);
+    if (on) show(m->safeZone[field<u8>(owners::application<hot::Ref<void>>().get(), 0xD) ? 1 : 0], true);
     else { show(m->safeZone[1], false); show(m->safeZone[0], false); }
     m->safeZoneShown = on;
 }

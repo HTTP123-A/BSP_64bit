@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "landing_lane_update_formation_types.h"
 
 namespace game::ai_landing_lane_update_formation {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 inline const Vec3& g_worldUp = global<Vec3>(game::exe::var::data::data_F8758C);
 namespace exe {
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }

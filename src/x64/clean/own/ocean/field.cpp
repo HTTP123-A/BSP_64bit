@@ -1,4 +1,5 @@
 // field.cpp - the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read.
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -42,7 +43,7 @@ void moveSmallWaves(WaveField* self) {
     for (int i = 0; i < 3; ++i) self->scroll[i] = {speeds[i] * self->wind.x * now * scales[i], speeds[i] * self->wind.y * now * scales[i]};
 }
 void computePixelSteps(WaveField* self) {                                 // the eight neighbours of a pixel and itself
-    const Size screen = renderer()->screen();
+    const Size screen = owners::renderer<Ref<Renderer>>().get()->screen();
     const float x = 1 / static_cast<float>(screen.width), y = 1 / static_cast<float>(screen.height);
     for (int i = 0; i < 9; ++i) self->pixelSteps[i] = {static_cast<float>(i % 3 - 1) * x, static_cast<float>(i / 3 - 1) * y, 0, 0};
 }
@@ -63,8 +64,8 @@ void computeProjections(WaveField* self) {                                // fro
     };
     const Size reflection = *callVirtual<const Size*>(self, kReflectionSize, {&frameWord<Size>(entry, kFieldSize)});
     self->reflectionToPicture = toPicture(self->reflectionCamera.get(), reflection.width, reflection.width);
-    const u32 width = callVirtual<const Size*>(renderer(), kScreenSize, {&frameWord<Size>(entry, kFieldSize)})->width;   // the exe asks twice: the width, then the height
-    const u32 height = callVirtual<const Size*>(renderer(), kScreenSize, {&frameWord<Size>(entry, kScreenHeightSize)})->height;
+    const u32 width = callVirtual<const Size*>(owners::renderer<Ref<Renderer>>().get(), kScreenSize, {&frameWord<Size>(entry, kFieldSize)})->width;   // the exe asks twice: the width, then the height
+    const u32 height = callVirtual<const Size*>(owners::renderer<Ref<Renderer>>().get(), kScreenSize, {&frameWord<Size>(entry, kScreenHeightSize)})->height;
     self->refractionToPicture = toPicture(self->refractionCamera.get(), width, height);
     const FoamLook& foam = self->foam;
     self->look = {self->unknown40C, self->unknown40C, self->unknown40C, 1};
@@ -95,7 +96,7 @@ void update(WaveField* self, Camera* camera, float time) {
     self->sampleScale = self->waveScale.y;
     std::swap(self->heights.address, self->lastHeights.address);
     computeProjections(self);
-    call(::game::exe::fn::ocean::useSmallPicture, global<Ref<void>>(::game::exe::var::ship::updateSubmarine), {self->isUnderWater});
+    call(::game::exe::fn::ocean::useSmallPicture, owners::renderService<Ref<void>>(), {self->isUnderWater});
     callVirtual(spectrum, kFrameEnds, {time});
 }
 

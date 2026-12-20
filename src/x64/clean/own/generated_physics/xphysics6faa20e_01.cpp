@@ -132,17 +132,23 @@ ConvexObjectResourceParser* ConvexObjectResourceParser_ScalarDelete(ConvexObject
 
 // A91020
 bool InputDeviceTable_AnyDynamicDeviceButtonDown(InputDeviceTable* self) {
-    auto* object = &self->field_70;
+    auto* object = pointer<decltype(self->field_70)>(addressOf(self) + 0x70);
     s32 value = 0;
     Object_8* child_02{};
     Object_9* child_4{};
     for (;;) {
+        const u32 owner = addressOf(object) - 4;
         auto* child_0 = object->field_0.get();
+        if (addressOf(child_0) > object->field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
         for (;;) {
             child_4 = object->field_4.get();
+            if (object->field_0.address > addressOf(child_4)) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (owner != addressOf(object) - 4) call(::game::exe::fn::crt::invalidParameter, 0); // cmp ebp, ebp
             if (child_0 == child_4) break;
+            if (addressOf(child_0) >= object->field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
             child_02 = child_0->field_0.get();
             if (child_02 && callVirtual<bool>(child_02, 11)) return true;
+            if (addressOf(child_0) >= object->field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
             child_0 = advance(child_0, 4);
         }
         ++value;

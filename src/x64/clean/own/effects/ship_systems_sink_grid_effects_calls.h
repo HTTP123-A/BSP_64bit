@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_systems_sink_grid_effects_types.h"
 
 namespace game::effects_ship_systems_sink_grid_effects {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 namespace exe {
 inline float Random_UniformFloatRange(Word self, float low, float high) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {low, high}); }
 inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, game::exe::fn::random::bits, self); }

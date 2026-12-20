@@ -1,4 +1,5 @@
 // sight.cpp - what one side knows of a unit of the other: nothing, seen, recognised, and how old the report is.
+#include "../shared/owners.h"
 #include "sight_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -39,7 +40,7 @@ void deleteTables() {
 }
 void tableIsOld(s32 side) {
     if (u8* const table = global<Ref<u8>>(exe::var::ship::tables + 4 * side).get()) table[0x25] = 1;
-    Game* const game = theGame();
+    Game* const game = owners::game<Ref<Game>>().get();
     const s32 local = game->localPlayer;
     if (local >= 0 && local < kPlayers && game->players[local]->side == side) reinterpret_cast<u8*>(game)[0x193C] = 0;         // ? the map is drawn anew
 }

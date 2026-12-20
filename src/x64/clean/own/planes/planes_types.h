@@ -1,6 +1,7 @@
 // planes_types.h - planes, their flight model and their squadrons. The memory is the game's, so every field has a fixed place:
 //   MORE(0x538, Ref<PlaneClass>, cls);    one line per field, any order; a newly found field is just one more line.  "?" = guessed from its use.
 #pragma once
+#include "../shared/owners.h"
 #include "../ai/units.h"
 #include "../shared/geometry.h"
 #include "../shared/views.h"
@@ -317,9 +318,9 @@ struct Squadron : Unit {
 AT(Squadron, type, 0x35C); AT(Squadron, planes, 0x3CC); AT(Squadron, racksHaveChanged, 0x3EC);
 
 // ---- the game
-inline ai::Game* theGame() { return global<Ref<ai::Game>>(::game::exe::var::theGame).get(); }
-inline u32 ownedByGame(u32 offset) { return x32::m32(x32::m32(::game::exe::var::theGame) + offset); }                // an object the game holds that has no type here yet
-inline bool isGuest() { return theGame() && theGame()->sessionMode == 2; }                         // another machine decides
+
+inline u32 ownedByGame(u32 offset) { return x32::m32(owners::game<u32>() + offset); }                // an object the game holds that has no type here yet
+inline bool isGuest() { return owners::game<Ref<ai::Game>>().get() && owners::game<Ref<ai::Game>>().get()->sessionMode == 2; }                         // another machine decides
 inline u32 currentStep() { return global<u16>(::game::exe::var::pictureParity); }                               // 0 or 1: which half of the double fields is valid ?
 inline bool isComputer(const Unit* unit, s32 player) { return call<bool>(::game::exe::fn::entity::isComputerPlayer, unit, {player}); }
 struct NoVector { operator Vec3() const { return global<Vec3>(::game::exe::var::nowhere); } };   // the game's zero vector (F87574): the exe reads it each time

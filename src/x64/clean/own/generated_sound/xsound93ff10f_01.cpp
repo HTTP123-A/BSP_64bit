@@ -1,5 +1,6 @@
 // xsound93ff10f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsound93ff10f_calls.h"
 
 namespace game::xsound93ff10f {
@@ -314,6 +315,7 @@ void SoundOverlay_Draw(s32 value, s32 arg1) {
             auto* child_4 = object_20->field_6C.field_4.get();
             auto* object5 = &object_20->field_6C;
             if (child_4 && object5->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+                checked::checkIndex<4>(object5, 0);
                 auto* object6 = (*object5->field_4.get()).get();
                 if (object6 && object6->field_32 != 0 && object6->field_132 == 0 && value9 >> 24 != 0u) {
                     soundSampleOptions2.field_20 = soundSampleOptions2.field_20 == 0;

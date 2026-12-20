@@ -1,5 +1,6 @@
 // xshareda322b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshareda322b0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -288,8 +289,11 @@ void STL_ListInt_RemoveValue(Object_4* self, s32* value) {
     const s32 value2 = *value;
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         if (child_0->field_8 == value2) {
+            checked::checkIterator(child_0 != self->field_4.get());
             auto* child_02 = child_0->field_0.get();
             if (child_0 != self->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -300,6 +304,7 @@ void STL_ListInt_RemoveValue(Object_4* self, s32* value) {
             child_0 = child_02;
         }
         else {
+            checked::checkIterator(child_0 != self->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -310,6 +315,7 @@ Object_6* STL_inst(MNetworkServerXLive* self) {
     auto* child_C = self->field_C.get();
     auto* child_0 = child_C->field_0.get();
     for (;;) {
+        checked::checkIterator(child_0 != self->field_C.get());
         child_0 = child_0->field_0.get();
         if (child_0 == self->field_C.get()) return child_C;
         child_0->field_8->field_D4C = 0.04f;

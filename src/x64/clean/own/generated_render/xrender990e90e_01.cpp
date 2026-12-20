@@ -1,5 +1,6 @@
 // xrender990e90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender990e90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -12,7 +13,8 @@ s32 function_990E90(StdCtypeChar* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
 
 // 990EC0
 s32 function_990EC0(s32 arg1, s32 arg2, u32, s32 arg4, s32 arg5) {
-    const s32 value = arg2 - arg1;
+    const s32 value = s32(u32(arg2) - u32(arg1));
+    checked::checkIterator(u32(arg5) >= u32(value));
     exe::function_BF672C(arg4, arg5, arg1, value);
     return arg2;
 }

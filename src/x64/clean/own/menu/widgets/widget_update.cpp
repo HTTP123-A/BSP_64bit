@@ -1,4 +1,5 @@
 // widget_update.cpp - what runs in every frame: widgets with their fades and the pointer, lists with their highlight, the layers that are drawn.
+#include "../../shared/owners.h"
 #include "list_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -34,7 +35,7 @@ void followPointer(Widget* w) {
     const bool isOver = call<bool>(exe::fn::menu::pointerIsOver, w);
     if (isOver != (w->hovered != 0)) callVirtual(w->listener.get(), kHoverChanged, {w, isOver});
     w->hovered = isOver;
-    const auto& pointers = object<InputDevices>(exe::var::inputDevices)->pointers;
+    const auto& pointers = owners::inputDevices<hot::Ref<InputDevices>>().get()->pointers;
     if (pointers.isEmpty() || !pointers[0]) return;
     const Pointer* pointer = pointers[0].get();
     if (w->doubleClickMode) return followPress(w, pointer);
@@ -70,8 +71,8 @@ Wishes askInput(const ListBox* w) {
     return {up[0] != 0, down[0] != 0, take[0] != 0};
 }
 bool takeIsPressed() {                                                    // the button that takes a row, on the keyboard (0) or the game pad (2)
-    const void* keyboard = call<void*>(exe::fn::menu::device, object<void>(exe::var::inputDevices), {0, 0});
-    const void* pad = call<void*>(exe::fn::menu::device, object<void>(exe::var::inputDevices), {2, 0});
+    const void* keyboard = call<void*>(exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {0, 0});
+    const void* pad = call<void*>(exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {2, 0});
     return (keyboard && callVirtual<bool>(keyboard, 11)) || (pad && callVirtual<bool>(pad, 11));
 }
 void takeRow(ListBox* w) {
@@ -138,11 +139,11 @@ struct Display { GAP(0, D); u8 isWide; GAP(E, 10); float aspect; };
 struct ScreenSize { GAP(0, C); s32 width, height; };
 void setFlatProjection(void* camera, float left, float right, float bottom, float top, float nearest, float farthest) {
     constexpr float kNormal = 1.33333337f, kWide = 1.77777779f;
-    const auto* display = object<Display>(::game::exe::var::application);
+    const auto* display = owners::application<hot::Ref<Display>>().get();
     const float aspect = display->isWide ? kWide : kNormal, across = aspect / kNormal, upright = aspect / display->aspect;
     alignas(16) float matrix[16];
     call(::game::exe::fn::render::setProjection, camera, {call(::game::exe::fn::matrix::orthoOffCenterLH, matrix, {left * across, right * across, bottom * upright, top * upright, nearest, farthest})});
-    const auto* screen = callVirtual<const ScreenSize*>(object<void>(::game::exe::var::mission::renderer), 12);
+    const auto* screen = callVirtual<const ScreenSize*>(owners::renderer<hot::Ref<void>>().get(), 12);
     const s32 size[2] = {screen->width, screen->height};
     callVia<u32>(k3_00B1F940, ::game::exe::fn::render::viewportSize, call<void*>(::game::exe::fn::render::viewport, camera), {size});
 }

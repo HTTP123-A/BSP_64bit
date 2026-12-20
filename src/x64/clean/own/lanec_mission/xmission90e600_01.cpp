@@ -392,7 +392,9 @@ void two_vector_element_destroy(Object_20* self) {
 // 92FFC0
 void function_92FFC0(Object_21* self) {
     const s32 value_8 = self->field_8;
+    if (u32(self->field_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
+    if (u32(value_4) > u32(self->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (value_4 != value_8) self->field_8 = exe::function_92F080(value_8, self->field_8, value_4);
 }
 
@@ -427,9 +429,14 @@ void ShipSystems_PickRandomFailure(ShipSystems* self) {
         value = 0;
     }
     else {
-        const s32 value2 = (singleton->field_3EC - s32(addressOf(child_3E8))) / 20;
+        const s32 value2 = s32(u32(singleton->field_3EC) - addressOf(child_3E8)) / 20;
         value = value2;
     }
+    const auto checkIndex = [](Object_27* settings, u32 index) {
+        const u32 first = settings->field_3E8.address;
+        if (!first || index >= u32(s32(u32(settings->field_3EC) - first) / 20))
+            call(::game::exe::fn::crt::invalidParameter, 0);
+    };
     s32 value3 = exe::RandomThreads_NextU32(1) % u32(value);
     s32 value4{};
     if (value3 <= 0) {
@@ -440,9 +447,8 @@ void ShipSystems_PickRandomFailure(ShipSystems* self) {
         for (;;) {
             value4 = (value4 + 1) % value;
             auto* singleton2 = exe::GameSettings_GetSingleton(0);
-            auto* child_3E82 = singleton2->field_3E8.get();
-            auto* child_3E83 = singleton2->field_3E8.get();
-            if (at<u8>(&child_3E83->items_0[value4], 16) != 0) {
+            checkIndex(singleton2, u32(value4));
+            if (at<u8>(singleton2->field_3E8, s32(u32(value4) * 20 + 16)) != 0) {
                 const s32 value5 = value3 - 1;
                 if (value3 == 1) break;
                 value3 = value5;
@@ -450,15 +456,19 @@ void ShipSystems_PickRandomFailure(ShipSystems* self) {
         }
     }
     auto* singleton3 = exe::GameSettings_GetSingleton(0);
-    auto* child_3E84 = singleton3->field_3E8.get();
-    auto* object = &singleton3->field_3E8->items_0[value4];
+    checkIndex(singleton3, u32(value4));
+    auto* object = as<Object_29>(advance(singleton3->field_3E8, s32(u32(value4) * 20)));
     if (object) {
-        const s32 value_8 = self->field_14.field_8;
-        auto* object2 = &self->field_14;
-        const s32 value_82 = object2->field_8;
-        const s32 value_4 = object2->field_4;
-        auto* string = &object->field_4;
+        auto* object2 = as<Object_25>(advance(self, 0x14));
+        const s32 value_8 = at<s32>(object2, 8);
+        if (u32(at<s32>(object2, 4)) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
+        const s32 value_82 = at<s32>(object2, 8);
+        if (u32(at<s32>(object2, 4)) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
+        const s32 value_4 = at<s32>(object2, 4);
+        if (u32(value_4) > u32(at<s32>(object2, 8))) call(::game::exe::fn::crt::invalidParameter, 0);
+        auto* string = as<String>(advance(object, 4));
         const s32 find = exe::named_row_find(value_4, value_82, string);
+        if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (find == value_8) {
             Object_26 local{};
             local.field_4.length = 0;

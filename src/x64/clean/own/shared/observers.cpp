@@ -1,4 +1,5 @@
 // observers.cpp - who wants to hear of whom. A link joins a watched object and a watcher; both keep a list of their links, and either may go first.
+#include "../shared/owners.h"
 #include "containers.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "memory.h"
@@ -30,7 +31,7 @@ Link* find(const Endpoint& watched, const Endpoint& watcher) {
 }
 template <End OWN> void detach(Endpoint* self) {
     const Guard guard(lockOfLinks());
-    if (auto* telling = global<Ref<Vector<Ref<Link>>>>(::game::exe::var::shared::telling).get())
+    if (auto* telling = owners::notifying<Ref<Vector<Ref<Link>>>>().get())
         for (Ref<Link>& link : *telling)
             if (link && (link.get()->*OWN).get() == self) link.address = 0;                                                                                     // the message does not reach it any more
     while (self->links.count > 0) {
@@ -54,14 +55,14 @@ bool isWatchedBy(const Endpoint* watched, const Endpoint* watcher) { return find
 // list is cut back. A watcher that goes away meanwhile is cleared from the list (detach), so it is skipped
 void tellAll(Endpoint* self, u32 what, u32 detail) {
     using Telling = Vector<Ref<Link>>;
-    const auto telling = [] { return global<Ref<Telling>>(::game::exe::var::shared::telling).get(); };
+
     const auto complain = [] { call(::game::exe::fn::crt::invalidParameter, 0); };
     const Guard guard(lockOfLinks());
-    const s32 start = telling()->size();
+    const s32 start = owners::notifying<Ref<Telling>>().get()->size();
     Ref<Ref<Link>> at = self->links.items;                                    // the exe walks the addresses: the end is worked out again after every step, the places are not looked up again
     for (;; at.address += 4) {
         if (at.address == self->links.items.address + static_cast<u32>(self->links.count) * 4) break;
-        Telling* list = telling();
+        Telling* list = owners::notifying<Ref<Telling>>().get();
         Ref<Link> link = *at.get();
         if (list->first && static_cast<u32>(list->size()) < static_cast<u32>(list->capacity())) {
             *list->last.get() = link;
@@ -72,12 +73,12 @@ void tellAll(Endpoint* self, u32 what, u32 detail) {
             call(::game::exe::fn::other::STL_inst_00695bc0, list, {spot, list, list->last, &link});
         }
     }
-    const s32 end = telling()->size();
+    const s32 end = owners::notifying<Ref<Telling>>().get()->size();
     for (s32 i = start; i != end; ++i) {
-        if (!telling()->first || static_cast<u32>(i) >= static_cast<u32>(telling()->size())) complain();
-        if (Link* link = (*telling())[i].get()) callVirtual(link->watcher.get(), 3, {self, what, detail});
+        if (!owners::notifying<Ref<Telling>>().get()->first || static_cast<u32>(i) >= static_cast<u32>(owners::notifying<Ref<Telling>>().get()->size())) complain();
+        if (Link* link = (*owners::notifying<Ref<Telling>>().get())[i].get()) callVirtual(link->watcher.get(), 3, {self, what, detail});
     }
-    call(::game::exe::fn::other::fn_695D00, telling(), {start, 0});
+    call(::game::exe::fn::other::fn_695D00, owners::notifying<Ref<Telling>>().get(), {start, 0});
 }
 }  // namespace
 

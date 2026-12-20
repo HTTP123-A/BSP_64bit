@@ -1,12 +1,13 @@
 // squadron_world.cpp - a squadron in the world: where its planes are put, how it loses them, orders that come by message, its way home.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <span>
 
 namespace game::planes {
 namespace {
-bool isGuestNow() { return theGame()->sessionMode == 2; }
-bool missionRuns() { return at<u8>(at<Ref<void>>(theGame(), 0x19CC).get(), 0x4AC) != 0; }
+bool isGuestNow() { return owners::game<Ref<ai::Game>>().get()->sessionMode == 2; }
+bool missionRuns() { return at<u8>(at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19CC).get(), 0x4AC) != 0; }
 std::span<const Ref<Plane>> planesOf(const Squadron* s) { return {s->planes.begin(), s->planes.end()}; }
 struct Order { Ref<void> kind; ai::Target target; };                         // an order and what it is about
 static_assert(sizeof(Order) == 0x1C);
@@ -46,7 +47,7 @@ void placePlanes(Squadron* s) {                                              // 
         putPlane(p, speed);
     }
 }
-bool isHost() { return theGame()->sessionMode == 1 && at<u8>(theGame(), 0x218C) == 0; }
+bool isHost() { return owners::game<Ref<ai::Game>>().get()->sessionMode == 1 && at<u8>(owners::game<Ref<ai::Game>>().get(), 0x218C) == 0; }
 void moveTo(Squadron* s, const Vec3* place) {
     if (isHost()) {
         u32 room[16];
@@ -146,14 +147,14 @@ void removePlane(Squadron* s, Plane* p, u32 hasReturned) {
 void onKilled(Squadron* s) {
     call(::game::exe::fn::planes::onKilledUnit, s);
     constexpr s32 kShotDown = 1, kKamikazeClass = 0x17;                      // ?
-    if (reasonOf(s) == kShotDown && missionRuns() && (!callVirtual<bool>(s->type.get(), 6, {kKamikazeClass}) || at<u8>(s, 0x36A) == 0)) call(::game::exe::fn::planes::warnOfLoss, global<Ref<void>>(::game::exe::var::missionEvents).get(), {s});
+    if (reasonOf(s) == kShotDown && missionRuns() && (!callVirtual<bool>(s->type.get(), 6, {kKamikazeClass}) || at<u8>(s, 0x36A) == 0)) call(::game::exe::fn::planes::warnOfLoss, owners::missionEvents<Ref<void>>().get(), {s});
     call(::game::exe::fn::planes::countLoss, s, {reasonOf(s), s->planes.count});
     for (s32 i = s->planes.count - 1; i >= 0; --i) kill(s->planes.items[i].get(), reasonOf(s));
 }
 void endControl(Squadron* s) {                                               // the player loses the squadron he flies
-    if (global<Ref<Squadron>>(::game::exe::var::playerObject).get() == s) {
+    if (owners::playerObject<Ref<Squadron>>().get() == s) {
         struct Hud { u32 table; s32 screen; u32 unknown08[5]; s32 page, wantedScreen; u32 unknown24[5]; s32 wantedPage; bool isChanging() const { return screen != wantedScreen || page != wantedPage; } };
-        Hud* hud = global<Ref<Hud>>(::game::exe::var::view).get();
+        Hud* hud = owners::view<Ref<Hud>>().get();
         const s32 screen = hud->wantedScreen;                                // ? screens of menus, which stay
         if (missionRuns() && screen != 0x2B && screen != 0x2C && screen != 0x2D && screen != 0x29) {
             constexpr s32 kLostScreen = 0x34;
@@ -173,8 +174,8 @@ void sendExit(Unit* u, u32 zone, bool toAll) {
 }
 void onPlaneLeftMap(Squadron* s, Plane* p, u32 zone) {                       // the last one ends the squadron; when the leader goes, the others follow
     constexpr s32 kNoExit = 9;                                               // ? kind of game
-    if (call<s32>(::game::exe::fn::session::gameMode, theGame()) == kNoExit) return;
-    if (!s->isLeaving) call(::game::exe::fn::events::reportBorder, global<Ref<void>>(::game::exe::var::missionEvents).get(), {p, 1});
+    if (call<s32>(::game::exe::fn::session::gameMode, owners::game<Ref<ai::Game>>().get()) == kNoExit) return;
+    if (!s->isLeaving) call(::game::exe::fn::events::reportBorder, owners::missionEvents<Ref<void>>().get(), {p, 1});
     if (isGuestNow()) return;
     if (s->planes.count <= 1) {
         {
@@ -190,7 +191,7 @@ void onPlaneLeftMap(Squadron* s, Plane* p, u32 zone) {                       // 
             Plane* other = s->planes.items[i].get();
             if (!other) continue;
             const Vec3 place = placeOf(other);
-            if (!call<bool>(::game::exe::fn::planes::isOutsideMap, theGame(), {&place})) continue;
+            if (!call<bool>(::game::exe::fn::planes::isOutsideMap, owners::game<Ref<ai::Game>>().get(), {&place})) continue;
             sendExit(other, zone, false);
             --rest;
         }
@@ -201,7 +202,7 @@ void onPlaneLeftMap(Squadron* s, Plane* p, u32 zone) {                       // 
         s->releaseMode = 0;
         sendExit(s, zone, true);
         Vec3 middle;
-        call(::game::exe::fn::planes::middleOfMap, theGame(), {&middle});
+        call(::game::exe::fn::planes::middleOfMap, owners::game<Ref<ai::Game>>().get(), {&middle});
         const Vec3 place = placeOf(p);
         const Vec3 outside{middle.x + (place.x - middle.x) * 1.1f, place.y, middle.z + (place.z - middle.z) * 1.1f};
         ai::Target target;
@@ -231,7 +232,7 @@ Order* findWayHome(const Squadron* s, Order* order) {                        // 
         }
     }
     const Vec3 place = placeOf(s);
-    const auto* zone = call<const u8*>(::game::exe::fn::planes::nearestExit, theGame(), {&place, s->side, 0, 0});
+    const auto* zone = call<const u8*>(::game::exe::fn::planes::nearestExit, owners::game<Ref<ai::Game>>().get(), {&place, s->side, 0, 0});
     if (!zone) return none();
     Vec3 middle = kNoVector;
     for (u32 corner = 0; corner < 4; ++corner) middle += at<Vec3>(zone, 0x10 + 12 * corner) * 0.25f;

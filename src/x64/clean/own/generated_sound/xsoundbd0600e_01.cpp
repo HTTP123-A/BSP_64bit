@@ -1,6 +1,7 @@
 // xsoundbd0600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsoundbd0600e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsoundbd0600e {
@@ -13,7 +14,9 @@ void PointerVector_Reserve(PointerVector* self, PointerVector* pointerVector) {
     if (value >= addressOf(pointerVector)) return;
     const s32 allocateSlots = exe::PointerVector_AllocateSlots(pointerVector);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     const s32 value2 = value_8 - value_42 >> 2;
     if (value2 != 0) {
         const s32 value3 = value2 * 4;
@@ -42,12 +45,21 @@ SingletonLifetime* SingletonLifetime_Construct(SingletonLifetime* self) {
 void SingletonLifetime_MoveObjectAfter(SingletonLifetime* self, Object_3* object, Object_3* object2) {
     Object_5& local2 = argumentObject<Object_5>(1);
     auto* child_4 = self->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), self->field_8.address);
     auto* child_0 = local2.field_0.get();
     for (;;) {
         auto* child_8 = self->field_8.get();
-        if (child_4 == child_8 || child_4->field_0.get() == child_0) break;
-        ++child_4;
+        checked::checkIteratorRange(self->field_4.address, addressOf(child_8));
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
+        if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(self) != 0);
+        checked::checkIterator(addressOf(child_4) < self->field_8.address);
+        if (child_4->field_0.get() == child_0) break;
+        checked::checkIterator(addressOf(child_4) < self->field_8.address);
+        child_4 = advance(child_4, 4);
     }
+    checked::checkIterator(addressOf(self) != 0);
+    checked::checkIterator(addressOf(child_4) < self->field_8.address);
     local2.field_0.address = child_4->field_0.address;
     auto* object3 = advance(child_4, 4);
     const s32 value = s32(self->field_8.address - addressOf(object3)) >> 2;
@@ -56,20 +68,33 @@ void SingletonLifetime_MoveObjectAfter(SingletonLifetime* self, Object_3* object
         exe::memmove_s(child_4, value2, object3, value2);
     }
     self->field_8.address = addressOf(advance(self->field_8.get(), -4));
+    checked::checkIteratorRange(self->field_4.address, self->field_8.address);
     auto* child_42 = self->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), self->field_8.address);
     auto* child_43 = local2.field_4.get();
     for (;;) {
         auto* child_82 = self->field_8.get();
-        if (child_42 == child_82 || child_42->field_0.get() == child_43) break;
-        ++child_42;
+        checked::checkIteratorRange(self->field_4.address, addressOf(child_82));
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
+        if (child_42 == child_82) break;
+        checked::checkIterator(addressOf(self) != 0);
+        checked::checkIterator(addressOf(child_42) < self->field_8.address);
+        if (child_42->field_0.get() == child_43) break;
+        checked::checkIterator(addressOf(child_42) < self->field_8.address);
+        child_42 = advance(child_42, 4);
     }
     auto* child_83 = self->field_8.get();
     local2.field_4.address = addressOf(child_83);
+    checked::checkIteratorRange(self->field_4.address, addressOf(child_83));
     Object_4 local{};
     local.field_4.address = addressOf(child_42);
+    checked::checkIterator(addressOf(self) != 0);
     auto* object4 = advance(child_42, 4);
+    checked::checkIteratorPoint(self, addressOf(object4));
+    checked::checkIterator(addressOf(self) == addressOf(self));
     if (object4 != local2.field_4.get()) {
         local.field_4.address = addressOf(child_42);
+        checked::checkIteratorPoint(self, addressOf(object4));
         exe::PointerVector_InsertOneChecked(self, &local, self, object4, &local2);
         return;
     }
@@ -77,6 +102,7 @@ void SingletonLifetime_MoveObjectAfter(SingletonLifetime* self, Object_3* object
     const u32 value3 = child_44 ? u32(s32(self->field_8.address - addressOf(child_44)) >> 2) : 0u;
     if (!child_44 || value3 >= u32(self->field_C - s32(addressOf(child_44)) >> 2)) {
         auto* child_84 = self->field_8.get();
+        checked::checkIteratorRange(addressOf(child_44), addressOf(child_84));
         exe::PointerVector_InsertOneChecked(self, &local, self, child_84, &local2);
         return;
     }

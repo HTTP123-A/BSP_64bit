@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "plane_unit_instance_destruct_types.h"
 
 namespace game::planes_plane_unit_instance_destruct {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 // values of our mod in the exe: the plane or ship it watches
 inline u32& g_modOn = global<u32>(game::exe::var::ultra::ultra_123010C);
 inline u32& g_modUnit = global<u32>(game::exe::var::ultra::ultra_1230108);

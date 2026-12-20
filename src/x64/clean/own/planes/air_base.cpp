@@ -1,4 +1,5 @@
 // air_base.cpp - stock and slots of a carrier or an airfield, and the squadrons that wait to leave the hangar.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -85,7 +86,7 @@ void registerPartyStock(void* properties) {                                  // 
         if (!stock || at<s32>(stock, 4) != kGroup || !at<Ref<void>>(stock, 0x0C)) continue;
         const u32 type = at<u32>(valueOf(at<Ref<void>>(stock, 0x0C).get(), ::game::exe::var::planes::nameType), 0x0C);
         callRegisters(::game::exe::fn::mission::needUnitClass, type, party);
-        call(::game::exe::fn::mission::addToStock, global<Ref<void>>(::game::exe::var::mission::unitStock).get(), {type});
+        call(::game::exe::fn::mission::addToStock, owners::unitStock<Ref<void>>().get(), {type});
     }
 }
 

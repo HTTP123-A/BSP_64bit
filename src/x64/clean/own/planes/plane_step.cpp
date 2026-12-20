@@ -1,4 +1,5 @@
 // plane_step.cpp - one step of the simulation for a plane, 25 times a second: the pilot's input, flight or rolling, what it runs into, what others must know.
+#include "../shared/owners.h"
 #include "air_base.h"
 
 namespace game::planes {
@@ -28,7 +29,7 @@ struct StepParts {                                                           // 
     bool isMissile() const { return p->unknown520 != 0; }                    // ? the base class moves it alone
     float classNumber(u32 offset) const { return at<float>(p->cls.get(), offset); }
 };
-s32 sessionMode() { return theGame()->sessionMode; }
+s32 sessionMode() { return owners::game<Ref<ai::Game>>().get()->sessionMode; }
 
 // ---- wrecks
 void sinkWreck(const StepParts& s) {                                         // in the water: the wreck brakes, parts that went down disappear
@@ -68,7 +69,7 @@ void checkGround(const StepParts& s) {
     if (place.y < -sizeOfModel(p)) { kill(p, 1); return; }                   // below the sea
     if (!p->isFlying() || !(s.height() < 30.0f)) return;
     const float flat[2] = {place.x, place.z};
-    const auto& lands = at<ai::UnitChain>(at<Ref<void>>(theGame(), 0x19CC).get(), 0x348);
+    const auto& lands = at<ai::UnitChain>(at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19CC).get(), 0x348);
     for (const ai::UnitNode* n = lands.last.get(); n; n = n->previous.get())
         if (place.y < callFloat(::game::exe::fn::planes::heightOfLand, n->unit.get(), {flat})) { s.cause() = kExplosion; return; }
 }
@@ -159,7 +160,7 @@ void releaseRounds(const StepParts& s, float seconds) {                      // 
     }
 }
 float turboBonus(const Plane* p) {
-    const void* modifiers = global<u8>(::game::exe::var::modifiersOn) ? global<Ref<void>>(::game::exe::var::modifiers).get() : nullptr;
+    const void* modifiers = global<u8>(::game::exe::var::modifiersOn) ? owners::modifiers<Ref<void>>().get() : nullptr;
     constexpr s32 kTurboRecharge = 9;                                        // ?
     return modifiers && at<u32>(modifiers, 0xF4) != 0 ? callFloat(::game::exe::fn::sea::modifierProduct, modifiers, {kTurboRecharge, p}) : 1.0f;
 }
@@ -215,7 +216,7 @@ void forgetLead(Plane* p) {                                                  // 
 void collide(const StepParts& s, float seconds) {
     Plane* p = s.p;
     if (sessionMode() > 1 || !p->inWorld || !call<bool>(::game::exe::fn::planes::isDown, p) || !(seconds > 0.0f) || s.isMissile()) return;
-    if (!p->dead && at<s32>(at<Ref<void>>(theGame(), 0x5FC).get(), 0x908) == p->side) return;            // ? the side that cannot lose planes
+    if (!p->dead && at<s32>(at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x5FC).get(), 0x908) == p->side) return;            // ? the side that cannot lose planes
     Vec3 velocity = p->flight.velocity;
     const s32 hit = call<s32>(::game::exe::fn::planes::sweep, p, {1, 0, &velocity, seconds});
     if (!call<bool>(::game::exe::fn::entity::isAliveAndVisible, p)) forgetLead(p);
@@ -225,7 +226,7 @@ void collide(const StepParts& s, float seconds) {
         const Vec3 place = placeOf(p);
         call(::game::exe::fn::message::sendToHost, p, {call<void*>(::game::exe::fn::planes::hitMessage, room, {hit, place.x, place.y, place.z, &velocity}), kOthers, 0});
     }
-    call(::game::exe::fn::planes::scoreHit, at<Ref<void>>(theGame(), 0x21A0).get(), {p, hit});
+    call(::game::exe::fn::planes::scoreHit, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x21A0).get(), {p, hit});
     if (hit == kLand) at<u8>(p, 0xC41) = 1;
 }
 void placePhysicsBody(const Plane* p) {

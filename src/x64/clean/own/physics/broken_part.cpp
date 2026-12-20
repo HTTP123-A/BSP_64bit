@@ -1,4 +1,5 @@
 // broken_part.cpp - a ship breaks in two: each half becomes a thing of its own, with a body in the physics and a place in the tree of the battle.
+#include "../shared/owners.h"
 #include "node.h"
 #include "physics_calls.h"
 
@@ -83,7 +84,7 @@ void enterTree(Thing& thing, const Box& box) {
 
 static void makeBrokenPart(Thing* thing, const Break* b) {
     const Unit& unit = *b->unit.get();
-    const Battle* battle = global<Ref<Battle>>(::game::exe::var::theGame).get();
+    const Battle* battle = owners::game<Ref<Battle>>().get();
     call(::game::exe::fn::physics::wakeThing, thing);
     thing->breakPlace = call<const Matrix*>(::game::exe::fn::physics::matrixToPart, b->part)->pose().toWorld(b->place);
     thing->turned = 0.0f;

@@ -1,11 +1,12 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "multi_chat_screen_add_message_types.h"
 
 namespace game::net_multi_chat_screen_add_message {
-inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(game::exe::var::theGame);
-inline Ref<WarningManager>& g_F8A0C4 = global<Ref<WarningManager>>(game::exe::var::missionEvents);
-inline Ref<Localization>& g_F8BC4C = global<Ref<Localization>>(game::exe::var::mission::translator);
+inline Ref<Object_5>& g_E188A8 = owners::game<Ref<Object_5>>();
+inline Ref<WarningManager>& g_F8A0C4 = owners::missionEvents<Ref<WarningManager>>();
+inline Ref<Localization>& g_F8BC4C = owners::translator<Ref<Localization>>();
 namespace exe {
 inline s32 Localization_ResolveKeyList(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A9FAD0, game::exe::fn::mission::translate, self, {a1, a2}); }
 inline s32 LuaObject_SetString(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67630, game::exe::fn::luaObject::setString, self, {a1, a2}); }

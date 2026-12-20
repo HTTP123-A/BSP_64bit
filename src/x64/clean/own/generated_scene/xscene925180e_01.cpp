@@ -85,13 +85,6 @@ WeakOwnerMutex* WeakOwnerMutex_Delete(WeakOwnerMutex* self, u32 arg1) {
     return self;
 }
 
-// 925470
-WeakOwner* WeakHandle_Delete(WeakOwner* self, u32 arg1) {
-    exe::RefCounted_DestroyBase(self);
-    if (arg1 & 1) exe::WeakHandlePool_ReturnSlot(game::exe::var::data::data_109CE94, self);
-    return self;
-}
-
 // 925660
 EntityRegistry* EntityRegistry_DeletePendingInitLock(EntityRegistry* self, u32 arg1) {
     self->field_0 = kTable_EntityRegistry;
@@ -192,7 +185,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneNode_FindByQualifiedName), "auto_scene", "SceneNode_FindByQualifiedName", GAME_MEMBER(SceneNode_FindByQualifiedName)},
     {EXE_ROW(fn::other::BSP_ThinkRecordPlacementCopy), "auto_scene", "ThinkRecordPlacementCopy", GAME_REGISTERS(ThinkRecordPlacementCopy)},
     {EXE_ROW(fn::scene::WeakOwnerMutex_Delete), "auto_scene", "WeakOwnerMutex_Delete", GAME_MEMBER(WeakOwnerMutex_Delete)},
-    {EXE_ROW(fn::scene::WeakHandle_Delete), "auto_scene", "WeakHandle_Delete", GAME_MEMBER(WeakHandle_Delete)},
     {EXE_ROW(fn::scene::EntityRegistry_DeletePendingInitLock), "auto_scene", "EntityRegistry_DeletePendingInitLock", GAME_MEMBER(EntityRegistry_DeletePendingInitLock)},
     {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_925740), "auto_scene", "CG_scalar_deleting_dtor_925740", GAME_MEMBER(CG_scalar_deleting_dtor_925740)},
     {EXE_ROW(fn::gun::cancelRemoval), "auto_scene", "MissionEntity_CancelPendingDestroy", GAME_MEMBER(MissionEntity_CancelPendingDestroy)},

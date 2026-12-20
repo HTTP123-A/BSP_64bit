@@ -80,5 +80,5 @@ struct Foliage {
     Ref<CountedObject> effect;
 };
 static_assert(offsetof(Foliage, bushes) == 0x54 && offsetof(Foliage, trees) == 0x64 && offsetof(Foliage, brightness) == 0x78 && offsetof(Foliage, effect) == 0xA4);
-inline Foliage& foliage() { return *x32::gp<Foliage>(x32::m32(::game::exe::var::hotScene::detailOptions)); }
+
 }  // namespace game

@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "water_law_types.h"
 
 namespace game::planes_water {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 inline float& g_liftHeight = global<float>(game::exe::var::data::data_F873E0);           // above the water, as part of the plane's height
 inline float& g_mostLift = global<float>(game::exe::var::data::data_F873E4);
 inline float& g_depthPower = global<float>(game::exe::var::data::data_F873E8);

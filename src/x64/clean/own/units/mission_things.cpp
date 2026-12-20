@@ -1,4 +1,5 @@
 // mission_things.cpp - things of a mission that are no units: smoke and fire at a place, marks that the script can ask for, its events; and small questions.
+#include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -73,7 +74,7 @@ void tickRepeated(Repeated* part, float seconds) {
     Counted<EffectClass> given{};                                         // the function of the game takes it over
     given.set(part->type.get());
     Counted<Effect> made{};
-    callRegisters(::game::exe::fn::effect::startAtMatrix, &made, theGame()->effectRoot, {given.address, &thing->world, 0, 0});
+    callRegisters(::game::exe::fn::effect::startAtMatrix, &made, owners::game<Ref<Game>>().get()->effectRoot, {given.address, &thing->world, 0, 0});
     part->effect.set(made.get());
     made.set(nullptr);
     if (part->effect) part->effect->isLeftAlone = 1;
@@ -90,11 +91,11 @@ Entity* makeMark(u32, const char* name, const Entity* parent, const Matrix* plac
     std::memset(static_cast<void*>(mark), 0, kMarkBytes);
     String given;                                                         // the function of the game frees it
     given.construct(text);
-    const u32 number = call(::game::exe::fn::units::numberForName, x32::m32(addressOf(theGame()) + 0x21D8), {given.length, given.characters}) & 0xFFFF;
+    const u32 number = call(::game::exe::fn::units::numberForName, x32::m32(addressOf(owners::game<Ref<Game>>().get()) + 0x21D8), {given.length, given.characters}) & 0xFFFF;
     call(::game::exe::fn::units::constructEntity, mark, {0, number});
     setTables(mark, calls::kMarkTables);
     mark->exactKind = kMark;
-    callVirtual(mark, kAttach, {parent, theGame()->world, place});
+    callVirtual(mark, kAttach, {parent, owners::game<Ref<Game>>().get()->world, place});
     mark->name.assign(text);
     return mark;
 }
@@ -112,7 +113,7 @@ AT(Event, isOver, 0xC); AT(Event, thing, 0x24); AT(Event, depth, 0x28);
 void fire(Event* event) {
     event->isOver = 1;
     if (event->function.isEmpty()) return;
-    call(::game::exe::fn::menu::callLua, x32::m32(addressOf(theGame()) + 0x1A08), {0, &event->function, 0, 0, -1});
+    call(::game::exe::fn::menu::callLua, x32::m32(addressOf(owners::game<Ref<Game>>().get()) + 0x1A08), {0, &event->function, 0, 0, -1});
 }
 bool isWithoutOwner(const Event* event) { return !event->isOver && event->thing && !call<Entity*>(::game::exe::fn::entity::ancestor, event->thing, {1}); }
 bool isGone(const Event* event) { return !event->isOver && (!event->thing || event->thing->removed); }
@@ -157,11 +158,11 @@ u32 colourFor(s32 side, s32 otherSide, s32 which) {
 void afterEndScene(s32 choice) {                                          // of the player, when the mission is over
     enum : s32 { kAgain = 1, kAgainFromStart = 3 };                       // ?
     constexpr u32 kLoadMission = 11;                                      // ? state of the game
-    call(::game::exe::fn::units::endScene, theGame(), {0});
+    call(::game::exe::fn::units::endScene, owners::game<Ref<Game>>().get(), {0});
     if (choice != kAgain && choice != kAgainFromStart) return;
     if (choice == kAgainFromStart) call(::game::exe::fn::mission::clearCheckpoint, call(::game::exe::fn::mission::checkpoints, 0));
-    call(::game::exe::fn::menu::requestState, theGame(), {kLoadMission});
-    call(::game::exe::fn::mission::closePauseMenu, x32::m32(global<u32>(::game::exe::var::view) + 0xD8));
+    call(::game::exe::fn::menu::requestState, owners::game<Ref<Game>>().get(), {kLoadMission});
+    call(::game::exe::fn::mission::closePauseMenu, x32::m32(owners::view<u32>() + 0xD8));
 }
 }  // namespace
 

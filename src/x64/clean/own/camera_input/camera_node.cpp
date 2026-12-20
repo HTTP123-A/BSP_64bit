@@ -1,4 +1,5 @@
 // camera_node.cpp - what the scene's camera sees: projection, view, axes of the picture; aiming it and its settings.
+#include "../shared/owners.h"
 #include "camera_node.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -30,13 +31,15 @@ const Matrix& CameraNode::inverseMatrix() {
     return inverseViewProjection;
 }
 void CameraNode::computeAxes() {
-    if (!hasToCompute(kAxes)) return;
+    if (kept & kAxes) return;
     const Vec3 front = world().front.v;
-    up = unit(cross(cross(front, kUpwards), front));
-    right = unit(cross(front, up));
-    if (length(up) >= 0.5f) return;
-    up = kUpwards;                                                        // it looks straight up or down
-    right = {1.0f, 0.0f, 0.0f};
+    up = normalizedAsExe(cross(cross(front, kUpwards), front));
+    right = normalizedAsExe(cross(front, up));
+    if (lengthAsExe(up) < 0.5f) {
+        up = kUpwards;                                                    // it looks straight up or down
+        right = {1.0f, 0.0f, 0.0f};
+    }
+    kept |= kAxes;
 }
 void CameraNode::rememberWay() {
     const Matrix& m = world();
@@ -94,7 +97,7 @@ void rememberWay(CameraNode* camera) { camera->rememberWay(); }
 void* viewportOf(const CameraNode* camera) { return camera->viewport.get(); }
 void setViewport(CameraNode* camera, CountedObject* viewport) { camera->viewport.set(viewport); }
 void setRenderMode(CameraNode* camera, s32 mode) { camera->renderMode = mode; camera->renderMask = 1u << (mode & 31); }
-void setClearFlags(CameraNode* camera, u32 flags) { camera->clearFlags = flags; }
+u32 setClearFlags(CameraNode* camera, u32 flags) { camera->clearFlags = flags; return flags; }
 void setClearDepth(CameraNode* camera, float depth) { camera->clearDepth = depth; }
 void setClearColour(CameraNode* camera, u32 colour) { camera->clearColour = colour; }
 u32* clearColourOf(const CameraNode* camera, u32* to) { *to = camera->clearColour; return to; }
@@ -103,7 +106,7 @@ void* depthScaleOf(const CameraNode* camera) { return camera->depthScale.get(); 
 void setDepthScale(CameraNode* camera, u32 scale) { camera->depthScale.address = scale; }
 void clearPicture(CameraNode* camera) {
     constexpr int kClear = 2;
-    callVirtual(global<Ref<void>>(::game::exe::var::mission::renderer).get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});
+    callVirtual(owners::renderer<Ref<void>>().get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});
 }
 
 x32::Rep rows[] = {

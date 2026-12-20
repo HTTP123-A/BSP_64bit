@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "gui_scroller_update_types.h"
 
 namespace game::menu_gui_scroller_update {
-inline Ref<InputBackend>& g_F8BBF4 = global<Ref<InputBackend>>(game::exe::var::inputDevices);
+inline Ref<InputBackend>& g_F8BBF4 = owners::inputDevices<Ref<InputBackend>>();
 namespace exe {
 inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }
 inline Object_6* InputBackend_GetDeviceByClassAndIndex_Provisional(Word self, Word a1, Word a2) { return callVia<Object_6*>(k3_004BA6D0, game::exe::fn::menu::device, self, {a1, a2}); }

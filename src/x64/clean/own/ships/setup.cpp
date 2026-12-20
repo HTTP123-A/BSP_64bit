@@ -1,4 +1,5 @@
 // setup.cpp - a unit with health enters the scene: its parts, its model, the number on the hull, what the scene file says about it.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -74,9 +75,9 @@ void initModel(Ship* unit) {
     void* const node = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const Ref<const u8>*>(reinterpret_cast<const u8*>(unit->wholeBody.get()) + 0x160)->get() + 0xC)->get();
     setRef(unit->modelNode, node);
     vcall<void, exe::slot::node::setPlace2>(node, &unit->place());
-    thiscall<void, ::game::exe::fn::ship::initModel>(node, reinterpret_cast<const u32*>(theGame())[0x19EC / 4]);
+    thiscall<void, ::game::exe::fn::ship::initModel>(node, reinterpret_cast<const u32*>(owners::game<Ref<Game>>().get())[0x19EC / 4]);
     thiscall<void, ::game::exe::fn::unit::bindLuaClass>(unit, unit->shipClass->createMessage, vcall<const void*, exe::slot::unit::scriptClass>(unit));                // the class in the scripts
-    valueAt<u32>(unit, kDecals) = thiscall<u32, ::game::exe::fn::decalList::registerOwner>(global<Ref<void>>(::game::exe::var::ship::initModel).get());
+    valueAt<u32>(unit, kDecals) = thiscall<u32, ::game::exe::fn::decalList::registerOwner>(owners::decals<Ref<void>>().get());
     if (const SceneValues* const scene = sceneOf(unit)) {
         if (scene->find("MinLevel")) unit->sceneValues.address = thiscall<u32, ::game::exe::fn::scenePropertyBag::clone>(scene);
         if (const SceneValue* const value = scene->find("XOceanReflect")) value->flag ? thiscall<void, ::game::exe::fn::node::setFlags>(node, kReflects) : thiscall<void, ::game::exe::fn::node::clearFlags>(node, kReflects);

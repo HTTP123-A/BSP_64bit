@@ -15,7 +15,6 @@ void releaseStorage(Body* body) {                                         // wha
     dropManifolds(body);
     if (!body->is(kFixed)) body->world->motions.giveBack(body->motion.get());
     release(body->manifolds.items.get());
-    body->manifolds = {};
 }
 void startMotion(Body* body, const BodyDescription& d) {                  // as C43CA0: the three unused bytes and the list links stay
     Motion& m = *body->motion.get();

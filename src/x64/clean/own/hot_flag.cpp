@@ -1,5 +1,6 @@
 // hot_flag.cpp - the cloth of the three waving flags: a grid of points held together by springs, blown by the wind, fixed to the pole at column 0.
 // One call moves a flag by the time of a frame in steps of at most 1/40 s, each step with the speeds of its middle.
+#include "shared/owners.h"
 #include "hot.h"
 #include "exe/addresses.h"
 
@@ -90,7 +91,7 @@ void move(const Flag& flag, Vec3* newPlace, Vec3* newSpeed, const Vec3* pace, fl
 void wave(Cpu& c) {
     Flag& flag = *self<Flag>(c);
     const float time = argument<float>(c, 0) > kLongestFrame ? kLongestFrame : argument<float>(c, 0);
-    flag.frame = global<u32>(::game::exe::var::hotFlag::flagFrame) = x32::m32(global<u32>(::game::exe::var::theGame) + 0x648);
+    flag.frame = global<u32>(::game::exe::var::hotFlag::flagFrame) = x32::m32(owners::game<u32>() + 0x648);
 
     const float flutter = callFloat(c, ::game::exe::fn::random::between, {bitsOf(-0.01f), bitsOf(0.01f)});
     const __m128 wind = _mm_setr_ps(flutter, std::sin(flag.windAngle), -std::cos(flag.windAngle), 0.0f);

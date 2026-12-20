@@ -5,6 +5,7 @@
 // centre) left in the pick screen at +4Ch this frame; nothing is picked anew here.
 // Same environment style as weapon_groups.h (template <class E>: game memory in the game, a recording fake world in the offline test).
 #pragma once
+#include "../../shared/owners.h"
 #include "weapon_groups.h"
 
 namespace target_pick {
@@ -18,7 +19,7 @@ namespace calls {
 namespace fn = game::exe::fn;
 namespace var = game::exe::var;
 constexpr u32 directorAllows = fn::unit::directorAllows, orderGiven = fn::unit::orderGiven;
-constexpr u32 view = var::view, player = var::playerObject, game = var::theGame;
+constexpr u32 view = owners::viewPlace(), player = owners::playerObjectPlace(), game = owners::gamePlace();
 constexpr u32 attackOrder = var::orders, attackMoveOrder = var::attackMoveOrder, attackMoveName = game::exe::var::strings::attackMove;
 constexpr u32 nowhere = var::nowhere;
 }  // namespace calls

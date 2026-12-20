@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "plane_handle_state_message_kinds_types.h"
 
 namespace game::planes_plane_handle_state_message_kinds {
-inline Ref<Session>& g_session = global<Ref<Session>>(game::exe::var::theGame);
+inline Ref<Session>& g_session = owners::game<Ref<Session>>();
 namespace exe {
 inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline u32 Node_GetInverseWorldMatrix(Word self) { return callVia<u32>(k3_00B6E0D0, game::exe::fn::physics::matrixToPart, self); }

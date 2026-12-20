@@ -1,5 +1,6 @@
 // script_value.h - a value of the mission scripts (Lua), and the pairs of a table.
 #pragma once
+#include "../shared/owners.h"
 #include "mission_game.h"
 #include <deque>
 
@@ -105,7 +106,7 @@ static_assert(sizeof(ScriptValue) == 0x14);
 // all global names of the mission scripts
 class ScriptGlobals : public ScriptValue {
 public:
-    ScriptGlobals() : ScriptGlobals(reinterpret_cast<u8*>(&theGame()) + kScriptsOfGame) {}
+    ScriptGlobals() : ScriptGlobals(reinterpret_cast<u8*>(&(*owners::game<Ref<Game>>().get())) + kScriptsOfGame) {}
     explicit ScriptGlobals(void* scripts) { call(exe::fn::lua::globals, scripts, {this}); }                                        // of another state
 private:
     enum { kScriptsOfGame = 0x1A0C };

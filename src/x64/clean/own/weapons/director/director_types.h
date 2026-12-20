@@ -1,5 +1,6 @@
 // director_types.h - the orders of a ship, plane or fort ("weapon director" in the game's files): a queue of up to ten, and one that goes before the queue.
 #pragma once
+#include "../../shared/owners.h"
 #include "director_calls.h"
 #include "../../shared/limits.h"
 #include "../object_kinds.h"
@@ -163,10 +164,10 @@ inline bool mayBeRemoved(Director* d, const OrderObject* order, int slot) { retu
 
 // ---- the game around
 struct PartyUnit { u32 unknown00; Ref<PartyUnit> next; Ref<Entity> unit; };
-inline s32 gameField(u32 offset) { return global<s32>(global<u32>(exe::var::theGame) + offset); }
+inline s32 gameField(u32 offset) { return global<s32>(owners::game<u32>() + offset); }
 inline bool isGuest() { return gameField(0x1FE4) == 2; }                  // in a game of several players the host decides, a guest only hears of it
 inline bool missionRuns() { return gameField(0x5D4) >= 12; }              // ?
-inline bool sessionDecides() { return call<bool>(exe::fn::session::decides, global<u32>(exe::var::theGame) + 0x1EF0); }
+inline bool sessionDecides() { return call<bool>(exe::fn::session::decides, owners::game<u32>() + 0x1EF0); }
 
 // ---- messages to the unit's director, on this computer and on the others
 struct Message {

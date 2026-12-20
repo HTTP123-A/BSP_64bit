@@ -1,4 +1,5 @@
 // game_flow.cpp - the states of the game around a mission: start, pause, end, and what follows from them for sound, picture and input.
+#include "../shared/owners.h"
 #include "mission_game.h"
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -76,17 +77,16 @@ struct Flow {
 };
 AT(Flow, next, 0x5D8); AT(Flow, lobby, 0x5FC); AT(Flow, mode, 0x614); AT(Flow, isModeForced, 0x61C); AT(Flow, isPaused, 0x634); AT(Flow, participants, 0x1030); AT(Flow, unitLists, 0x1964); AT(Flow, world, 0x19CC);
 AT(Flow, camera, 0x19FC); AT(Flow, viewKind, 0x1A04); AT(Flow, hasOthers, 0x1EE3); AT(Flow, session, 0x1EF0); AT(Flow, mayPauseOnline, 0x218C); AT(Flow, unknown21F0, 0x21F0); AT(Flow, result, 0x7188);
-Flow& flow() { return *reinterpret_cast<Flow*>(&theGame()); }
+Flow& flow() { return *reinterpret_cast<Flow*>(&(*owners::game<Ref<Game>>().get())); }
 
-void* object(u32 pointer) { return game::global<Ref<void>>(pointer).get(); }
 template <class T> T& field(void* of, u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(of) + at); }
-bool hasHud() { return game::global<u32>(exe::var::view) != 0; }
-void* hudPart(u32 at) { return field<Ref<void>>(&hud(), at).get(); }
+bool hasHud() { return owners::view<u32>() != 0; }
+void* hudPart(u32 at) { return field<Ref<void>>(&(*owners::view<Ref<Hud>>().get()), at).get(); }
 enum HudPart : u32 { kTutorial = 0xA8, kPauseMenu = 0xD8, kMap = 0xE8 };                                                         // ? the last one
 void* input() { return call<void*>(exe::fn::input::get, 0); }
-void pauseDialogs(bool paused) { call(exe::fn::mission::pauseDialogs, object(exe::var::mission::dialogs), {paused}); }
+void pauseDialogs(bool paused) { call(exe::fn::mission::pauseDialogs, owners::dialogs<hot::Ref<void>>().get(), {paused}); }
 void pauseSounds(const char* kind, bool paused) {
-    void* sounds = object(exe::var::mission::sounds);
+    void* sounds = owners::sounds<hot::Ref<void>>().get();
     const OwnedString name(kind);
     call(exe::fn::mission::pauseSoundClass, sounds, {call(exe::fn::mission::findSoundClass, sounds, {&name}), paused});
 }
@@ -167,7 +167,7 @@ void Flow::enterMission() {
     unknown1EE1 = unknown1EE2 = unknown1EE4 = unknown1EE5 = 0;
     hasOthers = !isAlone();
     if (isAlone() && game().hasLocalPlayer()) field<u16>(game().players[game().localPlayer].get(), 0x10) = 1;
-    call(exe::fn::mission::setLoudness, object(exe::var::mission::sounds), {game::global<float>(exe::var::mission::loudness)});
+    call(exe::fn::mission::setLoudness, owners::sounds<hot::Ref<void>>().get(), {game::global<float>(exe::var::mission::loudness)});
     state = kInMission;
     call(exe::fn::mission::showMissionHud, this, {0});
     if (!isAlone()) {
@@ -186,8 +186,8 @@ void Flow::endMission() {
         callVirtual(world.get(), kStepSlot, {0.0f});
     }
     call(exe::fn::mission::listLocalUnits, this);
-    call(exe::fn::mission::playFilm, object(exe::var::moviePlayer), {&result->film, 0, result->volume, 0});
-    call(exe::fn::mission::whenFilmEnds, object(exe::var::moviePlayer), {exe::fn::mission::filmEnded});
+    call(exe::fn::mission::playFilm, owners::moviePlayer<hot::Ref<void>>().get(), {&result->film, 0, result->volume, 0});
+    call(exe::fn::mission::whenFilmEnds, owners::moviePlayer<hot::Ref<void>>().get(), {exe::fn::mission::filmEnded});
     if (result->endsMission) {
         next.add(kAfterMission);
         stateIsForced = 1;
@@ -223,14 +223,14 @@ void setMission(Flow* game, const String* name) { game->game().mission.assign(na
 void forgetLocalUnits(Flow* game) { for (auto& list : game->unitLists) call(exe::fn::mission::clearUnitLinks, &list); }
 void controlUnit(Unit* unit) {                                            // what the local player steers; it is also where he hears from
     constexpr int kSoundSlot = 6;
-    game::global<Ref<Unit>>(exe::var::playerObject).address = addressOf(unit);
+    owners::playerObjectPlace<Ref<Unit>>().address = addressOf(unit);
     const Unit* ears = !unit ? nullptr : unit->isA(kScoredUnit) ? unit : unit->isA(kSquadron) ? reinterpret_cast<Squadron*>(unit)->planes[0].get() : nullptr;
     const u32 place = ears && (ears->isA(kKind0F) || ears->isA(kSquadron)) ? callVirtual(ears, kSoundSlot) : 0;
-    game::global<u32>(exe::var::shipUnit::controlledUnit) = place;
-    call(exe::fn::mission::setListener, object(exe::var::ship::updateSubmarine), {place});
+    owners::controlledUnitPlace<u32>() = place;
+    call(exe::fn::mission::setListener, owners::renderService<hot::Ref<void>>().get(), {place});
 }
 void* createUnit(Flow* game, u32 a, u32 b, u32 c, float d) {
-    void* unit = call<void*>(exe::fn::mission::createUnit, object(exe::var::mission::unitStock), {a, b, c, d});
+    void* unit = call<void*>(exe::fn::mission::createUnit, owners::unitStock<hot::Ref<void>>().get(), {a, b, c, d});
     if (!game->isAlone()) call(exe::fn::mission::shareUnits, game, {0});
     return unit;
 }

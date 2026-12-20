@@ -318,6 +318,7 @@ for _t, _src, _w in (("('gatedata', REV + ':tools/faultsim/gate')", _g, 'gate.py
 _U01 = [('src/game/effects/effect/cpp/effect_objects.h', 'if (T* const object = slot) { release(object); slot = nullptr; }', 'releaseField((*self)[--self->count]);'),
         ('src/x64/clean/own/weapons/director/director_queue.cpp', 'return !(distance2 > 1.0f);', 'flatDistance2(p, q) + (p.y - q.y) * (p.y - q.y) <= 1.0f'),
         ('src/x64/clean/own/mission/powerups.cpp', 'const s32 now = target;', 'selected && theGame().hasLocalPlayer() && selected->side'),
+        ('src/x64/clean/own/mission/powerups.cpp', 'const s32 now = target;', 'selected && (*owners::game<Ref<Game>>().get()).hasLocalPlayer() && selected->side'),
         ('src/x64/clean/own/ai/group.cpp', 'callVirtual<u8>(other->command.get(), 5, {group})', 'acceptsMerge(other->command.get(), group)'),
         ('src/x64/clean/own/menu/widgets/shapes.cpp', 'if (w->points.capacity < 0) reservePoints(w->points, 0);', 'void curveClear(Curve* w) { w->points.count = 0;'),
         ('src/x64/clean/own/render/batches.cpp', 'if (self->entries.capacity < 0) self->entries.reserve(kFirstRoom);', 'self->entries.destroy();'),
@@ -352,7 +353,8 @@ _M01 = [   # file, text that must be there, old text (the plant)
     ('script/camera.cpp', '    Unit* const ship = call.object(1);\n    Unit* const target = unitOrNone(call, 2);\n    goToDeck(movieCamera(), name, ship, target);', 'goToDeck(movieCamera(), Text(call, 0), call.object(1), unitOrNone(call, 2));'),
     ('script/orders.cpp', 'for (int32_t i = 0; i < 3; ++i) (void)unit->matrix();', None),
     ('script/setup.cpp', 'BSP_LuaObject_ResolveDotPath>(&globals, &nation, &path, &found);', 'lua_cpp::getByName(&globals, &classes, "VehicleClass");'),
-    ('script/setup.cpp', '    const int32_t local = theGame()->localPlayer;\n    pushPowerupNames(call.has(0) ? call.integer(0) : local, &call.frame);', 'pushPowerupNames(call.integer(0, theGame()->localPlayer), &call.frame);'),
+    ('script/setup.cpp', '    const int32_t local = owners::game<Ref<Game>>().get()->localPlayer;\n    pushPowerupNames(call.has(0) ? call.integer(0) : local, &call.frame);', 'pushPowerupNames(call.integer(0, theGame()->localPlayer), &call.frame);'),
+    ('script/setup.cpp', '    const int32_t local = owners::game<Ref<Game>>().get()->localPlayer;\n    pushPowerupNames(call.has(0) ? call.integer(0) : local, &call.frame);', 'pushPowerupNames(call.integer(0, owners::game<Ref<Game>>().get()->localPlayer), &call.frame);'),
     ('mission/languages.cpp', '    if (Language* const to = list->place(list->count)) game::Element<Language>::copy(*to, *language);\n    ++list->count;', 'void appendLanguage(Languages* list, const Language* language) { list->append(*language); }'),
     ('mission/languages.h', '        to.construct();\n        if (&to == &from) return;\n        to.resize(from.length, true);', 'to.textFile.construct(from.textFile.view());'),
 ]
@@ -379,11 +381,17 @@ _rc42 = [l.split('\t') for l in open(os.path.join(_here, '..', 'judge', 'o4fs.tx
 assert _rc42 and all(p_ in _rc42[0][2].split() for p_ in _rc[0][2].split()) and 'patch_callmatch.py' in _rc42[0][2], 'o4fs.txt: o4fs42 must carry o4fs40 and patch_callmatch'
 _rc43 = [l.split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs43\t')]
 assert len(_rc43) == 1 and set(_rc42[0][2].split()) | {'patch_twin.py', 'patch_caseshow.py', 'patch_onetext.py'} <= set(_rc43[0]), 'o4fs.txt: o4fs43 must carry o4fs42, the twin judge and patch_onetext'
+_rc44 = [l.split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs44\t')]
+assert len(_rc44) == 1 and _rc44[0] == _rc43[0] + ['patch_twinshared.py'], 'o4fs.txt: o4fs44 must be o4fs43 + patch_twinshared.py'
+# 20.12 B10.101: rows of a shared pool's twin keep the init_fields.tsv words of their own `this` (BA3A60, BA43B0). Plant on big: the o4fs43 judge of the same tree says diff for both.
+assert '!(g_twin->mode & 4)' in open(os.path.join(_here, '..', 'judge', 'eps', 'patch_twinshared.py'), encoding='utf-8').read(), 'patch_twinshared.py lost its rule'
+_cp = open(os.path.join(_here, '..', '..', '..', 'src', 'x64', 'clean', 'own', 'effects', 'curve_pool_twin.cpp'), encoding='utf-8').read()
+assert 'native64::kTwinImport | native64::kTwinExport | native64::kTwinShared' in _cp, 'curve_pool_twin.cpp: the rows of a shared pool must say kTwinShared'
 assert 'if ((u64)b + i >= image_end_) return false;' in open(os.path.join(_here, '..', 'judge', 'eps', 'patch_onetext.py'), encoding='utf-8').read(), 'patch_onetext.py lost its rule'
 _cm = open(os.path.join(_here, '..', 'judge', 'eps', 'patch_callmatch.py'), encoding='utf-8').read()
 for _t in ('ORA_CALLMATCH', '0xFEFEFEFEu && callmatch_()'):
     assert _t in _cm, 'patch_callmatch.py lost its rule: ' + _t
-assert 'O=${O4FS:-$JD/o4fs43}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs43'
+assert 'O=${O4FS:-$JD/o4fs44}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs44'
 # zerocase1219 ZEROCASE2: constructor starts (judge/starts/exe_call.h + setup_zero_ctor.cpp: 'this' built by the exe's own operator new + class constructor). Plant = the judge
 # of the same tree without the file: the 6 rows are nocase again (out/zc2a vs zc2c on big).
 _zc = open(os.path.join(_sd, 'setup_zero_ctor.cpp'), encoding='utf-8').read()
@@ -525,3 +533,74 @@ assert 'for (const auto& one : all) f(one.first, *one.second);' in _hh and 'for 
 _ck = open(os.path.join(_own, 'native64', 'marshal.h'), encoding='utf-8').read()
 assert 'static_cast<std::uint64_t>(count) * each' in _ck and 'check.block(' in open(os.path.join(_root, 'tools', 'native64', 'marshal_gen.py'), encoding='utf-8').read(), 'marshal: the size of a list is worked out in 64 bits (Check::block), and the generator uses it'
 print('test_rules S3b ok: Owners::each without the lock, Check::block in 64 bits, CloudPuffs sorted with the game qsort, exe larger-of-two order, twin + through rows registered, BC4660 readable, done list, type table rows')
+# S4 20.12 (Step 2a, pool 1 of the fixed pools: the curves' pool F8D344): the book lies in the effects owner (effects/curve_pool.cpp, native, in the done list); nothing of the rest of the program
+# names the exe's pool object any more except retire() and the twin judge (through kCurvePoolShell); every retired range has a plant result (tools/checks/retired_ranges.tsv)
+_cu = open(os.path.join(_own, 'effects', 'curves.cpp'), encoding='utf-8').read()
+assert 'CurvePool& pool() { return effectsOwner().curves; }' in _cu and 'global<Pool128x16>' not in _cu and _cu.count('exe::var::effects::curvePool') == 1, 'curves.cpp: the curves are taken from and given to the effects owner; the exe\'s pool object at F8D344 is named once (curvePoolShell()) and never read'
+assert 'retire(curvePoolShell(), sizeof(Pool128x16), "effects::curvePool")' in _cu and '{0xCD78B0, "particle_curves", "startCurvePool"' in _cu and '{0xB00090, "particle_curves", "giveCurve"' in _cu and '{0xB004A0, "particle_curves", "takeCurve"' in _cu, 'curves.cpp: the pool range is retired, and its four exe functions are rows (CE0BE0 is dead: CD78B0 no longer registers it)'
+_cpp = open(os.path.join(_own, 'effects', 'curve_pool.cpp'), encoding='utf-8').read()
+assert 'slab.life[index] = nextFree(slab.life[index]);' in _cpp and 'return refuse("this place is free already")' in _cpp and 'nextLife(life)' in _cpp, 'curve_pool.cpp: a generation per place: a place that is given back moves its life on, and is refused when given twice'
+assert 'registerRows()' in open(os.path.join(_own, 'effects', 'curve_pool_twin.cpp'), encoding='utf-8').read() and 'x32::cur()' in open(os.path.join(_own, 'effects', 'curve_pool_twin.cpp'), encoding='utf-8').read(), 'curve_pool_twin.cpp: the rows of the pool are twin rows, and the export keeps the registers of the row'
+_dn = open(os.path.join(_root, 'tools', 'checks', 'native64_done.tsv'), encoding='utf-8').read()
+assert all('\n' + f + '\t' in _dn for f in ('effects/curve_pool.cpp', 'effects/curve_pool.h')), 'native64_done.tsv lost a file of the curves\' pool'
+_ini = open(os.path.join(_root, 'config', 'game', 'replace.ini'), encoding='utf-8').read()
+assert '00CE0BE0:lanef_plain' not in _ini and '00CE0BE0:lanec_effects' not in _ini and '00CD78B0=1' in _ini, 'replace.ini: CE0BE0 has no text left; CD78B0 is the readable row'
+_rw = open(os.path.join(_own, 'shared', 'retired_watch.cpp'), encoding='utf-8').read()
+assert 'PAGE_NOACCESS' in _rw and 'PROT_NONE' in _rw and 'bool retiredStopNow(' in _rw and 'TerminateProcess(GetCurrentProcess(), kStopCode)' in _rw and '_exit(kStopCode)' in _rw, 'retired_watch.cpp: stop mode (no access to the pages of a retired range, exit 86 naming the function) on Windows and Linux'
+_rt = [l.rstrip('\n').split('\t') for l in open(os.path.join(_root, 'tools', 'checks', 'retired_ranges.tsv'), encoding='utf-8') if l.strip() and l[0] != '#']
+_un = open(os.path.join(_root, 'tools', 'checks', 'native64_unit.py'), encoding='utf-8').read()
+assert _rt and all(len(r) == 7 and all(x.strip() for x in r) for r in _rt), 'retired_ranges.tsv: every line has all seven fields, the two plant results among them'
+assert all(r[6] in _un for r in _rt), 'retired_ranges.tsv: plant 2 names a plant of native64_unit.py'
+_pl = open(os.path.join(_root, 'tools', 'build', 'player.py'), encoding='utf-8').read()
+assert "REPO + '/tools/checks/retired_ranges.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)" in _pl and "if r.returncode: sys.exit('retired_ranges.py failed:" in _pl, 'player.py lost the retired_ranges fatal check'
+print('test_rules S4 ok: curves from the effects owner, a generation per place, the range retired once, stop mode, twin rows, retired_ranges.tsv with its plants, player.py runs it')
+
+# S4 pool 2. Both bridges use the same book and different owners.
+_weak = open(os.path.join(_own, 'shared', 'weak_owner.cpp'), encoding='utf-8').read()
+_weak_pool = open(os.path.join(_own, 'shared', 'weak_pool.h'), encoding='utf-8').read()
+_pool_twin = open(os.path.join(_own, 'effects', 'curve_pool_twin.cpp'), encoding='utf-8').read()
+assert 'WeakPool : game::PlacePool' in _weak_pool and 'CurvePool : game::PlacePool' in open(os.path.join(_own, 'effects', 'curve_pool.h'), encoding='utf-8').read()
+assert all('shared/' + f + '\t' in _dn for f in ('weak_pool.h', 'place_pool.h'))
+assert _weak.count('data_109CE94') == 1 and 'retire(weakPoolShell(), sizeof(GuestPool), "shared::weakHandlePool")' in _weak
+assert all('WeakHandleOwner::get().pool.' + op in _weak for op in ('take()', 'give(slot)'))
+assert 'Slot* slot = takeWeakSlot();' in _weak and 'if (flags & 1) giveWeakSlot(slot);' in _weak
+assert 'startWeakPool() { WeakHandleOwner::get(); return 0; }' in _weak and '00CE1040' not in _ini
+assert all('{0x' + v in _weak and '{0x' + v in _pool_twin for v in ('924D20','924D30','925470','925490','925540'))
+assert 'PoolTwin<WeakSlots>::registerRows(weakRows)' in _pool_twin
+assert any(r[0] == '109CE94' and r[4].split() == '924D20 924D30 925470 925490 CD8A60 CE1040=dead'.split() and r[5:] == ['takeWeakSlot', 'stale weak handle finds nothing'] for r in _rt)
+assert all('WithWeakPool<game::exe::fn::ocean::' + fn + '>::add()' in _pool_twin for fn in ('BSP_OceanWaveFieldBase_Destruct', 'constructField', 'createField'))
+assert '00CD8A60=1' in _ini and '{0xCD8A60,' in _weak
+for _file in ('appc_init.h', 'appc_game32.cpp'):
+    _app = open(os.path.join(_root, 'src', 'game', 'core', 'app_core', 'src', _file), encoding='utf-8').read()
+    assert 'weakhandle_pool_init_cd8a60' not in _app and 'WeakHandlePool_DestroyStatic' not in _app
+assert 'enter_CE1040' not in open(os.path.join(_own, 'auto_lanef', 'lanec_fix.cpp'), encoding='utf-8').read()
+assert not os.path.exists(os.path.join(_own, 'lanec_shared', 'xphysicsce1040_lc2_01.cpp'))
+# 20.12 (gate of B10.101, 925470 on flight captures): a row that gives its own `this` back is a case only when `this` is a place in use of the pool; the judge asks check_shell before the case and import_shell in it, so both must know it
+def _gives_ok(_t):
+    return (all(_x in _t for _x in ('{0xB00090, "giveCurve", true}', '{0xAF81C0, "ParticleParameter_ScalarDeletingDtor", true}', '{0x924D30, "giveWeakSlot", true}', '{0x925470, "deleteWeakSlot", true}'))
+            and 'entries[i].givesSelf ? &importGive : &importRow' in _t and 'entries[i].givesSelf ? &checkGive : &checkRow' in _t
+            and '(givesSelf && !isPlaceInUse(probe, given, check))' in _t and '(!givesSelf || isPlaceInUse(Binding::pool(), given, check))' in _t)
+assert _gives_ok(_pool_twin), 'curve_pool_twin.cpp: a row that gives `this` back must refuse a place that is not in use, in the check and in the import'
+for _a, _b in (('? &checkGive : &checkRow', '? &checkRow : &checkRow'), ('"deleteWeakSlot", true}', '"deleteWeakSlot"}')):
+    assert not _gives_ok(_pool_twin.replace(_a, _b)), 'planted: the pool twin without its give rule must FAIL: ' + _a
+print('test_rules S4 pool 2 ok: weak owner, shared book, retired range, twin rows and plants')
+
+# S5. An old read must fail even in a folder whose dependency counts fell.
+_sys.path.insert(0, os.path.join(_root, 'tools', 'checks'))
+import native64_ratchet as _ratchet
+_slots = _ratchet.singleton_slots(_root)
+_owners = open(os.path.join(_own, 'shared', 'owners.h'), encoding='utf-8').read()
+_places = [_slots[name] for name in _re.findall(r'\bslots::([\w:]+)', _ratchet.strip(_owners))]
+assert sorted(_places) == sorted(set(_slots.values())), 'each protected slot must appear once in owners.h'
+_menu = 'menu/screens/menu_screens.cpp'
+_clean = open(os.path.join(_own, _menu), encoding='utf-8').read()
+assert not _ratchet.singleton_findings(_menu, _clean, _slots)
+for _plant in (
+    'auto g = global<Ref<Game>>(exe::var::theGame);',
+    'auto g = x32::m32(0x%08Xu);' % _slots['theGame'],
+    'static Game* game() { return global<Ref<Game>>(::game::exe::var::theGame).get(); }',
+):
+    _hits = _ratchet.singleton_findings(_menu, _clean + '\n' + _plant, _slots)
+    assert len(_hits) == 1 and _hits[0].startswith('singleton %s:%d:' % (_menu, _clean.count('\n') + 2)), (_plant, _hits)
+assert not _ratchet.check_singletons(_root), 'singleton outside shared/owners.h'
+print('test_rules S5 ok: clean tree and singleton plants by name, number and local wrapper')

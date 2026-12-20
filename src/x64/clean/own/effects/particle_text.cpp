@@ -1,4 +1,5 @@
 // particle_text.cpp - see particle_text.h.
+#include "../shared/owners.h"
 #include "particle_text.h"
 #include <cstdlib>
 #include "../exe/addresses.h"
@@ -132,7 +133,7 @@ void TextFile::skipBlock() {
 u32 TextFile::load(const char* path) {                                     // AF5850
     name.resize(path ? static_cast<s32>(std::strlen(path)) : 0, false);    // the old text is not kept, the new one copied over it
     if (name.characters) std::memcpy(name.characters.get(), path, static_cast<size_t>(name.length));
-    void* files = global<Ref<void>>(exe::var::mission::fileSystem).get();
+    void* files = owners::fileSystem<Ref<void>>().get();
     call(exe::fn::effects::resolveName, files, {&name});
     auto* file = callVirtual<CountedObject*>(files, 1, {&name, 0x32});
     if (!file) {                                                          // the game crashed here; an empty text instead

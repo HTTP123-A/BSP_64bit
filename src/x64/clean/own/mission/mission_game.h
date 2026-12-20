@@ -1,6 +1,7 @@
 // mission_game.h - the parts of the game's own objects that mission rules, scores and saves read or write.
 // The memory is the game's, so places are fixed: unknownXXX fills the gap that starts at XXX, AT() checks a place when compiling.
 #pragma once
+#include "../shared/owners.h"
 #include "../shared/containers.h"
 #include "../exe/addresses.h"
 #include "maps.h"
@@ -116,7 +117,7 @@ struct Game {
     bool hasLocalPlayer() const { return localPlayer >= 0 && localPlayer < 8; }
 };
 AT(Game, saveVersion, 0x738); AT(Game, onlineName, 0x1FF0); AT(Game, mission, 0x2198); AT(Game, scoring, 0x21A0); AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, session, 0x1EF0); AT(Game, sessionMode, 0x1FE4); AT(Game, objectiveSets, 0x21A4); AT(Game, markers, 0x21D4); AT(Game, narrative, 0x21E8);
-inline Game& theGame() { return *game::global<Ref<Game>>(exe::var::theGame).get(); }
+
 
 struct HudPanel { u8 unknown00[0x14]; u8 isFresh; u8 unknown15[0x50]; u8 objectivesFresh; };   // 0 = fill it again
 AT(HudPanel, objectivesFresh, 0x65);
@@ -124,10 +125,10 @@ struct Selection { u32 unknown00[2]; Ref<Unit> unit; };
 struct PowerupMenu { u8 unknown00[5]; u8 isOpen; };                       // ?
 struct Hud { u8 unknown00[0x60]; Ref<HudPanel> objectives; u8 unknown64[0x40]; Ref<void> voices; u8 unknownA8[0xC]; Ref<Selection> selection; Ref<HudPanel> scores; u32 unknownBC; Ref<PowerupMenu> powerups; };
 AT(Hud, objectives, 0x60); AT(Hud, selection, 0xB4); AT(Hud, scores, 0xB8); AT(Hud, powerups, 0xC0);
-inline Hud& hud() { return *game::global<Ref<Hud>>(exe::var::view).get(); }
+
 
 // what the local player reads on the screen
-inline void showNarrative(const String& text, const String& speaker) { call(exe::fn::mission::appendNarrative, theGame().narrative.get(), {&text, &speaker, 0}); }
+inline void showNarrative(const String& text, const String& speaker) { call(exe::fn::mission::appendNarrative, (*owners::game<Ref<Game>>().get()).narrative.get(), {&text, &speaker, 0}); }
 
 // ---- who is told when an object dies
 namespace observers {
@@ -143,8 +144,8 @@ public:
     ~Message() { call(destructor_, bytes_); }
     Message(const Message&) = delete;
     Message& operator=(const Message&) = delete;
-    void sendToAll() const { call(exe::fn::mission::sendToAll, theGame().session, {&bytes_[0], 0}); }
-    void sendTo(u32 peer) const { call(exe::fn::mission::sendToPeer, theGame().session, {peer, &bytes_[0]}); }
+    void sendToAll() const { call(exe::fn::mission::sendToAll, (*owners::game<Ref<Game>>().get()).session, {&bytes_[0], 0}); }
+    void sendTo(u32 peer) const { call(exe::fn::mission::sendToPeer, (*owners::game<Ref<Game>>().get()).session, {peer, &bytes_[0]}); }
 private:
     u32 destructor_;
     alignas(8) u8 bytes_[0x80];                                           // the longest kind used here has 0x34

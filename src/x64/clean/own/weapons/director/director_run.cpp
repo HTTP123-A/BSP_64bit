@@ -1,4 +1,5 @@
 // director_run.cpp - how the orders of a unit run: the start of an order, the fixed step, and the life of a director.
+#include "../../shared/owners.h"
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,14 +8,14 @@ namespace weapons {
 namespace {
 // ---- what the mission script hears
 void report(const Director* d, const OrderTarget* target, const OrderObject* order, std::string_view what) {
-    void* const events = global<Ref<void>>(exe::var::missionEvents).get();
+    void* const events = owners::missionEvents<Ref<void>>().get();
     if (!events) return;
     const OwnedString text(what);
     call(exe::fn::missionScript::reportOrder, events, {d->unit, target, order, &text});
 }
 void reportStart(const Director* d, const OrderSlot& slot) {
     report(d, &slot.target, slot.order.get(), "start");
-    void* const events = global<Ref<void>>(exe::var::missionEvents).get();
+    void* const events = owners::missionEvents<Ref<void>>().get();
     if (!events) return;
     if (Entity* const entity = slot.target.resolve()) call(exe::fn::missionScript::reportTarget, events, {d->unit, entity});
 }

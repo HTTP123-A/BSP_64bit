@@ -1,7 +1,6 @@
 # open_baseline.tsv - TRUE rows (real or not yet explained) of the newest triaged build, sent to their owners: va<TAB>verdict<TAB>kind<TAB>owner<TAB>since. gate.py: same verdict = open (tracked), not a FAIL; new rows / worse verdicts still FAIL.
 # source: faultsim_data/B10.25/true_list_1612.tsv (B10.25 U3 rows re-run on B10.28 judge_o7, 16.12 fault-sim agent 4). Remove a row when its owner fixes it.
 # 17.12 lane F: the B10.64 FAST sweep reached 254 rows no earlier gate had swept; the same verdict on the B10.63 judge (g_d53ca2810) and mostly on o4fs18 = old, not new (laneF/data/b1064_triage.tsv)
-0098C940	diff	diff	laneB(generated)	B10.25
 00BC6F70	nocase	diff	laneB(generated)	B10.23; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 3 exe faults, 995 exe runs too long (517 times at B7BEF0, address 0) |branches 0/2 |sides 00
 00C347D0	diff	diff	laneB(generated)	B10.23; JUDGE1219 20.12 first diff o4fs42: diff 1 of 108: case 50, 24 bit: memory CALLER'S LOCAL given as argument 1, byte 24 (known size 16): before EEEEEEEE, exe C1AF8B40 (-21.9429932), C++ 42A654B4 (83.1654358); the exe writes it last in block C34B68 |branches 26/26 |wr
 00C51C20	diff	diff	laneB(generated)	B10.23
@@ -19,7 +18,6 @@
 006C7210	diff	heapkeep	laneE	B10.23 (verdict now crash, B10.64); JUDGE1219 20.12 first diff o4fs42: diff 20 of 194: case 20, 24 bit: pool: only C++ takes a block of 8 bytes (exe 0, C++ 2) |branches 22/30 |onlyexe 2/41 case 208, exe faults at address 0000002C (block 6C7270) |stopkind 2/41 case 9, exe faults at address 0000002C (b
 006D0470	diff	diff	laneE	B10.23
 006E0A70	diff	diff	laneE	B10.23
-006E3700	diff	diff	laneE	B10.23; JUDGE1219 20.12 equal in all 14 cases on o4fs42, under 100 cases
 006E4410	diff	diff	laneE	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): fullAmmo above the 80 places of the list (1 of 120)
 006FAA20	diff	diff	laneE	B10.23
 0071BED0	diff	diff	laneE	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): bool argument of a made-up callee read from never-written room (EEEEEEF0): the exe passes the word on, our bool is 0/1
@@ -53,7 +51,6 @@
 008383D0	diff	diff	laneE	B10.23
 00852410	diff	diff	laneE	B10.23
 0085DF60	diff	diff	laneE	B10.23
-0085E880	diff	diff	laneE	B10.23
 00864D90	diff	diff	laneE	B10.23
 008674A0	diff	diff	laneE	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): made-up use counts in the waiting list (3 of 120)
 00870D00	diff	pool	laneE	B10.23; GUARDS1220 20.12 ON PURPOSE besides: a kind that is not in the list erases nothing (guard back, the exe erases the next one or ends)
@@ -64,8 +61,6 @@
 008E1E60	diff	heapkeep	laneE	B10.23
 008E2390	diff	diff	laneE	B10.23
 00910480	diff	diff	laneE	B10.23
-00929B80	diff	diff	laneE	B10.23
-00953B80	diff	diff	laneE	B10.23; JUDGE1219 20.12 equal in all 29 cases on o4fs42, under 100 cases
 00955830	diff	diff	laneE	B10.23; JUDGE1219 20.12 first diff o4fs42: diff 20 of 102: case 4, 24 bit: memory CALLER'S LOCAL given as argument 2, byte 0 (known size 16): before EEEEEEEE, exe 80000000, C++ BF493C03 (-0.786071956); the exe writes it last in block 95593F |branches 6/8 |sides 11110101
 0095A880	diff	heapkeep	laneE	B10.23
 00975340	diff	diff	laneE	B10.23
@@ -87,8 +82,6 @@
 00A1CA60	diff	diff	laneE	B10.23
 00A2B8F0	diff	diff	laneE	B10.23
 00A2B950	diff	diff	laneE	B10.23
-00A2C790	diff	diff	laneE	B10.23; JUDGE1219 20.12 equal in all 32 cases on o4fs42, under 100 cases
-00A2D8E0	diff	diff	laneE	B10.23; JUDGE1219 20.12 equal in all 49 cases on o4fs42, under 100 cases
 00A3B870	diff	diff	laneE	B10.23
 00A4CD70	diff	diff	laneE	B10.25; JUDGE1219 20.12 first diff o4fs42: diff 4 of 517: case 24, 24 bit: call 3 virtual slot +4 (returns to A4CEA1): argument 1 exe D44F3C13, C++ D45D2A9A |branches 17/22 |sides 1111110110010011111111
 00AADBA0	crash	diff	laneE	B10.25; JUDGE1219 20.12 first diff o4fs42: crash 12 of 496: case 24, 24 bit: exe returns, C++ faults at address 0000401C (code 67C799A6, last exe block 425850) |branches 21/44 |onlyexe 2/60 case 122, exe faults at address 0000401C (block 425850) |giant 35 |exepoison 2 |sid
@@ -166,10 +159,8 @@
 008FFF20	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 first diff o4fs42: crash 20 of 66: case 14, 24 bit: exe returns, C++ faults at address 07FFFFE8 (code 67BA1D79, last exe block 414DB0) |branches 46/96 |onlyexe 2/60 case 13, exe faults at address 30E8BD00 (block 900080) |sides 1111101101001011111011
 00ABA270	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 first diff o4fs42: crash 20 of 55: case 4, 24 bit: exe returns, C++ faults at address 2E8053C2 (code 6FD482D2, last exe block 4C548C) |branches 12/102 |giant 30 |sides 101110110100000000000000000000000000000000000000000000000000000000000000000000000
 00ADB550	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): made-up split callee (+44) never writes column/row: the exe uses its stack garbage, ours 0
-00AEF280	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 equal in all 20 cases on o4fs42, under 100 cases
 00AEFB20	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): garbage text length in the atlas entry
 00AF1EB0	crash	crash	vendor/gen_src (lane E?)	B10.23
-00B31C20	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 equal in all 34 cases on o4fs42, under 100 cases
 00B8F4F0	crash	crash	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): as 00B8F4C0
 0054AA40	diff	diff	vendor/gen_src (lane E?)	B10.23
 00729BC0	diff	diff	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): bool answer byte 0A of a made-up callee returned as it is (2 of 697)
@@ -182,7 +173,6 @@
 00891680	diff	diff	vendor/gen_src (lane E?)	B10.23
 008918D0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 0089B9D0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
-0089EEE0	diff	diff	vendor/gen_src (lane E?)	B10.23	LUA-M01 19.12: equal on o4fs40 in seeds 1-5 with 68..106 cases (exe faults 810E90 +3EC on made-up units); no C++ change
 0089F080	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008A20E0	diff	diff	vendor/gen_src (lane E?)	B10.23	LUA-M01 19.12: equal on o4fs40 but 0..72 cases a seed (exe runs too long / faults at 3F800028 on made-up squadrons); no C++ change
 008A7200	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
@@ -190,25 +180,21 @@
 008AA560	diff	diff	vendor/gen_src (lane E?)	B10.23	LUA-M01 19.12: equal on o4fs40 in seeds 1-5 but 22..212 cases (exe ends the program at A69367 mostly); no C++ change
 008AD150	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008AE180	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
-008BF230	diff	diff	vendor/gen_src (lane E?)	B10.23; DIFFS1219 20.12: fixed (camera place copied before the unit is refreshed), equal on seeds 1-5 (252 cases); stays here only because lua_static_prove needs 100 cases in one run for the write-only static F885C8 (it has 51)
 008BFA70	diff	diff	vendor/gen_src (lane E?)	B10.23	LUA-M01 19.12: static class (LUA-S00): case 242, exe throws in its first-call static path, C++ faults in A6EEA0; with preset F885E4 nocase. Read order fixed (both vectors and the zoom before the camera calls)
 008C2C50	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008C2E00	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008C3410	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008C3FE0	diff	diff	vendor/gen_src (lane E?)	B10.23
 008C5FD0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
-008C77F0	diff	diff	vendor/gen_src (lane E?)	B10.23; LUA-G 19.12: only the luakod static (guard F887DC, static F887D8) differs ("pool: only the exe takes a block", 12 of 100 cases, rest equal); not waived: test_rules.py counts raw dwords and F887D8 occurs 3 times in the exe image (8C7888 = the store, ABFAFC and ABFE70 = operand bytes inside other instructions, not references)
 008C8090	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008D0140	diff	heapkeep	vendor/gen_src (lane E?)	B10.23; DIFFS1219 20.12 (f4, seed 1): 4 of 112: case 0, 24 bit: fresh memory: C++ ends with 5A000204 instead of 00000204 at allocated memory +1470684 when fresh blocks / its stack hold 0x5A; the exe ends the same with the same fill (exe block allocated memory +1470680 n 20, C++ block allocated memory +1470680 n 20); the exe looks the name up in a temporary COPY of the map (58D930) and frees it, ours in the map itself: same number, only given-back blocks differ; not waived, no proof for every block
 008EA610	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 008EE410	diff	diff	vendor/gen_src (lane E?)	B10.23
 008FEF40	diff	diff	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): made-up 'firing' byte (+58) 23 is passed on, ours 1
-00AA8200	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AB1860	diff	diff	vendor/gen_src (lane E?)	B10.23
 00ACBBF0	nocase	diff	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 141 exe runs too long, 344 exe ends the program: (200 times at BF7A5F, address 0) |branches 0/2 |sides 00
 00ACF9B0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AD2FF0	diff	diff	vendor/gen_src (lane E?)	B10.23; JUDGE1219 20.12 INVALID-INPUT candidate (S1): picture vector with last not a whole number of 40h-byte pictures behind first: sar 6 and our division round apart (4 of 120)
-00AD32B0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AEE0F0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AEF3C0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 00AF6DD0	diff	diff	vendor/gen_src (lane E?)	B10.23
@@ -283,14 +269,9 @@
 00857480	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1200 exe faults (96 times at 414DB0, address 7FFFFCC) |branches 0/8 |sides 00000000
 00867790	crash	MODEL-WILD	triage1812(judge work)	B10.86; JUDGE1219 20.12 INVALID-INPUT candidate (S1): garbage fields of the parts array
 00901C20	diff	OTHER	triage1812(code owner: read first)	B10.86
-00951FB0	diff	MODEL-CALL	triage1812(judge work)	B10.86; JUDGE1219 20.12 equal in all 17 cases on o4fs42, under 100 cases
 00959450	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1199 exe faults, 1 exe runs too long (1176 times at B6DA70, address 60100DC) |branches 0/48 |sides 000000000000000000000000000000000000000000000000
 0098BC70	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1200 exe faults (126 times at 414DB0, address 7FFFFE8) |branches 0/12 |sides 000000000000
-00996200	diff	REAL-RESULT	triage1812(code owner: read first)	B10.86 | unk01 20.12: first diff result eax (seed 1 case 13); caused by callee 438B10 Math_SubtractWrappedAngle: its C++ twin turret::angleDifference = wrapped() differs from the exe float-per-turn loop (438B10 own diff, batch RESULT01)
-009B9CA0	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86 | unk01 20.12: first diff this+294 (exe 2.01605 C++ 2.01670) written by RollStep 9B94E0 after callee 438B10 (twin differs, batch RESULT01); RollStep also computes -C68/x2*x4 in double at 24 bit (9B9558)
-009CC230	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86 | unk01 20.12: equal on seeds 1-5 but only 3..39 cases (exe faults at BD2EA6 in the rest): not proven
 00A82C00	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 2 exe faults, 14 exe runs too long (14 times at A82C2A, address 0) |branches 0/6 |sides 000000
-00AB1150	nocase	NOCASE	triage1812(judge work)	B10.86
 00AF6C50	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 228 exe faults, 742 exe runs too long (741 times at BF7C8E, address 0) |branches 0/20 |sides 00000000000000000000
 00AFE290	diff	ROUNDING	heapfix1812(not a regression: the same 4 of 304 cases differ on the g_d03a756d8 judge with today's case list; this+2C = -983.66 + cancellation, exe 10A50240 vs C++ 10A50280 is x87 vs float rounding noise at 1e-29; the function text is byte-identical since d03a756d8 and 54f749af5 does not touch a callee of it)	B10.86 | unk01 20.12: x87 rounding this+2C (seeds 1-3, 1..6 of 500+), not changed
 00B51090	nocase	NOCASE	triage1812(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1200 exe faults (416 times at B86610, address FFFFF000) |branches 0/36 |sides 000000000000000000000000000000000000
@@ -306,9 +287,7 @@
 006051C0	nocase	NOCASE	triage(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 13 exe faults, 13 exe runs too long (13 times at 874F10, address 0) |branches 0/0
 0067C1A0	nocase	NOCASE	triage(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1 exe faults, 14 exe runs too long (14 times at 5470FD, address 0) |branches 0/20 |sides 00000000000000000000
 007052F0	nocase	NOCASE	triage(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 370 exe faults (88 times at 41DDDF, address 0) |branches 0/0 |giant 110
-00742180	diff	MODEL-CALL	triage(judge work)	B10.86; JUDGE1219 20.12 equal in all 67 cases on o4fs42, under 100 cases
 007810D0	nocase	NOCASE	triage(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 459 exe faults, 1 exe runs too long, 1 exe ends the program: (34 times at 694A10, address C) |branches 0/0 |giant 19; giant filter off: equal, 10 cases where the exe throws
-007C4DD0	diff	REAL-MEMORY	triage(code owner: read first)	B10.86 | unk01 20.12: nocase seeds 1-5 (exe faults at 414DB0 / BF7A5F in every made-up case)
 009BDBB0	nocase	NOCASE	triage(judge work)	B10.86; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 478 exe faults (36 times at BD2EA6, address 238) |branches 0/0 |giant 2
 009BFEE0	diff	REAL-MEMORY	triage(code owner: read first)	B10.86 | unk01 20.12: first diff this+44 NaN vs 0 / this+48 -0.4224 vs -0.4224 (1200 x87 sites, calls 438B10 twin twice); not traced
 00AEFA30	diff	REAL-POOL	triage(code owner: read first)	B10.86 | unk01 20.12: seeds 2-5 equal; seed 1 case 24 pool give-back exe 3 C++ 0 = callee isPartOf AEF3C0 (its C++ twin belongsTo answers no where the exe answers yes; AEF3C0 own diff); the item walk is now the exe pointer walk (AEFA50)
@@ -334,14 +313,12 @@
 # 19.12 gate1095 (B10.95 FAST sweep 3579 rows). 005845D0 MainMenuScreen_AdvanceBackgroundMovie: the exe never returns normally (0 compared, also with ORA_GIANT off): it calls made-up
 # function pointers (4, F802000, BF800000 ...) and ends in UnhandledExceptionFilter near BF7A5F; the C++-only frees (30 per run) come after that point. No checked-iterator test in it or its
 # 7 callees (iter_check / exe scan). Judge work (starts that reach the end of the row), not a C++ bug found.
-005845D0	nocase	HEAP	triage(judge work: exe never returns, made-up call targets)	B10.95; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 144 exe faults, 384 exe runs too long, 2 exe calls something without code:, 514 exe ends the program: (110 times at BF7A5F, address 0) |branches 0/8 |sides 00000000
 # Still nocase with the giant filter off and alone on big: the exe faults on every made-up start. 00619C50 also lacks the exe's 4 checked-iterator tests (iter_baseline.tsv: owner fixes).
 005F5E60	nocase	NOCASE	triage(judge work: exe faults at A933F0 address 70 on every start)	B10.95; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1200 exe faults (749 times at A933F0, address 70) |branches 0/6 |sides 000000
 00619C50	nocase	NOCASE	triage(judge work: exe runs too long / ends; iter_baseline debt)	B10.95; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 268 exe faults, 582 exe runs too long, 148 exe ends the program: (366 times at AA7E83, address 0) |branches 0/60 |sides 000000000000000000000000000000000000000000000000000000000000
 # U5 rows first run from the flight captures (B10.95): equal in U3 (00440F50 175, 0093C860 164, 00B317E0 3, 00B318B0 5, 00853590 equal 84 giant off), nocase from the captured states:
 # the exe faults on every captured start (00440F50 at 440FF7 reading EEEEEF5E = a field the capture did not record). Needs a capture that reaches them, not a C++ bug.
 00853590	nocase	NOCASE	triage(needs capture: exe faults on every captured start)	B10.95; JUDGE1219 20.12 the exe itself faults or never returns on the made-up object in every case: 1108 exe faults, 19 exe runs too long (29 times at 867355, address 4D805C00) |branches 0/10 |stopkind 2/60 case 51, exe faults at address 4D809400 (block 867355), C++ status 2 |giant 73 |sides 0000000000; giant filter off: diff, 139 cases where the exe throws
-00B317E0	nocase	NOCASE	triage(needs capture: exe faults on every captured start)	B10.95; JUDGE1219 20.12 equal in all 6 cases on o4fs42, under 100 cases
 00B318B0	nocase	NOCASE	triage(needs capture: exe faults on every captured start)	B10.95; JUDGE1219 20.12 equal in all 5 cases on o4fs42, under 100 cases
 # 19.12 poison1219: the 23 POISON-RDTSC rows of gate1095 are gone. Not rdtsc: the B10.95 gate judge was linked by big's stale builds/build_judge.sh (o4fs27, no
 # allocation-time poison), the rdtsc1219 judge by the tree's (o4fs30). On o4fs31 (judge/eps/patch_poisonexe.py: the exe runs the same fill as C++ run P/Z, same-block
@@ -350,7 +327,6 @@
 # 5E760F was missing (fixed, iter_baseline line dropped). Details: MOD/agents/claude2/poison1219/REPORT.md.
 # 19.12 poison1219: 004A67C0 out - its 2 C++-only frees (cases 112/113, free of 445CEE58 in 49FB20) came from insert(hint) 4A49B0 -> insertUnique 49F5E0 -> checked -- 47DD10: the exe
 # stops in _invalid_parameter_noinfo there, the C++ (library_trees.h templates) had no iterator tests and went on. Fixed in the templates (insertHint, insertUnique, stepForward, stepBack, valueOfName).
-008CECC0	diff	diff	vendor/gen_src (lane E?)	B10.23; LUA-G 19.12: first diff after the dead-word rule = the luakod static / pool singleton (static F888AC guard F888B0); with the preset the row is equal but in only 39 cases (< 100: the exe faults at A673D0 on most made-up lists); the argument is read before the table now (listParts)
 008CF7E0	diff	diff	vendor/gen_src (lane E?)	B10.23; LUA-G 19.12: same as 008CECC0 (static F888C4 guard F888C8); with the preset equal in only 62 cases (< 100)
 # misc1219 19.12 (INIT-Z01/Z02, POOL01, RESULT01, BLK01 on o4fs40, g_misc_t3 vs base g_misc_base): 84 rows left open with their first diff (the rows above stay as they were); fixed 17, waived 25, equal on both judges 2
 # MISC1219-LEFT 004C89A0 setMission: 3 of 482: case 192, 24 bit: memory allocated memory +2084: before 00000000, exe 00273570, C++ 00000000; the exe writes it last in block 41DDDF
@@ -440,25 +416,14 @@
 006A51C0	diff	diff	laneB(generated)	19.12
 # 20.12 ITER stack: 005A1220 HudMapScreen_FindIconCarryingUnit diff at base AND with the iterator tests (identical, 413 cases): first diff case 115, 53 bit: exe returns, C++ ends the program (UnhandledExceptionFilter near BF7A5F), 9 of 413. Judge-found, pre-existing (ITER-lanec_menu-01 did not cause it), owner triage.
 005A1220	diff	diff	laneB(lanec)	20.12
-00428090	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 00428420	crash	crash	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 0042D610	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-00441360	crash	crash	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-00545750	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 006E37F0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-006E4130	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-006E45E0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-0071D980	crash	crash	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 0071F5D0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-00729920	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 0072D5B0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-007C1EB0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 007F6190	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 007F6840	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 007F6B10	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-00836210	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-008363E0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 0084B380	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 00856BB0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
 0085BA30	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99
-0085E8C0	diff	diff	laneB(weapons)	20.12 first judged with the weapon sweep; same on B10.99

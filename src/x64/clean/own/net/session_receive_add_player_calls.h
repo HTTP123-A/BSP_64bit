@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "session_receive_add_player_types.h"
 
 namespace game::net_session_receive_add_player {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 inline Ref<Object_15>& g_F8A2FC = global<Ref<Object_15>>(game::exe::var::networkSession);
 namespace exe {
 inline s32 function_A4D48E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D48E, game::exe::fn::network::fn_A4D48E, 0, {a1, a2, a3}); }

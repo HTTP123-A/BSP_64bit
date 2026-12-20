@@ -1,4 +1,5 @@
 // flight.cpp - the way of bullets, bombs, torpedoes and rockets: the fixed steps, the places between two steps, trails and motors.
+#include "../../shared/owners.h"
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shots_types.h"
@@ -140,7 +141,7 @@ void startEffect(Counted<Effect>& place, Effect* description, const Vec3& at) {
     if (!description) return;
     _InterlockedIncrement(reinterpret_cast<long*>(&description->users));                                                             // the game lets go of it
     Counted<Effect> made{};
-    callRegisters(exe::fn::effect::startAtPlace, &made, global<u32>(global<u32>(exe::var::theGame) + 0x19EC), {description, &at, 1, 0});
+    callRegisters(exe::fn::effect::startAtPlace, &made, global<u32>(owners::game<u32>() + 0x19EC), {description, &at, 1, 0});
     place.set(made.get());
     made.set(nullptr);
 }

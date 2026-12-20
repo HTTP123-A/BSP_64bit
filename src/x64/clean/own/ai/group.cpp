@@ -1,4 +1,5 @@
 // group.cpp - members of a group: the strongest one leads; groups of the same kind join, mixed ones split.
+#include "../shared/owners.h"
 #include "commands.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
@@ -136,7 +137,7 @@ static void destroyGroup(Group* group) {
     removeFrom(allGroups(), group);
     if (group->command) destroyCommand(group->command.get());
     group->command.address = 0;
-    if (shownGroup().get() == group) shownGroup().address = 0;
+    if (owners::shownGroup<Ref<Group>>().get() == group) owners::shownGroupPlace<Ref<Group>>().address = 0;
     group->members.destroy();
     destroyObserver(&group->observer);
     destroyObserved(group);

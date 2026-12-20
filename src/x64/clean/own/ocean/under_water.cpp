@@ -1,4 +1,5 @@
 // under_water.cpp - what the camera sees below the surface: shafts of light that come and go, and floating dust.
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -142,7 +143,7 @@ void initializeBeams(Beams* self) {
     if (count == 0) return;
     self->indexCount = 6 * count;
     self->pointCount = 4 * count;
-    Renderer* r = renderer();
+    Renderer* r = owners::renderer<Ref<Renderer>>().get();
     Texture* picture = r->loadTexture(self->settings.texture);
     Material* material = newMaterial("beam.mshd");
     setTexture(material, 0, picture);
@@ -222,7 +223,7 @@ void destructDust(Dust* self) {
     call(::game::exe::fn::render::endLinked, self);
 }
 Material* dustMaterial(Dust* self) {
-    Texture* picture = renderer()->loadTexture(self->settings.texture);
+    Texture* picture = owners::renderer<Ref<Renderer>>().get()->loadTexture(self->settings.texture);
     Material* material = newMaterial("WaterParticle.mshd");
     setValues(material, "cVolumeSize", &self->volumeSize);
     setValues(material, "cVolumeCorner", &self->volumeCorner);
@@ -264,7 +265,7 @@ void initializeDust(Dust* self) {
     if (count == 0) return;
     self->indexCount = 6 * count;
     self->pointCount = 4 * count;
-    Renderer* r = renderer();
+    Renderer* r = owners::renderer<Ref<Renderer>>().get();
     Material* material = dustMaterial(self);
     VertexLayout* format = r->vertexFormat("WaterParticle.mvfm");
     self->layout.address = addressOf(r->layoutOf(format));               // 0xBA3BD0 stores layout, section and geometry over the old ones (no let go)

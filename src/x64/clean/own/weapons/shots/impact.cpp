@@ -1,4 +1,5 @@
 // impact.cpp - what a shot meets on the way of one fixed step: a unit, the water, the ground, soldiers on a beach. And what happens there.
+#include "../../shared/owners.h"
 #include "shots_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -10,7 +11,7 @@ enum Surface : s32 { kNothing = 0, kUnitHit = 1, kWater = 2, kPlatform = 3, kPla
 enum Kind : s32 { kPlaneKind = kinds::kPlane, kBombKind = kinds::kBomb, kSoldierKind = kinds::kSoldier, kPlatformKind = kinds::kPlatform };
 enum SessionMode : s32 { kAlone = 0, kHost = 1, kGuest = 2 };
 constexpr u32 kSessionModeAt = 0x1FE4;                                   // in the game object
-s32 sessionMode() { const u32 game = global<u32>(exe::var::theGame); return game ? global<s32>(game + kSessionModeAt) : kAlone; }
+s32 sessionMode() { const u32 game = owners::game<u32>(); return game ? global<s32>(game + kSessionModeAt) : kAlone; }
 // functions of an entity's class table
 enum EntitySlot { kNotHitBy = 44, kTakesNews = 62 };
 
@@ -75,7 +76,7 @@ void fell(Landing& landing, Soldier& soldier) {
 void hitSoldiers(const Segments* way, float) {                            // the damage is not looked at
     constexpr float kRadius = 2.0f;
     constexpr u32 kSoldiersAt = 0x21D0, kLandingsAt = 0x28;               // game object -> its soldiers part -> the landings by id
-    auto& landings = global<game::Tree<LandingOfId>>(global<u32>(global<u32>(exe::var::theGame) + kSoldiersAt) + kLandingsAt);
+    auto& landings = global<game::Tree<LandingOfId>>(global<u32>(owners::game<u32>() + kSoldiersAt) + kLandingsAt);
     if (landings.isEmpty() || way->count == 0) return;
     Vec3 low = way->items[0].from, high = low;
     for (s32 i = 0; i < way->count; ++i) for (const Vec3& p : {way->items[i].from, way->items[i].to}) {

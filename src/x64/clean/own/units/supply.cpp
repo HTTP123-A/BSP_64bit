@@ -1,4 +1,5 @@
 // supply.cpp - places where reinforcements come from: what they have in stock by the mission file, and what of it can be ordered now.
+#include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cstdio>
@@ -32,7 +33,7 @@ void readStock(List<Stock>& stock, const Properties* list, int& i) {
         if (!one) return;
         const Stock item{one->number("Type", 0), one->number("Count", 0), one->number("SquadSize", kUsualSquad)};
         if (item.count == 0 || item.type == 0) continue;
-        if (call<s32>(exe::fn::session::gameMode, theGame()) != kMenuScene) classOf(item.type);
+        if (call<s32>(exe::fn::session::gameMode, owners::game<Ref<Game>>().get()) != kMenuScene) classOf(item.type);
         stock.append(item);
     }
 }
@@ -53,7 +54,7 @@ void activate(SupplySite* site) {
 bool isOutOfWork(const SupplySite* site, Kind building) { return site->headquarters && call<bool>(exe::fn::units::hasFailedPart, site->headquarters, {building}); }
 // The player's own choice of ship stands first, without end, if the site has any of its kind
 UnitClass* chosenClass(bool isAsked) {
-    const Game& game = *theGame();
+    const Game& game = *owners::game<Ref<Game>>().get();
     return game.sessionMode != 0 && isAsked && game.localSlot >= 0 && game.localSlot < kPlayers ? game.chosenClasses[game.localSlot].get() : nullptr;
 }
 s32 numberOf(const UnitClass* type) { return static_cast<s32>(x32::m32(addressOf(type) + 0x70)); }

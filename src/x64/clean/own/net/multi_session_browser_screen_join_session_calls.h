@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "multi_session_browser_screen_join_session_types.h"
 
 namespace game::net_multi_session_browser_screen_join_session {
 inline u8& g_E08700 = global<u8>(game::exe::var::data::data_E08700);
-inline Ref<Object_7>& g_E188A8 = global<Ref<Object_7>>(game::exe::var::theGame);
+inline Ref<Object_7>& g_E188A8 = owners::game<Ref<Object_7>>();
 inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::network);
 inline Ref<Object_13>& g_F8A2FC = global<Ref<Object_13>>(game::exe::var::networkSession);
 namespace exe {

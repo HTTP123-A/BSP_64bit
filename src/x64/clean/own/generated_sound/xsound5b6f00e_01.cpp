@@ -1,6 +1,7 @@
 // xsound5b6f00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b6f00e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b6f00e {
@@ -38,7 +39,7 @@ bool VoiceManager_CanPlay(VoiceManager* self, Object_7* object) {
     auto* child_21E4 = g_E188A8->field_21E4.get();
     if (child_21E4->field_34 != 0 || child_21E4->field_24 != 0 || self->waiting != 0) return false;
     for (u32 i = 0u; i < exe::function_5B5DF0(object); ++i) {
-        const s32 value_4 = object->field_4;
+        checked::checkIndex<12>(object, i);
         auto* voiceSlot = &self->slots;
         s32 value = 0;
         while (exe::VoiceSlot_PollState(voiceSlot) != 0) {

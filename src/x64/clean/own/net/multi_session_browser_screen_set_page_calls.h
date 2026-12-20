@@ -1,4 +1,5 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "multi_session_browser_screen_set_page_types.h"
 
@@ -7,9 +8,9 @@ inline u8& g_E08702 = global<u8>(game::exe::var::data::data_E08702);
 inline s32& g_E08710 = global<s32>(game::exe::var::data::data_E08710);
 inline s32& g_E08714 = global<s32>(game::exe::var::data::data_E08714);
 inline u32& g_E08730 = global<u32>(game::exe::var::data::data_E08730);
-inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(game::exe::var::theGame);
-inline Ref<MainMenuCommandBar>& g_E1930C = global<Ref<MainMenuCommandBar>>(game::exe::var::helpBar);
-inline Ref<FrontEndScreen>& g_E19698 = global<Ref<FrontEndScreen>>(game::exe::var::menu::pleaseWait);
+inline Ref<Object_5>& g_E188A8 = owners::game<Ref<Object_5>>();
+inline Ref<MainMenuCommandBar>& g_E1930C = owners::helpBar<Ref<MainMenuCommandBar>>();
+inline Ref<FrontEndScreen>& g_E19698 = owners::pleaseWait<Ref<FrontEndScreen>>();
 inline Ref<Object_15>& g_F8A2FC = global<Ref<Object_15>>(game::exe::var::networkSession);
 namespace exe {
 inline s32 InputManager_Update(Word self, Word a1) { return callVia<s32>(k3_00A92C40, game::exe::fn::input::update, self, {a1}); }

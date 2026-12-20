@@ -82,5 +82,5 @@ struct Renderer {
     Texture* texture(Size size, u32 levels, Format format, u32 usage) { return callVirtual<Texture*>(this, 34, {size.width, size.height, levels, format, usage}); }
     Surface* depth(Size size, Format format) { return callVirtual<Surface*>(this, 37, {size.width, size.height, format, 0, 0, 1}); }
 };
-inline Renderer* renderer() { return global<Ref<Renderer>>(::game::exe::var::mission::renderer).get(); }
+
 }  // namespace game::render

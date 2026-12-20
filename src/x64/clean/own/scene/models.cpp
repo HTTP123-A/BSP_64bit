@@ -49,7 +49,7 @@ void enterGroup(GroupNode* self, SceneNode* node) {
 }
 void leaveGroup(GroupNode* self, SceneNode* node) {
     if (node->group.address != addressOf(self)) return;
-    for (s32 i = 0; i < self->members.count; ++i)
+    for (s32 i = 0; i < self->members.count && i < self->members.reach(); ++i)
         if (self->members[i].get() == node) { self->members.removeUnordered(i); break; }
     node->group.address = 0;
 }

@@ -1,5 +1,6 @@
 // texture_loading.cpp - textures from files, and textures the game makes itself.
 // The exe keeps the whole file of every flat texture (300 to 800 MB in a mission) only to make the texture again after a lost device. Here the file goes after loading and is read once more if that happens.
+#include "../shared/owners.h"
 #include "textures.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -18,7 +19,7 @@ struct NameCopy {
 };
 File* openFile(const String& name) {
     constexpr int kOpen = 1, kIsThere = 6, kDelete = 1;
-    auto* file = callVirtual<ResourceItem*>(global<Ref<void>>(::game::exe::var::mission::fileSystem).get(), kOpen, {&name, 2});
+    auto* file = callVirtual<ResourceItem*>(owners::fileSystem<Ref<void>>().get(), kOpen, {&name, 2});
     if (!file) return nullptr;
     if (!callVirtual<bool>(file, kIsThere)) {
         callVirtual(file, kDelete, {1});
@@ -46,7 +47,7 @@ struct Size {
 bool contains(const String& text, const char* part) { return std::strstr(text.text(), part) != nullptr; }
 Size reducedSize(const PictureInfo& info, const String& name, bool isDetailMap) {
     Size size{info.width, info.height, info.levels, false};
-    const s32 steps = detailReduction(renderer());
+    const s32 steps = detailReduction(owners::renderer<Ref<Renderer>>().get());
     if (static_cast<u32>(info.levels) <= 1 || steps == 0 || isDetailMap || contains(name, "noseart") || contains(name, "interface/textures/gui/units")) return size;
     size.width = std::max(static_cast<s32>(static_cast<u32>(info.width) >> (steps & 31)), 1);
     size.height = std::max(static_cast<s32>(static_cast<u32>(info.height) >> (steps & 31)), 1);
@@ -61,14 +62,14 @@ Ref<void> makeFlat(File* file, const Size& size, u32 format) {
     Ref<void> made{0};
     const s32 width = size.isReduced ? size.width : -1, height = size.isReduced ? size.height : -1;                           // -1 = as in the file
     const u32 bytes = sizeOf(file);
-    const u32 result = call(::game::exe::fn::scene::makeFlat, 0, {deviceOf(renderer()), contentOf(file), bytes, width, height, size.levels, 0, format, kManaged, kTriangleDither, kDefault, 0, 0, 0, &made});
+    const u32 result = call(::game::exe::fn::scene::makeFlat, 0, {deviceOf(owners::renderer<Ref<Renderer>>().get()), contentOf(file), bytes, width, height, size.levels, 0, format, kManaged, kTriangleDither, kDefault, 0, 0, 0, &made});
     cpu().eax = result;
     return made;
 }
 Ref<void> makeSimple(u32 function, File* file) {
     Ref<void> made{0};
     const u32 bytes = sizeOf(file);
-    const u32 result = call(function, 0, {deviceOf(renderer()), contentOf(file), bytes, &made});
+    const u32 result = call(function, 0, {deviceOf(owners::renderer<Ref<Renderer>>().get()), contentOf(file), bytes, &made});
     cpu().eax = result;
     return made;
 }
@@ -77,7 +78,7 @@ template <class MAKE> Ref<void> makeOrRenewDevice(MAKE make) {
     Ref<void> made = make();
     const u32 result = cpu().eax;
     if (made || result == 0 || result == D::kInvalidCall || result == D::kOutOfMemory) return made;
-    call(::game::exe::fn::render::recreate, renderer());
+    call(::game::exe::fn::render::recreate, owners::renderer<Ref<Renderer>>().get());
     return make();
 }
 
@@ -132,7 +133,7 @@ void reloadFlat(FlatTexture* self) {
     File* file = openFile(self->name);
     if (!file) return;
     forgetName(self);
-    call(::game::exe::fn::scene::unregisterTexture, renderer(), {self});
+    call(::game::exe::fn::scene::unregisterTexture, owners::renderer<Ref<Renderer>>().get(), {self});
     call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);  // made on first use
     PictureInfo info{};
     const u32 bytes = sizeOf(file);
@@ -191,7 +192,7 @@ template <class KIND, u32 MAKE> void remakeOther(KIND* self) {
     auto* file = reinterpret_cast<File*>(self->file.get());
     if (!file) return;
     const u32 bytes = sizeOf(file);
-    call(MAKE, 0, {deviceOf(renderer()), contentOf(file), bytes, &self->device});
+    call(MAKE, 0, {deviceOf(owners::renderer<Ref<Renderer>>().get()), contentOf(file), bytes, &self->device});
 }
 
 // ---- textures without a file: shadow maps, the picture behind the menu, ...

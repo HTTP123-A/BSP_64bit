@@ -1,5 +1,6 @@
 // xshared78e6c0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared78e6c0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -324,58 +325,68 @@ void GoAroundModifier_WriteBits(GoAroundModifier* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteNumericFloat(bitCursor, self->field_10, 0, 0, 1.0f, 8);
     exe::BitCursor_WriteNumericFloat(bitCursor, self->rhoLinear10, 0, 0, 1.0f, 8);
     auto* child_18 = self->field_18.get();
-    const s32 value = child_18 ? self->field_1C - s32(addressOf(child_18)) >> 3 : 0;
+    const s32 value = child_18 ? s32(self->field_1C - addressOf(child_18)) >> 3 : 0;
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value, 8);
     u32 value2 = 0u;
     for (;;) {
         auto* child_182 = self->field_18.get();
-        if (!child_182 || value2 >= u32(self->field_1C - s32(addressOf(child_182)) >> 3)) break;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2) * 8 + 4), 0, 1, s32(floatBits(1e+04f)), 18);
+        if (!child_182 || value2 >= u32(s32(self->field_1C - addressOf(child_182)) >> 3)) break;
+        checked::checkIndexShift<3>(advance(self, 0x14), value2);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 0x14), value2);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_18, s32(value2 * 8 + 4)), 0, 1, s32(floatBits(1e+04f)), 18);
         ++value2;
     }
     auto* child_28 = self->field_28.get();
-    const s32 value3 = child_28 ? self->field_2C - s32(addressOf(child_28)) >> 3 : 0;
+    const s32 value3 = child_28 ? s32(self->field_2C - addressOf(child_28)) >> 3 : 0;
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value3, 8);
     u32 value4 = 0u;
     for (;;) {
         auto* child_282 = self->field_28.get();
-        if (!child_282 || value4 >= u32(self->field_2C - s32(addressOf(child_282)) >> 3)) break;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_28, s32(value4) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_28, s32(value4) * 8 + 4), 0, 1, 1e+02f, 18);
+        if (!child_282 || value4 >= u32(s32(self->field_2C - addressOf(child_282)) >> 3)) break;
+        checked::checkIndexShift<3>(advance(self, 0x24), value4);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_28, s32(value4 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 0x24), value4);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_28, s32(value4 * 8 + 4)), 0, 1, 1e+02f, 18);
         ++value4;
     }
     auto* child_38 = self->field_38.get();
-    const s32 value5 = child_38 ? self->field_3C - s32(addressOf(child_38)) >> 3 : 0;
+    const s32 value5 = child_38 ? s32(self->field_3C - addressOf(child_38)) >> 3 : 0;
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value5, 8);
     u32 value6 = 0u;
     for (;;) {
         auto* child_382 = self->field_38.get();
-        if (!child_382 || value6 >= u32(self->field_3C - s32(addressOf(child_382)) >> 3)) break;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_38, s32(value6) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_38, s32(value6) * 8 + 4), 0, 1, 1e+02f, 18);
+        if (!child_382 || value6 >= u32(s32(self->field_3C - addressOf(child_382)) >> 3)) break;
+        checked::checkIndexShift<3>(advance(self, 0x34), value6);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_38, s32(value6 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 0x34), value6);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_38, s32(value6 * 8 + 4)), 0, 1, 1e+02f, 18);
         ++value6;
     }
     auto* child_48 = self->field_48.get();
-    const s32 value7 = child_48 ? self->field_4C - s32(addressOf(child_48)) >> 3 : 0;
+    const s32 value7 = child_48 ? s32(self->field_4C - addressOf(child_48)) >> 3 : 0;
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value7, 8);
     u32 value8 = 0u;
     for (;;) {
         auto* child_482 = self->field_48.get();
-        if (!child_482 || value8 >= u32(self->field_4C - s32(addressOf(child_482)) >> 3)) break;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_48, s32(value8) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_48, s32(value8) * 8 + 4), 0, 1, 1e+02f, 18);
+        if (!child_482 || value8 >= u32(s32(self->field_4C - addressOf(child_482)) >> 3)) break;
+        checked::checkIndexShift<3>(advance(self, 0x44), value8);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_48, s32(value8 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 0x44), value8);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_48, s32(value8 * 8 + 4)), 0, 1, 1e+02f, 18);
         ++value8;
     }
     auto* child_58 = self->field_58.get();
-    const s32 value9 = child_58 ? self->field_5C - s32(addressOf(child_58)) >> 3 : 0;
+    const s32 value9 = child_58 ? s32(self->field_5C - addressOf(child_58)) >> 3 : 0;
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value9, 8);
     u32 value10 = 0u;
     for (;;) {
         auto* child_582 = self->field_58.get();
-        if (!child_582 || value10 >= u32(self->field_5C - s32(addressOf(child_582)) >> 3)) return;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_58, s32(value10) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_58, s32(value10) * 8 + 4), 0, 1, 1e+02f, 18);
+        if (!child_582 || value10 >= u32(s32(self->field_5C - addressOf(child_582)) >> 3)) return;
+        checked::checkIndexShift<3>(advance(self, 0x54), value10);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_58, s32(value10 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 0x54), value10);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_58, s32(value10 * 8 + 4)), 0, 1, 1e+02f, 18);
         ++value10;
     }
 }

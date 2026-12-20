@@ -1,4 +1,5 @@
 // languages.cpp - finds the language files. A modder who wants another language adds its file to kShipped.
+#include "../shared/owners.h"
 #include "languages.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -52,7 +53,7 @@ void findLanguages() {
     if (languages().count != 0) return;
     List<String> files;
     const OwnedString folder("lockit"), end(".lng");
-    call(exe::fn::mission::listFiles, game::global<Ref<void>>(exe::var::mission::fileSystem).get(), {&files, &folder, &end, 0});
+    call(exe::fn::mission::listFiles, owners::fileSystem<Ref<void>>().get(), {&files, &folder, &end, 0});
     for (const String& name : files) {
         Scanner file(name);
         struct HintsOwner { u32 unknown00[2]; u32 allowsAll; };           // ?

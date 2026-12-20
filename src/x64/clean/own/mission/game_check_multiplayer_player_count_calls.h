@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_check_multiplayer_player_count_types.h"
 
 namespace game::mission_game_check_multiplayer_player_count {
-inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_game = owners::game<Ref<Game>>();
 inline u8& g_surrenderReported = global<u8>(game::exe::var::data::data_E188BD);
 inline float& g_endTime = global<float>(game::exe::var::data::data_E18B40);
 inline u8& g_endPlanned = global<u8>(game::exe::var::data::data_E18B44);

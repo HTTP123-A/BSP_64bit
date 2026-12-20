@@ -1,5 +1,6 @@
 // service.cpp - the render service: numbers that other parts of the game leave there for the next picture, the queue of scenes to draw,
 // and what vertices are made of.
+#include "../shared/owners.h"
 #include "render_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -46,7 +47,7 @@ void setSmallPicture(Service* self, bool isOn) { self->usesSmallPicture = isOn; 
 template <int I> void setRemap(Service* self, const String* name) {
     constexpr int kLoadTexture = 25;
     self->remaps[I].set(nullptr);
-    self->remaps[I].address = callVirtual(renderer(), kLoadTexture, {name, 0});
+    self->remaps[I].address = callVirtual(owners::renderer<Ref<Renderer>>().get(), kLoadTexture, {name, 0});
 }
 void addDistortion(Service* self, u32 object, u32 more) { if (self->distortion) call(::game::exe::fn::render::add, self->distortion, {object, more}); }
 void forgetDistortion(Service* self) { if (self->distortion) call(::game::exe::fn::render::forget, self->distortion); }
@@ -79,14 +80,14 @@ void setLabel(Command* self, const Label* label) { self->label = *label; }
 void setLastLabel(Queue* self, const Label* label) { setLabel(self->commands[self->commands.count - 1].get(), label); }
 s32 modeOf(Queue* self) { return self->mode; }
 void setMode(Queue* self, s32 mode) {
-    if (self->mode == kSecondThread && mode == kOff) callVirtual(renderer(), slot::kStopThread);
+    if (self->mode == kSecondThread && mode == kOff) callVirtual(owners::renderer<Ref<Renderer>>().get(), slot::kStopThread);
     self->mode = mode;
 }
-u32 startThread(u32 work, u32 context, u32 priority) { return callVirtual(renderer(), slot::kStartThread, {work, context, priority}); }   // ? order and meaning of the last two
+u32 startThread(u32 work, u32 context, u32 priority) { return callVirtual(owners::renderer<Ref<Renderer>>().get(), slot::kStartThread, {work, context, priority}); }   // ? order and meaning of the last two
 u32 resetMode(Queue* self) {
     setMode(self, kOff);
-    callVirtual(renderer(), slot::kBeginFrame);
-    return callVirtual(renderer(), slot::kEndFrame);
+    callVirtual(owners::renderer<Ref<Renderer>>().get(), slot::kBeginFrame);
+    return callVirtual(owners::renderer<Ref<Renderer>>().get(), slot::kEndFrame);
 }
 void drawLast(Queue* self) {
     Array<Ref<Command>>& all = self->commands;

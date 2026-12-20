@@ -1,23 +1,24 @@
 // engine.cpp - the engine itself: the list of worlds. The game's engine had threads that shared the work of one step; a step takes 0.3 ms, so ours does without them.
+#include "../shared/owners.h"
 #include "physics.h"
 #include "physics_calls.h"
 #include "physics_entry.h"
 
 namespace game::physics {
-Engine& engine() { return *global<Ref<Engine>>(::game::exe::var::physics::engine).get(); }
+
 
 static Engine* startEngine(Engine* e, const s32*) {                       // the number of threads is not needed
     std::memset(static_cast<void*>(e), 0, sizeof(Engine));
     return e;
 }
 static Engine* needEngine() {                                             // the caller keeps the answer and makes the world with it
-    Ref<Engine>& current = global<Ref<Engine>>(::game::exe::var::physics::engine);
+    Ref<Engine>& current = owners::physicsPlace<Ref<Engine>>();
     if (!current) setRef(current, startEngine(static_cast<Engine*>(allocate(sizeof(Engine))), nullptr));
     return current.get();
 }
 static void endEngine(Engine* e) {
     while (e->worlds.count > 0) removeWorld(*e, e->worlds[0].get());
-    Ref<Engine>& current = global<Ref<Engine>>(::game::exe::var::physics::engine);
+    Ref<Engine>& current = owners::physicsPlace<Ref<Engine>>();
     if (!current) return;
     release(current->worlds.items.get());
     release(current.get());

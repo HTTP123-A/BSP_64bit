@@ -1,4 +1,5 @@
 // profile.cpp - a profile in memory: empty, new, gone, and the small questions about it. Reading and writing: profile_archive.cpp.
+#include "../shared/owners.h"
 #include "profile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -85,8 +86,8 @@ void Profile::reset() {
 void Profile::showName() const {
     constexpr size_t kLongest = sizeof(Game::onlineName) - 1;
     const std::string_view shown = (displayName.isEmpty() ? name : displayName).view().substr(0, kLongest);
-    std::memcpy(theGame().onlineName, shown.data(), shown.size());
-    theGame().onlineName[shown.size()] = 0;
+    std::memcpy((*owners::game<Ref<Game>>().get()).onlineName, shown.data(), shown.size());
+    (*owners::game<Ref<Game>>().get()).onlineName[shown.size()] = 0;
 }
 void Profile::setName(const String& to) { name.assign(to.view()); showName(); }
 void Profile::setDisplayName(const String& to) { displayName.assign(to.view()); showName(); }

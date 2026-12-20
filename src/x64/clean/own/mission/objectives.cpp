@@ -1,4 +1,5 @@
 // objectives.cpp - see objectives.h. The marker of every target in the world has the same name, "SzurkeNyil" (Hungarian: grey arrow).
+#include "../shared/owners.h"
 #include "objectives.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -11,7 +12,7 @@ constexpr const char* kSecondaryPrefix = "missionglobals.secobjprefix|.: |";
 
 struct TargetMarker {                                                     // calls of the marker manager
     OwnedString name{kMarkerName};
-    MarkerManager* markers() const { return theGame().markers.get(); }
+    MarkerManager* markers() const { return (*owners::game<Ref<Game>>().get()).markers.get(); }
     void bind(Unit* unit) const { call(exe::fn::mission::markerBindUnit, markers(), {&name, unit}); }
     void drop(Unit* unit) const { call(exe::fn::mission::markerDropUnit, markers(), {&name, unit}); }
     void bind(const Vec3& place) const { call(exe::fn::mission::markerBindPlace, markers(), {&name, place.x, place.y, place.z}); }
@@ -95,7 +96,7 @@ u32 ObjectiveSet::removeKey(Tree<Ref<Unit>>* units, const Unit* unit) {
 }
 
 // the player of the side who plays on another PC, 0 = nobody has to be told
-u32 ObjectiveSet::peer() const { return theGame().sessionMode == kHost ? theGame().players[side]->peer : 0; }
+u32 ObjectiveSet::peer() const { return (*owners::game<Ref<Game>>().get()).sessionMode == kHost ? (*owners::game<Ref<Game>>().get()).players[side]->peer : 0; }
 
 void ObjectiveSet::add(const String& name, const String& text, ObjectiveType type, u32 isSilent) {
     auto* objective = static_cast<Objective*>(game::allocate(sizeof(Objective)));
@@ -103,7 +104,7 @@ void ObjectiveSet::add(const String& name, const String& text, ObjectiveType typ
     if (const u32 other = peer()) Message(exe::fn::mission::messageAdd, exe::fn::mission::messageAddEnd, {objective}).sendTo(other);
     appendRef(objectives, objective);
     if ((isSilent & 0xFF) == 0) announceAdded(objective);
-    hud().objectives->objectivesFresh = 0;
+    (*owners::view<Ref<Hud>>().get()).objectives->objectivesFresh = 0;
 }
 void ObjectiveSet::addUnit(const String& name, Unit* unit) {
     if (unit->dead || unit->removed) return;
@@ -178,7 +179,7 @@ void ObjectiveSet::fail(const String& name, const String& text, u32 isSilent) { 
 
 // ---- what the player hears and reads
 void ObjectiveSet::announceAdded(const Objective* objective) const {
-    if (!theGame().hasLocalPlayer() || side != theGame().localPlayer || !objective->isAnnounced()) return;
+    if (!(*owners::game<Ref<Game>>().get()).hasLocalPlayer() || side != (*owners::game<Ref<Game>>().get()).localPlayer || !objective->isAnnounced()) return;
     playSound(kNewObjective);
     if (objective->text.isEmpty()) return;
     const String nobody{};
@@ -188,7 +189,7 @@ void ObjectiveSet::announceAdded(const Objective* objective) const {
     showNarrative(line, nobody);
 }
 void ObjectiveSet::announceChange(const Objective* objective, const String& text, bool isCompleted, bool isSilent) const {
-    if (!theGame().hasLocalPlayer() || side != theGame().localPlayer || !objective->isAnnounced()) return;
+    if (!(*owners::game<Ref<Game>>().get()).hasLocalPlayer() || side != (*owners::game<Ref<Game>>().get()).localPlayer || !objective->isAnnounced()) return;
     if (!isSilent) playSound(isCompleted ? kObjectiveCompleted : kObjectiveFailed);
     if (!text.isEmpty()) showNarrative(text, String{});
 }
@@ -209,8 +210,8 @@ void ObjectiveSet::receiveCompleted(const ObjectiveMessage* message) { complete(
 void ObjectiveSet::receiveFailed(const ObjectiveMessage* message) { fail(message->change.name, message->change.text, message->change.isSilent); }
 
 void ObjectiveMessage::apply() const {
-    if (!theGame().hasLocalPlayer()) return;
-    ObjectiveSet* set = theGame().objectiveSets[theGame().localPlayer].get();
+    if (!(*owners::game<Ref<Game>>().get()).hasLocalPlayer()) return;
+    ObjectiveSet* set = (*owners::game<Ref<Game>>().get()).objectiveSets[(*owners::game<Ref<Game>>().get()).localPlayer].get();
     if (isKind(55)) set->receiveAll(this);
     else if (isKind(56)) set->add(added.name, added.text, added.type, added.isSilent);
     else if (isKind(57)) call(exe::fn::mission::applyAddUnit, set, {this});

@@ -1,5 +1,6 @@
 // scene_walk.cpp (module hot_scene) - the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch.
 // Every kind of node draws itself through its table; the kinds known here call each other directly.
+#include "../shared/owners.h"
 #include "scene_walk.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_levels.h"
@@ -90,7 +91,7 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
     append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
 }
 DrawEntry& newEntry(Cpu& c) {
-    EntryPool& pool = *global<Ref<EntryPool>>(exe::var::render::entries).get();
+    EntryPool& pool = *owners::renderEntries<Ref<EntryPool>>().get();
     const u32 number = callGame(c, global<u32>(exe::var::imports::interlockedIncrement), {addressOf(&pool.count)});
     return pool.entries[number - 1];
 }
@@ -196,15 +197,15 @@ void drawParticles(Cpu& c, const Walk& walk, ParticleNode& node, float size, flo
     Camera& camera = *walk.camera.get();
     const ParticleKind& kind = *node.kind.get();
     if (camera.kind == kShadow || (camera.kind == kReflection && !kind.inReflection) || (kind.group == 1 && camera.kind != kParticles)) return;
-    if (option(c, exe::var::hotScene::effectOptions, exe::fn::effects::modelOptions, 5)) return;
+    if (option(c, owners::effectOptionsPlace(), exe::fn::effects::modelOptions, 5)) return;
     if (sidesOf(c, camera, boundsOf(c, node)) == kOutside || !(node.strength > kFaintest)) return;
-    if (option(c, exe::var::hotScene::debugOptions, exe::fn::hotScene::makeDebugOptions, 4))
+    if (option(c, owners::debugOptionsPlace(), exe::fn::hotScene::makeDebugOptions, 4))
         return callReplaced(c, exe::fn::hotScene::drawParticles, {addressOf(&walk), bitsOf(size), bitsOf(opacity), sides}, addressOf(&node));
     Mesh& mesh = *node.mesh.get();
     if (x32::m32(mesh.surfaces[0].address + 0x10)) drawMesh(c, walk, mesh, {&node, 1.0f, kParticleOpacity, 0});
 }
 void drawDetailNode(Cpu& c, const Walk& walk, DetailNode& node, float size, float opacity, u32 sides) {
-    if (walk.camera->kind == kShadow && !static_cast<u8>(callGame(c, exe::fn::hotScene::shadowsUseDetail, {}, global<u32>(exe::var::hotScene::detailOptions)))) return;
+    if (walk.camera->kind == kShadow && !static_cast<u8>(callGame(c, exe::fn::hotScene::shadowsUseDetail, {}, owners::foliage<u32>()))) return;
     if (node.models) drawNode(c, walk, *x32::gp<Node>(callGame(c, exe::fn::hotScene::chooseDetail, {walk.camera.address}, node.models)), size, opacity, sides);
 }
 }  // namespace

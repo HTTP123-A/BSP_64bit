@@ -1,4 +1,5 @@
 // part_kinds.cpp - the kinds of parts an effect can have: their beginning, their end, and the parts they make.
+#include "../shared/owners.h"
 #include "effect_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -141,7 +142,7 @@ u32 createModelPart(PartKind* kind, Effect* effect) {                     // nul
     return call<Options*>(exe::fn::effects::modelOptions, 0)->hasNoModels ? 0 : createPart<exe::fn::effects::modelPartConstruct, 0x20>(kind, effect);
 }
 u32 shakeCamera(ShakeKind* kind, Effect* effect) {                        // happens at once, there is no part
-    Target* player = world()->player.get();
+    Target* player = owners::game<Ref<World>>().get()->player.get();
     if (kind->isOff || !player) return 0;
     if (!player->poseIsFresh) call(exe::fn::entity::refreshWorld, player);
     const float strength = (1.0f - length(effect->place() - player->place) / kind->reach) * kind->strength;
@@ -188,7 +189,7 @@ Ref<EffectKind>* effectByName(Ref<EffectKind>* out, const String* name, u32 isSu
 
 // ---- particle files that stay loaded
 void forgetParticleFiles(u32* table) {
-    global<u32>(exe::var::effects::particleFilesObject) = 0;
+    owners::particleFilesPlace<u32>() = 0;
     *table = exe::vtable::NoTable;
 }
 String* nameOfParticleFile(String* out, const String* name, u32) {

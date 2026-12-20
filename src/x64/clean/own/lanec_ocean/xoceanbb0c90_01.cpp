@@ -148,8 +148,10 @@ bool MpakProvider_RejectProbeDefault(u32) {
 
 // BB4140
 s32 STL_MpakFileVector_At(Object_9* self, s32 index) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + index * 36;
+    const u32 first = self->field_4;
+    if (!first || u32(index) >= u32(s32(at<u32>(self, 8) - first) / 36))
+        call(::game::exe::fn::crt::invalidParameter, 0);
+    return s32(u32(self->field_4) + u32(index) * 36u);
 }
 
 // BB4D60

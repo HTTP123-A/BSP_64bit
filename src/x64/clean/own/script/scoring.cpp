@@ -1,4 +1,5 @@
 // scoring.cpp - script functions for the result of a mission: completed or not, scores, medals, unlocked bonuses, messages of the end screen.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -7,14 +8,14 @@ namespace {
 // Most functions begin with the place of a player. In a single player game scripts leave it out: there it is the local player.
 struct PlayerThen {
     int32_t player, next;                                                    // next = number of the argument behind it
-    explicit PlayerThen(const Call& call) : player(theGame()->localPlayer), next(0) {
-        if (theGame()->sessionMode == 0) return;
+    explicit PlayerThen(const Call& call) : player(owners::game<Ref<Game>>().get()->localPlayer), next(0) {
+        if (owners::game<Ref<Game>>().get()->sessionMode == 0) return;
         player = call.integer(0);
         next = 1;
     }
 };
 // The functions that set or add a score also take (player, name, score) in a single player game and ignore the player
-int32_t nameArgument(const Call& call, const PlayerThen& who) { return theGame()->sessionMode == 0 && call.count() == 3 ? 1 : who.next; }
+int32_t nameArgument(const Call& call, const PlayerThen& who) { return owners::game<Ref<Game>>().get()->sessionMode == 0 && call.count() == 3 ? 1 : who.next; }
 
 template <ScoreWork work> void change(Call& call) {
     const PlayerThen who(call);
@@ -45,16 +46,16 @@ void setRankingOf(Call& call) {
 void forceRefresh(Call& call) { refreshScoreTable(PlayerThen(call).player); }
 void getTotalMissionScore(Call& call) {
     const int32_t player = PlayerThen(call).player;
-    call.push(player >= 0 && player < kPlayers ? theGame()->scoring->players[player].missionScore : 0);
+    call.push(player >= 0 && player < kPlayers ? owners::game<Ref<Game>>().get()->scoring->players[player].missionScore : 0);
 }
 void setFinalFunction(Call& call) { setFinalScoring(Text(call, 0)); }
 void runRealPlayTime(Call& call) { call.push(runPlayTime(call.boolean(0))); }
-void getRealPlayTime(Call& call) { call.push(theGame()->scoring->playTime); }
+void getRealPlayTime(Call& call) { call.push(owners::game<Ref<Game>>().get()->scoring->playTime); }
 // Scoring_ClearPlayerScore(player)
 void clearPlayerScore(Call& call) {
     const int32_t player = call.integer(0);
     if (!call.isInteger(0) || player < 0 || player >= kPlayers) return;
-    Scoring& scoring = *theGame()->scoring.get();
+    Scoring& scoring = *owners::game<Ref<Game>>().get()->scoring.get();
     ScoreRecord& record = scoring.players[player];
     const int32_t a = record.kept008, b = record.kept250;                    // ? what they are
     clearRecord(&record);
@@ -67,7 +68,7 @@ void clearPlayerScore(Call& call) {
 // SetAchievements([player,] name [, count])
 void setAchievements(Call& call) {
     const bool named = call.isInteger(0);
-    const int32_t player = named ? call.integer(0) : theGame()->localPlayer, name = named ? 1 : 0;
+    const int32_t player = named ? call.integer(0) : owners::game<Ref<Game>>().get()->localPlayer, name = named ? 1 : 0;
     grantAward(player, Text(call, name), call.integer(name + 1, 1));
 }
 // Scoring_GrantBonus(name, name, name, text or number)
@@ -89,13 +90,13 @@ void showEndText(const Player& player, int32_t slot, EndText which, const char* 
 void setConditionMessageOf(Call& call) {
     const PlayerThen who(call);
     if (who.player < 0 || who.player >= kPlayers) return;
-    const Player* const player = theGame()->players[who.player].get();
+    const Player* const player = owners::game<Ref<Game>>().get()->players[who.player].get();
     if (player->connection != 0) showEndText(*player, who.player, EndText::Condition, call.text(who.next));
 }
 // Scoring_SetVictoryMessage(text, second text)
 void setVictoryMessages(Call& call) {
     for (int32_t i = 0; i < kPlayers; ++i) {
-        const Player* const player = theGame()->players[i].get();
+        const Player* const player = owners::game<Ref<Game>>().get()->players[i].get();
         if (player->isComputer != 0) continue;
         showEndText(*player, i, EndText::Victory, call.text(0));
         showEndText(*player, i, EndText::Second, call.text(1));

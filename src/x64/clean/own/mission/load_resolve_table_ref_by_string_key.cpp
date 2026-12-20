@@ -1,6 +1,7 @@
 // load_resolve_table_ref_by_string_key.cpp - a saved mission field that refers to a Lua table is turned back into the table.
 // The field holds "T:" and the path of the table from the globals, its parts split by "|": "|name" is a field of the table by name,
 // "|#3" a field by number. The field is found by a string key (the number-key twin is 6AE400); the table found replaces the text.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/strings.h"
 #include "own/shared/exe_frame.h"
@@ -111,7 +112,7 @@ u32 resolveTableRefByStringKey(s32, s32, s32, s32, s32, s32 nameLength, u32 name
     substring(text, at(entry, kPath), kPathStart, kToTheEnd);
     release(frameWord<String>(entry, kText));
 
-    call(exe::fn::lua::globals, x32::m32(exe::var::theGame) + kGlobalsOwner, {table});
+    call(exe::fn::lua::globals, owners::game<u32>() + kGlobalsOwner, {table});
     if (frameWord<String>(entry, kPath).length != 0) {
         ExeFrame loopRegisters(kLoopRegisterBytes);
         do enterNextField(entry);

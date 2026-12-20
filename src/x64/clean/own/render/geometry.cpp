@@ -1,4 +1,5 @@
 // geometry.cpp - sections (one draw call each) and geometry: what they are made of; materials and their numbers; targets of a camera.
+#include "../shared/owners.h"
 #include "render_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_streams.h"
@@ -67,7 +68,7 @@ void rebuildLayout(Section* self, Geometry* from) {                       // aft
         declarations[i] = callVirtual(self->streams[i].get(), kDeclarationOf);
         declarations[4] = static_cast<u32>(i + 1);
     }
-    self->layout.address = callVirtual(renderer(), 16, {declarations});
+    self->layout.address = callVirtual(owners::renderer<Ref<Renderer>>().get(), 16, {declarations});
 }
 u8 isIndexed(WholeSection* self) { return self->isIndexed; }
 

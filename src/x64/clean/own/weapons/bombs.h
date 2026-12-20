@@ -1,5 +1,6 @@
 // bombs.h - everything that is dropped: bombs, rockets, depth charges, and torpedoes once they are in the water.
 #pragma once
+#include "../shared/owners.h"
 #include "shells.h"
 #include "sectors.h"
 
@@ -102,7 +103,7 @@ inline void __fastcall steer(Torpedo* torpedo, Edx, float dt) {
     refresh(torpedo);
     const float yaw = arcTangent(torpedo->world.forward.x, torpedo->world.forward.z);
     float rate = -wrapped(yaw - torpedo->heading);
-    const float scale = difficulty(modifiers()->torpedoTurn, kTorpedoTurnModifier, torpedo);
+    const float scale = difficulty(static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>())->torpedoTurn, kTorpedoTurnModifier, torpedo);
     const float most = static_cast<float>(double(cls->turnRate) * kPi / 180.0 * scale);
     if (rate > most) rate = most;
     if (rate < -most) rate = -most;
@@ -112,7 +113,7 @@ inline void __fastcall steer(Torpedo* torpedo, Edx, float dt) {
 // the water brakes more across than along, the engine pushes forward
 inline Vec3 swim(const Torpedo* torpedo, const Vec3& velocity, const Vec3& forward, float dt) {
     const Vec3 along = forward * dot(forward, velocity), across = velocity - along;
-    const float thrust = torpedo->thrust * difficulty(modifiers()->torpedoSpeed, kTorpedoSpeedModifier, torpedo);
+    const float thrust = torpedo->thrust * difficulty(static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>())->torpedoSpeed, kTorpedoSpeedModifier, torpedo);
     return along * (1.0f - torpedo->brakeAlong * dt) + across * (1.0f - torpedo->brakeAcross * dt) + forward * (thrust * dt);
 }
 inline void __fastcall torpedoStep(Torpedo* torpedo, Edx, float dt) {

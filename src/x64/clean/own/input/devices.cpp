@@ -1,5 +1,6 @@
 // devices.cpp - the devices of InputDevices: which of them are in use, and how each one reads its hardware and answers "is this control down,
 // what is its value". DirectInput and XInput are called through the game (their objects and import entries), as the game does.
+#include "../shared/owners.h"
 #include "input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cmath>
@@ -88,7 +89,7 @@ bool tickKeyboard(Keyboard* k, float) {                                    // 0x
     if (static_cast<s32>(directInput(k->directInput, kPoll)) < 0) { directInput(k->directInput, kAcquire); return false; }
     directInput(k->directInput, kGetDeviceState, static_cast<u32>(sizeof k->read), addressOf(k->read));
     for (u8& key : k->read) key = key >> 7;                               // DirectInput: bit 7 = down
-    if (application()->ignoresKeys) std::memset(k->read, 0, sizeof k->read);
+    if (owners::application<Ref<Application>>().get()->ignoresKeys) std::memset(k->read, 0, sizeof k->read);
     for (u32 key = 0; key < limits::kKeys; ++key) {
         k->before[key] = k->now[key];
         k->now[key] = static_cast<u8>(callVirtual(k, kIsDown, {key}));
@@ -120,11 +121,11 @@ bool tickMouse(Mouse* m, float) {                                          // 0x
     m->isRead = false;
     if (!m->directInput) return false;
     if (!m->cooperates) {
-        const u32 window = call(exe::fn::application::window, application());
+        const u32 window = call(exe::fn::application::window, owners::application<Ref<Application>>().get());
         directInput(m->directInput, kSetCooperativeLevel, window, kExclusiveForeground);
         m->cooperates = true;
     }
-    if (Application* app = application(); app->mouseSettingsChanged) {
+    if (Application* app = owners::application<Ref<Application>>().get(); app->mouseSettingsChanged) {
         app->mouseSettingsChanged = false;
         m->swapsButtons = call(global<u32>(exe::var::imports::getSystemMetrics), 0, {kSwapButtons}) != 0;
         m->doubleClickSeconds = static_cast<float>(static_cast<double>(call(global<u32>(exe::var::imports::getDoubleClickTime), 0)) / 1000.0);
@@ -172,7 +173,7 @@ bool joystickBindingDown(Joystick* j, const JoystickBinding* b) {          // 0x
 namespace {
 s32 truncated(double x) { return x >= -2147483648.0 && x < 2147483648.0 ? static_cast<s32>(x) : static_cast<s32>(0x80000000u); }   // _ftol2
 float clockSeconds() {
-    const u32 ticks = callVirtual(global<Ref<void>>(exe::var::timer).get(), 5);   // {s64 ticks, s64 ticks per second}
+    const u32 ticks = callVirtual(owners::timer<Ref<void>>().get(), 5);   // {s64 ticks, s64 ticks per second}
     const auto word64 = [](u32 at) { return static_cast<int64_t>(static_cast<uint64_t>(x32::m32(at)) | static_cast<uint64_t>(x32::m32(at + 4)) << 32); };
     return static_cast<float>(static_cast<double>(word64(ticks)) / static_cast<double>(word64(ticks + 8)));
 }

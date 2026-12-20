@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "renderer_draw_debug_sprite_records_types.h"
 
 namespace game::render_renderer_draw_debug_sprite_records {
-inline Ref<FrameObjects>& g_frameObjects = global<Ref<FrameObjects>>(game::exe::var::render::entries);
+inline Ref<FrameObjects>& g_frameObjects = owners::renderEntries<Ref<FrameObjects>>();
 namespace exe {
 inline s32 RendererRecords40_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B22A70, game::exe::fn::render::BSP_RendererRecords40_Reserve, self, {a1}); }
 inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B46A70, game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix, self, edx_); }

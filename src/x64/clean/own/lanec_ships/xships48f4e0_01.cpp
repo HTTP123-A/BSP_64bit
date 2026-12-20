@@ -1,5 +1,6 @@
 // xships48f4e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships48f4e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -55,37 +56,61 @@ at48F53A:
 Object_35* STL_BitVector_CopyBackward(Object_35* object, u32, u32* to, u32 arg4, s32 arg5, u32* to2, u32 arg7, s32 arg8, u32* to3, u32 arg10) {
     while (to != to2 || arg4 != arg7) {
         if (arg7 == 0u) {
-            --to2;
+            checked::checkIterator(arg5 && to2);
+            const u32 sourceFirst = at<u32>(u32(arg5), 8);
+            checked::checkIteratorRange(sourceFirst, at<u32>(u32(arg5), 12));
+            checked::checkIterator(addressOf(to2) > sourceFirst);
+            to2 = advance(to2, -4);
             arg7 = 31u;
         }
         else {
             --arg7;
         }
+        checked::checkIterator(arg5 != 0);
         if (arg10 == 0u) {
-            --to3;
+            checked::checkIterator(arg8 && to3);
+            const u32 destinationFirst = at<u32>(u32(arg8), 8);
+            checked::checkIteratorRange(destinationFirst, at<u32>(u32(arg8), 12));
+            checked::checkIterator(addressOf(to3) > destinationFirst);
+            to3 = advance(to3, -4);
             arg10 = 31u;
         }
         else {
             --arg10;
         }
+        checked::checkIterator(arg8 != 0);
+        checked::checkIterator(arg5 && to2);
+        const u32 sourceFirst = at<u32>(u32(arg5), 8);
+        checked::checkIteratorRange(sourceFirst, at<u32>(u32(arg5), 12));
+        checked::checkIterator((u32(s32(addressOf(to2) - sourceFirst) >> 2) << 5) + arg7 < at<u32>(u32(arg5), 0));
         if (!(*to2 & (1u << s32(arg7 & 0x1Fu)))) {
+            checked::checkIterator(arg8 && to3);
+            const u32 destinationFirst = at<u32>(u32(arg8), 8);
+            checked::checkIteratorRange(destinationFirst, at<u32>(u32(arg8), 12));
+            checked::checkIterator((u32(s32(addressOf(to3) - destinationFirst) >> 2) << 5) + arg10 < at<u32>(u32(arg8), 0));
             *to3 = *to3 & ~s32(1u << s32(arg10 & 0x1Fu));
         }
         else {
+            checked::checkIterator(arg8 && to3);
+            const u32 destinationFirst = at<u32>(u32(arg8), 8);
+            checked::checkIteratorRange(destinationFirst, at<u32>(u32(arg8), 12));
+            checked::checkIterator((u32(s32(addressOf(to3) - destinationFirst) >> 2) << 5) + arg10 < at<u32>(u32(arg8), 0));
             *to3 = *to3 | (1u << s32(arg10 & 0x1Fu));
         }
     }
     object->field_0 = 0;
     object->field_4.address = addressOf(to3);
     object->field_8 = arg10;
+    checked::checkIterator(arg8 != 0);
     object->field_0 = arg8;
     return object;
 }
 
 // 5540C0
 void STL_InputDeviceIterator_Next(Object_49* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
-    if (child_4->field_99 != 0) return;
+    checked::checkIterator(child_4->field_99 == 0);
     auto* child_8 = child_4->field_8.get();
     if (child_8->field_99 != 0) {
         auto* child_42 = child_4->field_4.get();
@@ -737,7 +762,9 @@ void STL_List_Clear(Object_46* self) {
 // 93A940
 Object_2* function_93A940(Object_1* self, Object_2* object) {
     const s32 value_8 = self->field_8;
+    const u32 first = at<u32>(self, 4);
     object->field_0.address = 0;
+    checked::checkIteratorRange(first, value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;

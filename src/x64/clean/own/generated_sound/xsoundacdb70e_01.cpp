@@ -1,6 +1,7 @@
 // xsoundacdb70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsoundacdb70e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsoundacdb70e {
@@ -105,7 +106,10 @@ GuiSound* GuiSound_ScalarDeletingDestructor(GuiSound* self, u32 arg1) {
 void SingletonLifetime_Destroy(SingletonLifetime* self) {
     while (exe::PointerVector_Count(self) != 0) {
         const s32 value_8 = self->field_8;
-        Ref<Object_11>* p = pointer<Ref<Object_11>>(value_8 - 4);
+        checked::checkIteratorRange(self->field_4, value_8);
+        Ref<Object_11>* p = pointer<Ref<Object_11>>(u32(value_8) - 4);
+        checked::checkIteratorPoint(self, addressOf(p));
+        checked::checkIterator(addressOf(p) < u32(self->field_8));
         const s32 value_4 = self->field_4;
         auto* p2 = (*p).get();
         if (value_4 != 0) {

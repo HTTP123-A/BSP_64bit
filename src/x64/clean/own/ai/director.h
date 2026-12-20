@@ -1,5 +1,6 @@
 // director.h - the object that keeps the orders of a unit, and what one can ask and tell it.
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ai_calls.h"
 
@@ -27,6 +28,6 @@ inline void addOrder(Director* director, u32 order, const Target& target) { call
 inline void insertOrder(Director* director, u32 order, const Target& target) { callVia<u32>(k3_0071D980, ::game::exe::fn::weaponDirector::sendOverrideCommand, director, {order, &target}); }
 inline void setOwnTargets(Director* director, s32 stage) { callVia<u32>(k3_0071D9E0, ::game::exe::fn::planes::raiseStage, director, {stage}); }                              // ?
 
-inline bool isOutsideMap(const Vec3& place) { return callVia<bool>(k3_0071C4F0, ::game::exe::fn::planes::isOutsideMap, theGame(), {&place}); }
+inline bool isOutsideMap(const Vec3& place) { return callVia<bool>(k3_0071C4F0, ::game::exe::fn::planes::isOutsideMap, owners::game<Ref<Game>>().get(), {&place}); }
 inline bool isLedByComputer(const Unit* unit) { return unit->leadingParty == 8 || call<bool>(::game::exe::fn::entity::isComputerPlayer, 0, {unit->leadingParty}); }
 }  // namespace game::ai

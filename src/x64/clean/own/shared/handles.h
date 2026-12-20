@@ -21,6 +21,9 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#if !defined(BSP_CHECK_ADDRESSES)
+#include <bit>
+#endif
 #else
 #include <sys/mman.h>
 #endif
@@ -87,11 +90,9 @@ inline void* ownerCheckedPage(std::size_t size) {
     throw std::bad_alloc();
 }
 #endif
-#if defined(_WIN32)
+#if defined(_WIN32) && defined(BSP_CHECK_ADDRESSES)
 inline HANDLE ownerHeapMade() {
-#if defined(BSP_CHECK_ADDRESSES)
     ownerGuards();
-#endif
     for (int attempt = 0; ; ++attempt) {
         HANDLE heap = HeapCreate(0, 0, 0);
         void* probe = heap ? HeapAlloc(heap, 0, 16) : nullptr;
@@ -107,11 +108,110 @@ inline HANDLE ownerHeapMade() {
     }
 }
 inline HANDLE ownerHeap() { static const HANDLE heap = ownerHeapMade(); return heap; }
+#elif defined(_WIN32)
+#pragma comment(lib, "onecore.lib")
+inline void* ownerRegion(std::size_t bytes, DWORD flags) {
+    MEM_ADDRESS_REQUIREMENTS range{};
+    range.LowestStartingAddress = reinterpret_cast<void*>(2 * kOwnerLimit);
+    MEM_EXTENDED_PARAMETER param{};
+    param.Type = MemExtendedParameterAddressRequirements;
+    param.Pointer = &range;
+    void* p = VirtualAlloc2(nullptr, nullptr, bytes, MEM_RESERVE | flags, PAGE_READWRITE, &param, 1);
+    if (!p) throw std::bad_alloc();
+    return p;
+}
+
+struct alignas(16) OwnerBlock {
+    OwnerBlock* next;
+    unsigned bin;
+};
+constexpr unsigned ownerBins = 13; // 16 through 65536
+struct OwnerArena {
+    SRWLOCK mutex = SRWLOCK_INIT;
+    void lock() { AcquireSRWLockExclusive(&mutex); }
+    void unlock() { ReleaseSRWLockExclusive(&mutex); }
+    OwnerBlock* free[ownerBins]{};
+    char* cursor = nullptr;
+    std::size_t left = 0, committed = 0;
+
+    OwnerBlock* take(unsigned bin) {
+        if (free[bin]) {
+            auto p = free[bin];
+            free[bin] = p->next;
+            return p;
+        }
+        const auto stride = sizeof(OwnerBlock) + (16u << bin);
+        if (left < stride) {
+            constexpr auto region = 64u << 20;
+            cursor = static_cast<char*>(ownerRegion(region, 0));
+            left = region;
+            committed = 0;
+        }
+        if (committed < stride) {
+            const auto n = (stride - committed + kOwnerGranule - 1) & ~(kOwnerGranule - 1);
+            if (!VirtualAlloc(cursor + committed, n, MEM_COMMIT, PAGE_READWRITE)) throw std::bad_alloc();
+            committed += n;
+        }
+        auto p = new (cursor) OwnerBlock{nullptr, bin};
+        cursor += stride;
+        left -= stride;
+        committed -= stride;
+        return p;
+    }
+};
+// Trivial storage stays valid for late static frees.
+inline OwnerArena ownerArena;
+struct OwnerCache {
+    OwnerBlock* head[ownerBins];
+    unsigned count[ownerBins];
+    bool closed;
+    void drain(unsigned bin, unsigned keep) {
+        std::lock_guard guard(ownerArena);
+        while (count[bin] > keep) {
+            auto p = head[bin];
+            head[bin] = p->next;
+            --count[bin];
+            p->next = ownerArena.free[bin];
+            ownerArena.free[bin] = p;
+        }
+    }
+};
+inline thread_local OwnerCache ownerCache{};
+struct OwnerDrain {
+    ~OwnerDrain() {
+        ownerCache.closed = true;
+        for (unsigned i = 0; i < ownerBins; ++i)
+            if (ownerCache.count[i]) ownerCache.drain(i, 0);
+    }
+};
+inline OwnerCache& ownerLocal() {
+    if (!ownerCache.closed) {
+        static thread_local OwnerDrain drain;
+        (void)drain;
+    }
+    return ownerCache;
+}
+inline OwnerBlock* ownerTake(std::size_t bytes) {
+    if (bytes > kOwnerGranule) {
+        if (bytes > SIZE_MAX - sizeof(OwnerBlock)) throw std::bad_alloc();
+        return new (ownerRegion(bytes + sizeof(OwnerBlock), MEM_COMMIT)) OwnerBlock{nullptr, ownerBins};
+    }
+    const unsigned bin = bytes <= 16 ? 0 : std::bit_width(unsigned(bytes - 1)) - 4;
+    auto& cache = ownerLocal();
+    if (auto p = cache.head[bin]) {
+        cache.head[bin] = p->next;
+        --cache.count[bin];
+        return p;
+    }
+    std::lock_guard guard(ownerArena);
+    return ownerArena.take(bin);
+}
 #endif
 inline void* ownerAllocate(std::size_t bytes) {
 #if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
-    void* block = HeapAlloc(ownerHeap(), 0, bytes);
-    if (!block) throw std::bad_alloc();
+    void* block = ownerTake(bytes) + 1;
+    static const bool first = (ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(block), true);
+    (void)first;
     if (!ownerAbove4GB(block)) ownerStop("heap block is below 4 GB", block);
     return block;
 #else
@@ -130,7 +230,16 @@ inline void* ownerAllocate(std::size_t bytes) {
 inline void ownerRelease(void* block) {
     if (!block) return;
 #if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
-    HeapFree(ownerHeap(), 0, block);
+    auto p = static_cast<OwnerBlock*>(block) - 1;
+    const auto bin = p->bin;
+    if (bin == ownerBins) {
+        VirtualFree(p, 0, MEM_RELEASE);
+        return;
+    }
+    auto& cache = ownerLocal();
+    p->next = cache.head[bin];
+    cache.head[bin] = p;
+    if (++cache.count[bin] > 64 || cache.closed) cache.drain(bin, cache.closed ? 0 : 32);
 #elif defined(_WIN32)
     VirtualFree(static_cast<char*>(block) - 16, 0, MEM_RELEASE);
 #else
@@ -140,8 +249,10 @@ inline void ownerRelease(void* block) {
 }
 inline std::uintptr_t ownerHeapStart() {
     static const bool said = [] {
-#if defined(_WIN32)
+#if defined(_WIN32) && defined(BSP_CHECK_ADDRESSES)
         (void)ownerHeap();
+#elif defined(_WIN32)
+        ownerRelease(ownerAllocate(1));
 #else
         void* probe = ownerAllocate(1);
         ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(probe);

@@ -1,4 +1,5 @@
 // profile_archive.cpp - the profile as a file, and the requests to the storage that reads and writes it. Names and places are those of the installed game.
+#include "../shared/owners.h"
 #include "profile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
@@ -130,7 +131,7 @@ namespace {
 enum { kOnFirstFileOpen = ::game::exe::fn::playerProfile::onStorageWriteComplete, kOnProfileOpen = ::game::exe::fn::mission::onProfileOpen };
 // the storage is open for the first of two files: settings, then the profile
 void onFirstFileOpen() {
-    if (storage().result == Storage::kFailed) {
+    if ((*owners::storage<Ref<Storage>>().get()).result == Storage::kFailed) {
         profile().clearSaveName();
         return callOnce(exe::var::mission::whenDone);
     }
@@ -139,7 +140,7 @@ void onFirstFileOpen() {
     Storage::afterwards(exe::fn::mission::settingsWritten);
 }
 void onProfileOpen() {
-    if (storage().result == Storage::kFailed) return callOnce(exe::var::mission::whenDone);
+    if ((*owners::storage<Ref<Storage>>().get()).result == Storage::kFailed) return callOnce(exe::var::mission::whenDone);
     const FileWriter writer;
     profile().write(writer.archive());
     Storage::afterwards(exe::fn::mission::profileWritten);
@@ -148,26 +149,26 @@ void onProfileOpen() {
 
 void Profile::requestRead(const String& fileName, u32 function) {
     saveName.assign(fileName.view());
-    if (!storage().hasFile(saveName, Storage::kProfile)) {
+    if (!(*owners::storage<Ref<Storage>>().get()).hasFile(saveName, Storage::kProfile)) {
         reset();
         if (function) call(function, 0);
         return;
     }
     game::global<u32>(exe::var::mission::whenDone) = function;
-    storage().read(saveName, Storage::kProfile, exe::fn::mission::profileRead);
+    (*owners::storage<Ref<Storage>>().get()).read(saveName, Storage::kProfile, exe::fn::mission::profileRead);
 }
 // the same file name again is only written when always is set
 void Profile::requestWrite(const String& fileName, u32 function, bool always) {
     const bool writes = always || game::differentNames(saveName, fileName);
     saveName.assign(fileName);                                          // the game's String = (self test, length, then the bytes)
     game::global<u32>(exe::var::mission::whenDone) = function;
-    if (writes) storage().writeAll(fileName, kOnFirstFileOpen);
+    if (writes) (*owners::storage<Ref<Storage>>().get()).writeAll(fileName, kOnFirstFileOpen);
 }
 void Profile::requestWriteAgain(bool withCheckpoint, u32 function) {
-    if (hasSaveName() && storage().canWrite) {
+    if (hasSaveName() && (*owners::storage<Ref<Storage>>().get()).canWrite) {
         game::global<u32>(exe::var::mission::whenDone) = function;
         game::global<u8>(exe::var::mission::rewritesCheckpoint) = withCheckpoint;
-        return storage().write(saveName, Storage::kProfile, kOnProfileOpen);
+        return (*owners::storage<Ref<Storage>>().get()).write(saveName, Storage::kProfile, kOnProfileOpen);
     }
     if (withCheckpoint) call(exe::fn::mission::clearCheckpoint, call<void*>(exe::fn::mission::checkpoints, 0));
     if (function) call(function, 0);

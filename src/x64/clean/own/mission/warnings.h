@@ -82,5 +82,5 @@ struct Warnings {
     void removeListener(const String* channel, const String* name);
 };
 AT(Warnings, isOff, 0xD0); AT(Warnings, waiting, 0xE0); AT(Warnings, speaking, 0xEC); AT(Warnings, channels, 0xF8); AT(Warnings, hasScriptText, 0x104); AT(Warnings, texts, 0x108); AT(Warnings, quietUnits, 0x15C); AT(Warnings, raidSounds, 0x184);
-inline Warnings* warnings() { return game::global<Ref<Warnings>>(exe::var::missionEvents).get(); }
+
 }  // namespace mission

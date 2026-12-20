@@ -1,4 +1,5 @@
 // catapult.cpp - float planes of battleships, cruisers and submarines: who may start, how the catapult turns, when the plane leaves it.
+#include "../../shared/owners.h"
 #include "racks_types.h"
 #include <cmath>
 
@@ -32,7 +33,7 @@ void setStock(CatapultShip* ship, s32 planes) {
 }
 bool canPay(CatapultShip* ship, s32 player) {                           // only in the modes with support points
     constexpr s32 kLastModeWithPoints = 3;
-    const u32 game = global<u32>(exe::var::theGame);
+    const u32 game = owners::game<u32>();
     if (sessionMode() == kAlone || call<u32>(exe::fn::session::gameMode, game) > static_cast<u32>(kLastModeWithPoints)) return true;
     if (player < 0) player = global<s32>(game + 0x18EC);
     if (player < 0) return true;

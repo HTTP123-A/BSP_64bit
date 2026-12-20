@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "landing_troops_construct_types.h"
 
 namespace game::ships_landing_troops_construct {
-inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_game = owners::game<Ref<Game>>();
 
 namespace exe {
 inline void Matrix_Copy4x4X87(Word self, Word from) { callVia<u32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {from}); }

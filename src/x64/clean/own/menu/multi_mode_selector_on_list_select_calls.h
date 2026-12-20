@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "multi_mode_selector_on_list_select_types.h"
 
 namespace game::menu_multi_mode_selector_on_list_select {
-inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline s32& g_E188A8 = owners::game<s32>();
 inline s32& g_E19610 = global<s32>(game::exe::var::menu::modeResetValue);
 inline s32& g_E19614 = global<s32>(game::exe::var::menu::modeResetValue2);
 inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::network);

@@ -1,4 +1,5 @@
 // heights.cpp - the height generator: small waves are drawn into one picture, then heights around the camera, then slopes; and the copy of the heights for the points of the grid.
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -59,7 +60,7 @@ void render(HeightGenerator* self, Texture* waves, Camera* eye) {
 }
 void readBack(HeightGenerator* self) {                                    // for cards whose vertex shaders cannot read a texture
     constexpr u32 kReadOnly = 0x10;
-    call(::game::exe::fn::render::copyTarget, renderer(), {self->vertexSurface, self->copySurface});
+    call(::game::exe::fn::render::copyTarget, owners::renderer<Ref<Renderer>>().get(), {self->vertexSurface, self->copySurface});
     const LockedPixels from = self->copySurface->lock(kReadOnly);
     VertexStream* stream = shownStream(self);
     void* to = stream->lock(0, 0, 0);
@@ -72,8 +73,8 @@ void readBack(HeightGenerator* self) {                                    // for
 // ---- life
 void createStreams(HeightGenerator* self, u32 width, u32 height) {
     clearAll(self->streams[0], self->streams[1]);
-    VertexLayout* format = renderer()->vertexFormat("oceanheightmap.mvfm");
-    for (auto& stream : self->streams) adopt(stream, renderer()->vertexStream(width * height, 1, format));
+    VertexLayout* format = owners::renderer<Ref<Renderer>>().get()->vertexFormat("oceanheightmap.mvfm");
+    for (auto& stream : self->streams) adopt(stream, owners::renderer<Ref<Renderer>>().get()->vertexStream(width * height, 1, format));
     letGo(format);
 }
 void resize(HeightGenerator* self, u32 width, u32 height) {
@@ -97,7 +98,7 @@ HeightGenerator* constructBase(HeightGenerator* self, WaveField* field, u32 widt
     setRef(self->field, field);
     self->look = *look;
     const Size sharpSize{sharp(width), sharp(height)}, size{width, height};
-    Renderer* r = renderer();
+    Renderer* r = owners::renderer<Ref<Renderer>>().get();
     adopt(self->targets[0], r->texture(sharpSize, 1, kHalf4, kTarget));
     adopt(self->targets[1], r->texture(sharpSize, 1, kColour8, kTarget));
     adopt(self->vertexHeights, r->texture(size, 1, kHalf4, kTarget));
@@ -116,7 +117,7 @@ HeightGenerator* construct(HeightGenerator* self, WaveField* field, u32 width, u
     self->table = ::game::exe::vtable::Heights;
     Surface* first = self->targetSurfaces[0].get();
     const u32 high = first->height();                                     // the exe asks the height first
-    Surface* depth = renderer()->depth({first->width(), high}, kDepth24);
+    Surface* depth = owners::renderer<Ref<Renderer>>().get()->depth({first->width(), high}, kDepth24);
     const auto make = [&](Counted<FrameTargets>& place, Surface* colour) {
         place.address = addressOf(newTargets());
         setTargets(place.get(), colour, depth);

@@ -1,4 +1,5 @@
 // mission.cpp - script functions for the course of a mission: dialogs, texts, countdown, time and weather, pause, end, players.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -26,18 +27,18 @@ void narrativeSize(Call& call) { call.push(textCount()); }
 void countdown(Call& call) {
     const CallValues given(call.owner.state, kAllArguments, 4);
     if (given.count() < 3) return;
-    showCountdown(hud(), given.text(0), given.content(2));
+    showCountdown(owners::view<Ref<Hud>>().get(), given.text(0), given.content(2));
     startCountdown(given.content(0), given.content(1), given.content(2), given.count() >= 4 ? given.text(3) : String{}, given.count() >= 5 ? given.copyFrom(4) : nullptr);
 }
 // CountdownCancel() -> seconds that were left
 void countdownCancel(Call& call) {
-    hideCountdown(hud());
+    hideCountdown(owners::view<Ref<Hud>>().get());
     float left = 0.0f;
     stopCountdown(&left);
     call.push(left);
 }
 void countdownTimeLeft(Call& call) {
-    const CountdownAndTexts& texts = *theGame()->texts.get();
+    const CountdownAndTexts& texts = *owners::game<Ref<Game>>().get()->texts.get();
     call.push(std::max(0.0f, texts.countdownSeconds - (gameTime() - texts.countdownStart)));
 }
 
@@ -54,19 +55,19 @@ void getDayTime(Call& call) {
 void setWeatherOf(Call& call) { setWeather(call.text(0)); }
 
 // ---- the running game
-void getDifficulty(Call& call) { call.push(theGame()->sessionMode == 0 ? theGame()->difficulty : 2); }
+void getDifficulty(Call& call) { call.push(owners::game<Ref<Game>>().get()->sessionMode == 0 ? owners::game<Ref<Game>>().get()->difficulty : 2); }
 void enableInput(Call& call) {
     constexpr int32_t kScriptBlocks = 30, kFree = 0, kBlocked = 5;           // ? words
     setInputLevel(kScriptBlocks, call.boolean(0) ? kFree : kBlocked);
 }
 void pause(Call& call) { pauseGame(call.boolean(0)); }
 // SetSkipMovie([name]): what comes when the player skips the film. ?
-void setSkipMovie(Call& call) { theGame()->movies->skipTo.assign(call.has(0) ? call.text(0) : ""); }
+void setSkipMovie(Call& call) { owners::game<Ref<Game>>().get()->movies->skipTo.assign(call.has(0) ? call.text(0) : ""); }
 // LuaGame_EndScene(): a lost mission of a single player offers a new start
 void endSceneOf(Call&) {
-    const Scoring& scoring = *theGame()->scoring.get();
+    const Scoring& scoring = *owners::game<Ref<Game>>().get()->scoring.get();
     const bool isLost = scoring.players[scoring.player].isCompleted == 0;
-    if (!isLost || theGame()->sessionMode != 0) return endScene(false);
+    if (!isLost || owners::game<Ref<Game>>().get()->sessionMode != 0) return endScene(false);
     if (hasCheckpoint()) {
         raisePrompt(5, game::OwnedString("globals.restartfromcheckpoint"), 4);
         focusFirstAnswer();
@@ -80,12 +81,12 @@ void endTraining(Call&) { endScene(true); }
 // ---- players of a game: places 0 .. 7
 Player* playerArgument(const Call& call) {
     const int32_t slot = call.integer(0);
-    return theGame() != nullptr && slot >= 0 && slot < kPlayers ? theGame()->players[slot].get() : nullptr;
+    return owners::game<Ref<Game>>().get() != nullptr && slot >= 0 && slot < kPlayers ? owners::game<Ref<Game>>().get()->players[slot].get() : nullptr;
 }
 void getPlayerIndexBySlot(Call& call) {
     // DIFFS1219: as 8ABD86..8ABD99: the slot is NOT tested (any number reads the word at game + 18CC + 4 * slot, 32-bit address arithmetic); no game = 0
     const int32_t slot = call.integer(0);
-    const Game* const game = theGame();
+    const Game* const game = owners::game<Ref<Game>>().get();
     if (game == nullptr) return call.push(0);
     const Player* const player = ptr<const Ref<Player>>(game::addressOf(&game->players[0]) + static_cast<uint32_t>(slot) * 4u)->get();
     call.push(player != nullptr ? player->index : 0);                        // a null player: the exe faults at [0 + 1C]
@@ -98,13 +99,13 @@ void getValidPlayerInSlot(Call& call) {
 void getPlayers(Call& call) {
     lua_cpp::LuaTable table(call);
     for (int32_t i = 0; i < kPlayers; ++i)
-        if (theGame()->players[i]->isComputer == 0) putInteger(&table.value, i, theGame()->players[i]->side);
+        if (owners::game<Ref<Game>>().get()->players[i]->isComputer == 0) putInteger(&table.value, i, owners::game<Ref<Game>>().get()->players[i]->side);
 }
 // GetPlayerDetails() -> {[place] = {party, ai, playerindex, playerslot, playerName, ailevel}}
 void getPlayerDetails(Call& call) {
     lua_cpp::LuaTable table(call);
     for (int32_t i = 0; i < kPlayers; ++i) {
-        const Player& player = *theGame()->players[i].get();
+        const Player& player = *owners::game<Ref<Game>>().get()->players[i].get();
         if (player.isUsed == 0 || (player.isComputer != 0 && player.isComputerShown == 0)) continue;
         addTable(&table.value, i);
         LuaValue one;
@@ -117,7 +118,7 @@ void getPlayerDetails(Call& call) {
         putInteger(entry, "ailevel", player.computerLevel);
     }
 }
-void isLimboGuiActive(Call& call) { call.push(hud() != nullptr && hud()->limbo && hud()->limbo->isActive != 0); }
+void isLimboGuiActive(Call& call) { call.push(owners::view<Ref<Hud>>().get() != nullptr && owners::view<Ref<Hud>>().get()->limbo && owners::view<Ref<Hud>>().get()->limbo->isActive != 0); }
 void nothing(Call&) {}                                                       // Save: the publisher took the body out. EndSCore: only works in network games
 
 const Row kRows[] = {

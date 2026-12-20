@@ -1,5 +1,6 @@
 // xships4b4b40_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships4b4b40_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -422,6 +423,7 @@ s32 STL_StringIntMap_Subscript(Object_29* self, s32 arg1) {
     u32 local[2]{};
     Object_30 local2{};
     u32 local3[5]{};
+    checked::checkIterator(self != nullptr);
     if (result == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, result + 12)) {
         local2.field_0 = 0;
         local2.field_4 = 0;
@@ -431,6 +433,7 @@ s32 STL_StringIntMap_Subscript(Object_29* self, s32 arg1) {
         result = result2->field_4;
         exe::STL_MissionObjectivePair_DestroyStrings(local3);
     }
+    checked::checkIteratorNode(addressOf(self), result);
     return result + 20;
 }
 
@@ -481,6 +484,7 @@ void* STL_Map_Subscript(Object_8* self, s32* key) {
         local3.field_4.address = 0;
         local3.field_8 = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -516,6 +520,7 @@ void STL_inst_752C80(s32 value, s32 arg1, s32 arg2) {
 
 // 7534D0
 Object_35* STL_inst_7534D0(Object_34* self, Object_35* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 inst = exe::STL_inst_7521C0(arg5, self->field_8, arg3);
         exe::STL_inst(inst, self->field_8, self, object);
@@ -529,7 +534,9 @@ Object_35* STL_inst_7534D0(Object_34* self, Object_35* object, s32 arg2, s32 arg
 // 754220
 void STL_inst_754220(Object_36* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::STL_inst_7534D0(self, local, self, value_4, self, value_8);
 }

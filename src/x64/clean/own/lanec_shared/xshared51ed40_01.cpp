@@ -1,5 +1,6 @@
 // xshared51ed40_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared51ed40_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -141,7 +142,8 @@ void HudFormationScreen_OnListboxActivateNoOp(u32, u32) {
 
 // 533B80
 s32 function_533B80(Object_6* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4);
 }
 
 // 538CE0

@@ -1,6 +1,7 @@
 // menu.h - what all menu and HUD files share: widgets, screens, the few functions and variables of the game everybody needs.
 // Field names of Widget are those of modules/gui/gui_types.h (gui_cpp); "?" = a guess from the use.
 #pragma once
+#include "../shared/owners.h"
 #include "../shared/containers.h"
 #include "addresses.h"
 
@@ -112,19 +113,19 @@ void destroyScreen(Screen* s);
 
 // ---- the one-of-a-kind objects
 struct Game;
-inline void* theGame() { return object<void>(exe::var::theGame); }
-template <class T> T& ofGame(u32 offset) { return field<T>(theGame(), offset); }
+
+template <class T> T& ofGame(u32 offset) { return field<T>(owners::game<hot::Ref<void>>().get(), offset); }
 inline s32 missionState() { return ofGame<s32>(0x5D4); }
 inline bool isNetworkGame() { return ofGame<s32>(0x1FE4) != 0; }
-inline bool actionPressed(s32 action) { return call<bool>(exe::fn::input::actionPressed, theGame(), {action}); }                                // once per press
-inline bool actionRepeats(s32 action) { return call<bool>(exe::fn::input::actionRepeats, theGame(), {action}); }                                // once, then again while held
+inline bool actionPressed(s32 action) { return call<bool>(exe::fn::input::actionPressed, owners::game<hot::Ref<void>>().get(), {action}); }                                // once per press
+inline bool actionRepeats(s32 action) { return call<bool>(exe::fn::input::actionRepeats, owners::game<hot::Ref<void>>().get(), {action}); }                                // once, then again while held
 inline void* input() { return call<void*>(exe::fn::input::get, 0); }
 inline void setInputContext(s32 context, s32 level) { call(exe::fn::input::setContext, input(), {context, level}); }
-inline Widget* controlledUnit() { return object<Widget>(exe::var::playerObject); }
-inline void* hud() { return object<void>(exe::var::view); }                  // InGameInterface: the screens of a battle
-inline void* mainMenu() { return object<void>(exe::var::menus::main); }
-template <class T = Screen> T* hudScreen(u32 offset) { return field<Ref<T>>(hud(), offset).get(); }
-template <class T = Screen> T* menuScreen(u32 offset) { return field<Ref<T>>(mainMenu(), offset).get(); }
+
+
+
+template <class T = Screen> T* hudScreen(u32 offset) { return field<Ref<T>>(owners::view<hot::Ref<void>>().get(), offset).get(); }
+template <class T = Screen> T* menuScreen(u32 offset) { return field<Ref<T>>(owners::mainMenu<hot::Ref<void>>().get(), offset).get(); }
 inline u8* soundRequests() { return call<u8*>(exe::fn::sound::requests, 0); }
-inline void setCinematic(bool on, bool a, bool b) { call(exe::fn::session::setCinematic, theGame(), {on, a, b}); }
+inline void setCinematic(bool on, bool a, bool b) { call(exe::fn::session::setCinematic, owners::game<hot::Ref<void>>().get(), {on, a, b}); }
 }  // namespace menu

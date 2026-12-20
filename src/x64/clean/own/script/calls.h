@@ -1,16 +1,17 @@
 // calls.h - every function and variable of the game that the script functions use. The only place with addresses, besides the tables of what we replace.
 #pragma once
+#include "../shared/owners.h"
 #include "types.h"
 #include "../exe/addresses.h"
 
 namespace script { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace script {
-inline Game* theGame() { return global<Ref<Game>>(::game::exe::var::theGame).get(); }
-inline Hud* hud() { return global<Ref<Hud>>(::game::exe::var::view).get(); }
-inline World* world() { return theGame()->world.get(); }
+
+
+inline World* world() { return owners::game<Ref<Game>>().get()->world.get(); }
 inline float gameTime() { return global<float>(::game::exe::var::gameTime); }                  // seconds
 inline uint16_t currentStep() { return global<uint16_t>(::game::exe::var::pictureParity); }         // ? 0 or 1: which half of doubled values counts in this step
-inline Unit* playerUnit() { return global<Ref<Unit>>(::game::exe::var::playerObject).get(); }          // what the local player has selected
+
 inline Unit* unitByNumber(int32_t number) { return reinterpret_cast<Unit*>(lua_cpp::unitByNumber(static_cast<uint16_t>(number))); }
 inline Unit* unitByName(const String& name) {                          // the game's function gives the string back: it gets its own copy
     String given;
@@ -53,7 +54,7 @@ struct EndTextMessage : Message {
     }
 };
 static_assert(offsetof(EndTextMessage, text) == 0x7C);
-inline void sendToMachine(int32_t connection, const Message& message) { thiscall<void, ::game::exe::fn::mission::sendToPeer>(&theGame()->session, connection, &message); }
+inline void sendToMachine(int32_t connection, const Message& message) { thiscall<void, ::game::exe::fn::mission::sendToPeer>(&owners::game<Ref<Game>>().get()->session, connection, &message); }
 
 // ---- units
 inline void refreshNow(Unit* unit) { thiscall<void, ::game::exe::fn::entity::refreshWorld>(unit); }
@@ -266,11 +267,11 @@ struct Hit {                                                                    
 inline bool firstOnLine(const Vec3& from, const Vec3& to, Hit* out) { return thiscall<bool, ::game::exe::fn::hit::lineThroughTree>(spatialIndex(), &from, &to, 0, out, 0); }
 inline bool hasShipIn(const Box& box) { return thiscall<bool, ::game::exe::fn::spatial::anyShipInBox>(spatialIndex(), &box.low, &box.high); }
 struct BorderZone { union { FIELD(0x04, int32_t, side); FIELD(0x10, Vec3, cornerA); FIELD(0x1C, Vec3, cornerB); FIELD(0x28, Vec3, cornerC); FIELD(0x34, Vec3, cornerD); }; };
-inline const BorderZone* nearestBorderZone(const Vec3& place, int32_t side) { return thiscall<const BorderZone*, ::game::exe::fn::planes::nearestExit>(theGame(), &place, side, 0, 0); }
-inline void setWorldBorder(const Vec3& low, const Vec3& high) { thiscall<void, ::game::exe::fn::world::replaceBorderBounds>(theGame(), &low, &high); }
+inline const BorderZone* nearestBorderZone(const Vec3& place, int32_t side) { return thiscall<const BorderZone*, ::game::exe::fn::planes::nearestExit>(owners::game<Ref<Game>>().get(), &place, side, 0, 0); }
+inline void setWorldBorder(const Vec3& low, const Vec3& high) { thiscall<void, ::game::exe::fn::world::replaceBorderBounds>(owners::game<Ref<Game>>().get(), &low, &high); }
 inline void setDepthOfField(float nearest, float farthest) { thiscall<void, ::game::exe::fn::depthOfField::setRange>(ptr<void>(::game::exe::var::sky::sunFlareState), nearest, farthest); }
 struct MotionBlur { float unknown00 = 1.0f, unknown04 = 0.5f, start, slope, strongest, unknown14[3] = {}; };      // ?
-inline void setMotionBlur(const MotionBlur& values) { thiscall<void, ::game::exe::fn::sceneRenderer::setMotionBlurParams>(global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get(), &values); }
+inline void setMotionBlur(const MotionBlur& values) { thiscall<void, ::game::exe::fn::sceneRenderer::setMotionBlurParams>(owners::renderService<Ref<void>>().get(), &values); }
 inline void lookAt(GameCamera* camera, Unit* target, float a, float b, float c, float d) { vcall<void, 0x11C>(camera, target, a, b, c, d); }
 inline void lookAt(GameCamera* camera, const Vec3& target, float a, float b, float c, float d) { vcall<void, 0x118>(camera, target.x, target.y, target.z, a, b, c, d); }
 inline void playMovie(const String& name, bool flag) { fastcall<void, ::game::exe::fn::game::playNamedMovie>(&name, static_cast<uint32_t>(flag)); }
@@ -300,13 +301,13 @@ inline void addTable(LuaObject* table, int32_t index) { thiscall<void, ::game::e
 inline void setText(LuaObject* table, int32_t index, const String& text) { thiscall<void, ::game::exe::fn::luaObject::setLStringAtIndex>(table, index, &text); }
 
 // ---- placing and selecting
-inline bool isOutside(const Vec3& place) { return thiscall<bool, ::game::exe::fn::planes::isOutsideMap>(theGame(), &place); }         // of the map
-inline BorderZone* borderZoneAt(const Vec3& place) { return thiscall<BorderZone*, ::game::exe::fn::border::exitAt>(theGame(), &place); }
-inline const BorderZone* nearestBorderZone(const Vec3& place, Vec3* edge, Vec3* outward) { return thiscall<const BorderZone*, ::game::exe::fn::planes::nearestExit>(theGame(), &place, -1, edge, outward); }
+inline bool isOutside(const Vec3& place) { return thiscall<bool, ::game::exe::fn::planes::isOutsideMap>(owners::game<Ref<Game>>().get(), &place); }         // of the map
+inline BorderZone* borderZoneAt(const Vec3& place) { return thiscall<BorderZone*, ::game::exe::fn::border::exitAt>(owners::game<Ref<Game>>().get(), &place); }
+inline const BorderZone* nearestBorderZone(const Vec3& place, Vec3* edge, Vec3* outward) { return thiscall<const BorderZone*, ::game::exe::fn::planes::nearestExit>(owners::game<Ref<Game>>().get(), &place, -1, edge, outward); }
 inline bool crossBorder(const Vec3& from, const Vec3& to, Vec3* where) {
     Vec3 unused[2];
     uint8_t isHit = 0;
-    thiscall<void, ::game::exe::fn::world::firstBoxEdgeCrossing>(theGame(), &from, &to, where, &unused[0], &unused[1], &isHit);
+    thiscall<void, ::game::exe::fn::world::firstBoxEdgeCrossing>(owners::game<Ref<Game>>().get(), &from, &to, where, &unused[0], &unused[1], &isHit);
     return isHit != 0;
 }
 inline void refreshNode(Unit* unit) { vcall<void, 0xD8>(unit); }
@@ -314,11 +315,11 @@ inline void setRole(Unit* unit, int32_t role, int32_t value) { vcall<void, 0x148
 inline void destroyAtOnce(Unit* unit) { vcall<void, 0x70>(unit, 1); }
 inline Cloud* cloudOf(Unit* unit) { return thiscall<Cloud*, ::game::exe::fn::script::cloudOfCall>(unit); }
 inline void addMove(Unit* unit, const Vec3& from, const Vec3& to, float seconds) { thiscall<void, ::game::exe::fn::world::addMatrixInterpolator>(world(), unit, from.x, from.y, from.z, to.x, to.y, to.z, seconds); }
-inline bool isHiddenInScene(const char* name) { return thiscall<bool, ::game::exe::fn::sceneDatabase::hasHiddenEntityRecord>(global<Ref<void>>(::game::exe::var::mission::unitStock).get(), name); }
+inline bool isHiddenInScene(const char* name) { return thiscall<bool, ::game::exe::fn::sceneDatabase::hasHiddenEntityRecord>(owners::unitStock<Ref<void>>().get(), name); }
 inline void refreshRecon() { cdecl_<void, ::game::exe::fn::recon::forceRefreshNow>(); }
 inline void selectUnit(Hud* screens, const Unit* unit) { thiscall<void, ::game::exe::fn::unit::show>(screens->selection.get(), unit); }
 inline void selectByForce(Hud* screens) { thiscall<void, ::game::exe::fn::inGameHudRoot::forceSelectUnit>(screens->selection.get()); }
-inline void selectMore(int32_t player, const Unit* unit) { thiscall<void, ::game::exe::fn::sessionMessage4D::sendPendingSelection>(&theGame()->session, player, unit); }
+inline void selectMore(int32_t player, const Unit* unit) { thiscall<void, ::game::exe::fn::sessionMessage4D::sendPendingSelection>(&owners::game<Ref<Game>>().get()->session, player, unit); }
 inline bool isSelectable(const Unit* unit) { return fastcall<bool, ::game::exe::fn::unit::isSelectableForCurrentPlayer>(unit, 1); }
 inline uint8_t& everything3d() { return global<uint8_t>(::game::exe::var::showsAll); }
 
@@ -331,9 +332,9 @@ inline void enableFailureRepair(Ship* ship, bool on) { thiscall<void, ::game::ex
 
 // ---- mission
 inline void setInputLevel(int32_t context, int32_t level) { thiscall<void, ::game::exe::fn::input::setContext>(cdecl_<void*, ::game::exe::fn::input::get>(), context, level); }
-inline void pauseGame(bool on) { thiscall<void, ::game::exe::fn::session::setCinematic>(theGame(), static_cast<uint32_t>(on), 0, 1); }
-inline void endScene(bool ofTraining) { thiscall<void, ::game::exe::fn::units::endScene>(theGame(), static_cast<uint32_t>(ofTraining)); }
-inline bool hasCheckpoint() { return thiscall<bool, ::game::exe::fn::script::hasCheckpointCall>(&theGame()->profile, &theGame()->sceneName); }                     // ?
+inline void pauseGame(bool on) { thiscall<void, ::game::exe::fn::session::setCinematic>(owners::game<Ref<Game>>().get(), static_cast<uint32_t>(on), 0, 1); }
+inline void endScene(bool ofTraining) { thiscall<void, ::game::exe::fn::units::endScene>(owners::game<Ref<Game>>().get(), static_cast<uint32_t>(ofTraining)); }
+inline bool hasCheckpoint() { return thiscall<bool, ::game::exe::fn::script::hasCheckpointCall>(&owners::game<Ref<Game>>().get()->profile, &owners::game<Ref<Game>>().get()->sceneName); }                     // ?
 inline void* prompt() { return cdecl_<void*, ::game::exe::fn::mission::promptScreen>(); }
 inline void raisePrompt(int32_t kind, const String& question, int32_t buttons) {                          // ? words of the numbers
     const game::OwnedString empty;
@@ -361,26 +362,26 @@ inline void callWithValue(uint32_t function, const void* self, std::initializer_
 }
 inline void startDialog(const char* name, const LuaObject& lines) {
     const String s = passed(name);
-    callWithValue(::game::exe::fn::panelOwner::startDialogFromLua, theGame()->dialogs.get(), {s.length, s.characters}, lines, {});
+    callWithValue(::game::exe::fn::panelOwner::startDialogFromLua, owners::game<Ref<Game>>().get()->dialogs.get(), {s.length, s.characters}, lines, {});
 }
-inline void breakDialog(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::panelSequenceMap::breakDialog>(theGame()->dialogs.get(), s.length, s.characters); }
-inline void killDialog(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::panelOwner::killDialog>(theGame()->dialogs.get(), s.length, s.characters); }
-inline void setTime(int32_t hours, int32_t minutes, int32_t seconds) { thiscall<void, ::game::exe::fn::timeOfDay::setHoursMinutesSecondsMs>(theGame()->weather.get(), hours, minutes, seconds, 0); }
-inline void splitTime(int32_t* hours, int32_t* minutes, int32_t* seconds) { thiscall<void, ::game::exe::fn::timeOfDay::splitClock>(theGame()->weather.get(), hours, minutes, seconds, 0); }
-inline void setWeather(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::weatherConfig::setCurrentWeather>(theGame()->weather.get(), s.length, s.characters); }
+inline void breakDialog(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::panelSequenceMap::breakDialog>(owners::game<Ref<Game>>().get()->dialogs.get(), s.length, s.characters); }
+inline void killDialog(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::panelOwner::killDialog>(owners::game<Ref<Game>>().get()->dialogs.get(), s.length, s.characters); }
+inline void setTime(int32_t hours, int32_t minutes, int32_t seconds) { thiscall<void, ::game::exe::fn::timeOfDay::setHoursMinutesSecondsMs>(owners::game<Ref<Game>>().get()->weather.get(), hours, minutes, seconds, 0); }
+inline void splitTime(int32_t* hours, int32_t* minutes, int32_t* seconds) { thiscall<void, ::game::exe::fn::timeOfDay::splitClock>(owners::game<Ref<Game>>().get()->weather.get(), hours, minutes, seconds, 0); }
+inline void setWeather(const char* name) { const String s = passed(name); thiscall<void, ::game::exe::fn::weatherConfig::setCurrentWeather>(owners::game<Ref<Game>>().get()->weather.get(), s.length, s.characters); }
 
 // ---- texts of the mission
-inline int32_t textCount() { return thiscall<int32_t, ::game::exe::fn::missionNarrative::size>(theGame()->texts.get()); }
-inline void clearTexts() { thiscall<void, ::game::exe::fn::missionNarrative::clear>(theGame()->texts.get()); }
-inline void sendTextToSide(int32_t side, const String& text) { thiscall<void, ::game::exe::fn::missionNarrative::sendToParty>(theGame()->texts.get(), side, &text); }
-inline void sendTextToPlayer(int32_t player, const String& text) { thiscall<void, ::game::exe::fn::missionNarrative::sendToPlayer>(theGame()->texts.get(), player, &text); }
-inline void stopCountdown(float* left) { thiscall<void, ::game::exe::fn::missionCountdown::stop>(theGame()->texts.get(), left); }
+inline int32_t textCount() { return thiscall<int32_t, ::game::exe::fn::missionNarrative::size>(owners::game<Ref<Game>>().get()->texts.get()); }
+inline void clearTexts() { thiscall<void, ::game::exe::fn::missionNarrative::clear>(owners::game<Ref<Game>>().get()->texts.get()); }
+inline void sendTextToSide(int32_t side, const String& text) { thiscall<void, ::game::exe::fn::missionNarrative::sendToParty>(owners::game<Ref<Game>>().get()->texts.get(), side, &text); }
+inline void sendTextToPlayer(int32_t player, const String& text) { thiscall<void, ::game::exe::fn::missionNarrative::sendToPlayer>(owners::game<Ref<Game>>().get()->texts.get(), player, &text); }
+inline void stopCountdown(float* left) { thiscall<void, ::game::exe::fn::missionCountdown::stop>(owners::game<Ref<Game>>().get()->texts.get(), left); }
 inline void hideCountdown(Hud* screens) { thiscall<void, ::game::exe::fn::hudCounters::cancelCountdown>(screens->counters.get()); }
 
 struct CallValues;
 enum class TextPlace : uint32_t { Last = ::game::exe::fn::mission::appendNarrative, First = ::game::exe::fn::narrativeList::pushFrontUnlessSame, Only = ::game::exe::fn::narrativeList::replaceAll };
-inline void showText(TextPlace place, uint32_t owner, const String& text, const void* values) { game::call(static_cast<uint32_t>(place), theGame()->texts.get(), {owner, &text, values}); }      // ? owner: the first argument
-inline void startCountdown(uint32_t text, uint32_t second, uint32_t seconds, const String& callAtEnd, const void* values) { thiscall<void, ::game::exe::fn::missionCountdown::start>(theGame()->texts.get(), text, second, seconds, &callAtEnd, values); }
+inline void showText(TextPlace place, uint32_t owner, const String& text, const void* values) { game::call(static_cast<uint32_t>(place), owners::game<Ref<Game>>().get()->texts.get(), {owner, &text, values}); }      // ? owner: the first argument
+inline void startCountdown(uint32_t text, uint32_t second, uint32_t seconds, const String& callAtEnd, const void* values) { thiscall<void, ::game::exe::fn::missionCountdown::start>(owners::game<Ref<Game>>().get()->texts.get(), text, second, seconds, &callAtEnd, values); }
 inline void showCountdown(Hud* screens, const String& text, uint32_t seconds) {
     String copy;
     copy.construct(text.view());
@@ -395,8 +396,8 @@ inline void setShakeBase(GameCamera* camera, float to) { thiscall<void, ::game::
 inline void setShakeDecay(GameCamera* camera, float to) { thiscall<void, ::game::exe::fn::script::setShakeDecayCall>(camera, to); }
 struct MovieCamera;
 struct NewMovieCamera { union { FIELD(0x410, float, viewAngle); }; };
-inline MovieCamera* movieCamera() { return thiscall<MovieCamera*, ::game::exe::fn::movCam::ensureTarget>(hud()->movieCamera.get()); }
-inline NewMovieCamera* newMovieCamera() { return thiscall<NewMovieCamera*, ::game::exe::fn::hudMovieScreen::getCamera>(hud()->movieCameraNew.get()); }
+inline MovieCamera* movieCamera() { return thiscall<MovieCamera*, ::game::exe::fn::movCam::ensureTarget>(owners::view<Ref<Hud>>().get()->movieCamera.get()); }
+inline NewMovieCamera* newMovieCamera() { return thiscall<NewMovieCamera*, ::game::exe::fn::hudMovieScreen::getCamera>(owners::view<Ref<Hud>>().get()->movieCameraNew.get()); }
 // the movie camera follows this; callWhenDone(values) is called at the end of a move. ? words
 inline void followWithHand(MovieCamera* camera, const Unit* target, bool a, bool b) { thiscall<void, ::game::exe::fn::movCam::setHandModeTargeted>(camera, target, static_cast<uint32_t>(a), static_cast<uint32_t>(b)); }
 inline void circleAround(MovieCamera* camera, const Unit* target, float radius, bool a, float b, const String& callWhenDone, const void* values) { thiscall<void, ::game::exe::fn::movCam::setRefPosRadius>(camera, target, radius, static_cast<uint32_t>(a), b, &callWhenDone, values); }
@@ -415,26 +416,26 @@ inline void addPositions(NewMovieCamera* camera, const LuaObject* positions) { t
 
 // ---- scores of a mission
 struct Commit;                                                                                            // what is sent off at the end of a mission
-inline Commit* commit() { return thiscall<Commit*, ::game::exe::fn::missionScoring::getCommitRecord>(theGame()); }
+inline Commit* commit() { return thiscall<Commit*, ::game::exe::fn::missionScoring::getCommitRecord>(owners::game<Ref<Game>>().get()); }
 inline void setConditionMessage(const char* text) { const String s = passed(text); thiscall<void, ::game::exe::fn::missionScoreRecord::setConditionMessage>(commit(), s.length, s.characters); }
 inline void setVictoryMessage(const char* text) { const String s = passed(text); thiscall<void, ::game::exe::fn::missionScoreRecord::setVictoryMessage>(commit(), s.length, s.characters); }
 inline void setSecondMessage(const char* text) { const String s = passed(text); thiscall<void, ::game::exe::fn::missionScoreRecord::setMessage264>(commit(), s.length, s.characters); }      // ?
-inline void setFinalScoring(const String& function) { thiscall<void, ::game::exe::fn::missionScoring::setFinalScoringFunctionName>(theGame()->scoring.get(), &function); }
-inline bool runPlayTime(bool on) { return thiscall<bool, ::game::exe::fn::missionScoring::setRealPlayTimeRunning>(theGame()->scoring.get(), static_cast<uint32_t>(on)); }
-inline void setCompleted(int32_t player, bool on) { thiscall<void, ::game::exe::fn::missionScoring::setSlotCompleted>(theGame()->scoring.get(), player, static_cast<uint32_t>(on)); }
-inline void setRanking(int32_t player, int32_t ranking) { thiscall<void, ::game::exe::fn::missionScoring::setSlotRanking>(theGame()->scoring.get(), player, ranking); }
-inline void refreshScoreTable(int32_t player) { thiscall<void, ::game::exe::fn::missionScoring::forceRefresh>(theGame()->scoring.get(), player); }
+inline void setFinalScoring(const String& function) { thiscall<void, ::game::exe::fn::missionScoring::setFinalScoringFunctionName>(owners::game<Ref<Game>>().get()->scoring.get(), &function); }
+inline bool runPlayTime(bool on) { return thiscall<bool, ::game::exe::fn::missionScoring::setRealPlayTimeRunning>(owners::game<Ref<Game>>().get()->scoring.get(), static_cast<uint32_t>(on)); }
+inline void setCompleted(int32_t player, bool on) { thiscall<void, ::game::exe::fn::missionScoring::setSlotCompleted>(owners::game<Ref<Game>>().get()->scoring.get(), player, static_cast<uint32_t>(on)); }
+inline void setRanking(int32_t player, int32_t ranking) { thiscall<void, ::game::exe::fn::missionScoring::setSlotRanking>(owners::game<Ref<Game>>().get()->scoring.get(), player, ranking); }
+inline void refreshScoreTable(int32_t player) { thiscall<void, ::game::exe::fn::missionScoring::forceRefresh>(owners::game<Ref<Game>>().get()->scoring.get(), player); }
 inline void clearRecord(ScoreRecord* record) { thiscall<void, ::game::exe::fn::missionScoreRecord::clear>(record); }
-inline void grantAward(int32_t player, const String& name, int32_t count) { thiscall<void, ::game::exe::fn::mission::grantAward>(theGame()->scoring.get(), player, &name, count, 0); }
-inline bool isUnlocked(const String& name) { return thiscall<bool, ::game::exe::fn::profile::isUnlockSatisfied>(&theGame()->profile, &name); }
-inline void grantBonus(const String& a, const String& b, const String& c, const String& text) { thiscall<void, ::game::exe::fn::playerProfile::grantBonusText>(&theGame()->profile, &a, &b, &c, &text); }
-inline void grantBonus(const String& a, const String& b, const String& c, int32_t value) { thiscall<void, ::game::exe::fn::playerProfile::grantBonusValue>(&theGame()->profile, &a, &b, &c, value); }
+inline void grantAward(int32_t player, const String& name, int32_t count) { thiscall<void, ::game::exe::fn::mission::grantAward>(owners::game<Ref<Game>>().get()->scoring.get(), player, &name, count, 0); }
+inline bool isUnlocked(const String& name) { return thiscall<bool, ::game::exe::fn::profile::isUnlockSatisfied>(&owners::game<Ref<Game>>().get()->profile, &name); }
+inline void grantBonus(const String& a, const String& b, const String& c, const String& text) { thiscall<void, ::game::exe::fn::playerProfile::grantBonusText>(&owners::game<Ref<Game>>().get()->profile, &a, &b, &c, &text); }
+inline void grantBonus(const String& a, const String& b, const String& c, int32_t value) { thiscall<void, ::game::exe::fn::playerProfile::grantBonusValue>(&owners::game<Ref<Game>>().get()->profile, &a, &b, &c, value); }
 // the named scores of a player: (player, name, value)
 enum class ScoreWork : uint32_t {
     AddMission = ::game::exe::fn::missionScoring::addSlotMissionScore, MissionMedal = ::game::exe::fn::missionScoring::setSlotMissionMedal, ActionMedal = ::game::exe::fn::missionScoring::setSlotActionMedal, SetAction = ::game::exe::fn::missionScoring::setSlotActionScore, AddAction = ::game::exe::fn::missionScoring::addSlotActionScore, GetAction = ::game::exe::fn::missionScoring::getSlotActionScore, SetShip = ::game::exe::fn::missionScoring::setSlotShipScore, AddShip = ::game::exe::fn::missionScoring::addSlotShipScore, GetShip = ::game::exe::fn::missionScoring::getSlotShipScore,
     SetPlane = ::game::exe::fn::missionScoring::setSlotPlaneScore, AddPlane = ::game::exe::fn::missionScoring::addSlotPlaneScore, GetPlane = ::game::exe::fn::missionScoring::getSlotPlaneScore, SetCommand = ::game::exe::fn::missionScoring::setSlotCommandScore, AddCommand = ::game::exe::fn::missionScoring::addSlotCommandScore, GetCommand = ::game::exe::fn::missionScoring::getSlotCommandScore };
-inline void changeScore(ScoreWork work, int32_t player, const String& name, int32_t value) { game::call(static_cast<uint32_t>(work), theGame()->scoring.get(), {player, &name, value}); }
-inline int32_t score(ScoreWork work, int32_t player, const String& name) { return game::call<int32_t>(static_cast<uint32_t>(work), theGame()->scoring.get(), {player, &name}); }
+inline void changeScore(ScoreWork work, int32_t player, const String& name, int32_t value) { game::call(static_cast<uint32_t>(work), owners::game<Ref<Game>>().get()->scoring.get(), {player, &name, value}); }
+inline int32_t score(ScoreWork work, int32_t player, const String& name) { return game::call<int32_t>(static_cast<uint32_t>(work), owners::game<Ref<Game>>().get()->scoring.get(), {player, &name}); }
 
 // ---- things on a unit
 inline const LuaObject* selfTable(const Unit* unit, LuaObject* out) { return thiscall<const LuaObject*, ::game::exe::fn::scriptArgs::thisTableOf>(unit, out); }       // its table in the scripts
@@ -478,14 +479,14 @@ inline void defaultTextsOfOptions() { cdecl_<void, ::game::exe::fn::luaOptionTab
 struct Hints;
 inline Hints* allHints() { return cdecl_<Hints*, ::game::exe::fn::hud::awards>(); }
 inline void showHint(const String& name) { thiscall<void, ::game::exe::fn::awardTracker::triggerHint>(allHints(), &name, 1); }
-inline void tellHint(const String& name) { thiscall<void, ::game::exe::fn::session::sendHintMessage>(&theGame()->session, &name); }        // the other machines
+inline void tellHint(const String& name) { thiscall<void, ::game::exe::fn::session::sendHintMessage>(&owners::game<Ref<Game>>().get()->session, &name); }        // the other machines
 inline void showHintForced(const String& name) { thiscall<void, ::game::exe::fn::awardTracker::triggerForcedHint>(allHints(), &name); }
 inline void forgetHint(const String& name) { thiscall<void, ::game::exe::fn::awardTracker::removeStoredHint>(allHints(), &name); }
 inline void storeHint(const String& name) { thiscall<void, ::game::exe::fn::awardTracker::addStoredHint>(allHints(), &name); }
 inline bool isHintCritical(const String& name) { return thiscall<bool, ::game::exe::fn::awardTracker::isActiveHintBlocking>(allHints(), &name); }
 inline bool wasHintShown(const String& name) { return thiscall<bool, ::game::exe::fn::awardTracker::hasHintBeenShown>(allHints(), &name); }
 inline const String* activeHint(String* out) { return thiscall<const String*, ::game::exe::fn::awardTracker::copyActiveHintName>(allHints(), out); }
-inline int32_t hintSeconds() { return thiscall<int32_t, ::game::exe::fn::script::hintSecondsCall>(hud()->hints.get()); }
+inline int32_t hintSeconds() { return thiscall<int32_t, ::game::exe::fn::script::hintSecondsCall>(owners::view<Ref<Hud>>().get()->hints.get()); }
 
 // ---- values copied from a call: what is passed on to another script
 constexpr int32_t kAllArguments = 1;                                       // CallValues counts arguments from 1

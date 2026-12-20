@@ -1,4 +1,5 @@
 // scoring_combat.cpp - what a hit, a lost unit and a broken part bring to the scores, badges and achievements of a player.
+#include "../shared/owners.h"
 #include "scoring.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -9,7 +10,7 @@ enum Relation : s32 { kOwn, kEnemy, kNeutral };
 Relation relation(s32 side, s32 other) { return game::callRegisters<Relation>(exe::fn::entity::areHostile, side, other); }
 bool isPlayer(u32 player) { return player < kPlayerCount; }
 float now() { return game::global<float>(exe::var::gameTime); }
-s32 sideOf(u32 player) { return theGame().players[player]->side; }
+s32 sideOf(u32 player) { return (*owners::game<Ref<Game>>().get()).players[player]->side; }
 // the thing that hit, as a shot; none for a unit that rams
 Shot* shotOf(const Hit* hit) { return callVirtual<Shot*>(hit->source.get(), 66); }
 void freshPlace(Unit* unit) { if (!unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, unit); }
@@ -54,8 +55,8 @@ static void countLoss(Scoring& scoring, Unit* victim) {
     }
 }
 void Scoring::recordKill(Unit* victim) {
-    if (theGame().sessionMode == kClient) return;
-    if (ignoresOwnLosses && victim->side == sideOf(theGame().localPlayer)) return;
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient) return;
+    if (ignoresOwnLosses && victim->side == sideOf((*owners::game<Ref<Game>>().get()).localPlayer)) return;
     struct UnitOrder {
         static u32 key(const Ref<Unit>& unit) { return unit.address; }
         static u32 key(u32 unit) { return unit; }
@@ -64,7 +65,7 @@ void Scoring::recordKill(Unit* victim) {
     };
     if (countedUnits.find(addressOf(victim->whole()), UnitOrder()) != countedUnits.endNode()) return;
     if (victim->isA(kPart) && victim->whole() != victim) return;
-    hud().scores->isFresh = 0;
+    (*owners::view<Ref<Hud>>().get()).scores->isFresh = 0;
     countLoss(*this, victim);
 
     const Unit::LastHit& last = victim->lastHit;
@@ -118,7 +119,7 @@ void countShot(Scoring& scoring, Unit* victim, Unit* source, const Shot& shot, u
         const OwnedString award("RUA_KU");
         if (game::callVirtualFloat(source, 129) >= static_cast<float>(limitOf("RUA_KU")) && !has(record.awards, award)) scoring.grant(player, award, 1);
     }
-    hud().scores->isFresh = 0;
+    (*owners::view<Ref<Hud>>().get()).scores->isFresh = 0;
     const s32 weapon = shot.kind->weapon;
     if (relation(sideOf(player), victim->side) == kEnemy && victim->lastHit.owner == player) {
         if (const char* badge = badgeOf(weapon)) ++valueOf(record.weaponHits, badge);
@@ -150,7 +151,7 @@ void tellStory(ScoreRecord& record, Unit* victim, u32 attacker, u32 player, s32 
 }
 }  // namespace
 void Scoring::recordHit(Unit* victim, const Hit* hit) {
-    if (theGame().sessionMode == kClient || !victim->isSeen() || !hit->source) return;
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient || !victim->isSeen() || !hit->source) return;
     Unit* source = hit->source.get();
     Shot* shot = shotOf(hit);
     if (!shot) {                                                          // a ship runs into another one
@@ -178,7 +179,7 @@ void Scoring::recordHit(Unit* victim, const Hit* hit) {
 // ---- a part of a ship breaks
 void Scoring::recordFailure(Unit* victim, const Hit* hit, s32 component) {
     constexpr s32 kPart8 = 8;                                             // ? the rudder
-    if (theGame().sessionMode == kClient || !hit->source) return;
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient || !hit->source) return;
     Shot* shot = shotOf(hit);
     if (!shot->isFailureCounted && isPlayer(shot->player)) {
         const Unit* shooter = shot->shooter.get();

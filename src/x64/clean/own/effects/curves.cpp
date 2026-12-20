@@ -1,15 +1,22 @@
 // curves.cpp - see curves.h: reading the points of a curve, making its pieces, and looking values up.
 #include "curves.h"
+#include "curve_pool.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/shared/retired_watch.h"
 #include "../scene/pools.h"
 #include "../exe/addresses.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
+namespace effects { std::uint32_t curvePoolShell() { return exe::var::effects::curvePool; } }   // where the exe's retired pool object lay (curve_pool.h)
 namespace effects {
 namespace {
 constexpr float kWhole = 100.0f;
-using CurvePool = Pool<PoolBlock<sizeof(Curve), 128>>;
-CurvePool& pool() { return global<CurvePool>(exe::var::effects::curvePool); }
+using Pool128x16 = Pool<PoolBlock<sizeof(Curve), 128>>;
+using Slab = PoolBlock<sizeof(Curve), 128>;
+static_assert(sizeof(Slab) == CurvePool::kSlabBytes && sizeof(Pool128x16) == 0x38);
+// F8D344, the curves' pool, is the owner's now (curve_pool.h): the exe's object there is retired. A test build (BSP_WATCH_RETIRED, shared/retired_watch.h) stops at the first touch.
+const bool retiredCurvePool = retire(curvePoolShell(), sizeof(Pool128x16), "effects::curvePool");
+CurvePool& pool() { return effectsOwner().curves; }
 
 // the piece that holds the share: the game walks on while the share lies behind a piece's end, without a last one (AFFA70 / AFFAE0);
 // the last piece ends at 100, CurveKeys::readPoints sees to that
@@ -100,7 +107,7 @@ void Curve::start() {
 void Curve::makeRoom(u8 wanted) {                                        // AFFD70: only curves of pieces have a block
     room = wanted;
     if (kind != kStraight && kind != kCubic) return;
-    release(pieces.get());
+    destroy();                                                            // the old block goes back
     setRef(pieces, allocate(wanted * static_cast<u32>(kind == kStraight ? sizeof(StraightPiece) : sizeof(CubicPiece))));
 }
 void Curve::append(const StraightPiece& piece) { appendTo(*this, piece); }
@@ -274,18 +281,16 @@ void appendCubic(Curve* curve, const CubicPiece* piece) { curve->append(*piece);
 void appendStraight(Curve* curve, const StraightPiece* piece) { curve->append(*piece); }
 void giveCurve(Curve* curve) { pool().give(curve); }
 void* takeCurve() { return pool().take(); }
-void* takeFrom(CurvePool* from) { return from->take(); }
-void giveTo(CurvePool* to, void* place) { to->give(place); }
-void trimPool(CurvePool* which) { which->trim(); }
-auto* startSlots(PoolBlock<sizeof(Curve), 128>* block, u32 number) { block->start(number); return block; }
+// CD78B0: the game builds the pool when the program starts (a guest object, linked into its list of pools; B004B0) and registers CE0BE0 to end it at exit. The owner makes its pool here,
+// nothing is built or linked in the exe's fixed data, and nothing is registered: CE0BE0 (B002C0 on that object) has no caller left (tools/checks/retired_ranges.tsv)
+s32 startCurvePool() { effectsOwner(); return 0; }
 float highestValue(const Curve* curve) { return curve->highest(); }
 float highestOfPiece(const CubicPiece* piece) { return highestOf(*piece); }
 
 CurveKeys* constructKeys(CurveKeys* keys) { keys->construct(); return keys; }
 void reserveKeys(CurveKeys* keys, s32 wanted) { keys->reserve(wanted); }
 CurveKeys* copyKeys(CurveKeys* keys, const CurveKeys* from) {
-    release(keys->keys.items.get());
-    keys->keys = {};
+    keys->destroy();
     keys->reserve(from->keys.count);                                      // AFC1D0: the points only, not the kind
     for (s32 i = 0; i < from->keys.count; ++i) {
         if (keys->keys.count == keys->keys.capacity) keys->reserve(2 * keys->keys.capacity);
@@ -339,14 +344,15 @@ x32::Rep rows[] = {
     {0xB000A0, "particle_curves", "appendCubic", GAME_MEMBER(appendCubic)},
     {0xB00120, "particle_curves", "appendStraight", GAME_MEMBER(appendStraight)},
     {0xB001A0, "particle_curves", "highestValue", GAME_MEMBER(highestValue)},
-    {0xB003A0, "particle_curves", "trimPool", GAME_MEMBER(trimPool)},
     {0xB004A0, "particle_curves", "takeCurve", GAME_STDCALL(takeCurve)},
-    {0x9236A0, "particle_curves", "startSlots", GAME_MEMBER(startSlots)},
-    {0x9242F0, "particle_curves", "takeFrom", GAME_MEMBER(takeFrom)},
-    {0x924420, "particle_curves", "giveTo", GAME_MEMBER(giveTo)},
+    {0xCD78B0, "particle_curves", "startCurvePool", GAME_STDCALL(startCurvePool)},
 };
-extern "C" const x32::Fn k3a_009242F0 = GAME_MEMBER(takeFrom); extern "C" void k3_009242F0(x32::Cpu& c) { k3a_009242F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00924420 = GAME_MEMBER(giveTo); extern "C" void k3_00924420(x32::Cpu& c) { k3a_00924420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
+
+namespace bridge {                                                        // what the owner's pool asks of the 32-bit game (curve_pool.h)
+void* makeSlab() { return Pool128x16::makeBlock(); }
+void numberSlab(void* slab, u32 number) { for (auto& place : static_cast<Slab*>(slab)->places) place.block = number; }
+u32 blockNumberOf(const void* place) { return static_cast<const Slab::Place*>(place)->block; }
+}  // namespace bridge
 }  // namespace effects

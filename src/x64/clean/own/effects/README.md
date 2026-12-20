@@ -6,6 +6,8 @@ One module per file (`particle_*`, `effect_*`, `weather_*` in `../modules.json`,
 |---|---|---|
 | `camera_particles.cpp` | `hot_particle` | one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer. |
 | `curves.cpp` | `particle_curves` | see curves.h: reading the points of a curve, making its pieces, and looking values up. |
+| `curve_pool.h`, `curve_pool.cpp` | `particle_curves_native` | `CurvePool` + `EffectsOwner` (S4, 20.12): the pool of the particle curves (the exe's Pool128x16 at F8D344) as a native 64-bit pool: its book (blocks, free stack, room, a generation per place) in owner memory, the 12-byte curves still in the game's heap below 4 GB. `curves.cpp` holds the rows and `effects::bridge`; `tools/checks/retired_ranges.tsv` lists F8D344 as retired. |
+| `curve_pool_twin.cpp` | `particle_curves_twin` | the twin judge's import and export of that pool (the exe's pool object and the free stack of each block) for the 38 rows that reach the pool; never run by the game. |
 | `particle_text.cpp` | `particle_text` | see particle_text.h. |
 | `particle_files.cpp` | `particle_files` | reading of a particle file: the system, its layers, and the emitters in each other. The words of the files are explained in particle_kinds.h. |
 | `particle_looks.cpp` | `particle_looks` | the kinds of particles that are seen, as the particle files describe them: what all have in common, then sprites, streaks (axial), floating ones, models, tracer |

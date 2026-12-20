@@ -1,5 +1,6 @@
 // library_objects.h - deleting objects, one-of-a-kind objects and pools of equal objects: again one body for what the exe holds in many copies.
 #pragma once
+#include "../shared/owners.h"
 #include "containers.h"
 #include "game_calls.h"
 #include "../exe/addresses.h"
@@ -81,7 +82,7 @@ constexpr u32 kNone = ~0u;
 template <int HEIGHT> u16& freeCount(u8* block) { return *reinterpret_cast<u16*>(block + HEIGHT); }
 
 template <u32 TABLE, s32 CAPACITY> ObjectPool* constructPool(ObjectPool* pool) {
-    auto& newest = global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool);
+    auto& newest = owners::newestPoolPlace<Ref<ObjectPool>>();
     pool->previous.address = 0;
     pool->next = newest;
     if (newest) setRef(newest->previous, pool);
@@ -101,7 +102,7 @@ template <u32 TABLE> void destroyPool(ObjectPool* pool) {
     while (pool->lock.depth > 0) leave(pool->lock);
     call(global<u32>(::game::exe::var::scene::endLock), 0, {&pool->lock});
     pool->table = ::game::exe::var::scene::poolBase;
-    (pool->previous ? pool->previous->next : global<Ref<ObjectPool>>(::game::exe::var::scene::newestPool)) = pool->next;
+    (pool->previous ? pool->previous->next : owners::newestPoolPlace<Ref<ObjectPool>>()) = pool->next;
     if (pool->next) pool->next->previous = pool->previous;
 }
 template <int COUNT, int SIZE, int OWNER, int STACK, int HEIGHT> u8* constructBlock(u8* block, u32 number) {

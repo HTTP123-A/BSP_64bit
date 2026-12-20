@@ -1,4 +1,5 @@
 // foliage.cpp - what of the bushes and trees is in the picture. For every camera the visible cells become sections of a mesh, anew in every picture.
+#include "../shared/owners.h"
 #include "foliage.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -47,7 +48,7 @@ s32 addCells(BushCell* cell, const BushView* view, s32 before) {          // ans
     const s32 indices = cell->lastIndex - cell->firstIndex + 1;
     const float distance = length(cell->middle - view->eye);
     NewSection section;
-    section.setMaterial((distance > foliage().nearSight ? view->farMaterial : view->nearMaterial).get());
+    section.setMaterial((distance > (*x32::gp<Foliage>(owners::foliage<u32>())).nearSight ? view->farMaterial : view->nearMaterial).get());
     section->firstIndex = section->firstVertex = cell->firstIndex;
     section->vertices = indices;
     section->triangles = static_cast<s32>(static_cast<u32>(indices) / 3);
@@ -67,7 +68,7 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
         const OwnedString name("BushOjjekt");
         model = call<SceneNode*>(::game::exe::fn::effects::generatedModel, model, {&name});
     }
-    const Sight sight(camera, camera->nearest, foliage().sight);
+    const Sight sight(camera, camera->nearest, (*x32::gp<Foliage>(owners::foliage<u32>())).sight);
     Mesh* mesh = newMesh();
     call(::game::exe::fn::menu::setMesh, model, {0, mesh, kKeep, kKeep});
     call(::game::exe::fn::menu::setCorners, mesh, {0, group->vertices.get()});
@@ -110,7 +111,7 @@ struct DrawOrder { u8 a[8]; Ref<Camera> camera; };
 void drawBushNode(SceneNode* node, DrawOrder* order, u32 a, u32 b, u32 c) {                                        // stands in the scene and is drawn as what its group makes
     constexpr int kDraw = 8;
     Camera* camera = order->camera.get();
-    if (camera->kind == kShadowCamera && !foliage().bushShadows) return;
+    if (camera->kind == kShadowCamera && !(*x32::gp<Foliage>(owners::foliage<u32>())).bushShadows) return;
     auto* group = x32::gp<BushGroup>(x32::m32(addressOf(node) + sizeof(ModelNode)));
     if (group) callVirtual(makeBushes(group, camera), kDraw, {order, a, b, c});
 }
@@ -199,14 +200,14 @@ void showFoliage(Foliage* self, Camera* camera, u32) {
     enum EffectNumber { kFadeEnd = 0, kFadeStart = 2, kSightNumber = 6 };
     if (!camera) return;
     if (CountedObject* effect = self->effect.get()) {
-        const float sight = foliage().sight;
+        const float sight = (*x32::gp<Foliage>(owners::foliage<u32>())).sight;
         call(::game::exe::fn::scene::setNumber, effect, {kFadeEnd, sight});
         call(::game::exe::fn::scene::setNumber, effect, {kSightNumber, sight});
         call(::game::exe::fn::scene::setNumber, effect, {kFadeStart, sight * 0.5f});
         call(::game::exe::fn::scene::setFlag, effect, {1});
     } else {
         const OwnedString name("bush.mshd");
-        self->effect.address = callVirtual(x32::gp<void>(x32::m32(::game::exe::var::mission::renderer)), kFindEffect, {&name});
+        self->effect.address = callVirtual(x32::gp<void>(owners::renderer<u32>()), kFindEffect, {&name});
     }
     if (self->isShown) showGroups(self, camera);
     if (self->showsCells) call(::game::exe::fn::scene::showAllCells, self);
@@ -226,7 +227,7 @@ void setBrightnessOfAll(Foliage* self, float value) {
 }
 void refreshPictures(Foliage* self) {
     if (!self->picturesChanged) return;
-    const auto atlases = [](u32 function, String& name) { return call(function, x32::gp<void>(x32::m32(::game::exe::var::effects::atlas)), {&name}); };
+    const auto atlases = [](u32 function, String& name) { return call(function, x32::gp<void>(owners::atlas<u32>()), {&name}); };
     if (self->picture) atlases(::game::exe::fn::scene::unloadAtlas, self->pictureAtlas);
     if (self->normals) atlases(::game::exe::fn::scene::unloadAtlas, self->normalsAtlas);
     atlases(::game::exe::fn::scene::loadAtlas, self->pictureAtlas);

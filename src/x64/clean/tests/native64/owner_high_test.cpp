@@ -6,8 +6,25 @@
 //   4. (BSP_CHECK_ADDRESSES) addressOf(owner pointer) aborts with "lies above 4 GB" (run as a child of this program).
 // Build (MSVC):  cl /nologo /EHsc /std:c++20 /O1 /DBSP_CHECK_ADDRESSES /I src/x64/clean /I src/x64 owner_high_test.cpp
 // Build (g++):   g++ -std=c++20 -O1 -pthread -DBSP_CHECK_ADDRESSES -I src/x64/clean -I src/x64 owner_high_test.cpp
-// Without BSP_CHECK_ADDRESSES only 1 and 2 run. Exit 0 = pass; every failure prints one FAIL line.
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+#define NOMINMAX
+#include <windows.h>
+#include <atomic>
+#include <thread>
+#include <barrier>
+static std::atomic<bool> missingFloor{};
+static void* observeRegion(HANDLE process, void* base, SIZE_T size, ULONG flags, ULONG protection,
+                           MEM_EXTENDED_PARAMETER* params, ULONG count) {
+    if (!count || !params || params->Type != MemExtendedParameterAddressRequirements ||
+        !params->Pointer || reinterpret_cast<ULONG_PTR>(
+            static_cast<MEM_ADDRESS_REQUIREMENTS*>(params->Pointer)->LowestStartingAddress) != (8ull << 30))
+        missingFloor = true;
+    return VirtualAlloc2(process, base, size, flags, protection, params, count);
+}
+#define VirtualAlloc2 observeRegion
+#endif
 #include "own/shared/handles.h"
+#undef VirtualAlloc2
 #if defined(BSP_CHECK_ADDRESSES)
 #if !defined(_WIN32)
 #include "linux/native/compat_gcc.h"
@@ -104,6 +121,49 @@ void addressOfAborts(const char* self) {
     }
 }
 #endif
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+bool high(void* p) {
+    auto address = reinterpret_cast<std::uintptr_t>(p);
+    return address >= (8ull << 30) && !(address & 15);
+}
+void exerciseArena() {
+    auto p = game::ownerAllocate(64);
+    game::ownerRelease(p);
+    auto q = game::ownerAllocate(64);
+    if (q != p || !high(q)) fail("reuse", q, 64);
+    game::ownerRelease(q);
+    auto big = game::ownerAllocate(65537);
+    if (!high(big)) fail("large block", big, 65537);
+    game::ownerRelease(big);
+    MEMORY_BASIC_INFORMATION info{};
+    if (!VirtualQuery(big, &info, sizeof info) || info.State != MEM_FREE) fail("large region retained", big, 65537);
+
+    constexpr int n = 144;
+    char* blocks[8][n]{};
+    std::thread threads[8];
+    std::barrier ready(8);
+    std::atomic<bool> bad{};
+    for (int t = 0; t < 8; ++t) threads[t] = std::thread([&, t] {
+        for (int i = 0; i < n; ++i) {
+            auto b = static_cast<char*>(game::ownerAllocate(65536));
+            blocks[t][i] = b;
+            if (!high(b)) bad = true;
+            b[0] = char(t);
+            b[65535] = char(i);
+        }
+        ready.arrive_and_wait();
+        int other = (t + 1) % 8;
+        for (int i = 0; i < n; ++i) {
+            auto b = blocks[other][i];
+            if (b[0] != other || b[65535] != char(i)) bad = true;
+            game::ownerRelease(b);
+        }
+    });
+    for (auto& t : threads) t.join();
+    if (bad) fail("concurrent growth", nullptr, 65536);
+    if (missingFloor) fail("missing 8 GB requirement", nullptr, 0);
+}
+#endif
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -113,6 +173,10 @@ int main(int argc, char** argv) {
     (void)argc; (void)argv;
     game::ownerSink() = capture;
     const std::uintptr_t first = game::ownerHeapStart();
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+    if (first < (8ull << 30)) fail("first below 8 GB", reinterpret_cast<void*>(first), 1);
+    if (first >> 32) exerciseArena();
+#endif
     if (first >> 32 == 0) { ++failures; std::printf("FAIL the owner heap starts at 0x%llx, below 4 GB\n", static_cast<unsigned long long>(first)); }
     char want[80]; std::snprintf(want, sizeof want, "native64: owner heap at 0x%llx", static_cast<unsigned long long>(first));
     if (capturedLine != want) { ++failures; std::printf("FAIL the log line is \"%s\", not \"%s\"\n", capturedLine.c_str(), want); }
@@ -122,6 +186,9 @@ int main(int argc, char** argv) {
     constexpr std::size_t largest = std::size_t(64) << 20;
     for (std::size_t bytes = 1; ; ) {
         void* block = game::ownerAllocate(bytes);
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+        if (!high(block)) fail("below 8 GB or unaligned", block, bytes);
+#endif
         if (!(reinterpret_cast<std::uintptr_t>(block) >> 32)) fail("owner block below 4 GB", block, bytes);
         static_cast<volatile char*>(block)[0] = 1;
         static_cast<volatile char*>(block)[bytes - 1] = 2;

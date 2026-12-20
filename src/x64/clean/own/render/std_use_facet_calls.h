@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "std_use_facet_types.h"
 
 namespace game::render_std_use_facet {
-inline Ref<Facet>& g_F8A2EC = global<Ref<Facet>>(game::exe::var::data::data_F8A2EC);
+inline Ref<Facet>& g_F8A2EC = owners::firstFacet<Ref<Facet>>();
 inline u32& g_109DCBC = global<u32>(game::exe::var::data::data_109DCBC);
 inline u32& g_109DCB8 = global<u32>(game::exe::var::data::data_109DCB8);
 namespace exe {

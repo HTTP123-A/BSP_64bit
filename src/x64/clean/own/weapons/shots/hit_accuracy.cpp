@@ -1,4 +1,5 @@
 // hit_accuracy.cpp - how good a shooter hits: tables of the settings by kind of weapon, distance and skill. The place to tune the computer's aim.
+#include "../../shared/owners.h"
 #include "shots_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -81,7 +82,7 @@ void stepSpread(PlayerShip* ship, float seconds) {
         ship->triggerWasHeld = 0;
         pause = now - ship->lastFire;
     }
-    const u32 camera = global<u32>(global<u32>(exe::var::view) + 0xCC);
+    const u32 camera = global<u32>(owners::view<u32>() + 0xCC);
     const bool zoomed = global<u32>(camera + 0x4C) != 0;
     const auto* s = call<const SpreadSettings*>(exe::fn::settings::get, 0);
     if (pause <= s->growsFor) {

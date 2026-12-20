@@ -4,6 +4,7 @@
 // Threads (shot_inbox.h): the exe steps rockets on FrameJobPool workers (job wave 3 of the fixed step 875BB0) and runs smartweapons.lua only
 // on the thread of the fixed step. launched() and afterAirStep() only leave a request in the inbox; the fixed step's own callback list
 // (874DE0, after all job waves and before the mission's queued Lua calls) takes them out and does the list and the Lua work there.
+#include "../../shared/owners.h"
 #include <cstdio>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cstring>
@@ -112,7 +113,7 @@ msl::GuideState& guideOf(double id, double) {
 }
 void keyOf(const InFlight& m, char (&key)[24]) { std::snprintf(key, sizeof key, "s%.0f", m.id); }
 lua::State* luaState() {
-    const GameLua* game = reinterpret_cast<const GameLua*>(static_cast<uintptr_t>(global<u32>(game::exe::var::theGame)));
+    const GameLua* game = reinterpret_cast<const GameLua*>(static_cast<uintptr_t>(owners::game<u32>()));
     return game ? reinterpret_cast<lua::State*>(static_cast<uintptr_t>(game->state)) : nullptr;
 }
 // drops the Lua tables of shots that are gone and frees their places (a load or a new mission: the clock went back, all of them)

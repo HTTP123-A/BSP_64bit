@@ -1,4 +1,5 @@
 // squadron_orders.cpp - a squadron and the world around it: which orders it takes, leaving the map, its ship or airfield, the way out of the hangar.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -57,7 +58,7 @@ void attackAtOnce(const Squadron* s, Unit* target) {
 }
 
 // ---- leaving the map
-bool isOutsideMap(const Vec3& place) { Vec3 copy = place; return call<bool>(::game::exe::fn::planes::isOutsideMap, theGame(), {&copy}); }
+bool isOutsideMap(const Vec3& place) { Vec3 copy = place; return call<bool>(::game::exe::fn::planes::isOutsideMap, owners::game<Ref<ai::Game>>().get(), {&copy}); }
 bool leavesOnPurpose(const Squadron* s, bool orHuman) {                      // a player never needs the warning at the border
     const Plane* leader = s->leader();
     if (orHuman && leader && (call<bool>(::game::exe::fn::unit::isLocalPlayersRole, leader, {1}) || at<u8>(leader, 0x184) != 0)) return true;
@@ -119,7 +120,7 @@ void setHome(Squadron* s, Unit* home, u32 stowed) {
     watchHome(s, home);
     if (!home) { s->isStowed = 0; return; }
     AirBase* base = airOpsOf(home);
-    if (theGame()->sessionMode != 0) {
+    if (owners::game<Ref<ai::Game>>().get()->sessionMode != 0) {
         call(::game::exe::fn::planes::pushReadyPlane, base, {s});
         call(::game::exe::fn::planes::stowAll, s);
         return;
@@ -137,7 +138,7 @@ void returnPlane(Squadron* s, Unit* home, Plane* plane) {                    // 
     call(::game::exe::fn::planes::addStock, base, {plane->cls.get(), 1});
     if (s->planes.count == 1) {                                              // the last one
         call(::game::exe::fn::planes::disableNode, s, {0});
-        at<u8>(theGame(), 0x193C) = 0;                                       // ?
+        at<u8>(owners::game<Ref<ai::Game>>().get(), 0x193C) = 0;                                       // ?
         callRegisters(::game::exe::fn::entity::runsOut, s, 1, {s->home});
         if (!isGuest()) call(::game::exe::fn::planes::returnSlots, base, {s});
     }
@@ -151,7 +152,7 @@ void freeSlotsIn(const ai::UnitChain& chain, s32 kind, u32 place, const Squadron
     for (Unit* base : chain) if (base && isKind(base, kind)) call(::game::exe::fn::planes::freeSlotOf, &at<u32>(base, place), {s});
 }
 void freeSlots(const Squadron* s) {                                          // no base keeps a place for it any more
-    const ai::World* world = theGame()->world.get();
+    const ai::World* world = owners::game<Ref<ai::Game>>().get()->world.get();
     freeSlotsIn(world->chains[ai::kMotherShip], ai::kMotherShip, kAirBaseInShip, s);
     freeSlotsIn(world->chains[kAirfieldKind], kAirfieldKind, kAirBaseInAirfield, s);
 }

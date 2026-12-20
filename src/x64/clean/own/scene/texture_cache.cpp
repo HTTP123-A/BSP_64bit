@@ -1,4 +1,5 @@
 // texture_cache.cpp - the three caches of the renderer (textures, effects, vertex declarations) and how a texture is asked for by name.
+#include "../shared/owners.h"
 #include "textures.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -6,13 +7,13 @@
 namespace game {
 namespace scene {
 void normalize(String& path) { call(::game::exe::fn::effects::normalizePath, &path); }
-bool findFile(String& name) { return call<bool>(::game::exe::fn::effects::resolveName, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&name}); }
+bool findFile(String& name) { return call<bool>(::game::exe::fn::effects::resolveName, owners::fileSystem<Ref<void>>(), {&name}); }
 void takeSmallLetters(String& text) {
     for (s32 i = 0; i < text.length; ++i)
         if (char& c = text.characters.get()[i]; c >= 'A' && c <= 'Z') c += 'a' - 'A';
 }
 void log(const char*, const char*) {}                                     // 4254B0 is one bare ret in the exe: the text is never read (a name of a broken file may point anywhere)
-Texture* loadTexture(const String& name) { return callVirtual<Texture*>(renderer(), kRendererLoadTexture, {&name, 0}); }
+Texture* loadTexture(const String& name) { return callVirtual<Texture*>(owners::renderer<Ref<Renderer>>().get(), kRendererLoadTexture, {&name, 0}); }
 }  // namespace scene
 
 namespace {
@@ -40,7 +41,7 @@ void remember(ResourceCache* self, const String& file, const String& name, Resou
     entry.name.assign(file.view());
     entry.names.append(file);
     if (!sameName(file, name)) entry.names.append(name);
-    call(::game::exe::fn::effects::fileDate, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&entry.date, &file});
+    call(::game::exe::fn::effects::fileDate, owners::fileSystem<Ref<void>>(), {&entry.date, &file});
     setRef(entry.resource, resource);
     if (self->entries.count == self->entries.capacity) self->entries.reserve(std::max(64, 2 * self->entries.capacity));
     self->entries.append(entry);
@@ -49,7 +50,7 @@ void remember(ResourceCache* self, const String& file, const String& name, Resou
 // The resource for a name. addUse: the caller gets a use of his own also when the file is loaded only now; a resource that was there is always given out that way.
 // mayLoad = false: only looks. kind goes through to the loader
 template <BytesOf BYTES> ResourceItem* take(ResourceCache* self, const String* asked, u32 kind, bool addUse, bool mayLoad) {
-    call(::game::exe::fn::effects::pumpMessages, global<Ref<void>>(::game::exe::var::application));                         // Windows must not think the game hangs while it loads
+    call(::game::exe::fn::effects::pumpMessages, owners::application<Ref<void>>());                         // Windows must not think the game hangs while it loads
     OwnedString name{asked->view()};
     normalize(name);
     if (const CachedResource* entry = findByAnyName(self, name)) return callVirtual<ResourceItem*>(self, kGiveOut, {entry->resource});
@@ -68,6 +69,7 @@ template <BytesOf BYTES> ResourceItem* take(ResourceCache* self, const String* a
     self->bytes += BYTES(resource);
     return addUse ? callVirtual<ResourceItem*>(self, kGiveOut, {resource}) : resource;
 }
+void resizeEntries(Array<CachedResource>* self, s32 count);
 template <BytesOf BYTES> void clear(ResourceCache* self) {
     while (self->entries.count > 0) {
         const auto last = [self] { return self->entries[self->entries.count - 1].resource; };                  // B31777: read again after the question for its bytes
@@ -75,14 +77,16 @@ template <BytesOf BYTES> void clear(ResourceCache* self) {
             self->bytes -= BYTES(last().get());
             callVirtual(self, kTakeBack, {last()});
         }
-        self->entries.resize(self->entries.count - 1);
+        if (self->entries.count > 0) {
+            Element<CachedResource>::end(self->entries[self->entries.count - 1]);
+            --self->entries.count;
+        }
     }
+    resizeEntries(&self->entries, 0);
 }
-void resizeEntries(Array<CachedResource>* self, s32 count);
 template <BytesOf BYTES, u32 TABLE> void endCache(ResourceCache* self) {
     self->table = TABLE;
     clear<BYTES>(self);
-    resizeEntries(&self->entries, 0);                                     // as B32090: the array's resize(0), then its block freed
     release(self->entries.items.get());
 }
 // The resource is being deleted: the cache does not let it go, only forgets it.

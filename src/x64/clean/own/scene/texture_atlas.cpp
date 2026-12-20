@@ -7,6 +7,7 @@
 //     Param U1 0.25                   its left, V1 = top, U2 = right, V2 = bottom edge, 0..1
 //     }
 //   }
+#include "../shared/owners.h"
 #include "textures.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -141,14 +142,14 @@ void addFile(void*, const String* name) {                                 // alw
     }
     void* file = call<void*>(::game::exe::fn::scene::beginFile, allocate(kFileSize));
     call(::game::exe::fn::scene::readFile, file, {name->text()});
-    call(::game::exe::fn::scene::readAtlas, global<Ref<Atlases>>(::game::exe::var::effects::atlas), {file});
+    call(::game::exe::fn::scene::readAtlas, owners::atlas<Ref<Atlases>>(), {file});
     call(::game::exe::fn::scene::endFile, file);
     release(file);
 }
 List<String> atlasFilesIn(const String& folder, bool withFoldersBelow) {  // the caller destroys the list
     List<String> files;
     const OwnedString type{"ats"};
-    call(::game::exe::fn::mission::listFiles, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&files, &folder, &type, withFoldersBelow});
+    call(::game::exe::fn::mission::listFiles, owners::fileSystem<Ref<void>>(), {&files, &folder, &type, withFoldersBelow});
     return files;
 }
 void loadFolder(Atlases* self, const String* folder) {
@@ -203,8 +204,11 @@ void endAtlases(Atlases* self) {
 // ---- looking for a picture. The name in the list may have folders in front that the caller does not write
 bool hasName(const AtlasItem& item, Text name) {
     const Text own = item.name.view();
-    if (same(own, name)) return true;
-    return name.size() < own.size() && own[own.size() - name.size() - 1] == '/' && own.ends_with(name);
+    if (name.size() == own.size())
+        return same(own.substr(0, own.find('\0')), name.substr(0, name.find('\0')));
+    if (name.size() > own.size()) return false;
+    const size_t start = own.size() - name.size();
+    return own[start - 1] == '/' && own.substr(start).starts_with(name.substr(0, name.find('\0')));
 }
 bool itemHasName(const AtlasItem* self, const String* name) { return hasName(*self, name->view()); }
 AtlasItem* findItem(Atlases* self, const char* asked) {                   // called for every picture of the menus

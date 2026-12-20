@@ -62,7 +62,7 @@ struct Device {                                                           // the
 };
 AT(Device, known, 0x34); AT(Device, worker, 0x1970); AT(Device, direct3d, 0x1990); AT(Device, queries, 0x19A0); AT(Device, newIndexes, 0x19C4); AT(Device, lines, 0x19E0); AT(Device, card, 0x1A10); AT(Device, screen, 0x1A28); AT(Device, textures, 0x1A74); AT(Device, effects, 0x1A98);
 AT(Device, vertexStreams, 0x1AAC); AT(Device, hasGammaRamp, 0x1B53); AT(Device, counters, 0x1B78); AT(Device, spaceLines, 0x1CF4); AT(Device, isNvidia, 0x1D88); AT(Device, pause, 0x1D90);
-inline Device* device() { return global<Ref<Device>>(::game::exe::var::mission::renderer).get(); }
+
 
 class OptionalGuard {                                                     // the renderer is only locked when a second thread draws
 public:

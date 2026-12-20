@@ -1,4 +1,5 @@
 // world.cpp - script functions for the world as a whole: land and water, borders, time, chance, camera, the screens of the mission.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -56,7 +57,7 @@ void doFileOutsidePackages(Call& call) { runScript(&call.owner, Text(call, 0)); 
 // ---- camera and picture
 // GameCameraLookAtTarget(unit or place [, a, b, c, d])
 void gameCameraLookAtTarget(Call& call) {
-    GameCamera* const camera = theGame() != nullptr ? theGame()->camera.get() : nullptr;
+    GameCamera* const camera = owners::game<Ref<Game>>().get() != nullptr ? owners::game<Ref<Game>>().get()->camera.get() : nullptr;
     if (camera == nullptr) return;
     const float a = call.number(1, 2.0f), b = call.number(2, 99999.0f), c = call.number(3, 0.0f), d = call.number(4, 0.0f);      // ? words
     if (call.isUnit(0)) lookAt(camera, call.object(0), a, b, c, d);
@@ -64,7 +65,7 @@ void gameCameraLookAtTarget(Call& call) {
 }
 // FreeCameraSetPos(x, y, z, horizontal angle, vertical angle)
 void freeCameraSetPos(Call& call) {
-    FreeCamera* const camera = hud()->freeCamera->camera.get();
+    FreeCamera* const camera = owners::view<Ref<Hud>>().get()->freeCamera->camera.get();
     if (camera == nullptr) return;
     camera->pose.place = {call.number(0), call.number(1), call.number(2)};
     setTurns(&camera->pose, call.number(4) * kRadians, call.number(3) * kRadians, 0.0f);
@@ -81,19 +82,19 @@ void setMotionBlurParams(Call& call) {
 void playBinkMovie(Call& call) { playMovie(Text(call, 0), call.boolean(2, false)); }
 
 // ---- screens
-void hideHint(Call&) { closeHint(hud()->hints.get()); }
-void showHideSupportManager(Call&) { toggleSupportScreen(hud()); }
+void hideHint(Call&) { closeHint(owners::view<Ref<Hud>>().get()->hints.get()); }
+void showHideSupportManager(Call&) { toggleSupportScreen(owners::view<Ref<Hud>>().get()); }
 template <bool on> void switchSpawnMenu(Call&) { allowSpawnMenu(on); }
 // SupportManagerEnable(unit, on)
 void supportManagerEnable(Call& call) {
     const Unit* const unit = call.object(0);
     if (unit == nullptr) return;
-    if (call.boolean(1)) allowSupport(hud()->support.get(), unit);
-    else banSupport(hud()->support.get(), unit);
+    if (call.boolean(1)) allowSupport(owners::view<Ref<Hud>>().get()->support.get(), unit);
+    else banSupport(owners::view<Ref<Hud>>().get()->support.get(), unit);
 }
-void isSupportManagerVisible(Call& call) { call.push(hud()->support->isVisible != 0); }
-void setSodaSquadHack(Call& call) { hud()->support->sodaSquadHack = call.integer(0); }
-void setForceSellableUnits(Call& call) { hud()->sell->sellableForced = call.boolean(0); }
+void isSupportManagerVisible(Call& call) { call.push(owners::view<Ref<Hud>>().get()->support->isVisible != 0); }
+void setSodaSquadHack(Call& call) { owners::view<Ref<Hud>>().get()->support->sodaSquadHack = call.integer(0); }
+void setForceSellableUnits(Call& call) { owners::view<Ref<Hud>>().get()->sell->sellableForced = call.boolean(0); }
 void nothing(Call&) {}                                                       // the publisher took the body out
 // SetBeachFight(unit, number): the publisher took the body out, the game still reads both arguments (89ADB0)
 void setBeachFight(Call& call) {

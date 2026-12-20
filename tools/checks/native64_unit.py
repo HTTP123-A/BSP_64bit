@@ -5,7 +5,7 @@
 import concurrent.futures, os, shutil, subprocess, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 CLEAN = R + '/src/x64/clean'; TEST = CLEAN + '/tests/native64'; WORK = R + '/out/native64_unit'
-UNITS = ['own/native64/twin.cpp', 'own/ocean/field_life.cpp', 'own/ocean/field_life_bridge.cpp', 'own/effects/cloud_puffs.cpp', 'own/crt/crt2008_shim.cpp']
+UNITS = ['own/native64/twin.cpp', 'own/ocean/field_life.cpp', 'own/ocean/field_life_bridge.cpp', 'own/effects/cloud_puffs.cpp', 'own/effects/curve_pool.cpp', 'own/crt/crt2008_shim.cpp']
 sys.path.insert(0, R + '/tools/native64'); sys.path.insert(0, R + '/tools/build')
 import marshal_gen
 
@@ -28,6 +28,11 @@ PLANTS = {
     'size of a list in 32 bits': ('own/native64/marshal.h', 'static_cast<std::uint64_t>(count) * each', 'static_cast<std::uint32_t>(count) * each', 'a count of 2^30 pointers is a block of 4 GB'),
     'drawing gets the empty words': ('own/ocean/field_life_bridge.cpp', 'return {shellAddress(life.shadow), shellAddress(life.shadowCamera), shellAddress(life.shadowTargets)};', 'return {life.shell->shadow.address, life.shell->shadowCamera.address, life.shell->shadowTargets.address};', 'the drawing of the sea gets the shadow parts'),
     'an empty place is taken': ('own/native64/marshal_cloud_puffs.h', '                if (at == 0 && check.known) return check.fail("puffs +1C item", 0, "is an empty place in the list: nothing to read (the judge refuses it, the game takes what it has)");\n', '', 'an empty place in the list is refused'),
+    'stale handle finds nothing': ('own/effects/curve_pool.cpp', '    slab.life[index] = nextFree(slab.life[index]);\n', '', 'stale handle finds nothing'),
+    'stale weak handle finds nothing': ('own/effects/curve_pool.cpp', '    slab.life[index] = nextFree(slab.life[index]);\n', '    if (std::strcmp(source_.name, "weak handle pool")) slab.life[index] = nextFree(slab.life[index]);\n', 'stale weak handle finds nothing'),
+    'a place given back twice': ('own/effects/curve_pool.cpp', '    if (!(slab.life[index] & 1u)) return refuse("this place is free already");', '', 'a place given back twice is refused'),
+    'places out of the stack bottom': ('own/effects/curve_pool.cpp', 'slab.freeStack[--slab.freeCount];', 'slab.freeStack[(slab.freeCount = static_cast<std::uint16_t>(slab.freeCount - 1), 0)];', 'places come out in the exe\'s order'),
+    'the room of blocks grows by one': ('own/effects/curve_pool.cpp', '2u * static_cast<std::uint32_t>(room) + 2u', 'static_cast<std::uint32_t>(room) + 1u', 'the 33rd block grows the room to twice plus two'),
     'settings not taken': ('own/ocean/field_life.cpp', '    bridge::takeSettings();\n', '', 'a sea takes the word of the exe'),
 }
 

@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hud_map_screen_destruct_types.h"
 
 namespace game::menu_hud_map_screen_destruct {
-inline Ref<Object_21>& g_E188A8 = global<Ref<Object_21>>(game::exe::var::theGame);
+inline Ref<Object_21>& g_E188A8 = owners::game<Ref<Object_21>>();
 namespace exe {
 inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline Object_18* Node_GetNameHeader(Word self) { return callVia<Object_18*>(k3_00B6D800, game::exe::fn::node::nameOf, self); }

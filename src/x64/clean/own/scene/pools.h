@@ -22,10 +22,11 @@ template <class BLOCK> struct Pool : PoolHead {
     Array<Ref<BLOCK>> blocks;
     u32 firstWithSpace;                                                   // no block before this one has a free place
 
+    static BLOCK* makeBlock() { return static_cast<BLOCK*>(allocate(sizeof(BLOCK))); }
     void* take() {
         const Guard guard(&lock);
         if (firstWithSpace == kNone) {
-            auto* block = static_cast<BLOCK*>(allocate(sizeof(BLOCK)));
+            auto* block = makeBlock();
             block->start(static_cast<u32>(blocks.count));
             if (blocks.count == blocks.capacity) blocks.reserve(2 * blocks.capacity + 2);
             firstWithSpace = static_cast<u32>(blocks.count);

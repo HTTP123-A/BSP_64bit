@@ -1,4 +1,5 @@
 // resource_manager.cpp - the list of loaded model files and of the parsers that read them, the registry of generated resources.
+#include "../shared/owners.h"
 #include "../shared/memory.h"
 #include "../shared/mesh_streams.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -64,7 +65,7 @@ ResourceManager* constructManager(ResourceManager* self) {
     return self;
 }
 void endManagerBase(u32* self) {
-    global<u32>(::game::exe::var::scene::endManagerBaseValue) = 0;
+    owners::resourceManagerPlace<u32>() = 0;
     *self = ::game::exe::vtable::NoTable;
 }
 void destroyManager(ResourceManager* self) {
@@ -100,7 +101,7 @@ Registry* constructRegistry(Registry* self) {
     return self;
 }
 void endRegistryBase(u32* self) {
-    global<u32>(::game::exe::var::scene::endRegistryBaseValue) = 0;
+    owners::resourceRegistryPlace<u32>() = 0;
     *self = ::game::exe::vtable::NoTable;
 }
 void destroyRegistry(Registry* self) {
@@ -144,30 +145,30 @@ x32::Rep rows[] = {
     {0xB1B5F0, "scene_manager", "destroyRegistry", GAME_MEMBER(destroyRegistry)},
     {0xB19E90, "scene_manager", "createResource", GAME_MEMBER(createResource)},
     {0xB1B3A0, "scene_manager", "registerFactory", GAME_MEMBER(registerFactory)},
-    SINGLETON(0x4C1400, ::game::exe::var::scene::endManagerBaseValue, sizeof(ResourceManager) + 8, ::game::exe::fn::resourceManager::construct)
-    SINGLETON(0xB1B730, ::game::exe::var::scene::endRegistryBaseValue, sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry)
+    SINGLETON(0x4C1400, owners::resourceManagerPlace(), sizeof(ResourceManager) + 8, ::game::exe::fn::resourceManager::construct)
+    SINGLETON(0xB1B730, owners::resourceRegistryPlace(), sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry)
     // locks and lists of 8 bytes
-    SINGLETON(0x4C1570, ::game::exe::var::missionEntityLock::at, 8, ::game::exe::fn::missionEntityLock::construct)
-    SINGLETON(0x875280, ::game::exe::var::singleton::keptAt, 8, ::game::exe::fn::pendingRegistry::constructRaw8)
-    SINGLETON(0x875340, ::game::exe::var::singleton::keptAt2, 8, ::game::exe::fn::fixedStepCallbackRegistry::construct)
-    SINGLETON(0x924480, ::game::exe::var::singleton::keptAt3, 8, ::game::exe::fn::weakOwnerMutex::construct)
-    SINGLETON(0x924810, ::game::exe::var::entityRegistry::at, 8, ::game::exe::fn::entityRegistry::constructPendingInitLock)
-    SINGLETON(0x9248D0, ::game::exe::var::pendingEntityLock::at, 8, ::game::exe::fn::pendingEntityLock::construct)
-    SINGLETON(0x924990, ::game::exe::var::singleton::keptAt4, 8, ::game::exe::fn::singleton::construct)
-    SINGLETON(0x928240, ::game::exe::var::entityRegistry::at2, 8, ::game::exe::fn::entityRegistry::constructSceneLock)
-    SINGLETON(0xB3E730, ::game::exe::var::singleton::keptAt5, 8, ::game::exe::fn::bsp::resourceSupportConstruct)
+    SINGLETON(0x4C1570, owners::missionEntityLockPlace(), 8, ::game::exe::fn::missionEntityLock::construct)
+    SINGLETON(0x875280, owners::pendingRegistryPlace(), 8, ::game::exe::fn::pendingRegistry::constructRaw8)
+    SINGLETON(0x875340, owners::fixedStepCallbacksPlace(), 8, ::game::exe::fn::fixedStepCallbackRegistry::construct)
+    SINGLETON(0x924480, owners::weakOwnerMutexPlace(), 8, ::game::exe::fn::weakOwnerMutex::construct)
+    SINGLETON(0x924810, owners::pendingInitLockPlace(), 8, ::game::exe::fn::entityRegistry::constructPendingInitLock)
+    SINGLETON(0x9248D0, owners::pendingEntityLockPlace(), 8, ::game::exe::fn::pendingEntityLock::construct)
+    SINGLETON(0x924990, owners::registryClientPlace(), 8, ::game::exe::fn::singleton::construct)
+    SINGLETON(0x928240, owners::sceneLockPlace(), 8, ::game::exe::fn::entityRegistry::constructSceneLock)
+    SINGLETON(0xB3E730, owners::resourceSupportPlace(), 8, ::game::exe::fn::bsp::resourceSupportConstruct)
 };
-extern "C" const x32::Fn k3a_004C1400 = (GAME_STDCALL((theObject<::game::exe::var::scene::endManagerBaseValue, sizeof(ResourceManager) + 8, ::game::exe::fn::resourceManager::construct>))); extern "C" void k3_004C1400(x32::Cpu& c) { k3a_004C1400(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C1570 = (GAME_STDCALL((theObject<::game::exe::var::missionEntityLock::at, 8, ::game::exe::fn::missionEntityLock::construct>))); extern "C" void k3_004C1570(x32::Cpu& c) { k3a_004C1570(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00875280 = (GAME_STDCALL((theObject<::game::exe::var::singleton::keptAt, 8, ::game::exe::fn::pendingRegistry::constructRaw8>))); extern "C" void k3_00875280(x32::Cpu& c) { k3a_00875280(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00875340 = (GAME_STDCALL((theObject<::game::exe::var::singleton::keptAt2, 8, ::game::exe::fn::fixedStepCallbackRegistry::construct>))); extern "C" void k3_00875340(x32::Cpu& c) { k3a_00875340(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00924480 = (GAME_STDCALL((theObject<::game::exe::var::singleton::keptAt3, 8, ::game::exe::fn::weakOwnerMutex::construct>))); extern "C" void k3_00924480(x32::Cpu& c) { k3a_00924480(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00924810 = (GAME_STDCALL((theObject<::game::exe::var::entityRegistry::at, 8, ::game::exe::fn::entityRegistry::constructPendingInitLock>))); extern "C" void k3_00924810(x32::Cpu& c) { k3a_00924810(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009248D0 = (GAME_STDCALL((theObject<::game::exe::var::pendingEntityLock::at, 8, ::game::exe::fn::pendingEntityLock::construct>))); extern "C" void k3_009248D0(x32::Cpu& c) { k3a_009248D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00924990 = (GAME_STDCALL((theObject<::game::exe::var::singleton::keptAt4, 8, ::game::exe::fn::singleton::construct>))); extern "C" void k3_00924990(x32::Cpu& c) { k3a_00924990(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00928240 = (GAME_STDCALL((theObject<::game::exe::var::entityRegistry::at2, 8, ::game::exe::fn::entityRegistry::constructSceneLock>))); extern "C" void k3_00928240(x32::Cpu& c) { k3a_00928240(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B3E730 = (GAME_STDCALL((theObject<::game::exe::var::singleton::keptAt5, 8, ::game::exe::fn::bsp::resourceSupportConstruct>))); extern "C" void k3_00B3E730(x32::Cpu& c) { k3a_00B3E730(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B1B730 = (GAME_STDCALL((theObject<::game::exe::var::scene::endRegistryBaseValue, sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry>))); extern "C" void k3_00B1B730(x32::Cpu& c) { k3a_00B1B730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C1400 = (GAME_STDCALL((theObject<owners::resourceManagerPlace(), sizeof(ResourceManager) + 8, ::game::exe::fn::resourceManager::construct>))); extern "C" void k3_004C1400(x32::Cpu& c) { k3a_004C1400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C1570 = (GAME_STDCALL((theObject<owners::missionEntityLockPlace(), 8, ::game::exe::fn::missionEntityLock::construct>))); extern "C" void k3_004C1570(x32::Cpu& c) { k3a_004C1570(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00875280 = (GAME_STDCALL((theObject<owners::pendingRegistryPlace(), 8, ::game::exe::fn::pendingRegistry::constructRaw8>))); extern "C" void k3_00875280(x32::Cpu& c) { k3a_00875280(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00875340 = (GAME_STDCALL((theObject<owners::fixedStepCallbacksPlace(), 8, ::game::exe::fn::fixedStepCallbackRegistry::construct>))); extern "C" void k3_00875340(x32::Cpu& c) { k3a_00875340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924480 = (GAME_STDCALL((theObject<owners::weakOwnerMutexPlace(), 8, ::game::exe::fn::weakOwnerMutex::construct>))); extern "C" void k3_00924480(x32::Cpu& c) { k3a_00924480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924810 = (GAME_STDCALL((theObject<owners::pendingInitLockPlace(), 8, ::game::exe::fn::entityRegistry::constructPendingInitLock>))); extern "C" void k3_00924810(x32::Cpu& c) { k3a_00924810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009248D0 = (GAME_STDCALL((theObject<owners::pendingEntityLockPlace(), 8, ::game::exe::fn::pendingEntityLock::construct>))); extern "C" void k3_009248D0(x32::Cpu& c) { k3a_009248D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924990 = (GAME_STDCALL((theObject<owners::registryClientPlace(), 8, ::game::exe::fn::singleton::construct>))); extern "C" void k3_00924990(x32::Cpu& c) { k3a_00924990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00928240 = (GAME_STDCALL((theObject<owners::sceneLockPlace(), 8, ::game::exe::fn::entityRegistry::constructSceneLock>))); extern "C" void k3_00928240(x32::Cpu& c) { k3a_00928240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3E730 = (GAME_STDCALL((theObject<owners::resourceSupportPlace(), 8, ::game::exe::fn::bsp::resourceSupportConstruct>))); extern "C" void k3_00B3E730(x32::Cpu& c) { k3a_00B3E730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1B730 = (GAME_STDCALL((theObject<owners::resourceRegistryPlace(), sizeof(Registry), ::game::exe::fn::resourceRegistry::constructTreeProfile, ::game::exe::vtable::ResourceRegistry>))); extern "C" void k3_00B1B730(x32::Cpu& c) { k3a_00B1B730(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19E90 = GAME_MEMBER(createResource); extern "C" void k3_00B19E90(x32::Cpu& c) { k3a_00B19E90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B80A50 = GAME_MEMBER(registerParser); extern "C" void k3_00B80A50(x32::Cpu& c) { k3a_00B80A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B80D70 = GAME_MEMBER(loadWithOwnFiles); extern "C" void k3_00B80D70(x32::Cpu& c) { k3a_00B80D70(c); }   // K3 direct target

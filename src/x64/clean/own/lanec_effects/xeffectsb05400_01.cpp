@@ -23,7 +23,9 @@ void function_B0D540() {
 // B100B0
 Object_10* function_B100B0(Object_9* self, Object_10* object) {
     const s32 value_8 = self->field_8;
+    const u32 first = at<u32>(self, 4);
     object->field_0.address = 0;
+    if (first > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;

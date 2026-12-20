@@ -1,4 +1,5 @@
 // neighbours.cpp - which other planes are near: whom a pilot may shoot at, whom he must not hit, who flies in his way.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -133,7 +134,7 @@ void refresh(Neighbours* n) {                                                // 
     dropFar(n->friends, friendRange);
     dropFar(n->enemies, enemyRange);
     dropFar(n->near, nearRange);
-    for (Unit* u : at<ai::UnitChain>(at<Ref<u8>>(theGame(), 0x19CC).get(), 0x54)) {
+    for (Unit* u : at<ai::UnitChain>(at<Ref<u8>>(owners::game<Ref<ai::Game>>().get(), 0x19CC).get(), 0x54)) {
         if (!u || u == self || (!isKind(u, kFlyingUnit) && !isKind(u, kWarPlane)) || n->near.holds(u) || n->enemies.holds(u) || n->friends.holds(u)) continue;
         const float distance = square(u);
         if (!(distance < enemyRange * enemyRange)) continue;

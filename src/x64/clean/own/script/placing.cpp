@@ -1,4 +1,5 @@
 // placing.cpp - script functions that put units somewhere, take them away, select them, ask about the border of the map, and the repair of ships.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -92,9 +93,9 @@ void setCloudVisibility(Call& call) {
 }
 
 // ---- selecting and seeing
-void getSelectedUnit(Call& call) { call.pushUnit(playerUnit()); }
-void setSelectedUnit(Call& call) { selectUnit(hud(), call.object(0)); }
-void forceSelectUnit(Call&) { selectByForce(hud()); }
+void getSelectedUnit(Call& call) { call.pushUnit(owners::playerObject<Ref<Unit>>().get()); }
+void setSelectedUnit(Call& call) { selectUnit(owners::view<Ref<Hud>>().get(), call.object(0)); }
+void forceSelectUnit(Call&) { selectByForce(owners::view<Ref<Hud>>().get()); }
 void multiSelectUnit(Call& call) { selectMore(call.integer(0), call.object(1)); }
 void isUnitSelectable(Call& call) {
     const Unit* const unit = call.object(0);
@@ -167,8 +168,8 @@ void isInBorderZone(Call& call) {
 }
 // GetBorderZone() -> lowest corner, highest corner of the map
 void getBorderZone(Call& call) {
-    call.pushVector(theGame()->borderLow);
-    call.pushVector(theGame()->borderHigh);
+    call.pushVector(owners::game<Ref<Game>>().get()->borderLow);
+    call.pushVector(owners::game<Ref<Game>>().get()->borderHigh);
 }
 // GetBorderCross(unit or place, direction in degrees) -> where the way leaves the map. With a unit the direction counts from its heading
 void getBorderCross(Call& call) {

@@ -76,7 +76,6 @@ template <class T> struct Pool {
         setRef(firstFree, item);
         --count;
     }
-private:
     void addPage() {
         T* page = allocateArray<T>(kPage);
         for (s32 i = 0; i < kPage; ++i) setRef(page[i].next, i + 1 < kPage ? page + i + 1 : nullptr);
@@ -154,7 +153,8 @@ struct Shape {
     float restitution, friction;                                          // friction below 0: this much, whatever the other shape is
     u32 group, mask;                                                      // two shapes may touch when one's mask holds the other's group
     Pose local;                                                           // in the body
-    u8 unused[0x208 - 0x64];
+    u8 unused[0x204 - 0x64];
+    u32 unknown204;
     Ref<Shape> next, previous;
     bool mayTouch(const Shape& other) const { return ((other.mask & group) | (mask & other.group)) != 0; }
 };
@@ -181,9 +181,10 @@ struct Terrain : Shape {
     s32 columns, rows;
     float stepX, stepZ, scale, lowest;
     Cells kind_;
-    float height(s32 i) const {
-        if (kind_ == Cells::number) return static_cast<const float*>(cells.get())[i];
-        if (kind_ != Cells::packed) return 0.0f;
+    float height(s32 i) const { return height(i, kind_); }
+    float height(s32 i, Cells kind) const {
+        if (kind == Cells::number) return static_cast<const float*>(cells.get())[i];
+        if (kind != Cells::packed) return 0.0f;
         const u16 cell = static_cast<const u16*>(cells.get())[i];
         return cell == kHole ? kHoleHeight : static_cast<float>(cell) * scale + lowest;
     }

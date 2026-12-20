@@ -1,4 +1,5 @@
 // camera.cpp - script functions for the cameras: the movie camera (MovCam_...), the newer one (MovCamNew_...) and the shaking of the game camera.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -66,7 +67,7 @@ void pickDeckPosition(Call& call) {
     goToDeck(movieCamera(), name, ship, target);
 }
 
-void* movieSettings() { return hud()->movieCamera.get(); }
+void* movieSettings() { return owners::view<Ref<Hud>>().get()->movieCamera.get(); }
 void setSpeedLimitsOf(Call& call) { setSpeedLimits(movieSettings(), call.number(0), call.number(1)); }
 template <void (*set)(void*, float)> void setting(Call& call) { set(movieSettings(), call.number(0)); }
 template <void (*reset)(void*)> void settingBack(Call&) { reset(movieSettings()); }
@@ -84,7 +85,7 @@ void setViewAngle(Call& call) {
 // ---- the camera of the game
 // GetCameraPosRot() -> {pos = place, rot = angles in radians}
 void getCameraPosRot(Call& call) {
-    SceneCamera* const camera = theGame()->sceneCamera.get();
+    SceneCamera* const camera = owners::game<Ref<Game>>().get()->sceneCamera.get();
     if ((camera->flags & 2) == 0) refreshWorld(camera);
     float angle[3];
     turnsOf(camera->world, angle);
@@ -97,7 +98,7 @@ void getCameraPosRot(Call& call) {
     add("pos", camera->world.place);
     add("rot", {angle[0], angle[1], angle[2]});
 }
-template <void (*set)(GameCamera*, float)> void shaking(Call& call) { set(theGame()->camera.get(), call.number(0)); }
+template <void (*set)(GameCamera*, float)> void shaking(Call& call) { set(owners::game<Ref<Game>>().get()->camera.get(), call.number(0)); }
 
 const Row kRows[] = {
     ROW(0x8B2CC0, "MovCam_HandMode_Targeted", handMode),

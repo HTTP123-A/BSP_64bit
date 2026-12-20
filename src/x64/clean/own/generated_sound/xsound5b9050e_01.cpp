@@ -1,6 +1,7 @@
 // xsound5b9050e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b9050e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b9050e {
@@ -55,9 +56,9 @@ void VoiceLine_Destroy(VoiceLine* self) {
 // 5B9300
 void VoiceManager_StartScheduledRecord(VoiceManager* self, Object_3* object) {
     if (object->field_8 >= 0) exe::VoiceManager_StartClip(self, self->playing, kTable_VoiceLine_, object, 0, 0);
-    const s32 value_94 = self->field_94;
     const s32 value_84 = self->field_84;
-    Object_10* object2 = pointer<Object_10>(value_84 * 52 + self->field_94);
+    checked::checkIndex<52>(advance(self, 0x90), value_84);
+    Object_10* object2 = pointer<Object_10>(u32(value_84) * 52 + self->field_94);
     object2->field_30 = self->playing;
     s32 value_4 = object->field_30.field_4;
     if (value_4 != 0) {
@@ -125,8 +126,8 @@ void VoicePanel_ResetRows(VoicePanel* self) {
 // 5B94D0
 void VoicePanel_BeginRecord(VoicePanel* self, s32 arg1, Object_3* object, float x3) {
     self->field_84 = arg1;
-    const s32 value_94 = self->field_94;
-    Object_13* object2 = pointer<Object_13>(arg1 * 52 + self->field_94);
+    checked::checkIndex<52>(advance(self, 0x90), arg1);
+    Object_13* object2 = pointer<Object_13>(u32(arg1) * 52 + self->field_94);
     auto* object3 = as<Object_14>(advance(object2, 16));
     object2->field_C = self->field_78;
     object3->field_0 = self->field_44;
@@ -144,8 +145,11 @@ void VoicePanel_BeginRecord(VoicePanel* self, s32 arg1, Object_3* object, float 
         const s32 value2 = value / 28;
         if (value2 != 0) {
             const s32 value_8 = object4->field_8;
+            checked::checkIteratorRange(object4->field_4, value_8);
             local.field_4 = floatOf(value_8);
-            Object_15* object5 = pointer<Object_15>(value_8 - 28);
+            Object_15* object5 = pointer<Object_15>(u32(value_8) - 28);
+            checked::checkIteratorPoint(object4, addressOf(object5));
+            checked::checkIterator(addressOf(object5) < u32(object4->field_8));
             self->field_8C = object5->field_14;
             return;
         }

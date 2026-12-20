@@ -1,5 +1,6 @@
 // xcamera_and_input481750_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xcamera_and_input481750_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,16 +8,15 @@ namespace game::xcamera_and_input481750 {
 namespace {
 // 481750
 s32 function_481750(Object_28* self, s32 index) {
-    return self->field_4 + index * 4;
+    checked::checkIndex<4>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 4);
 }
 
 // 484270
 Vec3* STL_inst(Object_17* self, Vec3* out, s32 index) {
-    auto* child_48 = self->field_48.get();
-    auto* child_482 = self->field_48.get();
-    const s32 value = index * 3;
-    auto* p = as<Vec3>(child_482 + value);
-    out->x = child_482[value];
+    checked::checkIndex<12>(advance(self, 0x44), index);
+    auto* p = as<Vec3>(advance(self->field_48, s32(u32(index) * 12)));
+    out->x = p->x;
     out->y = p->y;
     out->z = p->z;
     return out;
@@ -24,23 +24,29 @@ Vec3* STL_inst(Object_17* self, Vec3* out, s32 index) {
 
 // 57E8D0
 bool function_57E8D0(Object_35* self, Object_36* other) {
+    const u32 owner = at<u32>(self, 0);
+    checked::checkIterator(owner && owner == at<u32>(other, 0));
     return self->field_4 != other->field_4;
 }
 
 // 5B5E50
 s32 function_5B5E50(Object_11* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + arg1 * 12;
+    checked::checkIndex<12>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 12);
 }
 
 // 611C80
 bool function_611C80(Object_5* self, Object_6* object) {
+    const u32 owner = at<u32>(self, 0);
+    checked::checkIterator(owner && owner == at<u32>(object, 0));
     return self->field_4 != object->field_4;
 }
 
 // 658FB0
 s32 function_658FB0(Object_7* self) {
-    return self->field_4 + 8;
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(u32(self->field_4) != at<u32>(at<u32>(self, 0), 4));
+    return s32(u32(self->field_4) + 8);
 }
 
 // 658FE0
@@ -49,6 +55,8 @@ Object_9* function_658FE0(Object_8* self, Object_9* out, u32) {
     auto* child_4 = self->field_4.get();
     out->field_0 = value_0;
     out->field_4.address = addressOf(child_4);
+    checked::checkIterator(value_0 != 0);
+    checked::checkIterator(self->field_4.address != at<u32>(u32(self->field_0), 4));
     self->field_4.address = self->field_4->field_0.address;
     return out;
 }
@@ -268,7 +276,9 @@ bool UnitInstance_ApplyHitRecord(UnitTickableEntity* self, HitRecord* hit) {
 
 // 907950
 s32 function_907950(Object_37* self) {
-    return self->field_4 + 12;
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(u32(self->field_4) != at<u32>(at<u32>(self, 0), 4));
+    return s32(u32(self->field_4) + 12);
 }
 
 // 90E850
@@ -302,7 +312,8 @@ void* STL_KillListMap_Index(Object_30* self, u32* key) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
-    return &child_4->field_10;
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
+    return advance(child_4, 0x10);
 }
 
 // 926670
@@ -431,20 +442,16 @@ Object_27* function_98C3B0(Object_26* self, Object_27* object, s32 arg2, HitReco
         auto* hitRecord_8 = self->hitRecord_8.get();
         const s32 value2 = s32(addressOf(hitRecord_8) - addressOf(hitRecord_4)) / 84;
         if (value2 != 0) {
-            const s32 value3 = s32(addressOf(hitRecord) - addressOf(hitRecord_4)) / 84;
-            value = value3;
-            exe::function_98C0E0(self, arg2, hitRecord, 1, arg4);
-            hitRecord_42 = self->hitRecord_4.get();
-            p = as<void>(hitRecord_42 + value);
-            object->field_0.address = addressOf(self);
-            object->field_4.address = addressOf(p);
-            return object;
+            checked::checkIteratorRange(addressOf(hitRecord_4), addressOf(hitRecord_8));
+            checked::checkIteratorOwner(arg2, addressOf(self));
+            value = s32(addressOf(hitRecord) - addressOf(hitRecord_4)) / 84;
         }
     }
-    value = 0;
     exe::function_98C0E0(self, arg2, hitRecord, 1, arg4);
     hitRecord_42 = self->hitRecord_4.get();
-    p = as<void>(hitRecord_42 + value);
+    checked::checkIteratorRange(addressOf(hitRecord_42), self->hitRecord_8.address);
+    p = advance(hitRecord_42, s32(u32(value) * 84));
+    checked::checkIteratorPoint(self, addressOf(p));
     object->field_0.address = addressOf(self);
     object->field_4.address = addressOf(p);
     return object;

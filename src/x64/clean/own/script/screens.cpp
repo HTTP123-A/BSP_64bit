@@ -1,4 +1,5 @@
 // screens.cpp - script functions for what the player sees and hears: map, counters, markers, black screen, spoken messages, and for the keys he presses.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls_screens.h"
 
@@ -17,12 +18,12 @@ void pushTexts(Call& call, const Texts& texts) {
 }
 
 // ---- map
-void getMapZoom(Call& call) { call.push(hud()->map->zoom); }
-void mapHideNode(Call& call) { showOnMap(hud()->map.get(), call.text(0), call.boolean(1, false)); }       // MapHideNodeByName(name [, show it])
-void mapUnitHighlight(Call& call) { highlightOnMap(hud()->map.get(), call.object(0), call.boolean(1)); }
+void getMapZoom(Call& call) { call.push(owners::view<Ref<Hud>>().get()->map->zoom); }
+void mapHideNode(Call& call) { showOnMap(owners::view<Ref<Hud>>().get()->map.get(), call.text(0), call.boolean(1, false)); }       // MapHideNodeByName(name [, show it])
+void mapUnitHighlight(Call& call) { highlightOnMap(owners::view<Ref<Hud>>().get()->map.get(), call.object(0), call.boolean(1)); }
 void forceArrows(Call& call) {
     const Unit* const unit = call.object(0);
-    void* const arrows = &hud()->map->arrows;
+    void* const arrows = &owners::view<Ref<Hud>>().get()->map->arrows;
     if (call.boolean(1)) addUnitToSet(arrows, unit);
     else removeFromArrows(arrows, unit);
 }
@@ -34,7 +35,7 @@ void fakePing(Call& call) {
 void setTerrainNode(Call& call) {
     const Text name(call, 0);
     const float visibility = call.boolean(1) ? 1.0f : 0.0f;
-    SceneNode* const node = nodeByNameExcept(hud()->map->scene.get(), name, game::OwnedString("Terrain Visibility Group"));
+    SceneNode* const node = nodeByNameExcept(owners::view<Ref<Hud>>().get()->map->scene.get(), name, game::OwnedString("Terrain Visibility Group"));
     if (node == nullptr) return;
     setVisibility(node, visibility);
     SceneNode* const parent = node->parent.get();
@@ -42,13 +43,13 @@ void setTerrainNode(Call& call) {
     if (SceneNode* const other = group != nullptr ? childByName(group, name) : nullptr) setVisibility(other, visibility);
 }
 void getTerrainNode(Call& call) {
-    const SceneNode* const node = nodeByName(hud()->map->scene.get(), Text(call, 0));
+    const SceneNode* const node = nodeByName(owners::view<Ref<Hud>>().get()->map->scene.get(), Text(call, 0));
     call.push(node != nullptr && node->visibility > 0.0f);
 }
 
 // ---- camera of the game
 SceneCamera& sceneCamera() {
-    SceneCamera& camera = *theGame()->sceneCamera.get();
+    SceneCamera& camera = *owners::game<Ref<Game>>().get()->sceneCamera.get();
     if ((camera.flags & 2) == 0) refreshWorld(&camera);
     return camera;
 }
@@ -129,24 +130,24 @@ void displayUnitHp(Call& call) {
         });
         if (call.isString(next)) text = call.text(next);
     }
-    showHealthOf(hud()->counters.get(), slot, units, text);
+    showHealthOf(owners::view<Ref<Hud>>().get()->counters.get(), slot, units, text);
     units.destroy();
 }
-void hideUnitHp(Call& call) { hideHealth(hud()->counters.get(), call.integer(0, 0)); }
+void hideUnitHp(Call& call) { hideHealth(owners::view<Ref<Hud>>().get()->counters.get(), call.integer(0, 0)); }
 // DisplayScores(slot, player, text, text [, number, number]): only with four or six arguments
 void displayScores(Call& call) {
-    void* const counters = hud()->counters.get();
+    void* const counters = owners::view<Ref<Hud>>().get()->counters.get();
     if (call.count() == 6) showScores(counters, call.integer(0), call.integer(1), call.text(2), call.text(3), call.integer(4), call.integer(5));
     else if (call.count() == 4) showScore(counters, call.integer(0), call.integer(1), call.text(2), call.text(3));
 }
-void hideScoreDisplay(Call& call) { hideScore(hud()->counters.get(), call.integer(0), call.integer(1)); }
-void setCounterTimer(Call& call) { setCounter(hud()->counters.get(), call.number(0)); }
+void hideScoreDisplay(Call& call) { hideScore(owners::view<Ref<Hud>>().get()->counters.get(), call.integer(0), call.integer(1)); }
+void setCounterTimer(Call& call) { setCounter(owners::view<Ref<Hud>>().get()->counters.get(), call.number(0)); }
 
 // ---- other screens
-void enableObjectivesToggle(Call& call) { hud()->objectives->toggleOff = call.boolean(0) ? 0 : 1; }
-void activateObjectives(Call& call) { expandObjectives(hud()->objectives.get(), call.boolean(0)); }
-void getTargetInfoTarget(Call& call) { call.pushUnit(hud()->target->unit.get()); }
-void blackBarsOf(Call& call) { blackBars(hud(), call.boolean(0)); }
+void enableObjectivesToggle(Call& call) { owners::view<Ref<Hud>>().get()->objectives->toggleOff = call.boolean(0) ? 0 : 1; }
+void activateObjectives(Call& call) { expandObjectives(owners::view<Ref<Hud>>().get()->objectives.get(), call.boolean(0)); }
+void getTargetInfoTarget(Call& call) { call.pushUnit(owners::view<Ref<Hud>>().get()->target->unit.get()); }
+void blackBarsOf(Call& call) { blackBars(owners::view<Ref<Hud>>().get(), call.boolean(0)); }
 Widget* widgetArgument(const Call& call) {
     Widget* widget = nullptr;
     call.read(0, [&](const LuaObject* name) { widget = widgetNamed(name); });
@@ -172,7 +173,7 @@ void blackout(Call& call) {
     float seconds = usualFadeSeconds();
     if (call.isBoolean(2)) { if (call.boolean(2)) seconds = 0.0f; }
     else if (call.has(2)) seconds = call.number(2);
-    darken(hud(), darkness, seconds, game::OwnedString(call.has(1) ? call.text(1) : ""));
+    darken(owners::view<Ref<Hud>>().get(), darkness, seconds, game::OwnedString(call.has(1) ? call.text(1) : ""));
 }
 void getActDialogIds(Call& call) {
     TextList names;
@@ -225,7 +226,7 @@ void readTexts(const Call& call, int32_t k, Texts* out) {
 }
 // DisplayMessage([player,] text or table of texts [, unit [, unit]])
 void displayMessage(Call& call) {
-    const Game* const game = theGame();
+    const Game* const game = owners::game<Ref<Game>>().get();
     const bool named = call.isInteger(0);
     const int32_t player = named ? call.integer(0) : game->localPlayer, first = named ? 1 : 0;
     TextList texts;
@@ -248,10 +249,10 @@ void enableMessages(Call& call) {
         messagesOffFor(unit) = !on;
         return;
     }
-    warnings()->isOff = !on;
+    owners::missionEvents<Ref<Warnings>>().get()->isOff = !on;
     if (!on) clearWaitingMessages();
 }
-void hackSensitiveUnit(Call& call) { addUnitToSet(&warnings()->sensitiveUnits, call.pointed(0)); }
+void hackSensitiveUnit(Call& call) { addUnitToSet(&owners::missionEvents<Ref<Warnings>>().get()->sensitiveUnits, call.pointed(0)); }
 // AddListener(channel, name, table), RemoveListener(channel, name), IsListenerActive(channel, name)
 void addListenerOf(Call& call) {
     const Text channel(call, 0), name(call, 1);

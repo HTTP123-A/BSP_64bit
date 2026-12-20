@@ -1,4 +1,5 @@
 // debriefing.cpp - the lists of objectives that the screen after a mission shows, read from the table Mission.Objectives of the scripts.
+#include "../shared/owners.h"
 #include "script_value.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -40,7 +41,7 @@ void listGroup(int group, const ScriptValue& objectives) {
     std::vector<s32> keys;
     objectives.forEach([&keys](const ScriptValue& key, const ScriptValue&) { keys.push_back(call<s32>(exe::fn::scriptArgs::toInteger, &key)); });
     std::sort(keys.begin(), keys.end());
-    const Game& game = theGame();
+    const Game& game = (*owners::game<Ref<Game>>().get());
     for (s32 place = 0; place < static_cast<s32>(keys.size()); ++place) {
         const ScriptValue objective(objectives, ScriptKey(keys[place]));
         if (objective.has("HideFromRewards") || !ScriptValue(objective, "Active").yesNo()) continue;
@@ -57,7 +58,7 @@ void listGroup(int group, const ScriptValue& objectives) {
 }
 void listObjectives() {
     static constexpr const char* kNames[kGroups] = {"primary", "secondary", "hidden"};
-    if (theGame().sessionMode == kClient) return;                          // the host sends the lists
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient) return;                          // the host sends the lists
     lists().clear();
     const ScriptGlobals globals;
     const ScriptValue mission(globals, "Mission");
@@ -68,7 +69,7 @@ void listObjectives() {
             if (!group.is(ScriptValue::kNil)) listGroup(i, group);
         }
     }
-    if (theGame().sessionMode != kAlone) call(exe::fn::mission::sendGameSetup, theGame().session);
+    if ((*owners::game<Ref<Game>>().get()).sessionMode != kAlone) call(exe::fn::mission::sendGameSetup, (*owners::game<Ref<Game>>().get()).session);
 }
 struct MissionEntry { u8 unknown00[8]; String name; u8 unknown10[0x28]; String title; };                                        // ? of the menu
 AT(MissionEntry, title, 0x38);

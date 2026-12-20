@@ -1,4 +1,5 @@
 // hits.cpp - a ship is hit: what the shell does to the hull, to the parts near it, fire and leaks, and what the others are told.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 
 namespace ships {
@@ -28,7 +29,7 @@ void showImpact(Ship* ship, const Hit* hit, float damage) {
     sendMade(ship, thiscall<const u32*, ::game::exe::fn::unitMessage::hullImpactEffectConstruct>(message, size, &local));
 }
 float byDifficulty(const Ship* ship, float damage) {                         // for the side of the player
-    const Game* const game = theGame();
+    const Game* const game = owners::game<Ref<Game>>().get();
     const bool isAlone = game->sessionMode == 0;
     if (isAlone && ship->side != (&game->players[0])[game->localPlayer]->side) return damage;
     constexpr s32 kOfNetworkGames = 2;
@@ -73,10 +74,10 @@ void hitHull(Ship* ship, Hit* hit) {
         if (ammunition) burnOrLeak(ship, hit, ammunition, damage);
     }
     if (damage > 0.0f) thiscall<void, ::game::exe::fn::shipSystems::rollComponentFailure>(&ship->repair, hit, damage);                         // something may fail
-    if (ship == playerUnit())
+    if (ship == owners::playerObject<Ref<Unit>>().get())
         if (Unit* const attacker = thiscall<Unit*, ::game::exe::fn::ship::hitHull>(hit)) {
             constexpr u32 kShipScreen = 0x78, kHitMarks = 0x18C;
-            auto* const screen = reinterpret_cast<const Ref<u8>*>(reinterpret_cast<const u8*>(hud()) + kShipScreen)->get();
+            auto* const screen = reinterpret_cast<const Ref<u8>*>(reinterpret_cast<const u8*>(owners::view<Ref<Hud>>().get()) + kShipScreen)->get();
             thiscall<void, ::game::exe::fn::hitMarks::add>(screen + kHitMarks, &attacker->place());
         }
     if (damage > 0.0f) showImpact(ship, hit, damage);

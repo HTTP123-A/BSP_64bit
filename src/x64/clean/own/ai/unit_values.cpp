@@ -1,4 +1,5 @@
 // unit_values.cpp - see unit_values.h
+#include "../shared/owners.h"
 #include "unit_values.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
@@ -157,7 +158,7 @@ static float wishForTarget(const Unit* unit, const Unit* target) {
     constexpr s32 kFirstPartyOfOtherSide = 4;
     constexpr float kMarked = 10.0f, kTargetIsHeadquarters = 0.1f, kTargetIsBuilding = 0.01f;
     const float base = baseValue(valueOf(unit, 1), valueOf(target, 1), nullptr, true);
-    const s32 party = theGame()->players[0]->side == unit->side ? 0 : kFirstPartyOfOtherSide;
+    const s32 party = owners::game<Ref<Game>>().get()->players[0]->side == unit->side ? 0 : kFirstPartyOfOtherSide;
     const float marked = isInSet(party, target) ? kMarked : 1.0f;
     const float building = !isBuilding(target) ? 1.0f : isKind(target, kHeadquarters) ? kTargetIsHeadquarters : kTargetIsBuilding;
     return base * marked * (2.0f - health(target)) * building;

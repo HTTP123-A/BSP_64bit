@@ -1,4 +1,5 @@
 // ship_steering.cpp - goal, heading, rudder and throttle of a ship that the computer steers.
+#include "../shared/owners.h"
 #include "group.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_navigation.h"
@@ -137,7 +138,7 @@ Vec3* commandGoal(const CommandGoal* goal, Vec3* out) {                       //
 }
 }  // namespace
 void keepInWorld(Point* place, float margin) {
-    const WorldBox& world = theGame()->box;
+    const WorldBox& world = owners::game<Ref<Game>>().get()->box;
     const auto limited = [](float value, float least, float most) { return least > value ? least : std::min(value, most); };
     place->x = limited(place->x, world.west + margin, world.east - margin);
     place->y = limited(place->y, world.south + margin, world.north - margin);

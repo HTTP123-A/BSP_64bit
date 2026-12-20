@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "font_load_glyph_data_and_textures_types.h"
 
 namespace game::menu_font_load_glyph_data_and_textures {
-inline Ref<TextureLoader>& g_F8D394 = global<Ref<TextureLoader>>(game::exe::var::mission::renderer);
-inline Ref<FileSystem>& g_109CEEC = global<Ref<FileSystem>>(game::exe::var::mission::fileSystem);
+inline Ref<TextureLoader>& g_F8D394 = owners::renderer<Ref<TextureLoader>>();
+inline Ref<FileSystem>& g_109CEEC = owners::fileSystem<Ref<FileSystem>>();
 namespace exe {
 inline GlyphPlace* STL_Tree_LboundU16(Word self, Word a1, Word a2) { return callVia<GlyphPlace*>(k3_00AD4540, game::exe::fn::other::STL_Tree_LboundU16_00ad4540, self, {a1, a2}); }
 inline s32 STL_Tree_InsertUnique(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AD4AA0, game::exe::fn::other::STL_Tree_InsertUnique_00ad4aa0, self, {a1, a2}); }

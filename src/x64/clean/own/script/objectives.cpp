@@ -1,4 +1,5 @@
 // objectives.cpp - script functions for the objectives of a mission and for the hints.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -12,18 +13,18 @@ public:
         if (call.isInteger(0)) {
             const int32_t side = call.integer(0);
             for (int32_t i = 0; i < kPlayers; ++i)
-                if (const Player* const player = theGame()->players[i].get()) chosen[i] = player->side == side;
+                if (const Player* const player = owners::game<Ref<Game>>().get()->players[i].get()) chosen[i] = player->side == side;
         }
         const int32_t one = call.isInteger(1) ? call.integer(1) : -1;
         if (one < 0 || one >= kPlayers) return;
-        const Player* const player = theGame()->players[one].get();
+        const Player* const player = owners::game<Ref<Game>>().get()->players[one].get();
         if (which == kOnlyPeople && (player == nullptr || player->isUsed == 0 || player->isComputer != 0)) return;
         std::fill(std::begin(chosen), std::end(chosen), false);              // the player counts more than the side
         chosen[one] = true;
     }
     template <class Work> void forEach(Work work) const {
         for (int32_t i = 0; i < kPlayers; ++i)
-            if (ObjectiveSet* const set = chosen[i] ? theGame()->objectives[i].get() : nullptr) work(set);
+            if (ObjectiveSet* const set = chosen[i] ? owners::game<Ref<Game>>().get()->objectives[i].get() : nullptr) work(set);
     }
 private:
     bool chosen[kPlayers] = {};
@@ -84,14 +85,14 @@ template <void (*end)(ObjectiveSet*, const String&, const String&, bool)> void e
 }
 void clientRefresh(Call&) {
     constexpr int32_t kHost = 1;
-    if (theGame()->objectivesFixed != 0 || theGame()->sessionMode != kHost) return;
+    if (owners::game<Ref<Game>>().get()->objectivesFixed != 0 || owners::game<Ref<Game>>().get()->sessionMode != kHost) return;
     rebuildObjectiveLists();
     defaultTextsOfOptions();
 }
 
 // ---- hints
 void showHintOf(Call& call) {
-    if (theGame()->hintsOff != 0) return;
+    if (owners::game<Ref<Game>>().get()->hintsOff != 0) return;
     const Text name(call, 0);
     showHint(name);
     tellHint(name);

@@ -14,6 +14,9 @@ FALLBACK = [r'10\.119\.', r'140\.118\.', r'\bngq' r'ua\b', 'M113' '09813', 'phu'
 def git(args, cwd, binary=True):
     return subprocess.run(['git'] + args, cwd=cwd, capture_output=True, creationflags=0x08000000 if os.name == 'nt' else 0)
 
+HOME = r'/home/[a-z][a-z0-9_-]+/'   # a home folder names an account; always on, also with a local pattern file (20/12: three scripts passed)
+HOME_OK = re.compile(r'/home/x/')                                   # the made-up account of a selftest
+
 def patterns(repo=REPO):
     dirs = [repo]
     r = git(['rev-parse', '--git-common-dir'], repo)
@@ -30,11 +33,11 @@ def patterns(repo=REPO):
 
 def check(staged=False, repo=REPO):
     """returns (hits, error): hits = list of 'file:line: text' strings"""
-    rx = '|'.join(patterns(repo))
+    rx = '|'.join(patterns(repo) + [HOME])
     if not staged:
         r = git(['grep', '-nIE', rx, '--', '.', ':!' + SKIP], repo)
         if r.returncode not in (0, 1): return [], 'git grep failed: ' + r.stderr.decode('utf-8', 'replace')[:200]
-        return r.stdout.decode('utf-8', 'replace').splitlines(), None
+        return [l for l in r.stdout.decode('utf-8', 'replace').splitlines() if re.search('|'.join(patterns(repo)), l) or re.search(HOME, HOME_OK.sub('', l))], None
     # staged: scan only the added lines of the index diff (fast, and an old hit elsewhere cannot block an unrelated commit)
     r = git(['diff', '--cached', '--no-color', '--no-ext-diff', '-U0', '--diff-filter=ACMR', '--', '.', ':!' + SKIP], repo)
     if r.returncode != 0: return [], 'git diff --cached failed: ' + r.stderr.decode('utf-8', 'replace')[:200]
@@ -44,7 +47,7 @@ def check(staged=False, repo=REPO):
         m = re.match(r'@@ -\S+ \+(\d+)', line)
         if m: ln = int(m.group(1)); continue
         if line.startswith('+') and not line.startswith('+++'):
-            if pat.search(line): hits.append('%s:%d:%s' % (f, ln, line[1:]))
+            if pat.search(HOME_OK.sub('', line)): hits.append('%s:%d:%s' % (f, ln, line[1:]))
             ln += 1
     return hits, None
 

@@ -31,6 +31,13 @@ const FsTwinRow* fs_twin_find(std::uint32_t va);                    // own/nativ
 }
 
 namespace game::native64 {
+// A row may need a second owner. Both registrations run before the judge starts.
+struct TwinExtension {
+    std::uint32_t va;
+    void (*attach)(FsTwinRow&);
+    TwinExtension* next = nullptr;
+};
+void extendTwinRow(TwinExtension* extension);
 void addTwinRow(FsTwinRow* row);                                   // own/native64/twin.cpp
 // Export writes back EVERY owner there is, of every type, not only the one of `this`: a row may make its object itself (its address is the answer), change
 // the owner of another object, or adopt one. The judge forgets all owners before each run, so the owners there are were imported or made by this run.
@@ -72,7 +79,7 @@ template <class P> void setPointer(P& to, std::uint32_t address) {
     if constexpr (std::is_pointer_v<P>) to = reinterpret_cast<P>(static_cast<std::uintptr_t>(address));
     else to.address = address;
 }
-enum : std::uint32_t { kTwinImport = 1, kTwinExport = 2 };
+enum : std::uint32_t { kTwinImport = 1, kTwinExport = 2, kTwinShared = 4 };   // shared: the shell is one object of the game (a pool), not the `this` of the row
 // via: a row whose `this` is another object that holds the shells (a Cloud holds its kind): the name of the finder that lists the shells (ThroughTwin), or null
 struct TwinRowSpec { std::uint32_t va; const char* name; std::uint32_t mode, maskOffset, maskSize; const char* maskWhy; const char* via = nullptr; std::uint32_t selfArg = 0; };   // selfArg: the shell is stack argument k, not ecx
 

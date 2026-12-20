@@ -1,17 +1,18 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "session_pump_receive_queue_types.h"
 
 namespace game::net_session_pump_receive_queue {
 inline s32* const table_E0AB68 = &global<s32>(game::exe::var::data::data_E0AB68);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
-inline Ref<Object_9>& g_E198AC = global<Ref<Object_9>>(game::exe::var::menus::main);
-inline Ref<MetricsSystem>& g_E1AED4 = global<Ref<MetricsSystem>>(game::exe::var::data::data_E1AED4);
-inline Ref<PowerUpManager>& g_F88C30 = global<Ref<PowerUpManager>>(game::exe::var::modifiers);
-inline s32& g_F89B3C = global<s32>(game::exe::var::units::spawnManager);
-inline Ref<Session>& g_F8A0C4 = global<Ref<Session>>(game::exe::var::missionEvents);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
+inline Ref<Object_9>& g_E198AC = owners::mainMenu<Ref<Object_9>>();
+inline Ref<MetricsSystem>& g_E1AED4 = owners::metrics<Ref<MetricsSystem>>();
+inline Ref<PowerUpManager>& g_F88C30 = owners::modifiers<Ref<PowerUpManager>>();
+inline s32& g_F89B3C = owners::spawnManager<s32>();
+inline Ref<Session>& g_F8A0C4 = owners::missionEvents<Ref<Session>>();
 inline Ref<Object_10>& g_F8A2FC = global<Ref<Object_10>>(game::exe::var::networkSession);
-inline Ref<MusicDirector>& g_F8BBCC = global<Ref<MusicDirector>>(game::exe::var::mission::dialogs);
+inline Ref<MusicDirector>& g_F8BBCC = owners::dialogs<Ref<MusicDirector>>();
 namespace exe {
 inline s32 Session_SpawnPlayerVehicles(Word self) { return callVia<s32>(k3_00A38DA0, game::exe::fn::session::spawnPlayerVehicles, self); }
 inline s32 MusicDirector_SetLevel(Word self, Word a1) { return callVia<s32>(k3_00A788A0, game::exe::fn::sound::BSP_MusicDirector_SetLevel, self, {a1}); }

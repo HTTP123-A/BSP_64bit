@@ -84,7 +84,7 @@ private:
 };
 AT(Storage, result, 8); AT(Storage, promptHasOk, 0xF); AT(Storage, prompt, 0x14); AT(Storage, canWrite, 0x21); AT(Storage, readKind, 0x2C); AT(Storage, fileText, 0x30); AT(Storage, scripts, 0x38); AT(Storage, writeName, 0x500);
 AT(Storage, blocks, 0x510); AT(Storage, blockUsed, 0x520); AT(Storage, writeState, 0x524); AT(Storage, folder, 0x530); AT(Storage, pattern, 0x538);
-inline Storage& storage() { return *game::global<Ref<Storage>>(exe::var::mission::storage).get(); }
+
 
 // calls the function kept at this address, once
 inline void callOnce(u32 keptAt) {

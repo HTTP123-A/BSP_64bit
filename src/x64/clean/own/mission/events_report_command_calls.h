@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "events_report_command_types.h"
 
 namespace game::mission_events_report_command {
-inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_game = owners::game<Ref<Game>>();
 namespace exe {
 inline void free_BF65AC(Word a1) { call(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline void free(Word a1) { call(game::exe::fn::crt::free, 0, {a1}); }

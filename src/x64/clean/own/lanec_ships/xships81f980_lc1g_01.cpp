@@ -1,5 +1,6 @@
 // xships81f980_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships81f980_lc1g_calls.h"
 
 namespace game::xships81f980_lc1g {
@@ -222,6 +223,7 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
             s32 value_4 = child_160->field_3C.field_4;
             s32 length2 = addressOf(&child_160->field_3C);
             local3.field_18.length = length2;
+            checked::checkIteratorRange(value_4, child_160->field_3C.field_8);
             struct { LuaReader part; u8 rest[8]; } luaReader_{};
             LuaReader& luaReader = luaReader_.part;
             Object_21* child_C{};
@@ -237,12 +239,15 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
             float z2{};
             s32 value5{};
             float z3{};
-            Object_21* child_C3{};
             for (;;) {
                 const s32 length3 = local3.field_18.length;
                 const s32 value_8 = pointer<Object_9>(length3)->field_8;
                 at<s32>(&local3, 32) = value_4;
+                checked::checkIteratorRange(at<u32>(u32(length3), 4), value_8);
+                checked::checkIteratorOwner(length2, length3);
                 if (value_4 == value_8) break;
+                checked::checkIterator(length2 != 0);
+                checked::checkIterator(u32(value_4) < at<u32>(u32(length2), 8));
                 Object_23* object2 = pointer<Object_23>(at<s32>(pointer<char>(value_4), 0));
                 if (object2) {
                     u32 value6 = 0u;
@@ -252,11 +257,12 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
                         if (!child_C) break;
                         value3 = (object2->field_10 - s32(addressOf(child_C))) / 44;
                         if (value6 >= value3) break;
-                        child_C3 = object2->field_C.get();
+                        checked::checkIndex<44>(advance(object2, 8), value6);
                         child_C2 = object2->field_C.get();
                         value5 = at<s32>(child_C2, value4 + 4);
                         if (value5 == 8) {
-                            rootBoxCentre3 = exe::GeomMeshElement_RootBoxCentre(&object2->field_C->items_0[value4], &luaReader);
+                            checked::checkIndex<44>(advance(object2, 8), value6);
+                            rootBoxCentre3 = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &luaReader);
                             y3 = rootBoxCentre3->y;
                             z3 = rootBoxCentre3->z;
                             ++value6;
@@ -267,7 +273,8 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
                             value4 += 44;
                         }
                         else if (value5 == 5) {
-                            rootBoxCentre2 = exe::GeomMeshElement_RootBoxCentre(&object2->field_C->items_0[value4], &local3.field_4);
+                            checked::checkIndex<44>(advance(object2, 8), value6);
+                            rootBoxCentre2 = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &local3.field_4);
                             y2 = rootBoxCentre2->y;
                             z2 = rootBoxCentre2->z;
                             ++value6;
@@ -279,7 +286,8 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
                         }
                         else {
                             if (value5 == 6) {
-                                rootBoxCentre = exe::GeomMeshElement_RootBoxCentre(&object2->field_C->items_0[value4], &local3.field_24);
+                                checked::checkIndex<44>(advance(object2, 8), value6);
+                                rootBoxCentre = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &local3.field_24);
                                 y = rootBoxCentre->y;
                                 z = rootBoxCentre->z;
                                 self->field_A78 = rootBoxCentre->x;
@@ -294,6 +302,7 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
                     value_4 = at<s32>(&local3, 32);
                 }
                 length2 = local3.field_18.length;
+                checked::checkIterator(u32(value_4) < at<u32>(u32(length2), 8));
                 value_4 += 8;
             }
         }

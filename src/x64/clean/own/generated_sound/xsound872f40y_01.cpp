@@ -1,5 +1,6 @@
 // xsound872f40y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsound872f40y_calls.h"
 
 namespace game::xsound872f40y {
@@ -52,12 +53,13 @@ void UnitInstance_InitHealthAndParts(UnitTickableEntity* self) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || value3 >= u32(object->field_8 - s32(addressOf(child_4)) >> 2)) break;
         auto* child_3542 = self->field_354.get();
-        const s32 value_42 = child_3542->field_18.field_4;
         auto* object2 = &child_3542->field_18;
-        const s32 value5 = object2->field_4 + value4;
-        object->field_4.get()[s32(value3)] = value5;
+        checked::checkIndex<48>(object2, value3);
+        const s32 value5 = s32(u32(object2->field_4) + value4);
+        checked::checkIndex<4>(object, value3);
+        *advance(object->field_4, s32(value3 << 2)) = value5;
         ++value3;
-        value4 += 48;
+        value4 = s32(u32(value4) + 48);
     }
     auto* damageStateInstance = self->damageStateInstance.get();
     s32* child_50{};

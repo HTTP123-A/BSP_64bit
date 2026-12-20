@@ -3,6 +3,11 @@
 #define NOMINMAX
 #include <windows.h>
 #include "../../own/effects/curves.cpp"
+#if defined(RETIRED_STRICT)                                                // tools/checks/retired_ranges.py: the same test with the retired pool's page closed (own/shared/retired_watch.h)
+#include "own/shared/weak_owner.cpp"
+#include "../../own/shared/retired_watch.h"
+namespace ultra { void IniString(const char*, const char*, const char* value, char* out, unsigned size) { std::snprintf(out, size, "%s", value); } }
+#endif
 #include <cstdarg>
 #include <map>
 #include <string>
@@ -29,6 +34,9 @@ void* allocate(u32 bytes) { return take(bytes); }
 void release(void*) {}
 void* poolAllocate(u32 bytes) { return take(bytes); }
 void poolRelease(void*, u32) {}
+#if !defined(RETIRED_STRICT)
+bool retire(std::uint32_t, std::uint32_t, const char*) { return true; }   // shared/retired_watch.cpp is a test of its own (tools/checks/retired_ranges.py, tests/native64/retired_range_test.cpp)
+#endif
 void String::resize(int, bool) { ++bad; printf("FAIL a text was made\n"); }   // only TextFile::load would
 int compareNames(const char* a, const char* b) { return _stricmp(a, b); }
 }  // namespace game
@@ -47,7 +55,21 @@ int main() {
     for (u32 page = buffer & ~0xFFFFu; page <= (after & ~0xFFFFu); page += 0x10000) globals &= VirtualAlloc(reinterpret_cast<void*>(static_cast<uintptr_t>(page)), 0x10000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE) != nullptr;
     if (!globals) { printf("no memory at the game's addresses\n"); return 2; }
     room = low + 0x10000; x32::cur()->esp = at(low + 0x8000);
-    auto& curves = game::global<CurvePool>(::game::exe::var::effects::curvePool); curves.firstWithSpace = CurvePool::kNone;
+#if defined(RETIRED_STRICT)
+    const auto weakPage = shared_weak_owner::weakPoolShell() & ~0xFFFFu;
+    if (!VirtualAlloc(reinterpret_cast<void*>(uintptr_t(weakPage)), 0x10000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE)) return 2;
+    game::retiredStopNow();                                               // F8D344 is retired (curves.cpp): a touch of it ends the program with exit 86 and names the function; its neighbours on the page (modelCount) pass
+#endif
+#if defined(RETIRED_STRICT)
+    shared_weak_owner::startWeakPool();
+    auto* slot = shared_weak_owner::takeWeakSlot();
+    auto& weak = shared_weak_owner::WeakHandleOwner::get().pool;
+    auto saved = weak.handleOf(slot);
+    expect(slot && saved && weak.resolve(saved) == slot, "live weak handle");
+    shared_weak_owner::giveWeakSlot(slot);
+    expect(!weak.resolve(saved), "stale weak handle finds nothing");
+    expect(shared_weak_owner::takeWeakSlot() == slot && !weak.resolve(saved), "weak slot reused");
+#endif
     const auto curveOf = [](const std::string& line) {
         CurveKeys keys; keys.construct(); keys.startFlat(0.0f, 0.0f); keys.read(line.c_str());
         return keys.makeCurve();

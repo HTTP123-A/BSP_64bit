@@ -1,5 +1,6 @@
 // racks_types.h - guns that do not shoot: racks with bombs, torpedoes and rockets below planes, depth charge racks, catapults.
 #pragma once
+#include "../../shared/owners.h"
 #include "../shots/shots_types.h"
 
 namespace weapons::racks {
@@ -14,7 +15,7 @@ using namespace weapons::shots::calls;
 }  // namespace calls
 
 enum SessionMode : s32 { kAlone = 0, kHost = 1, kGuest = 2 };
-inline s32 sessionMode() { return global<s32>(global<u32>(exe::var::theGame) + 0x1FE4); }
+inline s32 sessionMode() { return global<s32>(owners::game<u32>() + 0x1FE4); }
 inline bool decidesHere() { const s32 mode = sessionMode(); return mode == kAlone || mode == kHost; }
 enum Receiver : s32 { kEverybody = 1, kTheHost = 2 };                     // ?
 struct Message { u32 words[24]; };                                        // longer than the longest one

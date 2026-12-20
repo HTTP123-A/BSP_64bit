@@ -1,4 +1,5 @@
 // reports.cpp - how a side comes to know a unit: observers add to the certainty of a sighting, the table of the side collects the reports, who is not seen again leaves it.
+#include "../shared/owners.h"
 #include "sight_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -139,7 +140,7 @@ bool seesPoint(Ship* unit, const Vec3* point, u32 categories) {              // 
     constexpr Modifier kSightModifier{12};
     const auto* const sensors = reinterpret_cast<const Ref<SensorClass>*>(reinterpret_cast<const u8*>(unit->shipClass.get()) + 0xB4)->get();
     if (!sensors) return false;
-    const auto* const weather = static_cast<const Weather*>(theGame()->weather.get());
+    const auto* const weather = static_cast<const Weather*>(owners::game<Ref<Game>>().get()->weather.get());
     const float sight = weather->sight * modifier(kSightModifier, unit);
     const float x = point->x - unit->place().x, z = point->z - unit->place().z;
     const float distance = (x * x + z * z) / (sight * sight);

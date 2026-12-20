@@ -1,4 +1,5 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "d3d9renderer_process_device_reset_types.h"
 
@@ -9,7 +10,7 @@ inline u8& g_108D4B9 = global<u8>(game::exe::var::render::wasHung);
 inline u32& g_108D4C4 = global<u32>(game::exe::var::data::data_108D4C4);
 inline s32& g_108D4C8 = global<s32>(game::exe::var::data::data_108D4C8);
 inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
-inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(game::exe::var::application);
+inline Ref<Platform>& g_109CF04 = owners::application<Ref<Platform>>();
 namespace exe {
 inline s32 D3D9Renderer_RestoreDynamicBuffers(Word self) { return callVia<s32>(k3_00B1FD90, game::exe::fn::render::BSP_D3D9Renderer_RestoreDynamicBuffers, self); }
 inline bool Platform_IsActiveAndFocused(Word self) { return callVia<bool>(k3_00B20C50, game::exe::fn::other::BSP_Platform_IsActiveAndFocused, self); }

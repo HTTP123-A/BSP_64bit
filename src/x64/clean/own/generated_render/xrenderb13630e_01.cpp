@@ -1,5 +1,6 @@
 // xrenderb13630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb13630e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -15,10 +16,11 @@ RendererRecord* RendererRecords_CopyTail(RendererRecord* rendererRecord, Rendere
 
 // B14480
 Object_3* RendererRecords_Erase(RendererRecords* self, Object_3* object, RendererRecords* rendererRecords, RendererRecord* rendererRecord, RendererRecords* rendererRecords2, RendererRecord* rendererRecord2) {
+    checked::checkIteratorOwner(addressOf(rendererRecords), addressOf(rendererRecords2));
     if (rendererRecord != rendererRecord2) {
         auto* copyTail = exe::RendererRecords_CopyTail(rendererRecord2, self->rendererRecord_8, rendererRecord);
         auto* rendererRecord_8 = self->rendererRecord_8.get();
-        for (auto* rendererRecord3 = copyTail; rendererRecord3 != rendererRecord_8; rendererRecord3 += 75) {
+        for (auto* rendererRecord3 = copyTail; rendererRecord3 != rendererRecord_8; rendererRecord3 = advance(rendererRecord3, 300)) {
             exe::RendererRecord_Destroy(rendererRecord3);
         }
         self->rendererRecord_8.address = addressOf(copyTail);
@@ -393,7 +395,9 @@ void RenderResources_Destroy(RenderResources* self) {
 void RendererRecords_Clear(RendererRecords* self) {
     auto* rendererRecords = advance(self, 1676);
     auto* rendererRecord_8 = rendererRecords->rendererRecord_8.get();
+    checked::checkIteratorRange(rendererRecords->rendererRecord_4.address, addressOf(rendererRecord_8));
     auto* rendererRecord_4 = rendererRecords->rendererRecord_4.get();
+    checked::checkIteratorRange(addressOf(rendererRecord_4), rendererRecords->rendererRecord_8.address);
     Object_3 local{};
     exe::RendererRecords_Erase(rendererRecords, &local, rendererRecords, rendererRecord_4, rendererRecords, rendererRecord_8);
 }

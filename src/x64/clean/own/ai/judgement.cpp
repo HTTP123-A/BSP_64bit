@@ -1,4 +1,5 @@
 // judgement.cpp - what a unit is worth to the commander, how dangerous a place is, what a powerup would bring. The numbers come from HighLvlAIGlobals.lua.
+#include "../shared/owners.h"
 #include "judgement.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
@@ -16,14 +17,14 @@ s32 unitCount(const Unit* unit) { return isKind(unit, kSquadron) ? static_cast<c
 constexpr s32 kNobody = -1, kEnemyOfPlayer = 4;
 s32 partyOf(const Unit* unit) {
     if (unit->party >= 0 && unit->party < kParties) return unit->party;
-    const Game* game = theGame();
+    const Game* game = owners::game<Ref<Game>>().get();
     if (unit->party == kParties || game->sessionMode != 0) return kNobody;
     return unit->side != game->players[game->localPlayer]->side ? kEnemyOfPlayer : 0;
 }
 
 // ---- which set of numbers counts: three levels of difficulty for island capture, then one per other mode
 s32 tuningIndex() {
-    const Game* game = theGame();
+    const Game* game = owners::game<Ref<Game>>().get();
     if (!game) return 0;
     const s32 mode = gameMode();
     if (mode < 0 || mode > kCompetitive) return 0;

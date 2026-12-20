@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "hba1400_calls.h"
 
 namespace game::hba1400 {
@@ -142,7 +143,10 @@ void lightFloatingScene(OceanWaveField* self) {
     }
     exe::Scene_SetSceneResource(self->floatingScene, resource);
     letGo(resource);
-    Light* light = exe::Scene_GetLightingOwner(self->scene)->lights->next->light.get();
+    const auto head = exe::Scene_GetLightingOwner(self->scene)->lights;
+    const auto first = head->next;
+    checked::checkIterator(first.address != head.address);
+    Light* light = first->light.get();
     void* sunRoom = exe::DirectionalLightPool_AllocateStaticSlot();
     DirectionalLight* sun{};
     if (sunRoom) {

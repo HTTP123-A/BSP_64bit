@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "x_live_system_pump_signin_ui_types.h"
 
 namespace game::net_x_live_system_pump_signin_ui {
-inline Ref<Localization>& g_F8BC4C = global<Ref<Localization>>(game::exe::var::mission::translator);
+inline Ref<Localization>& g_F8BC4C = owners::translator<Ref<Localization>>();
 namespace exe {
 inline s32 XLiveSystem_ResetUiSlots(Word self) { return callVia<s32>(k3_00A3E700, game::exe::fn::network::BSP_XLiveSystem_ResetUiSlots, self); }
 inline s32 XLiveSystem_BuildStoragePath(Word self) { return callVia<s32>(k3_00A3ED10, game::exe::fn::network::BSP_XLiveSystem_BuildStoragePath, self); }

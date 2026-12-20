@@ -1,4 +1,5 @@
 // deck_spots.cpp - who uses the deck of a carrier or the runway of an airfield: which plane has to wait for which, the place where the next one gets ready, the elevator.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -127,7 +128,7 @@ Matrix* poseInHangar(const Spot* s, Matrix* out, const Plane* p) {           // 
     Vec3 place = first + unit(way) * (at<float>(p->cls.get(), 0x158) + 1.0f - static_cast<float>(p->index) * 0.2f);
     const void* runway = at<Ref<void>>(field, 0x7AC).get();
     if (runway) place.y = at<float>(runway, 0x9C);
-    else call(::game::exe::fn::planes::groundHeight, at<Ref<void>>(theGame(), 0x19CC).get(), {&place, &place.y});
+    else call(::game::exe::fn::planes::groundHeight, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19CC).get(), {&place, &place.y});
     const Matrix& toField = worldInverse(field);
     const Turn inverse = toField.turn();
     *out = Matrix::of({{inverse.apply(turn.right), inverse.apply(turn.up), inverse.apply(turn.front)}, toField.pose().toWorld(place)});

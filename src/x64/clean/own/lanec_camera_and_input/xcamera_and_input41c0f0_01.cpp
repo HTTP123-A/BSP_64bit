@@ -1,5 +1,6 @@
 // xcamera_and_input41c0f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xcamera_and_input41c0f0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -48,9 +49,8 @@ void DeviceClassRegistry_ClearLuaClassTables() {
     u32 value = 0u;
     u32 local2[11]{};
     while (value < addressOf(result)) {
-        auto* child_4 = local.field_4.get();
-        if (!child_4 || value >= u32(local.field_8 - s32(addressOf(child_4)) >> 2)) child_4 = local.field_4.get();
-        exe::String_FormatBuffer2A(local2, kText_DeviceClass_d_nil, child_4[s32(value)]);
+        checked::checkIndex<4>(&local, value);
+        exe::String_FormatBuffer2A(local2, kText_DeviceClass_d_nil, *advance(local.field_4, s32(value * 4)));
         exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, local2, 0, 0, 2);
         ++value;
         result = exe::function_415450(&local);
@@ -80,7 +80,8 @@ void STL_Tree_EraseSubtree_VectorValue(s32 value, Object_14* object) {
 
 // 4FB230
 s32 function_4FB230(Object_6* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4);
 }
 
 // 5234F0
@@ -256,13 +257,14 @@ Object_22* STL_CopySettingsKeyedStrings(Object_21* object, Object_21* object2, O
 // 839700
 // to polish: 2 places without a name
 Object_24* function_839700(Object_23* self, Object_24* object, s32 arg2, Object_25* object2, s32 arg4, Object_25* object3) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (object2 != object3) {
         auto* child_8 = self->field_8.get();
-        auto* object4 = object2 + (s32(addressOf(child_8) - addressOf(object3)) >> 3);
+        auto* object4 = advance(object2, s32((addressOf(child_8) - addressOf(object3)) & ~7u));
         Object_26* object5 = pointer<Object_26>(s32(addressOf(object2) - addressOf(object3)));
-        for (; object3 != child_8; ++object3) {
+        for (; object3 != child_8; object3 = advance(object3, 8)) {
             at<s32>(object5, s32(addressOf(object3))) = object3->field_0;
-            at<s32>(object5, s32(addressOf(object3)) + 4) = object3->field_4;
+            at<s32>(object5, s32(addressOf(object3) + 4)) = object3->field_4;
         }
         self->field_8.address = addressOf(object4);
     }

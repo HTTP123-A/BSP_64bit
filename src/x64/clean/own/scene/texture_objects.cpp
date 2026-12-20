@@ -1,4 +1,5 @@
 // texture_objects.cpp - the objects around the Direct3D textures and surfaces: making, describing, locking, letting go.
+#include "../shared/owners.h"
 #include "textures.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -66,27 +67,56 @@ void describe(VolumeTexture* self) {                                      // B3C
     self->format = d.format;
 }
 
+void ensureResourceSupport() { call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0); }
+void registerDeviceName(std::string_view name) {
+    OwnedString copy(name);
+    ensureResourceSupport();
+}
+void useTemporaryHandle(Ref<void> handle) {
+    if (!handle) return;
+    addDeviceUser(handle);
+    device(handle, D::kRelease);
+}
+
 // ---- flat textures
-void beginFlat(FlatTexture* self, s32 fileWidth, s32 fileHeight, u32 flags) {
+void beginFlat(FlatTexture* self) {
     self->bytes = self->unused = 0;
     self->levelsWanted = 0;
     self->surfaces = {};
     self->file.address = 0;
     self->width = self->height = 0;
-    describe(self, self->width, self->height);
-    self->fileWidth = fileWidth;
-    self->fileHeight = fileHeight;
+}
+void countTarget(u32 flags) {
     if (flags & TextureFlags::kRenderTarget) ++global<s32>(::game::exe::var::scene::targetTextures);
 }
 FlatTexture* constructMade(FlatTexture* self, Ref<void> handle, s32 width, s32 height, u32 flags) {                           // keeps a use of the handle
     begin(self, ::game::exe::var::scene::tableFlat, {}, handle, flags);
+    beginFlat(self);
     addDeviceUser(handle);
-    beginFlat(self, width, height, flags);
+    describe(self, self->width, self->height);
+    self->fileWidth = width;
+    self->fileHeight = height;
+    registerDeviceName(OwnedString("handmade texture").view());
+    countTarget(flags);
     return self;
 }
 FlatTexture* constructLoaded(FlatTexture* self, const String* name, Ref<void> handle, s32 width, s32 height, u32 flags) {     // takes over the caller's use of the handle
     begin(self, ::game::exe::var::scene::tableFlat, name->view(), handle, flags);
-    beginFlat(self, width, height, flags);
+    beginFlat(self);
+    if (self->device) {
+        self->levels = device<s32>(self->device, D::kLevelCount);
+        useTemporaryHandle(handle);
+        SurfaceDescription d{};
+        device(handle, D::kLevelDescription, {0, &d});
+        self->width = d.width;
+        self->height = d.height;
+        useTemporaryHandle(handle);
+        self->format = d.format;
+    }
+    self->fileWidth = width;
+    self->fileHeight = height;
+    registerDeviceName(name->view());
+    countTarget(flags);
     return self;
 }
 void letSurfacesGo(FlatTexture* self) { for (LevelSurface& s : self->surfaces) { letGo(s.surface.get()); s.surface.address = 0; } }
@@ -95,9 +125,9 @@ void endFlat(FlatTexture* self) {
     letGo(self->file.get());
     self->file.address = 0;
     forgetName(self);
-    call(::game::exe::fn::scene::unregisterTexture, renderer(), {self});
+    call(::game::exe::fn::scene::unregisterTexture, owners::renderer<Ref<Renderer>>().get(), {self});
     if (self->device) { addDeviceUser(self->device); device(self->device, Direct3d::kRelease); }   // B3F35C: the game takes a copy of the device object and drops it
-    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B3F36C: the resource support (made on first use), the answer dropped
+    ensureResourceSupport();   // B3F36C: the resource support (made on first use), the answer dropped
     releaseDevice(self->device);
     letSurfacesGo(self);
     if (self->flags & TextureFlags::kRenderTarget) --global<s32>(::game::exe::var::scene::targetTextures);
@@ -218,26 +248,34 @@ u32 lockBox(VolumeTexture* self, s32 level, void* locked, const void* box, u32 f
 void dropHandle(Texture* self) { releaseDeviceAsGame(self->device); }                          // B3D7C0 / B3D800: AddRef + Release of a copy, then the release
 
 // ---- surfaces
-Surface* constructSurfaceEmpty(Surface* self) {
-    *self = {};
+void beginSurface(Surface* self) {
     self->users = 1;
     self->scaleX = self->scaleY = 1.0f;
     self->table = ::game::exe::var::scene::tableSurface;
+}
+Surface* constructSurfaceEmpty(Surface* self) {
+    *self = {};
+    beginSurface(self);
     return self;
 }
 bool isTarget(const Surface* self) { return (self->flags & (TextureFlags::kRenderTarget | TextureFlags::kDepthSurface)) != 0; }
 Surface* constructSurface(Surface* self, Ref<void> handle, u32 flags, bool isDepth) {
-    constructSurfaceEmpty(self);
+    beginSurface(self);
+    self->name.construct();
+    self->device.address = 0;
     self->isDepth = isDepth;
     self->flags = flags;
+    useTemporaryHandle(handle);
     call(::game::exe::fn::scene::describeSurface, self, {handle});
+    useTemporaryHandle(handle);
+    registerDeviceName(OwnedString("Surface").view());
     if (isTarget(self)) ++global<s32>(::game::exe::var::scene::targetSurfaces);
     return self;
 }
 void endSurface(Surface* self) {
     self->table = ::game::exe::var::scene::tableSurface;
-    call(::game::exe::fn::scene::unregisterSurface, renderer(), {self});
-    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B3F517: the exe asks for the resource support (made on first use) and drops the answer
+    call(::game::exe::fn::scene::unregisterSurface, owners::renderer<Ref<Renderer>>().get(), {self});
+    ensureResourceSupport();   // B3F517: the exe asks for the resource support (made on first use) and drops the answer
     releaseDevice(self->device);
     if (isTarget(self)) --global<s32>(::game::exe::var::scene::targetSurfaces);
     self->name.destroy();

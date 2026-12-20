@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "load_resolve_table_ref_by_number_key_types.h"
 
 namespace game::mission_load_resolve_table_ref_by_number_key {
-inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline s32& g_E188A8 = owners::game<s32>();
 namespace exe {
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline s32 LuaObject_SetObjectAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B666C0, game::exe::fn::mission::setValueAtIndex, self, {a1, a2}); }

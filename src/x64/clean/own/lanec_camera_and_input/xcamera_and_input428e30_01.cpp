@@ -1,5 +1,6 @@
 // xcamera_and_input428e30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xcamera_and_input428e30_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -59,10 +60,11 @@ String* STL_NativeStringRange_Assign(String* first, String* last, String* dest) 
 
 // 4954F0
 Object_13* STL_CheckedNativeStringVector_EraseRange(Object_12* self, Object_13* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_NativeStringRange_Assign(arg5, value_8, arg3);
-        const s32 value = arg3 + (value_8 - arg5 >> 3) * 8;
+        const s32 value = s32(u32(arg3) + ((u32(value_8) - arg5) & ~7u));
         exe::STL_NativeStringRange_Destroy(value, self->field_8, self, object);
         self->field_8 = value;
     }
@@ -73,7 +75,8 @@ Object_13* STL_CheckedNativeStringVector_EraseRange(Object_12* self, Object_13* 
 
 // 5BCBD0
 s32 function_5BCBD0(Object_35* self, s32 index) {
-    return self->field_4 + index * 4;
+    checked::checkIndex<4>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 4);
 }
 
 // 694D30

@@ -1,4 +1,5 @@
 // plane_steps.cpp - a plane changes its place in the world: on a deck, off it, out of the hangar, down on the runway, out of the map, dead. And the messages that say so.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
@@ -6,7 +7,7 @@
 namespace game::planes {
 namespace {
 constexpr s32 kAirfield = 9, kLandingGround = 0x45;                          // ? which of them is the ship; see baseOf() in air_base.cpp
-bool isGuestNow() { return theGame()->sessionMode == 2; }
+bool isGuestNow() { return owners::game<Ref<ai::Game>>().get()->sessionMode == 2; }
 bool isGroundState(s32 state) { return state >= kStowed && state <= kBraking; }
 Unit* ownerOfSite(const Site* site) { return site->base ? site->base->owner.get() : nullptr; }
 void lookForSite(Plane* p, float seconds) { call(::game::exe::fn::planes::lookForSite, p, {seconds}); }              // < 0: at once
@@ -130,7 +131,7 @@ void enterShown(Plane* p) {
         enter(p, kShown);
         tellChange(p, 0);
     }
-    if (p->index == 0) at<u8>(theGame(), 0x193C) = 0;                        // ? as in returnPlane()
+    if (p->index == 0) at<u8>(owners::game<Ref<ai::Game>>().get(), 0x193C) = 0;                        // ? as in returnPlane()
 }
 void enterStowed(Plane* p) {
     if (isGuestNow()) call(::game::exe::fn::planes::setStateFreely, p, {kStowed, p->isLanding});
@@ -161,10 +162,10 @@ void startOnGround(Plane* p, u32 brakes) {                                   // 
         call(::game::exe::fn::planes::startTask, p->pilot.get());
     }
     if (p->dead) return;                                                     // 7CA50F: a dead plane ends here, the flag below stays
-    if (p->index == 0) at<u8>(theGame(), 0x193C) = 0;
+    if (p->index == 0) at<u8>(owners::game<Ref<ai::Game>>().get(), 0x193C) = 0;
 }
 enum Deed : s32 { kPlayerLanded = 0, kCarrierLanding = 1, kComputerLanded = 4 };
-void scoreLanding(const Plane* p, Deed deed) { call(::game::exe::fn::planes::achievement, at<Ref<void>>(theGame(), 0x21A0).get(), {p, deed}); }
+void scoreLanding(const Plane* p, Deed deed) { call(::game::exe::fn::planes::achievement, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x21A0).get(), {p, deed}); }
 void orderLanding(Plane* p) {                                                // the computer takes over and parks it
     if (p->pilot && p->squadron) {
         ai::Target target;
@@ -215,7 +216,7 @@ void chooseFirstState(Plane* p) {
         setSpeed(0.0f);
     } else if (c->hookOrWheels == 0.0f && place.y < at<float>(c, 0xA8) - 0.5f) {                     // a flying boat near the water
         begin(kUnderPlayer, 0.0f);
-        at<Matrix>(p, 0x74).place.v.y = callFloat(::game::exe::fn::sea::waveHeight, at<Ref<void>>(theGame(), 0x19F0).get(), {place.x, place.z}) + at<float>(c, 0x194);
+        at<Matrix>(p, 0x74).place.v.y = callFloat(::game::exe::fn::sea::waveHeight, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19F0).get(), {place.x, place.z}) + at<float>(c, 0x194);
         call(::game::exe::fn::entity::forgetWorld, p);
         setSpeed(0.0f);
         call(::game::exe::fn::planes::resetMotion, &p->flight);
@@ -260,7 +261,7 @@ void placeOnDeck(Plane* p, AirBase* base) {                                  // 
     p->flight.localVelocity = p->flight.localSpin = kNoVector;
     call(::game::exe::fn::planes::toWorldVelocity, &p->flight);
     if (p->squadron && p->index == 0) callVirtual(p->squadron.get(), 55, {0.0f});
-    call(::game::exe::fn::planes::rebuildSightings, at<s32>(theGame()->players[theGame()->localPlayer].get(), 0x30));
+    call(::game::exe::fn::planes::rebuildSightings, at<s32>(owners::game<Ref<ai::Game>>().get()->players[owners::game<Ref<ai::Game>>().get()->localPlayer].get(), 0x30));
     call(::game::exe::fn::planes::syncElevator, p);
 }
 
@@ -287,7 +288,7 @@ bool hasAttackOrder(const Plane* p) {
 }
 void moveGear(Plane* p) {
     constexpr s32 kInFlight = 13;                                            // ? what the game does now
-    if (at<s32>(theGame(), 0x5D4) != kInFlight) return;
+    if (at<s32>(owners::game<Ref<ai::Game>>().get(), 0x5D4) != kInFlight) return;
     p->gearIsOut = 0;
     if (p->cls->hookOrWheels == 0.0f || p->state == kUnderPlayer) return;
     if (p->gearMode != 0) p->gearIsOut = p->gearMode == 1;
@@ -317,7 +318,7 @@ void onWatched(u8* watcher, void* news) {                                    // 
     const Unit* other = callVirtual<const Unit*>(news, 1);
     if (!other) return;                                                      // the game read address 0
     constexpr s32 kLanding = 9;                                              // ? kind of game
-    if (!isKind(other, kLandingGround) && (!isKind(other, kAirfield) || call<s32>(::game::exe::fn::session::gameMode, theGame()) == kLanding)) return;
+    if (!isKind(other, kLandingGround) && (!isKind(other, kAirfield) || call<s32>(::game::exe::fn::session::gameMode, owners::game<Ref<ai::Game>>().get()) == kLanding)) return;
     Plane* p = reinterpret_cast<Plane*>(watcher - 0x10);
     if (p->squadron && p->isActive()) lookForSite(p, -1.0f);
 }
@@ -347,7 +348,7 @@ void flyStep(Plane* p, float seconds) {
         return;
     }
     const Vec3 place = placeOf(p);
-    const float water = callFloat(::game::exe::fn::sea::waveHeight, at<Ref<void>>(theGame(), 0x19F0).get(), {place.x, place.z});
+    const float water = callFloat(::game::exe::fn::sea::waveHeight, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19F0).get(), {place.x, place.z});
     if (place.y < at<float>(c, 0x194) + water + at<float>(c, 0x508)) call(::game::exe::fn::planes::touchWater, p);
 }
 bool mayDive(const Plane* p, bool hasDoorsToOpen) {                          // the way it flies allows to drop bombs out of a dive
@@ -372,19 +373,19 @@ bool mayDrop(const Plane* p, u32 hasDoors) {                                 // 
 void stepFlash(Plane* p, float seconds) {                                    // ? a small effect near the camera from time to time
     float& left = at<float>(p, 0x964);
     left -= interpolateClamped(5.0f, 0.0f, 25.0f, 1.0f, callFloat(::game::exe::fn::planes::forwardSpeed, &p->flight)) * seconds;
-    void* camera = at<Ref<void>>(theGame(), 0x1ED4).get();
+    void* camera = at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x1ED4).get();
     if (!camera || !(left < 0.0f)) return;
     if (p->state != kUnderPlayer && (!p->isFlying() || (p->isOnSite && p->site) || placeOf(p).y >= 8.0f)) return;
     Matrix room;
     const Vec3 eye = callVirtual<const Matrix*>(camera, 69, {&room})->place.v;
     const Vec3 above{eye.x, 20.0f, eye.z}, below{eye.x, 0.0f, eye.z};
-    if (p->state != kUnderPlayer && call<bool>(::game::exe::fn::planes::groundBetween, at<Ref<void>>(theGame(), 0x19CC).get(), {&above, &below})) return;
+    if (p->state != kUnderPlayer && call<bool>(::game::exe::fn::planes::groundBetween, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19CC).get(), {&above, &below})) return;
     left = callFloat(::game::exe::fn::random::between, 0, {0.07f, 0.18f});
     Ref<void> made;
     const Vec3 spot{eye.x, 1.0f, eye.z};
     void* kind = at<Ref<void>>(p->cls.get(), 0x218).get();
     if (kind) std::atomic_ref(at<s32>(kind, 4)).fetch_add(1);                // the call takes one reference
-    const Ref<u8>* effect = callRegisters<const Ref<u8>*>(::game::exe::fn::effect::startAtPlace, &made, at<Ref<void>>(theGame(), 0x19EC).get(), {kind, &spot, 0, 0});
+    const Ref<u8>* effect = callRegisters<const Ref<u8>*>(::game::exe::fn::effect::startAtPlace, &made, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19EC).get(), {kind, &spot, 0, 0});
     effect->get()[9] = 1;
     call(::game::exe::fn::planes::releaseEffect, &made);
 }
@@ -397,7 +398,7 @@ void watchBorder(Plane* p, float seconds) {
     float& left = at<float>(p, 0x6F0);
     Squadron* s = p->squadron.get();
     const Vec3 place = placeOf(p);
-    if (!call<bool>(::game::exe::fn::planes::isOutsideMap, theGame(), {&place}) || (s && !call<bool>(::game::exe::fn::planes::leavesOnPurpose, s, {1}))) {
+    if (!call<bool>(::game::exe::fn::planes::isOutsideMap, owners::game<Ref<ai::Game>>().get(), {&place}) || (s && !call<bool>(::game::exe::fn::planes::leavesOnPurpose, s, {1}))) {
         left = tuningNumber(0x34C);
         zone = kInside;
         if (p->index == 0 && s) at<float>(s, 0x36C) = 0.0f;
@@ -405,18 +406,18 @@ void watchBorder(Plane* p, float seconds) {
     }
     const float margin = tuningNumber(0x348);
     left -= seconds;
-    const bool isOut = call<bool>(::game::exe::fn::border::isFarOutside, theGame(), {&place, margin}) || left < 0.0f;
+    const bool isOut = call<bool>(::game::exe::fn::border::isFarOutside, owners::game<Ref<ai::Game>>().get(), {&place, margin}) || left < 0.0f;
     if (isOut) left = -1.0f;
     if (p->index == 0) {
         float* untilWarning = s ? &at<float>(s, 0x36C) : nullptr;
         if (s) *untilWarning = call<bool>(::game::exe::fn::unit::isLocalPlayersRole, p, {0}) ? *untilWarning - seconds : 1.0f;
         if (zone == kInside || (s && *untilWarning < 0.0f)) {
-            call(::game::exe::fn::events::reportBorder, global<Ref<void>>(::game::exe::var::missionEvents).get(), {p, 0});
+            call(::game::exe::fn::events::reportBorder, owners::missionEvents<Ref<void>>().get(), {p, 0});
             if (s) *untilWarning = tuningNumber(0x350);
         }
     }
     zone = isOut ? kOut : kWarned;
-    if (left < 0.0f) call(::game::exe::fn::planes::tellLeaving, s, {p, call<void*>(::game::exe::fn::border::exitAt, theGame(), {&place})});
+    if (left < 0.0f) call(::game::exe::fn::planes::tellLeaving, s, {p, call<void*>(::game::exe::fn::border::exitAt, owners::game<Ref<ai::Game>>().get(), {&place})});
 }
 void leftMap(Plane* p, u32 zone) {
     {

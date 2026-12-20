@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "mission_tree_screen_load_tables_types.h"
 
 namespace game::menu_mission_tree_screen_load_tables {
-inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
+inline s32& g_E188A8 = owners::game<s32>();
 namespace exe {
 inline LuaReader* LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<LuaReader*>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }

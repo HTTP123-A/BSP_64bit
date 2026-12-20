@@ -1,14 +1,15 @@
 // calls_spawning.h - the functions of the game behind spawning.cpp.
 #pragma once
+#include "../shared/owners.h"
 #include "calls.h"
 
 namespace script {
 // ---- units that the scene holds back until a script wants them
 struct SceneRecord { union { FIELD(0x0C, Ref<char>, className); FIELD(0x10, int32_t, side); }; };
-inline const SceneRecord* hiddenRecord(const char* name) { return thiscall<const SceneRecord*, ::game::exe::fn::sceneDatabase::findHiddenEntityRecord>(global<Ref<void>>(::game::exe::var::mission::unitStock).get(), name); }
-inline Unit* createFromScene(const char* recordName, const char* newName) { return thiscall<Unit*, ::game::exe::fn::game::spawnEntityByName>(theGame(), recordName, newName, 0); }
-inline Unit* createNear(const char* recordName, const char* newName, const Vec3& place, float radius) { return thiscall<Unit*, ::game::exe::fn::game::generateObject>(theGame(), recordName, newName, &place, radius); }
-inline void connectNewUnits() { thiscall<void, ::game::exe::fn::sceneDatabase::resolveDeferredReferences>(global<Ref<void>>(::game::exe::var::mission::unitStock).get()); }            // references between them, by name
+inline const SceneRecord* hiddenRecord(const char* name) { return thiscall<const SceneRecord*, ::game::exe::fn::sceneDatabase::findHiddenEntityRecord>(owners::unitStock<Ref<void>>().get(), name); }
+inline Unit* createFromScene(const char* recordName, const char* newName) { return thiscall<Unit*, ::game::exe::fn::game::spawnEntityByName>(owners::game<Ref<Game>>().get(), recordName, newName, 0); }
+inline Unit* createNear(const char* recordName, const char* newName, const Vec3& place, float radius) { return thiscall<Unit*, ::game::exe::fn::game::generateObject>(owners::game<Ref<Game>>().get(), recordName, newName, &place, radius); }
+inline void connectNewUnits() { thiscall<void, ::game::exe::fn::sceneDatabase::resolveDeferredReferences>(owners::unitStock<Ref<void>>().get()); }            // references between them, by name
 
 // ---- free space for a new unit
 struct Spacing {                                                                                          // metres
@@ -25,7 +26,7 @@ inline bool isFree(const Vec3& place, int32_t side, bool isSquadron) {          
 // where the line crosses the border of the map; from there the border runs to corner[0] and corner[1]
 inline bool borderCrossing(const Vec3& from, const Vec3& to, Vec3* where, Vec3 corner[2]) {
     uint8_t isHit = 0;
-    thiscall<void, ::game::exe::fn::world::firstBoxEdgeCrossing>(theGame(), &from, &to, where, &corner[0], &corner[1], &isHit);
+    thiscall<void, ::game::exe::fn::world::firstBoxEdgeCrossing>(owners::game<Ref<Game>>().get(), &from, &to, where, &corner[0], &corner[1], &isHit);
     return isHit != 0;
 }
 
@@ -55,7 +56,7 @@ struct SpawnRequest {
 };
 static_assert(offsetof(SpawnRequest, id) == 0xB8 && sizeof(SpawnRequest) == 0xDC);
 struct SpawnManager { game::List<Ref<SpawnRequest>> requests; };
-inline SpawnManager* spawnManager() { return global<Ref<SpawnManager>>(::game::exe::var::units::spawnManager).get(); }
+
 inline int32_t nextRequestNumber() {
     constexpr int32_t kLast = 16000;
     int32_t& next = global<int32_t>(::game::exe::var::script::nextRequestNumberValue);
@@ -78,7 +79,7 @@ private:
 };
 struct Area { float angleLow, angleHigh, distanceLow, distanceHigh; };                                   // ? angles as the script gives them
 inline void enqueue(const game::Vector<NewUnit>& units, const Reference& reference, const Area& area, int32_t side, int32_t player, const String& callback, const Spacing& spacing, const String& id) {
-    thiscall<void, ::game::exe::fn::spawnManager::enqueueRequest>(spawnManager(), &units, nextRequestNumber(), &reference, area.angleLow, area.angleHigh, area.distanceLow, area.distanceHigh, side, player, &callback, &spacing, &id, 0, 0);
+    thiscall<void, ::game::exe::fn::spawnManager::enqueueRequest>(owners::spawnManager<Ref<SpawnManager>>().get(), &units, nextRequestNumber(), &reference, area.angleLow, area.angleHigh, area.distanceLow, area.distanceHigh, side, player, &callback, &spacing, &id, 0, 0);
 }
 
 // ---- turns, radians

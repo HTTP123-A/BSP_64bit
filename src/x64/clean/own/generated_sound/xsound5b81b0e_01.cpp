@@ -2,12 +2,14 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b81b0e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b81b0e {
 namespace {
 // 5B81B0
 Object_2* function_5B81B0(Object_1* self, Object_2* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_5B6F00(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;

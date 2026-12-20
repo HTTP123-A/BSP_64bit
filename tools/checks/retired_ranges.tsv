@@ -1,0 +1,9 @@
+# retired_ranges.tsv - the exe's fixed data that moved into a 64-bit owner (Step 2a S4, 20.12). tools/checks/retired_ranges.py holds it against the machine code and the stop mode of own/shared/retired_watch.cpp.
+# F8D344, how its users were found (20/12): every 4-byte word of every section of the exe in F8D344..F8D37C: 4 hits, all in code: B004A0 (jmp 9242F0 with ecx = the pool: take), B00090 (call 924420: give), CD78B0 (construct, registers CE0BE0),
+# CE0BE0 (destroy). No pointer to it in .data / .rdata. The former generic rows 9242F0 / 924420 / B003A0 / 9236A0 took it as `this` (callers: B004A0, B00090 above, and the weak handles'
+# pool 109CE94 = S4 pool 2), the game's list of pools (E188B4; walked by 4B46B0, 4CCE50, 4DA780: virtual slot 0 = trim): the object is no longer built, so it is not linked; the curves' pool keeps its blocks (curve_pool.h).
+# The callers of B004A0 / B00090 / AFBF60 (22 exe functions, 13 more that call those) reach the pool only through those rows. A lifted function that calls B00090 runs our row (the exe's entry is replaced).
+# 109CE94 has six code operands. The first two wrappers follow 924CF0 and have no names in the exe table.
+# address (hex)	bytes	name (as the owner's retire() call)	step that retired it	exe functions that used it (hex; each is a readable row of ours now; =dead: no caller left, the only word that holds its address lies in a row)	plant 1: pattern of the function the stop must name (newCurve is inlined into CurveKeys::makeCurve by the compiler: the stop names the one that holds it) when a taker is left on the old range	plant 2: unit plant of tools/checks/native64_unit.py (a stale handle finds nothing)
+F8D344	0x38	effects::curvePool	S4 pool 1 (curves' pool, 20.12)	B004A0 B00090 CD78B0 CE0BE0=dead	makeCurve	stale handle finds nothing
+109CE94	0x38	shared::weakHandlePool	S4 pool 2 (weak handles)	924D20 924D30 925470 925490 CD8A60 CE1040=dead	takeWeakSlot	stale weak handle finds nothing

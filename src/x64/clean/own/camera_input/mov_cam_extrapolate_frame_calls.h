@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "mov_cam_extrapolate_frame_types.h"
 
 namespace game::camera_input_mov_cam_extrapolate_frame {
 inline float& g_F889B4 = global<float>(game::exe::var::settings::debugCameraValue);
-inline Ref<InputActions>& g_inputActions = global<Ref<InputActions>>(game::exe::var::theGame);
+inline Ref<InputActions>& g_inputActions = owners::game<Ref<InputActions>>();
 namespace exe {
 inline void Camera_SetFieldOfView(Word self, float a1) { callVia<u32>(k3_00B6FBB0, game::exe::fn::camera::setValue1C4, self, {a1}); }
 inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }

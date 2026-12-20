@@ -1,4 +1,5 @@
 // menu_screens.cpp - the short functions of the screens outside a battle: main menu, options, controls, library, questions, errors; and the managers that run them.
+#include "../../shared/owners.h"
 #include "../menu.h"
 #include "../../shared/limits.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -13,8 +14,8 @@ enum Answer : s32 { kYes = 1, kNo = 2, kThird = 3 };                      // wha
 
 Widget* at(void* s, u32 offset) { return field<Ref<Widget>>(s, offset).get(); }
 u8* mainScreen() { return menuScreen<u8>(kMainScreen); }
-u8* optionsManager() { return object<u8>(::game::exe::var::menus::options); }
-u8* optionsPart(u32 offset) { return field<Ref<u8>>(optionsManager(), offset).get(); }
+
+u8* optionsPart(u32 offset) { return field<Ref<u8>>(owners::options<hot::Ref<u8>>().get(), offset).get(); }
 void saveSettings() { call(::game::exe::fn::settings::save, exe::var::settingsObject, {::game::exe::fn::session::nothingToDo}); }
 void applySettings() { call(exe::fn::menu::applySettings, exe::var::settingsObject); }
 void recaptureScroller(u8* s, u32 offset) { call(::game::exe::fn::screen::recaptureScroller, s + offset); }
@@ -29,7 +30,7 @@ void movieStop(MoviePlayer* p) {
     show(p->page, false);
     p->isWanted = 0;
 }
-void movieStopCurrent(void*) { movieStop(object<MoviePlayer>(::game::exe::var::moviePlayer)); }
+void movieStopCurrent(void*) { movieStop(owners::moviePlayer<hot::Ref<MoviePlayer>>().get()); }
 void movieOnEnd(MoviePlayer* p, u32 callback) { for (const Ref<Widget>& m : p->completion) callVirtual(m.get(), 31, {callback}); }
 bool moviePlaysFile(MoviePlayer* p, const String* name) {
     return p->movie && callVia<bool>(k3_00435C40, ::game::exe::fn::menu::equalNames, &field<String>(p->movie.get(), 0xFC), {name}) && moviePlays(p) != 0;
@@ -37,7 +38,7 @@ bool moviePlaysFile(MoviePlayer* p, const String* name) {
 void finishMovie(void* game) {                                            // the game goes on after a film
     field<u8>(game, 0x7184) = 0;
     setInputContext(0x10, 0);
-    auto* player = object<MoviePlayer>(::game::exe::var::moviePlayer);
+    auto* player = owners::moviePlayer<hot::Ref<MoviePlayer>>().get();
     movieStop(player);
     player->isWanted = 0;
     field<u8>(game, 0x5EC) = 0;
@@ -45,7 +46,7 @@ void finishMovie(void* game) {                                            // the
 void movieDefaultEnd(void*) {
     const s32 state = missionState();
     if (state == 1 || state == 2 || state == 4) return;
-    finishMovie(theGame());
+    finishMovie(owners::game<hot::Ref<void>>().get());
     const s32 after = missionState();
     if (after == 0xD || after == 0xF) setCinematic(false, false, true);
 }
@@ -96,7 +97,7 @@ void rowTouched(void*, Widget* w) { kindOf(w); }
 
 // ---- main menu
 void libraryOpen(void*) {
-    openScreen(mainMenu(), 0xB);
+    openScreen(owners::mainMenu<hot::Ref<void>>().get(), 0xB);
     u8* library = menuScreen<u8>(kLibrary);
     field<u32>(library, 0x94) = 4;
     field<u32>(library, 0x98) = 99;
@@ -120,7 +121,7 @@ void mainExit(u8* s) {
 }
 void removeFile(const String* name) { call(exe::fn::menu::removeFile, call(exe::fn::menu::fileStore, call(exe::fn::menu::files, 0)), {name}); }
 void speechDone(void*, const String* file, u32) {                         // a speech was played from a file made for it
-    if (mainMenu() && mainScreen()) callVia<u32>(k3_00585C50, ::game::exe::fn::mainMenuScreen::playTestSpeech, mainScreen(), {file});
+    if (owners::mainMenu<hot::Ref<void>>().get() && mainScreen()) callVia<u32>(k3_00585C50, ::game::exe::fn::mainMenuScreen::playTestSpeech, mainScreen(), {file});
     removeFile(file);
 }
 void rewardsSpeechDone(void*, const String* file, u32) {
@@ -139,10 +140,10 @@ void rewardsRecapture(u8* s) { for (const u32 scroller : {0x5Cu, 0x190u, 0x11Cu}
 void briefingActivated(u8* s, u32, u32) {
     if (selectedRow(at(s, 0x10)) != field<s32>(s, 0x44) + field<s32>(s, 0x48)) return;
     if (isNetworkGame()) call(exe::fn::menu::popNetworkScreen, object<void>(::game::exe::var::menus::network));
-    else openScreen(mainMenu(), 2);
+    else openScreen(owners::mainMenu<hot::Ref<void>>().get(), 2);
 }
 void missionTreeUpdate(Screen*, float) {
-    if (actionRepeats(0x4B)) openScreen(mainMenu(), 1);
+    if (actionRepeats(0x4B)) openScreen(owners::mainMenu<hot::Ref<void>>().get(), 1);
     else call(::game::exe::fn::autoTest::step, call(::game::exe::fn::mission::hintsOwner, 0), {3});
 }
 s32 missionIndex(void* s, u32 name) {
@@ -173,7 +174,7 @@ void layoutTakePayload(u8* s, u8* a, u8* b, u8* c, u8* d) {
     s[0x2C] = 0;
 }
 void layoutActivated(void*, u32, u32) { soundRequests()[0x1D] = 1; }
-void layoutUpdate(Screen*, float) { if (actionRepeats(0x4B)) openScreen(optionsManager(), 0xC); }
+void layoutUpdate(Screen*, float) { if (actionRepeats(0x4B)) openScreen(owners::options<hot::Ref<u8>>().get(), 0xC); }
 void layoutSelected(u8* s, u32, Widget* list) {                           // one picture per layout
     s32& layout = global<s32>(::game::exe::var::menu::layoutSelectedValue);
     layout = selectedRow(list);
@@ -204,10 +205,10 @@ void sliderChanged(u8* s, Widget* slider) {
 }
 
 // ---- options
-void defaultsAnswer(s32 answer) { if (optionsManager() && answer == kNo) callVia<u32>(k3_005EFAB0, ::game::exe::fn::optionsScreen::resetToDefaults, optionsPart(kOptionsScreen)); }
+void defaultsAnswer(s32 answer) { if (owners::options<hot::Ref<u8>>().get() && answer == kNo) callVia<u32>(k3_005EFAB0, ::game::exe::fn::optionsScreen::resetToDefaults, optionsPart(kOptionsScreen)); }
 void refreshOptionsHelp() { call(::game::exe::fn::optionsScreen::refreshHelpLine, optionsPart(kOptionsScreen)); }
 void applyAnswer(s32 answer) {
-    if (!optionsManager()) return;
+    if (!owners::options<hot::Ref<u8>>().get()) return;
     refreshOptionsHelp();
     if (answer != kYes) return;
     u8* s = optionsPart(kOptionsScreen);
@@ -215,7 +216,7 @@ void applyAnswer(s32 answer) {
     call(::game::exe::fn::optionsScreen::buildMainList, s);
 }
 void commitAnswer(s32 answer) {
-    if (!optionsManager()) return;
+    if (!owners::options<hot::Ref<u8>>().get()) return;
     refreshOptionsHelp();
     if (answer == kYes) call(::game::exe::fn::optionsScreen::commitSettings, optionsPart(kOptionsScreen));
 }
@@ -227,7 +228,7 @@ void revertVideo(VideoOptions* s) {
     s->unknown150 = global<u32>(::game::exe::var::menu::revertVideoValue);
     s->unknownF6 = global<u8>(::game::exe::var::menu::fullScreen);
     applySettings();
-    if (!hud()) call(::game::exe::fn::menu::revertVideoCall, 0, {global<u32>(::game::exe::var::mission::renderer) + 0x1A28});
+    if (!owners::view<hot::Ref<void>>().get()) call(::game::exe::fn::menu::revertVideoCall, 0, {owners::renderer<u32>() + 0x1A28});
 }
 void soundAnswer(s32 answer) {                                            // keep the new sound settings, or the four values from before
     if (answer != kYes) { for (u32 i = 0; i < 4; ++i) global<u8>(::game::exe::var::menu::soundAnswerValue + i) = global<u8>(::game::exe::var::menu::soundAnswerValue2 + i); return; }
@@ -236,7 +237,7 @@ void soundAnswer(s32 answer) {                                            // kee
     saveSettings();
 }
 void optionsExit(void* s) {
-    if (!ofGame<u8>(0x61F)) setHelpVariant(object<u8>(::game::exe::var::helpBar), false);
+    if (!ofGame<u8>(0x61F)) setHelpVariant(owners::helpBar<hot::Ref<u8>>().get(), false);
     callVia<u32>(k3_005F6EF0, ::game::exe::fn::optionsScreen::syncProfileValues, s);
 }
 String* rowLabel(String* to, const u32* labels, s32 row) {
@@ -265,10 +266,10 @@ void errorSet(Screen* s, s32 error) {
     if (s->isShown) call(::game::exe::fn::multiErrorScreen::showMessage, s);
 }
 void modeReset(u8* s) { global<u32>(::game::exe::var::menu::modeResetValue) = global<u32>(::game::exe::var::menu::modeResetValue2) = 0; field<u32>(s, 0xF4) = 0; }
-void modeSelectorExit(void*) { object<Screen>(::game::exe::var::menu::pleaseWait)->isWanted = 0; }
+void modeSelectorExit(void*) { owners::pleaseWait<hot::Ref<Screen>>().get()->isWanted = 0; }
 void setMode(s32 mode) {
     global<s32>(::game::exe::var::menu::setModeValue) = mode;
-    call(exe::fn::menu::setGameMode, theGame(), {mode < 0 || mode > 3 ? mode : global<s32>(::game::exe::var::menu::setModeValue2), 0});
+    call(exe::fn::menu::setGameMode, owners::game<hot::Ref<void>>().get(), {mode < 0 || mode > 3 ? mode : global<s32>(::game::exe::var::menu::setModeValue2), 0});
 }
 void networkMenuShown(u8* part) { call(::game::exe::fn::multiMainMenuScreen::layoutAchievementLocks, part - 0xC); recaptureScroller(part, 0x60); }
 
@@ -291,7 +292,7 @@ void promptComplete(u8* s, s32 answer) {
     call(exe::fn::menu::dismissPrompt, s, {field<s32>(s, 0x258)});
     if (callback) call(callback, answer);
     call(exe::fn::input::update, input(), {0.0f});
-    u8* devices = object<u8>(::game::exe::var::inputDevices);
+    u8* devices = owners::inputDevices<hot::Ref<u8>>().get();
     devices[0xDD] = callRegistersVia<bool>(k3_00A91020, ::game::exe::fn::inputDeviceTable::anyDynamicDeviceButtonDown, devices, 0);            // the key that answered counts as pressed
 }
 void promptActivated(u8* part, u32 list, u32) {                           // four lists, four answers
@@ -342,26 +343,26 @@ void destroyTitle(Manager* m) {
 void deactivate(Manager* m) {
     m->isActive = 0;
     callRegisters(exe::fn::menu::level4, 0, 0, {0});
-    call(exe::fn::menu::inputLevel4, 0, {theGame(), 0});
+    call(exe::fn::menu::inputLevel4, 0, {owners::game<hot::Ref<void>>().get(), 0});
 }
 void titleActivate(Manager* m) { call(exe::fn::menu::activateManager, m); showNow(field<Ref<Screen>>(m, 0x40).get()); }
 void titleUpdate(Manager* m, float seconds) {
-    callVirtual(object<void>(::game::exe::var::inputDevices), 1, {seconds});
+    callVirtual(owners::inputDevices<hot::Ref<void>>().get(), 1, {seconds});
     updateScreen(field<Ref<Screen>>(m, 0x40).get(), seconds);
 }
 void titleSkip(void*) {
-    callVia<u32>(k3_00BD3450, ::game::exe::fn::mission::storageCheckAgain, object<void>(::game::exe::var::mission::storage));
+    callVia<u32>(k3_00BD3450, ::game::exe::fn::mission::storageCheckAgain, owners::storage<hot::Ref<void>>().get());
     if (ofGame<u32>(0x5E8)) return;
-    call(exe::fn::menu::requestState, theGame(), {4});
+    call(exe::fn::menu::requestState, owners::game<hot::Ref<void>>().get(), {4});
     ofGame<u8>(0x5EC) = 0;
 }
 void storageDone(void*) {
-    if (field<u32>(object<void>(::game::exe::var::mission::storage), 8)) return;
+    if (field<u32>(owners::storage<hot::Ref<void>>().get(), 8)) return;
     promptDismissAll(call<void*>(::game::exe::fn::mission::promptScreen, 0));
     titleSkip(nullptr);
 }
 s32 deviceButtonHeld(Screen* s) { return callVirtual<bool>(s, 8, {0}) || callVirtual<bool>(s, 8, {0xE}); }
-void logoMovieDone(void*) { if (void* logos = object<void>(::game::exe::var::menu::logoMovieDoneValue)) call(::game::exe::fn::logoSequence::advanceOrFinish, logos); }
+void logoMovieDone(void*) { if (void* logos = owners::logoSequence<hot::Ref<void>>().get()) call(::game::exe::fn::logoSequence::advanceOrFinish, logos); }
 void restoreLevel(s32 level, u32 saved) {
     global<u8>(::game::exe::var::screens::tableEnd) = 1;
     callVia<u32>(k3_004F81D0, ::game::exe::fn::screenList::assign, ::game::exe::var::menu::priorityLists + 0x10 * level, {saved});

@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "fog_cloud_model_create_types.h"
 
 namespace game::effects_fog_cloud_model_create {
-inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
-inline Ref<Device>& g_device = global<Ref<Device>>(game::exe::var::mission::renderer);
+inline Ref<Game>& g_game = owners::game<Ref<Game>>();
+inline Ref<Device>& g_device = owners::renderer<Ref<Device>>();
 namespace exe {
 inline Material* Material_AllocateRawSlot() { return callVia<Material*>(k3_00B18780, game::exe::fn::material::take, 0); }
 inline Material* Material_ConstructWithEffect(Word self, Word a1) { return callVia<Material*>(k3_00B18900, game::exe::fn::render::BSP_Material_ConstructWithEffect, self, {a1}); }

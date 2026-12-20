@@ -1,4 +1,5 @@
 // paratroopers.cpp - men at parachutes: they fall like a bomb with much drag, and steer to a place on land as soon as the parachute is open.
+#include "../shared/owners.h"
 #include "units.h"
 #include "../exe/addresses.h"
 
@@ -41,7 +42,7 @@ void chooseLanding(Paratrooper& man) {
     void* const zones = call<void*>(exe::fn::zones::ofKind, call(exe::fn::zones::all, 0), {0});
     const auto* nearest = call<const Point*>(exe::fn::units::nearestBoundary, zones, {&found, &wanted, kSearchLanding, distanceInland(man)});
     man.landing = {nearest->x, 0.0f, nearest->z};
-    call(exe::fn::planes::groundHeight, theGame()->world, {&man.landing, &found.x});
+    call(exe::fn::planes::groundHeight, owners::game<Ref<Game>>().get()->world, {&man.landing, &found.x});
     man.landing.y = found.x;
     man.hasLanding = 1;
 }

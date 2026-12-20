@@ -2,6 +2,7 @@
 // screen (its material is a shader of the sea), and a model that puts the strip into the scene.
 //   height  draws the heights of the waves        blur  reads each point and the four around it, for the slopes
 //   vertex  copies the heights into a small picture   waves  draws the small waves picture (a 128 x 128 picture, cleared white)
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/strings.h"
@@ -102,9 +103,9 @@ template <class FILL> VertexStream* makeStream(u32 entry, u32 formatText, FILL f
     {
         FrameText name(entry, kNameB);
         name.build(formatText, kFormatLength);
-        format = callVirtual<VertexLayout*>(renderer(), 14, {name.address});
+        format = callVirtual<VertexLayout*>(owners::renderer<Ref<Renderer>>().get(), 14, {name.address});
     }
-    VertexStream* stream = renderer()->vertexStream(kStripPoints, kStripUsage, format);
+    VertexStream* stream = owners::renderer<Ref<Renderer>>().get()->vertexStream(kStripPoints, kStripUsage, format);
     dropUser(format);
     fill(static_cast<u8*>(stream->lock(0, 0, 0)));
     stream->unlock();

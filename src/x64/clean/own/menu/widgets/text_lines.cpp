@@ -1,4 +1,5 @@
 // text_lines.cpp - builds the picture of a text: breaks it into lines, places every character and writes a square of two triangles for each.
+#include "../../shared/owners.h"
 #include "drawn_shape.h"
 #include "text_parts.h"
 
@@ -274,7 +275,7 @@ void setWrittenText(WrittenText* w, const WideText* text) {
     call(::game::exe::fn::menu::ensureElements, w);
     WideText to;
     call(::game::exe::fn::menu::copyWide, &to, {text});
-    if (w->font->isUpperCaseOnly) call(::game::exe::fn::menu::upperCase, global<u32>(::game::exe::var::mission::translator), {&to});
+    if (w->font->isUpperCaseOnly) call(::game::exe::fn::menu::upperCase, owners::translator<u32>(), {&to});
     if (!isChanged(w, to)) return to.destroy();
     w->widestLine = 0;
     call(::game::exe::fn::menu::removeButtons, w);

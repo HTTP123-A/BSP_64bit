@@ -1,4 +1,5 @@
 // hud_screens.cpp - the short functions of the screens shown during a battle: what is shown on entering, hidden on leaving, small states.
+#include "../../shared/owners.h"
 #include "../menu.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -74,7 +75,7 @@ void overlayUpdate(OverlayView* s, float seconds) {
     if (s->group) centreGroupView();
 }
 void unitViewEnter(GunView* s) {                                          // screen 23
-    callVia<u32>(k3_004DC940, game::exe::fn::session::setUnitView, theGame(), {1.0f, 1});
+    callVia<u32>(k3_004DC940, game::exe::fn::session::setUnitView, owners::game<hot::Ref<void>>().get(), {1.0f, 1});
     if (s->unit) observeOnce(&s->observer, s->unit.get());
 }
 void unitViewExit(GunView* s) { giveUpRole(s->unit.get()); }
@@ -105,11 +106,11 @@ void groupViewExit(Screen* s) {
     field<u8>(s, 0xD4) = 0;
 }
 void forwardToUnit(Screen*, float x, float y, float z) {                  // the free camera steers the unit ?
-    Widget* unit = controlledUnit();
+    Widget* unit = owners::playerObject<hot::Ref<Widget>>().get();
     if (!unit) return;
     if (callVirtual<bool>(unit, 23, {6})) y = 0;
     alignas(16) float direction[3] = {x, y, z};
-    callVirtual(controlledUnit(), 70, {direction});
+    callVirtual(owners::playerObject<hot::Ref<Widget>>().get(), 70, {direction});
 }
 void pulseParts(u8* s) {                                                  // guns of kind 25h of the plane
     for (u8* part = field<Ref<u8>>(field<Ref<u8>>(s, 0x1C).get(), 0x48).get(); part; part = field<Ref<u8>>(part, 0x44).get()) {
@@ -127,17 +128,17 @@ void orderClose(Screen* s) {
     show(at(s, 8), false);
     call(exe::fn::weaponGroups::suspend, hudScreen(kGroupView));
     field<u8>(hudScreen(kPlane), 0x190) = 1;
-    call(exe::fn::hud::collapseOverlays, hud(), {0, 0});
-    call(exe::fn::hud::stopBeforeLeaving, hud());
+    call(exe::fn::hud::collapseOverlays, owners::view<hot::Ref<void>>().get(), {0, 0});
+    call(exe::fn::hud::stopBeforeLeaving, owners::view<hot::Ref<void>>().get());
 }
 void openSubmenu(Screen*) {
     callRegistersVia<u32>(k3_004F8670, game::exe::fn::screens::showOnLevel3, 0, 0, {0x3B, 0x2A, 0x49, 0});                 // list of screens shown on level 3, ends with 0
-    callVia<u32>(k3_004D8B70, game::exe::fn::screens::openList, 0, {theGame(), 0x18, 0xF, 0x19, 0});
+    callVia<u32>(k3_004D8B70, game::exe::fn::screens::openList, 0, {owners::game<hot::Ref<void>>().get(), 0x18, 0xF, 0x19, 0});
     field<u8>(hudScreen(kOrders), 4) = 0;
 }
 void returnToBase(Screen*) {
     struct { u32 kind[2]; Vec3 place; float unknown14; } order{{}, global<Vec3>(game::exe::var::nowhere), 0};
-    call(exe::fn::unit::orderGiven, controlledUnit(), {game::exe::var::returnToBaseOrder, &order, 1});
+    call(exe::fn::unit::orderGiven, owners::playerObject<hot::Ref<Widget>>().get(), {game::exe::var::returnToBaseOrder, &order, 1});
     field<u8>(hudScreen(kPlane), 0x190) = 1;
 }
 
@@ -167,7 +168,7 @@ void panelStopVoice(u8* panel) {
 void hintsEnter(Screen* s) {
     show(at(s, 0x1C), true);
     show(at(s, 0x20), false);
-    call(::game::exe::fn::game::setHintPause, theGame(), {0});
+    call(::game::exe::fn::game::setHintPause, owners::game<hot::Ref<void>>().get(), {0});
     show(at(s, 0x24), false);
     call(exe::fn::hints::clear, call<void*>(exe::fn::hud::awards, 0));
 }
@@ -182,7 +183,7 @@ void supportDeleteClones(Screen* s) {
     for (u32 i = 0; i < 4; ++i) for (const u32 row : {0x7Cu, 0xACu}) if (Widget* w = at(s, row + 4 * i)) deleteWidget(w);
 }
 void powerupRefreshIfShown(void*) {
-    if (!hud()) return;
+    if (!owners::view<hot::Ref<void>>().get()) return;
     Screen* s = hudScreen(kPowerups);
     if (s->isShown) callVia<u32>(k3_0061B0F0, game::exe::fn::powerups::refresh, s);
 }
@@ -213,7 +214,7 @@ void barsShowAtOnce(FilmBars* s) {
     s->isOn = 1;
 }
 u32 movieCamera(u8* s) {
-    if (!field<u8>(s, 0x20)) callVia<u32>(k3_005CD1A0, game::exe::fn::movieCamera::follow, s, {controlledUnit()});
+    if (!field<u8>(s, 0x20)) callVia<u32>(k3_005CD1A0, game::exe::fn::movieCamera::follow, s, {owners::playerObject<hot::Ref<Widget>>().get()});
     callVia<u32>(k3_005CC170, game::exe::fn::movieCamera::make, s);                                                    // makes the camera
     return field<u32>(s, 0x1C);
 }
@@ -237,7 +238,7 @@ void requestScene(u8* manager, u8* unit) {                                // go 
 void requestSceneAfterPick(u8* manager) {
     if (!field<Ref<u8>>(manager, 0x54).get()[4]) return;
     callRegistersVia<u32>(k3_004F85D0, game::exe::fn::frontEndScreens::setLevel2Set, 0, 0, {0});
-    callVia<u32>(k3_004D8AE0, game::exe::fn::screens::closeList, 0, {theGame(), 0});
+    callVia<u32>(k3_004D8AE0, game::exe::fn::screens::closeList, 0, {owners::game<hot::Ref<void>>().get(), 0});
     requestScene(manager, call<u8*>(exe::fn::hud::playerUnit, 0));
 }
 void storeArgument(u8* manager, u32 value) { field<u32>(manager, 0x1C) = value; }
@@ -254,16 +255,16 @@ void rootSetInterface(HudRoot* s, u32 interface, void* watched) {
 void rootPushInterface(void*) {                                           // the view of the controlled unit
     callVia<u32>(k3_0059DA80, game::exe::fn::hud::pushScreen54, hudScreen(0x54));
     callVia<u32>(k3_005251C0, game::exe::fn::unitPick::push, hudScreen(kUnitPick));
-    const u32 argument = callVirtual(controlledUnit(), 80);
-    openScreen(hud(), 0x20, argument);
+    const u32 argument = callVirtual(owners::playerObject<hot::Ref<Widget>>().get(), 80);
+    openScreen(owners::view<hot::Ref<void>>().get(), 0x20, argument);
 }
 void rootEnsureSelectable(u8* s) {                                        // in a network game the unit may belong to somebody else by now
-    if (!theGame()) return;
+    if (!owners::game<hot::Ref<void>>().get()) return;
     const u8* player = ofGame<Ref<u8>>(0x18CC + 4 * ofGame<u32>(0x18EC)).get();
-    if (!player || player[0x19] || !controlledUnit() || !isNetworkGame()) return;
-    if (!callRegistersVia<bool>(k3_00645060, game::exe::fn::entity::isSelectable, controlledUnit(), ofGame<u32>(0x18EC), {1})) callVia<u32>(k3_006485A0, game::exe::fn::inGameHudRoot::forceSelectUnit, s);   // fastcall: ecx unit, edx player index (exe 64893C); K3 on 6485A0 only
+    if (!player || player[0x19] || !owners::playerObject<hot::Ref<Widget>>().get() || !isNetworkGame()) return;
+    if (!callRegistersVia<bool>(k3_00645060, game::exe::fn::entity::isSelectable, owners::playerObject<hot::Ref<Widget>>().get(), ofGame<u32>(0x18EC), {1})) callVia<u32>(k3_006485A0, game::exe::fn::inGameHudRoot::forceSelectUnit, s);   // fastcall: ecx unit, edx player index (exe 64893C); K3 on 6485A0 only
 }
-Widget* controlled(void*) { return controlledUnit(); }
+Widget* controlled(void*) { return owners::playerObject<hot::Ref<Widget>>().get(); }
 
 // ---- picking units
 void unitPickEnter(u8* s) {
@@ -283,14 +284,14 @@ Colour* attackMoveColour(void*, void* unit, u32 target) {
 
 // ---- pause, scores
 void pauseResume(Screen* s) {
-    field<u8>(object<void>(::game::exe::var::helpBar), 4) = 0;
+    field<u8>(owners::helpBar<hot::Ref<void>>().get(), 4) = 0;
     setInputContext(0x1B, 0);
     setCinematic(false, false, true);
-    call(::game::exe::fn::game::setPause, theGame(), {0});
+    call(::game::exe::fn::game::setPause, owners::game<hot::Ref<void>>().get(), {0});
     soundRequests()[0x1A] = 1;
     s->isWanted = 0;
     callRegistersVia<u32>(k3_004F8390, game::exe::fn::screens::restoreLevel, 3, game::exe::var::screens::savedList);                                 // the screens that were there before
-    call(::game::exe::fn::gui::setMenuInput, theGame(), {3, game::exe::var::screens::savedInput});
+    call(::game::exe::fn::gui::setMenuInput, owners::game<hot::Ref<void>>().get(), {3, game::exe::var::screens::savedInput});
 }
 void pauseOpen(Screen* s) {
     setInputContext(0x1B, 5);
@@ -307,7 +308,7 @@ void networkPauseExit(Screen* s) {
     pauseExit(s);
 }
 void tacticalSheetExit(Screen*) {                                         // hides the help bar; the sheet itself is left as it is, as in the game
-    Screen* help = object<Screen>(::game::exe::var::helpBar);
+    Screen* help = owners::helpBar<hot::Ref<Screen>>().get();
     if (help->isShown) exit(help);
     help->isWanted = help->isShown = 0;
     commitVisibility(help);
@@ -329,7 +330,7 @@ void waitEnter(Screen* s) {
 void waitExit(Screen* s) { callRegistersVia<u32>(k3_00A94C50, game::exe::fn::input::setPadShaking, global<u8>(game::exe::var::settings::padShaking) == 0, 0); show(at(s, 0xC), false); }
 void waitUpdate(Screen* s, float) {                                       // remembers when the first picture was shown
     if (field<float>(s, 0x10) != -1) return;
-    struct { long long ticks, perSecond; } room, *clock = callVirtual<decltype(room)*>(object<void>(game::exe::var::timer), 8, {&room});
+    struct { long long ticks, perSecond; } room, *clock = callVirtual<decltype(room)*>(owners::timer<hot::Ref<void>>().get(), 8, {&room});
     field<float>(s, 0x10) = static_cast<float>(static_cast<double>(clock->ticks) / static_cast<double>(clock->perSecond));
 }
 void waitHide(Screen* s) {

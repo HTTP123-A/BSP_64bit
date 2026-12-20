@@ -1,5 +1,6 @@
 // ship_calls.h - the functions and variables of the game that ships need and script/calls.h does not have. The only place with addresses, besides the tables of what we replace.
 #pragma once
+#include "../shared/owners.h"
 #include "ship_types.h"
 #include "../exe/addresses.h"
 
@@ -7,13 +8,13 @@ namespace ships {
 float assistedTurn(const Ship* ship, float turn);                           // helm.cpp: a good crew makes small turns stronger
 float accelerationOf(const Ship* ship);                                      // helm.cpp: how fast it loses speed, with the crew's help
 inline const Settings& settings() { return *thiscall<const Settings*, ::game::exe::fn::settings::get>(nullptr); }
-inline bool isGuest() { const Game* game = theGame(); return game && game->sessionMode == 2; }      // the host decides, a guest only hears of it
-inline bool isHost() { return theGame()->sessionMode == 1; }
+inline bool isGuest() { const Game* game = owners::game<Ref<Game>>().get(); return game && game->sessionMode == 2; }      // the host decides, a guest only hears of it
+inline bool isHost() { return owners::game<Ref<Game>>().get()->sessionMode == 1; }
 
 // ---- power-ups and difficulty: factors for one unit. A kind without entries is a list that is empty
 enum Modifier : s32 { kDamageModifier = 1, kRepairModifier = 3, kShipSpeedModifier = 4 };
 inline float modifier(Modifier which, const void* unit) {
-    const auto* all = global<Ref<u8>>(::game::exe::var::modifiers).get();
+    const auto* all = owners::modifiers<Ref<u8>>().get();
     if (!all || !global<u8>(::game::exe::var::modifiersOn)) return 1.0f;
     const u32 entries = *reinterpret_cast<const u32*>(all + 0x88 + 12 * which);
     return entries ? thiscall<float, ::game::exe::fn::sea::modifierProduct>(all, which, unit) : 1.0f;
@@ -29,34 +30,34 @@ inline void sendToOthers(const Unit* unit, const Message& message) { thiscall<vo
 inline bool isKind(const void* message, s32 kind) { return vcall<bool, exe::slot::message::isKind>(message, kind); }
 
 // ---- what the player and the mission script hear
-inline void* events() { return global<Ref<void>>(::game::exe::var::missionEvents).get(); }          // null: no mission runs
-inline void reportFire(Unit* unit, float seconds) { if (events()) thiscall<void, ::game::exe::fn::events::reportFire>(events(), unit, seconds); }
-inline void reportWater(Unit* unit, float seconds) { if (events()) thiscall<void, ::game::exe::fn::events::reportWater>(events(), unit, seconds); }
-inline void reportRepairChoice(Unit* unit, s32 choice) { if (events()) thiscall<void, ::game::exe::fn::events::reportRepairChoice>(events(), unit, choice); }
+
+inline void reportFire(Unit* unit, float seconds) { if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::events::reportFire>(owners::missionEvents<Ref<void>>().get(), unit, seconds); }
+inline void reportWater(Unit* unit, float seconds) { if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::events::reportWater>(owners::missionEvents<Ref<void>>().get(), unit, seconds); }
+inline void reportRepairChoice(Unit* unit, s32 choice) { if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::events::reportRepairChoice>(owners::missionEvents<Ref<void>>().get(), unit, choice); }
 inline void reportHealth(Unit* unit, const char* what, float before, float now) {
-    if (!events()) return;
+    if (!owners::missionEvents<Ref<void>>().get()) return;
     const game::OwnedString text(what);
-    thiscall<void, ::game::exe::fn::events::reportHealth>(events(), unit, &text, before, now);
+    thiscall<void, ::game::exe::fn::events::reportHealth>(owners::missionEvents<Ref<void>>().get(), unit, &text, before, now);
 }
-inline void reportBorder(Unit* unit) { if (events()) thiscall<void, ::game::exe::fn::events::reportBorder>(events(), unit, 0); }
-inline void countRepair(const Unit* unit) { thiscall<void, ::game::exe::fn::events::countRepair>(theGame()->scoring.get(), unit); }
+inline void reportBorder(Unit* unit) { if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::events::reportBorder>(owners::missionEvents<Ref<void>>().get(), unit, 0); }
+inline void countRepair(const Unit* unit) { thiscall<void, ::game::exe::fn::events::countRepair>(owners::game<Ref<Game>>().get()->scoring.get(), unit); }
 inline void countDying(const Unit* unit) {                                   // ? fire and water will sink it: it goes on the list of its player, once
     const auto* const bytes = reinterpret_cast<const u8*>(unit);
     const u32 player = *reinterpret_cast<const u32*>(bytes + 0x180);
     if (player >= kPlayers) return;
     constexpr u32 kPerPlayer = 0x284, kDying = 0x140;
-    auto* const list = reinterpret_cast<Vector<u16>*>(reinterpret_cast<u8*>(theGame()->scoring.get()) + kDying + player * kPerPlayer);
+    auto* const list = reinterpret_cast<Vector<u16>*>(reinterpret_cast<u8*>(owners::game<Ref<Game>>().get()->scoring.get()) + kDying + player * kPerPlayer);
     const u16 number = static_cast<u16>(unit->number);
     if (std::find(list->begin(), list->end(), number) == list->end()) thiscall<void, ::game::exe::fn::u16Vector::pushBack>(list, &number);
 }
-inline void countLeaving(const Unit* unit) { thiscall<void, ::game::exe::fn::events::countLeaving>(theGame()->scoring.get(), unit); }
+inline void countLeaving(const Unit* unit) { thiscall<void, ::game::exe::fn::events::countLeaving>(owners::game<Ref<Game>>().get()->scoring.get(), unit); }
 
 // ---- units
 inline bool isLocalPlayer(const Unit* unit, s32 role = 0) { return thiscall<bool, ::game::exe::fn::unit::isLocalPlayersRole>(unit, role); }
 inline void damage(Unit* unit, float amount) { vcall<void, exe::slot::unit::damage>(unit, amount); }
 inline void failureIsOver(Unit* unit, const String& name) { vcall<void, exe::slot::unit::failureIsOver>(unit, &name, 0); }
 inline Unit* viewedUnit(const Unit* unit) { return vcall<Unit*, exe::slot::unit::viewedUnit>(unit); }       // ?
-inline Unit* controlledUnit() { return global<Ref<Unit>>(::game::exe::var::shipUnit::controlledUnit).get(); }
+
 inline void endControl() { fastcall<void, ::game::exe::fn::shipUnit::endControl>(nullptr, 0); }
 inline void releaseModel(Unit* unit) { thiscall<void, ::game::exe::fn::shipUnit::releaseModel>(unit); }
 template <u32 SLOT> void deleteObject(Ref<void>& object) {                    // SLOT = byte offset of "delete" in its table
@@ -77,7 +78,7 @@ struct EffectHolder : Counted<CountedObject> {                               // 
 };
 inline CountedObject* handOver(CountedObject* description) { if (description) _InterlockedIncrement(reinterpret_cast<long*>(&description->users)); return description; }       // the starters let go of it
 inline void startInWorld(EffectHolder& out, CountedObject* description, const Matrix& at) {
-    fastcall<void*, ::game::exe::fn::effect::startAtMatrix>(&out, reinterpret_cast<const u32*>(theGame())[0x19EC / 4], handOver(description), &at, 0, 0);
+    fastcall<void*, ::game::exe::fn::effect::startAtMatrix>(&out, reinterpret_cast<const u32*>(owners::game<Ref<Game>>().get())[0x19EC / 4], handOver(description), &at, 0, 0);
 }
 inline void startOn(EffectHolder& out, void* node, CountedObject* description, const Matrix& at) { fastcall<void*, ::game::exe::fn::effect::startOnNode>(&out, game::addressOf(node), handOver(description), &at, 1, 0, 0); }
 
@@ -92,7 +93,7 @@ inline void clearHullShape(void* body) { thiscall<void, ::game::exe::fn::hullBod
 inline void breakPeriscope(void* body) { thiscall<void, ::game::exe::fn::hullBody::breakPeriscope>(body); }
 inline void mendPeriscope(void* body) { thiscall<void, ::game::exe::fn::hullBody::mendPeriscope>(body); }
 inline void forgetPieces(Unit* unit) {                                       // ? they hang on a list of the game
-    const auto* list = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0);
+    const auto* list = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x21D0);
     if (*list) thiscall<void, ::game::exe::fn::hullBody::forgetPieces>(list->get(), unit);
 }
 
@@ -102,7 +103,7 @@ inline void addGroups(Shape* shape, u32 groups) { thiscall<void, ::game::exe::fn
 inline void removeGroups(Shape* shape, u32 groups) { thiscall<void, ::game::exe::fn::hullBody::removeGroups>(shape, groups); }
 inline float forwardSpeed(const void* body) { return thiscall<float, ::game::exe::fn::body::axisSpeed>(body); }
 inline float referenceSpeed(const Unit* ship) { return thiscall<float, ::game::exe::fn::hullBody::referenceSpeed>(ship); }       // ? with the power-ups
-inline float waterHeight(float x, float z) { return thiscall<float, ::game::exe::fn::sea::waveHeight>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x19F0)->get(), x, z); }
+inline float waterHeight(float x, float z) { return thiscall<float, ::game::exe::fn::sea::waveHeight>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x19F0)->get(), x, z); }
 inline u32 randomBits(u32 stream) { return fastcall<u32, ::game::exe::fn::random::bits>(ptr<void>(stream), 0); }           // 1 = the simulation, 0 = only what is seen
 inline float randomForShow(float low, float high) { return fastcall<float, ::game::exe::fn::random::between>(nullptr, 0, low, high); }
 inline float stepped(float value, float target, float most) { thiscall<void, ::game::exe::fn::math::stepTowards>(&value, target, most); return value; }
@@ -128,7 +129,7 @@ inline void sendPlace(const Unit* unit, const Vec3& place, s32 shape) {      // 
     thiscall<void, ::game::exe::fn::message::constructPlace>(message, &place, shape);
     thiscall<void, ::game::exe::fn::unit::sendToOthers>(unit, message, 0);
 }
-inline bool placesAreSent() { return isHost() && reinterpret_cast<const u8*>(theGame())[0x218C] == 0; }
+inline bool placesAreSent() { return isHost() && reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get())[0x218C] == 0; }
 inline const Vec3& nowhere() { return global<Vec3>(::game::exe::var::nowhere); }
 
 // ---- bases
@@ -147,10 +148,10 @@ inline void sendTorpedoStock(const Unit* ship, s32 count) {
 }
 
 // ---- border of the map
-inline bool isFarOutside(const Vec3& place, float margin) { return thiscall<bool, ::game::exe::fn::border::isFarOutside>(theGame(), &place, margin); }
+inline bool isFarOutside(const Vec3& place, float margin) { return thiscall<bool, ::game::exe::fn::border::isFarOutside>(owners::game<Ref<Game>>().get(), &place, margin); }
 inline bool leavesOnItsOwn(const Unit* ship) { return thiscall<bool, ::game::exe::fn::border::leavesOnItsOwn>(ship, 1); }      // ? no order keeps it here
 struct BorderExit { u32 unknown00, number; };
-inline const BorderExit* exitAt(const Vec3& place) { return thiscall<const BorderExit*, ::game::exe::fn::border::exitAt>(theGame(), &place); }
+inline const BorderExit* exitAt(const Vec3& place) { return thiscall<const BorderExit*, ::game::exe::fn::border::exitAt>(owners::game<Ref<Game>>().get(), &place); }
 
 // ---- failures
 inline bool unitHasFailure(const Unit* unit, const String* name, u32 value, u8* answer) { return thiscall<bool, ::game::exe::fn::failure::unitHasFailure>(unit, name, value, answer); }
@@ -212,10 +213,10 @@ inline void destructAirBase(AirBasePart* part) { thiscall<void, ::game::exe::fn:
 inline void destroyUnit(Unit* unit, s32 way) { vcall<void, exe::slot::unit::destroy>(unit, way); }
 inline void removeUnit(Unit* unit, s32 way) { thiscall<void, ::game::exe::fn::unitLife::removeUnit>(unit, way); }
 inline void leaveGroup(Unit* unit) { thiscall<void, ::game::exe::fn::unitLife::leaveGroup>(unit, 0); }
-inline void reportDeath(Unit* unit) { if (events()) thiscall<void, ::game::exe::fn::unitLife::reportDeath>(events(), unit); }
+inline void reportDeath(Unit* unit) { if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::unitLife::reportDeath>(owners::missionEvents<Ref<void>>().get(), unit); }
 inline bool& deathsAreSent() { return global<bool>(::game::exe::var::unitLife::deathsAreSent); }
 inline game::Lock* unitsLock() { return reinterpret_cast<const Ref<game::Lock>*>(cdecl_<const u8*, ::game::exe::fn::unitLife::unitsLock>() + 4)->get(); }
-inline s32 gameMode() { return thiscall<s32, ::game::exe::fn::session::gameMode>(theGame()); }
+inline s32 gameMode() { return thiscall<s32, ::game::exe::fn::session::gameMode>(owners::game<Ref<Game>>().get()); }
 inline void stepOneself(Unit* unit, float seconds) { vcall<void, exe::slot::unit::stepOneself>(unit, seconds); }
 inline void stepOutsideMap(Unit* unit, float seconds) { vcall<void, exe::slot::unit::stepOutsideMap>(unit, seconds); }
 inline bool computerHolds(const Unit* unit, s32 player) { return thiscall<bool, ::game::exe::fn::entity::isComputerPlayer>(unit, player); }
@@ -249,7 +250,7 @@ inline void vehicleMoved(Living* unit) { vcall<void, exe::slot::vehiclePart::mov
 
 // ---- roles: who may take a place on a unit
 inline void rolesChanged(Unit* unit) { fastcall<void, ::game::exe::fn::entity::runsOut>(unit, 5, 0); }
-inline u8& toBeShown(Unit* unit) { return *thiscall<u8*, ::game::exe::fn::role::toBeShown>(static_cast<u8*>(events()) + 0xD4, &unit); }       // ? list of units of the party that others steer
+inline u8& toBeShown(Unit* unit) { return *thiscall<u8*, ::game::exe::fn::role::toBeShown>(static_cast<u8*>(owners::missionEvents<Ref<void>>().get()) + 0xD4, &unit); }       // ? list of units of the party that others steer
 
 // ---- planes of a ship
 inline void launchPlane(Ship* ship, u32 a, u32 b) { thiscall<void, ::game::exe::fn::shipPlanes::launchPlane>(ship, a, b); }

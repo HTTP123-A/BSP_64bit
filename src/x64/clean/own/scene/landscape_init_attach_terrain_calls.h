@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "landscape_init_attach_terrain_types.h"
 
 namespace game::scene_landscape_init_attach_terrain {
-inline Ref<Object_8>& g_E188A8 = global<Ref<Object_8>>(game::exe::var::theGame);
-inline Ref<DecalList>& g_E1AEA0 = global<Ref<DecalList>>(game::exe::var::ship::initModel);
+inline Ref<Object_8>& g_E188A8 = owners::game<Ref<Object_8>>();
+inline Ref<DecalList>& g_E1AEA0 = owners::decals<Ref<DecalList>>();
 namespace exe {
 inline void SpatialNode_SetLocalBounds(Word self, Word a1, Word a2) { callVia<u32>(k3_0098A920, game::exe::fn::physics::setLocalBox, self, {a1, a2}); }
 inline void SpatialIndex_AttachNode(Word self, Word a1, Word a2, Word a3, Word a4) { callVia<u32>(k3_0098BA10, game::exe::fn::physics::putInTree, self, {a1, a2, a3, a4}); }

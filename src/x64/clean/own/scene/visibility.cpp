@@ -1,4 +1,5 @@
 // visibility.cpp - showing and hiding: terrain nodes against a plane of the camera, units, distant soldiers, and the people and cars that exist only while the camera sees their place.
+#include "../shared/owners.h"
 #include "../shared/memory.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -18,8 +19,8 @@ struct SeenGame {                                                         // the
     u8 d[0x1ED4 - 0x1A00]; Ref<void> cameraPlace;
 };
 static_assert(offsetof(SeenGame, cameraPlace) == 0x1ED4);
-SeenGame* theGame() { return global<Ref<SeenGame>>(::game::exe::var::theGame).get(); }
-bool isSeen(const Box& box) { return call<bool>(::game::exe::fn::scene::gameSees, theGame(), {&box}); }
+
+bool isSeen(const Box& box) { return call<bool>(::game::exe::fn::scene::gameSees, owners::game<Ref<SeenGame>>().get(), {&box}); }
 void endEntity(Ref<Entity>& entity) {
     if (!entity) return;
     callVirtual(entity.get(), kSetOwner, {0});
@@ -30,12 +31,12 @@ void endEntity(Ref<Entity>& entity) {
 // ---- terrain: 0 = the box lies behind the plane, 1 = wholly in front, 10 = cut
 struct TerrainNode { u8 other[0x17C]; Vec3 corner, opposite; };
 s32 sideOfPlane(TerrainNode* self, float x, float y, float z, float distance) {
-    const auto farOf = [](float direction, float a, float b) { return direction >= 0 ? std::max(a, b) : std::min(a, b); };
-    const auto nearOf = [](float direction, float a, float b) { return direction >= 0 ? std::min(a, b) : std::max(a, b); };
+    const auto farOf = [](float direction, float a, float b) { return direction >= 0 ? (a > b ? a : b) : (b > a ? a : b); };
+    const auto nearOf = [](float direction, float a, float b) { return direction >= 0 ? (b > a ? a : b) : (a > b ? a : b); };
     const Vec3 &a = self->corner, &b = self->opposite;
-    const float farthest = x * farOf(x, a.x, b.x) + y * farOf(y, a.y, b.y) + z * farOf(z, a.z, b.z) - distance;
+    const float farthest = x * farOf(x, a.x, b.x) + y * (y >= 0 ? b.y : a.y) + z * farOf(z, a.z, b.z) - distance;
     if (farthest < 0) return 0;
-    const float nearest = x * nearOf(x, a.x, b.x) + y * nearOf(y, a.y, b.y) + z * nearOf(z, a.z, b.z) - distance;
+    const float nearest = x * nearOf(x, a.x, b.x) + y * (y >= 0 ? a.y : b.y) + z * nearOf(z, a.z, b.z) - distance;
     return nearest > 0 ? 1 : 10;
 }
 
@@ -65,7 +66,7 @@ void refreshTraffic(CellGrid* self, Ref<FourBlocks>* blocks, const Box* box) {
             for (s32 z = firstZ; z <= lastZ; ++z) {
                 auto* member = call<TrafficMember*>(::game::exe::fn::scene::trafficMember, self, {x, z});
                 if (!member) continue;
-                member->place.y = callFloat(::game::exe::fn::sea::waveHeight, theGame()->world, {member->place.x, member->place.z});
+                member->place.y = callFloat(::game::exe::fn::sea::waveHeight, owners::game<Ref<SeenGame>>().get()->world, {member->place.x, member->place.z});
                 callVirtual(member, kRefresh);
             }
         return;
@@ -93,7 +94,7 @@ void updateProxy(SceneProxy* self, u32) {
     if (!entity) return;                                                  // nothing made: the game would stop here
     setRef(self->entity, entity);
     const Matrix identity{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
-    callVirtual(entity, kPlaceInWorld, {0, theGame()->scene, &identity});
+    callVirtual(entity, kPlaceInWorld, {0, owners::game<Ref<SeenGame>>().get()->scene, &identity});
     callVirtual(entity, kSetOwner, {self});
     callVirtual(entity, kStart);
     *reinterpret_cast<Matrix*>(reinterpret_cast<u8*>(entity) + 0x74) = self->place;
@@ -113,7 +114,7 @@ float radiusOf(const Soldier& soldier) {
     return figure && figure->geometry ? callVirtual<const Sphere*>(figure->geometry.get(), 18)->radius : kUnknown;
 }
 u8 updateSoldier(Soldier* self, const Vec3* at) {                        // al = the stored byte as it is when there is no camera (48A024)
-    SeenGame* game = theGame();
+    SeenGame* game = owners::game<Ref<SeenGame>>().get();
     auto* camera = static_cast<CameraPlace*>(game->cameraPlace.get());
     if (!camera) return self->isShown;
     const float radius = radiusOf(*self);

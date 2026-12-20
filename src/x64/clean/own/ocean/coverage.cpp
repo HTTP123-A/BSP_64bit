@@ -1,4 +1,5 @@
 // coverage.cpp - where the sea is calm: coasts bring a grey picture of how high the waves may be (meshes whose effect is called "oceanwavedamp"), and the grids the heights are kept in.
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <vector>
@@ -38,7 +39,7 @@ bool readMask(Texture* texture, Coverage* coverage) {
     if (level >= texture->levels) { complain(text::rdata::rdata_D6392C); return false; }
     Surface* from = texture->surface(level);
     const u32 high = from->height();
-    Texture* readable = renderer()->texture({from->width(), high}, 1, kColour8, kDynamic);
+    Texture* readable = owners::renderer<Ref<Renderer>>().get()->texture({from->width(), high}, 1, kColour8, kDynamic);
     Surface* pixels = readable->surface(0);
     pixels->copyFrom(from);
     const u32 rows = from->height();

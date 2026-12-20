@@ -1,4 +1,5 @@
 // setup.cpp - script functions that prepare a mission: loading, classes of units, light, sky, rain, things in the water, message maps, powerups, kept scores.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls_setup.h"
 
@@ -7,18 +8,18 @@ namespace {
 constexpr float kRadians = 3.14159274f / 180.0f;
 
 // ---- loading screen
-bool isRunning() { return theGame()->isLoaded > 0; }
+bool isRunning() { return owners::game<Ref<Game>>().get()->isLoaded > 0; }
 void loadingStart(Call&) {
     if (isRunning()) return;
     clearWaitingMessages();
     takeControl(true);
     placeListener();
-    updateEffects(0.0f, theGame()->sceneCamera.get());
-    showWait(waitScreen());
+    updateEffects(0.0f, owners::game<Ref<Game>>().get()->sceneCamera.get());
+    showWait(owners::pleaseWait<Ref<WaitScreen>>().get());
 }
 void loadingFinish(Call&) {
     if (isRunning()) return;
-    hideWait(waitScreen());
+    hideWait(owners::pleaseWait<Ref<WaitScreen>>().get());
     takeControl(false);
 }
 void addLockitPath(Call& call) { registerTexts(Text(call, 0)); }
@@ -44,7 +45,7 @@ void prepareClass(Call& call) {
             {
                 LuaValue globals;
                 uint8_t found = 0;
-                lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&theGame()->missionLua), &globals);
+                lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&owners::game<Ref<Game>>().get()->missionLua), &globals);
                 thiscall<LuaObject*, ::game::exe::fn::script::BSP_LuaObject_ResolveDotPath>(&globals, &nation, &path, &found);
             }
             path.destroy();
@@ -79,7 +80,7 @@ Colour colourOf(const LuaObject* table, const char* name) {
     return {red, green, blue, 1.0f};
 }
 void setLight(Call& call) {
-    SceneLight& light = *theGame()->light.get();
+    SceneLight& light = *owners::game<Ref<Game>>().get()->light.get();
     call.read(0, [&](const LuaObject* table) {
         light.ambient = colourOf(table, "Ambient");
         light.diffuse = colourOf(table, "Diffuse");
@@ -96,13 +97,13 @@ void setShallowWaterOf(Call& call) {
 void setRainDropPercent(Call& call) {
     const float share = call.number(0) / 100.0f;
     setRainDrops(share);
-    field<float>(sound()->rain.get(), 0x70) = share;                         // how loud the rain is
+    field<float>(owners::sounds<Ref<Sound>>().get()->rain.get(), 0x70) = share;                         // how loud the rain is
 }
 // SetOldCloudAlpha(alpha): the clouds, the clouds in them, and everything in these
 void setOldCloudAlpha(Call& call) {
     const float alpha = call.number(0);
     const auto fade = [&](CloudNode* node) { if (node->isOf(cloudKind())) setCloudAlpha(node, alpha); };
-    for (CloudNode* outer = theGame()->clouds->first.get(); outer != nullptr; outer = outer->next.get()) {
+    for (CloudNode* outer = owners::game<Ref<Game>>().get()->clouds->first.get(); outer != nullptr; outer = outer->next.get()) {
         fade(outer);
         for (CloudNode* inner = outer->firstChild.get(); inner != nullptr; inner = inner->next.get()) {
             fade(inner);
@@ -121,16 +122,16 @@ template <void (*change)(const String&, int32_t), bool unload> void messageMap(C
     const Text name(call, 0);
     const int32_t number = call.integer(1);
     change(name, number);
-    if (theGame()->sessionMode == kHost) sendToAll(MapMessage(name, number, unload));
+    if (owners::game<Ref<Game>>().get()->sessionMode == kHost) sendToAll(MapMessage(name, number, unload));
 }
 
 // ---- rules
-void disableBoatFormations(Call& call) { theGame()->noBoatFormations = call.boolean(0); }
-void columnsNearIslands(Call& call) { theGame()->columnsNearIslands = call.boolean(0); }
+void disableBoatFormations(Call& call) { owners::game<Ref<Game>>().get()->noBoatFormations = call.boolean(0); }
+void columnsNearIslands(Call& call) { owners::game<Ref<Game>>().get()->columnsNearIslands = call.boolean(0); }
 void avoidAllShips(Call& call) { field<uint8_t>(cdecl_<void*, ::game::exe::fn::settings::get>(), 4) = call.boolean(0); }
 
 // ---- kept scores and powerups
-void ignoreOwnLosses(Call&) { theGame()->scoring->ignoresOwnLosses = 1; }
+void ignoreOwnLosses(Call&) { owners::game<Ref<Game>>().get()->scoring->ignoresOwnLosses = 1; }
 void addPartyLoss(Call& call) { addSideLoss(call.integer(0), Text(call, 1), call.integer(2, 1)); }
 void grantUnlock(Call& call) { unlock(Text(call, 0)); }
 // ScoringGetUnitTypeShotDown(by this player ?, kind of unit) -> number
@@ -143,23 +144,23 @@ void getShotDown(Call& call) {
     call.push(ptr<const NameCounts>(lists + (byPlayer ? kByPlayer : kByAll))->at(Text(call, 1)));
 }
 void clearAllMissionsScore(Call&) {
-    ScoreSet& set = *theGame()->missionScores.get();
+    ScoreSet& set = *owners::game<Ref<Game>>().get()->missionScores.get();
     ScoreNode* const end = set.end.get();
     eraseAll(&set, end->root.get());
     end->root.address = end->left.address = end->right.address = game::addressOf(end);
     set.count = 0;
-    resetRecords(theGame()->scoring.get());
+    resetRecords(owners::game<Ref<Game>>().get()->scoring.get());
 }
 void preparePowerupOf(Call& call) { if (call.count() == 1) call.read(0, [](const LuaObject* o) { preparePowerup(o); }); }
 // the exe reads the local player before it looks at the arguments (8EB3F4)
 void getAvailablePowerups(Call& call) {
-    const int32_t local = theGame()->localPlayer;
+    const int32_t local = owners::game<Ref<Game>>().get()->localPlayer;
     pushPowerupNames(call.has(0) ? call.integer(0) : local, &call.frame);
 }
 // AddPowerup([player,] table)
 void addPowerup(Call& call) {
     const bool named = call.count() != 1;
-    const int32_t player = named ? call.integer(0) : theGame()->localPlayer;
+    const int32_t player = named ? call.integer(0) : owners::game<Ref<Game>>().get()->localPlayer;
     call.read(named ? 1 : 0, [&](const LuaObject* o) { grantPowerup(player, o); });
 }
 void nothing(Call&) {}                                                       // the publisher took the body out

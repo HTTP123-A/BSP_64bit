@@ -74,6 +74,9 @@ def plant1(s):          # ownerAllocate takes malloc (and nothing checks it)
     s = s[:a] + body + release + s[s.index('inline std::uintptr_t ownerHeapStart'):]
     return s.replace('(void)ownerHeap();', 'ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(std::malloc(16));')
 
+def plant_floor(s):
+    return s.replace('&param, 1);', 'nullptr, 0);')
+
 def plant3(s):
     return s.replace('    ownerReserveBand();', '    /* missing band */', 1)
 
@@ -108,10 +111,12 @@ def selftest():
     if unit(): return 1
     nopie = kind == 'g++'; lowflags = ['/LARGEADDRESSAWARE:NO'] if kind == 'cl' else []
     cases = [('malloc owner (plant 1)', plant1, (), lowflags, nopie), ('no band (plant 3)', plant3, ('BSP_CHECK_ADDRESSES',), [], False), ('no low guard (plant 3b)', plant_low, ('BSP_CHECK_ADDRESSES',), [], False)]
+    if kind == 'cl': cases.append(('no address requirement', plant_floor, (), [], False))
     for name, change, defs, link, np in cases:
         d = planted_header(change.__name__, change)
         code, out = build_run('planted_' + change.__name__, defs, [d], link, np)
-        expected = {plant1: 'FAIL owner block below 4 GB', plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable'}[change]
+        expected = {plant1: 'FAIL owner block below 4 GB', plant_floor: 'FAIL missing 8 GB requirement',
+                    plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable'}[change]
         assert code == 1 and expected in out, 'planted "%s" was not caught by the unit test: exit %s\n%s' % (name, code, out[-800:])
         print('owner_high selftest: %s -> test fails: %s' % (name, [l for l in out.splitlines() if expected in l][0][:200]))
     # plant 2: addressOf without its check (hot.h copy): the abort test fails

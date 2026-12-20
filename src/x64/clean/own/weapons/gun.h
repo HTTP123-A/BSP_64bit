@@ -1,5 +1,6 @@
 // gun.h - a gun between two shots: reloading, barrels that jump back, the trigger, and whether it can fire at all.
 #pragma once
+#include "../shared/owners.h"
 #include "reload_keeper.h"
 #include "game_calls.h"
 #include "missile_kind.h"
@@ -80,7 +81,7 @@ inline void showLoaded(Gun* gun, int32_t barrel, bool loaded) {              // 
     atomicIncrement(&effect->node->users);
 }
 inline void storeReload(Gun* gun, int32_t barrel, float seconds, bool wholeTime) {
-    if (seconds < kNeverLoaded && modifiersOn() && modifiers()->reload != nullptr) seconds /= modifierProduct(kReloadModifier, gun->unit);
+    if (seconds < kNeverLoaded && modifiersOn() && static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>())->reload != nullptr) seconds /= modifierProduct(kReloadModifier, gun->unit);
     gun->reloadLeft[barrel] = seconds;
     if (wholeTime) gun->reloadTime[barrel] = seconds;
     showLoaded(gun, barrel, !(seconds > 0.0f));                              // 72CFC5 jbe: a time that is no number counts as loaded, as in the game

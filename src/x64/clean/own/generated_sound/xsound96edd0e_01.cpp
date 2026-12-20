@@ -1,6 +1,7 @@
 // xsound96edd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound96edd0e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound96edd0e {
@@ -54,8 +55,9 @@ void resolve_message_key(String* string, s32 arg2, s32 arg3, s32 arg4, Object_2*
         do {
             do {
                 at<s32>(&string2, 44) = local.field_C.address;
+                checked::checkIndexShift<3>(child_1C, value);
                 value2 = value * 8;
-                object4 = pointer<Object_11>(child_1C->field_4 + value2);
+                object4 = pointer<Object_11>(s32(u32(child_1C->field_4) + value2));
                 lowerBound = exe::STL_TrafficStringTree_LowerBound(&local.field_8, object4);
                 at<s32>(&string2, 12) = addressOf(lowerBound);
                 if (lowerBound != local.field_C.get()) {
@@ -79,6 +81,7 @@ void resolve_message_key(String* string, s32 arg2, s32 arg3, s32 arg4, Object_2*
                 object5 = as<Object_12>(advance(&string2, 16));
             } while (false);
             auto* child_42 = object5->field_4.get();
+            checked::checkIteratorOwner(at<u32>(object5, 0), addressOf(&local.field_8));
             if (addressOf(child_42) != u32(at<s32>(&string2, 44))) {
                 if (string != &string2) {
                     const s32 length2 = string2.length;
@@ -86,12 +89,14 @@ void resolve_message_key(String* string, s32 arg2, s32 arg3, s32 arg4, Object_2*
                     if (length2 != 0) std::memcpy(string->characters.get(), string2.characters.get(), u32(string->length));
                 }
                 do {
-                    exe::function_96EDD0(string, &local.field_14, exe::TrafficPairMap_LookupOrInsert(&local.field_8, child_1C->field_4 + value2));
+                    checked::checkIndexShift<3>(child_1C, value);
+                    exe::function_96EDD0(string, &local.field_14, exe::TrafficPairMap_LookupOrInsert(&local.field_8, s32(u32(child_1C->field_4) + value2)));
                     child_21DC = g_E188A8->field_21DC.get();
                     messageRecordMap = as<MessageRecordMap>(advance(child_21DC, 4));
                     at<s32>(&string2, 52) = child_21DC->field_8;
                     lowerBound2 = exe::MessageRecordMap_LowerBound(messageRecordMap, string);
                     at<s32>(&string2, 28) = addressOf(lowerBound2);
+                    checked::checkIterator(addressOf(messageRecordMap) != 0);
                     child_4 = messageRecordMap->field_4.get();
                     at<s32>(&string2, 24) = addressOf(messageRecordMap);
                     if (lowerBound2 != child_4) {
@@ -115,6 +120,7 @@ void resolve_message_key(String* string, s32 arg2, s32 arg3, s32 arg4, Object_2*
                     object3 = as<Object_8>(advance(&string2, 32));
                 } while (false);
                 const s32 value_4 = object3->field_4;
+                checked::checkIteratorOwner(at<u32>(object3, 0), addressOf(messageRecordMap));
                 if (value_4 != at<s32>(&string2, 52)) break;
             }
             ++value;

@@ -1,6 +1,7 @@
 // hud_pause_multi_screen_on_confirm.cpp - the player picks a row of the multiplayer pause menu (5D43C0). The row is known by the
 // name of its text: resume, points, options, tips, players, surrender / do not surrender, quit to the menu, exit the program.
 // Surrender, quit and exit first ask "are you sure?" with the game's prompt screen; the answer comes back to a callback.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/strings.h"
 
@@ -132,8 +133,8 @@ u32 askSurrender(PauseFrame& pf) {
 
 // the session check: this side of the session is local and the session is not over yet
 bool sessionGoesOn() {
-    if (!(call(fn::network::BSP_Game_SessionLocalSideCheck, global<u32>(var::theGame)) & 255)) return false;
-    return global<Ref<Game>>(var::theGame)->sessionOver == 0;
+    if (!(call(fn::network::BSP_Game_SessionLocalSideCheck, owners::game<u32>()) & 255)) return false;
+    return owners::game<Ref<Game>>()->sessionOver == 0;
 }
 
 // a piece of text appended to the prompt's text, with the exception states the exe sets while the piece lives
@@ -181,9 +182,9 @@ u32 askExit(PauseFrame& pf) {
 
 // the tips page of the single-player pause screen is shown, the two panels of this screen hidden
 u32 showTips(PauseScreen* self) {
-    call(fn::hud::BSP_HudPauseScreen_BuildHintList, global<Ref<View>>(var::view)->pause);
-    global<Ref<View>>(var::view)->pause->showTips = 1;
-    call(fn::hud::closeScreenD8, global<Ref<View>>(var::view)->pause, {1, 1});
+    call(fn::hud::BSP_HudPauseScreen_BuildHintList, owners::view<Ref<View>>()->pause);
+    owners::view<Ref<View>>()->pause->showTips = 1;
+    call(fn::hud::closeScreenD8, owners::view<Ref<View>>()->pause, {1, 1});
     callVirtual(self->first.get(), kShowSlot, {0});
     return callVirtual(self->second.get(), kShowSlot, {0});
 }
@@ -195,7 +196,7 @@ u32 onConfirm(PauseScreen* self, Row* row, u32 menu) {
     auto is = [row](u32 textPointer) { return call(fn::nativeString::equalsCStringInsensitive, &row->name, {global<u32>(textPointer)}); };
 
     if (isResume(row)) {
-        const u32 answer = call(fn::hud::BSP_Game_TogglePauseMenu, global<u32>(var::theGame));
+        const u32 answer = call(fn::hud::BSP_Game_TogglePauseMenu, owners::game<u32>());
         global<u32>(var::pause::networkRow) = 0;
         return answer;
     }
@@ -203,14 +204,14 @@ u32 onConfirm(PauseScreen* self, Row* row, u32 menu) {
         return call(fn::menu::pushNetworkScreen, global<u32>(var::menus::network), {kPointsScreen});
     if (is(var::data::data_E088AC) & 255) {                               // "ingame.pause_options"
         global<u32>(var::data::optionsPage) = 0;
-        return callVirtual(global<Ref<Panel>>(var::menus::options).get(), kOpenSlot);
+        return callVirtual(owners::options<Ref<Panel>>().get(), kOpenSlot);
     }
     if (is(var::data::data_E088A4) & 255) return showTips(self);         // "ingame.pause_tips"
     if (is(var::data::data_E088A0) & 255)                                 // "FE.multi_ingame_players"
         return call(fn::menu::pushNetworkScreen, global<u32>(var::menus::network), {kPlayersScreen});
     if (is(var::data::data_E088B0) & 255) return askSurrender(pf);       // "ingame.pause_surrender"
     if (is(var::data::data_E088B4) & 255) {                               // "ingame.pause_notsurrender"
-        Game* game = global<Ref<Game>>(var::theGame).get();
+        Game* game = owners::game<Ref<Game>>().get();
         call(fn::render::BSP_Session_RequestPlayerSurrender, &game->session, {game->localPlayer, 0});
         global<u8>(var::data::data_E1954A) = 0;
         global<u8>(var::data::data_E19549) = 1;

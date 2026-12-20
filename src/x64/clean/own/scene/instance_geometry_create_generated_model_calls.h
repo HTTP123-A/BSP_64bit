@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "instance_geometry_create_generated_model_types.h"
 
 namespace game::scene_instance_geometry_create_generated_model {
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
-inline Ref<Object_8>& g_F8D394 = global<Ref<Object_8>>(game::exe::var::mission::renderer);
+inline Ref<Object_8>& g_F8D394 = owners::renderer<Ref<Object_8>>();
 namespace exe {
 inline Material* Material_AllocateRawSlot() { return callVia<Material*>(k3_00B18780, game::exe::fn::material::take, 0); }
 inline Object_11* Material_CloneConstruct(Word self, Word a1) { return callVia<Object_11*>(k3_00B18B60, game::exe::fn::material::copyConstruct, self, {a1}); }

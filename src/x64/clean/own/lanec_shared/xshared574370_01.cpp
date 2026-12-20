@@ -1,5 +1,6 @@
 // xshared574370_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared574370_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -100,9 +101,11 @@ Object_7* STL_VectorPod8_CopyConstruct(Object_7* self, Object_8* src) {
     auto* result = exe::function_57FC60(bad_alloc_std);
     self->field_4.address = addressOf(result);
     self->field_8.address = addressOf(result);
-    self->field_C = addressOf(advance(result, s32(addressOf(bad_alloc_std)) * 8));
+    self->field_C = addressOf(advance(result, s32(addressOf(bad_alloc_std) * 8)));
     auto* child_8 = src->field_8.get();
+    checked::checkIteratorRange(src->field_4.address, addressOf(child_8));
     auto* child_42 = src->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), src->field_8.address);
     const s32 value = addressOf(child_42) & 0xFFFFFF00u;
     self->field_8.address = addressOf(exe::TMPL_Pod8_UninitCopy(child_42, child_8, self->field_4, self, value, value));
     return self;
@@ -269,7 +272,8 @@ s32 function_59AE20(Object_24* self) {
 
 // 59AE40
 s32 function_59AE40(Object_25* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4);
 }
 
 // 5A03C0
@@ -284,7 +288,9 @@ s32 function_5A03C0(s32 arg1, s32 arg2, s32 arg3) {
 // 5A15D0
 void function_5A15D0(Object_26* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::function_5A0AC0(self, local, self, value_4, self, value_8);
 }

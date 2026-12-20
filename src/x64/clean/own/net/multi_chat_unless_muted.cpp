@@ -1,4 +1,5 @@
 // multi_chat_unless_muted.cpp - a chat message of a multiplayer game is shown unless the local player has muted its sender.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -18,7 +19,7 @@ static_assert(offsetof(Game, players) == 0x18CC && offsetof(Game, localSlot) == 
 u32 addUnlessMuted(void* self, u32 message, u32 unused, u32 a3, u32 a4, u32 a5, u32 senderLow, u32 senderHigh) {
     (void)unused;
     ExeFrame frame(4);                                          // push esi: the callees find the stack as under the exe
-    Game* game = x32::gp<Game>(global<u32>(::game::exe::var::theGame));
+    Game* game = x32::gp<Game>(owners::game<u32>());
     u32 low = ~0u, high = ~0u;
     const s32 slot = game->localSlot;
     if (slot >= 0 && slot <= 7) {

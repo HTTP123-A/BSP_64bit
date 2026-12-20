@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "unit_instance_spawn_sinking_wreck_debris_types.h"
 
 namespace game::effects_unit_instance_spawn_sinking_wreck_debris {
 inline float& g_E0CF3C = global<float>(game::exe::var::data::data_E0CF3C);
-inline Ref<Object_9>& g_E188A8 = global<Ref<Object_9>>(game::exe::var::theGame);
+inline Ref<Object_9>& g_E188A8 = owners::game<Ref<Object_9>>();
 namespace exe {
 inline s32 Node_PropagateRootRegistration(Word self, Word a1) { return callVia<s32>(k3_00B6D890, game::exe::fn::ship::initModel, self, {a1}); }
 inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }

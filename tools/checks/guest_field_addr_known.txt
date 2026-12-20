@@ -56,7 +56,7 @@ menu/movie_camera_track_evaluate.cpp:232: via Ref member child_02->movieCameraKe
 menu/system/story.cpp:69: via local first: callFloat(exe::fn::menu::startText, n, {&first->value.text, &first->value.speaker, first->value.arguments});
 menu/system/story.cpp:69: via local first: callFloat(exe::fn::menu::startText, n, {&first->value.text, &first->value.speaker, first->value.arguments});
 menu/widgets/text_lines.cpp:78: via local pattern: call(::game::exe::fn::menu::setFont, b, {&pattern->fontName});
-mission/game_flow.cpp:189: via local result: call(exe::fn::mission::playFilm, object(exe::var::moviePlayer), {&result->film, 0, result->volume, 0});
+mission/game_flow.cpp:189: via local result: call(exe::fn::mission::playFilm, owners::moviePlayer<hot::Ref<void>>().get(), {&result->film, 0, result->volume, 0});
 mission/objectives.cpp:159: via local objective: for (const Ref<Unit> unit : units) call(exe::fn::mission::removeUnitOrGroup, this, {&objective->name, unit});
 mission/record_assign_provisional.cpp:60: via local child_A0: if (child_A0 && call<s32>(imported(game::exe::var::imports::interlockedDecrement), 0, {&child_A0->field_4}) == 0) callVirtual(child_A0, 0);
 mission/scoring_combat.cpp:186: via local shooter: const u32 gunner = (&shooter->commander)[call<s32>(exe::fn::mission::weaponSlot, shot->kind.get())];
@@ -93,7 +93,7 @@ scene/resources.cpp:172: via local owner: if (!self->place.tree || self->place.t
 scene/step_jobs.cpp:39: via local pose: callRegisters(exe::fn::math::invertAffine, &pose->inverse, &pose->world);   // fastcall: out, world
 scene/step_jobs.cpp:39: via local pose: callRegisters(exe::fn::math::invertAffine, &pose->inverse, &pose->world);   // fastcall: out, world
 scene/terrain_tree.cpp:162: via local f: if (!hitFromTo(&f->tree, &treeStart, &treeEnd, &found)) return false;
-scene/textures.h:166: via local texture: inline void forgetName(const Texture* texture) { callVirtual(renderer(), kRendererForgetName, {&texture->name}); }
+scene/textures.h:167: via local texture: inline void forgetName(const Texture* texture) { callVirtual(owners::renderer<Ref<Renderer>>().get(), kRendererForgetName, {&texture->name}); }
 shared/weak_owner.cpp:67: via local slot: if (call<s32>(windows(exe::var::imports::interlockedDecrement), 0, {&slot->users}) == 0) callVirtual(slot, 0);
 ships/landing_troop_group_tick.cpp:34: via local ship: const Vec4& inWorld = *exe::Vector4f_Transform(&own, &result, &ship->world);
 ships/landing_troops_construct.cpp:108: via Ref member self->paths: self->bounds.high = *exe::ScenePath_TransformPointToWorld(&self->paths->get()->path, &place, 0);
@@ -112,7 +112,7 @@ weapons/shots/impact.cpp:126: via local cls: callRegisters(exe::fn::shot::burstD
 weapons/sight/sight.cpp:195: via local aimedAt: call(exe::fn::other::BSP_Matrix_Copy4x4X87, &e->targetBefore, {&aimedAt->world});
 # 111 hit(s) in 1686 files
 # 18/12 night: safe, the object was dereferenced (worldFresh/refresh read) on the line before, so the pointer is a live object, not garbage; the field offset is small
-ai/bot_state_dogfight_maneuver_tick.cpp:102: via local plane: const bool outside = (call(fn::planes::isOutsideMap, global<u32>(exe::var::theGame), {&plane->place}) & 255) != 0;
+ai/bot_state_dogfight_maneuver_tick.cpp:103: via local plane: const bool outside = (call(fn::planes::isOutsideMap, owners::game<u32>(), {&plane->place}) & 255) != 0;
 ai/plane_squadron_formation_station_point.cpp:96: via local leader: call(fn::other::BSP_Matrix_Copy4x4X87, &w.basis, {&leader->world});
 planes/plane_fx_component_step.cpp:165: via local plane: u32 world = addressOf(&plane->local);
 planes/plane_fx_component_step.cpp:167: via local plane: if (parent != 0) world = call(fn::ship::multiplied, &plane->local, {&w.turned, parent + static_cast<u32>(offsetof(Parent, world))});

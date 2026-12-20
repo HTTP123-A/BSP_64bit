@@ -4,3 +4,7 @@ ocean/ocean_life.h	S3a pilot: the native sea and the list of what it asks of the
 ocean/ocean_settings.h	S3a pilot: the sea's fixed data as one owner
 effects/cloud_puffs.cpp	S3b pilot: CloudPuffs, the native methods and the owners of the kinds; its adapter is effects/clouds.cpp (not done: the exe rows and calls live there until the shell goes)
 effects/cloud_puffs.h	S3b pilot: the native puffs of a kind of cloud and the list of what they ask of the 32-bit game
+effects/curve_pool.cpp	S4 PlacePool for curves and weak handles, with separate game heap bridges
+effects/curve_pool.h	S4 pool 1: the native pool of the curves and the effects owner that holds it
+shared/place_pool.h	S4 shared native pool book and owner
+shared/weak_pool.h	S4 weak handle pool and game heap bridge declarations

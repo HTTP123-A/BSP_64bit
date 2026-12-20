@@ -1,5 +1,6 @@
 // camera_particles.cpp (module hot_particle) - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
 // Every property of a particle kind is a curve over the share of its life (0 .. 100).
+#include "../shared/owners.h"
 #include "../hot_entry.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
@@ -120,7 +121,7 @@ void moveParticle(Particle& p, const SpriteKind& kind, const Vec3& towardsCamera
 }
 // a particle that fills the screen is not drawn: 1 far away .. 0. The exe asks the camera's view (B6FCB0 checks its own flag) every time
 float nearFade(Cpu& c, const Vec3& place, float size, float scale) {
-    Camera& camera = *global<Ref<Scenery>>(::game::exe::var::effects::particleWorld)->camera.get();
+    Camera& camera = *owners::particleWorld<Ref<Scenery>>()->camera.get();
     callGame(c, ::game::exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
     const float clear = 1.0f - limit(size * scale / depthOf(place, camera.inverseWorld));
     return clear * clear;

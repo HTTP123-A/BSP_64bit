@@ -1,5 +1,6 @@
 // xrenderb29d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb29d40e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -981,7 +982,9 @@ Object_27* HardwareVertexLayoutTree_RemoveFirstValue(D3D9VertexLayout* d3D9Verte
     s32 value_0 = game::exe::var::render::vertexLayouts;
     auto* advanceIterator = child_0;
     for (;;) {
+        checked::checkIteratorOwner(u32(value_0), game::exe::var::render::vertexLayouts);
         if (child_0 == child_4) return advanceIterator;
+        checked::checkIteratorNode(u32(value_0), addressOf(child_0));
         if (d3D9VertexLayout == child_0->d3D9VertexLayout_20.get()) {
             auto* eraseIterator = exe::HardwareVertexLayoutTree_EraseIterator(&g_108D530, &hardwareVertexLayoutTree, value_0, child_0);
             return eraseIterator;
@@ -1015,9 +1018,12 @@ D3D9VertexLayout* Renderer_GetOrCreateHardwareLayout(D3D9VertexLayout* d3D9Verte
     struct { Object_30 part; u8 rest[1]; } local_{};
     Object_30& local = local_.part;
     exe::HardwareLayoutTree_Find(&g_108D530, &local, local22);
+    const u32 owner = at<u32>(&local, 0);
     auto* child_4 = g_108D530.field_4.get();
+    checked::checkIteratorOwner(owner, game::exe::var::render::vertexLayouts);
     auto* child_42 = local.field_4.get();
     if (child_42 != child_4) {
+        checked::checkIteratorNode(owner, addressOf(child_42));
         auto* d3D9VertexLayout_20 = child_42->d3D9VertexLayout_20.get();
         hold(d3D9VertexLayout_20);
         return d3D9VertexLayout_20;

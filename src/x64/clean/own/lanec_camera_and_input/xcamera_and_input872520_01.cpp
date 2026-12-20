@@ -1,5 +1,6 @@
 // xcamera_and_input872520_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xcamera_and_input872520_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -117,6 +118,7 @@ void STL_xlen_throw() {
 
 // 87B8F0
 Object_12* STL_DamageableFakeEffectVector_Erase(Object_11* self, Object_12* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* rows2 = exe::copy_native_damageable_fake_effect_rows(arg5, self->damageableClass_8, arg3);
         exe::DamageableClass_ReleaseOwnerRows(rows2, self->damageableClass_8, self, object);

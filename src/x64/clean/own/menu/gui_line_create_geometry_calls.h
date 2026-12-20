@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "gui_line_create_geometry_types.h"
 
 namespace game::menu_gui_line_create_geometry {
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
-inline Ref<Object_12>& g_F8D394 = global<Ref<Object_12>>(game::exe::var::mission::renderer);
+inline Ref<Object_12>& g_F8D394 = owners::renderer<Ref<Object_12>>();
 namespace exe {
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
 inline MeshObject* MeshObject_AllocationContextEntry() { return callVia<MeshObject*>(k3_00B73B60, game::exe::fn::menu::allocateMesh, 0); }

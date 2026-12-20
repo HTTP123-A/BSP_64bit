@@ -1,4 +1,5 @@
 // archive_text.cpp - writes an archive as Lua text: [...] = value lines in tables. It goes to the storage (saves) or to an open file (other archives).
+#include "../shared/owners.h"
 #include "archive.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
@@ -15,11 +16,11 @@ struct TextWriter {                                                       // Fil
     u32 unknown08, file;
 };
 // the file the text goes to is a global of the game (0 = the storage); a writer to a file sets it around each of its writes (BD8D10)
-u32& textFile() { return game::global<u32>(exe::var::data::data_109CEE0); }
+
 class ToFile {
 public:
-    explicit ToFile(u32 file) { textFile() = file; }
-    ~ToFile() { textFile() = 0; }
+    explicit ToFile(u32 file) { owners::archiveFilePlace<u32>() = file; }
+    ~ToFile() { owners::archiveFilePlace<u32>() = 0; }
 };
 void send(const std::string& text) {                                      // BD6BD0
     std::string out = text;
@@ -29,8 +30,8 @@ void send(const std::string& text) {                                      // BD6
     }
     if (out.empty()) return;
     const OwnedString data(out);
-    if (isScrambled() || textFile()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, textFile()});
-    else call(exe::fn::mission::appendText, game::global<Ref<Storage>>(exe::var::mission::storage).get(), {&data});
+    if (isScrambled() || owners::archiveFile<u32>()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, owners::archiveFile<u32>()});
+    else call(exe::fn::mission::appendText, owners::storage<Ref<Storage>>().get(), {&data});
 }
 
 // ---- numbers as the game prints them

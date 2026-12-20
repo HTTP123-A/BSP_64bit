@@ -10,6 +10,7 @@
 // Style: template <class E> on an environment (e.r8 / r32 / rf / w32, e.call(fn, ecx, args, n, kind).eax), so the same code runs in the game
 // (weapon_groups.cpp: GameMemory) and in the offline test (a fake world that records every call).
 #pragma once
+#include "../../shared/owners.h"
 #include <cstdint>
 #include <initializer_list>
 #include <iterator>
@@ -32,7 +33,7 @@ constexpr u32 layoutSights = fn::weaponGroups::layoutSights, clearSights = fn::w
 constexpr u32 roleOpenToSlot = fn::unit::roleOpenToSlot, sendRoleTransfer = fn::message::sendRole, refreshPose = fn::entity::refreshWorld;
 constexpr u32 isMine = fn::unit::isLocalPlayersRole, isAntiAir = fn::gun::isAntiAir, isArtillery = fn::gun::isArtillery;
 constexpr u32 shallowEnoughToEngage = fn::submarine::tubesCanFire, wasPressed = fn::input::actionPressed;
-constexpr u32 gameSession = game::exe::var::theGame, player = game::exe::var::playerObject;   // gameSession is also the object of wasPressed
+constexpr u32 gameSession = owners::gamePlace(), player = owners::playerObjectPlace();   // gameSession is also the object of wasPressed
 }  // namespace calls
 
 enum class UnitRule : u8 { Always, Never, Guns };                 // 9542B0: group 0 is always there, group 1 never on a unit
@@ -346,7 +347,7 @@ template <class E> inline u32 readyLauncher(E& e, u32 unit, s32 type) {
 // the unit under the crosshair this frame: what the game's own pick (HudUnitPickScreen_PickUnit 526A40: the ray, else the unit nearest the
 // screen centre; planes and squadron members too) left in the pick screen (view +CCh) at +4Ch. target_pick.h (key X) reads the same.
 template <class E> inline u32 unitUnderCrosshair(E& e) {
-    const u32 view = e.r32(game::exe::var::view), pick = view ? e.r32(view + at::viewUnitPick) : 0;
+    const u32 view = e.r32(owners::viewPlace()), pick = view ? e.r32(view + at::viewUnitPick) : 0;
     return pick ? e.r32(pick + at::pickUnderCrosshair) : 0;
 }
 // the target of the player's missile: his order (X / right click); for a SAM without one, the aircraft or incoming missile under the

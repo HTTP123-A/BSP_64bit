@@ -2,6 +2,7 @@
 // thousand times (Linux server profile 16.12: a fifth of the frame's translated time). Each is the exe's function as readable C++; the matrix
 // arithmetic is the one of hot_math.cpp (SSE in float: the exe's x87 at 24 bits rounds the same way), the bounds follow the x87 precision of the
 // calling thread; checked against the exe in the oracle (linux/native/rows_check.sh, TOL=1e-5; denormals may differ by one unit).
+#include "shared/owners.h"
 #include "hot_node.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "exe/addresses.h"
@@ -103,7 +104,7 @@ template <class T> void boxAround(SpatialNode& node) {
     }
 }
 void refreshBounds(SpatialNode& node, u16 controlWord) {
-    const u32 frame = x32::gp<GameView>(x32::m32(exe::var::theGame))->frameNumber;
+    const u32 frame = x32::gp<GameView>(owners::game<u32>())->frameNumber;
     if (node.frameOfBounds == frame) return;
     node.frameOfBounds = frame;
     if ((controlWord & 0x300) == 0) boxAround<float>(node);              // precision bits 00: 24 bits

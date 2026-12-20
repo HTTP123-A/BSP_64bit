@@ -28,11 +28,16 @@ void insertScore(ScoreList* list, const Group* target, u32 unknownA0, const Scor
     removeScore(list, target);
     const ScoreEntry entry = entryOf(target, unknownA0, score);
     ScoreEntry* const end = list->entries + list->count;
-    ScoreEntry* const place = std::find_if(list->entries, end, [&](const ScoreEntry& other) { return other.values[0] < entry.values[0]; });
+    ScoreEntry* const place = std::find_if(list->entries, end, [&](const ScoreEntry& other) { return !(other.values[0] >= entry.values[0]); });
     if (place == list->entries + kMostScores) return;
     const bool isFull = list->count == kMostScores;
     std::copy_backward(place, isFull ? end - 1 : end, isFull ? end : end + 1);
-    *place = entry;
+    std::copy_n(entry.values, 16, place->values);
+    place->target = entry.target;
+    place->isChosen = 0;
+    place->unknownA0 = entry.unknownA0;
+    for (int i = 0; i < 16; ++i)
+        std::copy_n(entry.names[i], std::strlen(entry.names[i]) + 1, place->names[i]);
     if (!isFull) ++list->count;
 }
 void markChosen(ScoreList* list, const Group* target) {

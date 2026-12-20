@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "application_mount_packages_types.h"
 
 namespace game::shared_application_mount_packages {
-inline Ref<void>& g_109CEEC = global<Ref<void>>(game::exe::var::mission::fileSystem);
+inline Ref<void>& g_109CEEC = owners::fileSystem<Ref<void>>();
 namespace exe {
 inline s32 VFS_FindMountedSystemName(Word self, Word a1) { return callVia<s32>(k3_00BDB120, game::exe::fn::files::BSP_VFS_FindMountedSystemName, self, {a1}); }
 inline s32 VFS_EnumerateResources(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BDD990, game::exe::fn::files::BSP_VFS_EnumerateResources, self, {a1, a2, a3, a4}); }

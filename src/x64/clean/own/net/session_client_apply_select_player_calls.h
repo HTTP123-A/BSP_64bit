@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "session_client_apply_select_player_types.h"
 
 namespace game::net_session_client_apply_select_player {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
-inline Ref<Object_4>& g_E198AC = global<Ref<Object_4>>(game::exe::var::menus::main);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
+inline Ref<Object_4>& g_E198AC = owners::mainMenu<Ref<Object_4>>();
 inline Ref<MenuManager>& g_E198B4 = global<Ref<MenuManager>>(game::exe::var::menus::network);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD1510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }

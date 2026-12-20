@@ -6955,7 +6955,6 @@
 009251F0	weak	auto_scene	scene	90	10/20	1411	known	SceneNode_FindByQualifiedName	8640c5bf6051	2118c8600f7d
 009253A0	proven	auto_scene	scene	29	2/2	350	known	ThinkRecordPlacementCopy	57a87f59c1cd	684dabe7b467
 00925430	proven	auto_scene	scene	15	2/2	350	known	WeakOwnerMutex_Delete	6b4dbe84f816	838319e6bf5f
-00925470	proven	auto_scene	scene	11	2/2	951	known	WeakHandle_Delete	de59df96c18a	1c4ed936aeb5
 00925490	proven	auto_scene	scene	50	5/6	1404	known	WeakOwner_Construct	50b06423ef3c	48a45eebc3e3
 00925540	proven	auto_ocean	ocean	50	6/6	350	known	WeakOwner_Destroy	1bd2a0117eda	84669a130e9e
 00925660	proven	auto_scene	scene	15	2/2	350	known	EntityRegistry_DeletePendingInitLock	6917dedf8c06	a7686b1b8232

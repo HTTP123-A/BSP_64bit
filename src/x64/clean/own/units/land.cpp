@@ -1,4 +1,5 @@
 // land.cpp - tanks and trucks, and the convoys in which they drive along a road.
+#include "../shared/owners.h"
 #include "units.h"
 #include "../exe/addresses.h"
 
@@ -24,7 +25,7 @@ const Entity* effectNode(const Vehicle* vehicle) { return reinterpret_cast<const
 void initialize(Vehicle* vehicle) {
     call(exe::fn::units::initializeScene, vehicle);
     const bool isPlaced = vehicle->scene && vehicle->scene->state == kPlaced;
-    if (isPlaced && vehicle->sessionNumber && theGame()->sessionMode != kGuest) {
+    if (isPlaced && vehicle->sessionNumber && owners::game<Ref<Game>>().get()->sessionMode != kGuest) {
         if (void* memory = allocate(kGunnerBytes)) {
             setRef(vehicle->gunners, call<void*>(exe::fn::units::gunners, memory));
             callVirtual(vehicle->gunners.get(), kStartGunners, {addressOf(vehicle) + kTurretsAt});

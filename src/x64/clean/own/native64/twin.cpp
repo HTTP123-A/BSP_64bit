@@ -8,8 +8,17 @@ FsTwinRow* first = nullptr;                                          // constant
 constexpr int kMostExporters = 256;                                      // one per type with an owner
 void (*exporters[kMostExporters])();
 int exporterCount = 0;
+TwinExtension* pending = nullptr;
+}
+void extendTwinRow(TwinExtension* extension) {
+    for (auto* row = first; row; row = const_cast<FsTwinRow*>(row->next))
+        if (row->va == extension->va) return extension->attach(*row);
+    extension->next = pending;
+    pending = extension;
 }
 void addTwinRow(FsTwinRow* row) {
+    for (auto* extra = pending; extra; extra = extra->next)
+        if (extra->va == row->va) extra->attach(*row);
     row->next = first;
     first = row;
 }

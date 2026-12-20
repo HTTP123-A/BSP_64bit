@@ -1,4 +1,5 @@
 // hot_draw.cpp - draws the entries of a batch, and fills the shader constants and textures of one entry before its draw call.
+#include "shared/owners.h"
 #include "hot_entry.h"
 #include <cstring>
 #include "exe/addresses.h"
@@ -72,7 +73,7 @@ struct Constants {
 };
 struct Draw { Cpu& c; const MaterialPass& pass; DrawEntry& entry; Constants vertex, pixel; const RegisterMap &vertexMap, &pixelMap; Model& model; };
 
-void setTexture(Cpu& c, u32 slot, u32 texture) { callVirtual(c, x32::gp(global<u32>(::game::exe::var::mission::renderer)), kSetTextureSlot, {slot, texture}); }
+void setTexture(Cpu& c, u32 slot, u32 texture) { callVirtual(c, x32::gp(owners::renderer<u32>()), kSetTextureSlot, {slot, texture}); }
 const Matrix& inverseOf(Cpu& c, Node& node) {
     if ((node.flags & kInverseReady) == 0) callGame(c, ::game::exe::fn::physics::matrixToPart, {}, addressOf(&node));
     return node.inverseWorld;
@@ -173,7 +174,7 @@ void setLookAndInverse(Draw& d) {
     if (d.vertexMap.colour != kNone) d.vertex.set(d.vertexMap.colour, colour);
 }
 void setShadowTextures(const Draw& d) {
-    if (d.pass.sceneShadowSlot != -1) setTexture(d.c, d.pass.sceneShadowSlot, callGame(d.c, ::game::exe::fn::effects::shipShadow, {}, global<u32>(::game::exe::var::ship::updateSubmarine)));
+    if (d.pass.sceneShadowSlot != -1) setTexture(d.c, d.pass.sceneShadowSlot, callGame(d.c, ::game::exe::fn::effects::shipShadow, {}, owners::renderService<u32>()));
     if (d.pass.shadowSlot == -1) return;
     const LightList& end = *d.model.allLights->list.get();
     const LightList& first = *end.next.get();                             // the sun
@@ -210,7 +211,7 @@ void buildConstants(Cpu& c) {
 }
 void drawBatch(Cpu& c) {
     const Batch& batch = *self<Batch>(c);
-    if (static_cast<u8>(callVirtual(c, x32::gp(global<u32>(::game::exe::var::mission::renderer)), kDeviceReadySlot))) {
+    if (static_cast<u8>(callVirtual(c, x32::gp(owners::renderer<u32>()), kDeviceReadySlot))) {
         global<u32>(::game::exe::var::hotDraw::drawCounter) = 0;
         if (x32::draw_many && x32::draw_many(batch.entries.address, batch.count)) { leave(c, 2); return; }
         for (s32 i = 0; i < batch.count; ++i) {

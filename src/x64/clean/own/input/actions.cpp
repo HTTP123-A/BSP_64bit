@@ -1,5 +1,6 @@
 // actions.cpp - the actions of the InputManager: their bindings give a value every tick, their contexts say whether they listen at all,
 // and a listener turns the value into taps and holds.
+#include "../shared/owners.h"
 #include "input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
@@ -32,7 +33,7 @@ float combined(float sofar, float value) {
 bool isDown(const Action& a) { return a.down && a.value > 0.0f; }
 bool wasDown(const Action& a) { return a.downBefore && a.valueBefore > 0.0f; }
 namespace {
-Action& actionNumber(u32 number) { return manager()->actions[static_cast<s32>(number)]; }
+Action& actionNumber(u32 number) { return owners::inputManager<Ref<InputManager>>().get()->actions[static_cast<s32>(number)]; }
 bool anyIgnoresPair(Action* action) {                                     // 0xA92090
     for (const Binding& b : action->bindings)
         if (b.device && callVirtual<bool>(b.device.get(), kIgnoresPair, {b.control})) return true;
@@ -136,8 +137,8 @@ void setContext(InputManager* m, u32 context, u32 level) {                // 0xA
     refreshContexts(m);
 }
 void update(InputManager* m, float seconds) {                             // 0xA92C40, every tick
-    callVirtual(devices(), kDevicesTick, {seconds});
-    InputDevices* d = devices();
+    callVirtual(owners::inputDevices<Ref<InputDevices>>().get(), kDevicesTick, {seconds});
+    InputDevices* d = owners::inputDevices<Ref<InputDevices>>().get();
     const bool changed = d->devicesChanged;
     d->devicesChanged = false;
     if (changed) call(exe::fn::input::bindAgain, m);
@@ -162,13 +163,13 @@ void bindDevices(Action* action) {                                        // 0xA
     for (Binding& b : action->bindings) {
         b.isUsable = false;
         if (b.deviceClass == kNoDevice) continue;
-        Device* device = activeDevice(devices(), b.deviceClass, b.deviceNumber);
+        Device* device = activeDevice(owners::inputDevices<Ref<InputDevices>>().get(), b.deviceClass, b.deviceNumber);
         b.device.address = addressOf(device);
         if (!device) continue;
         bool found = true;
         for (Array<Modifier>* list : {&b.mustBeDown, &b.mustBeUp}) {
             for (Modifier& m : *list) {
-                Device* d = activeDevice(devices(), m.deviceClass, m.deviceNumber);
+                Device* d = activeDevice(owners::inputDevices<Ref<InputDevices>>().get(), m.deviceClass, m.deviceNumber);
                 m.device.address = addressOf(d);
                 if (!d) { found = false; break; }
             }

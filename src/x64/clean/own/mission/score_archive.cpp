@@ -1,4 +1,5 @@
 // score_archive.cpp - the score record in profiles and checkpoints. The names and their places are those of the installed game: both read each other's files.
+#include "../shared/owners.h"
 #include "score_record.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -186,7 +187,7 @@ void ScoreRecord::write(const Archive& archive) {
 
 // adds to what the record holds: maps are not emptied before
 void ScoreRecord::read(const Archive& archive) {
-    if (theGame().saveVersion < 2) return;                                // older files have other scores
+    if ((*owners::game<Ref<Game>>().get()).saveVersion < 2) return;                                // older files have other scores
     archive.read("play_time", playTime);
     archive.readOrZero("mission_completed", completed);
     archive.readOrZero("ranking", ranking);

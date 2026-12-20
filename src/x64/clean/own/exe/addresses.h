@@ -4891,6 +4891,7 @@ inline constexpr uint32_t fog84 = 0xB84D80;   // lifted
 inline constexpr uint32_t fog88 = 0xB84DC0;   // lifted
 inline constexpr uint32_t fog8C = 0xB84DE0;   // lifted
 inline constexpr uint32_t fog90 = 0xB84E00;   // lifted
+inline constexpr uint32_t constructField = 0xBA6C40;   // Ocean wave field constructor
 inline constexpr uint32_t createField = 0xBA6FB0;   // lifted
 inline constexpr uint32_t startSpectrum = 0xB97100;   // lifted
 inline constexpr uint32_t setSpectrum = 0xB9DD90;   // lifted

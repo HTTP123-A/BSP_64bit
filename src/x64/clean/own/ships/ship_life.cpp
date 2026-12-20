@@ -1,4 +1,5 @@
 // ship_life.cpp - what happens to a ship as a whole: it is placed, leaves the map, breaks apart, sinks, launches planes.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -75,7 +76,7 @@ void watchBorder(Ship* ship, float seconds) {
 void leaveMission(Ship* ship, s32 party) {                                   // the message of leaveMap() arrives
     constexpr s32 kNoExit = 9;                                               // ? mode of the game
     if (gameMode() == kNoExit) return;
-    if (events() && theGame() && thiscall<bool, ::game::exe::fn::ship::leaveMission>(ship, theGame()->localPlayer)) thiscall<void, ::game::exe::fn::events::reportBorder>(events(), ship, 1);
+    if (owners::missionEvents<Ref<void>>().get() && owners::game<Ref<Game>>().get() && thiscall<bool, ::game::exe::fn::ship::leaveMission>(ship, owners::game<Ref<Game>>().get()->localPlayer)) thiscall<void, ::game::exe::fn::events::reportBorder>(owners::missionEvents<Ref<void>>().get(), ship, 1);
     const game::Guard guard(unitsLock());
     kill(ship, DeathWay{4});
     clearHullShape(ship->body.get());
@@ -125,7 +126,7 @@ void healthHasChanged(Ship* ship) {
 }
 void dropPart(Ship* ship, s32 part) { detachPart(ship->body.get(), part, {0.0f, 0.0f, 0.0f}); }
 void destroyAndTell(Unit* unit, s32 way) {
-    if (deathsAreSent() && theGame()->sessionMode <= 1) {
+    if (deathsAreSent() && owners::game<Ref<Game>>().get()->sessionMode <= 1) {
         struct DeathNote : Message { u8 unknown1C[4]; u8 way, unknown21[3]; u32 key; };
         DeathNote note{Message(78, ::game::exe::vtable::DeathMessage), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[112 / 4]};
         sendToOthers(unit, note);

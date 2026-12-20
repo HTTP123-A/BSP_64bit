@@ -1,4 +1,5 @@
 // warnings.cpp - spoken reports: making them, leaving out what was just said, and the sound of an air raid.
+#include "../shared/owners.h"
 #include "warnings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "objectives.h"
@@ -61,7 +62,7 @@ void Warning::wait() {
 }
 bool Warning::repeats(const Warning* other) const { return other->kind() == kind() && sameName(other->type, type); }
 void Warning::addAnyClip() {
-    Warnings* all = warnings();
+    Warnings* all = owners::missionEvents<Ref<Warnings>>().get();
     const OwnedString name(call<const String*>(exe::fn::mission::pickVariant, all, {call(exe::fn::mission::variantsOf, &all->texts, {&type})})->view());
     call(exe::fn::mission::addClip, this, {&name});
 }
@@ -96,7 +97,7 @@ UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
         append(exe::var::text::enter);
         if (unit) {
             const Unit* whole = unit->isA(kKind0F) ? reinterpret_cast<const Ref<Unit>*>(reinterpret_cast<const u8*>(unit) + 0x9D4)->get() : unit;                      // the squadron of a plane
-            if (addressOf(whole) == game::global<u32>(exe::var::playerObject)) {
+            if (addressOf(whole) == owners::playerObject<u32>()) {
                 append(exe::var::text::player);
                 if (unit->isA(kShip)) append(exe::var::text::ship);
             }
@@ -106,10 +107,10 @@ UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
 }
 void HitWarning::start() {
     wait();
-    Warnings* all = warnings();
+    Warnings* all = owners::missionEvents<Ref<Warnings>>().get();
     OwnedString name(call<const String*>(exe::fn::mission::pickVariant, all, {call(exe::fn::mission::variantsOf, &all->texts, {&type})})->view());
-    call(exe::fn::mission::nameOfUnitVoice, warnings(), {&name, about.unit.get()});
-    const auto isNeutral = [this] { constexpr s32 kNeutral = 2; return game::callRegisters<s32>(exe::fn::side::relation, theGame().players[theGame().localPlayer]->side, about.unit.get()) == kNeutral; };
+    call(exe::fn::mission::nameOfUnitVoice, owners::missionEvents<Ref<Warnings>>().get(), {&name, about.unit.get()});
+    const auto isNeutral = [this] { constexpr s32 kNeutral = 2; return game::callRegisters<s32>(exe::fn::side::relation, (*owners::game<Ref<Game>>().get()).players[(*owners::game<Ref<Game>>().get()).localPlayer]->side, about.unit.get()) == kNeutral; };
     if (about.unit && isNeutral()) return;
     call(exe::fn::mission::addClip, this, {&name});
 }
@@ -130,13 +131,13 @@ void TextWarning::destruct() {
 }
 void TextWarning::start() {
     wait();
-    for (const String& name : names) clips.append({exe::vtable::Clip, call(exe::fn::mission::findVoice, theGame().voiceNames.get(), {&name, 0}), 3});
+    for (const String& name : names) clips.append({exe::vtable::Clip, call(exe::fn::mission::findVoice, (*owners::game<Ref<Game>>().get()).voiceNames.get(), {&name, 0}), 3});
 }
 
 // ---- all of them
 bool Warnings::isOpen() const {
     constexpr float kFirstSeconds = 4;                                    // nothing is said while the mission starts
-    return !isOff && theGame().hasLocalPlayer() && now() > kFirstSeconds;
+    return !isOff && (*owners::game<Ref<Game>>().get()).hasLocalPlayer() && now() > kFirstSeconds;
 }
 bool Warnings::knows(const String* wanted) {
     struct Order {
@@ -154,7 +155,7 @@ void Warnings::withdraw(Warning* warning) {
     warning->deleteThis();
 }
 void Warnings::speak(Warning* warning) {
-    void* voices = hud().voices.get();
+    void* voices = (*owners::view<Ref<Hud>>().get()).voices.get();
     if (warning->place.unit) {
         const Warning::Clip& clip = warning->clips[0];
         call(exe::fn::mission::playVoiceAt, voices, {exe::vtable::Clip, clip.voice, clip.unknown08, warning->place.unit.address});
@@ -188,7 +189,7 @@ void Warnings::playRaidSounds() {
     constexpr s32 kKnownEnemy = 1;
     struct Scene { u8 unknown00[0x64]; Ref<UnitLink> siren; u8 unknown68[0x13C - 0x68]; Ref<UnitLink> squadrons; };
     AT(Scene, squadrons, 0x13C);
-    const auto& scene = *reinterpret_cast<const Scene*>(theGame().world.get());
+    const auto& scene = *reinterpret_cast<const Scene*>((*owners::game<Ref<Game>>().get()).world.get());
     const auto freshen = [](Unit* unit) { if (!unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, unit); };
     for (const UnitLink* link = scene.siren.get(); link; link = link->next.get()) {
         Unit* unit = link->unit.get();
@@ -236,7 +237,7 @@ void Warnings::reportOrder(Unit* unit, s32 kind) {
     Ref<Unit> key;
     setRef(key, unit);
     if (!isOpen() || !unit->isSeen() || *call<const u8*>(exe::fn::role::toBeShown, mutedUnits, {&key})) return;
-    if (unit->side != theGame().players[theGame().localPlayer]->side) return;
+    if (unit->side != (*owners::game<Ref<Game>>().get()).players[(*owners::game<Ref<Game>>().get()).localPlayer]->side) return;
     auto* warning = make<UnitWarning>();
     call(exe::fn::mission::makeConfirmWarning, warning, {unit, kind});
     report(warning);
@@ -244,7 +245,7 @@ void Warnings::reportOrder(Unit* unit, s32 kind) {
 static Warning* constructPowerup(Warning* warning, const String* name) {
     warning->construct();
     warning->table = exe::vtable::PowerupWarning;
-    warning->type.assign("powerup" + std::string(name->view()) + (theGame().sessionMode != kAlone ? "multi" : ""));
+    warning->type.assign("powerup" + std::string(name->view()) + ((*owners::game<Ref<Game>>().get()).sessionMode != kAlone ? "multi" : ""));
     return warning;
 }
 static Warning* constructNewUnit(Warning* warning) {
@@ -255,7 +256,7 @@ static Warning* constructNewUnit(Warning* warning) {
 }
 void Warnings::reportPowerup(s32 player, const String* name) {
     const Lock lock(this);
-    if (isOpen() && player == theGame().localPlayer) report(constructPowerup(make<Warning>(), name));
+    if (isOpen() && player == (*owners::game<Ref<Game>>().get()).localPlayer) report(constructPowerup(make<Warning>(), name));
 }
 // ---- listeners: functions of the mission scripts that wait for an event
 void Warnings::removeListener(const String* channel, const String* name) {

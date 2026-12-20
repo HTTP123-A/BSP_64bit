@@ -1,5 +1,6 @@
 // air_base.h - the part of a carrier or an airfield that keeps its planes: the stock, the slots a player sees in the hangar menu, who waits to start and who waits to land.
 #pragma once
+#include "../shared/owners.h"
 #include "planes_types.h"
 #include "../shared/containers.h"
 #include "../exe/addresses.h"
@@ -128,7 +129,7 @@ inline void publishSlot(AirBase* base, s32 number) {
 }
 inline void warnOfStock(AirBase* base, const PlaneClass* cls) {                     // "only a few fighters left"
     const s32 left = call<s32>(::game::exe::fn::planes::stockOfKind, base, {cls->number});
-    call(::game::exe::fn::planes::warnOfStock, global<Ref<void>>(::game::exe::var::missionEvents).get(), {base->owner.get(), cls->number, left});
+    call(::game::exe::fn::planes::warnOfStock, owners::missionEvents<Ref<void>>().get(), {base->owner.get(), cls->number, left});
 }
 struct Stock { s32 left, all; };                                             // left: what no filled slot has taken yet
 inline void setClass(Slot* s, PlaneClass* cls, s32 planes) {

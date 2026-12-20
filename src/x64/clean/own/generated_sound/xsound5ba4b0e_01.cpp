@@ -1,6 +1,7 @@
 // xsound5ba4b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5ba4b0e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5ba4b0e {
@@ -89,8 +90,8 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
             s32 value3 = 0;
             value = 0;
             do {
-                auto* child_4 = object->field_4.get();
-                Object_7* object4 = pointer<Object_7>(at<s32>(object->field_4, value3 + 4));
+                checked::checkIndex<12>(object, value2);
+                Object_7* object4 = pointer<Object_7>(at<s32>(object->field_4, s32(u32(value3) + 4)));
                 if (string.length != 0) {
                     string2.length = 0;
                     string2.characters.address = 0;
@@ -115,7 +116,7 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
                     std::memcpy(string.characters.get() + length4, pointer<void>(object4->field_4), u32(value_0));
                 }
                 if (object4->field_8 >= 0) value = 1;
-                value3 += 12;
+                value3 = s32(u32(value3) + 12);
                 ++value2;
             } while (value2 < exe::function_5B5DF0(object));
             if (string.length != 0) {
@@ -134,18 +135,19 @@ VoiceLine* VoiceLine_Construct(VoiceLine* self, Object_1* object, Unit* unit2, O
     else {
         self->field_1C = 0;
         for (;;) {
-            auto* child_42 = object->field_4.get();
             const s32 value_1C = self->field_1C;
+            checked::checkIndex<12>(object, value_1C);
             auto* child_43 = object->field_4.get();
-            if (at<s32>(pointer<u8>(at<s32>(child_43, value_1C * 12 + 4)), 8) >= 0) break;
+            if (at<s32>(pointer<u8>(at<s32>(child_43, s32(u32(value_1C) * 12 + 4))), 8) >= 0) break;
             ++self->field_1C;
         }
         const s32 value_1C2 = self->field_1C;
+        checked::checkIndex<12>(object, value_1C2);
         auto* child_44 = object->field_4.get();
-        const s32 value4 = value_1C2 * 3;
+        const u32 value4 = u32(value_1C2) * 3;
         const s32 value5 = at<s32>(child_44, value4 * 4 + 4);
         auto* voiceManager_A4 = g_E198C4->voiceManager_A4.get();
-        at<s32>(&string2, 8) = child_44->items_8[value4];
+        at<s32>(&string2, 8) = at<s32>(child_44, s32(value4 * 4 + 8));
         auto* voiceSlot = as<VoiceSlot>(advance(voiceManager_A4, 8));
         s32 value6 = 0;
         bool leave = false;

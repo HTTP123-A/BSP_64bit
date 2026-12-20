@@ -1,4 +1,5 @@
 // memory.cpp - the pool of small blocks. Every string of the game takes its memory here, some 10,000 times a second.
+#include "../shared/owners.h"
 #include "memory.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -19,9 +20,9 @@ void leave(Lock& lock) {
     call(global<u32>(::game::exe::var::imports::leaveCriticalSection), 0, {&lock});
 }
 Singletons& singletons() {
-    if (auto* made = global<Ref<Singletons>>(::game::exe::var::shared::singletons).get()) return *made;
+    if (auto* made = owners::singletonRegistry<Ref<Singletons>>().get()) return *made;
     call(::game::exe::fn::shared::getSingletons, 0);
-    return *global<Ref<Singletons>>(::game::exe::var::shared::singletons).get();
+    return *owners::singletonRegistry<Ref<Singletons>>().get();
 }
 
 namespace {
@@ -85,7 +86,7 @@ Pool* construct(Pool* pool) {
     return pool;
 }
 Pool* getPool() {
-    Ref<Pool>& pool = global<Ref<Pool>>(::game::exe::var::shared::pool);
+    Ref<Pool>& pool = owners::poolPlace<Ref<Pool>>();
     if (pool) return pool.get();
     Guard guard(singletons().lock.get());
     if (!pool) {                                                          // another thread may have been faster
@@ -120,7 +121,7 @@ void destroy(Pool* pool) {
     global<u32>(::game::exe::var::shared::poolIsGone) = 1;
     while (pool->lock.depth > 0) leave(pool->lock);
     call(global<u32>(::game::exe::var::scene::endLock), 0, {&pool->lock});
-    global<u32>(::game::exe::var::shared::pool) = 0;
+    owners::poolPlace<u32>() = 0;
     pool->table = ::game::exe::vtable::NoTable;
 }
 Pool* deleteObject(Pool* pool, u32 flags) {
@@ -136,10 +137,12 @@ Lock* createLock() {
     return lock;
 }
 
+extern "C" const x32::Fn k3a_00BD1120 = GAME_MEMBER(take); extern "C" void k3_00BD1120(x32::Cpu& c) { k3a_00BD1120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD1510 = GAME_MEMBER(put); extern "C" void k3_00BD1510(x32::Cpu& c) { k3a_00BD1510(c); }   // K3 direct target
 x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_SizedStoragePool_GetSingleton), "shared_memory", "getPool", GAME_STDCALL(getPool)},
-    {EXE_ROW(fn::other::BSP_SizedStoragePool_AllocateBlock), "shared_memory", "take", GAME_MEMBER(take)},
-    {EXE_ROW(fn::other::BSP_SizedStoragePool_ReturnBlock), "shared_memory", "put", GAME_MEMBER(put)},
+    {EXE_ROW(fn::other::BSP_SizedStoragePool_AllocateBlock), "shared_memory", "take", k3a_00BD1120},
+    {EXE_ROW(fn::other::BSP_SizedStoragePool_ReturnBlock), "shared_memory", "put", k3a_00BD1510},
     {EXE_ROW(fn::shared_memory::putSmall), "shared_memory", "putSmall", GAME_MEMBER(putSmall)},
     {EXE_ROW(fn::shared_memory::constructRing), "shared_memory", "constructRing", GAME_MEMBER(constructRing)},
     {EXE_ROW(fn::other::BSP_NativeStringPool_Construct), "shared_memory", "construct", GAME_MEMBER(construct)},
@@ -147,8 +150,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared_memory::deleteObject), "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
     {EXE_ROW(fn::effects::newLock), "shared_memory", "createLock", GAME_STDCALL(createLock)},
 };
-extern "C" const x32::Fn k3a_00BD1120 = GAME_MEMBER(take); extern "C" void k3_00BD1120(x32::Cpu& c) { k3a_00BD1120(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BD1510 = GAME_MEMBER(put); extern "C" void k3_00BD1510(x32::Cpu& c) { k3a_00BD1510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD1860 = GAME_STDCALL(createLock); extern "C" void k3_00BD1860(x32::Cpu& c) { k3a_00BD1860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

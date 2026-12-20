@@ -1,4 +1,5 @@
 // plane_state.cpp - from the hangar over the deck into the air and back: the state of a plane, what changes with it, and the moving parts of its model.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -87,15 +88,15 @@ void tellState(const Plane* p, s32 state) {
     route(p, m, kEverybody);
 }
 void requestState(Plane* p, s32 state, u32 always) {                         // a guest only does what cannot wait for the host
-    const bool asGuest = theGame()->sessionMode == 2;
+    const bool asGuest = owners::game<Ref<ai::Game>>().get()->sessionMode == 2;
     if (asGuest && p->state == kShown && state == kTakingOffOrLanding) return;
     if ((always & 0xFF) == 0 && p->state == state) return;
     if (!asGuest) tellState(p, state);
     else if (state == kLaunching || (isOutside(p->state) && isOutside(state))) call(::game::exe::fn::planes::setState, p, {state});
 }
 void goOnLanding(Plane* p) { if (p->isLanding) requestState(p, kTakingOffOrLanding, 1); }
-void requestShown(Plane* p) { if (p->state != kShown && theGame()->sessionMode != 2) tellState(p, kShown); }
-void requestStowed(Plane* p) { if (p->state != kStowed && theGame()->sessionMode != 2) tellState(p, kStowed); }
+void requestShown(Plane* p) { if (p->state != kShown && owners::game<Ref<ai::Game>>().get()->sessionMode != 2) tellState(p, kShown); }
+void requestStowed(Plane* p) { if (p->state != kStowed && owners::game<Ref<ai::Game>>().get()->sessionMode != 2) tellState(p, kStowed); }
 void changeGroundState(Plane* p, s32 state) {
     p->state = state;
     p->unknownC04 = -1.0f;
@@ -156,9 +157,9 @@ struct HitRecord { union { FIELD(0x04, Ref<Unit>, by); FIELD(0x34, s32, part); F
 bool applyHit(Plane* p, HitRecord* hit) {
     p->unknown520 = 0;
     if (hit->by && isKind(hit->by.get(), kVehicle)) p->rammed = 1;
-    if (global<u32>(::game::exe::var::playerObject) == p->squadron.address)
+    if (owners::playerObject<u32>() == p->squadron.address)
         if (const Unit* from = call<const Unit*>(::game::exe::fn::ship::hitHull, hit)) {
-            u8* hud = at<Ref<u8>>(global<Ref<u8>>(::game::exe::var::view).get(), 0x68).get();
+            u8* hud = at<Ref<u8>>(owners::view<Ref<u8>>().get(), 0x68).get();
             call(::game::exe::fn::hitMarks::add, hud + 0x16C, {&worldPose(from).place.v});
         }
     if (!p->hidesHits && !p->dead && p->squadron) callVirtual(p->squadron.get(), 59, {hit});
@@ -217,9 +218,9 @@ void hideNode(void* node) {
     callVirtual(node, 11, {&farAway});
 }
 void showAtOwner(void* node) { Vec3 here = kNoVector; callVirtual(node, 11, {&here}); }
-u8* cockpitHolder() { return global<Ref<u8>>(::game::exe::var::ship::updateSubmarine).get(); }
-void attachCockpit(u32 node) { call(::game::exe::fn::planes::attachCockpit, at<Ref<void>>(cockpitHolder(), 0x0C).get(), {node}); }
-bool hasCockpit(const Plane* p) { return p->cockpitNode && p->cockpitParts && at<u32>(cockpitHolder(), 0x0C) != 0; }
+
+void attachCockpit(u32 node) { call(::game::exe::fn::planes::attachCockpit, at<Ref<void>>(owners::renderService<Ref<u8>>().get(), 0x0C).get(), {node}); }
+bool hasCockpit(const Plane* p) { return p->cockpitNode && p->cockpitParts && at<u32>(owners::renderService<Ref<u8>>().get(), 0x0C) != 0; }
 void enterCockpit(Plane* p) {
     if (!hasCockpit(p)) return;
     showAtOwner(p->cockpitNode.get());

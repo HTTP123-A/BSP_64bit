@@ -1,4 +1,5 @@
 // unit_common.cpp - what several files of this folder need.
+#include "../shared/owners.h"
 #include "units.h"
 #include "../exe/addresses.h"
 
@@ -15,11 +16,11 @@ void explode(Entity* unit, UnitClass* type) {
     if (EffectClass* effect = type->explosion.get()) {
         const Vec3 place = placeOf(unit);
         Counted<Effect> made{};
-        callRegisters(exe::fn::effect::startAtPlace, &made, theGame()->effectRoot, {given(effect), &place, 0, 0});
+        callRegisters(exe::fn::effect::startAtPlace, &made, owners::game<Ref<Game>>().get()->effectRoot, {given(effect), &place, 0, 0});
         if (made) made->isLeftAlone = 1;
         made.set(nullptr);
     }
-    if (void* sound = type->explosionSound.get(); sound && theGame()->sounds) callVirtual(sound, 2, {unit});
+    if (void* sound = type->explosionSound.get(); sound && owners::game<Ref<Game>>().get()->sounds) callVirtual(sound, 2, {unit});
 }
 Counted<Effect> startSmoke(EffectClass* type, const Entity* at, Vec3 local) {
     const Matrix place = Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, local});

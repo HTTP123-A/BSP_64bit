@@ -1,4 +1,5 @@
 // buffers.cpp - vertex declarations, layouts and the buffers in the graphics card behind the streams.
+#include "../shared/owners.h"
 #include "streams.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -52,15 +53,18 @@ Layout* constructLayout(Layout* self) {
     return self;
 }
 void addDeclaration(Layout* self, Declaration* declaration) {
+    Counted<Declaration> held{};
+    held.set(declaration);
     LayoutStream& stream = self->streams[self->count++];
     stream.declaration.set(declaration);
     stream.repeats = 1;
     stream.unknown8 = 0;
+    held.set(nullptr);
 }
 void destructLayout(Layout* self) {
     constexpr int kForgetLayout = 17;
     self->table = ::game::exe::vtable::RenderLayout;
-    callVirtual(renderer(), kForgetLayout, {self});
+    callVirtual(owners::renderer<Ref<Renderer>>().get(), kForgetLayout, {self});
     for (int i = 3; i >= 0; --i) self->streams[i].declaration.set(nullptr);
     call(::game::exe::fn::counted::end, self);
 }

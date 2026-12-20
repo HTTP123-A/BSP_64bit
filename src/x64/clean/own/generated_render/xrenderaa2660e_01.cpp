@@ -1,5 +1,6 @@
 // xrenderaa2660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderaa2660e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -65,7 +66,8 @@ void RenderMode_PrepareAndStartWorker(RenderMode* self, s32 extra, Object_7* obj
 
 // AB2690
 void GUI_SetStateTextureAndUV(GUI* self, s32 state, Object_5* texture, Object_2* uv) {
-    Object_11* object = pointer<Object_11>(state * 64 + self->field_F4);
+    checked::checkIndexShift<6>(advance(self, 0xF0), u32(state));
+    Object_11* object = pointer<Object_11>(self->field_F4 + (u32(state) << 6));
     auto* child_0 = object->field_0.get();
     if (child_0 != texture) {
         object->field_0.address = addressOf(texture);
@@ -94,7 +96,8 @@ void GUI_SetStateTextureAndUV(GUI* self, s32 state, Object_5* texture, Object_2*
 
 // AB44B0
 void GUI_SetStateTexture(GUI* self, s32 state, String* path, Object_12* uv) {
-    Object_13* object = pointer<Object_13>(state * 64 + self->field_F4);
+    checked::checkIndexShift<6>(advance(self, 0xF0), u32(state));
+    Object_13* object = pointer<Object_13>(self->field_F4 + (u32(state) << 6));
     auto* string = as<String>(advance(object, 4));
     string->assign(*path);
     object->field_1C = uv->field_0;
@@ -124,19 +127,33 @@ s32 FoliageSystem_GetBushNormalTexture(FoliageSystem* self) {
 // AD7440
 void ShadowOwner_DispatchEntryPass(ShadowOwner* self) {
     auto* object = &self->field_64;
-    s32 value_4 = object->field_4;
+    u32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, object->field_8);
     for (;;) {
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(object->field_4, value_8);
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (value_4 == value_8) break;
+        checked::checkIterator(addressOf(object) != 0);
+        checked::checkIterator(value_4 < u32(object->field_8));
+        (void)*pointer<volatile u32>(value_4);
         exe::ShadowEntry_Return();
+        checked::checkIterator(value_4 < u32(object->field_8));
         value_4 += 4;
     }
-    s32 value_42 = self->field_54.field_4;
+    u32 value_42 = self->field_54.field_4;
     auto* object2 = &self->field_54;
+    checked::checkIteratorRange(value_42, object2->field_8);
     for (;;) {
         const s32 value_82 = object2->field_8;
+        checked::checkIteratorRange(object2->field_4, value_82);
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (value_42 == value_82) return;
+        checked::checkIterator(addressOf(object2) != 0);
+        checked::checkIterator(value_42 < u32(object2->field_8));
+        (void)*pointer<volatile u32>(value_42);
         exe::ShadowEntry_Return_AE0750();
+        checked::checkIterator(value_42 < u32(object2->field_8));
         value_42 += 4;
     }
 }

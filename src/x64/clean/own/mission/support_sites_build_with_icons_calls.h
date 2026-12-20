@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "support_sites_build_with_icons_types.h"
 
 namespace game::mission_support_sites_build_with_icons {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
-inline Ref<Interface>& g_E198C4 = global<Ref<Interface>>(game::exe::var::view);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
+inline Ref<Interface>& g_E198C4 = owners::view<Ref<Interface>>();
 namespace exe {
 inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
 inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }

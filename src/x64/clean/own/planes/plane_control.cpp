@@ -1,4 +1,5 @@
 // plane_control.cpp - stick and throttle of a plane, what damage leaves of them, planes flown by another machine, and the angles other code reads.
+#include "../shared/owners.h"
 #include "planes_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -34,7 +35,7 @@ void useCommand(Plane* p) {
     p->commandIsNew = 0;
 }
 void setCommandTime(Plane* p, u32 kind, float time) {                        // the leader tells his wingmen
-    ai::Game* game = theGame();
+    ai::Game* game = owners::game<Ref<ai::Game>>().get();
     if (game->sessionMode != 0 && game->sessionMode != 1) {
         Message m(0xCC, ::game::exe::var::planes::timeMessage);
         m.numbers[0] = time;
@@ -215,7 +216,7 @@ Vec3* releasePoint(const Plane* p, Vec3* out) {                              // 
     const Vec3 place = worldPose(p).place.v, nose = localPose(p).front.v;
     *out = place + nose * (place.y / 2.8f);
     out->y = callFloat(::game::exe::fn::sea::waveHeight, ownedByGame(calls::kSea), {out->x, out->z});
-    for (const Unit* land : theGame()->world->chains[kLandscape]) out->y = std::max(out->y, callFloat(::game::exe::fn::entity::groundHeight, land, {out->x, out->z}));
+    for (const Unit* land : owners::game<Ref<ai::Game>>().get()->world->chains[kLandscape]) out->y = std::max(out->y, callFloat(::game::exe::fn::entity::groundHeight, land, {out->x, out->z}));
     return out;
 }
 

@@ -1,4 +1,5 @@
 // markers.cpp - the marks that the HUD draws around units: a box around a unit in view, an arrow at the edge of the screen for the others, with name, distance and health.
+#include "../../shared/owners.h"
 #include "marker_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -56,11 +57,11 @@ float distanceTo(const Unit* unit, const Unit* from) {
     const Vec3 own = placeOfUnit(from), other = placeOfUnit(unit), between{other.x - own.x, other.y - own.y, other.z - own.z};
     return callFloat(exe::fn::math::length, &between);
 }
-Unit* ownUnit() { return object<Unit>(exe::var::playerObject); }
+
 void writeDistance(void*, String* to, const Unit* unit) {                 // "3.4 km": one digit behind the point. The game counts 100 m as a kilometre
     to->assign(std::string_view());
-    if (!ownUnit() || !unit) return;
-    float distance = distanceTo(unit, ownUnit());
+    if (!owners::playerObject<hot::Ref<Unit>>().get() || !unit) return;
+    float distance = distanceTo(unit, owners::playerObject<hot::Ref<Unit>>().get());
     if (distance == 0) return;
     const bool inMiles = global<u8>(exe::var::settingsObject + 8) != 0;
     distance /= inMiles ? 185.2f : 100.0f;
@@ -201,7 +202,7 @@ void markUnit(Markers* all, Unit* unit, bool isNamed, bool b, bool c, u32 last, 
         if (isUnknownName(text)) colour = kUnknownUnit;
         return text;
     };
-    const auto isAway = [&] { return ownUnit() && distanceTo(unit, ownUnit()) != 0; };
+    const auto isAway = [&] { return owners::playerObject<hot::Ref<Unit>>().get() && distanceTo(unit, owners::playerObject<hot::Ref<Unit>>().get()) != 0; };
     if (isInView && (colour == kOrder0 || how == Show::kBox || (how == Show::kBoxInSight && call<bool>(exe::fn::entity::isInSight, hudScreen(0xCC), {unit})))) {
         Marker* m = nextMarker(all, isPlain);
         const Corners corners = cornersOf(all, m, place, unit, seen);
@@ -222,7 +223,7 @@ void markUnit(Markers* all, Unit* unit, bool isNamed, bool b, bool c, u32 last, 
 
 // a place or a unit that an objective of the mission names
 void markObjective(Markers* all, float x, float y, float z, const u8* objective, const Ref<Unit>* target) {
-    if (!call(exe::fn::hud::playerUnit, theGame())) return;
+    if (!call(exe::fn::hud::playerUnit, owners::game<hot::Ref<void>>().get())) return;
     Vec3 place{x, y, z}, seen;
     if (*target) liftToSurface(target->get(), &place);
     Arrow at;

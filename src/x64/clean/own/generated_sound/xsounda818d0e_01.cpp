@@ -1,6 +1,7 @@
 // xsounda818d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda818d0e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -69,9 +70,9 @@ void SoundSampleCache_RemoveByPointer(SoundSampleCache* self, s32 arg1) {
     auto* child_0 = object;
     for (;;) {
         auto* child_4 = object->field_4.get();
-        if (!child_0 || child_0 != object) child_0 = local.field_0.get();
+        checked::checkIteratorOwner(addressOf(child_0), addressOf(object));
         if (local.field_4.get() == child_4) return;
-        if (!child_0) child_0 = local.field_0.get();
+        checked::checkIteratorNode(addressOf(child_0), local.field_4.address);
         if (local.field_4->field_14 == arg1) {
             callVirtual(self, 2, {&local});
             return;

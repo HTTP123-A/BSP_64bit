@@ -1,4 +1,5 @@
 // planes.cpp - script functions for planes and squadrons: how they fly, what they carry, where they have landed.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
 
@@ -118,7 +119,7 @@ void planeReloadBombPlatforms(Call& call) {
 }
 // PlaneChangeAmmoType(kind): of the squadron that the player has selected
 void planeChangeAmmoType(Call& call) {
-    if (Unit* const squadron = playerUnit()) changeOrdnance(squadron, call.integer(0));
+    if (Unit* const squadron = owners::playerObject<Ref<Unit>>().get()) changeOrdnance(squadron, call.integer(0));
 }
 void planeBombFallingTime(Call& call) {
     Plane* const plane = call.object<Plane>(0);

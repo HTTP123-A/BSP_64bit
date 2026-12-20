@@ -1,4 +1,5 @@
 // convex_file.cpp - the solid of a unit part, read from its model file: the corners, and around them the box.
+#include "../shared/owners.h"
 #include "physics.h"
 #include "../exe/addresses.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -126,7 +127,7 @@ bool isKindOf(const ConvexResource*, u32 kind) {
     return false;
 }
 u32* deleteParser(u32* parser, u32 flags) {
-    global<u32>(::game::exe::var::physics::parserInUse) = 0;
+    owners::convexParserPlace<u32>() = 0;
     parser[0] = ::game::exe::vtable::Parser;
     parser[1] = ::game::exe::vtable::NoTable;
     if (flags & 1) release(parser);

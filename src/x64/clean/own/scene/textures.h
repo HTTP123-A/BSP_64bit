@@ -1,5 +1,6 @@
 // textures.h - textures as the game keeps them: the objects around the Direct3D textures, the cache of loaded files, the atlases (one picture with many small ones) and animated textures.
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "resources.h"
 #include "../exe/addresses.h"
@@ -106,7 +107,7 @@ static_assert(sizeof(AnimatedTexture) == 0x20);
 namespace scene {
 // ---- the renderer, as far as textures need it
 struct Renderer { u32 table; };
-inline Renderer* renderer() { return global<Ref<Renderer>>(::game::exe::var::mission::renderer).get(); }
+
 inline Ref<void>& deviceOf(Renderer* r) { return *reinterpret_cast<Ref<void>*>(reinterpret_cast<u8*>(r) + 0x1A10); }
 inline s32 detailReduction(const Renderer* r) { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(r) + 0x1D84); }           // 0 = full, 1 = half, ...
 inline Array<Ref<Texture>>& madeTextures(Renderer* r) { return *reinterpret_cast<Array<Ref<Texture>>*>(reinterpret_cast<u8*>(r) + 0x1B00); }
@@ -115,7 +116,7 @@ inline constexpr u32 kDeclarationCacheAt = 0x1A60, kTextureCacheAt = 0x1A74, kEf
 inline constexpr int kRendererLoadTexture = 25, kRendererForgetName = 27;                                                                     // functions in its table
 class RendererGuard {                                                     // holds the renderer, when the game draws in a thread of its own
 public:
-    explicit RendererGuard(Renderer* of = nullptr) : isThreaded_(global<u8>(::game::exe::var::render::guardFlag) != 0) { if (isThreaded_) { renderer_ = of ? of : renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, renderer_); } }
+    explicit RendererGuard(Renderer* of = nullptr) : isThreaded_(global<u8>(::game::exe::var::render::guardFlag) != 0) { if (isThreaded_) { renderer_ = of ? of : owners::renderer<Ref<Renderer>>().get(); isHeld_ = callVia<bool>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, renderer_); } }
     ~RendererGuard() { if (isThreaded_) call(::game::exe::fn::renderer::leaveOptionalGuard, renderer_, {isHeld_}); }
     RendererGuard(const RendererGuard&) = delete;
     RendererGuard& operator=(const RendererGuard&) = delete;
@@ -163,7 +164,7 @@ void normalize(String& path);                                             // sma
 bool findFile(String& name);                                              // sets the full path when the file is in one of the folders or packages
 void takeSmallLetters(String& text);
 void log(const char* format, const char* text);
-inline void forgetName(const Texture* texture) { callVirtual(renderer(), kRendererForgetName, {&texture->name}); }
+inline void forgetName(const Texture* texture) { callVirtual(owners::renderer<Ref<Renderer>>().get(), kRendererForgetName, {&texture->name}); }
 Texture* loadTexture(const String& name);                                 // through the cache, with one use for the caller
 }  // namespace scene
 }  // namespace game

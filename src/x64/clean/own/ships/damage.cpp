@@ -1,4 +1,5 @@
 // damage.cpp - what a hit costs, and the health of everything that has health.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -84,7 +85,7 @@ void resetCondition(Ship* ship) {
 }
 void releaseModels(Living* unit) {                                           // it leaves the screen for good
     if (viewedUnit(unit)) {                                                 // 8797B5: the game asks twice, the second answer against the unit under control
-        const Unit* const controlled = controlledUnit();
+        const Unit* const controlled = owners::controlledUnit<Ref<Unit>>().get();
         if (viewedUnit(unit) == controlled) endControl();
     }
     releaseModel(unit);

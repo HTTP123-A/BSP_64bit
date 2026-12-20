@@ -1,4 +1,5 @@
 // kinds.cpp - the class of a game object: which kinds it counts as, its name, the lists of the world it stands in, and the ends of simple objects. One body each; the classes are in kind_rows.inc.
+#include "../shared/owners.h"
 #include "../shared/memory.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/containers.h"

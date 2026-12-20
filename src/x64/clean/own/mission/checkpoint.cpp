@@ -1,5 +1,6 @@
 // checkpoint.cpp - saved missions. The scripts hand over a table; it is kept in the global table BSP_Chk_Save under the name of the mission and written to the file
 // of the player:   BSP_Chk_Save = { mission = { __difficulty, __unlockFrom, __unlockTo, __unlockName, __playTime, what the script saved }, other missions ... }
+#include "../shared/owners.h"
 #include "archive.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "profile.h"
@@ -32,7 +33,7 @@ bool canWriteFiles() {
     const u8* const permission = game::global<Ref<u8>>(exe::var::users).get();
     return permission[0x120] != 0;
 }
-bool storageWorks() { return storage().result != Storage::kFailed; }
+bool storageWorks() { return (*owners::storage<Ref<Storage>>().get()).result != Storage::kFailed; }
 
 // ---- from one table into another one, which may belong to another state. Functions and game objects cannot be saved
 // as 436C50 / 436730: a text key is copied into a game String for every set (41E870 .. 41DD20); any other key is taken as a whole number.
@@ -154,7 +155,7 @@ void writeOtherMissions(const Archive& archive) {
     const ScriptValue all(ScriptGlobals(), kAllMissions);
     if (!all.is(ScriptValue::kTable)) return;
     all.forEach([&archive](const ScriptValue& key, const ScriptValue& value) {
-        const bool isThisOne = value.is(ScriptValue::kTable) && key.is(ScriptValue::kText) && game::compareNames(key.text(), theGame().mission.text()) == 0;
+        const bool isThisOne = value.is(ScriptValue::kTable) && key.is(ScriptValue::kText) && game::compareNames(key.text(), (*owners::game<Ref<Game>>().get()).mission.text()) == 0;
         if (!isThisOne) writePair(archive, key, value);
     });
 }
@@ -178,7 +179,7 @@ void findUnlock(Checkpoint& checkpoint) {
 
     struct WideText { s32 length; Ref<u16> characters; } wide{};
     const OwnedString key(unitClass ? unitClass->nameKey.get() : "globals.unknown");
-    call(exe::fn::mission::translate, game::global<Ref<void>>(exe::var::mission::translator).get(), {&wide, &key});
+    call(exe::fn::mission::translate, owners::translator<Ref<void>>().get(), {&wide, &key});
     std::string name;                                                     // the file has no letters above 255: the game keeps the lower half, too
     for (s32 i = 0; i < wide.length; ++i) name += static_cast<char>(wide.characters.get()[i]);
     checkpoint.unlockName.assign(name.c_str());
@@ -197,11 +198,11 @@ void Checkpoints::refresh() {
     ScriptGlobals().setEmptyTable(ScriptKey(kAllMissions));
     ScriptValue all(ScriptGlobals(), kAllMissions);
     Profile& player = profile();
-    if (!player.hasSaveName() || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
-    storage().forgetFile();
-    storage().read(player.saveName, Storage::kCheckpoint, exe::fn::session::nothingToDo);
+    if (!player.hasSaveName() || !(*owners::storage<Ref<Storage>>().get()).hasFile(player.saveName, Storage::kCheckpoint)) return;
+    (*owners::storage<Ref<Storage>>().get()).forgetFile();
+    (*owners::storage<Ref<Storage>>().get()).read(player.saveName, Storage::kCheckpoint, exe::fn::session::nothingToDo);
 
-    const ScriptValue file(ScriptGlobals(storage().scripts), kAllMissions);
+    const ScriptValue file(ScriptGlobals((*owners::storage<Ref<Storage>>().get()).scripts), kAllMissions);
     if (!file.is(ScriptValue::kTable)) return;
     file.forEach([&](const ScriptValue& key, const ScriptValue& value) {
         copyPair(all, key, value);
@@ -217,7 +218,7 @@ void Checkpoints::refresh() {
 // answers the saved table of this mission to a script, or nil
 void Checkpoints::load(const ScriptValue& to) {
     const ScriptValue all(ScriptGlobals(), kAllMissions);
-    const ScriptValue saved(all, theGame().mission.text());
+    const ScriptValue saved(all, (*owners::game<Ref<Game>>().get()).mission.text());
     if (!saved.is(ScriptValue::kTable)) {
         call(exe::fn::lua::pushNil, &to);
         return;
@@ -230,21 +231,21 @@ void Checkpoints::load(const ScriptValue& to) {
 // forgets the checkpoint of this mission, also in the file
 void Checkpoints::clear() {
     ScriptValue all(ScriptGlobals(), kAllMissions);
-    all.setNil(theGame().mission.text());
+    all.setNil((*owners::game<Ref<Game>>().get()).mission.text());
     Profile& player = profile();
-    player.eraseCheckpoint(theGame().mission);
-    if (!player.hasSaveName() || storage().result != 0 || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
-    storage().write(player.saveName, Storage::kCheckpoint, exe::fn::mission::writeOthers);
+    player.eraseCheckpoint((*owners::game<Ref<Game>>().get()).mission);
+    if (!player.hasSaveName() || (*owners::storage<Ref<Storage>>().get()).result != 0 || !(*owners::storage<Ref<Storage>>().get()).hasFile(player.saveName, Storage::kCheckpoint)) return;
+    (*owners::storage<Ref<Storage>>().get()).write(player.saveName, Storage::kCheckpoint, exe::fn::mission::writeOthers);
 }
 
 void Checkpoints::requestSave(const ScriptValue& table) {
     saved.become(table);
     hasSaved = 1;
-    if (canWriteFiles()) storage().write(profile().saveName, Storage::kCheckpoint, exe::fn::mission::saveNow);
+    if (canWriteFiles()) (*owners::storage<Ref<Storage>>().get()).write(profile().saveName, Storage::kCheckpoint, exe::fn::mission::saveNow);
     else save();                                                          // for this run of the game only
 }
 void Checkpoints::save() {
-    const String& mission = theGame().mission;
+    const String& mission = (*owners::game<Ref<Game>>().get()).mission;
     OwnedCheckpoint checkpoint;
     checkpoint.difficulty = profile().difficulty;
     findUnlock(checkpoint);

@@ -1,4 +1,5 @@
 // landing_ship.cpp - a landing craft: it asks the nearest base of the enemy for a place on the beach, lowers its ramp, lets the soldiers out and leaves the game.
+#include "../shared/owners.h"
 #include "site_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -6,7 +7,7 @@ namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.
 namespace ships {
 namespace {
 constexpr u32 kVehiclePart = 0x310;
-bool isGuestNow() { return theGame()->sessionMode == 2; }
+bool isGuestNow() { return owners::game<Ref<Game>>().get()->sessionMode == 2; }
 
 // ---- the place on the beach
 enum Refusal : s32 { kHasPlace = -8, kBaseIsFull = -4, kAccepted = 1 };      // below -4: no base near enough
@@ -31,14 +32,14 @@ void beginLanding(LandingShip* ship, Unit* landingPlace, Unit* base) {
     ship->landingPlace.address = game::addressOf(landingPlace);
     thiscall<void, ::game::exe::fn::buildingPad::setOccupant>(landingPlace, ship);
     ship->landingDelay = (static_cast<float>(ship->number) + randomBetween(0.0f, 0.75f)) * kSecondsPerCraft;
-    thiscall<void, ::game::exe::fn::landingTroopManager::launchTroops>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
+    thiscall<void, ::game::exe::fn::landingTroopManager::launchTroops>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
     if (isGuestNow()) return;
     const MoveTarget target{0, 1, {}, {}, landingPlace->place(), 0.0f};
     thiscall<void, ::game::exe::fn::unit::orderGiven>(ship, exe::var::ship::moveCommand, &target, 1);
 }
 struct LandingEntry { Ref<u8> unit, unknown04, otherUnit; };
 void leaveLandingPlace(const u8* place) {                                    // its craft is gone: the soldiers of every entry stop
-    auto* const soldiers = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get();
+    auto* const soldiers = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x21D0)->get();
     if (!soldiers) return;
     struct Node { Ref<Node> next, previous; Ref<LandingEntry> entry; };
     const Node* const end = reinterpret_cast<const Ref<Node>*>(place + 0x200)->get();
@@ -92,7 +93,7 @@ void finishLanding(LandingShip* ship) {                                      // 
         thiscall<void, ::game::exe::fn::lua::setBool>(thiscall<const void*, ::game::exe::fn::scriptArgs::thisTableOf>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
     }
     ship->isFinished = 1;
-    if (events()) thiscall<void, ::game::exe::fn::missionEvents::reportShipLanded>(events(), ship);
+    if (owners::missionEvents<Ref<void>>().get()) thiscall<void, ::game::exe::fn::missionEvents::reportShipLanded>(owners::missionEvents<Ref<void>>().get(), ship);
 }
 
 x32::Rep rows[] = {

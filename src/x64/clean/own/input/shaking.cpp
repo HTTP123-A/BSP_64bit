@@ -1,5 +1,6 @@
 // shaking.cpp - shaking of the game pads. A pad keeps its requests in a tree by key; every tick each request runs, the finished ones are
 // deleted, and each motor gets the strongest strength asked of it. Requests are objects of the game (fading, alternating, ...).
+#include "../shared/owners.h"
 #include "input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cmath>
@@ -13,12 +14,12 @@ struct ByKey {
 using ShakeNode = Tree<ShakeEntry>::Node;
 ShakeRequest* requestOf(const ShakeNode* n) { return n->value.request.get(); }
 bool shakesPads() { return global<u8>(exe::var::input::shakesPads) != 0; }
-s32 activePads() { const ClassDevices& pads = devices()->classes[kPad]; return pads.active.first ? static_cast<s32>(pads.active.last.address - pads.active.first.address) >> 2 : 0; }
+s32 activePads() { const ClassDevices& pads = owners::inputDevices<Ref<InputDevices>>().get()->classes[kPad]; return pads.active.first ? static_cast<s32>(pads.active.last.address - pads.active.first.address) >> 2 : 0; }
 template <class F> void eachActivePad(F f) {                              // as many as at the start; the list is read again for every pad
     const s32 count = activePads();
     for (s32 i = 0; i < count; ++i) {
         if (i >= activePads()) continue;
-        if (Pad* pad = reinterpret_cast<Pad*>(devices()->classes[kPad].active.first.get()[i].get())) if (f(pad)) return;
+        if (Pad* pad = reinterpret_cast<Pad*>(owners::inputDevices<Ref<InputDevices>>().get()->classes[kPad].active.first.get()[i].get())) if (f(pad)) return;
     }
 }
 }  // namespace

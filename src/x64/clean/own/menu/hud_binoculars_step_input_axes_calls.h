@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hud_binoculars_step_input_axes_types.h"
 
 namespace game::menu_hud_binoculars_step_input_axes {
-inline Ref<Object_4>& g_E198C4 = global<Ref<Object_4>>(game::exe::var::view);
+inline Ref<Object_4>& g_E198C4 = owners::view<Ref<Object_4>>();
 inline float& g_1252000 = global<float>(game::exe::var::ultra::ultra_1252000);
 inline double& g_1252008 = global<double>(game::exe::var::ultra::ultra_1252008);
 namespace exe {

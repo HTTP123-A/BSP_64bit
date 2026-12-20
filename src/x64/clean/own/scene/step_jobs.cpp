@@ -1,6 +1,7 @@
 // step_jobs.cpp - the three job waves of the fixed step (875BB0 hands them to the FrameJobPool workers, 1/20 s each).
 // Wave 1 moves a thing and makes its world matrix and its inverse fresh; wave 2 runs a list of things that tick (hot_tick.cpp);
 // wave 3 lets a thing step and makes its world matrix fresh. Each job gets the thing as its one stdcall argument.
+#include "../shared/owners.h"
 #include "game_calls.h"
 #include "../shared/vectors.h"
 #include "../shared/library_objects.h"
@@ -107,7 +108,7 @@ void runFixedSteps(float seconds) {
     float& time = global<float>(var::gameTime);
     float& left = global<float>(var::stepSeconds);
     float& clock = global<float>(var::clockA8);
-    const Game* game = global<Ref<Game>>(var::theGame).get();
+    const Game* game = owners::game<Ref<Game>>().get();
     if (!game || !worldRuns(game)) { left = 0.0f; time = 0.0f; clock = 0.0f; return; }
     constexpr double kStepDouble = 0.05;                                  // D7A270
     time -= left;
@@ -125,24 +126,24 @@ void runFixedSteps(float seconds) {
             runWave(fn::script::BSP_StepJobWave1_GetDescriptor, [](const Thing* t) { return !isAsleep(t) && takesPart(t); });
             runWave(fn::script::BSP_StepJobWave2_GetDescriptor, [](const Thing* t) { return takesPart(t) && !isAsleep(t); });
             runWave(fn::script::BSP_StepJobWave3_GetDescriptor, [](const Thing* t) { return !isAsleep(t) && takesPart(t); });
-            Game* now = global<Ref<Game>>(var::theGame).get();               // read again: the step may change it
+            Game* now = owners::game<Ref<Game>>().get();               // read again: the step may change it
             call(fn::other::DYN_PhysicsWorld_Simulate, now->physics, {kStep});
-            call(fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep, global<Ref<Game>>(var::theGame).get()->dynamics, {kStep});
+            call(fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep, owners::game<Ref<Game>>().get()->dynamics, {kStep});
             call(fn::other::BSP_SpatialIndex_RefreshMovedNodes, call(fn::hit::space, 0, {kStep}));
             call(fn::other::BSP_FixedStepCallbackList_Run, 0);
             call(fn::other::BSP_DeferredEntityEventQueue_Drain, 0);
-            call(fn::script::BSP_MissionLuaHost_DrainQueuedCalls, global<Ref<Game>>(var::theGame).get()->missionScript);
+            call(fn::script::BSP_MissionLuaHost_DrainQueuedCalls, owners::game<Ref<Game>>().get()->missionScript);
             call(fn::other::BSP_EntityThinkList_RunDue, 0, {kStep});
-            if (Game* g = global<Ref<Game>>(var::theGame).get(); g && g->network.get()->isOn) {   // a network session
+            if (Game* g = owners::game<Ref<Game>>().get(); g && g->network.get()->isOn) {   // a network session
                 call(fn::network::BSP_Session_PumpStep, g->session, {kStep});
                 call(fn::other::BSP_Replication_ApplyPendingEntityCreates, 0);
                 call(fn::other::BSP_TickRegistry_FlushPendingGroups, 0);
                 call(fn::sEntity::initAll, 0);                                // cl = 0
-                call(fn::network::BSP_Session_FlushOutboundStep, global<Ref<Game>>(var::theGame).get()->session, {kStep, 1});
+                call(fn::network::BSP_Session_FlushOutboundStep, owners::game<Ref<Game>>().get()->session, {kStep, 1});
             }
             call(fn::other::BSP_DeferredEntityEventQueue_Drain, 0);
             call(fn::other::BSP_EntityEventQueues_FlushPending, 0);
-            call(fn::other::BSP_World_ReleaseExpiredObjects, global<Ref<Game>>(var::theGame).get()->network);
+            call(fn::other::BSP_World_ReleaseExpiredObjects, owners::game<Ref<Game>>().get()->network);
             global<float>(var::data::data_F876B4) = 0.0f;
             left = static_cast<float>(left - kStepDouble);
         } while (left >= kStepDouble);
@@ -156,22 +157,22 @@ void runFixedSteps(float seconds) {
         global<float>(var::data::data_F876B4) = left;
     }
     if (const u32 hook = global<u32>(var::data::data_F8AB04)) {
-        const View* view = global<Ref<View>>(var::view).get();
+        const View* view = owners::view<Ref<View>>().get();
         if (view && view->part && view->part.get()->isShown) call(fn::other::BSP_FixedStep_TailHookStub, hook);
     }
 }
 
 // 8755A0 / 875750 / 8754D0 / 875670: what 875BB0 hands the FrameJobPool for each wave (and for the interpolation after the steps): objects of
 // nothing but two tables, made when first asked for (library::getStateless, the body the K3 direct calls of library_objects.cpp already use)
-namespace data = exe::var::data;
+
 namespace rdata = exe::var::rdata;
 using library::getStateless;
 x32::Rep rows[] = {
     {0x875BB0, "step_jobs", "runFixedSteps", GAME_STDCALL(runFixedSteps)},
-    {0x8755A0, "step_jobs", "moveWaveJob", GAME_STDCALL((getStateless<data::data_F878D4, 8, rdata::rdata_D0DEB4, rdata::rdata_D0DEB0>))},
-    {0x875750, "step_jobs", "tickWaveJob", GAME_STDCALL((getStateless<data::data_F878DC, 8, rdata::rdata_D0DEC4, rdata::rdata_D0DEC0>))},
-    {0x8754D0, "step_jobs", "stepWaveJob", GAME_STDCALL((getStateless<data::data_F878D0, 8, rdata::rdata_D0DEAC, rdata::rdata_D0DEA8>))},
-    {0x875670, "step_jobs", "interpolationJob", GAME_STDCALL((getStateless<data::data_F878D8, 0xC, rdata::rdata_D0DEBC, rdata::rdata_D0DEB8>))},
+    {0x8755A0, "step_jobs", "moveWaveJob", GAME_STDCALL((getStateless<owners::waveOneJobPlace(), 8, rdata::rdata_D0DEB4, rdata::rdata_D0DEB0>))},
+    {0x875750, "step_jobs", "tickWaveJob", GAME_STDCALL((getStateless<owners::waveTwoJobPlace(), 8, rdata::rdata_D0DEC4, rdata::rdata_D0DEC0>))},
+    {0x8754D0, "step_jobs", "stepWaveJob", GAME_STDCALL((getStateless<owners::waveThreeJobPlace(), 8, rdata::rdata_D0DEAC, rdata::rdata_D0DEA8>))},
+    {0x875670, "step_jobs", "interpolationJob", GAME_STDCALL((getStateless<owners::interpolationJobPlace(), 0xC, rdata::rdata_D0DEBC, rdata::rdata_D0DEB8>))},
     {0x8750A0, "step_jobs", "moveWave", GAME_STDCALL(moveWave)},
     {0x875B90, "step_jobs", "tickWave", GAME_STDCALL(tickWave)},
     {0x874FE0, "step_jobs", "stepWave", GAME_STDCALL(stepWave)},

@@ -1,5 +1,6 @@
 // scoring.h - the scores of the mission that runs, one record for each player, and the rules that fill them.
 #pragma once
+#include "../shared/owners.h"
 #include "score_record.h"
 
 namespace mission {
@@ -92,5 +93,5 @@ struct Scoring {
 };
 AT(Scoring, records, 4); AT(Scoring, suicidePoints, 0x1428); AT(Scoring, longUnitTime, 0x1470); AT(Scoring, finalScoringFunction, 0x147C); AT(Scoring, ignoresOwnLosses, 0x1484);
 AT(Scoring, countedUnits, 0x1488); AT(Scoring, playTimeRuns, 0x14A4);
-inline Scoring& scoring() { return *theGame().scoring.get(); }
+inline Scoring& scoring() { return *(*owners::game<Ref<Game>>().get()).scoring.get(); }
 }  // namespace mission

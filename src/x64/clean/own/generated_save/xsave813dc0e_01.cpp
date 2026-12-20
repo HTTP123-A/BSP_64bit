@@ -228,8 +228,11 @@ s32 StringListWarning_SaveArchive(StringListWarning* self, Object_26* object) {
     Object_28 local{};
     for (;;) {
         const s32 value_70 = self->field_70;
-        if (value_70 == 0 || value >= u32(self->field_74 - value_70 >> 3)) return callVirtual<s32>(object, 2);
-        Object_29* object2 = pointer<Object_29>(self->field_70 + s32(value * 8));
+        if (value_70 == 0 || value >= u32(s32(u32(self->field_74) - u32(value_70)) >> 3)) return callVirtual<s32>(object, 2);
+        const u32 first = self->field_70;
+        if (!first || value >= u32(s32(u32(self->field_74) - first) >> 3))
+            call(::game::exe::fn::crt::invalidParameter, 0);
+        Object_29* object2 = pointer<Object_29>(u32(self->field_70) + value * 8);
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
         if (value_4 == 0) value_4 = game::exe::var::data::data_F8A0C8;

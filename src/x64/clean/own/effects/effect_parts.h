@@ -65,5 +65,5 @@ struct Target { u8 unknown00[0xC8]; u8 poseIsFresh, unknownC9[0x33]; Vec3 place;
 struct Ocean { u8 unknown00[0xA8]; Ref<void> waves; };
 struct World { u8 unknown0000[0x19EC]; Ref<void> root; Ref<Ocean> ocean; u8 unknown19F4[8]; Ref<SceneNode> camera; u8 unknown1A00[0x4D4]; Ref<Target> player; };
 FIELD_AT(World, ocean, 0x19F0); FIELD_AT(World, camera, 0x19FC); FIELD_AT(World, player, 0x1ED4); FIELD_AT(Target, place, 0xFC);
-inline World* world() { return global<Ref<World>>(exe::var::theGame).get(); }
+
 }  // namespace effects

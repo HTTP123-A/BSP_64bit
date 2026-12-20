@@ -1,5 +1,6 @@
 // ship_navigation.h - what the computer's captain steers with: the goal, the planned way, the neighbours and the throttle. "?" = guessed from use.
 #pragma once
+#include "../shared/owners.h"
 #include "../exe/addresses.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "director.h"
@@ -228,5 +229,5 @@ float distanceToGoal(const void* task);
 inline Point directionTo(float heading) { return {std::sin(heading), std::cos(heading)}; }
 inline void setDepthLevel(Submarine* submarine, s32 level) { callVia<u32>(k3_008528B0, ::game::exe::fn::shipAi::setDepthLevel, submarine, {level}); }
 inline float speedAhead(const Ship* ship) { return callFloat(::game::exe::fn::body::axisSpeed, ship->controller); }                            // metres per second, below 0 = astern
-inline void playWarning(u32 function, const Ship* ship) { call(function, global<Ref<void>>(::game::exe::var::missionEvents), {ship}); }
+inline void playWarning(u32 function, const Ship* ship) { call(function, owners::missionEvents<Ref<void>>(), {ship}); }
 }  // namespace game::ai

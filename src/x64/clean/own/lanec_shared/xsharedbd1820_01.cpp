@@ -1,5 +1,6 @@
 // xsharedbd1820_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xsharedbd1820_calls.h"
 
 namespace game::xsharedbd1820 {
@@ -37,6 +38,7 @@ String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
     String& string4 = string4_.part;
     for (;;) {
         at<s32>(&string4, 12) = self->field_18.address;
+        checked::checkIteratorOwner(addressOf(child_02), addressOf(&self->field_14));
         if (addressOf(child_0) == u32(at<s32>(&string4, 12))) break;
         string2.length = 0;
         string2.characters.address = 0;
@@ -54,6 +56,7 @@ String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
             auto* singleton = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
         }
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         const s32 value_C = child_0->field_C;
         if (value_C != 0) {
             const s32 length4 = string->length;
@@ -76,6 +79,7 @@ String* AssertionRecord_FormatContext(AssertionRecord* self, String* string) {
             auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, length5 + 1, 1);
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
         const s32 value_14 = child_0->field_14;
         if (value_14 != 0) {
             const s32 length7 = string->length;

@@ -1,5 +1,6 @@
 // xrenderb0f1c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb0f1c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -416,9 +417,13 @@ void SceneRenderer_DrawExcludedMotionBlurNode(SceneRenderer* self, RenderCommand
 Object_52* SceneRenderer_FindStatsFilterName(SceneRenderer* self, Object_52* object, Object_53* object2) {
     auto* child_4 = self->field_69C.field_4.get();
     auto* object3 = &self->field_69C;
+    checked::checkIteratorRange(addressOf(child_4), object3->field_8.address);
     for (;;) {
         auto* child_8 = object3->field_8.get();
+        checked::checkIteratorRange(object3->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object3) == addressOf(object3));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < object3->field_8.address);
         const s32 value_0 = object2->field_0;
         const s32 value_02 = child_4->field_0;
         if (value_0 == value_02) {
@@ -438,10 +443,13 @@ Object_52* SceneRenderer_FindStatsFilterName(SceneRenderer* self, Object_52* obj
                 return object;
             }
         }
+        checked::checkIterator(addressOf(child_4) < object3->field_8.address);
         child_4 = advance(child_4, 8);
     }
     auto* child_82 = object3->field_8.get();
+    const u32 first = object3->field_4.address;
     object->field_0.address = 0;
+    checked::checkIteratorRange(first, addressOf(child_82));
     object->field_0.address = addressOf(object3);
     object->field_4.address = addressOf(child_82);
     return object;

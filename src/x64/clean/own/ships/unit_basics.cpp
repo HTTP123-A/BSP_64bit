@@ -1,4 +1,5 @@
 // unit_basics.cpp - what every unit has: its place in the world, its heading, and who may steer it.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -40,7 +41,7 @@ void setMatrixOf(Ship* unit, const Matrix* matrix) {
 // ---- roles: places on a unit that a player can take. Who: 0 .. 7 = this player, 8 = nobody, 9 = everybody of the side
 constexpr s32 kNobody = 8, kEverybody = 9;
 bool isLocalPlayersRole(const Unit* unit, s32 role) {
-    const s32 local = theGame()->localPlayer;
+    const s32 local = owners::game<Ref<Game>>().get()->localPlayer;
     return local >= 0 && local < kPlayers && unit->roleOwner[role] == local;
 }
 bool hasRoleFor(const Unit* unit, s32 player) {
@@ -61,19 +62,19 @@ void openRoles(Unit* unit, u32 roles, s32 who) {                             // 
         unit->roleAvailable[i] = who;
         if (unit->is(Kind::Networked) && unit->roleOwner[i] != kNobody && unit->roleAvailable[i] == kNobody) send(unit, RoleNote(1 << i, unit->roleOwner[i], 0), kUsual);     // 927D66: the kind is asked first; he must leave
     }
-    if (who >= 0 && who < kPlayers) setSideAndNation(unit, theGame()->players[who]->side, unit->nation);
+    if (who >= 0 && who < kPlayers) setSideAndNation(unit, owners::game<Ref<Game>>().get()->players[who]->side, unit->nation);
     rolesChanged(unit);
 }
 void openRolesAndShow(Unit* unit, u32 roles, s32 who) {
     thiscall<void, ::game::exe::fn::ship::openRolesAndShow>(unit, roles, who);
     constexpr Kind kFort{27};
     if (!unit->is(Kind::WithHealth) || unit->is(Kind::CommandBuilding) || unit->is(kFort)) return;
-    const s32 first = unit->roleAvailable[0], local = theGame()->localPlayer;
-    if (first == kEverybody || first == local || local < 0 || local >= kPlayers || !events()) return;
-    if (unit->side == theGame()->players[local]->side) toBeShown(unit) = 1;
+    const s32 first = unit->roleAvailable[0], local = owners::game<Ref<Game>>().get()->localPlayer;
+    if (first == kEverybody || first == local || local < 0 || local >= kPlayers || !owners::missionEvents<Ref<void>>().get()) return;
+    if (unit->side == owners::game<Ref<Game>>().get()->players[local]->side) toBeShown(unit) = 1;
 }
 void askForRole(const Unit* unit, s32 role, s32 player) {
-    const Game* const game = theGame();
+    const Game* const game = owners::game<Ref<Game>>().get();
     const auto* const bytes = reinterpret_cast<const u8*>(game);
     constexpr s32 kRunning = 13;                                             // ? state of the mission
     const s32 state = *reinterpret_cast<const s32*>(bytes + 0x5D4);

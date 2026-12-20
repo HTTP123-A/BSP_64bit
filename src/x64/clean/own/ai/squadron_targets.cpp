@@ -57,8 +57,11 @@ bool isNearGuardPlace(const Filter* filter, const Unit* target) {
     const GuardPlace guard = guardPlaceOf(filter->owner.get());
     if (!guard.isSet) return true;
     const Vec3& place = positionOf(target);
-    const float x = place.x - guard.place.x, z = place.z - guard.place.z, radius = call<const Tuning*>(::game::exe::fn::settings::tuning, 0)->guardRadius;
-    return x * x + z * z < radius * radius;
+    const float x = place.x - guard.place.x, z = place.z - guard.place.z;
+    const auto tuning = [] { return call<const Tuning*>(::game::exe::fn::settings::tuning, 0); };
+    const Tuning* first = tuning();
+    const Tuning* second = tuning();
+    return x * x + z * z < second->guardRadius * first->guardRadius;
 }
 bool hasLevelBombers(const Squadron* squadron) { return isKind(reinterpret_cast<const VehicleClass*>(squadron->type.get()), kAnyLevelBomber); }
 GuardFilter* constructGuardFilter(GuardFilter* filter, SquadronTargets* owner) {
@@ -69,7 +72,7 @@ GuardFilter* constructGuardFilter(GuardFilter* filter, SquadronTargets* owner) {
 }
 
 // ---- the choice
-bool isAllowed(const Picker* picker, const Unit* target) {
+u8 isAllowed(const Picker* picker, const Unit* target) {
     if (isKind(target, kPlane)) return false;                                // the squadron counts, not its planes
     if (isKind(target, kShip) && isOutsideMap(positionOf(target)) && call<bool>(::game::exe::fn::border::leavesOnItsOwn, target, {0})) return false;
     if (isKind(target, kSquadron) && callVia<bool>(k3_007EE8B0, ::game::exe::fn::planeSquadron::outsideMapAndDetached, target)) return false;
@@ -78,7 +81,7 @@ bool isAllowed(const Picker* picker, const Unit* target) {
         const Unit* base = baseOf(target);
         if (base && (isKind(base, kAirfield) || isKind(base, kCoastGun))) return false;
     }
-    return !picker->filter || callVirtual<bool>(picker->filter.get(), 3, {target});
+    return picker->filter ? callVirtual<u8>(picker->filter.get(), 3, {target}) : 1;
 }
 void chooseTarget(Picker* picker, float) {
     constexpr float kMustBeBetter = 0.05f;

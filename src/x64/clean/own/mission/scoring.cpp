@@ -1,11 +1,12 @@
 // scoring.cpp - the scores while the mission runs: what Lua scripts and units report for each player.
+#include "../shared/owners.h"
 #include "scoring.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
 enum { kOnlineDifficulty = 2 };
-s32 difficultyNow() { return theGame().sessionMode == kAlone ? theGame().difficulty : kOnlineDifficulty; }
+s32 difficultyNow() { return (*owners::game<Ref<Game>>().get()).sessionMode == kAlone ? (*owners::game<Ref<Game>>().get()).difficulty : kOnlineDifficulty; }
 // globals.lua gives each difficulty a factor for the points
 float scoreFactor() {
     constexpr int kFactors = 44;
@@ -13,7 +14,7 @@ float scoreFactor() {
     const s32 difficulty = difficultyNow();
     return difficulty >= 0 && difficulty < factors.size() ? factors[difficulty] : 1.0f;
 }
-void showScoresAgain() { hud().scores->isFresh = 0; }
+void showScoresAgain() { (*owners::view<Ref<Hud>>().get()).scores->isFresh = 0; }
 float now() { return game::global<float>(exe::var::gameTime); }
 bool isPlayer(u32 player) { return player < kPlayerCount; }
 }  // namespace
@@ -22,7 +23,7 @@ void Scoring::setCompleted(u32 player, bool completed) {
     ScoreRecord& record = records[player];
     if (!record.isCompleted() && completed) record.completionTime = now();
     record.completed = completed;
-    for (UnitLink* link = theGame().world->units.get(); link; link = link->next.get())
+    for (UnitLink* link = (*owners::game<Ref<Game>>().get()).world->units.get(); link; link = link->next.get())
         if (link->unit && isPlayer(link->unit->player)) call(exe::fn::mission::notifyUnit, link->unit.get());
 }
 
@@ -56,14 +57,14 @@ void Scoring::countOwnerEvent(Unit* unit) {
 // a unit that its player threw at the enemy; each one counts once
 void Scoring::countSuicide(Unit* unit, u32) {
     constexpr s32 kNotCounted = 12;
-    if (theGame().sessionMode == kClient || unit->category() == kNotCounted || !isPlayer(unit->lastPlayer)) return;
+    if ((*owners::game<Ref<Game>>().get()).sessionMode == kClient || unit->category() == kNotCounted || !isPlayer(unit->lastPlayer)) return;
     ScoreRecord& record = records[unit->lastPlayer];
     if (std::find(record.units12C.begin(), record.units12C.end(), unit->number) != record.units12C.end()) return;
     record.units12C.append(unit->number);
     ++valueOf(record.suicides, unit->category());
 }
 void Scoring::addUsage(u32 player, Unit* unit, float seconds) {
-    if (theGame().sessionMode != kClient) valueOf(records[player].unitUsage, unit->category()) += seconds;
+    if ((*owners::game<Ref<Game>>().get()).sessionMode != kClient) valueOf(records[player].unitUsage, unit->category()) += seconds;
 }
 void Scoring::recordDropInterval(u32 player, Unit* unit, float seconds) {
     struct Order { bool operator()(const UnitTime& a, const UnitTime& b) const { return a.unit < b.unit; } };
@@ -89,7 +90,7 @@ void Scoring::startMission() {
         unknown14B0[i] = 0;
     }
     call(exe::fn::mission::resetOnlineStatistics, game::global<Ref<void>>(exe::var::networkSession).get());
-    localPlayer = theGame().sessionMode == kAlone ? 0 : theGame().localPlayer;
+    localPlayer = (*owners::game<Ref<Game>>().get()).sessionMode == kAlone ? 0 : (*owners::game<Ref<Game>>().get()).localPlayer;
     unknown1494 = interval14AC;
     unknown149C = interval14A8;
     playTimeRuns = unknown14A5 = 0;

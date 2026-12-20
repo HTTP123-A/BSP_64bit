@@ -1,5 +1,6 @@
 // xshared84e640_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared84e640_calls.h"
 
 namespace game::xshared84e640 {
@@ -127,14 +128,10 @@ Vector3* TorpedoProjectile_Activate(TorpedoProjectile* self) {
     if (namedPointGroup) {
         free = namedPointGroup->field_48.get();
         if (free) {
-            Object_8* object = pointer<Object_8>((namedPointGroup->field_4C - s32(addressOf(free))) / 12);
+            Object_8* object = pointer<Object_8>(s32(namedPointGroup->field_4C - addressOf(free)) / 12);
             free = object;
             if (s32(addressOf(free)) > 0) {
-                free = namedPointGroup->field_48.get();
-                if (free) {
-                    Object_8* object2 = pointer<Object_8>((namedPointGroup->field_4C - s32(addressOf(free))) / 12);
-                    free = object2;
-                }
+                checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
                 auto* child_48 = namedPointGroup->field_48.get();
                 self->field_33C = child_48->field_0;
                 self->field_340 = child_48->field_4;

@@ -1,4 +1,5 @@
 // settings.cpp - the options of a player as a file. Names, order and defaults are those of the installed game.
+#include "../shared/owners.h"
 #include "profile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
@@ -94,9 +95,9 @@ void Settings::read(const Archive& archive) {
     leaveOutWhatTheCardCannot();
 }
 void Settings::readForProfile(u32 whenDone) {
-    Storage& files = storage();
+    Storage& files = (*owners::storage<Ref<Storage>>().get());
     files.checkAgain();
-    if (files.canWrite && game::global<u32>(exe::var::theGame) && profile().hasSaveName() && files.hasFile(profile().saveName, Storage::kSettings)) {
+    if (files.canWrite && owners::game<u32>() && profile().hasSaveName() && files.hasFile(profile().saveName, Storage::kSettings)) {
         game::global<u32>(exe::var::mission::whenSettingsRead) = whenDone;
         const OwnedString name(profile().saveName.view());                // the request must not change when the profile does
         return files.read(name, Storage::kSettings, exe::fn::mission::settingsRead);

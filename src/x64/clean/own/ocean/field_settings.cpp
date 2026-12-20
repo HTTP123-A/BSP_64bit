@@ -1,4 +1,5 @@
 // field_settings.cpp - what a mission says about its sea: colours, foam, wind, pictures of the small waves, fog under water.
+#include "../shared/owners.h"
 #include "ocean_types.h"
 #include "../exe/addresses.h"
 
@@ -29,7 +30,7 @@ void setSpectrum(WaveField* self, Spectrum* spectrum) {
 }
 
 // ---- pictures
-Texture* load(const String& name) { return renderer()->loadTexture(name); }
+Texture* load(const String& name) { return owners::renderer<Ref<Renderer>>().get()->loadTexture(name); }
 enum WaterSlot { kSkySlot = 2, kSmallWavesSlot = 5 };
 template <WaterSlot SLOT> void setWaterTexture(WaveField* self, const String* name) {
     Texture* texture = load(*name);
@@ -72,13 +73,13 @@ void createPictures(WaveField* self, Format format, const Size* size) {
     clearAll(self->reflection, self->refraction);
     self->depth.set(nullptr);
     const Format depth = format == kColour5 ? kDepth16 : kDepth24;        // both 16 or both 32 bits
-    adopt(self->reflection, renderer()->texture(*size, 1, format, kTarget));
+    adopt(self->reflection, owners::renderer<Ref<Renderer>>().get()->texture(*size, 1, format, kTarget));
     const auto screenNow = [] {                                           // 0xB9DC20 asks the screen once for the width, once for the height
-        const u32 width = renderer()->screen().width;
-        return Size{width, renderer()->screen().height};
+        const u32 width = owners::renderer<Ref<Renderer>>().get()->screen().width;
+        return Size{width, owners::renderer<Ref<Renderer>>().get()->screen().height};
     };
-    adopt(self->refraction, renderer()->texture(screenNow(), 1, kHalf4, kTarget));
-    adopt(self->depth, renderer()->depth(screenNow(), depth));
+    adopt(self->refraction, owners::renderer<Ref<Renderer>>().get()->texture(screenNow(), 1, kHalf4, kTarget));
+    adopt(self->depth, owners::renderer<Ref<Renderer>>().get()->depth(screenNow(), depth));
 }
 
 x32::Rep rows[] = {

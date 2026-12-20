@@ -152,7 +152,6 @@ ROW(0xCD82C0, "forwardWith", (tiny::forwardWith<::game::exe::var::data::data_109
 ROW(0xCD9240, "forward", (tiny::forward<0, ::game::exe::fn::other::Mit_PoolAllocator_532_128_DestroyGlobal_00407D70>))  // DynConvexShapePool: jmp 0x407d70
 ROW(0xCD9260, "forwardWith", (tiny::forwardWith<::game::exe::var::data::data_E175B0, ::game::exe::fn::enumNodePool::destroy14h>))  // PropertyRecordPool: mov ecx, 0xe175b0 ; jmp 0x410a60
 ROW(0xCE0B70, "forwardWith", (tiny::forwardWith<::game::exe::var::data::data_F8C288, ::game::exe::fn::other::BSP_NativeTracelinePool_Destroy>))  // StaticNativeTracelinePool: mov ecx, 0xf8c288 ; jmp 0xaf1c70
-ROW(0xCE0BE0, "forwardWith", (tiny::forwardWith<::game::exe::var::effects::curvePool, ::game::exe::fn::other::BSP_Pool128x16_Destroy>))  // ParticleParameterPool: mov ecx, 0xf8d344 ; jmp 0xb002c0
 ROW(0xCE0D00, "forwardWith", (tiny::forwardWith<::game::exe::var::render::indexBuffers, ::game::exe::fn::other::BSP_PhysicalBufferPool_Destroy>))  // PhysicalIndexBufferPool: mov ecx, 0x108fda8 ; jmp 0xb4a190
 ROW(0xCE0D10, "forwardWith", (tiny::forwardWith<::game::exe::var::render::vertexBuffers, ::game::exe::fn::other::BSP_PhysicalBufferPool_Destroy>))  // PhysicalVertexBufferPool: mov ecx, 0x108fde0 ; jmp 0xb4a190
 ROW(0xCE0D20, "forwardWith", (tiny::forwardWith<::game::exe::var::render::vertexStreams, ::game::exe::fn::render::BSP_LogicalVertexBufferPool_Destroy>))  // LogicalVertexBufferPool: mov ecx, 0x108fe18 ; jmp 0xb4a310

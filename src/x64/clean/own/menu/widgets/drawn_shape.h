@@ -1,5 +1,6 @@
 // drawn_shape.h - what a widget is drawn with: a buffer of corners, a buffer of corner numbers, and the element that says how much of them is used.
 #pragma once
+#include "../../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "widget_parts.h"
 
@@ -74,7 +75,7 @@ inline Material* newMaterial(const char* file) { const OwnedString name(file); r
 // The buffers of a widget are made when it is drawn for the first time. numbers = 0: the corners are used in the order they have
 inline CornerStream* cornersOf(Geometry* g, s32 corners, s32 numbers = 0) {
     if (!call(::game::exe::fn::scene::streamCount, g)) {
-        void* device = object<void>(::game::exe::var::mission::renderer);
+        void* device = owners::renderer<hot::Ref<void>>().get();
         void* format;
         { const OwnedString name("SimpleColor.mvfm"); format = callVirtual<void*>(device, 14, {&name}); }
         void* stream = callVirtual<void*>(device, 23, {corners, 1, format});

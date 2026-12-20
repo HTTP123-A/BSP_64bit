@@ -2,6 +2,8 @@
 # 20.12 B10.99 merge: recorded again for the branches written beside S0, before this check existed: misc1219, mem03, diffs1219, unk01, the iterator stack (exe checks in 429 rows) and guards1220 (lost crash guards). 49 + 13 counts rose.
 # 20.12 ocean raw_mem 20 -> 21, exe_var 53 -> 54: a sea takes F8D398 when it is made (field_life_bridge.cpp takeSettings), because 73D410 runs as translated code.
 # 20.12 B10.100 merge: 34 counts rose, all in machine-made folders (generated_*, lanec_*): the exe's checked-iterator tests came back into 360 rows (iter_baseline 681 -> 321). No readable folder rose.
+# 20.12 B10.101 merge: 31 counts rose, all in machine-made folders (generated_*, lanec_*): the exe's checked-iterator tests came back into 95 more rows (iter_baseline 321 -> 226). No readable folder rose.
+# 20.12 B10.101: lanec_ocean at_off 19, exe_call 30: the same checked-iterator test came back into BB0C90 (54a82ddaa, machine-made; iter_baseline 226 -> 225).
 (root)	addr_math	1
 (root)	address_of	17
 (root)	exe_call	21
@@ -131,10 +133,10 @@ generated_ocean	game_row	84
 generated_ocean	heap_pool	6
 generated_ocean	raw_mem	45
 generated_ocean	ref_field	169
-generated_physics	addr_math	78
-generated_physics	address_of	158
+generated_physics	addr_math	80
+generated_physics	address_of	165
 generated_physics	at_off	193
-generated_physics	exe_call	153
+generated_physics	exe_call	159
 generated_physics	exe_var	180
 generated_physics	game_row	75
 generated_physics	heap_pool	5
@@ -150,21 +152,21 @@ generated_planes	game_row	373
 generated_planes	heap_pool	16
 generated_planes	raw_mem	90
 generated_planes	ref_field	330
-generated_render	addr_math	402
-generated_render	address_of	295
-generated_render	at_off	619
+generated_render	addr_math	408
+generated_render	address_of	324
+generated_render	at_off	621
 generated_render	container	381
 generated_render	exe_call	4398
-generated_render	exe_var	1977
+generated_render	exe_var	1979
 generated_render	game_row	570
 generated_render	heap_pool	76
 generated_render	raw_mem	321
 generated_render	ref_field	527
 generated_save	addr_math	193
-generated_save	address_of	132
-generated_save	at_off	220
+generated_save	address_of	135
+generated_save	at_off	223
 generated_save	container	172
-generated_save	exe_call	1124
+generated_save	exe_call	1134
 generated_save	exe_var	500
 generated_save	game_row	181
 generated_save	heap_pool	15
@@ -200,9 +202,9 @@ generated_ships	game_row	680
 generated_ships	heap_pool	36
 generated_ships	raw_mem	163
 generated_ships	ref_field	735
-generated_sound	addr_math	145
-generated_sound	address_of	115
-generated_sound	at_off	140
+generated_sound	addr_math	154
+generated_sound	address_of	152
+generated_sound	at_off	143
 generated_sound	container	148
 generated_sound	exe_call	1418
 generated_sound	exe_var	657
@@ -238,9 +240,9 @@ lanec_ai	game_row	485
 lanec_ai	heap_pool	23
 lanec_ai	raw_mem	167
 lanec_ai	ref_field	228
-lanec_camera_and_input	addr_math	51
-lanec_camera_and_input	address_of	95
-lanec_camera_and_input	at_off	56
+lanec_camera_and_input	addr_math	58
+lanec_camera_and_input	address_of	99
+lanec_camera_and_input	at_off	67
 lanec_camera_and_input	container	14
 lanec_camera_and_input	exe_call	404
 lanec_camera_and_input	exe_var	81
@@ -250,7 +252,7 @@ lanec_camera_and_input	raw_mem	6
 lanec_camera_and_input	ref_field	83
 lanec_effects	addr_math	28
 lanec_effects	address_of	66
-lanec_effects	at_off	41
+lanec_effects	at_off	42
 lanec_effects	container	1
 lanec_effects	exe_call	245
 lanec_effects	exe_var	75
@@ -268,11 +270,11 @@ lanec_menu	game_row	618
 lanec_menu	heap_pool	24
 lanec_menu	raw_mem	30
 lanec_menu	ref_field	242
-lanec_mission	addr_math	19
-lanec_mission	address_of	44
-lanec_mission	at_off	55
-lanec_mission	container	20
-lanec_mission	exe_call	330
+lanec_mission	addr_math	23
+lanec_mission	address_of	47
+lanec_mission	at_off	61
+lanec_mission	container	21
+lanec_mission	exe_call	337
 lanec_mission	exe_var	151
 lanec_mission	game_row	91
 lanec_mission	heap_pool	6
@@ -290,9 +292,9 @@ lanec_network	raw_mem	24
 lanec_network	ref_field	258
 lanec_ocean	addr_math	3
 lanec_ocean	address_of	4
-lanec_ocean	at_off	18
+lanec_ocean	at_off	19
 lanec_ocean	container	3
-lanec_ocean	exe_call	29
+lanec_ocean	exe_call	30
 lanec_ocean	exe_var	25
 lanec_ocean	game_row	20
 lanec_ocean	raw_mem	3
@@ -317,9 +319,9 @@ lanec_planes	game_row	170
 lanec_planes	heap_pool	1
 lanec_planes	raw_mem	57
 lanec_planes	ref_field	81
-lanec_render	addr_math	61
-lanec_render	address_of	129
-lanec_render	at_off	57
+lanec_render	addr_math	62
+lanec_render	address_of	156
+lanec_render	at_off	78
 lanec_render	container	28
 lanec_render	exe_call	467
 lanec_render	exe_var	131
@@ -355,9 +357,9 @@ lanec_script	game_row	406
 lanec_script	heap_pool	13
 lanec_script	raw_mem	34
 lanec_script	ref_field	351
-lanec_shared	addr_math	238
-lanec_shared	address_of	246
-lanec_shared	at_off	217
+lanec_shared	addr_math	253
+lanec_shared	address_of	257
+lanec_shared	at_off	218
 lanec_shared	container	30
 lanec_shared	exe_call	1248
 lanec_shared	exe_var	1867
@@ -365,9 +367,9 @@ lanec_shared	game_row	710
 lanec_shared	heap_pool	18
 lanec_shared	raw_mem	322
 lanec_shared	ref_field	192
-lanec_ships	addr_math	159
-lanec_ships	address_of	147
-lanec_ships	at_off	139
+lanec_ships	addr_math	198
+lanec_ships	address_of	181
+lanec_ships	at_off	177
 lanec_ships	container	50
 lanec_ships	exe_call	806
 lanec_ships	exe_var	255

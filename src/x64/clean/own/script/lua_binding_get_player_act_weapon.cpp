@@ -1,4 +1,5 @@
 // lua_binding_get_player_act_weapon.cpp - the Lua function that answers the name of the weapon the player has selected.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/strings.h"
 #include "own/shared/exe_frame.h"
@@ -75,7 +76,7 @@ u32 getPlayerActWeapon(u32 luaState) {
     }
     call(exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, stateOwner, {luaState});
     call(exe::fn::script::BSP_LuaObject_OpenCallFrame, stateOwner, {callFrame});
-    const View* view = x32::gp<View>(global<u32>(exe::var::view));
+    const View* view = x32::gp<View>(owners::view<u32>());
     const u32 name = weaponNameOf(view->selection.get()->weaponKind);
     call(exe::fn::script::BSP_LuaObject_PushCString, callFrame, {name});
     const u32 results = call(exe::fn::script::BSP_LuaObject_ResultCount, callFrame);

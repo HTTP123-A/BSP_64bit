@@ -1,6 +1,7 @@
 // shadow_map.cpp - the sun's shadow map: each frame the view and projection matrices of its four cascades are reset and, when the
 // water renderer wants shadows, the four cameras get their viewports, the sun direction is made (not flatter than a lowest
 // angle) and a view looking along it from the camera's place is built; the foliage is drawn into it and the cascades are sent.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/auto/auto_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -88,7 +89,7 @@ void updateViewFromCamera(ShadowMap* self, Transform* transform) {
         identity(w.view);
         call(exe::fn::other::BSP_Matrix_Copy4x4X87, addressOf(self) + kFirstCascade + static_cast<u32>(i / 2) * kCascadeBytes + static_cast<u32>(i % 2) * kMatrixBytes, {w.view});
     }
-    const Renderer* renderer = x32::gp<Renderer>(global<u32>(exe::var::data::waterRenderer));
+    const Renderer* renderer = x32::gp<Renderer>(owners::waterRenderer<u32>());
     if (renderer->shadows == 0 || renderer->shadowsReady == 0) return;
     for (int i = 0; i < kCascades; ++i) call(exe::fn::render::setViewport, self->camera[i], {self->viewport[i]});
 
@@ -121,7 +122,7 @@ void updateViewFromCamera(ShadowMap* self, Transform* transform) {
     w.target.z = w.sun.z + w.place.z;
     callRegisters(exe::fn::cameraInput::lookAt, w.view, &w.target, {&w.place, 0, 1.0f, 0});
     callRegisters(exe::fn::cameraInput::inverseOfPose, w.inverse, w.view);
-    callWith<s32>(exe::fn::render::BSP_FoliageSystem_RenderForCamera_Provisional, {{&Cpu::ecx, global<u32>(exe::var::hotScene::detailOptions)}, {&Cpu::ebx, transform}}, {transform, 1.0f});
+    callWith<s32>(exe::fn::render::BSP_FoliageSystem_RenderForCamera_Provisional, {{&Cpu::ecx, owners::foliage<u32>()}, {&Cpu::ebx, transform}}, {transform, 1.0f});
     call(exe::fn::render::BSP_DirectionalShadowOwner_SubmitCascades, self);
     if (Transform* const last = self->transform.get()) {
         letGo(last, decrement);

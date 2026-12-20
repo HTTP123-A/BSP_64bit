@@ -8,8 +8,9 @@ TESTS = {                                                                   # na
     'mesh_streams': (['own/shared/mesh_streams.cpp'], 'BSP_MAX_VERTEX_STREAMS', [6, 16]),
     'effect_null_kind': ([], 'BSP_NO_SWITCH', [1]),                           # no limit: live_effects.cpp is part of the test (its starters are not exported)
     'effect_list_guards': ([], 'BSP_NO_SWITCH', [1]),                         # the guards that 3ae1f3254 took out (changes/effects_clean.tsv): stopPart, partNamed
-    'curve_guards': (['own/effects/particle_text.cpp'], 'BSP_NO_SWITCH', [1]),   # lines of a particle file that the exe cannot take
+    'curve_guards': (['own/effects/particle_text.cpp', 'own/effects/curve_pool.cpp'], 'BSP_NO_SWITCH', [1]),   # lines of a particle file that the exe cannot take
 }
+HIGH = {'curve_guards'}                                                    # tests that run the effects owner (own/effects/curve_pool.cpp): its memory must lie above 4 GB
 FLAGS = ['/nologo', '/c', '/O2', '/GS-', '/EHs', '/std:c++20', '/bigobj', '/fp:precise', '/w', '/FI' + C + r'\pre_x64.h', '/DBSP_LIFT_PLAIN_COUNTER=1', '/DDCALL_ENABLE=0',
          '/DX64_PORT=1', '/D_CRT_SECURE_NO_WARNINGS', '/I' + C]
 def run(name):
@@ -21,7 +22,8 @@ def run(name):
             r = subprocess.run([toolchain.tool('cl.exe')] + FLAGS + ['/D%s=%d' % (macro, value), '/Fo' + o, s], env=toolchain.env(), capture_output=True)
             if r.returncode: print(r.stdout.decode('mbcs', 'replace')[-2500:]); return 1
         exe = os.path.join(out, name + '_test.exe')
-        r = subprocess.run([toolchain.tool('link.exe'), '/nologo', '/OUT:' + exe, '/BASE:0x02000000', '/FIXED', '/DYNAMICBASE:NO', '/INCREMENTAL:NO', *objects], env=toolchain.env(), capture_output=True)
+        place = ['/DYNAMICBASE', '/HIGHENTROPYVA'] if name in HIGH else ['/BASE:0x02000000', '/FIXED', '/DYNAMICBASE:NO']   # HIGH: the program and its heap lie above 4 GB, as the 64-bit owners of own/shared/handles.h need
+        r = subprocess.run([toolchain.tool('link.exe'), '/nologo', '/OUT:' + exe, *place, '/INCREMENTAL:NO', *objects], env=toolchain.env(), capture_output=True)
         if r.returncode: print(r.stdout.decode('mbcs', 'replace')[-2500:]); return 1
         r = subprocess.run([exe], capture_output=True, text=True); print((r.stdout.strip().splitlines() or ['%s: crashed, exit code %08X' % (name, r.returncode & 0xFFFFFFFF)])[-1]); failed += r.returncode != 0
         if r.returncode: print(r.stdout[-2000:])

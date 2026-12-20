@@ -3,7 +3,7 @@
 #include "physics_types.h"
 
 namespace game::physics {
-Engine& engine();
+
 
 // broad_phase.cpp
 Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, u8 isFixed);

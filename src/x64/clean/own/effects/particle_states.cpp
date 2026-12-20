@@ -1,4 +1,5 @@
 // particle_states.cpp - the life of one particle, by its kind: its chance values at birth, the way it flies, how large it is, its end.
+#include "../shared/owners.h"
 #include "particle_model.h"
 
 namespace effects {
@@ -167,7 +168,7 @@ u32 moveTracer(TracerKind* kind, Particle* p, float share, u32, const Matrix* sp
     constexpr int kNow = 7;
     if (!p->trace) return 1;
     fly(*kind, *p, share, space->up.v);
-    const int64_t* now = callVirtual<const int64_t*>(global<Ref<void>>(exe::var::timer).get(), kNow);                                  // ticks, ticks in a second
+    const int64_t* now = callVirtual<const int64_t*>(owners::timer<Ref<void>>().get(), kNow);                                  // ticks, ticks in a second
     call(exe::fn::effects::setTracePoint, p->trace, {p, static_cast<float>(static_cast<double>(now[0]) / static_cast<double>(now[1]))});
     return 1;
 }
@@ -192,16 +193,16 @@ TracerResources* constructResources(TracerResources* r) {
     constexpr int kLoadMaterial = 14, kDrawingOf = 16;
     r->table = exe::vtable::TracerResources;
     const OwnedString name("pf43uf43ccuf44uf41.mvfm");                    // the layout of a corner: place and normal, two pairs of numbers, colour ...
-    setRef(r->material, callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), kLoadMaterial, {&name}));
+    setRef(r->material, callVirtual<CountedObject*>(owners::renderer<Ref<void>>().get(), kLoadMaterial, {&name}));
     u32 wanted[5] = {r->material.address, 0, 0, 0, 1};
-    setRef(r->drawing, callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), kDrawingOf, {wanted}));
+    setRef(r->drawing, callVirtual<CountedObject*>(owners::renderer<Ref<void>>().get(), kDrawingOf, {wanted}));
     setRef(r->glow, findPicture("tr_glow_add.dds"));
     setRef(r->bullet, findPicture("tr_bullet.dds"));
     setRef(r->trail, findPicture("cloud_snake.dds"));
     return r;
 }
 void destroyResourcesBase(TracerResources* r) {
-    global<u32>(exe::var::effects::tracerResources) = 0;
+    owners::tracerResourcesPlace<u32>() = 0;
     r->table = exe::vtable::NoTable;
 }
 void destroyResources(TracerResources* r) {

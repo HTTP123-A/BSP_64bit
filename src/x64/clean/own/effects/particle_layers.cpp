@@ -1,4 +1,5 @@
 // particle_layers.cpp - the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end.
+#include "../shared/owners.h"
 #include "particle_model.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/limits.h"
@@ -117,7 +118,7 @@ void ParticleModel::destroy() {
     static_cast<Counted<CountedObject>&>(distortingMesh).set(nullptr);
     static_cast<Counted<CountedObject>&>(spriteMesh).set(nullptr);
     --global<s32>(exe::var::effects::modelCount);
-    call(exe::fn::effects::forgetModel, global<u32>(exe::var::effects::particleWorld), {this});
+    call(exe::fn::effects::forgetModel, owners::particleWorld<u32>(), {this});
     release(layers.items.get());
     layers = {};
     call(exe::fn::effects::endModel, this);
@@ -169,7 +170,7 @@ void drawLayers(ParticleModel* model, const Matrix* view, float scale) {
 }
 }  // namespace
 void ParticleModel::buildFrame(SceneNode* camera) {
-    auto& world = *global<Ref<ParticleWorld>>(exe::var::effects::particleWorld).get();
+    auto& world = *owners::particleWorld<Ref<ParticleWorld>>().get();
     opacity = callFloat(exe::fn::effects::modelFade, this, {camera}) * intensity;
     sprites = std::min(sprites, kMostSprites);
     distorting = std::min(distorting, kMostSprites);
@@ -179,7 +180,7 @@ void ParticleModel::buildFrame(SceneNode* camera) {
         if (sprites) setRef(nextSprite, static_cast<SpriteCorner*>(openBuffer(spriteMesh.get(), sprites)));
         if (distorting) {
             setRef(nextDistorting, static_cast<SpriteCorner*>(openBuffer(distortingMesh.get(), distorting)));
-            call(exe::fn::effects::showDistortion, global<u32>(exe::var::ship::updateSubmarine), {this, distortingMesh});
+            call(exe::fn::effects::showDistortion, owners::renderService<u32>(), {this, distortingMesh});
         }
     }
     nextFloating.address = floating ? world.nextFloating.address : 0;
@@ -205,7 +206,7 @@ void ParticleModel::buildFrame(SceneNode* camera) {
 }
 
 namespace {
-void buildFrameForView(ParticleModel* model) { model->buildFrame(global<Ref<ParticleWorld>>(exe::var::effects::particleWorld)->camera.get()); }
+void buildFrameForView(ParticleModel* model) { model->buildFrame(owners::particleWorld<Ref<ParticleWorld>>()->camera.get()); }
 struct ShaderSet { u32 table; Ref<CountedObject> parts[11]; };
 CountedObject* materialFor(const ShaderSet* set, bool isSoft, bool isLit) { return set->parts[1 + 2 * isSoft + isLit].get(); }
 void destroyShaders(ShaderSet* set) {

@@ -1,5 +1,6 @@
 // field_life.cpp - OceanLife: making and ending the sea (its grid of points, its shadow camera and pictures), and the copy of the heights in the graphics card.
 // Native 64-bit code (ocean_life.h): no address of the exe, no call by address, no pointer field of 32 bits; tools/checks/native64_done.tsv keeps it so.
+#include "../shared/owners.h"
 #include "ocean_life.h"
 
 namespace game::ocean {
@@ -50,12 +51,12 @@ void OceanLife::buildGrid() {
     const Size size = shell->gridSize;
     const u32 count = size.width * size.height;
 
-    VertexLayout* format = renderer()->vertexFormat("projocean.mvfm");
-    gridPoints = renderer()->vertexStream(count, 1, format);
+    VertexLayout* format = owners::renderer<Ref<Renderer>>().get()->vertexFormat("projocean.mvfm");
+    gridPoints = owners::renderer<Ref<Renderer>>().get()->vertexStream(count, 1, format);
     letGo(format);
     writePoints(static_cast<Vec2*>(gridPoints->lock(count, 0, 0)), size);   // straight into the buffer: for odd sizes the exe writes past it, too
     gridPoints->unlock();
-    IndexStream* strip = renderer()->indexStream(2 * count, 1, kIndex16);
+    IndexStream* strip = owners::renderer<Ref<Renderer>>().get()->indexStream(2 * count, 1, kIndex16);
     const u32 length = writeStrip(strip->lock(), size);
     strip->unlock();
     bridge::setNumbers(geometry, strip);
@@ -104,7 +105,7 @@ void OceanLife::uploadHeights() {
 // ---- life
 void OceanLife::makeShadowCamera() {
     constexpr u32 kAll = 7;
-    shadow = renderer()->texture({1024, 1024}, 1, kColour8, kTarget);
+    shadow = owners::renderer<Ref<Renderer>>().get()->texture({1024, 1024}, 1, kColour8, kTarget);
     shadowCamera = newCamera("OceanShadowRenderCamera");
     bridge::clearFlags(shadowCamera, kAll);
     bridge::clearColour(shadowCamera, 0);
@@ -113,7 +114,7 @@ void OceanLife::makeShadowCamera() {
     const Size size{shadow->width(), shadow->height()};
     bridge::viewportSize(viewport, size);
     letGo(viewport);
-    Surface* depth = renderer()->depth(size, kDepth24);
+    Surface* depth = owners::renderer<Ref<Renderer>>().get()->depth(size, kDepth24);
     shadowTargets = newTargets();
     targetsFor(shadowTargets, shadow, depth);
     letGo(depth);

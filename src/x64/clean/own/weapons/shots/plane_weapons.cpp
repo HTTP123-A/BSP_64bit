@@ -1,4 +1,5 @@
 // plane_weapons.cpp - what planes carry, when they may drop it, and where it would fall.
+#include "../../shared/owners.h"
 #include "shots_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -117,7 +118,7 @@ Vec3* bombImpact(Plane* plane, Vec3* out) {
     for (int i = 0; i < kTries; ++i) {
         const float seconds = secondsToFall(plane, from.y - ground) + kOneStep;
         *out = {from.x + velocity.x * seconds, ground, from.z + velocity.z * seconds};
-        const float found = std::min(std::max(callFloat(exe::fn::plane::groundHeight, global<u32>(exe::var::theGame), {out->x, out->z}), 0.0f), highest);
+        const float found = std::min(std::max(callFloat(exe::fn::plane::groundHeight, owners::game<u32>(), {out->x, out->z}), 0.0f), highest);
         if (std::fabs(found - ground) < kGoodEnough) break;
         ground = found;
     }

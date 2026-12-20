@@ -1,4 +1,5 @@
 // captain_moves.cpp - what the computer's captain does in the states that are not an attack: cruise, stop, follow, go to a place or along a path.
+#include "../shared/owners.h"
 #include "ship_navigation.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -156,7 +157,7 @@ void finishOrder(ShipTask* task, u32 order) {
     const ShipBrain* brain = task->brain.get();
     const OwnedString result("finished");                                    // for the mission script
     const Target nothing{0, 0, 0, {}, nowhere(), 0.0f};
-    callVia<u32>(k3_00984300, ::game::exe::fn::missionScript::reportOrder, global<Ref<void>>(::game::exe::var::missionEvents), {brain->ship, &nothing, order, &result});
+    callVia<u32>(k3_00984300, ::game::exe::fn::missionScript::reportOrder, owners::missionEvents<Ref<void>>(), {brain->ship, &nothing, order, &result});
     endOrder(brain->director.get(), order);
     holdHeadingAndStop(task);
 }

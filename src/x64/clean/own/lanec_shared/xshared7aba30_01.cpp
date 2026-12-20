@@ -1,5 +1,6 @@
 // xshared7aba30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared7aba30_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -33,9 +34,8 @@ s32 path_source_zero() {
 
 // 7AD070
 s32 function_7AD070(Object_3* self, u32 index) {
-    auto* child_8 = self->field_8.get();
-    if (child_8 && index < u32(self->field_C - s32(addressOf(child_8)) >> 2)) return child_8[s32(index)];
-    return self->field_8.get()[s32(index)];
+    checked::checkIndex<4>(advance(self, 4), index);
+    return *advance(self->field_8, s32(index * 4));
 }
 
 // 7AD940
@@ -71,15 +71,15 @@ void path_entity_noop(u32) {
 u32 read_path_create_points(SessionMessage* self, s32 arg1) {
     exe::NetEntityCreateMessage_Read(self, arg1);
     u32 value = 0u;
-    s32 value2 = 0;
+    u32 value2 = 0;
     for (;;) {
         const u32 value_114 = self->field_114;
         if (value_114 == 0u) return value_114;
-        const u32 value3 = (self->field_118 - s32(value_114)) / 12;
+        const u32 value3 = s32(self->field_118 - value_114) / 12;
         const u32 value4 = value3;
         if (value >= value4) return value4;
-        const u32 value_1142 = self->field_114;
-        exe::BitCursor_ReadNumericFloatArray(arg1 + 4, s32(self->field_114) + value2, 3, 0, 1, 0x7f7fffff, 32);
+        checked::checkIndex<12>(advance(self, 0x110), value);
+        exe::BitCursor_ReadNumericFloatArray(arg1 + 4, s32(self->field_114 + value2), 3, 0, 1, 0x7f7fffff, 32);
         ++value;
         value2 += 12;
     }

@@ -1,4 +1,5 @@
 // powerups.cpp - supports of the players: their classes, what they change and for whom, and when they are ready again.
+#include "../shared/owners.h"
 #include "powerups.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -6,13 +7,13 @@ namespace mission {
 namespace {
 constexpr float kForever = 1e10f;
 float now() { return game::global<float>(exe::var::gameTime); }
-bool isHost() { return theGame().sessionMode == kHost; }
+bool isHost() { return (*owners::game<Ref<Game>>().get()).sessionMode == kHost; }
 void setWhite(float* color) {
     color[0] = color[1] = 0;
     color[2] = color[3] = 1;
 }
 void refreshMenu() {
-    if (game::global<u32>(exe::var::view) && hud().powerups->isOpen) call(exe::fn::powerups::refresh, hud().powerups.get());
+    if (owners::view<u32>() && (*owners::view<Ref<Hud>>().get()).powerups->isOpen) call(exe::fn::powerups::refresh, (*owners::view<Ref<Hud>>().get()).powerups.get());
 }
 }  // namespace
 
@@ -62,7 +63,7 @@ void PowerupClass::loadUnits() {
         Party& party = parties[side];
         if (party.unitClass || !party.classId) continue;
         game::callRegisters(exe::fn::mission::needUnitClass, party.classId.address, side);
-        call(exe::fn::mission::addToStock, game::global<u32>(exe::var::mission::unitStock), {party.classId.address});
+        call(exe::fn::mission::addToStock, owners::unitStock<u32>(), {party.classId.address});
         party.unitClass.address = game::callRegisters(exe::fn::mission::unitClass, party.classId.address, 1);
     }
 }
@@ -79,16 +80,16 @@ bool PowerupClass::acceptsUnit(Unit* unit) const {
 }
 Unit* PowerupClass::targetNow() const {
     if (target != kOwnUnit && target != kEnemyUnit) return nullptr;
-    Unit* selected = hud().selection->unit.get();
+    Unit* selected = (*owners::view<Ref<Hud>>().get()).selection->unit.get();
     if (selected) selected = selected->whole();
     bool isOwn = false;
-    if (selected && theGame().hasLocalPlayer()) {                         // guard: 4B54F0 sets the local player to -1. 8E4615: the slot for any index, a 32-bit address
+    if (selected && (*owners::game<Ref<Game>>().get()).hasLocalPlayer()) {                         // guard: 4B54F0 sets the local player to -1. 8E4615: the slot for any index, a 32-bit address
         Ref<Ref<Player>> local;
-        local.address = addressOf(&theGame().players[0]) + static_cast<u32>(theGame().localPlayer) * static_cast<u32>(sizeof(Ref<Player>));
+        local.address = addressOf(&(*owners::game<Ref<Game>>().get()).players[0]) + static_cast<u32>((*owners::game<Ref<Game>>().get()).localPlayer) * static_cast<u32>(sizeof(Ref<Player>));
         isOwn = selected->side == local.get()->get()->side;
     }
     const s32 now = target;                                               // 8E4631: read again after the calls; any other value gives nothing
-    if (now == kOwnUnit) return isOwn ? selected : game::global<Ref<Unit>>(exe::var::playerObject).get();
+    if (now == kOwnUnit) return isOwn ? selected : owners::playerObject<Ref<Unit>>().get();
     return now == kEnemyUnit && !isOwn ? selected : nullptr;
 }
 
@@ -134,7 +135,7 @@ PowerupItem* PowerupItem::construct() {
     return this;
 }
 void PowerupItem::releaseModifiers() {
-    Powerups* all = powerups();
+    Powerups* all = owners::modifiers<Ref<Powerups>>().get();
     if (!all) return;
     for (auto* node = modifiers.head->next.get(); node != modifiers.head.get();) {
         Modifier* modifier = node->value.get();
@@ -170,7 +171,7 @@ Powerups* Powerups::construct() {
     for (auto& map : slots) map.construct();
     unknown1AC.construct();
     unknown1B8.construct();
-    setRef(game::global<Ref<Powerups>>(exe::var::modifiers), this);
+    setRef(owners::modifiersPlace<Ref<Powerups>>(), this);
     return this;
 }
 namespace {
@@ -208,9 +209,9 @@ void Powerups::removeItem(PowerupItem* item) {
             if (item->group) {
                 alignas(8) u8 withUnit[0x30];
                 call(exe::fn::mission::messagePowerup, withUnit, {player, item, PowerupMessage::kGone, item->group->unit.address, 0});
-                call(exe::fn::mission::sendToAll, theGame().session, {&withUnit[0], 0});
+                call(exe::fn::mission::sendToAll, (*owners::game<Ref<Game>>().get()).session, {&withUnit[0], 0});
                 reinterpret_cast<PowerupMessage*>(withUnit)->name.destroy();
-            } else call(exe::fn::mission::sendToAll, theGame().session, {&message, 0});
+            } else call(exe::fn::mission::sendToAll, (*owners::game<Ref<Game>>().get()).session, {&message, 0});
         }
         item->modifiers.destroy();
         list.erase(node);
@@ -254,7 +255,7 @@ void Powerups::addModifier(s32 kind, float factor, const PowerupClass* from, Pow
     case PowerupClass::kOwnUnit: case PowerupClass::kEnemyUnit: modifier.unit = unit->number; break;
     case PowerupClass::kUnitOfItem: if (modifier.item && modifier.item->group) modifier.groupLeader = modifier.item->group->unit->number; break;
     case PowerupClass::kPlayer: modifier.player = player; break;
-    case PowerupClass::kSide: modifier.side = theGame().players[player]->side; break;
+    case PowerupClass::kSide: modifier.side = (*owners::game<Ref<Game>>().get()).players[player]->side; break;
     default: break;
     }
     if (isHost()) Message(exe::fn::mission::messageModifier, exe::fn::mission::messageModifierEnd, {&modifier, 0}).sendToAll();

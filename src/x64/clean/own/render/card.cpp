@@ -1,4 +1,5 @@
 // card.cpp - the life of the graphics card: what is made on it, lists of all that, a new picture, losing the card and getting it back.
+#include "../shared/owners.h"
 #include "card.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -78,7 +79,7 @@ CountedObject* layoutFor(Device* self, const String* name) {              // the
     format.address = callVirtual(self, slots::kMakeLayoutFor, {name});
     key.parts[0].address = format.address;
     key.count = 1;
-    auto* layout = callVirtual<CountedObject*>(renderer(), slots::kLayoutOf, {&key});
+    auto* layout = callVirtual<CountedObject*>(owners::renderer<Ref<Renderer>>().get(), slots::kLayoutOf, {&key});
     format.set(nullptr);
     return layout;
 }
@@ -175,7 +176,7 @@ void readChanged(Registry* self) {
     constexpr int kReadAgain = 2;
     for (MadeThing& thing : self->made) {
         FileDate now{};
-        call(::game::exe::fn::effects::fileDate, global<Ref<void>>(::game::exe::var::mission::fileSystem), {&now, &thing.name});
+        call(::game::exe::fn::effects::fileDate, owners::fileSystem<Ref<void>>(), {&now, &thing.name});
         if (!isOlder(thing.date, now)) continue;
         thing.date = now;
         callVirtual(thing.object.get(), kReadAgain);
@@ -375,7 +376,7 @@ u32 beginPicture(Device* self) {
     if (self->pause != 0) --self->pause;
     call(::game::exe::fn::render::checkCard, self);
     if (self->canDraw()) tell(self->card, kBeginScene);
-    if (void* service = global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get()) call(::game::exe::fn::render::forgetRecords, service);
+    if (void* service = owners::renderService<Ref<void>>().get()) call(::game::exe::fn::render::forgetRecords, service);
     return 1;
 }
 void endPicture(Device* self, CountedObject* unknown) {
@@ -411,7 +412,7 @@ void endPicture(Device* self, CountedObject* unknown) {
             global<u8>(::game::exe::var::render::mustClear) = 0;
         }
         if (self->canDraw() && (callVirtual(self, kIsWaiting) & 0xFF) == 0 && tell(self->card, kPresent, 0u, 0u, 0u, 0u) == kLost) global<u8>(::game::exe::var::render::wasHung) = 1;
-        *reinterpret_cast<u32*>(global<Ref<u8>>(::game::exe::var::render::entries).get() + 8) = 0;
+        *reinterpret_cast<u32*>(owners::renderEntries<Ref<u8>>().get() + 8) = 0;
         ++self->pictures;
         global<u8>(::game::exe::var::render::isEnding) = 0;
     }

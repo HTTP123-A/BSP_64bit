@@ -1,4 +1,5 @@
 // widget_models.cpp - what a widget needs to be drawn: nodes, meshes and materials of texts and their cursor, the model of a model widget, the pictures of a frame.
+#include "../../shared/owners.h"
 #include "text_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -54,7 +55,7 @@ void ensureCursor(TextWidget* w) {                                        // a s
     callVirtual(cursor, 14, {inFront});
     call(exe::fn::node::setVisibility, cursor, {0.0f, 0});
     void* mesh = makeMesh(cursor);
-    void* device = object<void>(::game::exe::var::mission::renderer);
+    void* device = owners::renderer<hot::Ref<void>>().get();
     void* format;
     { const OwnedString name("simplecolor.mvfm"); format = callVirtual<void*>(device, 14, {&name}); }
     void* vertices = callVirtual<void*>(device, 23, {4, 1, format});

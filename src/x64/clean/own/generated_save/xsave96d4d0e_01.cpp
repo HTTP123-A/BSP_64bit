@@ -23,10 +23,15 @@ void ArchiveWriter_SaveEntitySet(ArchiveWriter* self, Object_4* object, s32 arg1
     s32 value = 0;
     for (;;) {
         local.field_C.address = object2->field_4.address;
+        if (!local.field_0.address || local.field_0.address != addressOf(object2))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == local.field_C.get()) {
             callVirtual(self, 2);
             return;
         }
+        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (local.field_4.address == at<u32>(local.field_0.address, 4))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         callVirtual(self, 3, {1, value, 1, child_0->field_C});
         exe::function_96A070(&local);
         child_0 = local.field_4.get();
@@ -45,10 +50,15 @@ void ArchiveWriter_SaveIntSet(ArchiveWriter* self, Object_8* object, s32 arg1, s
     s32 value = 0;
     for (;;) {
         local.field_C.address = object2->field_4.address;
+        if (!local.field_0.address || local.field_0.address != addressOf(object2))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == local.field_C.get()) {
             callVirtual(self, 2);
             return;
         }
+        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (local.field_4.address == at<u32>(local.field_0.address, 4))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         callVirtual(self, 3, {1, value, 1, child_0->field_C});
         exe::function_969B50(&local);
         child_0 = local.field_4.get();
@@ -67,10 +77,15 @@ void ArchiveWriter_SaveBoolSet(ArchiveWriter* self, Object_12* object, s32 arg1,
     s32 value = 0;
     for (;;) {
         local.field_C.address = object2->field_4.address;
+        if (!local.field_0.address || local.field_0.address != addressOf(object2))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_4 == local.field_C.get()) {
             callVirtual(self, 2);
             return;
         }
+        if (!local.field_0.address) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (local.field_4.address == at<u32>(local.field_0.address, 4))
+            call(::game::exe::fn::crt::invalidParameter, 0);
         callVirtual(self, 3, {1, value, 3, child_4->field_C});
         exe::function_96A200(&local);
         child_4 = local.field_4.get();

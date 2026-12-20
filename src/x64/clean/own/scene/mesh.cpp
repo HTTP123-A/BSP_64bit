@@ -1,4 +1,5 @@
 // mesh.cpp - a mesh: sections (triangles with one material), streams of vertices and indices, LOD levels. Reading it from a model file, copying it, its size.
+#include "../shared/owners.h"
 #include "../shared/mesh_levels.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -48,7 +49,7 @@ Stream* copyIndices(Stream* self) {
     constexpr u32 kShort = 101, kLong = 102;                              // D3DFORMAT
     const u32 format = callVirtual(self, kIndexFormat), use = callVirtual(self, kIndexUse);
     const s32 count = callVirtual<s32>(self, kIndexCount);
-    auto* copy = callVirtual<Stream*>(renderer(), kNewIndices, {count, use, format});
+    auto* copy = callVirtual<Stream*>(owners::renderer<Ref<Renderer>>().get(), kNewIndices, {count, use, format});
     copyContent(self, copy, kLockIndices, kUnlockIndices, kIndexCount, [&] {
         const u32 now = callVirtual(self, kIndexFormat);
         return now == kShort ? 2 : now == kLong ? 4 : 0;
@@ -58,7 +59,7 @@ Stream* copyIndices(Stream* self) {
 Stream* copyVertices(Stream* self) {
     const u32 layout = callVirtual(self, kVertexLayout), use = callVirtual(self, kVertexUse);
     const s32 count = callVirtual<s32>(self, kVertexCount);
-    auto* copy = callVirtual<Stream*>(renderer(), kNewVertices, {count, use, layout});
+    auto* copy = callVirtual<Stream*>(owners::renderer<Ref<Renderer>>().get(), kNewVertices, {count, use, layout});
     copyContent(self, copy, kLockVertices, kUnlockVertices, kVertexCount, [&] { return bytesOfVertex(callVirtual(self, kVertexLayout)); });
     return copy;
 }
@@ -68,9 +69,9 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
     const s32 count = static_cast<s32>(readCount(file));
     OwnedString name;
     call(::game::exe::fn::scene::fileReadText, file, {&name});
-    auto* layout = callVirtual<CountedObject*>(renderer(), kFindLayout, {&name});
+    auto* layout = callVirtual<CountedObject*>(owners::renderer<Ref<Renderer>>().get(), kFindLayout, {&name});
     const s32 bytes = count * bytesOfVertex(addressOf(layout));
-    auto* stream = callVirtual<Stream*>(renderer(), kNewVertices, {count, kOftenWritten, layout});
+    auto* stream = callVirtual<Stream*>(owners::renderer<Ref<Renderer>>().get(), kNewVertices, {count, kOftenWritten, layout});
     letGo(reinterpret_cast<ResourceItem*>(layout));
     void* place = stream ? callVirtual<void*>(stream, kLockVertices, {count, 0, 0}) : nullptr;
     if (place) call(::game::exe::fn::scene::readBytes, file, {place, bytes});

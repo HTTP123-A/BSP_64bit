@@ -24,13 +24,14 @@ void DYN_Vector4_SetCapacity(s32 extra, Object_2* object) {
 // 446EF0
 // to polish: 2 places without a name
 Object_4* function_446EF0(Object_3* self, Object_4* object, s32 arg2, Object_5* object2, s32 arg4, Object_5* object3) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (object2 != object3) {
         auto* child_8 = self->field_8.get();
-        auto* object4 = object2 + (s32(addressOf(child_8) - addressOf(object3)) >> 3);
+        auto* object4 = advance(object2, s32((addressOf(child_8) - addressOf(object3)) & ~7u));
         Object_6* object5 = pointer<Object_6>(s32(addressOf(object2) - addressOf(object3)));
-        for (; object3 != child_8; ++object3) {
+        for (; object3 != child_8; object3 = advance(object3, 8)) {
             at<s32>(object5, s32(addressOf(object3))) = object3->field_0;
-            at<s32>(object5, s32(addressOf(object3)) + 4) = object3->field_4;
+            at<s32>(object5, s32(addressOf(object3) + 4)) = object3->field_4;
         }
         self->field_8.address = addressOf(object4);
     }

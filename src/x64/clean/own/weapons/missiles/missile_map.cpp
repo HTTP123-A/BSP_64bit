@@ -1,6 +1,7 @@
 // missile_map.cpp - draws in-flight Missile shots on the tactical map (HudMapScreen_Update) and minimap (HudMinimapScreen_Update).
 // Projection, radar clamping, heading rotation and widget-pool reuse live in missile_map.h; this file adapts them to the game's
 // HudMapScreen, HudMinimapScreen and GuiWidget calls. Module: missile_flight (same module as rocket_step.cpp).
+#include "../../shared/owners.h"
 #include <cmath>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/game.h"
@@ -171,7 +172,7 @@ void drawMinimap(u32 screenAddress) {
     const int count = missilesInFlight(views, game::limits::kMissilesInFlight);
     if (count == 0 && g_minimapPool.allocated == 0) return;
 
-    const u32 gameAddress = global<u32>(game::exe::var::theGame);
+    const u32 gameAddress = owners::game<u32>();
     const auto* game = reinterpret_cast<const GameCameraView*>(static_cast<uintptr_t>(gameAddress));
     const u32 controlledAddress = ::game::callVia<u32>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0);
     if (!game || game->localPlayer < 0 || game->localPlayer > kMaxLocalPlayerSlot || !controlledAddress) {

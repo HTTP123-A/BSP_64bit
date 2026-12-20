@@ -1,6 +1,7 @@
 // game_calls.h - every function and variable of the game this module uses, by name (exe.tsv). The tables *.inc say what we replace.
 // Functions that other parts of the program also take over (the hit test, placing a shot) are called at the game's address, so that their version runs.
 #pragma once
+#include "../shared/owners.h"
 #include "game_types.h"
 #include "../exe/addresses.h"
 #include "../shared/limits.h"
@@ -10,10 +11,10 @@ using namespace gui;                                                         // 
 namespace exe = ::game::exe;                                                  // the names of src/game/exe/exe.tsv
 
 // ---- the game
-inline Game* game() { return global<Ptr32<Game>>(exe::var::theGame); }
-inline bool isGuest() { return game()->sessionMode == kGuest; }              // the host decides what is hit
+
+inline bool isGuest() { return static_cast<Game*>(owners::game<Ptr32<Game>>())->sessionMode == kGuest; }              // the host decides what is hit
 inline float gameTime() { return global<float>(exe::var::gameTime); }
-inline Actor* playerObject() { return global<Ptr32<Actor>>(exe::var::playerObject); }      // what the local player steers
+
 inline Settings* settings() { return cdecl_<Settings*, exe::fn::settings::get>(); }
 inline Input* input() { return cdecl_<Input*, exe::fn::input::get>(); }
 inline float randomBetween(float low, float high) { return fastcall<float, exe::fn::random::between>(ptr<void>(1), 0, low, high); }
@@ -66,12 +67,12 @@ inline void setVisibility(Node* n, float visible) { thiscall<void, exe::fn::node
 inline const char* nameOf(Node* n) { return thiscall<const NativeString*, exe::fn::node::nameOf>(n)->text; }
 
 // ---- sea, modifiers
-inline float waveHeight(float x, float z) { return thiscall<float, exe::fn::sea::waveHeight>(game()->sea, x, z); }
-inline void meetWave(Vec3* out, const Vec3& from, const Vec3& to) { thiscall<const Vec3*, exe::fn::sea::meetWave>(game()->sea, out, from, to); }
-inline Modifiers* modifiers() { return global<Ptr32<Modifiers>>(exe::var::modifiers); }
+inline float waveHeight(float x, float z) { return thiscall<float, exe::fn::sea::waveHeight>(static_cast<Game*>(owners::game<Ptr32<Game>>())->sea, x, z); }
+inline void meetWave(Vec3* out, const Vec3& from, const Vec3& to) { thiscall<const Vec3*, exe::fn::sea::meetWave>(static_cast<Game*>(owners::game<Ptr32<Game>>())->sea, out, from, to); }
+
 inline bool modifiersOn() { return global<uint8_t>(exe::var::modifiersOn) != 0; }
-inline float modifierProduct(int32_t which, const Entity* unit) { return thiscall<float, exe::fn::sea::modifierProduct>(modifiers(), which, unit); }
-inline float scatterModifier(const Entity* unit) { return thiscall<float, exe::fn::sea::scatterModifier>(modifiers(), static_cast<int32_t>(kScatterModifier), unit); }
+inline float modifierProduct(int32_t which, const Entity* unit) { return thiscall<float, exe::fn::sea::modifierProduct>(static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>()), which, unit); }
+inline float scatterModifier(const Entity* unit) { return thiscall<float, exe::fn::sea::scatterModifier>(static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>()), static_cast<int32_t>(kScatterModifier), unit); }
 
 // ---- mounts and guns
 inline Mount* mountOf(Gun* gun) {
@@ -248,11 +249,11 @@ inline Effect* startEffect(EffectDescription* d, Node* parent, const Matrix* pla
 }
 inline Effect* startEffect(EffectDescription* d, const Matrix* place) {
     Ptr32<Effect> room = nullptr;
-    return *fastcall<Ptr32<Effect>*, exe::fn::effect::startAtMatrix>(&room, addressOf(game()->effects), handOver(d), place, 0, 0);
+    return *fastcall<Ptr32<Effect>*, exe::fn::effect::startAtMatrix>(&room, addressOf(static_cast<Game*>(owners::game<Ptr32<Game>>())->effects), handOver(d), place, 0, 0);
 }
 inline Effect* startEffect(EffectDescription* d, const Vec3* place) {
     Ptr32<Effect> room = nullptr;
-    return *fastcall<Ptr32<Effect>*, exe::fn::effect::startAtPlace>(&room, addressOf(game()->effects), handOver(d), place, 0, 0);
+    return *fastcall<Ptr32<Effect>*, exe::fn::effect::startAtPlace>(&room, addressOf(static_cast<Game*>(owners::game<Ptr32<Game>>())->effects), handOver(d), place, 0, 0);
 }
 inline void keepEffect(Ptr32<Effect>* place, const Ptr32<Effect>* effect) { thiscall<void, exe::fn::effect::keepEffect>(place, effect); }
 inline void setLoudness(Effect* effect, float part) { thiscall<void, exe::fn::gunEffectSet::setMix>(effect, part); }              // ?

@@ -1,4 +1,5 @@
 // unit_life.cpp - who may steer a unit, whose loss it is, and what the game does when a unit is destroyed.
+#include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -19,10 +20,10 @@ AT(Warnings, shownUnits, 0xD4);
 // a unit of the own side that another player steers now: its mark on the map is drawn anew
 void showNewOwner(Unit* unit) {
     if (!unit->is(Kind::Vehicle) || unit->is(Kind::Headquarters) || unit->is(Kind::Fort)) return;
-    const s32 owner = unit->roleOwners[0], local = theGame()->localPlayer;
-    if (owner == kEverybody || owner == local || local < 0 || local >= kPlayers || !theGame()->players[local]) return;
-    auto* warnings = global<Ref<Warnings>>(::game::exe::var::missionEvents).get();
-    if (unit->side != theGame()->players[local]->side || !warnings) return;
+    const s32 owner = unit->roleOwners[0], local = owners::game<Ref<Game>>().get()->localPlayer;
+    if (owner == kEverybody || owner == local || local < 0 || local >= kPlayers || !owners::game<Ref<Game>>().get()->players[local]) return;
+    auto* warnings = owners::missionEvents<Ref<Warnings>>().get();
+    if (unit->side != owners::game<Ref<Game>>().get()->players[local]->side || !warnings) return;
     const u32 key = addressOf(unit);
     *call<u8*>(::game::exe::fn::role::toBeShown, warnings->shownUnits, {&key}) = 1;
 }
@@ -43,7 +44,7 @@ void setRoleAndShow(Unit* unit, s32 role, s32 who) {
 constexpr s32 kNoPlayer = -1, kSecondHalf = 4;
 s32 countsAsLossOf(const Unit* unit) {                                    // place in the records of the players: 0 .. 3 the local player's side, 4 .. 7 the other one
     if (static_cast<u32>(unit->player) < kPlayers) return unit->player;
-    const Game& game = *theGame();
+    const Game& game = *owners::game<Ref<Game>>().get();
     if (unit->player == kNobody || game.sessionMode != 0) return kNoPlayer;
     return unit->side == game.players[game.localPlayer]->side ? 0 : kSecondHalf;
 }
@@ -82,11 +83,11 @@ bool isWarnedOf(const Unit* unit) {                                       // "we
 void countLoss(Unit* unit) {
     for (Entity* part = unit->firstPart.get(); part; part = part->nextPart.get())
         if (part->is(Kind::Gun)) callVirtual(part, kStopShooting, {0});
-    if (isWarnedOf(unit)) call(::game::exe::fn::planes::warnOfLoss, global<u32>(::game::exe::var::missionEvents), {unit});
-    call(::game::exe::fn::units::countKill, theGame()->scoring, {unit});
+    if (isWarnedOf(unit)) call(::game::exe::fn::planes::warnOfLoss, owners::missionEvents<u32>(), {unit});
+    call(::game::exe::fn::units::countKill, owners::game<Ref<Game>>().get()->scoring, {unit});
 }
 void showLimbo(const Unit* unit) {                                        // the player's own unit is gone
-    auto* hud = global<Ref<Hud>>(::game::exe::var::view).get();
+    auto* hud = owners::view<Ref<Hud>>().get();
     if (!hud || isEndScreen(hud->nextScreen)) return;
     call(::game::exe::fn::planes::showLostScreen, hud->limbo, {unit->cause});
     if (call<bool>(::game::exe::fn::units::isScreen8C, hud)) {
@@ -99,10 +100,10 @@ void showLimbo(const Unit* unit) {                                        // the
 void destroyed(Unit* unit) {
     unit->isFighting = 0;
     call(::game::exe::fn::units::tickableDestroyed, unit);
-    const bool isRunning = theGame()->world->isRunning;
+    const bool isRunning = owners::game<Ref<Game>>().get()->world->isRunning;
     if (global<float>(::game::exe::var::gameTime) > 1.0f && unit->cause == Cause::Destroyed && isRunning) countLoss(unit);              // the first second places the units
     if (call<Unit*>(::game::exe::fn::hud::playerUnit, 0) != unit) return;
-    if (theGame()->world->isRunning) showLimbo(unit);
+    if (owners::game<Ref<Game>>().get()->world->isRunning) showLimbo(unit);
     if (!unit->is(Kind::Plane) || planesIn(static_cast<const SquadronPlane*>(unit)->squadron.get()) <= 1) call(::game::exe::fn::planes::setControlledUnit, 0);                      // else he goes on with the next plane
 }
 

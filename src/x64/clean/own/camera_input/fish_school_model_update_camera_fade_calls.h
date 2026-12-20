@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "fish_school_model_update_camera_fade_types.h"
 
 namespace game::camera_input_fish_school_model_update_camera_fade {
-inline Ref<Game>& g_game = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_game = owners::game<Ref<Game>>();
 namespace exe {
 inline void SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { callVia<u32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }
 inline void Transform_RefreshWorldMatrix(Word self) { callVia<u32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }

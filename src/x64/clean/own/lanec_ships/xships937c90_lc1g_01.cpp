@@ -1,5 +1,6 @@
 // xships937c90_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships937c90_lc1g_calls.h"
 
 namespace game::xships937c90_lc1g {
@@ -46,7 +47,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
         value = 2;
     }
     Object_10* object = pointer<Object_10>(at<s32>(pointer<u8>(self->forceStaging.field_18), 1336));
-    auto* child_52C = object->field_52C.get();
+    checked::checkIndex<36>(advance(object, 1320), 0);
     auto* child_52C2 = object->field_52C.get();
     u32 value2 = 0u;
     float x2 = 0.0f;
@@ -116,7 +117,8 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     for (;;) {
         auto* child_4 = object5->field_4.get();
         if (!child_4 || value7 >= u32(object5->field_8 - s32(addressOf(child_4)) >> 2)) break;
-        object5->field_4->items_0[s32(value7)] = 0.0f;
+        checked::checkIndex<4>(object5, value7);
+        at<float>(object5->field_4, s32(value7 * 4)) = 0.0f;
         ++value7;
     }
     s32 value8 = 0;
@@ -131,7 +133,6 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     Ref<SceneNode>* child_20{};
     void* p{};
     Object_15* child_90{};
-    u32 value10{};
     Vec3* p2{};
     Object_15* child_50{};
     s32 value_60{};
@@ -147,8 +148,6 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     s32 value_18C{};
     s32 value_190{};
     s32* p4{};
-    u32 value13{};
-    u32 value14{};
     Object_17* child_403{};
     s32 value_0{};
     Object_21* object7{};
@@ -156,18 +155,15 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     Ref<SceneNode>* child_202{};
     Model* model2{};
     Object_19* child_43{};
-    u32 value15{};
     Object_17* child_404{};
     Object_21* object9{};
     s32* p5{};
     char* child_0{};
-    u32 value16{};
     Model* model3{};
     Object_21* object11{};
     Object_19* child_44{};
     Object_22* child_7C{};
     Model* model4{};
-    u32 value17{};
     Object_15* child_542{};
     s32 value_180{};
     Object_21* object12{};
@@ -179,11 +175,9 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     Object_19* child_45{};
     Object_15* child_543{};
     s32* child_502{};
-    u32 value18{};
     Object_19* child_46{};
     Ref<SceneNode>* child_203{};
     bool leave{};
-    u32 value19{};
     Object_22* child_7C3{};
     Object_22* child_7C4{};
     s32* child_503{};
@@ -194,7 +188,6 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     float* p8{};
     Model* model6{};
     SceneNode* child_2042{};
-    Object_23* child_24{};
     Object_15* child_505{};
     Vec3* p9{};
     Object_23* child_544{};
@@ -210,7 +203,6 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     Object_21* object15{};
     Vec3* p11{};
     Vec3* copyLocalPosition{};
-    u32 value21{};
     Model* model{};
     do {
         exe::FormatString128(&local3, kText_fizika__02d, value8);
@@ -252,46 +244,48 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                 if (!child_47 || value23 >= u32(local.field_8 - s32(addressOf(child_47)) >> 2)) break;
                 leave = false;
                 do {
-                    nameHeader2 = exe::Node_GetNameHeader(at<s32>(child_47, s32(value23) * 4));
+                    nameHeader2 = exe::Node_GetNameHeader(at<s32>(child_47, s32(value23 * 4)));
                     value_42 = nameHeader2->field_4;
                     if (value_42 != 0) {
                         strstr2 = exe::strstr(value_42, kText_ep_fizika);
                         if (strstr2 != 0 && strstr2 - nameHeader2->field_4 != -1) {
+                            checked::checkIndex<4>(&local, value23);
                             child_46 = local.field_4.get();
-                            if (!child_46 || value23 >= u32(local.field_8 - s32(addressOf(child_46)) >> 2)) child_46 = local.field_4.get();
                             child_502 = local.field_50.get();
                             child_544 = local.field_54.get();
-                            object14 = as<Object_14>(advance(child_46, s32(value23) * 4));
+                            object14 = as<Object_14>(advance(child_46, s32(value23 * 4)));
                             if (child_502 && u32(s32(addressOf(child_544) - addressOf(child_502)) >> 2) < u32(local.field_58 - s32(addressOf(child_502)) >> 2)) {
                                 child_544->field_0 = object14->field_0;
-                                local.field_54.address = addressOf(&child_544->field_4);
+                                local.field_54.address = addressOf(child_544) + 4;
                                 break;
                             }
                             p7 = &local.field_4C;
                             p8 = &local.field_B8;
+                            checked::checkIteratorRange(addressOf(child_502), addressOf(child_544));
                             exe::STL_CheckedDwordVector_InsertOne(p7, p8, p7, child_544, object14);
                             break;
                         }
                     }
+                    checked::checkIndex<4>(&local, value23);
                     child_42 = local.field_4.get();
-                    if (!child_42 || value23 >= u32(local.field_8 - s32(addressOf(child_42)) >> 2)) child_42 = local.field_4.get();
-                    nameHeader = exe::Node_GetNameHeader(at<s32>(child_42, s32(value23) * 4));
+                    nameHeader = exe::Node_GetNameHeader(at<s32>(child_42, s32(value23 * 4)));
                     value_4 = nameHeader->field_4;
                     if (value_4 != 0) {
                         strstr = exe::strstr(value_4, kText_roncs_fizika);
                         if (strstr != 0 && strstr - nameHeader->field_4 != -1) {
+                            checked::checkIndex<4>(&local, value23);
                             child_43 = local.field_4.get();
-                            if (!child_43 || value23 >= u32(local.field_8 - s32(addressOf(child_43)) >> 2)) child_43 = local.field_4.get();
                             child_202 = local.field_20.get();
                             child_544 = local.field_24.get();
-                            object14 = as<Object_14>(advance(child_43, s32(value23) * 4));
+                            object14 = as<Object_14>(advance(child_43, s32(value23 * 4)));
                             if (child_202 && u32(s32(addressOf(child_544) - addressOf(child_202)) >> 2) < u32(local.field_28 - s32(addressOf(child_202)) >> 2)) {
                                 child_544->field_0 = object14->field_0;
-                                local.field_24.address = addressOf(&child_544->field_4);
+                                local.field_24.address = addressOf(child_544) + 4;
                                 break;
                             }
                             p7 = &local.field_1C;
                             p8 = &local.field_94;
+                            checked::checkIteratorRange(addressOf(child_202), addressOf(child_544));
                             exe::STL_CheckedDwordVector_InsertOne(p7, p8, p7, child_544, object14);
                             break;
                         }
@@ -302,8 +296,10 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                 } while (false);
                 if (leave) continue;
                 child_48 = local.field_4.get();
-                object6 = as<Object_14>(advance(child_48, s32(value23) * 4));
-                p = &object6->field_4;
+                checked::checkIteratorRange(addressOf(child_48), local.field_8);
+                object6 = as<Object_14>(advance(child_48, s32(value23 * 4)));
+                checked::checkIteratorPoint(&local, addressOf(object6));
+                p = advance(object6, 4);
                 value11 = local.field_8 - s32(addressOf(p)) >> 2;
                 if (value11 > 0) {
                     value12 = value11 * 4;
@@ -315,6 +311,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             s32 value24 = 0;
             do {
                 local.field_A0 = at<float>(pointer<u8>(at<s32>(pointer<u8>(self->forceStaging.field_18), 1336)), 72);
+                checked::checkIndex<4>(object5, value24);
                 ++value24;
                 at<float>(self->field_30C.field_4, value24 * 4 + -4) = local.field_A0 / local.field_B4;
             } while (value24 < 20);
@@ -329,31 +326,20 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             for (;;) {
                 child_44 = local.field_4.get();
                 if (!child_44 || value26 >= u32(local.field_8 - s32(addressOf(child_44)) >> 2)) break;
-                do {
-                    child_7C = local.field_7C.get();
-                    object8 = as<Object_14>(advance(child_44, s32(value26) * 4));
-                    if (child_7C) {
-                        value15 = (local.field_80 - s32(addressOf(child_7C))) / 20;
-                        if (value26 < value15) break;
-                    }
-                    child_7C = local.field_7C.get();
-                } while (false);
+                child_7C = local.field_7C.get();
+                object8 = as<Object_14>(advance(child_44, s32(value26 * 4)));
+                checked::checkIndex<20>(advance(&local, 120), value26);
                 at<s32>(child_7C, value27) = object8->field_0;
+                checked::checkIndex<4>(&local, value26);
                 child_45 = local.field_4.get();
-                if (!child_45 || value26 >= u32(local.field_8 - s32(addressOf(child_45)) >> 2)) child_45 = local.field_4.get();
-                do {
-                    exe::SceneNode_SetVisibilityFactor(at<s32>(child_45, s32(value26) * 4), 0, 0);
-                    child_7C4 = local.field_7C.get();
-                    if (child_7C4) {
-                        value19 = (local.field_80 - s32(addressOf(child_7C4))) / 20;
-                        if (value26 < value19) break;
-                    }
-                    child_7C4 = local.field_7C.get();
-                } while (false);
+                exe::SceneNode_SetVisibilityFactor(at<s32>(child_45, s32(value26 * 4)), 0, 0);
+                child_7C4 = local.field_7C.get();
+                checked::checkIndex<20>(advance(&local, 120), value26);
                 at<s32>(child_7C4, value27 + 4) = 0;
                 object13 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                 model6 = !object13 ? nullptr : object13->model_160.get();
                 child_505 = model6->field_50.get();
+                checked::checkIteratorRange(addressOf(child_505), model6->field_54.address);
                 p10 = &model6->field_4C;
                 local.field_8C.address = addressOf(p10);
                 local.field_90.address = addressOf(child_505);
@@ -361,40 +347,34 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                     object15 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                     model = !object15 ? nullptr : object15->model_160.get();
                     child_54 = model->field_54.get();
+                    checked::checkIteratorRange(model->field_50.address, addressOf(child_54));
+                    checked::checkIteratorOwner(local.field_8C.address, addressOf(&model->field_4C));
                     child_90 = local.field_90.get();
                     if (child_90 == child_54) break;
-                    if (child_90->field_4 == at<s32>(local.field_4, s32(value26) * 4)) {
-                        do {
-                            value_0 = child_90->field_0;
-                            child_7C2 = local.field_7C.get();
-                            local.field_17C = pointer<Object_24>(value_0)->field_14.x;
-                            local.field_180 = pointer<Object_24>(value_0)->field_14.y;
-                            local.field_184 = pointer<Object_24>(value_0)->field_14.z;
-                            if (child_7C2) {
-                                value16 = (local.field_80 - s32(addressOf(child_7C2))) / 20;
-                                if (value26 < value16) break;
-                            }
-                            child_7C2 = local.field_7C.get();
-                        } while (false);
+                    checked::checkIterator(local.field_8C.address != 0);
+                    checked::checkIterator(addressOf(child_90) < at<u32>(local.field_8C.address, 8));
+                    checked::checkIndex<4>(&local, value26);
+                    if (child_90->field_4 == at<s32>(local.field_4, s32(value26 * 4))) {
+                        checked::checkIterator(addressOf(child_90) < at<u32>(local.field_8C.address, 8));
+                        value_0 = child_90->field_0;
+                        child_7C2 = local.field_7C.get();
+                        local.field_17C = pointer<Object_24>(value_0)->field_14.x;
+                        local.field_180 = pointer<Object_24>(value_0)->field_14.y;
+                        local.field_184 = pointer<Object_24>(value_0)->field_14.z;
+                        checked::checkIndex<20>(advance(&local, 120), value26);
                         value_180 = bitsOf(local.field_180);
-                        p6 = as<Vec3>(&child_7C2->items_8[value27]);
+                        p6 = as<Vec3>(advance(child_7C2, value27 + 8));
                         p6->x = local.field_17C;
                         value_184 = bitsOf(local.field_184);
                         p6->y = floatOf(value_180);
                         p6->z = floatOf(value_184);
                         child_7C3 = local.field_7C.get();
-                        if (child_7C3) {
-                            value18 = (local.field_80 - s32(addressOf(child_7C3))) / 20;
-                            if (value26 < value18) {
-                                at<s32>(child_7C3, value27 + 4) = value_0 + 12;
-                                break;
-                            }
-                        }
-                        child_7C3 = local.field_7C.get();
+                        checked::checkIndex<20>(advance(&local, 120), value26);
                         at<s32>(child_7C3, value27 + 4) = value_0 + 12;
                         break;
                     }
-                    local.field_90.address = addressOf(&child_90->field_8);
+                    checked::checkIterator(addressOf(child_90) < at<u32>(local.field_8C.address, 8));
+                    local.field_90.address = addressOf(child_90) + 8;
                 }
                 ++value26;
                 exe::FormatString256(local4, kText_Hajodarabnak_nincs_utkozoje_fizika__d_kb, value8, value26);
@@ -412,39 +392,35 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             for (;;) {
                 child_503 = local.field_50.get();
                 if (!child_503 || value29 >= u32(s32(local.field_54.address - addressOf(child_503)) >> 2)) break;
-                do {
-                    child_404 = local.field_40.get();
-                    p4 = child_503 + s32(value29);
-                    if (child_404) {
-                        value14 = (local.field_44 - s32(addressOf(child_404))) / 20;
-                        if (value29 < value14) break;
-                    }
-                    child_404 = local.field_40.get();
-                } while (false);
+                child_404 = local.field_40.get();
+                p4 = advance(child_503, s32(value29 * 4));
+                checked::checkIndex<20>(advance(&local, 60), value29);
                 at<s32>(child_404, value30) = *p4;
                 object9 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                 model3 = !object9 ? nullptr : object9->model_160.get();
                 child_504 = model3->field_50.get();
+                checked::checkIteratorRange(addressOf(child_504), model3->field_54.address);
+                const u32 debrisOwner = addressOf(&model3->field_4C);
                 for (;;) {
                     object12 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                     model5 = !object12 ? nullptr : object12->model_160.get();
                     child_543 = model5->field_54.get();
+                    checked::checkIteratorRange(model5->field_50.address, addressOf(child_543));
+                    checked::checkIteratorOwner(debrisOwner, addressOf(&model5->field_4C));
                     if (child_504 == child_543) break;
-                    if (child_504->field_4 == local.field_50.get()[s32(value29)]) {
-                        do {
-                            value_03 = child_504->field_0;
-                            child_402 = local.field_40.get();
-                            p11 = pointer<Vec3>(value_03 + 20);
-                            local.field_188 = pointer<Object_24>(value_03)->field_14.x;
-                            local.field_18C = p11->y;
-                            local.field_190 = p11->z;
-                            if (child_402) {
-                                value10 = (local.field_44 - s32(addressOf(child_402))) / 20;
-                                if (value29 < value10) break;
-                            }
-                            child_402 = local.field_40.get();
-                        } while (false);
-                        p3 = as<Vec3>(&child_402->items_4[value30]);
+                    checked::checkIterator(debrisOwner != 0);
+                    checked::checkIterator(addressOf(child_504) < at<u32>(debrisOwner, 8));
+                    checked::checkIndex<4>(&local.field_4C, value29);
+                    if (child_504->field_4 == (*advance(local.field_50.get(), s32(value29 * 4)))) {
+                        checked::checkIterator(addressOf(child_504) < at<u32>(debrisOwner, 8));
+                        value_03 = child_504->field_0;
+                        child_402 = local.field_40.get();
+                        p11 = pointer<Vec3>(value_03 + 20);
+                        local.field_188 = pointer<Object_24>(value_03)->field_14.x;
+                        local.field_18C = p11->y;
+                        local.field_190 = p11->z;
+                        checked::checkIndex<20>(advance(&local, 60), value29);
+                        p3 = as<Vec3>(advance(child_402, value30 + 4));
                         value_18C = bitsOf(local.field_18C);
                         p3->x = local.field_188;
                         value_190 = bitsOf(local.field_190);
@@ -452,6 +428,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                         p3->z = floatOf(value_190);
                         break;
                     }
+                    checked::checkIterator(addressOf(child_504) < at<u32>(debrisOwner, 8));
                     child_504 = advance(child_504, 8);
                 }
                 ++value29;
@@ -466,69 +443,52 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             for (;;) {
                 child_20 = local.field_20.get();
                 if (!child_20 || value20 >= u32(s32(local.field_24.address - addressOf(child_20)) >> 2)) break;
-                do {
-                    child_405 = local.field_40.get();
-                    p5 = as<s32>(child_20 + s32(value20));
-                    if (child_405) {
-                        value17 = (local.field_44 - s32(addressOf(child_405))) / 20;
-                        if (value20 < value17) break;
-                    }
-                    child_405 = local.field_40.get();
-                } while (false);
+                child_405 = local.field_40.get();
+                p5 = as<s32>(advance(child_20, s32(value20 * 4)));
+                checked::checkIndex<20>(advance(&local, 60), value20);
                 at<s32>(child_405, value32) = *p5;
+                checked::checkIndex<4>(&local.field_1C, value20);
                 child_203 = local.field_20.get();
-                if (!child_203 || value20 >= u32(s32(local.field_24.address - addressOf(child_203)) >> 2)) child_203 = local.field_20.get();
-                do {
-                    exe::SceneNode_SetVisibilityFactor(child_203[s32(value20)], 0, 0);
-                    child_204 = local.field_20.get();
-                    if (child_204) {
-                        child_24 = local.field_24.get();
-                        if (value20 < u32(s32(addressOf(child_24) - addressOf(child_204)) >> 2)) break;
-                    }
-                    child_24 = local.field_24.get();
-                    child_204 = local.field_20.get();
-                } while (false);
-                child_2042 = child_204[s32(value20)].get();
-                if (!child_204 || value20 >= u32(s32(addressOf(child_24) - addressOf(child_204)) >> 2)) child_204 = local.field_20.get();
-                do {
-                    copyLocalPosition = exe::Node_CopyLocalPosition(child_204[s32(value20)], local2);
-                    local.field_68 = copyLocalPosition->y + 1e+05f;
-                    local.field_18 = bitsOf(copyLocalPosition->z + 1e+05f);
-                    local.field_C4 = 1e+05f + copyLocalPosition->x;
-                    local.field_C8 = local.field_68;
-                    local.field_CC = floatOf(local.field_18);
-                    callVirtual(child_2042, 11, {&local.field_C4});
-                    child_403 = local.field_40.get();
-                    if (child_403) {
-                        value13 = (local.field_44 - s32(addressOf(child_403))) / 20;
-                        if (value20 < value13) break;
-                    }
-                    child_403 = local.field_40.get();
-                } while (false);
+                exe::SceneNode_SetVisibilityFactor((*advance(child_203, s32(value20 * 4))), 0, 0);
+                checked::checkIndex<4>(&local.field_1C, value20);
+                child_204 = local.field_20.get();
+                child_2042 = (*advance(child_204, s32(value20 * 4))).get();
+                checked::checkIndex<4>(&local.field_1C, value20);
+                copyLocalPosition = exe::Node_CopyLocalPosition((*advance(child_204, s32(value20 * 4))), local2);
+                local.field_68 = copyLocalPosition->y + 1e+05f;
+                local.field_18 = bitsOf(copyLocalPosition->z + 1e+05f);
+                local.field_C4 = 1e+05f + copyLocalPosition->x;
+                local.field_C8 = local.field_68;
+                local.field_CC = floatOf(local.field_18);
+                callVirtual(child_2042, 11, {&local.field_C4});
+                child_403 = local.field_40.get();
+                checked::checkIndex<20>(advance(&local, 60), value20);
                 at<s32>(child_403, value32 + 16) = 0;
                 object7 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                 model2 = !object7 ? nullptr : object7->model_160.get();
                 child_50 = model2->field_50.get();
+                checked::checkIteratorRange(addressOf(child_50), model2->field_54.address);
+                const u32 wreckOwner = addressOf(&model2->field_4C);
                 for (;;) {
                     object11 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
                     model4 = !object11 ? nullptr : object11->model_160.get();
                     child_542 = model4->field_54.get();
+                    checked::checkIteratorRange(model4->field_50.address, addressOf(child_542));
+                    checked::checkIteratorOwner(wreckOwner, addressOf(&model4->field_4C));
                     if (child_50 == child_542) break;
-                    if (child_50->field_4 == s32(local.field_20.get()[s32(value20)].address)) {
-                        do {
-                            value_02 = child_50->field_0;
-                            child_40 = local.field_40.get();
-                            p9 = pointer<Vec3>(value_02 + 20);
-                            local.field_5C = pointer<Object_24>(value_02)->field_14.x;
-                            local.field_60 = p9->y;
-                            local.field_64 = p9->z;
-                            if (child_40) {
-                                value21 = (local.field_44 - s32(addressOf(child_40))) / 20;
-                                if (value20 < value21) break;
-                            }
-                            child_40 = local.field_40.get();
-                        } while (false);
-                        p2 = as<Vec3>(&child_40->items_4[value32]);
+                    checked::checkIterator(wreckOwner != 0);
+                    checked::checkIterator(addressOf(child_50) < at<u32>(wreckOwner, 8));
+                    checked::checkIndex<4>(&local.field_1C, value20);
+                    if (child_50->field_4 == s32((*advance(local.field_20.get(), s32(value20 * 4))).address)) {
+                        checked::checkIterator(addressOf(child_50) < at<u32>(wreckOwner, 8));
+                        value_02 = child_50->field_0;
+                        child_40 = local.field_40.get();
+                        p9 = pointer<Vec3>(value_02 + 20);
+                        local.field_5C = pointer<Object_24>(value_02)->field_14.x;
+                        local.field_60 = p9->y;
+                        local.field_64 = p9->z;
+                        checked::checkIndex<20>(advance(&local, 60), value20);
+                        p2 = as<Vec3>(advance(child_40, value32 + 4));
                         value_60 = bitsOf(local.field_60);
                         p2->x = local.field_5C;
                         value_64 = bitsOf(local.field_64);
@@ -536,6 +496,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                         p2->z = floatOf(value_64);
                         break;
                     }
+                    checked::checkIterator(addressOf(child_50) < at<u32>(wreckOwner, 8));
                     child_50 = advance(child_50, 8);
                 }
                 ++value20;
@@ -602,23 +563,15 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     exe::Node_CollectChildrenByNamePrefix(model9, &local.field_D0, kText_hajobelso);
     u32 value34 = 0u;
     Ref<SceneNode>* child_D4{};
-    s32 value_D8{};
     for (;;) {
         auto* child_D42 = local.field_D4.get();
         if (!child_D42 || value34 >= u32(local.field_D8 - s32(addressOf(child_D42)) >> 2)) break;
-        do {
-            exe::SceneNode_SetVisibilityFactor(child_D42[s32(value34)], 0, 0);
-            child_D4 = local.field_D4.get();
-            if (child_D4) {
-                value_D8 = local.field_D8;
-                if (value34 < u32(value_D8 - s32(addressOf(child_D4)) >> 2)) break;
-            }
-            value_D8 = local.field_D8;
-            child_D4 = local.field_D4.get();
-        } while (false);
-        auto* child_D43 = child_D4[s32(value34)].get();
-        if (!child_D4 || value34 >= u32(value_D8 - s32(addressOf(child_D4)) >> 2)) child_D4 = local.field_D4.get();
-        auto* copyLocalPosition2 = exe::Node_CopyLocalPosition(child_D4[s32(value34)], local2);
+        exe::SceneNode_SetVisibilityFactor((*advance(child_D42, s32(value34 * 4))), 0, 0);
+        checked::checkIndex<4>(&local.field_D0, value34);
+        child_D4 = local.field_D4.get();
+        auto* child_D43 = (*advance(child_D4, s32(value34 * 4))).get();
+        checked::checkIndex<4>(&local.field_D0, value34);
+        auto* copyLocalPosition2 = exe::Node_CopyLocalPosition((*advance(child_D4, s32(value34 * 4))), local2);
         local.field_18 = bitsOf(copyLocalPosition2->y + 1e+05f);
         local.field_68 = copyLocalPosition2->z + 1e+05f;
         local.field_C4 = 1e+05f + copyLocalPosition2->x;
@@ -644,6 +597,7 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     local.field_68 = floatOf(model11->field_C);
     auto* model12 = !child_3602 ? nullptr : child_3602->model_160.get();
     auto* child_509 = model12->field_50.get();
+    checked::checkIteratorRange(addressOf(child_509), model12->field_54.address);
     void* child_8C = &model12->field_4C;
     local.field_8C.address = addressOf(child_8C);
     s32 value_A8{};
@@ -659,12 +613,24 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
         Object_21* object20 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
         auto* model13 = !object20 ? nullptr : object20->model_160.get();
         auto* child_545 = model13->field_54.get();
+        checked::checkIteratorRange(model13->field_50.address, addressOf(child_545));
+        checked::checkIteratorOwner(addressOf(child_8C), addressOf(&model13->field_4C));
         if (child_509 == child_545) break;
+        checked::checkIterator(addressOf(child_8C) != 0);
+        checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
         do {
-            if (child_509->field_4 != local.field_18 && child_509->field_4 != s32(bitsOf(local.field_68)) && child_509->field_4 != self->field_370) {
-                if (child_509->field_4 != self->field_374) break;
-                child_8C = local.field_8C.get();
+            if (child_509->field_4 != local.field_18) {
+                checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
+                if (child_509->field_4 != s32(bitsOf(local.field_68))) {
+                    checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
+                    if (child_509->field_4 != self->field_370) {
+                        checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
+                        if (child_509->field_4 != self->field_374) break;
+                        child_8C = local.field_8C.get();
+                    }
+                }
             }
+            checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
             value_04 = child_509->field_0;
             value_30 = self->forceStaging.field_30.address;
             unitController2 = as<UnitController>(&self->forceStaging.field_2C);
@@ -675,23 +641,26 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             if (value_30 != 0 && value35 < u32(unitController2->forceStaging.field_8 - value_30 >> 2)) {
                 child_414 = unitController2->forceStaging.field_4.get();
                 part<s32>(child_414->items_0, 0) = value36;
-                unitController2->forceStaging.field_4.address = addressOf(&child_414->field_4);
+                unitController2->forceStaging.field_4.address = addressOf(child_414) + 4;
             }
             else {
                 child_413 = unitController2->forceStaging.field_4.get();
+                checked::checkIteratorRange(value_30, addressOf(child_413));
                 exe::UnitController_NodePtrVector_InsertOne(unitController2, &local.field_94, unitController2, child_413, &local.field_B4);
             }
             value_A8 = local.field_A8;
             child_AC = local.field_AC.get();
             if (value_A8 != 0 && u32(s32(addressOf(child_AC)) - value_A8 >> 2) < u32(local.field_B0 - value_A8 >> 2)) {
                 child_AC->field_0 = value_04;
-                local.field_AC.address = addressOf(&child_AC->field_4);
+                local.field_AC.address = addressOf(child_AC) + 4;
             }
             else {
+                checked::checkIteratorRange(value_A8, addressOf(child_AC));
                 exe::GameResource_Type54List_InsertOne(&local.field_A4, &local.field_B8, &local.field_A4, child_AC, &local.field_A0);
             }
         } while (false);
         child_8C = local.field_8C.get();
+        checked::checkIterator(addressOf(child_509) < at<u32>(child_8C, 8));
         child_509 = advance(child_509, 8);
     }
     const s32 value_302 = self->forceStaging.field_30.address;
@@ -736,29 +705,20 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
     u32 value39 = 0u;
     s32 value40 = 0;
     Object_26* child_30{};
-    s32 value_34{};
     Object_27* object21{};
     s32* p12{};
-    u32 value41{};
-    u32 value42{};
     Object_28* object22{};
     s32 value_602{};
     Object_26* child_302{};
     Vec3* p13{};
-    u32 value43{};
     Object_26* child_303{};
-    u32 value44{};
     Vec3* p14{};
     s32 value_642{};
     Object_26* child_304{};
     Object_12* singleton5{};
-    u32 value45{};
     Object_26* child_305{};
-    u32 value46{};
     Object_26* child_306{};
     Object_26* child_307{};
-    u32 value47{};
-    u32 value48{};
     u32 value49{};
     Object_6* object23{};
     u32 i{};
@@ -766,65 +726,36 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
         const s32 value_303 = self->forceStaging.field_30.address;
         auto* unitController4 = as<UnitController>(&self->forceStaging.field_2C);
         if (value_303 == 0 || value39 >= u32(s32(unitController4->forceStaging.field_4.address) - value_303 >> 2)) break;
-        do {
-            singleton5 = exe::GameSettings_GetSingleton(value_303);
-            child_303 = local.field_30.get();
-            if (child_303) {
-                value48 = (local.field_34 - s32(addressOf(child_303))) / 72;
-                if (value39 < value48) break;
-            }
-            child_303 = local.field_30.get();
-        } while (false);
-        do {
-            at<float>(child_303, value40 + 4) = at<float>(singleton5, local.field_88 * 56 + 1300);
-            child_306 = local.field_30.get();
-            object21 = pointer<Object_27>(value39 * 4);
-            p12 = as<s32>(advance(self->forceStaging.field_30.get(), s32(addressOf(object21))));
-            if (child_306) {
-                value43 = (local.field_34 - s32(addressOf(child_306))) / 72;
-                if (value39 < value43) break;
-            }
-            child_306 = local.field_30.get();
-        } while (false);
+        singleton5 = exe::GameSettings_GetSingleton(value_303);
+        child_303 = local.field_30.get();
+        checked::checkIndex<72>(&local.field_2C, value39);
+        at<float>(child_303, value40 + 4) = at<float>(singleton5, local.field_88 * 56 + 1300);
+        checked::checkIndex<4>(&self->forceStaging.field_2C, value39);
+        child_306 = local.field_30.get();
+        object21 = pointer<Object_27>(value39 * 4);
+        p12 = as<s32>(advance(self->forceStaging.field_30.get(), s32(addressOf(object21))));
+        checked::checkIndex<72>(&local.field_2C, value39);
         at<s32>(child_306, value40 + 20) = *p12;
         s32 value_A82 = local.field_A8;
-        if (value_A82 == 0 || value39 >= u32(s32(local.field_AC.address) - value_A82 >> 2)) value_A82 = local.field_A8;
-        do {
-            object22 = pointer<Object_28>(at<s32>(object21, value_A82));
-            child_302 = local.field_30.get();
-            p14 = as<Vec3>(&object22->field_14);
-            local.field_5C = object22->field_14;
-            local.field_60 = p14->y;
-            local.field_64 = p14->z;
-            if (child_302) {
-                value47 = (local.field_34 - s32(addressOf(child_302))) / 72;
-                if (value39 < value47) break;
-            }
-            child_302 = local.field_30.get();
-        } while (false);
-        do {
-            value_602 = bitsOf(local.field_60);
-            p13 = as<Vec3>(&child_302->items_3C[value40]);
-            p13->x = local.field_5C;
-            value_642 = bitsOf(local.field_64);
-            p13->y = floatOf(value_602);
-            p13->z = floatOf(value_642);
-            child_30 = local.field_30.get();
-            if (child_30) {
-                value46 = (local.field_34 - s32(addressOf(child_30))) / 72;
-                if (value39 < value46) break;
-            }
-            child_30 = local.field_30.get();
-        } while (false);
-        do {
-            at<s32>(child_30, value40 + 12) = 13;
-            child_305 = local.field_30.get();
-            if (child_305) {
-                value44 = (local.field_34 - s32(addressOf(child_305))) / 72;
-                if (value39 < value44) break;
-            }
-            child_305 = local.field_30.get();
-        } while (false);
+        checked::checkIndex<4>(&local.field_A4, value39);
+        object22 = pointer<Object_28>(at<s32>(object21, value_A82));
+        child_302 = local.field_30.get();
+        p14 = as<Vec3>(&object22->field_14);
+        local.field_5C = object22->field_14;
+        local.field_60 = p14->y;
+        local.field_64 = p14->z;
+        checked::checkIndex<72>(&local.field_2C, value39);
+        value_602 = bitsOf(local.field_60);
+        p13 = as<Vec3>(advance(child_302, value40 + 60));
+        p13->x = local.field_5C;
+        value_642 = bitsOf(local.field_64);
+        p13->y = floatOf(value_602);
+        p13->z = floatOf(value_642);
+        child_30 = local.field_30.get();
+        checked::checkIndex<72>(&local.field_2C, value39);
+        at<s32>(child_30, value40 + 12) = 13;
+        child_305 = local.field_30.get();
+        checked::checkIndex<72>(&local.field_2C, value39);
         at<s32>(child_305, value40 + 8) = 1;
         const s32 value50 = callVirtual<s32>(pointer<void>(at<s32>(pointer<u8>(self->forceStaging.field_18), 1336)), 7) - 7;
         switch (value50) {
@@ -865,33 +796,13 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             break;
         }
         }
-        do {
-            child_307 = local.field_30.get();
-            if (child_307) {
-                value_34 = local.field_34;
-                value45 = (value_34 - s32(addressOf(child_307))) / 72;
-                if (value39 < value45) break;
-            }
-            value_34 = local.field_34;
-            child_307 = local.field_30.get();
-        } while (false);
-        do {
-            object23 = as<Object_6>(advance(child_307, value40));
-            if (child_307) {
-                value42 = (value_34 - s32(addressOf(child_307))) / 72;
-                if (value39 < value42) break;
-            }
-            child_307 = local.field_30.get();
-        } while (false);
-        do {
-            at<s32>(child_307, value40 + 12) = object23->field_C | value49;
-            child_304 = local.field_30.get();
-            if (child_304) {
-                value41 = (local.field_34 - s32(addressOf(child_304))) / 72;
-                if (value39 < value41) break;
-            }
-            child_304 = local.field_30.get();
-        } while (false);
+        child_307 = local.field_30.get();
+        checked::checkIndex<72>(&local.field_2C, value39);
+        object23 = as<Object_6>(advance(child_307, value40));
+        checked::checkIndex<72>(&local.field_2C, value39);
+        at<s32>(child_307, value40 + 12) = object23->field_C | value49;
+        child_304 = local.field_30.get();
+        checked::checkIndex<72>(&local.field_2C, value39);
         const u32 value_174 = local.field_174;
         auto* object24 = as<Object_6>(advance(child_304, value40));
         if (local.field_170 == value_174) {
@@ -900,13 +811,13 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
             auto* new_ = exe::operator_new(value51 * 4);
             auto* p15 = new_;
             for (i = 0u; i < local.field_170; ++i) {
-                if (p15) p15[i] = local.field_16C.get()[i];
+                if (p15) *advance(p15, s32(i * 4)) = *advance(local.field_16C.get(), s32(i * 4));
             }
             auto* child_16C = local.field_16C.get();
             if (child_16C) exe::free_BF6989(child_16C);
             local.field_16C.address = addressOf(new_);
         }
-        auto* p16 = as<Ref<Object_6>>(local.field_16C.get() + s32(local.field_170));
+        auto* p16 = as<Ref<Object_6>>(advance(local.field_16C.get(), s32(local.field_170 * 4)));
         if (p16) (*p16).address = addressOf(object24);
         ++local.field_170;
         value40 += 72;
@@ -939,19 +850,27 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
         auto* child_3603 = child_183->field_360.get();
         auto* model15 = !child_3603 ? nullptr : child_3603->model_160.get();
         auto* child_5010 = model15->field_50.get();
+        checked::checkIteratorRange(addressOf(child_5010), model15->field_54.address);
+        const u32 noteOwner = addressOf(&model15->field_4C);
         bool leave2 = false;
         for (;;) {
             Object_21* object26 = pointer<Object_21>(at<s32>(pointer<u8>(self->forceStaging.field_18), 864));
             auto* model16 = !object26 ? nullptr : object26->model_160.get();
             auto* child_546 = model16->field_54.get();
+            checked::checkIteratorRange(model16->field_50.address, addressOf(child_546));
+            checked::checkIteratorOwner(noteOwner, addressOf(&model16->field_4C));
             if (child_5010 == child_546) {
                 leave2 = true;
                 break;
             }
+            checked::checkIterator(noteOwner != 0);
+            checked::checkIterator(addressOf(child_5010) < at<u32>(noteOwner, 8));
             if (child_5010->field_4 == noteNode) break;
+            checked::checkIterator(addressOf(child_5010) < at<u32>(noteOwner, 8));
             child_5010 = advance(child_5010, 8);
         }
         if (!leave2) {
+            checked::checkIterator(addressOf(child_5010) < at<u32>(noteOwner, 8));
             const s32 value_05 = child_5010->field_0;
             char* p17 = pointer<char>(value_05 + 12);
             local.field_194.field_4 = 1.0f;
@@ -976,13 +895,13 @@ void UnitController_BuildSubObjectsAndHullBody(UnitController* self) {
                 auto* new_2 = exe::operator_new(value52 * 4);
                 auto* p18 = new_2;
                 for (u32 j = 0u; j < local.field_170; ++j) {
-                    if (p18) p18[j] = local.field_16C.get()[j];
+                    if (p18) *advance(p18, s32(j * 4)) = *advance(local.field_16C.get(), s32(j * 4));
                 }
                 auto* child_16C2 = local.field_16C.get();
                 if (child_16C2) exe::free_BF6989(child_16C2);
                 local.field_16C.address = addressOf(new_2);
             }
-            auto* p19 = as<Ref<Object_6>>(local.field_16C.get() + s32(local.field_170));
+            auto* p19 = as<Ref<Object_6>>(advance(local.field_16C.get(), s32(local.field_170 * 4)));
             if (p19) (*p19).address = addressOf(&local.field_194);
             ++local.field_170;
         }

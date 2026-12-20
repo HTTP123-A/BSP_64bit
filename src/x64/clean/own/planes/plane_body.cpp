@@ -1,4 +1,5 @@
 // plane_body.cpp - the body of a plane: its collision points, what its model shows, the constants of its class, its end.
+#include "../shared/owners.h"
 #include "air_base.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -38,7 +39,7 @@ u32 sweep(Plane* p, u32 first, u32 second, u32 mask, float seconds) {
 bool isLargeOnScreen(const Plane* p) {                                       // near enough for the animation of small parts
     const void* model = at<Ref<void>>(p, 0x360).get();
     void* body = at<Ref<void>>(at<Ref<void>>(model, 0x160).get(), 0x0C).get();
-    void* camera = at<Ref<void>>(theGame(), 0x19FC).get();
+    void* camera = at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x19FC).get();
     struct { Vec3 place; float radius; } seen{};
     call(::game::exe::fn::planes::sphereInView, callVirtual<void*>(body, 18), {&seen, call<void*>(::game::exe::fn::planes::viewOfCamera, camera)});
     const float depth = seen.place.z > 0.01f ? seen.place.z : 0.01f;          // 7C69E5: an unordered depth takes 0.01

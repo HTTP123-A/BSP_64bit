@@ -4,6 +4,7 @@
 #   raw_mem     m8/m16/m32/m64/mf/md, gp<>, global<>          address_of addressOf(
 #   addr_math   u32(x)<<, .address +/-, advance(              exe_call   call*/callVia*/callVirtual*, exe::Fn(
 #   exe_var     exe::var::X and g_XXXXXX                      game_row   GAME_*( rows
+#   singleton   fixed object slots outside shared/owners.h are always errors in readable code
 #   container   String / Array< / Vector< / List< / Tree<     heap_pool  game heap and pool calls
 # Comments and string literals are removed first, so a count inside a comment or a "string" is not a hit.
 # tools/checks/native64_baseline.tsv: folder, metric, count (one line per folder and metric > 0). A count above its baseline = exit 1.
@@ -131,6 +132,66 @@ def lowered(baseline, folders):
         if k[0] not in folders: nb[k] = 0
     return nb
 
+def singleton_slots(root):
+    # Keep the protected list independent of the C++ so deleting an accessor cannot remove a check.
+    names = {r[0] for r in read_tsv(os.path.join(HERE, 'native64_singletons.tsv'))}
+    if not names:
+        raise ValueError('singleton: missing or empty native64_singletons.tsv')
+    variables = {r[2]: int(r[1], 16) for r in read_tsv(os.path.join(root, 'src', 'game', 'exe', 'exe.tsv'))
+                 if r[0] == 'var'}
+    addresses = {variables[name] for name in names}
+    return {name: va for name, va in variables.items() if va in addresses}
+
+
+SLOT_TOKEN = re.compile(r'\b(?P<scope>var|slots)\s*::\s*(?P<name>\w+(?:\s*::\s*\w+)*)'
+                        r"|\b(?P<number>0[xX][\da-fA-F']+|[0-9][0-9']{5,})[uUlL]*\b")
+SLOT_ALIAS = re.compile(r'\bnamespace\s+(\w+)\s*=\s*(?:::)?(?:game::)?(?:exe::)?var((?:::\w+)*)\s*;')
+
+
+def singleton_findings(rel, source, slots):
+    if rel == 'shared/owners.h' or GEN.match(rel):
+        return []
+    code = strip(source)
+    addresses = set(slots.values())
+    failures = []
+    aliases = {'var': '', 'slots': ''}
+    for alias, scope in SLOT_ALIAS.findall(code):
+        aliases[alias] = scope[2:] + '::' if scope else ''
+    token = SLOT_TOKEN
+    if len(aliases) > 2:
+        token = re.compile(SLOT_TOKEN.pattern.replace('var|slots', '|'.join(aliases)))
+    for m in token.finditer(code):
+        if m['name']:
+            if aliases[m['scope']] + re.sub(r'\s+', '', m['name']) not in slots:
+                continue
+        else:
+            number = m['number'].replace("'", '')
+            if int(number, 16 if number.lower().startswith('0x') else 10) not in addresses:
+                continue
+            # The generated table declares the constants. It does not read the slots.
+            if rel == 'exe/addresses.h' and re.search(r'inline constexpr uint32_t \w+ = $', code[max(0, m.start()-128):m.start()]):
+                continue
+        line = code.count('\n', 0, m.start()) + 1
+        failures.append('singleton %s:%d: %s belongs in shared/owners.h' % (rel, line, m[0]))
+    return failures
+
+
+def check_singletons(root):
+    own = own_dir(root)
+    slots = singleton_slots(root)
+    failures = []
+    for folder, dirs, files in os.walk(own):
+        if folder == own:
+            dirs[:] = sorted(d for d in dirs if not GEN.match(d))
+        for name in sorted(files):
+            if name.endswith(EXTS):
+                path = os.path.join(folder, name)
+                rel = os.path.relpath(path, own).replace('\\', '/')
+                with open(path, encoding='utf-8', errors='replace') as f:
+                    failures.extend(singleton_findings(rel, f.read(), slots))
+    return failures
+
+
 def run(root, update=False, init=False, listing=False):
     base_p, done_p = os.path.join(HERE, 'native64_baseline.tsv'), os.path.join(HERE, 'native64_done.tsv')
     folders, files, kinds = scan(root)
@@ -147,6 +208,7 @@ def run(root, update=False, init=False, listing=False):
     if not os.path.exists(base_p): print('native64_ratchet: no baseline (%s); run with --init once' % base_p); return 2
     baseline = read_baseline(base_p)
     fails, better = check(folders, files, kinds, baseline, read_tsv(done_p))
+    fails.extend(check_singletons(root))
     for l in better: print(l)
     for l in fails: print(l)
     if update and not fails:
@@ -163,6 +225,14 @@ def self_test():
         nonlocal ok
         print(('ok   ' if cond else 'FAIL ') + what)
         ok = ok and cond
+    menu = 'menu/test.cpp'
+    slots = {'theGame': 12345678, 'mission::renderer': 12345679}
+    for line in ('global<Ref<Game>>(exe::var::theGame)', 'm32(0x00BC614Eu)',
+                 'static Game* game() { return global<Game*>(var::theGame); }',
+                 'namespace m = exe::var::mission; auto r = global<u32>(m::renderer);'):
+        hits = singleton_findings(menu, '// test\n' + line, slots)
+        expect(len(hits) == 1 and 'singleton menu/test.cpp:2:' in hits[0], 'singleton plant: ' + line)
+    expect(not singleton_findings(menu, 'owners::game<Ref<Game>>(); // var::theGame', slots), 'owner read passes')
     # 1. comments and strings do not count (plant 3)
     t = ('// Ref<u32> a; exe::var::Foo m32(1) addressOf(x) g_ABCDEF\n'
          '/* at<u32>(p, 4);\n GAME_METHOD(1) call(0x1) String */\n'

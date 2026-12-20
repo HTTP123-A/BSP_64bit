@@ -1,4 +1,5 @@
 // spawning.cpp - script functions that bring new units into the battle: at once, or as a request that waits until there is room.
+#include "../shared/owners.h"
 #include "call.h"
 #include "calls_spawning.h"
 
@@ -107,7 +108,7 @@ void walk(Walker& walker, float edge, float direction) {
 Vec3 placeOnBorder(const Ring& ring, const Line& ray, int32_t side, bool isSquadron) {
     constexpr float kFar = 40000.0f;
     constexpr Vec3 kNowhere{0.0f, 10.0f, 0.0f};                              // the game's last resort
-    const float edge = theGame()->borderHigh.x, length = distance(ray.from, ray.to);
+    const float edge = owners::game<Ref<Game>>().get()->borderHigh.x, length = distance(ray.from, ray.to);
     Vec3 target = isOutside(ray.from) ? ring.middle : length > 0.0f ? between(ray.from, ray.to, kFar / length) : ray.from, crossing, corner[2];
     if (!borderCrossing(ray.from, target, &crossing, corner) && isOutside(ring.middle) && isOutside(ray.from)) {
         target.x = std::clamp(target.x, 1.0f - edge, edge - 1.0f);
@@ -225,7 +226,7 @@ PropertyBag* usualProperties(int32_t side) {
     PropertyBag* const bag = newProperties();
     addInteger(bag, "Party", side);
     addInteger(bag, "Race", side != 0 ? 1 : 2);
-    addInteger(bag, "Skill", theGame()->sessionMode != 0 ? 3 : 1);
+    addInteger(bag, "Skill", owners::game<Ref<Game>>().get()->sessionMode != 0 ? 3 : 1);
     addInteger(bag, "OwnerPlayer", kNobody);
     addInteger(bag, "Behaviour", 1);
     return bag;
@@ -286,12 +287,12 @@ void spawnNew(Call& call) { call.read(0, [](const LuaObject* what) { request(*wh
 void isRequested(Call& call) {
     const Text id(call, 0);
     bool found = false;
-    for (const Ref<SpawnRequest>& one : spawnManager()->requests) found |= game::sameName(one->id, id);
+    for (const Ref<SpawnRequest>& one : owners::spawnManager<Ref<SpawnManager>>().get()->requests) found |= game::sameName(one->id, id);
     call.push(found);
 }
 void removeRequest(Call& call) {
     const Text id(call, 0);
-    auto& requests = spawnManager()->requests;
+    auto& requests = owners::spawnManager<Ref<SpawnManager>>().get()->requests;
     for (auto* node = requests.head->next.get(); node != requests.head.get();) {
         SpawnRequest* const one = node->value.get();
         if (!game::sameName(one->id, id)) { node = node->next.get(); continue; }

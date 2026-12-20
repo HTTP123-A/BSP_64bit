@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "directional_shadow_owner_render_ground_ortho_vie_types.h"
 
 namespace game::render_directional_shadow_owner_render_ground_ortho_vie {
-inline Ref<Object_6>& g_F8BBF0 = global<Ref<Object_6>>(game::exe::var::data::waterRenderer);
-inline Ref<FoliageSystem>& g_F8C210 = global<Ref<FoliageSystem>>(game::exe::var::hotScene::detailOptions);
+inline Ref<Object_6>& g_F8BBF0 = owners::waterRenderer<Ref<Object_6>>();
+inline Ref<FoliageSystem>& g_F8C210 = owners::foliage<Ref<FoliageSystem>>();
 namespace exe {
 inline s32 ShadowOwner_BuildViewportMatrix(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A8AAA0, game::exe::fn::render::BSP_ShadowOwner_BuildViewportMatrix, self, {a1, a2}); }
 inline void DirectionalShadow_FitSingleView_Provisional(Word self, Word a1, Word a2, Word a3) { callVia<u32>(k3_00A8AEB0, game::exe::fn::render::BSP_DirectionalShadow_FitSingleView_Provisional, self, {a1, a2, a3}); }

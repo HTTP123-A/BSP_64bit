@@ -1,4 +1,5 @@
 // particle_looks.cpp - the kinds of particles that are seen, as the particle files describe them: what all have in common, then sprites, streaks (axial), floating ones, models, tracers.
+#include "../shared/owners.h"
 #include "particle_kinds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
@@ -54,7 +55,7 @@ Picture pictureOf(const Picture::Corner& from, const Picture::Corner& to) {
 }  // namespace
 
 // ---- pictures
-void* findPicture(const char* name) { return call<void*>(exe::fn::effects::findPicture, global<Ref<void>>(exe::var::effects::atlas), {name}); }
+void* findPicture(const char* name) { return call<void*>(exe::fn::effects::findPicture, owners::atlas<Ref<void>>(), {name}); }
 PictureSeries::PictureSeries(const char* texture) : prefix(Words(texture)[0]), extension(prefix), isSeries(false) {
     // names with spaces are not cut
     std::snprintf(prefix.text, sizeof(prefix.text), "%s", texture ? texture : "");
@@ -124,7 +125,7 @@ bool ParticleKind::loadPictures(const char* texture) {
     if (const void* picture = findPicture(texture)) addPicture(cornersOf(picture)[0], cornersOf(picture)[1]);
     else {                                                                // a texture of its own; loaded now so that it is there later
         const OwnedString file(texture);
-        auto* loaded = callVirtual<CountedObject*>(global<Ref<void>>(exe::var::mission::renderer).get(), 25, {&file, 0});
+        auto* loaded = callVirtual<CountedObject*>(owners::renderer<Ref<void>>().get(), 25, {&file, 0});
         addPicture({0.0f, 0.0f}, {1.0f, 1.0f});
         if (loaded && _InterlockedDecrement(reinterpret_cast<long*>(&loaded->users)) == 0) callVirtual(loaded, 0);
     }
@@ -215,7 +216,7 @@ static void forgetModelsOf(ObjectKind* kind) {
 // NAME.mdl, or NAME01.mdl: then all numbers from there on
 void ObjectKind::loadModels(const char* file) {
     forgetModelsOf(this);
-    void* files = global<Ref<void>>(exe::var::mission::fileSystem).get();
+    void* files = owners::fileSystem<Ref<void>>().get();
     OwnedString resolved(file ? file : "");
     call(exe::fn::effects::resolveName, files, {&resolved});
     const std::string path(resolved.view());

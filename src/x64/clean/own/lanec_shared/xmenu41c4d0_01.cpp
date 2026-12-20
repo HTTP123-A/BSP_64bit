@@ -1,5 +1,6 @@
 // xmenu41c4d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xmenu41c4d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -234,6 +235,7 @@ void function_81C330(RefPtrRange* refPtrRange, RefPtrRange* refPtrRange2, RefPtr
 
 // 81DB50
 Object_42* function_81DB50(Object_41* self, Object_42* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* refPtrRange_8 = self->refPtrRange_8.get();
         exe::STL_CopyRefPtr(arg5, refPtrRange_8, arg3);
@@ -325,6 +327,7 @@ s32 Copy48hRecords(s32 arg1, s32 arg2, s32 arg3) {
 
 // 92FEC0
 Object_45* function_92FEC0(DynShapeDescVector* self, Object_45* object, DynShapeDescVector* dynShapeDescVector, s32 arg3, DynShapeDescVector* dynShapeDescVector2, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(dynShapeDescVector), addressOf(dynShapeDescVector2));
     if (arg3 != arg5) self->field_8 = exe::Copy48hRecords(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->dynShapeDescVector_0.address = addressOf(dynShapeDescVector);
@@ -340,7 +343,7 @@ Object_45* function_931610(DynShapeDescVector* self, u32 arg1, DynShapeDescVecto
         object = nullptr;
     }
     else {
-        Object_45* object2 = pointer<Object_45>((self->field_8 - value_4) / 72);
+        Object_45* object2 = pointer<Object_45>((s32(u32(self->field_8) - value_4)) / 72);
         object = object2;
     }
     if (addressOf(object) < arg1) {
@@ -349,20 +352,24 @@ Object_45* function_931610(DynShapeDescVector* self, u32 arg1, DynShapeDescVecto
             value = 0;
         }
         else {
-            const s32 value2 = (self->field_8 - value_4) / 72;
+            const s32 value2 = (s32(u32(self->field_8) - value_4)) / 72;
             value = value2;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         return exe::STL_Vector_InsertN(self, self, value_8, s32(arg1) - value, &local);
     }
     if (value_4 == 0) return object;
     const s32 value_82 = self->field_8;
-    Object_45* object3 = pointer<Object_45>((value_82 - value_4) / 72);
+    Object_45* object3 = pointer<Object_45>((s32(u32(value_82) - value_4)) / 72);
     auto* object4 = object3;
     if (arg1 >= addressOf(object4)) return object4;
+    checked::checkIteratorRange(value_4, value_82);
     const s32 value_42 = self->field_4;
-    const s32 value3 = value_42 + s32(arg1 * 72);
+    checked::checkIteratorRange(value_42, self->field_8);
+    const s32 value3 = s32(u32(value_42) + arg1 * 72);
     local.field_4 = value_42;
+    checked::checkIteratorPoint(self, value3);
     auto* result = exe::function_92FEC0(self, &local, self, value3, self, value_82);
     return result;
 }

@@ -1,5 +1,6 @@
 // effect_library.cpp - the kinds of effects, read from the Lua table "Effects" when they are first wanted, and the particle files that stay loaded.
 //   Effects = { [12] = { Name = "Explosion", { Type = "Particle", ... }, smoke = { Type = "Particle", ... } }, ... }
+#include "../shared/owners.h"
 #include "../mission/script_value.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "effect_parts.h"
@@ -129,7 +130,7 @@ EffectKinds* constructKinds(EffectKinds* all) {
 void destroyKinds(EffectKinds* all) {
     all->kinds.destroy();
     all->kinds.count = 0;
-    global<u32>(exe::var::effects::theKinds) = 0;
+    owners::effectKindsPlace<u32>() = 0;
     all->table = exe::vtable::NoTable;
 }
 
@@ -270,7 +271,7 @@ struct FileLibrary {                                                      // wha
         file.construct(path.view());
         file.names.append(path);
         FileDate date;
-        file.date = *call<FileDate*>(exe::fn::effects::fileDate, global<Ref<void>>(exe::var::mission::fileSystem).get(), {&date, &path});
+        file.date = *call<FileDate*>(exe::fn::effects::fileDate, owners::fileSystem<Ref<void>>().get(), {&date, &path});
         if (!sameName(path, name)) file.names.append(name);
         file.object.address = object;
         appendFile(&files, &file);
@@ -289,7 +290,7 @@ struct FileLibrary {                                                      // wha
     }
 };
 u32 acquireFile(FileLibrary* library, const String* wanted, u32 how, bool isUsed, bool mayLoad) {
-    call(exe::fn::effects::pumpMessages, global<Ref<void>>(exe::var::application));                                        // loading may take long: Windows must not think the program hangs
+    call(exe::fn::effects::pumpMessages, owners::application<Ref<void>>());                                        // loading may take long: Windows must not think the program hangs
     const SimplePath name(*wanted);
     if (const u32 object = library->find(name)) return library->use(object);
     String fullPath;

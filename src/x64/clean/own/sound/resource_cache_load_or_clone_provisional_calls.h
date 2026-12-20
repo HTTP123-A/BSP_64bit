@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "resource_cache_load_or_clone_provisional_types.h"
 
 namespace game::sound_resource_cache_load_or_clone_provisional {
-inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(game::exe::var::mission::fileSystem);
-inline Ref<Win32Platform>& g_109CF04 = global<Ref<Win32Platform>>(game::exe::var::application);
+inline Ref<VFS>& g_109CEEC = owners::fileSystem<Ref<VFS>>();
+inline Ref<Win32Platform>& g_109CF04 = owners::application<Ref<Win32Platform>>();
 namespace exe {
 inline s32 SoundResourceCacheRecord_DestroyStorage_Provisional(Word self) { return callVia<s32>(k3_00A842E0, game::exe::fn::files::BSP_SoundResourceCacheRecord_DestroyStorage_Prov, self); }
 inline s32 SoundResourceCacheRecord_Append_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A84530, game::exe::fn::files::BSP_SoundResourceCacheRecord_Append_Provisional, self, {a1}); }

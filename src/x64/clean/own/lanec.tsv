@@ -4975,7 +4975,6 @@
 00CE1000	proven	lanec_shared	shared	2	0/-1	350	known	function_CE1000
 00CE1010	proven	lanec_shared	shared	1	0/-1	350	known	function_CE1010
 00CE1020	proven	lanec_shared	shared	6	0/-1	350	passed	function_CE1020
-00CE1040	proven	lanec_shared	shared	2	0/-1	350	known	WeakHandlePool_DestroyStatic
 00CE1050	proven	lanec_shared	shared	12	0/-1	350	known	function_CE1050
 00CE1080	proven	lanec_shared	shared	6	0/-1	350	passed	function_CE1080
 00CE10FA	untested	lanec_shared	shared	0	0/-1	0	passed	sub_CE10FA

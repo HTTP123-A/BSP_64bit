@@ -1,6 +1,7 @@
 // scene_render.cpp - a picture of the world, step by step: depths and normals first, the world, water and glass, the cockpit, light effects,
 // film and distortion on the way to the screen. And the queue of the smaller pictures (shadows, reflections) that are drawn before it.
 // Each list of entries is sorted once for a picture: nothing the order depends on changes between the steps. The game sorts again in every step.
+#include "../shared/owners.h"
 #include "order_check.h"
 
 namespace game::render {
@@ -19,8 +20,8 @@ struct Command {
 };
 AT(Command, batches, 0xC); AT(Command, label, 0x14); AT(Command, view, 0x28);
 namespace slots { constexpr int kCanDraw = 11, kBindTargets = 38, kMark = 69, kScreenDepth = 75, kBindTexture = 76; }
-void bindTargets(FrameTargets* targets) { callVirtual(renderer(), slots::kBindTargets, {targets}); }
-bool canDrawNow() { return (callVirtual(renderer(), slots::kCanDraw) & 0xFF) != 0; }
+void bindTargets(FrameTargets* targets) { callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kBindTargets, {targets}); }
+bool canDrawNow() { return (callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kCanDraw) & 0xFF) != 0; }
 
 void startCamera(CameraFields* camera) { call(::game::exe::fn::camera::executeFrameCommand, camera); }        // tells the card its viewport and clears
 void showCamera(CameraFields* camera) { call(::game::exe::fn::camera::submitViewToRenderer, camera); }
@@ -41,7 +42,7 @@ void checkOrder(const Command& command, List list) { if (OrderCheck::isOn()) pic
 void drawBoth(const Command& command) { for (List list : {kSolid, kClear}) drawBatch(command.batches[list].get(), list, command.camera()); }
 class Step {                                                              // the name of what is drawn now, for whoever asks the service
 public:
-    explicit Step(const String& name) { if (void* service = global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get()) call(::game::exe::fn::renderDiagnostics::setCommandLabel, service, {&name}); }
+    explicit Step(const String& name) { if (void* service = owners::renderService<Ref<void>>().get()) call(::game::exe::fn::renderDiagnostics::setCommandLabel, service, {&name}); }
     explicit Step(std::string_view name) : Step(static_cast<const String&>(OwnedString(name))) {}
     ~Step() { call(::game::exe::fn::renderDiagnostics::resetCommandLabel, 0); }
     Step(const Step&) = delete;
@@ -50,13 +51,13 @@ public:
 
 // ---- the queue
 void drawCommand(Command* self) {
-    if (!device()->canDraw()) return;
+    if (!owners::renderer<Ref<Device>>().get()->canDraw()) return;
     CameraFields* camera = self->camera();
     bindTargets(self->view->targets.get());
     startCamera(camera);
     useCamera(camera, self->scene.get());
     const Step step(self->label);
-    callVirtual(renderer(), slots::kMark, {self->marker});
+    callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kMark, {self->marker});
     if (!canDrawNow()) return;
     sortBoth(*self, queueCheck);
     drawBoth(*self);
@@ -115,7 +116,7 @@ void drawSharpNode(SceneRenderer* self, Command* command, FrameTargets* targets)
 void prepareNumbers(SceneRenderer* self, CameraFields* camera) {          // what the shaders of this picture want to know
     const Vec3 up = *call<const Vec3*>(::game::exe::fn::render::up, camera), right = *call<const Vec3*>(::game::exe::fn::effects::rightOfCamera, camera), sun = unit(self->toSun);
     self->sunOnScreen = {-0.5f * dot(sun, right), -0.5f * dot(sun, up)};
-    call(::game::exe::fn::render::remember, &at<u32>(self, kHistory), {*reinterpret_cast<const float*>(global<Ref<u8>>(::game::exe::var::timer).get() + 4), camera});
+    call(::game::exe::fn::render::remember, &at<u32>(self, kHistory), {*reinterpret_cast<const float*>(owners::timer<Ref<u8>>().get() + 4), camera});
     at<Matrix>(self, kLastViewCopy) = at<Matrix>(self, kLastView);
     Matrix fromScreen;
     callRegisters(::game::exe::fn::cameraInput::inverse, &fromScreen, call<const Matrix*>(::game::exe::fn::planes::viewOfCamera, camera));
@@ -170,7 +171,7 @@ void drawWorld(SceneRenderer* self, Command* command) {
     checkOrder(*command, kClear);
     drawBoth(*command);
     copyIfWanted(world);
-    for (u32 i = 0; i < kPictures; ++i) callVirtual(renderer(), slots::kBindTexture, {i, 0});
+    for (u32 i = 0; i < kPictures; ++i) callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kBindTexture, {i, 0});
 }
 void blurMotion(SceneRenderer* self, Command* command) {
     CameraFields* camera = command->camera();
@@ -219,7 +220,7 @@ void lightWorld(SceneRenderer* self, Command* command) {                  // lig
     bindTargets(nullptr);
     camera->clearColour = ::game::exe::var::render::makesSteps;
     if (hasCockpit) call(::game::exe::fn::render::startCockpit, self->cockpit, {camera, targets});
-    setTargets(targets, lit->surface.get(), callVirtual<Surface*>(renderer(), slots::kScreenDepth));
+    setTargets(targets, lit->surface.get(), callVirtual<Surface*>(owners::renderer<Ref<Renderer>>().get(), slots::kScreenDepth));
     bindTargets(targets);
     use(self->light.get(), 0, self->world->texture.get());
     drawOn(self->light.get(), targets);
@@ -307,7 +308,7 @@ void drawPicture(SceneRenderer* self, Command* command) {
     lightWorld(self, command);
     work(self->sharpness);
     const u32 marker[3] = {0, 0x10, 0x70};
-    callVirtual(renderer(), slots::kMark, {marker});
+    callVirtual(owners::renderer<Ref<Renderer>>().get(), slots::kMark, {marker});
     finishLight(self);
     showOnScreen(self, camera);
     call(::game::exe::fn::render::drawNumbers, self);

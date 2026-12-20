@@ -123,10 +123,16 @@ void enterSearch(SearchState* state) {
 }
 void leaveSearch(SearchState* state) { state->elapsed = 0.0f; }
 
-bool hasSearchedEnough(const SearchState* state, const Director* director) {
+float searchTime() {
     struct Settings { u8 unknown000[0x4D4]; float searchTime; };
-    const float most = call<const Settings*>(::game::exe::fn::settings::get, 0)->searchTime;
-    return state->elapsed > most && (director->stance == 2 || state->elapsed > most + 5.0f);
+    return call<const Settings*>(::game::exe::fn::settings::get, 0)->searchTime;
+}
+// As the exe (9F369F .. 9F3718): the unit is asked for its director only when the time is over, and again for each use of the answer.
+void endSearchWhenOver(const SearchState* state) {
+    if (!(state->elapsed > searchTime())) return;
+    const auto director = [state] { return directorOf(state->task.brain->ship.get()); };
+    if (!director()) return;
+    if (director()->stance == 2 || state->elapsed > searchTime() + 5.0f) endOrder(director(), ::game::exe::var::attackMoveOrder);
 }
 void stepSearch(SearchState* state, float seconds) {                         // in circles round the place
     constexpr float kLeastCircle = 500.0f, kMostStep = 300.0f, kMostNear = 80000.0f, kOutside = 30.0f, kInside = 200.0f;  // metres; the third square metres
@@ -134,25 +140,29 @@ void stepSearch(SearchState* state, float seconds) {                         // 
     const Ship* ship = brain->ship.get();
     state->elapsed += seconds;
     if (!brain->target) return holdHeadingAndStop(&state->task);
-    if (Director* director = directorOf(ship); director && hasSearchedEnough(state, director)) endOrder(director, ::game::exe::var::attackMoveOrder);
+    endSearchWhenOver(state);
     const Point place = mapPoint(positionOf(ship));
-    const Circle circle{mapPoint(brain->goal), std::max(turnRadius(brain->type.get()), kLeastCircle) * randomBetween(1.2f, 1.5f)};
+    const float turn = turnRadius(brain->type.get());
+    const Circle circle{mapPoint(brain->goal), (turn > kLeastCircle ? turn : kLeastCircle) * randomBetween(1.2f, 1.5f)};
     Point goal;
     passingPoint(&goal, &circle, &place, std::min(circle.radius, kMostStep), true);
     keepInWorld(&goal, 10.0f);
     const Point way = goal - place;
-    const float near = ship->type->length * 1.5f, square = dot(way, way);
-    if (square > std::min(near * near, kMostNear)) {
+    float heading = headingOf(ship);                                         // the exe asks the ship always (9F3869), also when the way gives the answer
+    const float square = dot(way, way);
+    if (square > 1.0f) heading = std::atan2(way.x, way.y);
+    const float near = ship->type->length * 1.5f;
+    if (square > (kMostNear > near * near ? near * near : kMostNear)) {
         brain->navigation.steering.throttleMode = 1;
         setGoal(&brain->navigation, &goal, false, 0);
         brain->mostThrottle = 1.0f;
     } else {
-        holdHeading(&state->task, square > 1.0f ? std::atan2(way.x, way.y) : headingOf(ship));
+        holdHeading(&state->task, heading);
         brain->mostThrottle = 0.5f;
     }
-    if (state->chargesLeft < 0.0f) return;
+    if (!(state->chargesLeft >= 0.0f)) return;                               // written as the exe's jumps (9F3966, 9F3986, 9F3992): no number = no charges
     const float distance = distanceToGoal(state);
-    if (distance <= state->distance + kOutside && distance >= kInside) return;
+    if (!(distance > static_cast<double>(state->distance) + kOutside || kInside > distance)) return;
     state->chargesLeft -= seconds;
     dropDepthCharges(state);
 }

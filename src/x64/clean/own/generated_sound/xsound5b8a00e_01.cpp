@@ -1,13 +1,14 @@
 // xsound5b8a00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b8a00e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b8a00e {
 namespace {
 // 5B8A00
 void VoicePanel_ResetRow(VoicePanel* self, s32 extra, s32 arg1) {
-    const s32 value_94 = self->field_94;
+    checked::checkIndex<52>(advance(self, 0x90), arg1);
     String string{};
     string.construct(pointer<char>(game::exe::var::strings::empty));
     if (string.length != 0 && g_F88989 != 0) {
@@ -53,7 +54,9 @@ void VoicePanel_ResetRow(VoicePanel* self, s32 extra, s32 arg1) {
 // 5B8DD0
 void function_5B8DD0(Object_6* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::function_5B81B0(self, local, self, value_4, self, value_8);
 }

@@ -1816,6 +1816,7 @@ fn	0xB84DC0	ocean::fog88	-	lifted
 fn	0xB84DE0	ocean::fog8C	-	lifted	
 fn	0xB84E00	ocean::fog90	-	lifted	
 var	0xE1891C	ocean::shadowLook	-	lifted	
+fn	0xBA6C40	ocean::constructField	-	-	Ocean wave field constructor
 fn	0xBA6FB0	ocean::createField	-	lifted	
 fn	0xB97100	ocean::startSpectrum	-	lifted	
 fn	0xB9DD90	ocean::setSpectrum	-	lifted	

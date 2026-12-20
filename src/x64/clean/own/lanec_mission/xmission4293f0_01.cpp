@@ -1079,6 +1079,7 @@ void STL_inst_86B0B0(Object_36* self, u32) {
     local.field_0.address = addressOf(object);
     for (;;) {
         const s32 value_4 = object->field_4;
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (local.field_4 == value_4) return;
         exe::STL_IntPointerTree18_IncrementCheckedIterator(&local);
     }

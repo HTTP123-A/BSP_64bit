@@ -1,5 +1,6 @@
 // xshared429070_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xshared429070_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -39,7 +40,9 @@ s32 STL_NativeStringRange_AssignDispatch(s32 arg1, s32 arg2, s32 arg3) {
 // 498FF0
 void STL_CheckedNativeStringVector_Clear(Object_2* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::STL_CheckedNativeStringVector_EraseRange(self, local, self, value_4, self, value_8);
 }
@@ -290,6 +293,7 @@ void* function_92FBF0(u32 value, Object_7* object, s32 arg2, Object_8* object2) 
 
 // 92FE20
 Object_10* function_92FE20(Object_9* self, Object_10* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_92F010(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;

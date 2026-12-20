@@ -11,6 +11,7 @@
 // n = (fwdZ, -fwdX): no sign convention of the body's w needed). While the renderer draws the wake (its capability bit), the game's own ship trails
 // (foam parts, type 4, of the effects BowWave_* / SternWave_* near a listed ship) are kept invisible: 0x872790 runs as before and its ribbon gets
 // alpha 0 (0x872080 SetAlpha is forced to 0 too), so the "old wake under the new one" is gone; torpedo and periscope trails are not touched.
+#include "../shared/owners.h"
 #include "ship_wake.h"
 #include "../shared/game.h"
 #include "../../../d3d9/ring.h"
@@ -121,7 +122,7 @@ void send() {
     if (!(*x32::ring::host_caps() & wake::kHostCapShipWake)) return;      // a renderer without the wake: nothing to send
     const u32 frame = x32::ring::frame();
     if (frame == s.lastFrame) return;                                     // several updates in one picture: the first one is enough
-    const u32 game = at<u32>(::game::exe::var::theGame);
+    const u32 game = owners::game<u32>();
     if (!plausible(game)) return;
     const u32 world = at<u32>(game + kGameWorld);
     if (!plausible(world)) return;

@@ -3529,15 +3529,6 @@ void enter_CE0B90(Cpu& c) {
     { leaveTo(c, entry, 0xAF5FF0u); return; }  // NativeParticleModelPool_Destroy
 }
 
-// CE0BE0 ParticleParameterPool_StaticDestroy
-void enter_CE0BE0(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0xF8D344u;
-    { leaveTo(c, entry, 0xB002C0u); return; }  // Pool128x16_Destroy
-}
-
 // CE0BF0 NativeMaterialPool_DestroyStatic
 void enter_CE0BF0(Cpu& c) {
     using namespace plain;
@@ -3799,15 +3790,6 @@ void enter_CE1000(Cpu& c) {
     { leaveTo(c, entry, 0xBC6D10u); return; }  // LightningModelPool_Destroy
 }
 
-// CE1040 WeakHandlePool_DestroyStatic
-void enter_CE1040(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x109CE94u;
-    { leaveTo(c, entry, 0xB002C0u); return; }  // Pool128x16_Destroy
-}
-
 x32::Rep rows[] = {
     {0x00403850, "lanef_plain", "Dyn_Scene_LCPSolver2Task_vslot0", enter_403850},
     {0x004313D0, "lanef_plain", "Entity_SetName", enter_4313D0},
@@ -3851,7 +3833,6 @@ x32::Rep rows[] = {
     {0x00CE0B60, "lanef_plain", "function_CE0B60", enter_CE0B60},
     {0x00CE0B70, "lanef_plain", "StaticNativeTracelinePool_DestroyAtExit", enter_CE0B70},
     {0x00CE0B90, "lanef_plain", "Static_DestroyParticleModelPool", enter_CE0B90},
-    {0x00CE0BE0, "lanef_plain", "ParticleParameterPool_StaticDestroy", enter_CE0BE0},
     {0x00CE0BF0, "lanef_plain", "NativeMaterialPool_DestroyStatic", enter_CE0BF0},
     {0x00CE0C00, "lanef_plain", "NativeMaterialParameterPool_DestroyStatic", enter_CE0C00},
     {0x00CE0C90, "lanef_plain", "D3D9SurfacePool_StaticDestroy", enter_CE0C90},
@@ -3881,7 +3862,6 @@ x32::Rep rows[] = {
     {0x00CE0FE0, "lanef_plain", "function_CE0FE0", enter_CE0FE0},
     {0x00CE0FF0, "lanef_plain", "function_CE0FF0", enter_CE0FF0},
     {0x00CE1000, "lanef_plain", "function_CE1000", enter_CE1000},
-    {0x00CE1040, "lanef_plain", "WeakHandlePool_DestroyStatic", enter_CE1040},
 };
 const bool installed = install(rows);
 }  // namespace

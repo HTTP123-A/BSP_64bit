@@ -103,7 +103,7 @@ struct Powerups {
     void addModifier(s32 kind, float factor, const PowerupClass* from, PowerupItem* item, s32 player, const Unit* unit);
 };
 AT(Powerups, items, 0x20); AT(Powerups, modifiers, 0x80); AT(Powerups, unknown140, 0x140); AT(Powerups, slots, 0x14C); AT(Powerups, unknown1B8, 0x1B8);
-inline Powerups* powerups() { return game::global<Ref<Powerups>>(exe::var::modifiers).get(); }
+
 }  // namespace mission
 
 namespace game {

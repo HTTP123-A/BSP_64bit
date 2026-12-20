@@ -1,4 +1,5 @@
 // camera.cpp - making, turning and asking the camera; the six planes around what it sees.
+#include "../shared/owners.h"
 #include "camera.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -111,12 +112,12 @@ void setViewport(Camera* self, CountedObject* to) { if (self->viewport.get() != 
 void drawBelowCamera(Camera* self, u32 context, float detail, float visibility, u32 inside) { call(::game::exe::fn::scene::drawChildren, self, {context, detail, visibility, inside}); }
 
 enum RendererFunction { kClear = 2, kScreen = 12, kSetCamera = 40, kUseViewport = 41 };
-void* renderer() { return x32::gp<void>(global<u32>(::game::exe::var::mission::renderer)); }
-void clearScreen(Camera* self) { callVirtual(renderer(), kClear, {0, 0, self->clearWhat, &self->clearColour, self->clearDepth, self->clearStencil}); }
+
+void clearScreen(Camera* self) { callVirtual(x32::gp<void>(owners::renderer<u32>()), kClear, {0, 0, self->clearWhat, &self->clearColour, self->clearDepth, self->clearStencil}); }
 void beginPicture(Camera* self) {
     if (!self->clearsScreen) return;
-    callVirtual(renderer(), kSetCamera, {self});
-    callVirtual(renderer(), kUseViewport, {self->viewport});
+    callVirtual(x32::gp<void>(owners::renderer<u32>()), kSetCamera, {self});
+    callVirtual(x32::gp<void>(owners::renderer<u32>()), kUseViewport, {self->viewport});
     clearScreen(self);
 }
 
@@ -135,7 +136,7 @@ Camera* constructCamera(Camera* self, const String* name) {
     struct Screen { u8 a[0xC]; s32 width, height; };                      // the viewport takes all of it
     s32 corner[2]{0, 0};
     call(::game::exe::fn::scene::viewportSetOrigin, viewport, {corner});
-    const s32 height = callVirtual<const Screen*>(renderer(), kScreen)->height, width = callVirtual<const Screen*>(renderer(), kScreen)->width;   // B71B46, B71B4D: asked twice
+    const s32 height = callVirtual<const Screen*>(x32::gp<void>(owners::renderer<u32>()), kScreen)->height, width = callVirtual<const Screen*>(x32::gp<void>(owners::renderer<u32>()), kScreen)->width;   // B71B46, B71B4D: asked twice
     s32 size[2]{width, height};
     call(::game::exe::fn::render::viewportSize, viewport, {size});
     call(::game::exe::fn::scene::viewportSetNearest, viewport, {0.0f});

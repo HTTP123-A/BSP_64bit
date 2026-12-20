@@ -1,11 +1,12 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hud_support_manager_screen_exit_types.h"
 
 namespace game::menu_hud_support_manager_screen_exit {
-inline Ref<Object_9>& g_E188A8 = global<Ref<Object_9>>(game::exe::var::theGame);
-inline s32& g_E188D8 = global<s32>(game::exe::var::playerObject);
-inline Ref<InGameInterface>& g_E198C4 = global<Ref<InGameInterface>>(game::exe::var::view);
+inline Ref<Object_9>& g_E188A8 = owners::game<Ref<Object_9>>();
+inline s32& g_E188D8 = owners::playerObject<s32>();
+inline Ref<InGameInterface>& g_E198C4 = owners::view<Ref<InGameInterface>>();
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 HudCounters_RestoreHiddenA5(Word self) { return callVia<s32>(k3_00529060, game::exe::fn::hud::BSP_HudCounters_RestoreHiddenA5, self); }

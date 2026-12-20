@@ -1,4 +1,5 @@
 // director_queue.cpp - what stands in the queue of orders and how orders get in and out of it.
+#include "../../shared/owners.h"
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -307,7 +308,7 @@ void addPoint(DrawnPath* path, const Vec3* point, u32 restart, u32 slot) {
     start = global<Vec3>(exe::var::nowhere);
     if (points->size() > 0) start = *call<const Vec3*>(exe::fn::shared::fn_59CAE0, points, {frame + kFrom, 0});
     call(exe::fn::other::BSP_Point3Vector_ClipToWorldBounds, points);
-    const u32 game = global<u32>(exe::var::theGame);
+    const u32 game = owners::game<u32>();
     if (call<u8>(exe::fn::planes::isOutsideMap, game, {point}) != 0 && !(points->first && points->size() >= kMostOffMap)) {
         from = *point;
         if (!static_cast<u8>(restart) && points->size() != 0) {

@@ -1,5 +1,6 @@
 // profile.h - what is kept for a player between two games: name, progress, medals, unlocked things, options of the lobby.
 #pragma once
+#include "../shared/owners.h"
 #include "mission_progress.h"
 
 namespace mission {
@@ -71,7 +72,7 @@ private:
 };
 AT(Profile, saveName, 0x34); AT(Profile, displayName, 0x50); AT(Profile, hasVoice, 0x59); AT(Profile, progress, 0x64); AT(Profile, unlocks, 0x70); AT(Profile, checkpoints, 0x94);
 AT(Profile, bonusNames, 0xAC); AT(Profile, newBonuses, 0xBC); AT(Profile, japaneseNoseArt, 0xE0); AT(Profile, dropRateDC, 0xF0);
-inline Profile& profile() { return *reinterpret_cast<Profile*>(reinterpret_cast<u8*>(&theGame()) + 0x650); }
+inline Profile& profile() { return *reinterpret_cast<Profile*>(reinterpret_cast<u8*>(&(*owners::game<Ref<Game>>().get())) + 0x650); }
 }  // namespace mission
 
 namespace game {

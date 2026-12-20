@@ -1,4 +1,5 @@
 // repair.cpp - the crew against damage: hull, broken weapons, failures, fire and water; the points a player gives to each; the dock that fills the torpedo tubes.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -203,7 +204,7 @@ s32 repairKindOf(u32 length, Ref<char> characters) {                         // 
 void stepInDock(Ship* ship, float seconds) {
     stepDock(ship, seconds);
     setRef(ship->repairZone, dockAround(ship, ship->place()));
-    if (theGame()->sessionMode == 2) return;
+    if (owners::game<Ref<Game>>().get()->sessionMode == 2) return;
     if (!ship->repairZone) {
         ship->rearmSeconds = 0.0f;
         ship->dockFactor = 1.0f;

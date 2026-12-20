@@ -1,27 +1,28 @@
 // calls_setup.h - the functions of the game behind setup.cpp: loading, classes, light and weather, message maps, powerups, saved scores.
 #pragma once
+#include "../shared/owners.h"
 #include "calls_screens.h"
 #include "../shared/limits.h"
 
 namespace script {
 // ---- loading
 struct WaitScreen;
-inline WaitScreen* waitScreen() { return global<Ref<WaitScreen>>(::game::exe::var::menu::pleaseWait).get(); }
+
 inline void showWait(WaitScreen* screen) { thiscall<void, ::game::exe::fn::pleaseWaitScreen::showWithWorker>(screen, 1); }
 inline void hideWait(WaitScreen* screen) { thiscall<void, ::game::exe::fn::pleaseWaitScreen::hide>(screen); }
-inline void takeControl(bool on) { thiscall<void, ::game::exe::fn::session::setCinematic>(theGame(), static_cast<uint32_t>(on), 0, 1); }
+inline void takeControl(bool on) { thiscall<void, ::game::exe::fn::session::setCinematic>(owners::game<Ref<Game>>().get(), static_cast<uint32_t>(on), 0, 1); }
 inline void updateEffects(float seconds, const SceneCamera* camera) { thiscall<void, ::game::exe::fn::effectManager::update>(cdecl_<void*, ::game::exe::fn::effects::allEffects>(), seconds, camera); }
 struct Sound { union { FIELD(0x78, Ref<uint8_t>, rain); }; };
-inline Sound* sound() { return global<Ref<Sound>>(::game::exe::var::mission::sounds).get(); }
+
 inline void placeListener() {                                                                             // hears from where the camera is
     Vec3 speed;
     float turn[16];                                                                                       // the whole matrix: 0x68A670 writes 64 bytes
-    thiscall<void, ::game::exe::fn::gameInterface::getSoundListener>(hud(), turn, &speed);
-    vcall<void, 0x4>(sound(), turn, speed.x, speed.y, speed.z);
+    thiscall<void, ::game::exe::fn::gameInterface::getSoundListener>(owners::view<Ref<Hud>>().get(), turn, &speed);
+    vcall<void, 0x4>(owners::sounds<Ref<Sound>>().get(), turn, speed.x, speed.y, speed.z);
 }
-inline void enterFileBlock(const String& name) { thiscall<void, ::game::exe::fn::vfs::enterFileBlock>(global<Ref<void>>(::game::exe::var::mission::fileSystem).get(), &name, 1); }
-inline void registerTexts(const String& table) { thiscall<void, ::game::exe::fn::localization::registerTableName>(global<Ref<void>>(::game::exe::var::mission::translator).get(), &table); }
-inline void reloadTexts() { thiscall<void, ::game::exe::fn::localization::reloadTables>(global<Ref<void>>(::game::exe::var::mission::translator).get(), 0); }
+inline void enterFileBlock(const String& name) { thiscall<void, ::game::exe::fn::vfs::enterFileBlock>(owners::fileSystem<Ref<void>>().get(), &name, 1); }
+inline void registerTexts(const String& table) { thiscall<void, ::game::exe::fn::localization::registerTableName>(owners::translator<Ref<void>>().get(), &table); }
+inline void reloadTexts() { thiscall<void, ::game::exe::fn::localization::reloadTables>(owners::translator<Ref<void>>().get(), 0); }
 inline void showSafeZone() {
     const game::OwnedString page("SafeZoneGui");
     vcall<void, 0x34>(thiscall<void*, ::game::exe::fn::weaponGroups::loadPage>(cdecl_<void*, ::game::exe::fn::gui::managerOf>(), static_cast<const String*>(&page), 1, 0), 1);
@@ -44,21 +45,21 @@ inline void growClassList(ClassList* list, int32_t count) { thiscall<void, ::gam
 inline void needClassFor(int32_t number, int32_t side) { fastcall<void, ::game::exe::fn::mission::needUnitClass>(ptr<void>(static_cast<uint32_t>(number)), static_cast<uint32_t>(side)); }
 
 // ---- light, sky, water
-inline void ensureLight() { thiscall<void, ::game::exe::fn::scene::ensureDefaultLighting>(theGame()); }
-inline void setSky(const String& name) { thiscall<void, ::game::exe::fn::atmosphere::replaceSkyBox>(theGame()->atmosphere.get(), &name); }
+inline void ensureLight() { thiscall<void, ::game::exe::fn::scene::ensureDefaultLighting>(owners::game<Ref<Game>>().get()); }
+inline void setSky(const String& name) { thiscall<void, ::game::exe::fn::atmosphere::replaceSkyBox>(owners::game<Ref<Game>>().get()->atmosphere.get(), &name); }
 inline void setShallowWater(void* water, const String& name) { thiscall<void, ::game::exe::fn::forward::handle>(water, &name); }
 inline void setRainDrops(float share) { stdcall_<void, ::game::exe::fn::rain::setDropNumPercent>(share); }
 inline uint32_t cloudKind() { return cdecl_<uint32_t, ::game::exe::fn::script::cloudKindCall>(); }
 inline void setCloudAlpha(CloudNode* cloud, float alpha) { thiscall<void, ::game::exe::fn::cloudInstance::setAlpha>(cloud, alpha); }
 inline void setAlphaOfAll(CloudNode* node, float alpha) { thiscall<void, ::game::exe::fn::scene::nodeSetAlphaRecursive>(node, alpha); }
 inline void addFish(int32_t kind, const Vec3& place) { fastcall<void, ::game::exe::fn::fishSchool::createFromDesc>(ptr<void>(static_cast<uint32_t>(kind)), game::addressOf(&place)); }      // ? kind
-inline void addFloatsam(const LuaObject& what) { callWithValue(::game::exe::fn::buoyField::tempAddFloatsam, theGame()->traffic.get(), {}, what, {}); }
-inline void addTraffic(const LuaObject& what) { callWithValue(::game::exe::fn::trafficManager::tempAddAnim, theGame()->traffic.get(), {}, what, {}); }
-inline void removeAdded(const String& name) { thiscall<void, ::game::exe::fn::trafficManager::removeTempAdded>(theGame()->traffic.get(), &name); }
+inline void addFloatsam(const LuaObject& what) { callWithValue(::game::exe::fn::buoyField::tempAddFloatsam, owners::game<Ref<Game>>().get()->traffic.get(), {}, what, {}); }
+inline void addTraffic(const LuaObject& what) { callWithValue(::game::exe::fn::trafficManager::tempAddAnim, owners::game<Ref<Game>>().get()->traffic.get(), {}, what, {}); }
+inline void removeAdded(const String& name) { thiscall<void, ::game::exe::fn::trafficManager::removeTempAdded>(owners::game<Ref<Game>>().get()->traffic.get(), &name); }
 
 // ---- message maps: which voice says what
-inline void loadMessageMap(const String& name, int32_t number) { thiscall<void, ::game::exe::fn::messageManager::loadMessageMap>(theGame()->messageMaps.get(), &name, number); }
-inline void unloadMessageMap(const String& name, int32_t number) { thiscall<void, ::game::exe::fn::messageManager::unloadMessageMap>(theGame()->messageMaps.get(), &name, number); }
+inline void loadMessageMap(const String& name, int32_t number) { thiscall<void, ::game::exe::fn::messageManager::loadMessageMap>(owners::game<Ref<Game>>().get()->messageMaps.get(), &name, number); }
+inline void unloadMessageMap(const String& name, int32_t number) { thiscall<void, ::game::exe::fn::messageManager::unloadMessageMap>(owners::game<Ref<Game>>().get()->messageMaps.get(), &name, number); }
 struct MapMessage : SayMessage {
     int32_t number;
     uint32_t unload;
@@ -68,11 +69,11 @@ struct MapMessage : SayMessage {
     }
 };
 static_assert(offsetof(MapMessage, unload) == 0x24);
-inline void sendToAll(const Message& message) { thiscall<void, ::game::exe::fn::mission::sendToAll>(&theGame()->session, &message, 1); }
+inline void sendToAll(const Message& message) { thiscall<void, ::game::exe::fn::mission::sendToAll>(&owners::game<Ref<Game>>().get()->session, &message, 1); }
 
 // ---- scores that are kept, powerups
-inline void unlock(const String& name) { SetPlace at; thiscall<void, ::game::exe::fn::stl::nativeStringSetCIInsert>(&theGame()->unlocks, &at, &name); }
-inline void addSideLoss(int32_t side, const String& kind, int32_t count) { thiscall<void, ::game::exe::fn::missionScoring::addPartyLoss>(theGame()->scoring.get(), side, &kind, count); }
+inline void unlock(const String& name) { SetPlace at; thiscall<void, ::game::exe::fn::stl::nativeStringSetCIInsert>(&owners::game<Ref<Game>>().get()->unlocks, &at, &name); }
+inline void addSideLoss(int32_t side, const String& kind, int32_t count) { thiscall<void, ::game::exe::fn::missionScoring::addPartyLoss>(owners::game<Ref<Game>>().get()->scoring.get(), side, &kind, count); }
 struct ScoreNode { Ref<ScoreNode> left, root, right; };
 struct ScoreSet { union { FIELD(0x04, Ref<ScoreNode>, end); FIELD(0x08, int32_t, count); }; };
 inline void eraseAll(ScoreSet* set, ScoreNode* from) { thiscall<void, ::game::exe::fn::stl::missionScoreMapNodeEraseSubtree>(set, from); }
@@ -93,8 +94,8 @@ struct NameCounts {                                                             
     }
 };
 struct Powerups;
-inline Powerups* powerups() { return global<Ref<Powerups>>(::game::exe::var::modifiers).get(); }
-inline void preparePowerup(const LuaObject* what) { thiscall<void, ::game::exe::fn::powerUpManager::prepareFromLua>(powerups(), what); }
-inline void pushPowerupNames(int32_t player, const LuaObject* frame) { thiscall<void, ::game::exe::fn::powerUpManager::buildAvailableNamesTable>(powerups(), player, frame); }
-inline void grantPowerup(int32_t player, const LuaObject* what) { thiscall<void, ::game::exe::fn::powerUpManager::grantItem>(powerups(), player, what); }
+
+inline void preparePowerup(const LuaObject* what) { thiscall<void, ::game::exe::fn::powerUpManager::prepareFromLua>(owners::modifiers<Ref<Powerups>>().get(), what); }
+inline void pushPowerupNames(int32_t player, const LuaObject* frame) { thiscall<void, ::game::exe::fn::powerUpManager::buildAvailableNamesTable>(owners::modifiers<Ref<Powerups>>().get(), player, frame); }
+inline void grantPowerup(int32_t player, const LuaObject* what) { thiscall<void, ::game::exe::fn::powerUpManager::grantItem>(owners::modifiers<Ref<Powerups>>().get(), player, what); }
 }  // namespace script

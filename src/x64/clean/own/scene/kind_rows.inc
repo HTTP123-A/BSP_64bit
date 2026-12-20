@@ -93,14 +93,14 @@ CONSTANT(0xB8A270, ::game::exe::var::resourceInterface::value)  // ResourceInter
 CONSTANT(0xB930A0, ::game::exe::var::constant::value2)
 CONSTANT(0xB931A0, ::game::exe::var::constant::value3)
 CONSTANT(0xB932A0, ::game::exe::var::constant::value4)
-END_SINGLETON(0x47A080, ::game::exe::var::vehicleVisualClassRegistry::at)  // VehicleVisualClassRegistry_ClearSingletonPointer
-END_SINGLETON(0x4B7ED0, ::game::exe::var::missionEntityLock::at)  // MissionEntityLock_BaseUnwind
-END_SINGLETON(0x693C50, ::game::exe::var::observerLockOwner::at)  // ObserverLockOwner_DestroyBase
-END_SINGLETON(0x693C70, ::game::exe::var::observerDispatchOwnerBase::at)  // ObserverDispatchOwnerBase_Clear
-END_SINGLETON(0x923640, ::game::exe::var::entityRegistry::at)  // EntityRegistry_PendingInitLockBaseUnwind
-END_SINGLETON(0x923660, ::game::exe::var::pendingEntityLock::at)  // PendingEntityLock_BaseUnwind
-END_SINGLETON(0x927A60, ::game::exe::var::entityRegistry::at2)  // EntityRegistry_SceneLockBaseUnwind
-END_SINGLETON(0xBF14F0, ::game::exe::var::errorReporter::at)  // ErrorReporter_ResetBase
+END_SINGLETON(0x47A080, owners::vehicleVisualClassesPlace())  // VehicleVisualClassRegistry_ClearSingletonPointer
+END_SINGLETON(0x4B7ED0, owners::missionEntityLockPlace())  // MissionEntityLock_BaseUnwind
+END_SINGLETON(0x693C50, owners::observerLockPlace())  // ObserverLockOwner_DestroyBase
+END_SINGLETON(0x693C70, owners::observerDispatchPlace())  // ObserverDispatchOwnerBase_Clear
+END_SINGLETON(0x923640, owners::pendingInitLockPlace())  // EntityRegistry_PendingInitLockBaseUnwind
+END_SINGLETON(0x923660, owners::pendingEntityLockPlace())  // PendingEntityLock_BaseUnwind
+END_SINGLETON(0x927A60, owners::sceneLockPlace())  // EntityRegistry_SceneLockBaseUnwind
+END_SINGLETON(0xBF14F0, owners::errorReporterPlace())  // ErrorReporter_ResetBase
 END_AS_BASE(0x7AC950, ::game::exe::vtable::OwnedPointsPathSource, ::game::exe::fn::counted::end)  // PathSource_Destruct
 END_AS_BASE(0x7B1BD0, ::game::exe::var::scene::textX, ::game::exe::fn::point3PtrArray::destruct)  // PathComponent_Destruct
 END_AS_BASE(0x8F4160, ::game::exe::vtable::ScenePropertyBag, ::game::exe::fn::scenePropertyRecordMap::clearOwnedValues)  // ScenePropertyRecordMap_Destruct

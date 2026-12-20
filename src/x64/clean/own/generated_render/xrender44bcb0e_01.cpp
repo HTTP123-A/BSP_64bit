@@ -1,5 +1,6 @@
 // xrender44bcb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender44bcb0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -50,6 +51,7 @@ LightingConfiguration* LightingConfiguration_ConstructDefault(LightingConfigurat
 
 // 4B9FF0
 RenderAliasIterator* RenderAliasIterator_Next(RenderAliasIterator* self) {
+    checked::checkIteratorNode(at<u32>(self, 0), self->field_4.address);
     self->field_4.address = self->field_4->field_0.address;
     return self;
 }
@@ -515,6 +517,7 @@ void Library_RenderAliasListInsertBefore(Library* self, u32, Object_35* object, 
 
 // 4D0990
 Object_38* RenderAliasList_EraseNode(RenderAliasList* self, Object_38* object, s32 arg2, Object_39* object2) {
+    checked::checkIteratorNode(u32(arg2), addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);

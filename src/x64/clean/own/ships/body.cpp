@@ -1,4 +1,5 @@
 // body.cpp - the hull in the physics: what it collides with, the parts that come off, the spray where a wreck goes down.
+#include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -41,7 +42,7 @@ void clearShape(HullBody* body) {                                            // 
     });
 }
 void releaseBody(HullBody* body) {
-    if (body->physics) thiscall<void, ::game::exe::fn::ship::releaseBody>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x18)->get(), body->physics.get());
+    if (body->physics) thiscall<void, ::game::exe::fn::ship::releaseBody>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::game<Ref<Game>>().get()) + 0x18)->get(), body->physics.get());
     body->physics.address = 0;
 }
 Vec3* velocity(const HullBody* body, Vec3* out) {

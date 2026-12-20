@@ -119,7 +119,6 @@ template <class E> void typeinfo_memfile_cd8fc0(E& e) { typeinfo_init(e, ::game:
 
 // static construct + atexit(dtor) (0xBF6FF5, cdecl) -> eax of atexit
 constexpr u32 kAtexit = ::game::exe::fn::scene::atEnd;
-template <class E> u32 weakhandle_pool_init_cd8a60(E& e) { call_v(e, ::game::exe::fn::other::BSP_Pool128x16_Construct, ::game::exe::var::data::data_109CE94, {}); return call_i(e, kAtexit, 0, {::game::exe::fn::shared::WeakHandlePool_DestroyStatic}); }
 template <class E> u32 localenode_pool_init_cc8d30(E& e) { call_v(e, ::game::exe::fn::app::BSP_LocaleNodePool_Initialize, ::game::exe::var::data::data_E1768C, {}); return call_i(e, kAtexit, 0, {::game::exe::fn::menu::LocaleNodePool_DestroyAtExit}); }
 template <class E> u32 langcatalog_reg_shutdown_cd2da0(E& e) { return call_i(e, kAtexit, 0, {::game::exe::fn::mixed::LanguageCatalog_Shutdown}); }
 

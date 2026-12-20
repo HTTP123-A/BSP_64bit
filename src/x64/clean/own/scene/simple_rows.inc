@@ -131,50 +131,50 @@ DELETE_WITH(0xBE25C0, 0xBE1F60)  // NativeVfsManager_ScalarDeletingDestructor
 DELETE_WITH(0xBE8090, 0xBE7BF0)  // FileStore_ScalarDeletingDestructor
 DELETE_WITH(0xBF1240, 0xBF11C0)  // Substream_ScalarDeletingDestructor
 // makes the only object of a parser class: where it is kept, table, second table
-PARSER(0x716FE0, ::game::exe::var::geomMeshResourceParser::keptAt, ::game::exe::vtable::GeomMeshResourceParser, ::game::exe::vtable::GeomMeshResourceParserSingleton)  // GeomMeshResourceParser_GetSingleton
-PARSER(0x717180, ::game::exe::var::noteResourceParser::keptAt, ::game::exe::vtable::NoteResourceParser, ::game::exe::vtable::NoteResourceParserSingleton)  // NoteResourceParser_GetSingleton
-PARSER(0x717320, ::game::exe::var::auxResourceParser::keptAt, ::game::exe::vtable::AuxResourceParser, ::game::exe::vtable::AuxResourceParserSingleton)  // AuxResourceParser_GetSingleton
-PARSER(0x736B60, ::game::exe::var::mpakProviderFactory::keptAt, ::game::exe::vtable::MpakProviderFactory, ::game::exe::vtable::MpakProviderFactorySingleton)  // MpakProviderFactory_GetSingleton
-PARSER(0x736DD0, ::game::exe::var::animationChannelsParser::keptAt, ::game::exe::vtable::AnimationChannelsParser, ::game::exe::vtable::AnimationChannelsParserSingleton)  // AnimationChannelsParser_GetSingleton
-PARSER(0x736EA0, ::game::exe::var::boneParser::keptAt, ::game::exe::vtable::BoneParser, ::game::exe::vtable::BoneParserSingleton)  // BoneParser_GetSingleton
-PARSER(0xB7E100, ::game::exe::var::groupParamsParser::keptAt, ::game::exe::vtable::GroupParamsParser, ::game::exe::vtable::GroupParamsParserSingleton)  // GroupParamsParser_GetSingleton
-PARSER(0xB7E1D0, ::game::exe::var::meshParser::keptAt, ::game::exe::vtable::MeshParser, ::game::exe::vtable::MeshParserSingleton)  // MeshParser_GetSingleton
-PARSER(0xB7E2A0, ::game::exe::var::skinedMeshParser::keptAt, ::game::exe::vtable::SkinedMeshParser, ::game::exe::vtable::SkinedMeshParserSingleton)  // SkinedMeshParser_GetSingleton
-PARSER(0xB7E370, ::game::exe::var::matrixIndexedMeshParser::keptAt, ::game::exe::vtable::MatrixIndexedMeshParser, ::game::exe::vtable::MatrixIndexedMeshParserSingleton)  // MatrixIndexedMeshParser_GetSingleton
-PARSER(0xB7E530, ::game::exe::var::skinedMeshAnimationParser::keptAt, ::game::exe::vtable::SkinedMeshAnimationParser, ::game::exe::vtable::SkinedMeshAnimationParserSingleton)  // SkinedMeshAnimationParser_GetSingleton
-PARSER(0xBED990, ::game::exe::var::physicalDirectoryFactory::keptAt, ::game::exe::vtable::PhysicalDirectoryFactory, ::game::exe::vtable::PhysicalDirectoryFactorySingleton)  // PhysicalDirectoryFactory_Get
+PARSER(0x716FE0, owners::geomMeshParserPlace(), ::game::exe::vtable::GeomMeshResourceParser, ::game::exe::vtable::GeomMeshResourceParserSingleton)  // GeomMeshResourceParser_GetSingleton
+PARSER(0x717180, owners::noteParserPlace(), ::game::exe::vtable::NoteResourceParser, ::game::exe::vtable::NoteResourceParserSingleton)  // NoteResourceParser_GetSingleton
+PARSER(0x717320, owners::auxParserPlace(), ::game::exe::vtable::AuxResourceParser, ::game::exe::vtable::AuxResourceParserSingleton)  // AuxResourceParser_GetSingleton
+PARSER(0x736B60, owners::mpakFactoryPlace(), ::game::exe::vtable::MpakProviderFactory, ::game::exe::vtable::MpakProviderFactorySingleton)  // MpakProviderFactory_GetSingleton
+PARSER(0x736DD0, owners::animationChannelsParserPlace(), ::game::exe::vtable::AnimationChannelsParser, ::game::exe::vtable::AnimationChannelsParserSingleton)  // AnimationChannelsParser_GetSingleton
+PARSER(0x736EA0, owners::boneParserPlace(), ::game::exe::vtable::BoneParser, ::game::exe::vtable::BoneParserSingleton)  // BoneParser_GetSingleton
+PARSER(0xB7E100, owners::groupParserPlace(), ::game::exe::vtable::GroupParamsParser, ::game::exe::vtable::GroupParamsParserSingleton)  // GroupParamsParser_GetSingleton
+PARSER(0xB7E1D0, owners::meshParserPlace(), ::game::exe::vtable::MeshParser, ::game::exe::vtable::MeshParserSingleton)  // MeshParser_GetSingleton
+PARSER(0xB7E2A0, owners::skinnedMeshParserPlace(), ::game::exe::vtable::SkinedMeshParser, ::game::exe::vtable::SkinedMeshParserSingleton)  // SkinedMeshParser_GetSingleton
+PARSER(0xB7E370, owners::matrixMeshParserPlace(), ::game::exe::vtable::MatrixIndexedMeshParser, ::game::exe::vtable::MatrixIndexedMeshParserSingleton)  // MatrixIndexedMeshParser_GetSingleton
+PARSER(0xB7E530, owners::skinnedAnimationParserPlace(), ::game::exe::vtable::SkinedMeshAnimationParser, ::game::exe::vtable::SkinedMeshAnimationParserSingleton)  // SkinedMeshAnimationParser_GetSingleton
+PARSER(0xBED990, owners::directoryFactoryPlace(), ::game::exe::vtable::PhysicalDirectoryFactory, ::game::exe::vtable::PhysicalDirectoryFactorySingleton)  // PhysicalDirectoryFactory_Get
 // ends a one-of-a-kind object without content: where it is kept
-DELETE_SINGLETON(0x418110, ::game::exe::var::deleteSingleton::at)
-DELETE_SINGLETON(0x42D4B0, ::game::exe::var::spatialIndex::at)  // SpatialIndex_DeletingDtor
-DELETE_SINGLETON(0x470E00, ::game::exe::var::scene::animClassRegistry)
-DELETE_SINGLETON(0x47A150, ::game::exe::var::vehicleVisualClassRegistry::at)
-DELETE_SINGLETON(0x480B40, ::game::exe::var::deleteSingleton::at2)
-DELETE_SINGLETON(0x693E10, ::game::exe::var::observerDispatchOwnerBase::at)  // ObserverDispatchOwnerBase_ScalarDelete
-DELETE_SINGLETON(0x694250, ::game::exe::var::observerLockOwner::at)  // ObserverSingletonE198E0_ScalarDelete
-DELETE_SINGLETON(0x714F30, ::game::exe::var::geomMeshResourceParser::keptAt)
-DELETE_SINGLETON(0x714F70, ::game::exe::var::physics::parserInUse)
-DELETE_SINGLETON(0x714FB0, ::game::exe::var::noteResourceParser::keptAt)
-DELETE_SINGLETON(0x715030, ::game::exe::var::auxResourceParser::keptAt)
-DELETE_SINGLETON(0x735840, ::game::exe::var::mpakProviderFactory::keptAt)  // MpakFactory_BaseDeletingDestructor
-DELETE_SINGLETON(0x735880, ::game::exe::var::singleton010904F8::at)  // Singleton010904F8_ScalarDeletingDestruct
-DELETE_SINGLETON(0x7358C0, ::game::exe::var::animationChannelsParser::keptAt)  // Singleton01090298_ScalarDeletingDestructor
-DELETE_SINGLETON(0x735900, ::game::exe::var::boneParser::keptAt)  // Singleton0109029C_ScalarDeletingDestruct
-DELETE_SINGLETON(0x874C10, ::game::exe::var::singleton::keptAt)
-DELETE_SINGLETON(0x9240A0, ::game::exe::var::singleton::keptAt3)
-DELETE_SINGLETON(0x924150, ::game::exe::var::entityRegistry::at)  // PendingInitLock_ScalarDelete
-DELETE_SINGLETON(0x9241D0, ::game::exe::var::pendingEntityLock::at)  // PendingEntityLock_ScalarDelete
-DELETE_SINGLETON(0x924250, ::game::exe::var::singleton::keptAt4)  // DeferredEventLock_ScalarDelete
-DELETE_SINGLETON(0x9280D0, ::game::exe::var::entityRegistry::at2)
-DELETE_SINGLETON(0xADB0C0, ::game::exe::var::deleteSingleton::at3)
-DELETE_SINGLETON(0xB7D410, ::game::exe::var::groupParamsParser::keptAt)  // GroupParamsParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D450, ::game::exe::var::meshParser::keptAt)  // MeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D490, ::game::exe::var::skinedMeshParser::keptAt)  // SkinedMeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D4D0, ::game::exe::var::matrixIndexedMeshParser::keptAt)  // MatrixIndexedMeshParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D550, ::game::exe::var::skinedMeshAnimationParser::keptAt)  // SkinedMeshAnimationParserBase_ScalarDelete
-DELETE_SINGLETON(0xB7D9A0, ::game::exe::var::scene::endManagerBaseValue)  // ResourceManagerBase_ScalarDelete
-DELETE_SINGLETON(0xB975F0, ::game::exe::var::deleteSingleton::at4)
-DELETE_SINGLETON(0xBE5380, ::game::exe::var::fileStoreFactoryBase::at)  // FileStoreFactoryBase_ScalarDelete
-DELETE_SINGLETON(0xBF1520, ::game::exe::var::errorReporter::at)  // ErrorReporterBase_ScalarDelete
+DELETE_SINGLETON(0x418110, owners::avoidZoneRegistryPlace())
+DELETE_SINGLETON(0x42D4B0, owners::spatialIndexPlace())  // SpatialIndex_DeletingDtor
+DELETE_SINGLETON(0x470E00, owners::animClassesPlace())
+DELETE_SINGLETON(0x47A150, owners::vehicleVisualClassesPlace())
+DELETE_SINGLETON(0x480B40, owners::soldierSettingsPlace())
+DELETE_SINGLETON(0x693E10, owners::observerDispatchPlace())  // ObserverDispatchOwnerBase_ScalarDelete
+DELETE_SINGLETON(0x694250, owners::observerLockPlace())  // ObserverSingletonE198E0_ScalarDelete
+DELETE_SINGLETON(0x714F30, owners::geomMeshParserPlace())
+DELETE_SINGLETON(0x714F70, owners::convexParserPlace())
+DELETE_SINGLETON(0x714FB0, owners::noteParserPlace())
+DELETE_SINGLETON(0x715030, owners::auxParserPlace())
+DELETE_SINGLETON(0x735840, owners::mpakFactoryPlace())  // MpakFactory_BaseDeletingDestructor
+DELETE_SINGLETON(0x735880, owners::msarFactoryPlace())  // Singleton010904F8_ScalarDeletingDestruct
+DELETE_SINGLETON(0x7358C0, owners::animationChannelsParserPlace())  // Singleton01090298_ScalarDeletingDestructor
+DELETE_SINGLETON(0x735900, owners::boneParserPlace())  // Singleton0109029C_ScalarDeletingDestruct
+DELETE_SINGLETON(0x874C10, owners::pendingRegistryPlace())
+DELETE_SINGLETON(0x9240A0, owners::weakOwnerMutexPlace())
+DELETE_SINGLETON(0x924150, owners::pendingInitLockPlace())  // PendingInitLock_ScalarDelete
+DELETE_SINGLETON(0x9241D0, owners::pendingEntityLockPlace())  // PendingEntityLock_ScalarDelete
+DELETE_SINGLETON(0x924250, owners::registryClientPlace())  // DeferredEventLock_ScalarDelete
+DELETE_SINGLETON(0x9280D0, owners::sceneLockPlace())
+DELETE_SINGLETON(0xADB0C0, owners::resourceClientPlace())
+DELETE_SINGLETON(0xB7D410, owners::groupParserPlace())  // GroupParamsParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D450, owners::meshParserPlace())  // MeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D490, owners::skinnedMeshParserPlace())  // SkinedMeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D4D0, owners::matrixMeshParserPlace())  // MatrixIndexedMeshParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D550, owners::skinnedAnimationParserPlace())  // SkinedMeshAnimationParserBase_ScalarDelete
+DELETE_SINGLETON(0xB7D9A0, owners::resourceManagerPlace())  // ResourceManagerBase_ScalarDelete
+DELETE_SINGLETON(0xB975F0, owners::parserClientPlace())
+DELETE_SINGLETON(0xBE5380, owners::fileStoreFactoryPlace())  // FileStoreFactoryBase_ScalarDelete
+DELETE_SINGLETON(0xBF1520, owners::errorReporterPlace())  // ErrorReporterBase_ScalarDelete
 // is this number one of the types of the class? numbers lie between the two addresses
 TYPE_TEST(0x717CA0, 0xE19B54, 0xE19B60)  // ResourceItemNote_AcceptsRuntimeTypeToken
 TYPE_TEST(0x717DD0, 0xE19B74, 0xE19B80)  // ResourceItemZoneDesc_AcceptsRuntimeTypeToken
@@ -201,20 +201,20 @@ TYPE_TEST(0xB93A40, 0x1090468, 0x1090478)  // MatchesNativeMeshResourceType
 TYPE_TEST(0xBB8B80, 0x109DB58, 0x109DB60)  // FileStream_QueryType
 TYPE_TEST(0xBB8F60, 0x109DBA0, 0x109DBAC)  // MemoryStream_IsType
 // ends it: where it is kept, table of the first base
-DELETE_PARSER(0x716380, ::game::exe::var::geomMeshResourceParser::keptAt, ::game::exe::vtable::Parser)  // GeomMeshResourceParser_ScalarDelete
-DELETE_PARSER(0x716400, ::game::exe::var::noteResourceParser::keptAt, ::game::exe::vtable::Parser)  // NoteResourceParser_ScalarDelete
-DELETE_PARSER(0x716440, ::game::exe::var::zoneDescResourceParser::keptAt, ::game::exe::vtable::Parser)  // ZoneDescResourceParser_ScalarDelete
-DELETE_PARSER(0x716480, ::game::exe::var::auxResourceParser::keptAt, ::game::exe::vtable::Parser)  // AuxResourceParser_ScalarDelete
-DELETE_PARSER(0x737090, ::game::exe::var::mpkgFactory::keptAt, ::game::exe::vtable::FileStoreFactory)  // MpkgFactory_DeletingDestructor
-DELETE_PARSER(0x7370D0, ::game::exe::var::mpakProviderFactory::keptAt, ::game::exe::vtable::FileStoreFactory)
-DELETE_PARSER(0x737110, ::game::exe::var::singleton010904F8::at, ::game::exe::vtable::FileStoreFactory)  // MsarProviderFactory_ScalarDeletingDestruct
-DELETE_PARSER(0x737150, ::game::exe::var::animationChannelsParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0x737190, ::game::exe::var::boneParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0xB7DD00, ::game::exe::var::groupParamsParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0xB7DD40, ::game::exe::var::meshParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0xB7DD80, ::game::exe::var::skinedMeshParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0xB7DDC0, ::game::exe::var::matrixIndexedMeshParser::keptAt, ::game::exe::vtable::Parser)
-DELETE_PARSER(0xB7DE40, ::game::exe::var::skinedMeshAnimationParser::keptAt, ::game::exe::vtable::Parser)
+DELETE_PARSER(0x716380, owners::geomMeshParserPlace(), ::game::exe::vtable::Parser)  // GeomMeshResourceParser_ScalarDelete
+DELETE_PARSER(0x716400, owners::noteParserPlace(), ::game::exe::vtable::Parser)  // NoteResourceParser_ScalarDelete
+DELETE_PARSER(0x716440, owners::zoneParserPlace(), ::game::exe::vtable::Parser)  // ZoneDescResourceParser_ScalarDelete
+DELETE_PARSER(0x716480, owners::auxParserPlace(), ::game::exe::vtable::Parser)  // AuxResourceParser_ScalarDelete
+DELETE_PARSER(0x737090, owners::mpkgFactoryPlace(), ::game::exe::vtable::FileStoreFactory)  // MpkgFactory_DeletingDestructor
+DELETE_PARSER(0x7370D0, owners::mpakFactoryPlace(), ::game::exe::vtable::FileStoreFactory)
+DELETE_PARSER(0x737110, owners::msarFactoryPlace(), ::game::exe::vtable::FileStoreFactory)  // MsarProviderFactory_ScalarDeletingDestruct
+DELETE_PARSER(0x737150, owners::animationChannelsParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0x737190, owners::boneParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD00, owners::groupParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD40, owners::meshParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DD80, owners::skinnedMeshParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DDC0, owners::matrixMeshParserPlace(), ::game::exe::vtable::Parser)
+DELETE_PARSER(0xB7DE40, owners::skinnedAnimationParserPlace(), ::game::exe::vtable::Parser)
 // number of a class: where it is kept
 TYPE_NUMBER(0x6F9A80, 0xE19A98)  // GameResource_Type54Token
 TYPE_NUMBER(0x713750, 0xE19B54)  // ResourceItemNote_GetRuntimeTypeToken

@@ -1,4 +1,5 @@
 // sight.cpp - what a gun crew sees and where it aims: free line of fire, aiming error, the mark of the player's guns, the permissions of the commander.
+#include "../../shared/owners.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -8,7 +9,7 @@ namespace calls {
 using namespace weapons::racks::calls;
 }  // namespace calls
 namespace {
-u32 worldOfGame() { return global<u32>(global<u32>(exe::var::theGame) + 0x19CC); }
+u32 worldOfGame() { return global<u32>(owners::game<u32>() + 0x19CC); }
 float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 1, {low, high}); }
 struct SightSettings {                                                    // a function gives their place
     u8 unknown00[0x88];

@@ -1,5 +1,6 @@
 // weapon_groups.cpp - the player's choice of weapons on a ship, bomber or boat: group 1 to 7 of the guns of his unit (and of the boats of a formation), and the screens that show them.
 // What a group is (keys, roles, sights, which guns) is the table of weapon_groups.h; this file puts its functions in the game's places.
+#include "../../shared/owners.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
@@ -231,7 +232,7 @@ void bind(Screen* s, Unit* unit, Entity* camera) {
     } else if (anyHasGroup(s, s->group)) call(exe::fn::weaponGroups::giveAll, s, {1});
     else step(s, 1, 0);
     call(exe::fn::weaponGroups::hint, s);
-    const void* lesson = global<Ref<void>>(exe::var::playerObject).get();
+    const void* lesson = owners::playerObject<Ref<void>>().get();
     s->isRocketLesson = lesson && std::strcmp(callVirtual<const char*>(lesson, 4), "LST - Rocket") == 0;
 }
 void rebind(Screen* s) { bind(s, s->units.count ? unitOf(s, 0) : nullptr, s->camera.unit.get()); }
@@ -265,8 +266,8 @@ float* red() {
 }
 
 // ---- the screen of the man at the bombs
-Screen* groupScreen() { return at<Ref<Screen>>(global<Ref<void>>(exe::var::view).get(), 0x50).get(); }
-void* binoculars() { return at<Ref<void>>(global<Ref<void>>(exe::var::view).get(), 0x4C).get(); }
+Screen* groupScreen() { return at<Ref<Screen>>(owners::view<Ref<void>>().get(), 0x50).get(); }
+void* binoculars() { return at<Ref<void>>(owners::view<Ref<void>>().get(), 0x4C).get(); }
 struct BomberScreen {
     u32 table, unknown04;
     UnitWatcher bomber;

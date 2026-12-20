@@ -31,8 +31,6 @@ inline Object_7* SceneNodeList_ChildAt(Word self, Word a1) { return callVia<Obje
 inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
 inline s32 function_781260(Word self, Word a1) { return callVia<s32>(k3_00781260, game::exe::fn::scene::fn_781260, self, {a1}); }
 inline s32 ThinkRecordCopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00923ED0, game::exe::fn::other::BSP_ThinkRecordCopyConstruct, self, {a1}); }
-inline Object_15* WeakHandlePool_AllocateSlot(Word self) { return callVia<Object_15*>(k3_009242F0, game::exe::fn::other::BSP_WeakHandlePool_AllocateSlot, self); }
-inline s32 WeakHandlePool_ReturnSlot(Word self, Word a1) { return callVia<s32>(k3_00924420, game::exe::fn::other::BSP_WeakHandlePool_ReturnSlot, self, {a1}); }
 inline Object_13* WeakOwner_GetMutex(Word self) { return callVia<Object_13*>(k3_00924480, game::exe::fn::other::BSP_WeakOwner_GetMutex, self); }
 inline Object_19* PendingEntityLock_Get(Word self) { return callVia<Object_19*>(k3_009248D0, game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
 inline Object_7* SceneNode_FindByQualifiedName(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_009251F0, game::exe::fn::other::BSP_SceneNode_FindByQualifiedName, self, {a1, a2}); }

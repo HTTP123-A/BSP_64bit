@@ -1,4 +1,5 @@
 // batches.cpp - every frame: entries of what is to be drawn, their order, and the states that are told to the graphics card when they change.
+#include "../shared/owners.h"
 #include "entries.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -141,7 +142,7 @@ struct SharedBuffer : CountedObject { Ref<Ref<CountedObject>> users; s32 count; 
 AT(SharedBuffer, used, 0x1C); AT(SharedBuffer, isFull, 0x24);
 void rewind(SharedBuffer* self) {
     constexpr int kForgetPlace = 2;
-    const OptionalGuard guard(device());
+    const OptionalGuard guard(owners::renderer<Ref<Device>>().get());
     for (s32 i = 0; i < self->count; ++i) callVirtual(self->users[i].get(), kForgetPlace);
     self->used = self->isFull = 0;
 }
@@ -152,7 +153,7 @@ AT(SharedStream, buffer, 0x58); AT(SharedStream, count, 0x64); AT(SharedStream, 
 void* lockStream(SharedStream* self, u32 count, u32 first, u32 flags) {
     constexpr int kLock = 2;
     constexpr u32 kUsageMask = 0xF000, kForOneFrame = 0x1000;
-    const OptionalGuard guard(device());
+    const OptionalGuard guard(owners::renderer<Ref<Device>>().get());
     if (!self->buffer) return self->bytes.get();
     const u32 stride = self->layout->stride;
     const bool isForOneFrame = (self->usage & kUsageMask) == kForOneFrame;

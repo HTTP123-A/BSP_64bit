@@ -1,5 +1,6 @@
 // xrenderb61c70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb61c70e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -231,26 +232,33 @@ void Material_ReadLightingSettingsField(Material* material, StructuredNode* stru
 // BB5080
 s32 MpakProvider_MaterializeEntry(MpakProvider* self, s32 arg1) {
     if (arg1 < 0) return 0;
-    const s32 value_20 = self->field_20;
-    Object_22* object = pointer<Object_22>(self->field_20 + arg1 * 36);
+    checked::checkIndex<36>(advance(self, 0x1C), u32(arg1));
+    Object_22* object = pointer<Object_22>(self->field_20 + u32(arg1) * 36);
     self->field_40 = arg1;
     const u32 result = callVirtual<u32>(self->stream_14.get(), 8);
     auto* object2 = as<Object_23>(advance(object, 20));
+    checked::checkIndex<4>(object2, 0);
     auto* child_4 = object2->field_4.get();
     u32 value_0 = child_4->field_0;
     bool leave = false;
+    checked::checkIteratorRange(addressOf(child_4), object2->field_8.address);
     for (;;) {
         auto* child_8 = object2->field_8.get();
+        checked::checkIteratorRange(object2->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_4 == child_8) {
             leave = true;
             break;
         }
+        checked::checkIterator(addressOf(child_4) < object2->field_8.address);
         if (child_4->field_0 >= result) break;
+        checked::checkIterator(addressOf(child_4) < object2->field_8.address);
         child_4 = advance(child_4, 4);
     }
     s32 value_8{};
     s32 copyRangeToMemory{};
     if (!leave) {
+        checked::checkIterator(addressOf(child_4) < object2->field_8.address);
         value_0 = child_4->field_0;
         value_8 = object->field_8;
         if (object->field_10 == 0) {

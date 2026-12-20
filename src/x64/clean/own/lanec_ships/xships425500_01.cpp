@@ -1,5 +1,6 @@
 // xships425500_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships425500_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,7 +32,9 @@ s32 RecordVector_CountFlagged(RecordVector* self) {
 s32 STL_inst(Object_7* self) {
     auto* object = as<Object_8>(advance(self, 252));
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(at<u32>(self, 264), addressOf(object));
     if (self->field_10C.get() == child_4) return 0;
+    checked::checkIteratorNode(at<u32>(self, 264), self->field_10C.address);
     return self->field_10C->field_8;
 }
 
@@ -521,13 +524,17 @@ void GuiListbox_SelectFirstItem(GuiListbox* self, s32 arg1) {
     auto* child_0 = object->field_4->field_0.get();
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) {
             callVirtual(self, 32 /* RefreshSelection */, {0});
             return;
         }
+        checked::checkIterator(addressOf(child_0) != object->field_4.address);
         if (arg1 == child_0->field_8->field_D8) break;
+        checked::checkIterator(addressOf(child_0) != object->field_4.address);
         child_0 = child_0->field_0.get();
     }
+    checked::checkIterator(addressOf(child_0) != object->field_4.address);
     if (child_0->field_8->field_77 != 0) {
         callVirtual(self, 32 /* RefreshSelection */, {0});
         return;
@@ -587,7 +594,9 @@ Object_43* STL_PairVector_CopyConstruct(Object_43* self, Object_44* src) {
     self->field_8 = allocate8ByteElements;
     self->field_C = allocate8ByteElements + s32(value * 8);
     const s32 value_8 = src->field_8;
+    checked::checkIteratorRange(src->field_4, value_8);
     const u32 value_42 = src->field_4;
+    checked::checkIteratorRange(value_42, src->field_8);
     const s32 value2 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::STL_PairRange_UninitializedCopy(value_42, value_8, self->field_4, self, value2, value2);
     return self;
@@ -628,6 +637,7 @@ void* STL_ResourceInstanceTypeTree_Subscript(Object_45* self, u32* to) {
         const s32 value_4 = local2.field_4;
         if (value_4 != 0) exe::free(value_4);
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 

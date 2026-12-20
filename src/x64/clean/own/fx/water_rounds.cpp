@@ -6,6 +6,7 @@
 // the place to its line through 0xAF2630 whether the round still lives or not, for up to BulletLifeTime = 2 s at 800 m/s. Nothing in that chain asks
 // for the water, and the traceline shader has neither fog nor a water clip, so from below the surface these lines are long, bright and straight.
 // The trace lines of projectiles (0x8585D0 EffectTraceLine) go through 0xAF2630 as well.
+#include "../shared/owners.h"
 #include "water_rounds.h"
 #include "../shared/game.h"
 #include "../shared/containers.h"
@@ -37,7 +38,7 @@ struct TraceLine {
 static_assert(offsetof(TraceLine, look) == 0x184 && offsetof(TraceLine, count) == 0x190 && offsetof(TraceLine, frozen) == 0x194);
 
 float seaHeight(float x, float z) {
-    const u32 game = global<u32>(exe::var::theGame);
+    const u32 game = owners::game<u32>();
     const u32 world = game ? x32::m32(game + kGameWorld) : 0;
     if (!world) return 0.0f;                                              // menu, loading: sea level
     const float h = callFloat(exe::fn::sea::waveHeight, world, {x, z});

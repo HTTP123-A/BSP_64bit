@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "distortion_owner_render_types.h"
 
 namespace game::render_distortion_owner_render {
-inline Ref<Object_19>& g_F8D394 = global<Ref<Object_19>>(game::exe::var::mission::renderer);
-inline Ref<FrameObjects>& g_frameObjects = global<Ref<FrameObjects>>(game::exe::var::render::entries);
+inline Ref<Object_19>& g_F8D394 = owners::renderer<Ref<Object_19>>();
+inline Ref<FrameObjects>& g_frameObjects = owners::renderEntries<Ref<FrameObjects>>();
 namespace exe {
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
 inline s32 FrameTargets_SetColorSurface(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B1FAB0, game::exe::fn::render::colourTarget, self, {a1, a2}); }

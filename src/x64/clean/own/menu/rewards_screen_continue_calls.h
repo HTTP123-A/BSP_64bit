@@ -1,12 +1,13 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "rewards_screen_continue_types.h"
 
 namespace game::menu_rewards_screen_continue {
 inline u8& g_E08700 = global<u8>(game::exe::var::data::data_E08700);
-inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(game::exe::var::theGame);
+inline Ref<Object_3>& g_E188A8 = owners::game<Ref<Object_3>>();
 inline s32& g_E19610 = global<s32>(game::exe::var::menu::modeResetValue);
-inline Ref<FrontEndManager>& g_E198AC = global<Ref<FrontEndManager>>(game::exe::var::menus::main);
+inline Ref<FrontEndManager>& g_E198AC = owners::mainMenu<Ref<FrontEndManager>>();
 inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::network);
 inline Ref<Object_6>& g_F8A2FC = global<Ref<Object_6>>(game::exe::var::networkSession);
 namespace exe {

@@ -25,16 +25,21 @@ void measureHull(HullShape* shape) {
     finish(*shape, boxInWorld({points.low - margin, points.high + margin}, shape->local));
 }
 void measureTerrain(Terrain* t) {
-    float low = FLT_MAX, high = -FLT_MAX;
-    for (s32 i = 0; i < t->columns * t->rows; ++i) {
-        low = std::min(t->height(i), low);
-        high = std::max(t->height(i), high);
+    t->box.high.x = static_cast<float>(t->columns - 1) * t->stepX;
+    t->box.low = {0.0f, FLT_MAX, 0.0f};
+    t->box.high.y = -FLT_MAX;
+    t->box.high.z = static_cast<float>(t->rows - 1) * t->stepZ;
+    const auto kind = t->kind_;
+    for (s32 i = 0; i < static_cast<s32>(static_cast<u32>(t->columns) * t->rows); ++i) {
+        t->box.low.y = std::min(t->height(i, kind), t->box.low.y);
+        t->box.high.y = std::max(t->height(i, kind), t->box.high.y);
     }
-    finish(*t, {{0.0f, low, 0.0f}, {static_cast<float>(t->columns - 1) * t->stepX, high, static_cast<float>(t->rows - 1) * t->stepZ}});
+    updateBox(t->body.get());
 }
 
 template <class T> T* startShape(void* memory, u32 table, Body* body, const ShapeDescription& d) {
-    T* shape = static_cast<T*>(std::memset(memory, 0, sizeof(T)));
+    T* shape = static_cast<T*>(memory);
+    shape->unknown204 = 0;
     shape->table.address = table;
     setRef(shape->body, body);
     shape->kind = d.kind;
@@ -42,6 +47,7 @@ template <class T> T* startShape(void* memory, u32 table, Body* body, const Shap
     shape->friction = d.friction;
     shape->group = d.group;
     shape->mask = d.mask;
+    shape->next.address = shape->previous.address = 0;
     return shape;
 }
 Pose poseAlong(Vec3 axis, Vec3 place) {                                   // up = the axis; the other two do not matter for a round thing
@@ -78,16 +84,16 @@ Cylinder* makeCylinder(void* memory, Body* body, const CylinderDescription& d) {
 }
 HullShape* makeHull(void* memory, Body* body, const HullDescription& d) {
     HullShape* shape = startShape<HullShape>(memory, ::game::exe::vtable::Hull, body, d);
-    shape->local = d.pose;
     shape->hull = *d.hull.get();
+    shape->local = d.pose;
     measureHull(shape);
     return shape;
 }
 Terrain* makeTerrain(void* memory, Body* body, const TerrainDescription& d) {
     Terrain* terrain = startShape<Terrain>(memory, ::game::exe::vtable::Terrain, body, d);
-    terrain->local = d.pose;
     terrain->cells = d.cells;
     terrain->kind_ = d.cellKind;
+    terrain->local = d.pose;
     terrain->columns = d.columns;
     terrain->rows = d.rows;
     terrain->stepX = d.stepX;

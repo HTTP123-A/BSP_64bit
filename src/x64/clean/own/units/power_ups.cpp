@@ -1,4 +1,5 @@
 // power_ups.cpp - the advantages that a player can call up: what happens when the building that brings them is lost, and how much they change a value.
+#include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -51,7 +52,7 @@ void tellOthers(const Item& item, int player) {
     constexpr u32 kEnds = 2;
     PowerUpMessage message;
     const u32 made = call(::game::exe::fn::mission::messagePowerup, &message, {player, &item, kEnds, item.building->key, 0});
-    call(::game::exe::fn::mission::sendToAll, addressOf(theGame()) + 0x1EF0, {made, 0});
+    call(::game::exe::fn::mission::sendToAll, addressOf(owners::game<Ref<Game>>().get()) + 0x1EF0, {made, 0});
     message.unknown1C.destroy();
 }
 struct Hud { u8 unknown00[0xC0]; Ref<struct PowerUpScreen> powerUps; };
@@ -59,14 +60,14 @@ struct PowerUpScreen { u8 unknown00[5]; u8 isShown; };
 void endItem(Manager* manager, int player, List<Item>::Node* node) {
     Item& item = node->value;
     call(::game::exe::fn::units::endModifiers, &item);
-    if (theGame()->sessionMode == 1) tellOthers(item, player);
+    if (owners::game<Ref<Game>>().get()->sessionMode == 1) tellOthers(item, player);
     if (item.type->how == PowerUpClass::kOverTime)
         for (List<Modifier>& list : manager->modifiers)
             for (Modifier& modifier : list)
                 if (modifier.from.get() == &item) modifier.from.address = 0;
     item.modifiers.destroy();
     manager->items[player].erase(node);
-    const Hud* hud = global<Ref<Hud>>(::game::exe::var::view).get();
+    const Hud* hud = owners::view<Ref<Hud>>().get();
     if (hud && hud->powerUps && hud->powerUps->isShown) call(::game::exe::fn::powerups::refresh, hud->powerUps);
 }
 void buildingLost(Manager* manager, const Entity* building) {             // ends the first item that it brought

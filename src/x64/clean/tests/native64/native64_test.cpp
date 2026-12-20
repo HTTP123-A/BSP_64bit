@@ -2,15 +2,19 @@
 //   1. every rule of tools/native64/marshal_gen.py (copy, ptr->ptr, ptr->handle, String->std::string, Array->vector) imports, gives back and refuses garbage
 //   2. OceanLife through its real rows (ocean/field_life*.cpp): construct, quality, destruct, construct again at the same address; each object let go once
 //   3. CloudPuffs (effects/cloud_puffs.cpp) with a fake bridge: the game's growth of the list, the exe's NaN order, the game's qsort, taking over a kind, the list in the shell and back, ending
+//   4. the curves' pool (effects/curve_pool.cpp, S4): the exe's order of places, a generation for every place (a stale handle finds nothing), a place given twice, the growth of the list of blocks
 // The game behind it is fake: x32::call answers with fresh objects below 4 GB. Built and run by tools/checks/native64_unit.py, also with planted faults.
 #include "own/ocean/ocean_life.h"
 #include "own/effects/cloud_puffs.h"
+#include "own/effects/curve_pool.h"
+#include "own/shared/weak_pool.h"
 #include "own/native64/marshal_cloud_puffs.h"
 #include <cmath>
 #include "own/ocean/shadow_parts.h"
 #include <cstdio>
 #include <cstdlib>
 #include <map>
+#include <thread>
 #include <vector>
 #if !defined(_WIN32)
 #include <sys/mman.h>
@@ -122,6 +126,11 @@ void testRules() {
     expect(std::memcmp(&before, probe, sizeof before) == 0, "an unchanged object comes back word for word (its text and list blocks, too)");
     if (n && o) {
         n->left = 8; n->text = "a longer text than before"; n->list.push_back(9); o->value = 42;
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
+        for (const void* p : {static_cast<const void*>(n), static_cast<const void*>(o),
+                              static_cast<const void*>(n->text.data()), static_cast<const void*>(n->list.data())})
+            expect(reinterpret_cast<uintptr_t>(p) >= (8ull << 30), "owners and grown buffers start at or above 8 GB");
+#endif
         native64::exportEverything();
         expect(probe->left == 8 && probe->text.view() == "a longer text than before" && probe->list.count == 4 && probe->list[3] == 9, "changes go back to the shell");
         expect(other->value == 42 && probe->other.address == otherAt && other->back.address == self, "a change of the OTHER owner goes back, too");
@@ -359,6 +368,72 @@ void testClouds() {
     expect(effects::bridge::letGone[addressOf(a)] == 1 && effects::bridge::letGone[addressOf(b)] == 1 && last.puffs.empty(), "ending lets go of every puff, once");
     bsp_owners_reset();
 }
+
+// ---- 4. the curves' pool: its blocks come from the fake game's heap, 0x904 bytes, the number of the block in the word behind each place
+}  // namespace
+namespace effects::bridge {
+void* makeSlab() { return lowBlock(CurvePool::kSlabBytes); }
+void numberSlab(void* slab, std::uint32_t number) { for (u32 i = 0; i < CurvePool::kPlaces; ++i) x32::m32(addressOf(slab) + 16 * i + 12) = number; }
+std::uint32_t blockNumberOf(const void* place) { return x32::m32(addressOf(place) + 12); }
+}  // namespace effects::bridge
+namespace shared_weak_owner::bridge {
+void* makeSlab() { return effects::bridge::makeSlab(); }
+void numberSlab(void* p, std::uint32_t n) { effects::bridge::numberSlab(p, n); }
+std::uint32_t blockNumberOf(const void* p) { return effects::bridge::blockNumberOf(p); }
+}
+namespace {
+void testCurvePool() {
+    auto& weak = shared_weak_owner::WeakHandleOwner::get().pool;
+    game::Handle old;
+    auto* slot = weak.take(&old);
+    expect(slot && old && weak.resolve(old) == slot, "weak handle resolves");
+    bool returned = false;
+    std::thread unload([&] { returned = shared_weak_owner::WeakHandleOwner::get().pool.give(slot); });
+    unload.join();
+    expect(returned && !weak.resolve(old), "stale weak handle finds nothing");
+    expect(weak.take() == slot && !weak.resolve(old), "weak slot reused with a new generation");
+    // Stay within the first block so the fake heap is never shared by workers.
+    void* takenBy[4][16] = {};
+    std::thread workers[4];
+    for (int i = 0; i < 4; ++i) workers[i] = std::thread([&, i] {
+        for (auto& place : takenBy[i]) place = shared_weak_owner::WeakHandleOwner::get().pool.take();
+    });
+    for (auto& worker : workers) worker.join();
+    for (auto& batch : takenBy) for (auto place : batch)
+        expect(place && weak.give(place), "workers took distinct weak slots");
+    using effects::CurvePool;
+    auto* pool = new CurvePool();
+    // places come out as the exe's pool gives them: block 0, place 0 first, then 1, 2 ...; a second block when the first is full
+    std::vector<void*> taken;
+    for (u32 i = 0; i < 130; ++i) taken.push_back(pool->take());
+    expect(pool->slabs.size() == 2 && taken[0] == pool->slabs[0].places && taken[1] == static_cast<char*>(taken[0]) + 16 && taken[127] == static_cast<char*>(taken[0]) + 127 * 16, "places come out in the exe's order (block 0, place 0, 1, 2 ...)");
+    expect(taken[128] == pool->slabs[1].places && effects::bridge::blockNumberOf(taken[129]) == 1 && effects::bridge::blockNumberOf(taken[5]) == 0, "the 129th place is the first of block 1; every place holds the number of its block");
+    expect(pool->room == 32 && pool->firstWithSpace == 1, "the room of the list of blocks starts at 32; the first block with space is the second");
+    // the last place given back goes out first, from any block; the lowest block with a free place is where a take looks
+    expect(pool->give(taken[3]) && pool->give(taken[7]) && pool->firstWithSpace == 0, "a give in block 0 makes block 0 the first with space");
+    expect(pool->take() == taken[7] && pool->take() == taken[3], "the last place given back goes out first");
+    // generations: a handle names one life of one place
+    game::Handle first;
+    void* place = pool->take(&first);
+    expect(place == static_cast<char*>(taken[128]) + 2 * 16 && pool->resolve(first) == place && pool->handleOf(place) == first, "a handle finds its place while the place is in use");
+    expect(pool->give(place), "a place in use goes back");
+    expect(pool->resolve(first) == nullptr, "stale handle finds nothing");
+    game::Handle second;
+    void* again = pool->take(&second);
+    expect(again == place && pool->resolve(first) == nullptr && pool->resolve(second) == place && !(first == second), "the place comes out again with a new generation; the old handle still finds nothing");
+    // a place given back twice, an address that is no place
+    expect(pool->give(again) && !pool->give(again), "a place given back twice is refused");
+    expect(!pool->give(lowBlock(32)), "an address that lies in no block of the pool is refused");
+    // the room of the list of blocks grows twice plus two: 32 blocks fill it, the 33rd grows it
+    CurvePool grown;
+    for (u32 i = 0; i < 32 * 128; ++i) grown.take();
+    expect(grown.room == 32, "32 blocks fit the first room");
+    grown.take();
+    expect(grown.room == 66 && grown.slabs.size() == 33, "the 33rd block grows the room to twice plus two");
+    // a handle of a place that was never taken, and one of a block that does not exist
+    expect(pool->resolve(game::Handle{(99u << 7) | 3u, 1u}) == nullptr && pool->resolve(game::Handle{}) == nullptr && !pool->handleOf(lowBlock(16)), "a handle of no block finds nothing");
+    delete pool;
+}
 }  // namespace
 
 #if defined(_WIN32)
@@ -383,6 +458,7 @@ int main() {
     testSettings();
     testLife();
     testClouds();
-    std::printf(bad ? "native64_test: %d failures\n" : "native64_test: all rules, the life of the sea and the puffs of a cloud right\n", bad);
+    testCurvePool();
+    std::printf(bad ? "native64_test: %d failures\n" : "native64_test: all rules, the life of the sea, the puffs of a cloud and the pool of the curves right\n", bad);
     return bad != 0;
 }

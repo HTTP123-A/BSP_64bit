@@ -1,4 +1,5 @@
 // squadron.cpp - the planes of a squadron: who belongs to it, who leads, what all of them can do, what they can still drop.
+#include "../shared/owners.h"
 #include "planes_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -98,7 +99,7 @@ template <int QUESTION> bool allPilotsSay(const Squadron* s) {               // 
 }
 bool hasLeftTheMap(const Squadron* s) {
     worldPose(s);
-    return call<bool>(::game::exe::fn::planes::isOutsideMap, theGame(), {&s->place}) && s->isLeaving != 0;
+    return call<bool>(::game::exe::fn::planes::isOutsideMap, owners::game<Ref<ai::Game>>().get(), {&s->place}) && s->isLeaving != 0;
 }
 
 // ---- what can still be dropped, and the order to drop it

@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "replication_build_sync_delta_types.h"
 
 namespace game::net_replication_build_sync_delta {
-inline Ref<Object_8>& g_E188A8 = global<Ref<Object_8>>(game::exe::var::theGame);
+inline Ref<Object_8>& g_E188A8 = owners::game<Ref<Object_8>>();
 inline s32* const table_F1B04C = &global<s32>(game::exe::var::data::data_F1B04C);
 inline s32* const table_F1B050 = &global<s32>(game::exe::var::data::data_F1B050);
 inline Ref<Object_2>* const table_F27150 = &global<Ref<Object_2>>(game::exe::var::data::data_F27150);

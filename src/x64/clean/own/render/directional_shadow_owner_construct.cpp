@@ -1,5 +1,6 @@
 // directional_shadow_owner_construct.cpp - the directional shadow owner is built: the base part, the four viewports (each moved to its
 // quarter of the shadow map, sized, its matrix kept) and the five frame targets that share the water renderer's colour and depth.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -44,7 +45,7 @@ void placeViewport(u32 entry, Owner* self, Ref<Viewport> viewport, bool shiftX, 
 // a frame target of 0x40 bytes, started, given the colour of the water renderer and its depth; `holder` is the exe's frame word
 // that keeps the new block's address
 void makeTarget(Owner* self, Ref<void>& place, u32& holder, u32 colour) {
-    const u32 water = global<u32>(::game::exe::var::data::waterRenderer);
+    const u32 water = owners::waterRenderer<u32>();
     const u32 block = call(::game::exe::fn::crt::newMemory, 0, {0x40});
     holder = block;
     const u32 target = block != 0 ? call(::game::exe::fn::render::startTargets, block) : 0;
@@ -64,7 +65,7 @@ Owner* construct(Owner* self, u32 argument) {
     placeViewport(entry, self, self->viewports[1], true, false, self->viewportMatrices[1]);
     placeViewport(entry, self, self->viewports[2], false, true, self->viewportMatrices[2]);
     placeViewport(entry, self, self->viewports[3], true, true, self->viewportMatrices[3]);
-    const u32 colour = call(::game::exe::fn::render::BSP_ShadowTarget_GetField14, global<u32>(::game::exe::var::data::waterRenderer));
+    const u32 colour = call(::game::exe::fn::render::BSP_ShadowTarget_GetField14, owners::waterRenderer<u32>());
     u32& counter = frameWord<u32>(entry, kArgument);
     counter = 4;
     for (u32 index = 0; index != 4; ++index) {

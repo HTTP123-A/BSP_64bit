@@ -205,9 +205,9 @@ struct PlayScreen { u8 unknown000[0x900]; s32 phase; bool isPaused; };    // ? t
 // what the application object says to input
 struct Application { u8 unknown00[0x2C]; bool mouseSettingsChanged; u8 unknown2D[0x143]; bool ignoresKeys; };
 INPUT_FIELD_AT(Application, mouseSettingsChanged, 0x2C); INPUT_FIELD_AT(Application, ignoresKeys, 0x170);
-inline InputManager* manager() { return global<Ref<InputManager>>(exe::var::input::manager).get(); }
-inline InputDevices* devices() { return global<Ref<InputDevices>>(exe::var::inputDevices).get(); }
-inline Application* application() { return global<Ref<Application>>(exe::var::application).get(); }
+
+
+
 
 // ---- curves of values (plain functions)
 float squaredPair(float value, float other);                              // a stick: the pair as a square, not a circle

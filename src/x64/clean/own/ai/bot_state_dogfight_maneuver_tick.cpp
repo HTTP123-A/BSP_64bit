@@ -3,6 +3,7 @@
 // target point, or the map centre when outside, with a climb pitch from the game's ceiling when the target is far. Then the plane turns
 // toward the aim heading in three phases: 0 = steer by heading and pitch, 1 = roll into the turn (a random bank from the height and the
 // speed), 2 = hold the bank until the heading error is small, then back to phase 0. Bank and pitch limits are set at the end.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
@@ -99,7 +100,7 @@ u32 tick(State* self, float seconds) {
         callVirtual(self, kExpireSlot);
     }
     Plane* plane = freshPlane(self->bot.get());
-    const bool outside = (call(fn::planes::isOutsideMap, global<u32>(exe::var::theGame), {&plane->place}) & 255) != 0;
+    const bool outside = (call(fn::planes::isOutsideMap, owners::game<u32>(), {&plane->place}) & 255) != 0;
 
     // a new aim: when one was taken before, or the bot's aim age passed the mark, or the plane is off the map
     if (self->aimed != 0 || self->bot.get()->sinceAim > self->aimedAt || outside) {

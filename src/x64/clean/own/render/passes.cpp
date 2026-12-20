@@ -1,4 +1,5 @@
 // passes.cpp - a pass of a material: the states of the graphics card it wants, its shaders and textures; shaders and questions about hidden things.
+#include "../shared/owners.h"
 #include "render_calls.h"
 #include "own/shared/handles.h"
 #include "own/native64/marshal_occlusion_query.h"   // the twin marshaller of Query <-> QueryOwner (tools/native64/types/OcclusionQuery.tsv)
@@ -135,7 +136,7 @@ void removeUnused(Pass* self) {                                           // wha
         {kBlending, {kSourceBlend, kTargetBlend, kBlendHow}}, {kAlphaBlending, {kAlphaSource, kAlphaTarget, kAlphaBlendHow}}, {kAlphaTest, {kAlphaCompare, kAlphaLimit}}, {kDepthTest, {kDepthCompare, kDepthWrite}},
         {kStencil, {54, 55, 56, 57, 58, 59, 53}}, {kFog, {kFogTable, kFogVertex}}};
     for (const Rule& rule : rules) if (!isOn(*self, rule.state)) for (u32 state : rule.needIt) removeState(self, state);
-    removeState(self, callVirtual<const u8*>(renderer(), kAbilitiesOf)[kIsOtherMaker] != 0 ? kPointSize : kCoverage);        // two makers of cards, two ways to say "alpha as coverage"
+    removeState(self, callVirtual<const u8*>(owners::renderer<Ref<Renderer>>().get(), kAbilitiesOf)[kIsOtherMaker] != 0 ? kPointSize : kCoverage);        // two makers of cards, two ways to say "alpha as coverage"
     for (u32 state : {128, 129, 130, 131, 137, 142, 141, 146, 145, 147, 148, 139, 143}) removeState(self, state);
 }
 void setVertexShader(Pass* self, CountedObject* shader) { self->vertexShader.set(shader); }
@@ -197,7 +198,7 @@ Pass* constructPass(Pass* self) {
     self->unknown78 = self->unknown7C = -1;
     self->unknown80 = 0;
     const OwnedString white("white.tga");
-    self->white.address = addressOf(renderer()->loadTexture(white));
+    self->white.address = addressOf(owners::renderer<Ref<Renderer>>().get()->loadTexture(white));
     return self;
 }
 void destructPass(Pass* self) {
@@ -214,15 +215,15 @@ void destructPass(Pass* self) {
 }
 void shareStates(Pass* self) {                                            // equal lists of all passes become one
     removeUnused(self);
-    self->states.address = call(::game::exe::fn::render::shareStates, renderer(), {self->states});
-    self->thirds.address = call(::game::exe::fn::render::shareThirds, renderer(), {self->thirds});
-    self->samplers.address = call(::game::exe::fn::render::shareSamplers, renderer(), {self->samplers});
+    self->states.address = call(::game::exe::fn::render::shareStates, owners::renderer<Ref<Renderer>>().get(), {self->states});
+    self->thirds.address = call(::game::exe::fn::render::shareThirds, owners::renderer<Ref<Renderer>>().get(), {self->thirds});
+    self->samplers.address = call(::game::exe::fn::render::shareSamplers, owners::renderer<Ref<Renderer>>().get(), {self->samplers});
 }
 
 // ---- shaders: when the card is lost they keep their code
 template <class... A> u32 tell(Ref<void> object, int slot, A... a) { return callVirtual(object.get(), slot, {object, a...}); }
 constexpr u32 kCardAt = 0x1A10;
-Ref<void> graphicsCard() { return *reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(renderer()) + kCardAt); }
+Ref<void> graphicsCard() { return *reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(owners::renderer<Ref<Renderer>>().get()) + kCardAt); }
 void letGoOfCard(Ref<void>& object) {
     constexpr int kRelease = 2;
     if (!object) return;
@@ -250,7 +251,7 @@ template <u32 TABLE, u32 FORGET, bool SUPPORT_FIRST> void destructShader(Shader*
     const auto support = [] { call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0); };
     self->table = TABLE;
     if (kSupportFirst) support();
-    call(FORGET, renderer(), {self});
+    call(FORGET, owners::renderer<Ref<Renderer>>().get(), {self});
     if (!kSupportFirst) support();
     letGoOfCard(self->made);
     call(::game::exe::fn::counted::end, self);
@@ -286,7 +287,7 @@ Query* constructQuery(Query* self) {
 void destructQuery(Query* self) {
     self->table = ::game::exe::vtable::RenderQuery;
     letGoOfCard(ownerOf(self).made);
-    callVirtual(renderer(), query::kForget, {self});
+    callVirtual(owners::renderer<Ref<Renderer>>().get(), query::kForget, {self});
     self->table = ::game::exe::vtable::QueryBase;
     queries().drop(addressOf(self));
     call(::game::exe::fn::counted::end, self);

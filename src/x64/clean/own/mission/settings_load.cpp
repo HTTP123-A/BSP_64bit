@@ -1,4 +1,5 @@
 // settings_load.cpp - options.txt, the part of the options that the game needs before there is a profile; and the units of measure of the data files.
+#include "../shared/owners.h"
 #include "languages.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
@@ -8,8 +9,8 @@ namespace mission {
 namespace {
 using Sizes = game::Array<ScreenSize>;
 Sizes& screenSizes() { return game::global<Sizes>(exe::var::mission::screenSizes); }
-void* renderer() { return game::global<Ref<void>>(exe::var::mission::renderer).get(); }
-template <class T> T& inRenderer(u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(renderer()) + at); }
+
+template <class T> T& inRenderer(u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(owners::renderer<Ref<void>>().get()) + at); }
 template <class T> void copyArray(game::Array<T>& to, const game::Array<T>& from) {
     to.resize(0);
     to.reserve(from.count);
@@ -147,7 +148,7 @@ void Settings::loadFile(std::string_view text) {
 void Settings::load() {
     findLanguages();
     copyArray(screenSizes(), inRenderer<Sizes>(0x1C));
-    const auto highestModel = [] { return call<s32>(exe::fn::mission::highestShaderModel, renderer()); };
+    const auto highestModel = [] { return call<s32>(exe::fn::mission::highestShaderModel, owners::renderer<Ref<void>>().get()); };
     shaderModel = highestModel();
     OwnedString path;
     call(exe::fn::mission::optionsPath, this, {&path});
@@ -164,7 +165,7 @@ void Settings::load() {
     leaveOutWhatTheCardCannot();
 
     constexpr u32 kFloatColors = 113, kPlainColors = 21;               // formats of Direct3D
-    call(exe::fn::mission::listAntialias, renderer(), {hasFloatColors ? kFloatColors : kPlainColors});
+    call(exe::fn::mission::listAntialias, owners::renderer<Ref<void>>().get(), {hasFloatColors ? kFloatColors : kPlainColors});
     auto& samples = game::global<game::Array<s32>>(exe::var::mission::antialiasList);
     copyArray(samples, inRenderer<game::Array<s32>>(0x28));
     for (s32 i = 0; i < samples.count; ++i) if (samples[i] == antialias) antialiasPlace = i;
@@ -175,7 +176,7 @@ void Settings::leaveOutWhatTheCardCannot() {
     struct Card { u8 unknown00[0x28]; u32 pixelShader; };
     constexpr int kCardSlot = 65;
     constexpr u32 kPixelShader2 = 0x200;
-    if (callVirtual<Card*>(renderer(), kCardSlot)->pixelShader >= kPixelShader2) return;
+    if (callVirtual<Card*>(owners::renderer<Ref<void>>().get(), kCardSlot)->pixelShader >= kPixelShader2) return;
     hasShadows = hasUnitShadows = 0;
     oldFilmEffect = 0;
 }

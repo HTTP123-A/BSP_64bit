@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "landing_troop_group_tick_types.h"
 
 namespace game::ships_landing_troop_group_tick {
 inline u8& g_troopsOn = global<u8>(game::exe::var::data::data_E081C0);
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 inline Vec3& g_worldUp = global<Vec3>(game::exe::var::data::data_F8758C);
 namespace exe {
 inline const Vec4* Vector4f_Transform(Word self, Word a1, Word a2) { return callVia<const Vec4*>(k3_00B62D10, game::exe::fn::other::BSP_Vector4f_Transform, self, {a1, a2}); }

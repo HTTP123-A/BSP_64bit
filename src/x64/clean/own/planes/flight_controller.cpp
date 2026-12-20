@@ -1,4 +1,5 @@
 // flight_controller.cpp - the flight model of one plane: what the stick does at its speed, stall, wrecks that tumble, speeds against a carrier.
+#include "../shared/owners.h"
 #include "planes_types.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -136,12 +137,12 @@ void applyRecord(FlightController* f, const FlightRecord* r) {
 
 // ---- small timers and switches
 void tearDown(FlightController* f, u32 always) {                             // from now on it falls. A guest waits for the host
-    if ((always & 0xFF) != 0 || (theGame() && (theGame()->sessionMode == 0 || theGame()->sessionMode == 1))) f->fallsDown = 1;
+    if ((always & 0xFF) != 0 || (owners::game<Ref<ai::Game>>().get() && (owners::game<Ref<ai::Game>>().get()->sessionMode == 0 || owners::game<Ref<ai::Game>>().get()->sessionMode == 1))) f->fallsDown = 1;
 }
 void stepTimers(FlightController* f, float seconds) {
     Dynamics* d = f->dynamics.get();
     if (!d) return;
-    if (theGame()->sessionMode == 2) d->heldSeconds = 0.0f;
+    if (owners::game<Ref<ai::Game>>().get()->sessionMode == 2) d->heldSeconds = 0.0f;
     if (d->catapultSeconds <= 0.0f) return;
     d->catapultSeconds -= seconds;
     if (!f->plane->isFlying()) d->catapultSeconds = -1.0f;

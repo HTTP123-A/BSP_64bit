@@ -7,7 +7,7 @@
 H="$(cd "$(dirname "$0")" && pwd)"; C="$H/.."; R="$(cd "$C/../../.." && pwd)"; OUT="$R/out/linux/sim"; mkdir -p "$OUT"
 UB="$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh"; STATUS="$R/../Battlestation Pacifics/MOD/agents/sub/g2_status.txt"
 DONE="$OUT/snap_watch_done.txt"; touch "$DONE"; WAIT="${1:-120}"
-CORE="${LH_CORE:-/home/phuong/bsp_ci/agents/faultsim/core_g2e6daa8a7b7_1216/core.a}"
+CORE="${LH_CORE:-\$HOME/bsp_ci/agents/faultsim/core_g2e6daa8a7b7_1216/core.a}"
 export GAME="${GAME:-/c/BSP/BSP_Source/out/game}"
 # the main PC is the owner's gaming PC: this shell and everything it starts run at idle priority, and nothing starts while the game runs
 [ -r /proc/$$/winpid ] && powershell.exe -NoProfile -Command "(Get-Process -Id $(cat /proc/$$/winpid)).PriorityClass = 'Idle'" > /dev/null 2>&1

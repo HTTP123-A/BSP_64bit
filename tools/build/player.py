@@ -651,6 +651,9 @@ def names():
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/owner_high.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('owner_high', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-4:])   # Step 2a S2 19/12: native owner memory (own/shared/handles.h) is always >= 4 GB; unit test + its plants + the grader of the "native64: owner heap at" log line
     if r.returncode: sys.exit('owner_high.py --selftest failed: owner memory below 4 GB, the owner heap log line, or a plant was not caught (see the log line)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/retired_ranges.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('retired_ranges', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-6:])   # Step 2a S4 20/12: the exe's fixed data that moved into an owner (tools/checks/retired_ranges.tsv) has no user left in the machine code, and its closed page stops a leftover taker and names it; the plants must be caught
+    if r.returncode: sys.exit('retired_ranges.py failed: code of the exe still holds an address of a retired range, a leftover taker was not stopped, or a plant was not caught (see the log line)')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/native64_unit.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('native64_unit', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # Step 2a S3a 20/12: marshal rules + the life of the native objects without the game, and their plants
     if os.path.isdir('C:/BSP/BSP_Source/out/game/scripts/missions'):   # the installed scripts are not part of the build: a warning here, fatal in install_missions.sh

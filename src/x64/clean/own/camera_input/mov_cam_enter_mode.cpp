@@ -1,6 +1,7 @@
 // mov_cam_enter_mode.cpp - the free / follow camera takes up its mode (7A5110): the fixed values are reset, then by mode
 // (0 = free, 1 = behind a target, 2 = a vehicle's own camera, 3/4/6 = fixed in the world, 5 = along a path) the camera is put at its
 // starting place and aimed. The weather's camera shake is applied last.
+#include "../shared/owners.h"
 #include "own/shared/game.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls
 #include "own/shared/exe_frame.h"
@@ -72,7 +73,7 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
     const u32 me = addressOf(self);
     const auto word = [&](s32 offset) -> float& { return frameWord<float>(entry, offset); };
     const auto at = [&](s32 offset) { return entry + static_cast<u32>(offset); };
-    const auto game = [&] { return x32::gp<Game>(global<u32>(::game::exe::var::theGame)); };
+
 
     self->f4B4 = 0;
     self->f3AC = 0.0f; self->f3B0 = 0.0f; self->f3B4 = 0.0f;
@@ -93,7 +94,7 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
     };
     // the view node's world matrix goes into the camera, then the mover seeds the camera from it
     const auto seedFromView = [&] {
-        Node* node = game()->viewNode.get();
+        Node* node = x32::gp<Game>(owners::game<u32>())->viewNode.get();
         if ((node->flags & 2) == 0) call(fn::node::refreshWorld, node);
         call(fn::other::BSP_Matrix_Copy4x4X87, me + offsetof(MovCam, view), {addressOf(node) + offsetof(Node, world)});
         call(fn::other::BSP_MovCam_SeedFromMover, me);
@@ -101,7 +102,7 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
     // 59B3: the common end of every mode
     const auto tail = [&]() -> u32 {
         callVirtual(&self->sub, 3);
-        return call(fn::camera::BSP_WeatherConfig_ApplyCameraShake, game()->weather, {me});
+        return call(fn::camera::BSP_WeatherConfig_ApplyCameraShake, x32::gp<Game>(owners::game<u32>())->weather, {me});
     };
     // 59A5
     const auto resetAndApply = [&]() -> u32 {
@@ -224,7 +225,7 @@ u32 enterMode(MovCam* self, u32 seedFlag) {
             const u32 point = call(fn::camera::BSP_CameraRef_ConstructPoint, at(kPoint), {self->target.address, offset});
             call(fn::camera::BSP_CameraRef_Assign, me + offsetof(MovCam, pointRef), {point});
             call(fn::observer::end, at(kPoint));
-            View* view = x32::gp<View>(global<u32>(::game::exe::var::view));
+            View* view = x32::gp<View>(owners::view<u32>());
             self->f40C = f(double(view->camera.get()->zoom) + self->f40C);
         } else if (mode == 6) {                                 // behind the target at an offset along its world matrix
             const u32 world = call(fn::other::BSP_EntityPose_GetWorldMatrix, self->target.address);

@@ -1,10 +1,11 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hud_plane_effects_screen_enter_types.h"
 
 namespace game::effects_hud_plane_effects_screen_enter {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
-inline Ref<RenderService>& g_F8D39C = global<Ref<RenderService>>(game::exe::var::ship::updateSubmarine);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
+inline Ref<RenderService>& g_F8D39C = owners::renderService<Ref<RenderService>>();
 namespace exe {
 inline void RenderService_GetTransition(Word self, Word a1, Word a2, Word a3) { callVia<u32>(k3_00B0CFC0, game::exe::fn::render::BSP_RenderService_GetTransition, self, {a1, a2, a3}); }
 inline void RenderService_SetTransition(Word self, const Vec3& a, const Vec3& b) { callVia<u32>(k3_00B0D6A0, game::exe::fn::render::BSP_RenderService_SetTransition, self, {a.x, a.y, a.z, b.x, b.y, b.z}); }

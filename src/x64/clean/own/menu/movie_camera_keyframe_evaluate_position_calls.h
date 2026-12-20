@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "movie_camera_keyframe_evaluate_position_types.h"
 
 namespace game::menu_movie_camera_keyframe_evaluate_position {
-inline Ref<Object_11>& g_E188A8 = global<Ref<Object_11>>(game::exe::var::theGame);
+inline Ref<Object_11>& g_E188A8 = owners::game<Ref<Object_11>>();
 inline float& g_F87574 = global<float>(game::exe::var::nowhere);
 inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
 inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);

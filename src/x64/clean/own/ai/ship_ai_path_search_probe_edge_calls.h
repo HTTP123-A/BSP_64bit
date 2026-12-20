@@ -1,9 +1,10 @@
 #pragma once
+#include "../shared/owners.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_ai_path_search_probe_edge_types.h"
 
 namespace game::ai_ship_ai_path_search_probe_edge {
-inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
+inline Ref<Game>& g_E188A8 = owners::game<Ref<Game>>();
 namespace exe {
 inline s32 ShipAiPathNode_AttachCornerRecord(Word self) { return callVia<s32>(k3_009D58F0, game::exe::fn::ships::BSP_ShipAiPathNode_AttachCornerRecord, self); }
 inline ShipAiPathNode* ShipAiPathNode_Init(Word self, Word a1, Word a2) { return callVia<ShipAiPathNode*>(k3_009D9150, game::exe::fn::ships::BSP_ShipAiPathNode_Init, self, {a1, a2}); }

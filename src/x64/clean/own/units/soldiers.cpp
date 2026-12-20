@@ -1,4 +1,5 @@
 // soldiers.cpp - the men on deck: their classes come from the script table SoldierClass, each is loaded when the first man of it appears.
+#include "../shared/owners.h"
 #include "units.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -22,7 +23,7 @@ struct LuaValue { u32 words[5]; };                                        // a v
 Ref<NamedClass>& placeFor(const String* name) { return *call<Ref<NamedClass>*>(::game::exe::fn::units::soldierClassPlace, call(::game::exe::fn::units::soldierClasses, 0) + 4, {name}); }
 void load(NamedClass* type, const String* name) {
     LuaValue globals, all, one;
-    call(::game::exe::fn::lua::globals, addressOf(theGame()) + 0x1A0C, {&globals});
+    call(::game::exe::fn::lua::globals, addressOf(owners::game<Ref<Game>>().get()) + 0x1A0C, {&globals});
     call(::game::exe::fn::lua::byName, &globals, {&all, ::game::exe::var::units::soldierClassName});
     call(::game::exe::fn::units::valueAtString, &all, {&one, name});
     callVirtual(type, kLoad, {&one});

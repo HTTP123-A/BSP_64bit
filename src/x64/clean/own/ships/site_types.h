@@ -1,5 +1,6 @@
 // site_types.h - things with places for others: aircraft carriers with their lift, forts, shipyards, landing craft. The addresses that only they need are here too.
 #pragma once
+#include "../shared/owners.h"
 #include "ship_calls.h"
 
 namespace ships {
@@ -100,7 +101,7 @@ struct Fort : Living {
     };
 };
 inline void releasePhysics(Ref<void> body) {
-    const auto* const simulation = global<Ref<const u8>>(::game::exe::var::theGame).get();
+    const auto* const simulation = owners::game<Ref<const u8>>().get();
     if (body) thiscall<void, ::game::exe::fn::ship::releaseBody>(reinterpret_cast<const Ref<void>*>(simulation + 0x18)->get(), body);
 }
 inline bool hasParts(const Unit* unit) { return reinterpret_cast<const u32*>(unit)[0x50 / 4] != 0; }       // ?

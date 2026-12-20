@@ -1,4 +1,5 @@
 // water_drops.cpp - drops of water on the glass of the camera: they sit still, lose hold, run down and are pushed aside when the camera moves.
+#include "../shared/owners.h"
 #include "effect_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -82,7 +83,7 @@ void WaterDrops::start(const DropView& camera) {
     const Matrix& view = camera.world();
     lastCamera = view.place.v;
     callVirtual(this, kBuildGeometry);
-    call(exe::fn::effects::showDistortion, global<Ref<void>>(exe::var::ship::updateSubmarine).get(), {this, 0});
+    call(exe::fn::effects::showDistortion, owners::renderService<Ref<void>>().get(), {this, 0});
     call(exe::fn::node::setVisibility, this, {0.0f, 0});
     wanted = std::clamp(wanted, 0, std::max(kMostInAll - dropsInAll(), 0));
     dropsInAll() += wanted;

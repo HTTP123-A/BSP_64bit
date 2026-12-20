@@ -1,5 +1,6 @@
 // xrenderb14360_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrenderb14360_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -124,20 +125,17 @@ Object_5* MaterialRecordVector_InsertOne(MaterialRecordVector* self, Object_5* o
         auto* materialRecords_8 = self->materialRecords_8.get();
         const s32 value2 = s32(addressOf(materialRecords_8) - addressOf(materialRecords_4)) / 300;
         if (value2 != 0) {
+            checked::checkIteratorRange(addressOf(materialRecords_4), addressOf(materialRecords_8));
+            checked::checkIteratorOwner(u32(arg2), addressOf(self));
             const s32 value3 = s32(addressOf(materialRecords) - addressOf(materialRecords_4)) / 300;
             value = value3;
-            exe::MaterialRecordVector_InsertCopies(self, arg2, materialRecords, 1, arg4);
-            materialRecords_42 = self->materialRecords_4.get();
-            materialRecords2 = advance(materialRecords_42, value * 300);
-            object->materialRecordVector_0.address = addressOf(self);
-            object->materialRecords_4.address = addressOf(materialRecords2);
-            return object;
         }
     }
-    value = 0;
     exe::MaterialRecordVector_InsertCopies(self, arg2, materialRecords, 1, arg4);
     materialRecords_42 = self->materialRecords_4.get();
+    checked::checkIteratorRange(addressOf(materialRecords_42), at<u32>(self, 8));
     materialRecords2 = advance(materialRecords_42, value * 300);
+    checked::checkIteratorPoint(self, addressOf(materialRecords2));
     object->materialRecordVector_0.address = addressOf(self);
     object->materialRecords_4.address = addressOf(materialRecords2);
     return object;
