@@ -8,7 +8,7 @@ namespace ori {
 namespace zp { void startSeaWeakOwner(x32::Cpu&, u32); }
 namespace zo {
 struct Many { Many(std::initializer_list<u32> vas, Setup fn) { for (u32 v : vas) g_hand = new HandSetup{v, fn, g_hand}; } };
-static void owned(x32::Cpu&, u32 sea) { for (u32 at : {0x124u, 0x498u, 0x49Cu, 0x60Cu}) set(sea + at, random(3) ? object(0x500) : 0u); }
+static void owned(x32::Cpu&, u32 sea) { for (u32 at : {0x124u, 0x498u, 0x49Cu, 0x60Cu}) { set(sea + at, random(3) ? object(0x500) : 0u); keep(sea + at, 4); } }   // the owner follows the four words
 // BA24B0 destruct: on made-up states the owned words often named one and the same object, or objects with a large use count: letting go of them in any order left the same memory, and a
 // planted swap of +498 and +60C in the type table stayed equal over 128 cases. Now each is an object of its own, half of them in their last use: the delete call of each is compared, in order.
 // The camera (+49C) stays as it was: endNode works on its fields.

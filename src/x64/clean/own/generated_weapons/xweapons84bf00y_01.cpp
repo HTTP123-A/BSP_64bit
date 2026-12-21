@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // xweapons84bf00y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons84bf00y_calls.h"
@@ -234,26 +235,26 @@ at84C1C5:
     if (memory<u32>(ecx + 0x9D4) != esi) goto at84C213;
     setLow(ebx, 0);
 at84C213:
-    { const u32 bits = memory<u32>(ebp + 0x908); x0 = {}; x0.u[0] = bits; }
+    { x0 = {}; x0.f[0] = game::planes::statusOf(pointer<game::planes::Plane>(ebp)).stateSeconds; }   // +908 lives in the owner
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3958); x1 = {}; x1.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at84C27A;
     eax = memory<u32>(ebp + 0xBF4);
     if (eax == 0) goto at84C27A;
-    if (s32(memory<u32>(ebp + 0xC18)) <= 0) goto at84C27A;
+    if (game::planes::landingOf(pointer<game::planes::Plane>(ebp)).landingTries <= 0) goto at84C27A;                 // the count lives in the owner only (word watch 21/12: the shell was read behind it)
     eax = memory<u32>(eax + 4);
     if (memory<u32>(eax + 0x7C) != ecx) goto at84C27A;
     setLow(ebx, 0);
-    memory<u32>(ebp + 0xC18) = 5;
+    game::planes::landingOf(pointer<game::planes::Plane>(ebp)).landingTries = 5;
     goto at84C27A;
 at84C251:
     if (ebp == 0) goto at84C27A;
-    if (s32(memory<u32>(ebp + 0xC18)) <= 0) goto at84C27A;
+    if (game::planes::landingOf(pointer<game::planes::Plane>(ebp)).landingTries <= 0) goto at84C27A;
     eax = memory<u32>(ebp + 0x72C);
     edx = memory<u32>(eax + 0x38);
     ecx = ebp + 0x72C;
     enter(c, esp, edx, game::exe::fn::hit::testLines + 0x36F);
     if (u8(eax) == 0) goto at84C27A;
-    memory<u32>(ebp + 0xC18) += 0xFFFFFFFFu;
+    --game::planes::landingOf(pointer<game::planes::Plane>(ebp)).landingTries;
 at84C27A:
     eax = memory<u32>(game::exe::var::theGame);
     { const u32 result = u32(eax); zero = result == 0; }

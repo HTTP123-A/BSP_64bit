@@ -1,6 +1,8 @@
 // ship_life.cpp - what happens to a ship as a whole: it is placed, leaves the map, breaks apart, sinks, launches planes.
+#include "own/ships/role_state.h"   // the sell time lives in the owner of the role owner layer
 #include "../shared/owners.h"
 #include "ship_calls.h"
+#include "unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
@@ -18,21 +20,21 @@ void placeAt(Ship* ship, const Vec3* wanted) {
     ship->wakePause = 1.25f;
     Vec3 place = *wanted, direction{};
     if (follows) {
-        const Formation& formation = *ship->formation.get();
+        const Formation& formation = *formationOf(ship);
         const StationRow* const station = stationOf(&formation, ship);
         float rest;
         pointOnWake(static_cast<const Ship*>(formation.leader.get()), station->behind[formation.shape], &place, &direction, &rest);
         const float aside = station->aside[formation.shape];
         place = {place.x - aside * direction.z, 0.0f, place.z + aside * direction.x};
     }
-    if (placesAreSent()) sendPlace(ship, place, ship->formation ? ship->formation->shape : 0);
+    if (placesAreSent()) sendPlace(ship, place, formationOf(ship) ? formationOf(ship)->shape : 0);
     moveTo(ship, place);
     syncAfterPlacing(ship);
     afterPlacing(ship);
     if (follows) setHeading(ship, -headingOf(direction.x, direction.z));
     else if (leadsFormation(ship) && decides)
-        for (s32 i = 0, count = ship->formation->memberCount; i < count; ++i)
-            if (Unit* const member = formationMember(ship->formation.get(), i); member != ship) {
+        for (s32 i = 0, count = formationOf(ship)->memberCount; i < count; ++i)
+            if (Unit* const member = formationMember(formationOf(ship), i); member != ship) {
                 setPlace(member, nowhere());
                 afterPlacing(member);
             }
@@ -45,33 +47,33 @@ void placeLike(Ship* ship, const Matrix* matrix) {
 // ---- the border of the map: a warning, then the ship leaves the mission
 void leaveMap(Ship* ship, const BorderExit* exit) {
     const bool guest = isGuest();
-    const bool decides = !guest && (isSteeredByHand(ship) || !ship->formation || ship->formation->leader.get() == ship);
+    const bool decides = !guest && (isSteeredByHand(ship) || !formationOf(ship) || formationOf(ship)->leader.get() == ship);
     if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(80, ::game::exe::vtable::LeaveMapMessage, exit->number), guest ? kToHost : kToAll);
 }
 void watchBorder(Ship* ship, float seconds) {
     if (ship->isDead) return;
+    auto& border = units::stateOf(ship).border;
     if (!isOutside(ship->place()) || !leavesOnItsOwn(ship)) {
-        ship->borderSeconds = settings().borderSeconds;
-        ship->borderState = kInside;
+        border = {units::kInside, settings().borderSeconds};
         ship->warningSeconds = 0.0f;
         return;
     }
-    BorderState state = kWarned;
-    ship->borderSeconds -= seconds;
-    if (isFarOutside(ship->place(), settings().borderMargin) || ship->borderSeconds < 0.0f) {
-        state = kMustLeave;
-        ship->borderSeconds = -1.0f;
+    units::Zone zone = units::kWarned;
+    border.seconds -= seconds;
+    if (isFarOutside(ship->place(), settings().borderMargin) || border.seconds < 0.0f) {
+        zone = units::kMustLeave;
+        border.seconds = -1.0f;
     }
     if (!followsInFormation(ship) || isLocalPlayer(ship)) {
         if (isLocalPlayer(ship)) ship->warningSeconds -= seconds;
         else ship->warningSeconds = 1.0f;
-        if (ship->borderState == kInside || ship->warningSeconds < 0.0f) {
+        if (border.zone == units::kInside || ship->warningSeconds < 0.0f) {
             reportBorder(ship);
             ship->warningSeconds = settings().borderWarningPause;
         }
     }
-    ship->borderState = state;
-    if (ship->borderSeconds < 0.0f) thiscall<void, ::game::exe::fn::ship::watchBorder>(ship, exitAt(ship->place()));
+    border.zone = zone;
+    if (border.seconds < 0.0f) thiscall<void, ::game::exe::fn::ship::watchBorder>(ship, exitAt(ship->place()));
 }
 void leaveMission(Ship* ship, s32 party) {                                   // the message of leaveMap() arrives
     constexpr s32 kNoExit = 9;                                               // ? mode of the game
@@ -83,7 +85,7 @@ void leaveMission(Ship* ship, s32 party) {                                   // 
     setInScript(ship, "ExitZoneParty", party);
 }
 void leaveInTime(Living* unit) {                                             // the mission has said when
-    if (unit->endTime > gameTime() || isGuest()) return;
+    if (::units::roleOf(unit).sellTime > gameTime() || isGuest()) return;
     countLeaving(unit);
     kill(unit, DeathWay{3});
 }
@@ -101,7 +103,7 @@ void breakUp(Ship* ship) {
 void fallApart(Ship* ship) {
     detachAllParts(ship->body.get());
     const BuildingClass& kind = *ship->shipClass.get();
-    if (kind.shallowLimitA <= 0.0f && kind.shallowLimitB <= 0.0f) return;
+    if (!(kind.shallowLimitA > 0.0f) && !(kind.shallowLimitB > 0.0f)) return;
     kill(ship, DeathWay{1});
     clearHullShape(ship->body.get());
 }
@@ -141,11 +143,11 @@ void addLaunched(Ship* ship, Unit* plane) {
     for (s32 i = 0; i < kLaunchSlots; ++i) {
         if (ship->launched[i].target) continue;
         watch(&ship->launched[i], plane);
-        ship->lastLaunched = i;
-        ship->isLaunching = 0;
+        ::units::stateOf(ship).launch.lastSlot = i;
+        ::units::stateOf(ship).launch.launching = 0;
         break;
     }
-    if (ship->catapultStock > 0) --ship->catapultStock;
+    if (s32& stock = ::units::stateOf(ship).launch.catapultStock; stock > 0) --stock;
 }
 void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(122, ::game::exe::vtable::LeaveShipyardMessage, 0), kUsual); }
 
@@ -169,9 +171,10 @@ void stepUnit(u8* part, float seconds) {
     constexpr u32 kPartNumber = 536, kSlot = 92;                            // +218h of this part, slot 5Ch of the unit
     if (*reinterpret_cast<const s32*>(part + kPartNumber) >= 0) vcall<void, kSlot>(unit, 9u);   // 953CC4: ? when the part number is set, that slot of the unit with 9
     stepOneself(unit, seconds);
-    if (unit->lockedWeapons && !flagAt(unit, 0x61)) unit->lockedWeapons = 0;                          // ?
-    if (unit->artilleryPause > 0.0f) unit->artilleryPause -= seconds;
-    if (unit->torpedoPause > 0.0f) unit->torpedoPause -= seconds;
+    if (auto& locked = ::units::stateOf(unit).lockedWeapons; locked && !flagAt(unit, 0x61)) locked = 0;                          // ?
+    auto& fire = ::units::stateOf(unit).fire;
+    if (fire.artilleryPause > 0.0f) fire.artilleryPause -= seconds;
+    if (fire.torpedoPause > 0.0f) fire.torpedoPause -= seconds;
     const s32 player = unit->roleOwner[0];
     if (player != kPlayers && !computerHolds(unit, player)) unit->isHeldByPlayer = 0;
     if (!unit->isHeldByPlayer) stepOutsideMap(unit, seconds);

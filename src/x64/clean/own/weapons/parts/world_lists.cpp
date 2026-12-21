@@ -1,5 +1,6 @@
 // world_lists.cpp - the lists of the world: all ships, all planes, all torpedoes ... Whoever enters the world stands in the lists of all kinds he belongs to, and leaves them with it.
 #include "../../shared/game.h"
+#include "../world_list.h"
 #include "../../exe/addresses.h"
 
 namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -9,8 +10,8 @@ namespace calls {
 }  // namespace calls
 namespace {
 struct Thing;
-struct Place { Ref<Place> previous, next; Ref<Thing> thing; };
-struct ThingList { s32 count; Ref<Place> first, last; };
+using Place = ListNode<Thing>;
+using ThingList = ItemList<Thing>;
 enum WhichList : u32 {                                                    // places inside the world
     kAllThings = 0x30, kUnits = 0x48, kMovingUnits = 0x54, kShips = 0x60, kTorpedoBoats = 0xC0, kPlanes = 0xCC, kLevelBombers = 0xD8, kTorpedoBombers = 0xE4, kDiveBombers = 0xF0,
     kKamikazes = 0x12C, kOrdnance = 0x210, kTorpedoes = 0x21C, kDepthCharges = 0x228, kDummies = 0x234, kDummyKamikazes = 0x24C, kRockets = 0x27C
@@ -24,7 +25,7 @@ template <WhichList... LISTS> void enter(Thing* thing) {
 }
 void erase(ThingList& list, Thing* thing) {
     for (Place* place = list.first.get(); place; place = place->next.get())
-        if (place->thing.get() == thing) { call(exe::fn::list::erase, &list, {place}); return; }
+        if (place->item.get() == thing) { call(exe::fn::list::erase, &list, {place}); return; }
 }
 template <u32 BASIC_KIND_LEAVES, WhichList... LISTS> void leave(Thing* thing) {
     call(BASIC_KIND_LEAVES, thing);

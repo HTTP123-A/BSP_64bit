@@ -1,6 +1,8 @@
 // power_ups.cpp - the advantages that a player can call up: what happens when the building that brings them is lost, and how much they change a value.
 #include "../shared/owners.h"
+#include "../shared/library_trees.h"
 #include "units.h"
+#include "own/ships/role_state.h"   // the power-up player of a flight lives in the owner of the role owner layer
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
@@ -83,7 +85,7 @@ constexpr int kWatched = 1, kAsHeadquarters = 25;                         // fun
 Entity* watchedBy(const void* link) { return callVirtual<Entity*>(link, kWatched); }
 Entity* headquarters(const Entity* thing) { return callVirtual<Entity*>(thing, kAsHeadquarters); }
 void startAgain(Manager* manager, const Entity* building) {               // its time begins anew
-    const u32 player = x32::m32(addressOf(building) + 0x30C);             // ?
+    const u32 player = u32(roleOf(building).powerUpPlayer);              // the player whose power-up called it up (-1 = none: no item)
     if (player >= kPlayersWithItems) return;
     const float now = global<float>(::game::exe::var::gameTime);
     for (Binding& binding : manager->bindings[player]) {
@@ -113,8 +115,12 @@ void watchedHasNews(Manager* manager, const void* link, u32 news, u32) {
 float factorFor(const Manager* manager, u32 value, const Entity* unit) {  // all that change this value for this unit, multiplied
     float factor = 1.0f;
     if (value >= kEffectKinds) return factor;
-    for (const Modifier& modifier : manager->modifiers[value])
-        if (call<bool>(::game::exe::fn::units::isForUnit, 0, {&modifier, unit})) factor *= modifier.factor;
+    const auto& modifiers = manager->modifiers[value];
+    for (auto* node = modifiers.head->next.get(); node != modifiers.head.get(); node = node->next.get()) {
+        const Modifier& modifier = node->value;
+        if (call<bool>(::game::exe::fn::units::isForUnit, manager, {&modifier, unit})) factor *= modifier.factor;
+        if (node == modifiers.head.get()) game::library::checkedIteratorFailed();
+    }
     return factor;
 }
 PowerUpClass* classByName(Manager* manager, const String* name) {

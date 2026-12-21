@@ -20,10 +20,11 @@ def check_gate(tmp):
     for bash, reason in [(None, 'bash not found'), ('bash', 'no game data')]:
         sh = Mock(return_value=Mock(stdout='C:/main/.git', returncode=0))
         ctx = dict(TREE='E:/lane', sh=sh, lines=[], bad=[], time=time, BUILD='g_rev', REV='rev',
-                   SW='', T0=time.time(), playing_wait=Mock(WAITED=[0]))
+                   SW='', T0=time.time(), playing_wait=Mock(WAITED=[0]), SMALLTXT='; 3 rows in "open, small" (+1): new 00401000 nocase')
         with patch.object(gate_linux, 'find_bash', return_value=bash), patch('os.path.isfile', side_effect=lambda p: p.endswith('.sh')), patch('os.path.isdir', return_value=False):
             exec(tail, ctx)
         marker = 'U4 NOT RUN: ' + reason
+        assert '3 rows in "open, small" (+1): new 00401000 nocase' in ctx['rep'].splitlines()[0], 'the first line must name the small rows'
         assert marker in ctx['rep'].splitlines()[0] and ctx['verdict'].startswith('INFRA')
         reports = tmp / 'faultsim_data/gate'
         reports.mkdir(parents=True, exist_ok=True)

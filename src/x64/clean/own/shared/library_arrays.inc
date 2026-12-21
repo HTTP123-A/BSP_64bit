@@ -622,7 +622,6 @@ MEMBER(EXE_ROW(fn::sound::BSP_SoundConfiguredTypes_Destroy), "destroyArray", des
 MEMBER(EXE_ROW(fn::files::BSP_SoundResourceCache_DestroyRecordStorage), "destroyArray", destroyArray<s32(game::exe::fn::files::BSP_SoundResourceCache_ResizeRecords_Provisional)>)
 MEMBER(EXE_ROW(fn::files::BSP_SoundStreamControls_Destroy), "destroyArray", destroyArray<s32(game::exe::fn::files::BSP_SoundStreamControls_Resize)>)
 MEMBER(EXE_ROW(fn::sound::BSP_SoundEventParameters_Destruct), "destroyArray", destroyArray<s32(game::exe::fn::sound::SoundEventParameters_Resize)>)
-MEMBER(EXE_ROW(fn::camera::BSP_InputBindingVector_Destroy), "destroyArray", destroyArray<s32(game::exe::fn::camera::BSP_InputBindingVector_Resize)>)
 MEMBER(EXE_ROW(fn::camera::BSP_NativeInputActionVector_Destroy), "destroyArray", destroyArray<s32(game::exe::fn::camera::BSP_NativeInputActionVector_Resize)>)
 MEMBER(EXE_ROW(fn::hud::BSP_GuiTimedEntryArray_Destroy_00aa7bd0), "destroyArray", destroyArray<s32(game::exe::fn::menu::resizeEntries)>)
 MEMBER(EXE_ROW(fn::hud::BSP_GuiTimedEntryArray_DestroyStorage), "destroyArray", destroyArray<s32(game::exe::fn::menu::resizeEntries)>)

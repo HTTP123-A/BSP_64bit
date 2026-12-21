@@ -8,7 +8,7 @@ player.start_helpers = lambda port: None        # no helper PCs in this test
 player.OUT = tempfile.mkdtemp(); player.log = lambda *a: None
 class Port:                                                    # the part of port.py that modules() uses
     C = player.OUT; CL = 'cl.exe'; env = {}
-    def __init__(s, fail): s.MOD = {'good': {}, 'bad': {}} if fail else {'good': {}}
+    def __init__(s, fail): s.INSTRUMENTS = []; s.MOD = {'good': {}, 'bad': {}} if fail else {'good': {}}
     def build(s, name): return name, 1, ('error C3861: made up' if name == 'bad' else '')
     def extra(s, f): return f, 0, ''
 def run(fail):

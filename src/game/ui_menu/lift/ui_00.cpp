@@ -497,12 +497,6 @@ L_004C0251: X32_TICK(0x004C0251u);
 L_004C0262: X32_TICK(0x004C0262u);
     { u8 a_ = (u8)(m8(esp + 0x8u)), b_ = (u8)(0x0u); zf = a_ == b_; } // 004C0262 cmp byte ptr [esp + 8], 0
     if (zf) goto L_004C0489;                                     // 004C0267 je 0x4c0489
-    ecx = m32(0xf8abe8u);                                        // 004C026D mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x5u;                                   // 004C0273 push 5
-    esp -= 4; m32(esp) = 0x8001u;                                // 004C0275 push 0x8001
-    CALLD(0x004C027Fu, 0x00A3EAC0u, 0, 0);                       // 004C027A call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004C027F push eax
-    CALLD(0x004C0285u, 0x00A4D3F2u, 12, 0);                      // 004C0280 call 0xa4d3f2 
     ebx = m32(esp); esp += 4;                                    // 004C0285 pop ebx
     esi = m32(esp); esp += 4;                                    // 004C0286 pop esi
     esp = esp + 0x20u;                                           // 004C0287 add esp, 0x20
@@ -626,44 +620,6 @@ L_004C03BD: X32_TICK(0x004C03BDu);
     if (!zf) goto L_004C03F3;                                    // 004C03EC jne 0x4c03f3
     esi = 0x6u;                                                  // 004C03EE mov esi, 6
 L_004C03F3: X32_TICK(0x004C03F3u);
-    ecx = m32(0xf8abe8u);                                        // 004C03F3 mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x0u;                                   // 004C03F9 push 0
-    esp -= 4; m32(esp) = esi;                                    // 004C03FB push esi
-    esp -= 4; m32(esp) = 0x0u;                                   // 004C03FC push 0
-    CALLD(0x004C0403u, 0x00A3EAC0u, 0, 0);                       // 004C03FE call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004C0403 push eax
-    CALLD(0x004C0409u, 0x00A4D41Cu, 0, 0);                       // 004C0404 call 0xa4d41c 
-    { u32 a_ = (u32)(ebp), b_ = (u32)(0x1u); zf = a_ == b_; }    // 004C0409 cmp ebp, 1
-    if (zf) goto L_004C0419;                                     // 004C040C je 0x4c0419
-    { u32 a_ = (u32)(ebp), b_ = (u32)(0x2u); zf = a_ == b_; }    // 004C040E cmp ebp, 2
-    if (zf) goto L_004C0419;                                     // 004C0411 je 0x4c0419
-    eax = m32(esp + 0x14u);                                      // 004C0413 mov eax, dword ptr [esp + 0x14]
-    goto L_004C041B;                                             // 004C0417 jmp 0x4c041b
-L_004C0419: X32_TICK(0x004C0419u);
-    eax = 0;                                                     // 004C0419 xor eax, eax
-L_004C041B: X32_TICK(0x004C041Bu);
-    ecx = m32(0xf8abe8u);                                        // 004C041B mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x0u;                                   // 004C0421 push 0
-    esp -= 4; m32(esp) = eax;                                    // 004C0423 push eax
-    esp -= 4; m32(esp) = 0x1u;                                   // 004C0424 push 1
-    CALLD(0x004C042Bu, 0x00A3EAC0u, 0, 0);                       // 004C0426 call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004C042B push eax
-    CALLD(0x004C0431u, 0x00A4D41Cu, 0, 0);                       // 004C042C call 0xa4d41c 
-    ecx = m32(0xf8abe8u);                                        // 004C0431 mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x0u;                                   // 004C0437 push 0
-    esp -= 4; m32(esp) = edi;                                    // 004C0439 push edi
-    esp -= 4; m32(esp) = 0xfu;                                   // 004C043A push 0xf
-    CALLD(0x004C0441u, 0x00A3EAC0u, 0, 0);                       // 004C043C call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004C0441 push eax
-    CALLD(0x004C0447u, 0x00A4D41Cu, 0, 0);                       // 004C0442 call 0xa4d41c 
-    ecx = m32(esp + 0x1cu);                                      // 004C0447 mov ecx, dword ptr [esp + 0x1c]
-    esp -= 4; m32(esp) = 0x0u;                                   // 004C044B push 0
-    esp -= 4; m32(esp) = ecx;                                    // 004C044D push ecx
-    ecx = m32(0xf8abe8u);                                        // 004C044E mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x8001u;                                // 004C0454 push 0x8001
-    CALLD(0x004C045Eu, 0x00A3EAC0u, 0, 0);                       // 004C0459 call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004C045E push eax
-    CALLD(0x004C0464u, 0x00A4D41Cu, 0, 0);                       // 004C045F call 0xa4d41c 
     edx = m32(esp + 0x20u);                                      // 004C0464 mov edx, dword ptr [esp + 0x20]
     eax = m32(esp + 0x24u);                                      // 004C0468 mov eax, dword ptr [esp + 0x24]
     ecx = m32(esp + 0x14u);                                      // 004C046C mov ecx, dword ptr [esp + 0x14]
@@ -937,68 +893,8 @@ L_004D6722: X32_TICK(0x004D6722u);
 // 004D8000 BSP_Game_SetUserPresenceContextForMode
 void f_004D8000(Cpu& c) {
     REGS_
-    esp -= 4; m32(esp) = esi;                                    // 004D8000 push esi
-    esi = ecx;                                                   // 004D8001 mov esi, ecx
-    ecx = m32(0xf8abe8u);                                        // 004D8003 mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = edi;                                    // 004D8009 push edi
-    edi = m32(0xe188a8u);                                        // 004D800A mov edi, dword ptr [0xe188a8]
-    CALLD(0x004D8015u, 0x00A3E510u, 0, 0);                       // 004D8010 call 0xa3e510 BSP_XenonSystemManager_HasSelectedUser
-    { u8 r_ = (u8)((u8)eax); zf = r_ == 0; }                     // 004D8015 test al, al
-    if (zf) goto L_004D8031;                                     // 004D8017 je 0x4d8031
-    ecx = m32(0xf8abe8u);                                        // 004D8019 mov ecx, dword ptr [0xf8abe8]
-    esp -= 4; m32(esp) = 0x4u;                                   // 004D801F push 4
-    esp -= 4; m32(esp) = 0x8001u;                                // 004D8021 push 0x8001
-    CALLD(0x004D802Bu, 0x00A3EAC0u, 0, 0);                       // 004D8026 call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    esp -= 4; m32(esp) = eax;                                    // 004D802B push eax
-    CALLD(0x004D8031u, 0x00A4D3F2u, 12, 0);                      // 004D802C call 0xa4d3f2 
-L_004D8031: X32_TICK(0x004D8031u);
-    m8(edi + 0x22dcu) = (u8)(0x1u);                              // 004D8031 mov byte ptr [edi + 0x22dc], 1
-    { u8 a_ = (u8)(m8(esi + 0x218cu)), b_ = (u8)(0x0u); zf = a_ == b_; } // 004D8038 cmp byte ptr [esi + 0x218c], 0
-    if (zf) goto L_004D8048;                                     // 004D803F je 0x4d8048
-    m8(esi + 0x218cu) = (u8)(0x0u);                              // 004D8041 mov byte ptr [esi + 0x218c], 0
-L_004D8048: X32_TICK(0x004D8048u);
-    edi = m32(0xf8abe8u);                                        // 004D8048 mov edi, dword ptr [0xf8abe8]
-    ecx = edi;                                                   // 004D804E mov ecx, edi
-    CALLD(0x004D8055u, 0x00A3E460u, 0, 0);                       // 004D8050 call 0xa3e460 BSP_XenonSystemManager_GetAcceptedInviteInfo
-    { u32 a_ = (u32)(m32(0xe198acu)), b_ = (u32)(0x0u); zf = a_ == b_; } // 004D8055 cmp dword ptr [0xe198ac], 0
-    m32(0xe19880u) = (u32)(eax);                                 // 004D805C mov dword ptr [0xe19880], eax
-    if (zf) goto L_004D80B2;                                     // 004D8061 je 0x4d80b2
-    esp -= 4; m32(esp) = ebx;                                    // 004D8063 push ebx
-    ecx = edi;                                                   // 004D8064 mov ecx, edi
-    CALLD(0x004D806Bu, 0x00A3E470u, 0, 0);                       // 004D8066 call 0xa3e470 BSP_XenonSystemManager_FindSlotForInvitee
-    ecx = edi;                                                   // 004D806B mov ecx, edi
-    ebx = eax;                                                   // 004D806D mov ebx, eax
-    CALLD(0x004D8074u, 0x00A3EAC0u, 0, 0);                       // 004D806F call 0xa3eac0 BSP_XenonSystemManager_GetActiveUserSlot
-    { u32 a_ = (u32)(ebx), b_ = (u32)(eax); zf = a_ == b_; }     // 004D8074 cmp ebx, eax
-    ebx = m32(esp); esp += 4;                                    // 004D8076 pop ebx
-    if (!zf) goto L_004D80B2;                                    // 004D8077 jne 0x4d80b2
-    ecx = m32(0xe18d48u);                                        // 004D8079 mov ecx, dword ptr [0xe18d48]
-    { u32 r_ = (u32)(ecx); zf = r_ == 0; }                       // 004D807F test ecx, ecx
-    if (zf) goto L_004D8097;                                     // 004D8081 je 0x4d8097
-    CALLD(0x004D8088u, 0x004F89A0u, 0, 0);                       // 004D8083 call 0x4f89a0 BSP_MoviePlayer_IsPlaying
-    { u8 r_ = (u8)((u8)eax); zf = r_ == 0; }                     // 004D8088 test al, al
-    if (zf) goto L_004D8097;                                     // 004D808A je 0x4d8097
-    ecx = m32(0xe18d48u);                                        // 004D808C mov ecx, dword ptr [0xe18d48]
-    CALLD(0x004D8097u, 0x004F8AC0u, 0, 0);                       // 004D8092 call 0x4f8ac0 BSP_MoviePlayer_Stop
-L_004D8097: X32_TICK(0x004D8097u);
-    ecx = m32(0xe198b4u);                                        // 004D8097 mov ecx, dword ptr [0xe198b4]
-    esp -= 4; m32(esp) = 0xfu;                                   // 004D809D push 0xf
-    CALLD(0x004D80A4u, 0x00688B20u, 4, 0);                       // 004D809F call 0x688b20 BSP_MultiMenu_PopRequestInterfaceUpTo
-    CALLD(0x004D80A9u, 0x0067D6E0u, 0, 0);                       // 004D80A4 call 0x67d6e0 BSP_Game_AcceptPendingInvite
-    edi = m32(esp); esp += 4;                                    // 004D80A9 pop edi
-    ecx = esi;                                                   // 004D80AA mov ecx, esi
-    esi = m32(esp); esp += 4;                                    // 004D80AC pop esi
-    TAILD(0x004D80ADu, 0x004BFC70u);                             // 004D80AD jmp 0x4bfc70
-L_004D80B2: X32_TICK(0x004D80B2u);
-    { u32 a_ = (u32)(m32(esi + 0x5d4u)), b_ = (u32)(0x2u); zf = a_ == b_; } // 004D80B2 cmp dword ptr [esi + 0x5d4], 2
-    edi = m32(esp); esp += 4;                                    // 004D80B9 pop edi
-    if (zf) goto L_004D80C4;                                     // 004D80BA je 0x4d80c4
-    ecx = esi;                                                   // 004D80BC mov ecx, esi
-    esi = m32(esp); esp += 4;                                    // 004D80BE pop esi
-    TAILD(0x004D80BFu, 0x004D7F90u);                             // 004D80BF jmp 0x4d7f90
-L_004D80C4: X32_TICK(0x004D80C4u);
-    esi = m32(esp); esp += 4;                                    // 004D80C4 pop esi
-    RET(0);                                                      // 004D80C5 ret 
+    m32(0xe19880u) = 0;
+    RET(0);
 }
 
 // 004FAF40 BSP_TacticalLibraryScreen_OnWidgetRefresh

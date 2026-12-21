@@ -13,7 +13,7 @@ bool write(const std::string& path, const void* data, u32 size);          // a n
 void erase(const std::string& path);
 bool touch(const std::string& path);                                      // makes an empty file; its time is now
 u64 timeOf(const std::string& path);                                      // 0 = no such file
-void makeFolder(const std::string& path);
+void makeFolder(const char* path);
 void eraseFolder(const std::string& path);                                // an empty one
 bool hasRoom(const char* folder, u64 bytes);
 std::string documents();                                                  // the folder of the user

@@ -2,6 +2,7 @@
 #pragma once
 #include "../gui_common.h"
 #include "rings.h"
+#include "own/ships/role_state.h"   // the spawn request of a unit lives in the owner of the role owner layer
 
 namespace gui::support_rings {
 
@@ -129,7 +130,7 @@ inline void listOwnUnits(HudSupportManagerScreen* self, UnitList* found) {
             SlotEntry entry;
             entry.vehicleClass = u->vehicleClass;
             entry.equipment = 0xFFFFFFFF;
-            entry.value08 = u->value28C;
+            entry.value08 = static_cast<uint32_t>(::units::roleOf(u).spawnRequest);
             entry.underWay = 1;
             entry.unit = u;
             addSlotInFront(&self->slots, &entry);
@@ -143,7 +144,7 @@ inline void listOwnUnits(HudSupportManagerScreen* self, UnitList* found) {
             SlotEntry entry;
             entry.vehicleClass = u->vehicleClass;
             entry.equipment = u->equipment;
-            entry.value08 = squadron->value28C;
+            entry.value08 = static_cast<uint32_t>(::units::roleOf(squadron).spawnRequest);
             entry.underWay = 1;
             entry.unit = squadron;
             game::listPushFront(&self->slots, &entry);

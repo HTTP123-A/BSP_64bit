@@ -104,9 +104,9 @@ struct ShipUnit {
     u8 unknown_108[0x4];
     u8 field_10C;
     u8 unknown_10D[0x177];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x80];
-    float field_308;
+    u8 movedSellTime[4];   // +308: units::RoleState::sellTime
     u8 unknown_30C[0x34];
     float field_340;
     u8 unknown_344[0x1F4];

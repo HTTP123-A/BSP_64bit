@@ -6,6 +6,9 @@ Numbers may also differ in the last digits everywhere: the code counts with plai
 ## Scripts and mission rules (`src/modules/lua_cpp`)
 - A script function that gets a unit which is gone does nothing; the game read freed memory there and could crash.
 - The order of calls into the game inside one function may differ where the result does not depend on it.
+- Scripts hold units and effects by handle (`src/x64/clean/own/script/lua_handles.h`, 20.12, not flown). A copy of a unit table that is older than the unit reads as "no unit"; the game read freed memory, or another unit at the same address.
+- `DestroyEffect(pointer)` with an effect that has ended does nothing. `DestroyEffect()` still ends all effects. `StopEffect` of an ended effect does nothing.
+- A save writes an effect as nil. The game took it for a unit and wrote a wrong unit number. A unit that has ended is written as nil, too.
 
 ## AI (`src/modules/ai/clean`, switches `[ai_clean]`, all off by default) - CHUA THU
 - A plane whose leader is gone keeps its controls for this step; the game crashed there (`followControls`).
@@ -79,3 +82,6 @@ Numbers may also differ in the last digits everywhere: the code counts with plai
 - For the player: a broken or unusual file or an emptied group gives a missing picture or an idle group instead of a closed game. Where the stock game did not fault, nothing changes.
 - Four guards were in C++ bodies that `config/game/replace.ini` switches off, so they never ran: 00836920 (order "move on path" without a path), 0084BF00 (a step without a shot), 00910500 (score level), 004CAD40 (replacing an empty text, endless loop). They now also stand in the generated bodies that run.
 - Every row of kind safe, fix, bugfix, safety or limit names the code of its guard in the column `proof`; `tools/checks/guard_proofs.py` (run by player.py) fails the build when the code is gone, a row has no proof, or the body is switched off. A guard dropped on purpose gets the kind `exe` with the reason.
+
+## A unit that sees more than 80 targets (00864FE0, 20.12) - not flown
+- The guns of a unit choose from the targets in reach. The exe keeps them in 80 places on its stack and does not count: target 81 wrote over the first one, and the game closed or a gun aimed at a wrong object. Our lists grow (`own/ai/gunnery_candidates.h`); up to 80 targets nothing changes. Test: `tests/limits/gunnery_candidates_test.cpp`.

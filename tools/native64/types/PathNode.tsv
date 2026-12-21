@@ -1,0 +1,49 @@
+type	PathNode
+shell	PathNodeShell	54
+native	PathNode
+field	0	4	-	-	ignore(the exe's function table, set when the node is made)
+field	4	4	choice	choice	copy
+field	8	4	zone	zone	ptr->ptr
+field	C	2	corner	corner	copy
+field	E	2	-	-	ignore(padding)
+field	10	4	cornerRecord	cornerRecord	ptr->ptr(24)
+field	14	1	side	side	copy
+field	15	3	-	-	ignore(padding)
+field	18	8	place	place	copy
+field	20	4	next	next	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	24	4	other	other	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	28	4	before	before	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	2C	4	beforeOther	beforeOther	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	30	1	isBlocked	isBlocked	copy
+field	31	1	isNextDone	isNextDone	copy
+field	32	1	isOtherDone	isOtherDone	copy
+field	33	1	-	-	ignore(padding)
+field	34	4	nextLength	nextLength	copy
+field	38	4	otherLength	otherLength	copy
+field	3C	4	costBehind	costBehind	copy
+field	40	4	layer	layer	copy
+field	44	1	wasMoved	wasMoved	copy
+field	45	1	isStart	isStart	copy
+field	46	2	-	-	ignore(padding)
+field	48	4	heading	heading	copy
+field	4C	4	nextPenalty	nextPenalty	copy
+field	50	4	otherPenalty	otherPenalty	copy
+row	9D9150	constructNode	make
+row	9D91D0	deleteNode	end
+row	9D58F0	findCornerRecord	use
+row	9D5930	choose	use
+row	9D5A20	isComplete	use
+row	9D9230	linkNext	use
+row	9D92E0	linkOther	use
+row	9D9390	moveFromCorner	use
+row	9D9550	keepBestWay	use
+row	9D96A0	dropNeedless	use
+row	9D98C0	drawPathTree	use
+row	9E3040	probeWay	use
+row	9E3330	expand	use
+row	9EC280	costOf	use
+row	9D5AE0	passesOnPositiveSide	use	through(plan)
+row	9D5B90	passesOnNegativeSide	use	through(plan)
+row	9D9E50	remainingLength	use	through(plan)
+row	9E3780	requestPlan	use	through(plan)
+row	9E3C00	nextPathPoint	use	through(plan)

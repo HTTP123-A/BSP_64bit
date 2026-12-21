@@ -9,13 +9,23 @@ Lines (tab separated, '#' comments):
   type    NAME                       the type's name (file marshal_<snake name>.h, struct <NAME>Marshal)
   shell   STRUCT  SIZE               the C++ struct of the exe layout and its size (hex)
   native  STRUCT                     the owner's struct
+  class   TABLE MAKER                a part that is an object of its own: its class table and its constructor (owned_fields follows its users by class, H1 section 11)
+  within  TYPE OFFSET COUNT STRIDE   where the part lies: COUNT of them from OFFSET of TYPE, STRIDE apart (that type keeps the bytes as ignore naming this type)
   field   OFFSET SIZE SHELL NATIVE RULE    one exe field (OFFSET, SIZE hex) -> one native member, RULE:
           copy                       the value as it is (static_cast between the two member types)
+          copy(LOW..HIGH)            the same for a place number: import refuses a value outside LOW .. HIGH (the native code uses it as an index)
           ptr->ptr[(BYTES)]          a pointer to a shell that stays a shell: a real T* (or a Ref<T>) to the same place; import needs BYTES (default 4) of a
                                      known block there
           ptr->handle(OWNERS; SHELL; MARSHAL)   a pointer to a shell (struct SHELL) whose twin is an owner: native Handle; an object with no owner yet is adopted
                                      by its own marshaller MARSHAL; include the header after SHELL and OWNERS are declared; export = OWNERS.shellOf(handle)
+          ptr->owner(OWNERS; SHELL; MARSHAL)    the same, but the native member is a plain pointer to the other owner (N*): for links of objects that live and end together
+                                     (the nodes of a planned way). Adopted like ptr->handle, also in a ring; export = OWNERS.shellOf(pointer)
           String->std::string        the game's 8-byte text -> std::string (export keeps an unchanged shell text, else assigns)
+          Vector->range              checked vector header to native pointers into game storage
+          Vector->list               the 16-byte checked vector header -> a list type of the owner with read(header, check, field) and write(header); write keeps the block of an equal
+                                     list and takes a new one else, so the round trip starts from the shell's own header, as for the other containers
+          Table->list                a count and the places behind it inside the object (a ship's 128 neighbours): the native member reads and writes it as for Vector->list. The
+                                     places behind the count are not the list's: they keep their words, so the round trip starts from the shell's own bytes, as for the containers
           Array->vector(T)           the game's 12-byte array of plain T -> std::vector<T> (export keeps an unchanged array, else rebuilds it)
           Array->pointers(T; ROOM)   the game's 12-byte array of Ref<T> (pointers to shells that stay shells, S3b 20.12) -> the native member as OwnedVector<T*>, and the
                                      array's capacity word -> the native member ROOM (s32): the native code keeps the game's growth rule in ROOM, export gives the shell back
@@ -39,6 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.pat
 TYPES = os.path.join(HERE, 'types'); OUT = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'native64')
 MODES = {'make': 'kTwinExport', 'use': 'kTwinImport | kTwinExport', 'end': 'kTwinImport'}
 FIXED_SIZES = (1, 2, 4, 8)
+LINKS = ('ptr->handle', 'ptr->owner')                                     # rules that name another type's owners
 
 
 def exe_vars():
@@ -66,17 +77,24 @@ def parse(text, src='table'):
         if k == 'type': t['type'] = f[1].strip()
         elif k == 'shell': t['shell'] = f[1].strip(); t['size'] = int(f[2], 16)
         elif k == 'native': t['native'] = f[1].strip()
+        elif k == 'class':                                                    # an object of its own inside another (owned_fields follows its users by class)
+            if len(f) != 3 or not all(re.fullmatch(r'[0-9A-Fa-f]{6,8}', x.strip()) and int(x, 16) for x in f[1:3]): raise TableError('%s: class CLASS-TABLE MAKER (hex)' % where)   # both, not zero (W1 plants)
+            t['class'] = (int(f[1], 16), int(f[2], 16))
+        elif k == 'within':
+            if len(f) < 5 or not all(re.fullmatch(r'[0-9A-Fa-f]+', x.strip()) for x in f[2:5]): raise TableError('%s: within TYPE OFFSET COUNT STRIDE (hex)' % where)
+            t['within'] = (f[1].strip(), int(f[2], 16), int(f[3], 16), int(f[4], 16))
         elif k == 'field':
             if len(f) < 6: raise TableError('%s: a field line needs OFFSET SIZE SHELL NATIVE RULE' % where)
             off, size = int(f[1], 16), int(f[2], 16); rule = f[5].strip()
-            m = re.fullmatch(r'(copy|ptr->ptr|ptr->handle|String->std::string|Array->vector|Array->pointers|ignore)(?:\((.*)\))?', rule)
-            if not m: raise TableError('%s: unknown rule %r (copy, ptr->ptr, ptr->handle(OWNERS; SHELL; MARSHAL), String->std::string, Array->vector(T), Array->pointers(T; ROOM), ignore(REASON))' % (where, rule))
+            m = re.fullmatch(r'(copy|ptr->ptr|ptr->handle|ptr->owner|String->std::string|Array->vector|Array->pointers|Vector->range|Vector->list|Table->list|ignore)(?:\((.*)\))?', rule)
+            if not m: raise TableError('%s: unknown rule %r (copy, ptr->ptr, ptr->handle(OWNERS; SHELL; MARSHAL), ptr->owner(OWNERS; SHELL; MARSHAL), String->std::string, Array->vector(T), Array->pointers(T; ROOM), ignore(REASON))' % (where, rule))
             kind, arg = m[1], (m[2] or '').strip()
+            if kind == 'copy' and arg and not re.fullmatch(r'\d+\.\.\d+', arg): raise TableError('%s: copy takes a range of numbers or nothing: copy(0..9)' % where)
             if kind == 'ignore' and not arg: raise TableError('%s: ignore needs a reason: ignore(why these bytes need no marshalling)' % where)
-            if kind == 'ptr->handle' and len([x for x in arg.split(';') if x.strip()]) != 3: raise TableError("%s: ptr->handle needs the owners, the other object's shell struct and its marshaller: ptr->handle(owners(); Shell; TypeMarshal)" % where)
+            if kind in LINKS and len([x for x in arg.split(';') if x.strip()]) != 3: raise TableError("%s: %s needs the owners, the other object's shell struct and its marshaller: %s(owners(); Shell; TypeMarshal)" % (where, kind, kind))
             if kind == 'Array->vector' and not arg: raise TableError('%s: Array->vector needs the element type: Array->vector(T)' % where)
             if kind == 'Array->pointers' and len([x for x in arg.split(';') if x.strip()]) != 2: raise TableError('%s: Array->pointers needs the element shell struct and the native member for the capacity: Array->pointers(T; room)' % where)
-            want = {'ptr->ptr': 4, 'ptr->handle': 4, 'String->std::string': 8, 'Array->vector': 12, 'Array->pointers': 12}.get(kind)
+            want = {'Vector->range': 16, 'Vector->list': 16, 'ptr->ptr': 4, 'ptr->handle': 4, 'ptr->owner': 4, 'String->std::string': 8, 'Array->vector': 12, 'Array->pointers': 12}.get(kind)
             if want and size != want: raise TableError('%s: %s covers %d bytes, not %d' % (where, kind, want, size))
             if kind != 'ignore' and (f[3].strip() in ('', '-') or f[4].strip() in ('', '-')): raise TableError('%s: %s needs both members' % (where, kind))
             t['fields'].append({'off': off, 'size': size, 'shell': f[3].strip(), 'native': f[4].strip(), 'kind': kind, 'arg': arg, 'where': where})
@@ -157,7 +175,7 @@ def render(t, src):
     if over: raise TableError('; '.join(over))
     T = t['type']; M = T + 'Marshal'; S = t['size']
     ign = [f for f in t['fields'] if f['kind'] == 'ignore']
-    cont = [f for f in t['fields'] if f['kind'] in ('String->std::string', 'Array->vector', 'Array->pointers')]
+    cont = [f for f in t['fields'] if f['kind'] in ('String->std::string', 'Array->vector', 'Array->pointers', 'Vector->list', 'Table->list')]
     notes = '; '.join('ignore +%X..+%X: %s' % (f['off'], f['off'] + f['size'] - 1, f['arg']) for f in ign)
     unc_text = 'exe bytes no rule covers: ' + span_text(spans(unc))
     L = ['// marshal_%s.h - GENERATED by tools/native64/marshal_gen.py from tools/native64/types/%s: do not edit (test_rules regenerates and compares).' % (snake(T), src),
@@ -176,10 +194,10 @@ def render(t, src):
           '    static constexpr int kIgnoredCount = %d;' % len(ign),
           '    static constexpr Span kContainers[] = {%s};' % (', '.join('{%d, %d}' % (f['off'], f['size']) for f in cont) or '{0, 0}'),
           '    static constexpr int kContainerCount = %d;' % len(cont)]
-    marshallers = sorted({f['arg'].split(';')[2].strip() for f in t['fields'] if f['kind'] == 'ptr->handle'} - {M})
+    marshallers = sorted({f['arg'].split(';')[2].strip() for f in t['fields'] if f['kind'] in LINKS} - {M})
     if marshallers:
         at = L.index('struct %s {' % M); L[at:at] = ['struct %s;' % m for m in marshallers]
-        at = L.index('#pragma once'); L[at:at] = ['// Include it after the shell structs and the declarations of the owners it names (ptr->handle): %s.' % '; '.join(f['arg'] for f in t['fields'] if f['kind'] == 'ptr->handle')]
+        at = L.index('#pragma once'); L[at:at] = ['// Include it after the shell structs and the declarations of the owners it names (%s): %s.' % (', '.join(k for k in LINKS if any(f['kind'] == k for f in t['fields'])), '; '.join(f['arg'] for f in t['fields'] if f['kind'] in LINKS))]
     rows = []
     for r in t['rows']:
         m = r['mask'] or (0, 0, None)
@@ -187,6 +205,7 @@ def render(t, src):
                                                           (', ' + cstr(r['via'])) if r.get('via') else (', nullptr' if r.get('arg') else ''), (', %d' % r['arg']) if r.get('arg') else ''))
     L += ['    static constexpr TwinRowSpec kRows[] = {'] + (rows or ['        {0, "", 0, 0, 0, nullptr},']) + ['    };']
     imp = ['    template <class L, class N> static bool importFrom(const L& from, N& to, Check& check) {',
+           '        [[maybe_unused]] const ::game::watch::Pause importing{};     // the import reads the old place on purpose: at birth, or after the exe in a meeting (word watch)',
            '        static_assert(sizeof(L) == 0x%X, "%s: the shell is not 0x%X bytes");' % (S, T, S)]
     exp = ['    template <class N, class L> static void exportTo(const N& from, L& to) {']
     for f in sorted(t['fields'], key=lambda f: f['off']):
@@ -194,8 +213,12 @@ def render(t, src):
         s, n, k, a = f['shell'], f['native'], f['kind'], f['arg']; lab = '%s +%X' % (s, f['off'])
         imp.append('        static_assert(offsetof(L, %s) == 0x%X && sizeof(from.%s) == %d, "%s: %s is not at +%X (%d bytes)");' % (s, f['off'], s, f['size'], T, s, f['off'], f['size']))
         if k == 'copy':
+            if a: imp.append('        if (from.%s < %s || from.%s > %s) return check.fail("%s", static_cast<std::uint32_t>(from.%s), "is outside %s");' % (s, a.split('..')[0], s, a.split('..')[1], lab, s, a))
             imp.append('        to.%s = static_cast<std::remove_cvref_t<decltype(to.%s)>>(from.%s);' % (n, n, s))
             exp.append('        to.%s = static_cast<std::remove_cvref_t<decltype(to.%s)>>(from.%s);' % (s, s, n))
+        elif k in ('Vector->range', 'Vector->list', 'Table->list'):
+            imp += [f'        if (!to.{n}.read(from.{s}, check, "{lab}")) return false;']
+            exp += [f'        from.{n}.write(to.{s});']
         elif k == 'ptr->ptr':
             imp.append('        if (!check.pointer(from.%s.address, %s, "%s")) return false;' % (s, a or '4', lab))
             imp.append('        setPointer(to.%s, from.%s.address);' % (n, s))
@@ -204,6 +227,10 @@ def render(t, src):
             own, lay, mar = [x.strip() for x in a.split(';')]
             imp.append('        if (!handleFor<%s, %s>(%s, from.%s.address, to.%s, check, "%s")) return false;' % (lay, mar, own, s, n, lab))
             exp.append('        to.%s.address = from.%s ? %s.shellOf(from.%s) : 0;' % (s, n, own, n))
+        elif k == 'ptr->owner':
+            own, lay, mar = [x.strip() for x in a.split(';')]
+            imp.append('        if (!ownerFor<%s, %s>(%s, from.%s.address, to.%s, check, "%s")) return false;' % (lay, mar, own, s, n, lab))
+            exp.append('        to.%s.address = %s.shellOf(from.%s);' % (s, own, n))
         elif k == 'String->std::string':
             imp += ['        {',
                     '            const auto& text = from.%s;' % s,
@@ -252,7 +279,7 @@ def render(t, src):
                     '            if (!same) { list.resize(0); list.reserve(static_cast<std::int32_t>(from.%s.size())); for (const auto& item : from.%s) list.append(item); }' % (n, n),
                     '        }']
     imp += ['        (void)check;', '        return true;', '    }']; exp += ['    }']
-    ptr = [f for f in sorted(t['fields'], key=lambda f: f['off']) if f['kind'] in ('ptr->ptr', 'ptr->handle', 'Array->pointers')]
+    ptr = [f for f in sorted(t['fields'], key=lambda f: f['off']) if f['kind'] in ('ptr->ptr', *LINKS, 'Array->pointers')]
     take = ['    // the owner took these over: the shell keeps no second pointer to them (the game: after it adopted a shell, and in the destructor, where the exe zeroes them)',
             '    template <class L> static void emptyPointers(L& shell) {'] + sum((['        shell.%s.items.address = 0; shell.%s.count = 0; shell.%s.capacity = 0;' % ((f['shell'],) * 3)] if f['kind'] == 'Array->pointers' else ['        shell.%s.address = 0;' % f['shell']] for f in ptr), []) + ['    }'] if ptr else []
     L += imp + exp + take + ['};', '}  // namespace game::native64', '']
@@ -296,9 +323,15 @@ def selftest():
         except TableError as e:
             assert needle in str(e), (needle, str(e)); return
         assert unc and needle == 'round trip', 'planted table must fail: ' + needle
+    fails(GOOD + '\nclass\t0\t1234\n', 'class CLASS-TABLE MAKER')
+    fails(GOOD + '\nclass\t1234\n', 'class CLASS-TABLE MAKER')
     t = parse(GOOD, 'good'); text, unc = render(t, 'good')
     assert not unc and 'handleFor<Unit, UnitMarshal>(units(), from.p.address, to.q' in text and 'shellOf' in text and 'text.view()' in text and 'check.pointer(from.m.address, 16' in text and 'kTwinImport | kTwinExport' in text, 'all rules render'
     assert 'struct UnitMarshal;' in text and text.index('struct UnitMarshal;') < text.index('struct TMarshal {'), 'ptr->handle: the other marshaller is declared before it is named'
+    LINK = GOOD.replace('ptr->handle(units()', 'ptr->owner(units()'); text_o = render(parse(LINK, 'link'), 'link')[0]
+    assert 'ownerFor<Unit, UnitMarshal>(units(), from.p.address, to.q' in text_o and 'to.p.address = units().shellOf(from.q);' in text_o and 'struct UnitMarshal;' in text_o and 'handleFor' not in text_o, 'ptr->owner renders'
+    fails(LINK.replace('ptr->owner(units(); Unit; UnitMarshal)', 'ptr->owner(units(); Unit)'), 'ptr->owner needs the owners')          # plant: no marshaller
+    fails(LINK.replace('field\t0x8\t4\tp', 'field\t0x8\t8\tp'), 'covers 4 bytes')                                                       # plant: wrong size
     assert '"ignore +0..+3: class table stays in the shell"' in text, 'the ignore reason goes into the verdict notes'
     fails(GOOD.replace('ignore(class table stays in the shell)', 'ignore'), 'ignore needs a reason')                  # plant 3
     fails(GOOD.replace('ignore(class table stays in the shell)', 'ignore()'), 'ignore needs a reason')
@@ -306,6 +339,8 @@ def selftest():
     t2 = parse(GOOD.replace('field\t0x4\t4\ta\tb\tcopy\n', ''), 'p'); _, u2 = render(t2, 'p'); assert u2 == [4, 5, 6, 7], u2
     fails(GOOD.replace('field\t0x4\t4\ta\tb\tcopy', 'field\t0x2\t4\ta\tb\tcopy'), 'is also in')
     fails(GOOD.replace('copy', 'memcpy'), 'unknown rule')
+    fails(GOOD.replace('field\t0x4\t4\ta\tb\tcopy', 'field\t0x4\t4\ta\tb\tcopy(0-9)'), 'copy takes a range')
+    assert 'if (from.a < 0 || from.a > 9) return check.fail("a +4"' in render(parse(GOOD.replace('field\t0x4\t4\ta\tb\tcopy', 'field\t0x4\t4\ta\tb\tcopy(0..9)'), 'r'), 'r')[0], 'copy(0..9) refuses a place outside the range'
     fails(GOOD.replace('mask(14 4: the exe zeroes it while the object dies)', 'mask(14 4: )'), 'mask needs')
     fails(GOOD.replace('row\t00123450\tf\tuse', 'row\t00123450\tf\tuse\tthrough(1x)'), 'through needs the name')
     fails(GOOD.replace('row\t00123460\tg\tend\tmask(14 4: the exe zeroes it while the object dies)', 'row\t00123460\tg\tend\tthrough(cloud)'), 'a through row is a `use` row')
@@ -318,7 +353,13 @@ def selftest():
     assert 'check.pointer(at, sizeof(Item)' in text_l, 'Array->pointers: every item must lie in a known block'
     fails(LIST.replace('Array->pointers(Item; room)', 'Array->pointers(Item)'), 'needs the element shell struct')                  # plant: no capacity member
     fails(LIST.replace('\t0xC\titems', '\t8\titems'), 'covers 12 bytes')                                                         # plant: wrong size
-    print('marshal_gen selftest ok: all 7 rules render; planted: ignore without a reason (2), a dropped field (round trip), overlap, unknown rule, mask without a reason, wrong size, an array of pointers without its room all fail')
+    HEAD = LIST.replace('Array->pointers(Item; room)', 'Vector->list').replace('\t0xC\titems', '\t0x10\titems').replace('\t0x14\n', '\t0x18\n'); text_h = render(parse(HEAD, 'head'), 'head')[0]
+    assert 'to.seen.read(from.items, check' in text_h and 'from.seen.write(to.items)' in text_h and 'kContainerCount = 1' in text_h, 'Vector->list renders as a container'
+    fails(HEAD.replace('\t0x10\titems', '\t0xC\titems'), 'covers 16 bytes')                                                     # plant: the allocator word is part of the header
+    TABLE = HEAD.replace('Vector->list', 'Table->list'); text_t = render(parse(TABLE, 'table'), 'table')[0]
+    assert 'to.seen.read(from.items, check' in text_t and 'from.seen.write(to.items)' in text_t and 'kContainerCount = 1' in text_t, 'Table->list renders as a container'
+    fails(TABLE.replace('items\tseen', '-\tseen'), 'needs both members')                                                        # plant: no table named
+    print('marshal_gen selftest ok: all 10 rules render; planted: ignore without a reason (2), a dropped field (round trip), overlap, unknown rule, mask without a reason, wrong size, an array of pointers without its room all fail')
 
 
 def gen_to(types, out):

@@ -1,5 +1,7 @@
 // xmenu5adda0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu5adda0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -760,7 +762,7 @@ at5AE9BF:
     memory<u32>(esp + 0x14) = x0.u[0];
     enter(c, esp, eax, game::exe::fn::hud::BSP_HudMapScreen_UpdateUnitIcon + 0xC33);
     if (u8(eax) == 0) goto at5AEA0E;
-    { const u32 bits = memory<u32>(ebx + 0x980); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = std::bit_cast<u32>(::ships::controlsOf(ebx).throttle); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esp + 0x10) = x0.u[0];
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     ecx = esp + 0x18;
@@ -1142,7 +1144,7 @@ at5AEEDB:
     memory<u8>(esp + 0x93) = u8((!zero) ? 1 : 0);
     enter(c, esp, game::exe::fn::unit::isFormationFollower, game::exe::fn::hud::BSP_HudMapScreen_UpdateUnitIcon + 0x1191);  // Unit_IsFormationFollower
     if (u8(eax) == 0) goto at5AEF46;
-    eax = memory<u32>(ebp + 0x284);
+    eax = ::units::roleOf(ebp).group;
     eax = memory<u32>(eax + 0x14);
     goto at5AEF48;
 at5AEF40:
@@ -1236,7 +1238,7 @@ at5AF076:
     edx = memory<u32>(esi + 0x24);
     memory<u32>(edx + 0x30) = x0.u[0];
 at5AF09E:
-    eax = memory<u32>(ebp + 0x284);
+    eax = ::units::roleOf(ebp).group;
     ecx = memory<u32>(eax + 0x14);
     eax = memory<u32>(ecx);
     eax = memory<u32>(eax + 0xC4);

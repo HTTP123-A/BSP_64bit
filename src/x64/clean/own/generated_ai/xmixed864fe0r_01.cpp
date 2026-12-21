@@ -1,7 +1,9 @@
 // xmixed864fe0r_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/gunnery_candidates.h"
 #include "own/auto/checked_iterators.h"
 #include "xmixed864fe0r_calls.h"
+#include "own/weapons/director/state/orders.h"
 
 namespace game::xmixed864fe0r {
 namespace {
@@ -13,8 +15,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
         if (entityPose_50 && entityPose_50->field_5D == 0) {
             self->field_6C = float(double(x1) + self->field_6C);
             auto* singleton = exe::GlobalConfig_GetSingleton(self);
-            struct { Object_3 part; u8 rest[636]; } local_{};
-            Object_3& local = local_.part;
+            Object_3 local{};
             local.field_8 = self->field_6C;
             const double value_8 = local.field_8;
             if (!(singleton->field_88 > value_8)) {
@@ -63,45 +64,26 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                         child_0 = local.field_C.get();
                     }
                 } while (!leave);
-                exe::vector_constructor_iterator(&local.field_1AC, 8, 80, kFunction_TMPL_Pair8_ConstructZero);
+                ai::GunneryCandidates<Entity> candidates;                    // 80 places in the exe, no test: gunnery_candidates.h
                 s32 value = 0;
                 Entity* table2{};
-                s32 entry_E19BF8{};
                 bool leave2{};
-                s32 value4{};
                 Entity* entity_42{};
                 Entity* entity_43{};
-                Object_14* object2{};
-                s32 entry_E19BF82{};
+                const ai::GunneryCandidate<Entity>* object2{};
                 Object_6* object3{};
                 bool test{};
                 bool leave3{};
                 Ref<Entity>* child_24{};
-                s32 entry_E19BF83{};
-                s32 value5{};
-                double value_82{};
                 double result{};
-                s32 value3{};
-                s32 value2{};
                 s32 value_80{};
                 bool yes{};
-                double value_83{};
                 Entity* child_242{};
-                s32 value6{};
-                s32 entry_E19BF84{};
-                s32 entry_E19BF85{};
-                s32 value_6C{};
-                s32 i{};
-                s32 value7{};
-                bool leave4{};
                 bool test2{};
-                s32 value_6C2{};
                 Object_11* ensureSlot{};
                 Gun* gun_8{};
-                bool leave5{};
                 Object_6* child_1C{};
                 Object_12* child_DE8{};
-                s32 entry_E19BF86{};
                 do {
                     const s32 value8 = value * 3;
                     const s32 value_394 = entityPose_502->items_394[value8];
@@ -117,8 +99,8 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                         }
                         if (u8(value_70) != 0 && value == 7) value_70 = self->items_70[12];
                         Entity* result2{};
+                        candidates.clear();
                         if (!callVirtual<bool>(self->field_60.get(), 1, {value})) {
-                            value6 = 0;
                             result2 = nullptr;
                         }
                         else {
@@ -127,70 +109,11 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                     ensureSlot = exe::Recon_EnsureSlot(entityPose_502->recon_54);
                                     child_DE8 = ensureSlot->field_DE8.get();
                                     if (child_DE8) {
-                                        value6 = 0;
                                         leave2 = false;
                                         for (;;) {
                                             entity_43 = child_DE8->field_8->entity_4.get();
                                             if (exe::UnitGunneryAi_ScoreCandidate(self, value, entity_43, &local.field_8) != 0 && !exe::Entity_UnitAiSuppressesGunnery(entity_43) && exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, entity_43) != 0) {
-                                                leave4 = false;
-                                                value_82 = local.field_8;
-                                                value3 = value * 97;
-                                                entry_E19BF85 = table_E19BF8[entity_43->scriptKind + value3];
-                                                if (value6 >= 4) {
-                                                    value2 = 0;
-                                                    leave5 = false;
-                                                    for (;;) {
-                                                        value_6C2 = local.items_6C[value2];
-                                                        entry_E19BF82 = table_E19BF8[at<s32>(pointer<u8>(at<s32>(&local.field_1AC, value_6C2 * 8)), 196) + value3];
-                                                        if (entry_E19BF85 >= entry_E19BF82 && (entry_E19BF85 > entry_E19BF82 || value_82 > at<float>(&local, value_6C2 * 8 + 432))) {
-                                                            leave4 = true;
-                                                            break;
-                                                        }
-                                                        value5 = at<s32>(&local, value2 * 4 + 112);
-                                                        entry_E19BF84 = table_E19BF8[at<s32>(pointer<u8>(at<s32>(&local.field_1AC, value5 * 8)), 196) + value3];
-                                                        if (entry_E19BF85 >= entry_E19BF84 && (entry_E19BF85 > entry_E19BF84 || value_82 > at<float>(&local, value5 * 8 + 432))) break;
-                                                        value4 = at<s32>(&local, value2 * 4 + 116);
-                                                        entry_E19BF83 = table_E19BF8[at<s32>(pointer<u8>(at<s32>(&local.field_1AC, value4 * 8)), 196) + value3];
-                                                        if (entry_E19BF85 >= entry_E19BF83 && (entry_E19BF85 > entry_E19BF83 || value_82 > at<float>(&local, value4 * 8 + 432))) {
-                                                            value2 += 2;
-                                                            leave4 = true;
-                                                            break;
-                                                        }
-                                                        value7 = at<s32>(&local, value2 * 4 + 120);
-                                                        entry_E19BF86 = table_E19BF8[at<s32>(pointer<u8>(at<s32>(&local.field_1AC, value7 * 8)), 196) + value3];
-                                                        if (entry_E19BF85 >= entry_E19BF86 && (entry_E19BF85 > entry_E19BF86 || value_82 > at<float>(&local, value7 * 8 + 432))) {
-                                                            value2 += 3;
-                                                            leave4 = true;
-                                                            break;
-                                                        }
-                                                        value2 += 4;
-                                                        if (value2 >= value6 - 3) {
-                                                            leave5 = true;
-                                                            break;
-                                                        }
-                                                    }
-                                                    if (!leave4 && !leave5) {
-                                                        ++value2;
-                                                        leave4 = true;
-                                                    }
-                                                }
-                                                else {
-                                                    value2 = 0;
-                                                }
-                                                if (!leave4 && value2 < value6) {
-                                                    do {
-                                                        value_6C = local.items_6C[value2];
-                                                        entry_E19BF8 = table_E19BF8[at<s32>(pointer<u8>(at<s32>(&local.field_1AC, value_6C * 8)), 196) + value3];
-                                                        if (entry_E19BF85 >= entry_E19BF8 && (entry_E19BF85 > entry_E19BF8 || value_82 > at<float>(&local, value_6C * 8 + 432))) break;
-                                                        ++value2;
-                                                    } while (value2 < value6);
-                                                }
-                                                value_83 = local.field_8;
-                                                at<s32>(&local.field_1AC, value6 * 8) = addressOf(entity_43);
-                                                at<float>(&local, value6 * 8 + 432) = float(value_83);
-                                                for (i = value6; i > value2; --i) local.items_6C[i] = at<s32>(&local, i * 4 + 104);
-                                                local.items_6C[value2] = value6;
-                                                ++value6;
+                                                candidates.addRanked(entity_43, local.field_8, [value](const Entity* target) { return table_E19BF8[target->scriptKind + value * 97]; });
                                             }
                                             child_DE8 = child_DE8->field_4.get();
                                             if (!child_DE8) {
@@ -201,11 +124,10 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                         if (leave2) break;
                                     }
                                 }
-                                value6 = 0;
                             } while (false);
                             result2 = callVirtual<Entity*>(self->field_5C.get(), 1);
                             if (entityPose_502 && callVirtual<s32>(entityPose_502, 80) != 0 && callVirtual<s32>(callVirtual<Object_18*>(entityPose_502, 80), 69) != 0) {
-                                local.entity_14.address = addressOf(exe::CommandTarget_ResolveObject(exe::WeaponDirector_NewestCommandTarget(callVirtual<WeaponDirector*>(callVirtual<Object_21*>(entityPose_502, 80), 69))));
+                                local.entity_14.address = ::weapons::director::newestAttackTarget(callVirtual<WeaponDirector*>(callVirtual<Object_21*>(entityPose_502, 80), 69)).found().address;
                             }
                             if (local.entity_14.get() != result2 && local.entity_14 && exe::UnitGunneryAi_ScoreCandidate(self, value, local.entity_14, &local.field_48) != 0) {
                                 auto* worldPositionRefreshed = exe::EntityPose_GetWorldPositionRefreshed(entityPose_502);
@@ -226,14 +148,11 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                     child_242 = (*child_24).get();
                                     test2 = exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, child_242);
                                     if (test2) {
-                                        at<s32>(&local.field_1AC, value6 * 8) = addressOf(child_242);
                                         if (child_242->worldIsFresh == 0) exe::EntityPose_RefreshWorld(child_242, test2);
                                         local.field_54.field_0 = float(double(local.field_3C) - child_242->worldPosition);
                                         local.field_58 = float(double(local.field_40) - child_242->field_100);
                                         local.field_5C = float(double(local.field_44) - child_242->field_104);
-                                        at<float>(&local, value6 * 8 + 432) = exe::Vector3_LengthFloatThreshold(&local.field_54);
-                                        local.items_6C[value6] = value6;
-                                        ++value6;
+                                        candidates.add(child_242, exe::Vector3_LengthFloatThreshold(&local.field_54));
                                     }
                                     checked::checkIterator(addressOf(child_24) < at<u32>(at<u32>(&local, 0x20), 8));
                                 }
@@ -260,14 +179,11 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                         table2 = pointer<Entity>(entity_42->table);
                                         test = exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, table2);
                                         if (test) {
-                                            at<s32>(&local.field_1AC, value6 * 8) = addressOf(table2);
                                             if (table2->worldIsFresh == 0) exe::EntityPose_RefreshWorld(table2, test);
                                             local.field_60.field_0 = float(double(local.field_30) - table2->worldPosition);
                                             local.field_64 = float(double(local.field_34) - table2->field_100);
                                             local.items_68[0] = bitsOf(float(double(local.field_38) - table2->field_104));
-                                            at<float>(&local, value6 * 8 + 432) = exe::Vector3_LengthFloatThreshold(&local.field_60);
-                                            local.items_6C[value6] = value6;
-                                            ++value6;
+                                            candidates.add(table2, exe::Vector3_LengthFloatThreshold(&local.field_60));
                                         }
                                         checked::checkIterator(addressOf(entity_42) < at<u32>(local.field_0.address, 8));
                                     }
@@ -277,7 +193,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                         }
                         auto* child_398 = local.field_1C->field_398.get();
                         if (child_398) {
-                            local.field_1C.address = value6 - 1;
+                            local.field_1C.address = candidates.count() - 1;
                             do {
                                 child_1C = local.field_1C.get();
                                 gun_8 = child_398->gun_8.get();
@@ -288,22 +204,22 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                     leave3 = false;
                                     for (;;) {
                                         do {
-                                            object2 = as<Object_14>(advance(&local, local.items_6C[s32(addressOf(child_1C))] * 8 + 428));
-                                            if (exe::Gun_IsTorpedoClassLauncher(gun_8) && callVirtual<bool>(object2->entity_0.get(), 23 /* IsKindOf */, {15})) {
-                                                at<double>(&local, 20) = object2->field_4;
+                                            object2 = &candidates[s32(addressOf(child_1C))];
+                                            if (exe::Gun_IsTorpedoClassLauncher(gun_8) && callVirtual<bool>(object2->target, 23 /* IsKindOf */, {15})) {
+                                                at<double>(&local, 20) = object2->distance;
                                                 result = exe::Gun_MinimumAirEngagementRange(gun_8);
                                                 if (result > at<double>(&local, 20)) break;
                                             }
-                                            if (exe::Gun_BotSlotAcceptsTarget(gun_8, object2->entity_0)) {
-                                                yes = object2->entity_0.get() == result2;
+                                            if (exe::Gun_BotSlotAcceptsTarget(gun_8, object2->target)) {
+                                                yes = object2->target == result2;
                                                 part<u8>(local.field_C, 0) = yes;
                                                 if (value != 7 || !yes || self->items_70[13] != 0) {
-                                                    exe::Gun_SetBotFireTarget(gun_8, object2->entity_0, local.field_C);
+                                                    exe::Gun_SetBotFireTarget(gun_8, object2->target, local.field_C);
                                                     value_80 = gun_8->gunClass->field_80;
                                                     if (value_80 == 2 || value_80 == 3 || value_80 == 4 || value_80 == 6) {
-                                                        exe::UnitGunneryAi_AddGunToTargetRecord(self, object2->entity_0, gun_8);
+                                                        exe::UnitGunneryAi_AddGunToTargetRecord(self, object2->target, gun_8);
                                                     }
-                                                    if (object2->entity_0) {
+                                                    if (object2->target) {
                                                         leave3 = true;
                                                         break;
                                                     }

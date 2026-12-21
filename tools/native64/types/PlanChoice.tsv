@@ -1,0 +1,13 @@
+type	PlanChoice
+shell	PlanChoiceShell	2FC
+native	PlanChoice
+field	0	2F4	-	-	ignore(parent fields before this record)
+field	2F4	4	followed	followed	ptr->owner(game::ai::pathPlans(); game::ai::PathPlanShell; PathPlanMarshal)
+field	2F8	4	worked	worked	ptr->owner(game::ai::pathPlans(); game::ai::PathPlanShell; PathPlanMarshal)
+row	9DA590	isStillAtNode	use
+row	9DDCC0	draw	use
+row	9ED3E0	refreshPath	use
+row	9E46F0	wayHeading	use
+row	9ED6B0	controlsStep	use
+row	9F3F80	drive	use
+row	9DAB10	goalReached	use	through(state)

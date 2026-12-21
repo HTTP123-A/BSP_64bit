@@ -344,28 +344,6 @@ void RendererCapabilityRecords_Reserve(RendererCapabilityRecords* self, s32 arg1
     self->field_8 = arg1;
 }
 
-// B24610
-// to polish: 3 places without a name
-void D3D9Renderer_SetSamplerStateCached(D3D9Renderer* self, u32 arg1, s32 arg2, s32 arg3) {
-    s32 value{};
-    if (g_108D6DC != 0) value = exe::Renderer_EnterOptionalGuard(self);
-    const s32 value2 = arg2 + s32(arg1 * 72);
-    auto* p = as<u8>(advance(self, value2 + 4556));
-    if (self->items_11CC[value2] != 0 && at<s32>(self, (arg2 + s32(arg1 * 18)) * 4 + 4572) == arg3) {
-        if (g_108D6DC == 0) return;
-    }
-    else {
-        *p = 1;
-        at<s32>(self, (arg2 + s32(arg1 * 18)) * 4 + 4572) = arg3;
-        if (arg1 >= 16u) arg1 += 241;
-        auto* child_1A10 = self->field_1A10.get();
-        callVirtual(child_1A10, 69, {child_1A10, arg1, arg2, arg3});
-        ++self->field_1BA4;
-        if (g_108D6DC == 0) return;
-    }
-    exe::Renderer_LeaveOptionalGuard(self, value);
-}
-
 // B77790
 PostprocessItemPointers* PostprocessItemPointers_Copy(PostprocessItemPointers* self, Object_13* object) {
     exe::PostprocessItemPointers_Resize(self, 0);
@@ -409,7 +387,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::ProceduralTextureSource_DestroyBase), "lanec_menu", "ProceduralTextureSource_DestroyBase", GAME_MEMBER(ProceduralTextureSource_DestroyBase)},
     {EXE_ROW(fn::files::BSP_ResourceRegistry_ConstructNode), "lanec_menu", "ResourceRegistry_ConstructNode", GAME_MEMBER(ResourceRegistry_ConstructNode)},
     {EXE_ROW(fn::render::BSP_RendererCapabilityRecords_Reserve), "lanec_menu", "RendererCapabilityRecords_Reserve", GAME_MEMBER(RendererCapabilityRecords_Reserve)},
-    {EXE_ROW(fn::d3D9Renderer::setSamplerStateCached), "lanec_menu", "D3D9Renderer_SetSamplerStateCached", GAME_MEMBER(D3D9Renderer_SetSamplerStateCached)},
     {EXE_ROW(fn::other::BSP_PostprocessItemPointers_Copy), "lanec_menu", "PostprocessItemPointers_Copy", GAME_MEMBER(PostprocessItemPointers_Copy)},
 };
 extern "C" const x32::Fn k3a_00B1ACA0 = GAME_MEMBER(ResourceRegistry_ConstructNode); extern "C" void k3_00B1ACA0(x32::Cpu& c) { k3a_00B1ACA0(c); }   // K3 direct target

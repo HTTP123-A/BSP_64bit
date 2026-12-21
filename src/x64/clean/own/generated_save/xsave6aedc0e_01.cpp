@@ -1,6 +1,7 @@
 // xsave6aedc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/script/lua_handles.h"
 #include "xsave6aedc0e_calls.h"
 
 namespace game::xsave6aedc0e {
@@ -10,7 +11,7 @@ void MissionSave_EncodeEntityRefByIntKey(MissionSave* self, s32 arg1, s32 arg2, 
     LuaObject& luaObject2 = argumentObject<LuaObject>(1);
     LuaObject luaObject{};
     exe::LuaObject_GetByIndex(&luaObject2, &luaObject, self);
-    auto* toUserdata = exe::LuaObject_ToUserdata(&luaObject);
+    auto* toUserdata = script::unitOnly(exe::LuaObject_ToUserdata(&luaObject));      // the exe took an effect for a unit, too, and saved a wrong number
     String string{};
     String string2{};
     String string3{};
@@ -61,7 +62,7 @@ void MissionSave_EncodeEntityRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
     MissionSave* missionSave = pointer<MissionSave>(s32(floatOf(luaObject2.owned.length)));
     LuaObject luaObject{};
     exe::LuaObject_GetByIndex(&luaObject2, &luaObject, missionSave);
-    auto* toUserdata = exe::LuaObject_ToUserdata(&luaObject);
+    auto* toUserdata = script::unitOnly(exe::LuaObject_ToUserdata(&luaObject));      // the exe took an effect for a unit, too, and saved a wrong number
     String string{};
     String string2{};
     String string3{};

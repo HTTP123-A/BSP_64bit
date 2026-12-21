@@ -13,74 +13,94 @@ bool acceptsTarget(const OrderObject* order, const OrderTarget* target) {
     }
     if (order == orderOf(Order::torpedo)) return callRegisters<bool>(exe::fn::entity::kindOrFakedKind, target->resolve(), kShip);
     if (order == orderOf(Order::moveOnPath) && target->isEntity) return call(exe::fn::entity::pathOf, target->resolve()) != 0;
+    if (order == orderOf(Order::attackMove)) target->resolve();            // only so that the target knows its entity from here on
     return true;
 }
 namespace {
 bool accepts(Director*, const OrderObject* order, const OrderTarget* target) { return acceptsTarget(order, target); }
+}  // namespace
 const OrderObject* currentOrder(const Director* d) {
-    if (d->active == kQueue) return d->slots[0].order.get();
-    return d->active == kOverride ? d->override.order.get() : nullptr;
+    const s32 active = director::progressOf(d).active;
+    if (active == kQueue) return d->orders().current();
+    return active == kOverride ? d->orders().override.order.get() : nullptr;
 }
-int filled(const Director* d) { return d->filled(); }
-bool hasFreeSlot(const Director* d, const OrderObject* order) { return order && d->filled() < Director::kSlots; }
+namespace {
+int filled(const Director* d) { return d->orders().filled(); }
+bool hasFreeSlot(const Director* d, const OrderObject* order) { return order && d->orders().filled() < kSlots; }
 // A path fills one slot for every point, so that ten points are the limit
 int ordersWithPoints(const Director* d) {
+    const auto& orders = d->orders();
     int n = 0;
-    while (n < Director::kSlots && d->slots[n].order) {
-        const bool isPath = d->slots[n].order.get() == orderOf(Order::moveOnPath);
-        const UserPath* path = isPath ? d->paths[n].get() : nullptr;
+    while (n < kSlots && orders.slots[n].order) {
+        const bool isPath = orders.slots[n].order.get() == orderOf(Order::moveOnPath);
+        const UserPath* path = isPath ? orders.paths[n].get() : nullptr;
         n += path && path->isUserMade() ? std::max(path->pointCount(), 1) : 1;
     }
     return n;
 }
 bool acceptsNewOrder(Director* d, const OrderObject* order) {
     if (!hasFreeSlot(d, order)) return false;
-    const int n = d->filled();
+    const auto& orders = d->orders();
+    const int n = orders.filled();
     if (n == 0) return true;
-    const OrderObject* last = d->slots[n - 1].order.get();
+    const OrderObject* last = orders.slots[n - 1].order.get();
     if (n > 1 && (last == orderOf(Order::land) || last == orderOf(Order::follow))) return false;                          // these two never end by themselves
     return !isAttack(last) || isAttack(order);                            // no moving about after an attack
 }
+}  // namespace
 bool acceptsNewTarget(const Director* d) {
-    if (d->overrideLock > 0.0f) return false;
-    const int n = d->filled();
+    if (director::progressOf(d).overrideLock > 0.0f) return false;
+    const auto& orders = d->orders();
+    const int n = orders.filled();
     for (int i = 0; i < n; ++i)
-        if (isAttack(d->slots[i].order.get())) return false;
+        if (isAttack(orders.slots[i].order.get())) return false;
     return true;
 }
+namespace {
 bool hasWork(const Director* d, u32 slot) {
-    const OrderObject* order = slot < Director::kSlots ? d->slots[slot].order.get() : nullptr;
+    const auto& orders = d->orders();
+    const OrderObject* order = slot < kSlots ? orders.slots[slot].order.get() : nullptr;
     if (!order) return false;
     for (Order idle : {Order::stop, Order::cruise, Order::leave, Order::disband})
         if (order == orderOf(idle)) return false;
     if (order != orderOf(Order::moveOnPath)) return true;
-    return d->paths[slot] && d->paths[slot]->pointCount() > 0;
+    const UserPath* path = orders.paths[slot].get();
+    return path && path->points() && path->pointCount() > 0;
 }
-UserPath* pathOfSlot(const Director* d, u32 slot) { return global<Ref<UserPath>>(addressOf(&d->paths[0]) + slot * 4).get(); }   // no range check in the exe (71BFC0)
+UserPath* pathOfSlot(const Director* d, u32 slot) { return d->orders().pathOf(slot); }
+u32 cursorOfSlot(const Director* d, u32 slot) {                           // where on its path the unit is; a slot without a path stands for the first
+    const UserPath* path = d->orders().pathOf(slot);
+    if (!path) path = d->orders().paths[0].get();
+    return addressOf(path) + offsetof(UserPath, cursor);
+}
 UserPath* userPathOfSlot(const Director* d, u32 slot) {
-    if (slot >= Director::kSlots || d->slots[slot].order.get() != orderOf(Order::moveOnPath)) return nullptr;   // as the exe (71BDE0)
-    UserPath* path = d->paths[slot].get();
+    if (slot >= kSlots || d->orders().slots[slot].order.get() != orderOf(Order::moveOnPath)) return nullptr;   // as the exe (71BDE0)
+    UserPath* path = d->orders().pathOf(slot);
     return path && path->isUserMade() ? path : nullptr;
 }
 bool attackMayBeRemoved(const OrderObject* order, s32 slot) { return isAttack(order) && slot > 0; }
-// The target of the newest attack: what a new attack order would replace
-const OrderTarget* newestAttackTarget(Director* d) {
-    if (d->active == kOverride) return &d->override.target;
-    if (d->active == kQueue)
-        for (int i = d->filled() - 1; i >= 0; --i)
-            if (isAttack(d->slots[i].order.get())) return &d->slots[i].target;
-    static OrderTarget nothing;
-    nothing = OrderTarget::none();
-    return &nothing;
+// For code of the game that asks for a target by its address: a copy, in the place where the exe keeps "no target"
+OrderTarget* copyForGame(const OrderTarget& target) {
+    target.resolve();                                                     // the owner is the one that remembers the entity
+    auto& copy = global<OrderTarget>(exe::var::data::data_E19B98);
+    copy = target;
+    return &copy;
+}
+OrderTarget* activeTargetForGame(const Director* d) { return copyForGame(director::activeTarget(d)); }
+OrderTarget* newestAttackTargetForGame(const Director* d) { return copyForGame(director::newestAttackTarget(d)); }
+Entity* fireTargetOfAny(const Director* d) { return director::newestAttackTarget(d).resolve(); }                          // squadrons
+Entity* seenActiveTarget(const Director* d) {                             // the target of the order that runs, when the unit's side knows of it
+    if (director::progressOf(d).active == kNothing) return nullptr;
+    return callRegisters<Entity*>(exe::fn::other::BSP_Recon_FilterUndetectedUnit, d->unit->side, director::activeTarget(d).resolve());
 }
 struct PathPoint { Vec3 place; u8 isValid; };
 PathPoint* placeOfCurrent(const Director* d, PathPoint* out) {
-    const OrderTarget& target = d->slots[0].target;
+    const auto& orders = d->orders();
+    const OrderTarget& target = orders.slots[0].target;
     if (d->currentIs(Order::moveOnPath)) {
-        if (d->paths[0]) call(exe::fn::path::lastPoint, d->paths[0]->cursor, {out}); else out->isValid = 0;
+        if (orders.paths[0]) call(exe::fn::path::lastPoint, orders.paths[0]->cursor, {out}); else out->isValid = 0;
     } else if (target.isPlace || target.isEntity) {
-        Vec3 room;
-        out->place = *call<const Vec3*>(exe::fn::orderTarget::position, &target, {&room});
+        out->place = target.position();
         out->isValid = 1;
     } else out->isValid = 0;
     return out;
@@ -96,12 +116,12 @@ void tellDone(const Director* d, bool queue) {                            // the
     RoomForMessage room;
     route(d, call<const void*>(exe::fn::message::clearOrder, &room, {queue, 0}));
 }
+}  // namespace
 void sendOverride(const Director* d, const OrderObject* order, const OrderTarget* target) {
-    if (!(d->overrideLock < 0.0f)) return;
+    if (!(director::progressOf(d).overrideLock < 0.0f)) return;
     RoomForMessage room;
     route(d, call<const void*>(exe::fn::message::setOrder, &room, {order, target, 0}));
 }
-}  // namespace
 void sendRemove(const Director* d, int slot) {
     RemoveMessage message;
     startMessage(message, 93, exe::vtable::ClearOrdersMessage);
@@ -111,31 +131,29 @@ void sendRemove(const Director* d, int slot) {
 }
 
 // ---- progress. A stage only ever goes up
-void finishQueued(Director* d, int stage) {
-    if (d->queueStage >= stage) return;
-    d->queueStage = stage;
-    if (stage == kDone) tellDone(d, true);
+namespace {
+void finish(Director* d, bool queue, int stage) {
+    s32& reached = director::progressOf(d).of(queue).stage;
+    if (reached >= stage) return;
+    reached = stage;
+    if (stage == kDone) tellDone(d, queue);
 }
-void finishOverride(Director* d, int stage) {
-    if (d->overrideStage >= stage) return;
-    d->overrideStage = stage;
-    if (stage == kDone) tellDone(d, false);
-}
+}  // namespace
+void finishQueued(Director* d, int stage) { finish(d, true, stage); }
+void finishOverride(Director* d, int stage) { finish(d, false, stage); }
 namespace {
 void endOverride(Director* d) { finishOverride(d, kDone); }
-void restartStage(Director* d, bool queue) {
-    (queue ? d->queueRuns : d->overrideRuns) = 0;
-    (queue ? d->queueStage : d->overrideStage) = kRuns;
-}
+void restartStage(Director* d, bool queue) { director::progressOf(d).of(queue).restart(); }
 // The unit has done its order as far as it could
 void endOrder(Director* d, const OrderObject* order, bool isDone) {
     const int stage = isDone ? kDone : kWaitsForNext;
     const bool moves = order && !isAttack(order);
-    if (moves || d->active == kQueue) finishQueued(d, stage);
-    else if (d->active == kOverride) finishOverride(d, stage);
-    else if (d->filled() > 0) {
-        d->active = kQueue;
-        restartStage(d, true);
+    auto& progress = director::progressOf(d);
+    if (moves || progress.active == kQueue) finishQueued(d, stage);
+    else if (progress.active == kOverride) finishOverride(d, stage);
+    else if (d->orders().filled() > 0) {
+        progress.active = kQueue;
+        progress.queue.restart();
     }
 }
 
@@ -159,59 +177,67 @@ bool sameTarget(const OrderTarget* a, const OrderTarget* b) {             // the
 }
 OrderTarget* copyTarget(OrderTarget* to, const OrderTarget* from) { *to = *from; return to; }
 void setOverride(Director* d, OrderObject* order, const OrderTarget* target) {
-    if (d->active == kOverride && d->override.order.get() == order && sameTarget(target, &d->override.target)) return;
+    auto& progress = director::progressOf(d);
+    auto& orders = d->orders();
+    OrderSlot& direct = orders.override;
+    if (progress.active == kOverride && direct.order.get() == order && sameTarget(target, &direct.target)) return;
     if (!acceptsTarget(order, target)) return;
     if (d->currentIs(Order::attackMove)) {
-        if (d->slots[0].target.resolve() != target->resolve()) return;
-    } else if (d->current() && isAttack(d->current())) return;
-    stopWatching(d, d->override.target);
-    setRef(d->override.order, order);
-    d->override.target = *target;
-    watch(d, d->override.target);
-    d->active = kOverride;
-    restartStage(d, false);
+        if (orders.slots[0].target.resolve() != target->resolve()) return;
+    } else if (orders.current() && isAttack(orders.current())) return;
+    stopWatching(d, direct.target);
+    setRef(direct.order, order);
+    direct.target = *target;
+    watch(d, direct.target);
+    progress.active = kOverride;
+    progress.direct.restart();
     restart(d, false);
 }
+}  // namespace
 void clearOverride(Director* d) {
-    OrderTarget& target = d->override.target;
-    if (d->active != kOverride && !target.isEntity && !d->override.order) return;
-    d->active = kQueue;
+    auto& [order, target] = d->orders().override;
+    s32& active = director::progressOf(d).active;
+    if (active != kOverride && !target.isEntity && !order) return;
+    active = kQueue;
     if (Entity* entity = target.resolve()) {
         target = OrderTarget::at(positionOf(entity));                     // the place stays: gunners may go on firing at it ?
         callRegisters(exe::fn::entity::watchEnds, entity, &d->watcher);
     }
-    d->override.order.address = 0;
+    order.address = 0;
     restart(d, false);
 }
-}  // namespace
 bool pushOrder(Director* d, const OrderObject* order, OrderTarget* target) {
-    if (ordersWithPoints(d) >= Director::kSlots) return false;
-    const int n = d->filled();
-    if (n > 0 && d->slots[n - 1].order.get() == order && sameTarget(&d->slots[n - 1].target, target)) return false;
+    if (ordersWithPoints(d) >= kSlots) return false;
+    auto& orders = d->orders();
+    const int n = orders.filled();
+    if (n > 0 && sameTarget(&orders.slots[n - 1].target, target) && orders.slots[n - 1].order.get() == order) return false;
     if (!acceptsTarget(order, target)) return false;
     if (turnsIntoNothing(d, order, target) && n > 0) return false;
-    setRef(d->slots[n].order, const_cast<OrderObject*>(order));
-    d->slots[n].target = *target;
+    setRef(orders.slots[n].order, const_cast<OrderObject*>(order));
+    orders.slots[n].target = *target;
     watch(d, *target);
-    if (d->active == kNothing) d->active = kQueue;
-    if (isAttack(order) && d->override.order && sessionDecides()) endOverride(d);                                            // the new attack ends a direct order
+    if (s32& active = director::progressOf(d).active; active == kNothing) active = kQueue;
+    if (isAttack(order) && orders.override.order && sessionDecides()) endOverride(d);                                            // the new attack ends a direct order
     return true;
 }
 namespace {
 // a full queue makes room for a new attack by giving up the last one
 bool makeRoomForAttack(Director* d, const OrderObject* order, const OrderTarget*) {
-    const int last = d->filled() - 1;
-    if (!isAttack(order) || last < 0 || !isAttack(d->slots[last].order.get())) return false;
+    const auto& orders = d->orders();
+    const int last = orders.filled() - 1;
+    if (!isAttack(order) || last < 0 || !isAttack(orders.slots[last].order.get())) return false;
     sendRemove(d, last);
     return true;
 }
 void targetIsGone(Watcher* watcher, Entity* entity) {
     if (!entity || !missionRuns()) return;
     auto* d = reinterpret_cast<Director*>(reinterpret_cast<u8*>(watcher) - offsetof(Director, watcher));
-    if (d->override.target.resolve() == entity && retarget(d, &d->override.target, false) && !isGuest()) finishOverride(d, kDone);
-    for (int i = 0; i < Director::kSlots; ++i) {
-        OrderSlot& slot = d->slots[i];
-        if (!slot.order || slot.target.resolve() != entity || !retarget(d, &slot.target, true) || isGuest()) continue;
+    auto& orders = d->orders();
+    const auto goesOn = [d](OrderTarget& target, bool queue) { return retarget(d, LentTarget(target).get(), queue); };
+    if (orders.override.target.resolve() == entity && goesOn(orders.override.target, false) && !isGuest()) finishOverride(d, kDone);
+    for (int i = 0; i < kSlots; ++i) {
+        OrderSlot& slot = orders.slots[i];
+        if (!slot.order || slot.target.resolve() != entity || !goesOn(slot.target, true) || isGuest()) continue;
         if (i == 0) finishQueued(d, kDone);
         else if (mayBeRemoved(d, slot.order.get(), i)) sendRemove(d, i);
     }
@@ -219,10 +245,11 @@ void targetIsGone(Watcher* watcher, Entity* entity) {
 // true: go on with this order (the target is a place now, or was never an entity)
 bool giveNewTarget(Director* d, OrderTarget* target, bool queue) {
     const Entity* entity = target->resolve();
-    const bool isRunning = (queue ? d->slots[0].target : d->override.target).resolve() == entity;
+    const OrderSlot& running = queue ? d->orders().slots[0] : d->orders().override;
+    const bool isRunning = running.target.resolve() == entity;
     if (!call<bool>(exe::fn::director::stillValid, d, {target, queue})) return false;
     if (!isRunning || isGuest()) return true;
-    const OrderObject* order = queue ? d->current() : d->override.order.get();
+    const OrderObject* order = running.order.get();
     if (order != orderOf(Order::moveTo) && order != orderOf(Order::attackMove)) return true;
     if (queue) finishQueued(d, kDone); else finishOverride(d, kDone);
     return true;
@@ -233,53 +260,60 @@ bool cancelSelfTarget(Director* d, const OrderObject* order, OrderTarget* target
     *target = OrderTarget::none();
     return true;
 }
+void clearQueue(Director* d) {
+    const auto& orders = d->orders();
+    for (int i = kSlots - 1; i >= 0; --i)
+        if (orders.slots[i].order) call(exe::fn::director::clearQueued, d, {i});
+}
 void followOnly(Director* d, Entity* leader) {
-    for (int i = Director::kSlots - 1; i >= 0; --i)
-        if (d->slots[i].order) call(exe::fn::director::clearQueued, d, {i});
+    clearQueue(d);
     const OrderTarget target = OrderTarget::of(leader);
     setOrder(d, orderOf(Order::follow), &target);
 }
 
 // ---- paths the player draws
 bool needsNewPath(const Director* d) {                                    // false: more points go to the path that is there
-    int last = Director::kSlots - 1;
-    while (last >= 0 && !d->slots[last].order) --last;
-    if (last < 0 || d->slots[last].order.get() != orderOf(Order::moveOnPath)) return true;
-    const OrderTarget& target = d->slots[last].target;
+    const auto& orders = d->orders();
+    int last = kSlots - 1;
+    while (last >= 0 && !orders.slots[last].order) --last;
+    if (last < 0 || orders.slots[last].order.get() != orderOf(Order::moveOnPath)) return true;
+    const OrderTarget& target = orders.slots[last].target;
     if (!target.isEntity) return false;
     Entity* entity = target.resolve();
     return entity && callVirtual<int>(reinterpret_cast<const u8*>(entity) + 368, 0) == 18;                               // ?
 }
 void addPathPoint(Director* d, const Vec3* point) {
-    const int n = d->filled();
+    const int n = d->orders().filled();
     if (!needsNewPath(d)) {
-        call(exe::fn::path::addPoint, d->paths[n - 1], {point, 0, n - 1});
+        call(exe::fn::path::addPoint, d->orders().paths[n - 1], {point, 0, n - 1});
         return;
     }
-    if (acceptsOrder(d, orderOf(Order::moveOnPath)) && n < Director::kSlots) call(exe::fn::path::addPoint, d->paths[n], {point, 1, n});
+    if (acceptsOrder(d, orderOf(Order::moveOnPath)) && n < kSlots) call(exe::fn::path::addPoint, d->orders().paths[n], {point, 1, n});
 }
 void clearPathPoints(Director* d) {
-    if (UserPath* path = d->lastPath()) call(exe::fn::path::clearPoints, path);
+    if (UserPath* path = d->orders().lastPath()) call(exe::fn::path::clearPoints, path);
 }
 void setFollowMode(Director* d, const FollowMode* mode) {
-    if (UserPath* path = d->lastPath()) path->mode = *mode;
+    if (UserPath* path = d->orders().lastPath()) path->mode = *mode;
 }
+}  // namespace
 Entity* nearestPartyUnit(const Vec3* place) {                             // on the map
     const u32 party = static_cast<u32>(gameField(0x19CC));
     Entity* best = nullptr;
     float best2 = 0.0f;
     for (const PartyUnit* u = global<Ref<PartyUnit>>(party + 0x16C).get(); u; u = u->next.get()) {
-        const float gap2 = flatDistance2(*place, positionOf(u->unit.get()));
+        const float gap2 = flatDistance2(*place, positionOf(u->item.get()));
         if (best && gap2 >= best2) continue;
-        best = u->unit.get();
+        best = u->item.get();
         best2 = gap2;
     }
     return best;
 }
+namespace {
 // a point more on a path the player draws (as the exe, 71FDE0). restart: the path begins again here. At most 8 points lie ahead of
 // the one the unit heads for; a point off the map is drawn from the last point (or the unit) to the edge. The small objects sit
 // where the exe has them in its frame (entry esp - 78h is its esp after the pushes), since what the game answers writes there
-struct DrawnPath { u32 table; Ref<Director> director; u8 unknown08[56]; Vector<Vec3> points; };          // points at +40h
+struct DrawnPath : DirectorLink { u8 unknown08[56]; Vector<Vec3> points; };          // points at +40h
 struct PathCursor { u32 unknown00[2]; s32 headsFor; };                                                     // UserPath::cursor: the point the unit heads for
 void addPoint(DrawnPath* path, const Vec3* point, u32 restart, u32 slot) {
     constexpr s32 kMostAhead = 8, kMostOffMap = 7;
@@ -290,9 +324,7 @@ void addPoint(DrawnPath* path, const Vec3* point, u32 restart, u32 slot) {
     c.esp = frame;
     const auto complain = [] { call(exe::fn::crt::invalidParameter, 0); };
     const auto cursorOf = [&]() -> const PathCursor& {
-        const Director* d = path->director.get();
-        const UserPath* own = slot <= 9 && d->paths[slot] ? d->paths[slot].get() : d->paths[0].get();
-        return *reinterpret_cast<const PathCursor*>(own->cursor);
+        return global<PathCursor>(cursorOfSlot(path->director.get(), slot));
     };
     Vector<Vec3>* points = &path->points;
     Vec3& place = global<Vec3>(frame + kPlace);
@@ -358,47 +390,30 @@ void issue(Director* d, const OrderObject* order, OrderTarget* target) {
     route(d, call<const void*>(exe::fn::message::setOrder, &room, {order, target, 1}));
 }
 
+namespace director {
 namespace {
-x32::Rep rows[] = {
-    {0x71BDE0, "weapon_director", "userPathOfSlot", GAME_MEMBER(userPathOfSlot)},
-    {0x71BE40, "weapon_director", "currentOrder", GAME_MEMBER(currentOrder)},
-    {0x71BE60, "weapon_director", "filled", GAME_MEMBER(filled)},
-    {0x71BFC0, "weapon_director", "pathOfSlot", GAME_MEMBER(pathOfSlot)},
-    {0x71C0C0, "weapon_director", "hasFreeSlot", GAME_MEMBER(hasFreeSlot)},
-    {0x71C130, "weapon_director", "restartStage", GAME_MEMBER(restartStage)},
-    {0x71C1B0, "weapon_director", "setFollowMode", GAME_MEMBER(setFollowMode)},
-    {0x71D6D0, "weapon_director", "acceptsTarget", GAME_MEMBER(accepts)},
-    {0x71D780, "weapon_director", "ordersWithPoints", GAME_MEMBER(ordersWithPoints)},
-    {0x71D810, "weapon_director", "finishQueued", GAME_MEMBER(finishQueued)},
-    {0x71D880, "weapon_director", "sendRemoveAll", GAME_MEMBER(sendRemoveAll)},
-    {0x71D900, "weapon_director", "sendRemove", GAME_MEMBER(sendRemove)},
-    {0x71D980, "weapon_director", "sendOverride", GAME_MEMBER(sendOverride)},
-    {0x71D9E0, "weapon_director", "finishOverride", GAME_MEMBER(finishOverride)},
-    {0x71DB50, "weapon_director", "copyTarget", GAME_MEMBER(copyTarget)},
-    {0x71DB90, "weapon_director", "nearestPartyUnit", GAME_MEMBER(nearestPartyUnit)},
-    {0x71DC80, "weapon_director", "needsNewPath", GAME_MEMBER(needsNewPath)},
-    {EXE_ROW(fn::path::addPoint), "weapon_director", "addPoint", GAME_MEMBER(addPoint)},
-    {0x71DDB0, "weapon_director", "targetIsGone", GAME_MEMBER(targetIsGone)},
-    {0x71DEB0, "weapon_director", "attackMayBeRemoved", GAME_STDCALL(attackMayBeRemoved)},
-    {0x71DEE0, "weapon_director", "hasWork", GAME_MEMBER(hasWork)},
-    {0x71DF70, "weapon_director", "acceptsNewTarget", GAME_MEMBER(acceptsNewTarget)},
-    {0x71E200, "weapon_director", "sameTarget", GAME_MEMBER(sameTarget)},
-    {0x71E2E0, "weapon_director", "endOverride", GAME_MEMBER(endOverride)},
-    {0x71E430, "weapon_director", "endOrder", GAME_MEMBER(endOrder)},
-    {0x71E4C0, "weapon_director", "placeOfCurrent", GAME_MEMBER(placeOfCurrent)},
-    {0x71E550, "weapon_director", "makeRoomForAttack", GAME_MEMBER(makeRoomForAttack)},
-    {0x71E610, "weapon_director", "clearOverride", GAME_MEMBER(clearOverride)},
-    {0x71E6C0, "weapon_director", "pushOrder", GAME_MEMBER(pushOrder)},
-    {0x71E7F0, "weapon_director", "setOverride", GAME_MEMBER(setOverride)},
-    {0x71EBF0, "weapon_director", "newestAttackTarget", GAME_MEMBER(newestAttackTarget)},
-    {0x71ECF0, "weapon_director", "issue", GAME_MEMBER(issue)},
-    {0x71F5D0, "weapon_director", "clearPathPoints", GAME_MEMBER(clearPathPoints)},
-    {0x7207C0, "weapon_director", "addPathPoint", GAME_MEMBER(addPathPoint)},
-    {0x720CD0, "weapon_director", "followOnly", GAME_MEMBER(followOnly)},
-    {0x835B40, "weapon_director", "giveNewTarget", GAME_MEMBER(giveNewTarget)},
-    {0x835E90, "weapon_director", "acceptsNewOrder", GAME_MEMBER(acceptsNewOrder)},
-    {0x836040, "weapon_director", "cancelSelfTarget", GAME_MEMBER(cancelSelfTarget)},
-};
+const OrderTarget& nothing() {
+    static const OrderTarget target = OrderTarget::none();
+    return target;
+}
+}  // namespace
+const OrderTarget& activeTarget(const void* director) {
+    const s32 active = progressOf(director).active;
+    if (active == kQueue) return ordersOf(director).slots[0].target;
+    return active == kOverride ? ordersOf(director).override.target : nothing();
+}
+const OrderTarget& activeTarget(u32 director) { return activeTarget(reinterpret_cast<const void*>(static_cast<std::uintptr_t>(director))); }
+const OrderTarget& newestAttackTarget(const void* director) {
+    const s32 active = progressOf(director).active;
+    const Orders& orders = ordersOf(director);
+    if (active == kOverride) return orders.override.target;
+    if (active == kQueue)
+        for (int i = orders.filled() - 1; i >= 0; --i)
+            if (isAttack(orders.slots[i].order.get())) return orders.slots[i].target;
+    return nothing();
+}
+}  // namespace director
+namespace {
 extern "C" const x32::Fn k3a_0071BDE0 = GAME_MEMBER(userPathOfSlot); extern "C" void k3_0071BDE0(x32::Cpu& c) { k3a_0071BDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071D6D0 = GAME_MEMBER(accepts); extern "C" void k3_0071D6D0(x32::Cpu& c) { k3a_0071D6D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071D810 = GAME_MEMBER(finishQueued); extern "C" void k3_0071D810(x32::Cpu& c) { k3a_0071D810(c); }   // K3 direct target
@@ -413,7 +428,7 @@ extern "C" const x32::Fn k3a_0071E4C0 = GAME_MEMBER(placeOfCurrent); extern "C" 
 extern "C" const x32::Fn k3a_0071E550 = GAME_MEMBER(makeRoomForAttack); extern "C" void k3_0071E550(x32::Cpu& c) { k3a_0071E550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071E610 = GAME_MEMBER(clearOverride); extern "C" void k3_0071E610(x32::Cpu& c) { k3a_0071E610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071E7F0 = GAME_MEMBER(setOverride); extern "C" void k3_0071E7F0(x32::Cpu& c) { k3a_0071E7F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0071EBF0 = GAME_MEMBER(newestAttackTarget); extern "C" void k3_0071EBF0(x32::Cpu& c) { k3a_0071EBF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071EBF0 = GAME_MEMBER(newestAttackTargetForGame); extern "C" void k3_0071EBF0(x32::Cpu& c) { k3a_0071EBF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071ECF0 = GAME_MEMBER(issue); extern "C" void k3_0071ECF0(x32::Cpu& c) { k3a_0071ECF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071F5D0 = GAME_MEMBER(clearPathPoints); extern "C" void k3_0071F5D0(x32::Cpu& c) { k3a_0071F5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007207C0 = GAME_MEMBER(addPathPoint); extern "C" void k3_007207C0(x32::Cpu& c) { k3a_007207C0(c); }   // K3 direct target
@@ -423,6 +438,54 @@ extern "C" const x32::Fn k3a_0071BFC0 = GAME_MEMBER(pathOfSlot); extern "C" void
 extern "C" const x32::Fn k3a_0071C0C0 = GAME_MEMBER(hasFreeSlot); extern "C" void k3_0071C0C0(x32::Cpu& c) { k3a_0071C0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071C130 = GAME_MEMBER(restartStage); extern "C" void k3_0071C130(x32::Cpu& c) { k3a_0071C130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071C1B0 = GAME_MEMBER(setFollowMode); extern "C" void k3_0071C1B0(x32::Cpu& c) { k3a_0071C1B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071BFF0 = GAME_MEMBER(cursorOfSlot); extern "C" void k3_0071BFF0(x32::Cpu& c) { k3a_0071BFF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071EB60 = GAME_MEMBER(activeTargetForGame); extern "C" void k3_0071EB60(x32::Cpu& c) { k3a_0071EB60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00720CA0 = GAME_MEMBER(clearQueue); extern "C" void k3_00720CA0(x32::Cpu& c) { k3a_00720CA0(c); }   // K3 direct target
+x32::Rep rows[] = {
+    {0x71BDE0, "weapon_director", "userPathOfSlot", k3a_0071BDE0},
+    {0x71BE40, "weapon_director", "currentOrder", k3a_0071BE40},
+    {0x71BE60, "weapon_director", "filled", k3a_0071BE60},
+    {0x71BFC0, "weapon_director", "pathOfSlot", k3a_0071BFC0},
+    {0x71BFF0, "weapon_director", "cursorOfSlot", k3a_0071BFF0},
+    {0x71C0C0, "weapon_director", "hasFreeSlot", k3a_0071C0C0},
+    {0x71C130, "weapon_director", "restartStage", k3a_0071C130},
+    {0x71C1B0, "weapon_director", "setFollowMode", k3a_0071C1B0},
+    {0x71D6D0, "weapon_director", "acceptsTarget", k3a_0071D6D0},
+    {0x71D780, "weapon_director", "ordersWithPoints", GAME_MEMBER(ordersWithPoints)},
+    {0x71D810, "weapon_director", "finishQueued", k3a_0071D810},
+    {0x71D880, "weapon_director", "sendRemoveAll", k3a_0071D880},
+    {0x71D900, "weapon_director", "sendRemove", k3a_0071D900},
+    {0x71D980, "weapon_director", "sendOverride", k3a_0071D980},
+    {0x71D9E0, "weapon_director", "finishOverride", k3a_0071D9E0},
+    {0x71DB50, "weapon_director", "copyTarget", GAME_MEMBER(copyTarget)},
+    {0x71DB90, "weapon_director", "nearestPartyUnit", GAME_MEMBER(nearestPartyUnit)},
+    {0x71DC80, "weapon_director", "needsNewPath", GAME_MEMBER(needsNewPath)},
+    {EXE_ROW(fn::path::addPoint), "weapon_director", "addPoint", GAME_MEMBER(addPoint)},
+    {0x71DDB0, "weapon_director", "targetIsGone", GAME_MEMBER(targetIsGone)},
+    {0x71DEB0, "weapon_director", "attackMayBeRemoved", GAME_STDCALL(attackMayBeRemoved)},
+    {0x71DEE0, "weapon_director", "hasWork", k3a_0071DEE0},
+    {0x71DF70, "weapon_director", "acceptsNewTarget", k3a_0071DF70},
+    {0x71E200, "weapon_director", "sameTarget", GAME_MEMBER(sameTarget)},
+    {0x71E2E0, "weapon_director", "endOverride", GAME_MEMBER(endOverride)},
+    {0x71E430, "weapon_director", "endOrder", k3a_0071E430},
+    {0x71E4C0, "weapon_director", "placeOfCurrent", k3a_0071E4C0},
+    {0x71E550, "weapon_director", "makeRoomForAttack", k3a_0071E550},
+    {0x71E610, "weapon_director", "clearOverride", k3a_0071E610},
+    {0x71E6C0, "weapon_director", "pushOrder", GAME_MEMBER(pushOrder)},
+    {0x71E7F0, "weapon_director", "setOverride", k3a_0071E7F0},
+    {0x71EB60, "weapon_director", "activeTargetForGame", k3a_0071EB60},
+    {0x71EBF0, "weapon_director", "newestAttackTargetForGame", k3a_0071EBF0},
+    {0x71ECF0, "weapon_director", "issue", k3a_0071ECF0},
+    {0x71EDA0, "weapon_director", "seenActiveTarget", GAME_MEMBER(seenActiveTarget)},
+    {0x71F150, "weapon_director", "fireTargetOfAny", GAME_MEMBER(fireTargetOfAny)},
+    {0x71F5D0, "weapon_director", "clearPathPoints", k3a_0071F5D0},
+    {0x7207C0, "weapon_director", "addPathPoint", k3a_007207C0},
+    {0x720CA0, "weapon_director", "clearQueue", k3a_00720CA0},
+    {0x720CD0, "weapon_director", "followOnly", GAME_MEMBER(followOnly)},
+    {0x835B40, "weapon_director", "giveNewTarget", GAME_MEMBER(giveNewTarget)},
+    {0x835E90, "weapon_director", "acceptsNewOrder", GAME_MEMBER(acceptsNewOrder)},
+    {0x836040, "weapon_director", "cancelSelfTarget", GAME_MEMBER(cancelSelfTarget)},
+};
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons

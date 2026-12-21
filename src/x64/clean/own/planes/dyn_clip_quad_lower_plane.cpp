@@ -8,22 +8,25 @@ namespace {
 void DYN_ClipQuad_LowerPlane(s32* countOut, float (*points)[3], s32 otherAxis, float (*out)[3], float limit, s32 axis) {
     const s32 thirdAxis = 3 - otherAxis - axis;
     const auto isKept = [=](const float* point) { return !(limit > point[axis]); };
+    *countOut = 0;
     const float* before = points[3];
     bool wasKept = isKept(before);
-    *countOut = 0;
+    const bool single = (cpu().cw & 0x300) == 0;
+    const auto rounded = [single](double value) { return single ? double(float(value)) : value; };
     for (s32 i = 0; i < 4; ++i) {
         const float* point = points[i];
         const bool kept = isKept(point);
         if (kept != wasKept) {                                            // the edge crosses the plane
-            const float part = float((double(limit) - before[axis]) / (double(point[axis]) - before[axis]));
-            const auto cut = [=](s32 a) { return float((double(point[a]) - before[a]) * part + before[a]); };
+            const float part = float(rounded(double(limit) - before[axis]) / rounded(double(point[axis]) - before[axis]));
+            const auto cut = [=](s32 a) { return float(rounded(rounded(double(point[a]) - before[a]) * part) + before[a]); };
             out[*countOut][axis] = limit;
             out[*countOut][otherAxis] = cut(otherAxis);
             out[*countOut][thirdAxis] = cut(thirdAxis);
             ++*countOut;
         }
         if (kept) {
-            std::memcpy(out[*countOut], point, 12);
+            float* keptPoint = out[*countOut];
+            for (int j = 0; j < 3; ++j) keptPoint[j] = point[j];
             ++*countOut;
         }
         before = point;

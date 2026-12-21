@@ -1,0 +1,20 @@
+type	SquadronLinks
+shell	SquadronLinksShell	C
+native	SquadronLinks
+field	0	4	-	-	ignore(virtual table)
+field	4	4	director	director	ptr->ptr
+field	8	4	squadron	squadron	ptr->ptr
+row	9F6C80	filterFor	use
+row	9F6D60	attackOrderFor	use
+row	9F7150	distanceTo	use	through(filter)
+row	9F7210	constructGuardFilter	use	arg(1)
+row	9F72A0	distanceWithGuard	use	through(filter)
+row	9F7590	sq_autotarget_ctor_9f7590	make
+row	9F7620	function_9F7620	end
+row	9F7810	chooseTarget	use	through(picker)
+row	9F7BA0	at_score_9f7ba0	use	through(filter)
+row	9F7C90	endOrders	use
+row	9F7F40	isNearGuardPlace	use	through(filter)
+row	9F7FE0	bot_withinguard_9f7fe0	use
+row	9F8160	checkOrder	use
+row	9F8470	lookAround	use

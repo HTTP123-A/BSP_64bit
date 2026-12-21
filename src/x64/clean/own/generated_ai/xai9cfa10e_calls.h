@@ -19,6 +19,9 @@ inline s32 BotApproachTargetRef_SetAimError(Word self, Word a1) { return callVia
 inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return callVia<s32>(k3_009FB200, game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, self, {a1}); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
+inline s32 EntityPose_RefreshWorld(Word self) { return callVia<s32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, self); }
+inline float AvoidZoneLayer_SampleBilinear(Word self, Word a1, Word a2) { return callFloatVia(k3_0041BC20, game::exe::fn::planes::groundForPilots, self, {a1, a2}); }
+inline s32 WeaponDirector_EndCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071E430, game::exe::fn::weaponDirector::endCommand, self, {a1, a2}); }
 inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
 inline Object_12* GameTuning_GetSingleton(Word self) { return callVia<Object_12*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 template <class... A> s32 FormatString256(A... a) { return callVia<s32>(k3_004B8490, game::exe::fn::other::BSP_FormatString256, 0, {Word(a)...}); }

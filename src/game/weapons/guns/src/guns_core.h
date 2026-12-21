@@ -191,7 +191,8 @@ inline bool gun_fire_if_ready_727e30(E& e, u32 self) {
 // ------------------------------------------------------------------ 0x84C4E0 BSP_STGun_FireIfReady
 template <class E>
 inline bool stgun_fire_if_ready_84c4e0(E& e, u32 self) {
-    if (!gun_fire_if_ready_727e30(e, self)) return false;
+    // through the exe entry: the game runs our gun::fires there (its gun lives in an owner), not the copy above
+    if ((call_i(e, ::game::exe::fn::gun::fires, self, {}) & 0xFF) == 0) return false;
     e.w8(self + 0x4D4, 0);
     return true;
 }

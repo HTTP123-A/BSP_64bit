@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
+#include "own/camera_input/camera_owner/view.h"
 #include "h960230_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -751,7 +752,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
         while (!exe::LuaObject_IsUnbound(&frame.luaObject4)) {
             auto* object6 = as<Object_22>(advance(exe::LuaObject_GetInteger(&frame.luaObject4), -1));
             frame.camera.name = String{};
-            exe::VehicleCameraLimits_Initialize(&frame.camera.limits);
+            ::camera_input::VehicleCameraLimits limits;
             frame.camera.pureCut = exe::LuaReference_GetBooleanOrDefault(exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject5, kText_PureSnitt), 0);
             exe::LuaObject_Destruct(&frame.luaObject5);
             if (frame.camera.pureCut == 0) {
@@ -762,14 +763,14 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                 exe::LuaObject_GetByName(&frame.luaObject6, &luaObject11, kText_MinHorzAngle);
                 exe::LuaObject_GetByName(&frame.luaObject6, &luaObject10, kText_MaxHorzAngle);
                 if (exe::LuaObject_IsNil(&luaObject11) == 0 || exe::LuaObject_IsNil(&luaObject10) == 0) {
-                    frame.camera.limits[0] = exe::LuaObject_GetNumber(&luaObject11);
-                    frame.camera.limits[1] = exe::LuaObject_GetNumber(&luaObject10);
+                    limits.leftmost = exe::LuaObject_GetNumber(&luaObject11);
+                    limits.rightmost = exe::LuaObject_GetNumber(&luaObject10);
                 }
                 exe::LuaObject_GetByName(&frame.luaObject6, &luaObject9, kText_MinVertAngle);
                 exe::LuaObject_GetByName(&frame.luaObject6, &frame.luaObject2, kText_MaxVertAngle);
                 if (exe::LuaObject_IsNil(&luaObject9) == 0 || exe::LuaObject_IsNil(&frame.luaObject2) == 0) {
-                    frame.camera.limits[2] = exe::LuaObject_GetNumber(&luaObject9);
-                    frame.camera.limits[3] = exe::LuaObject_GetNumber(&frame.luaObject2);
+                    limits.lowest = exe::LuaObject_GetNumber(&luaObject9);
+                    limits.highest = exe::LuaObject_GetNumber(&frame.luaObject2);
                 }
                 exe::LuaObject_Destruct(&frame.luaObject2);
                 exe::LuaObject_Destruct(&luaObject9);
@@ -798,10 +799,10 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
             at<float>(string5, 60) = frame.camera.values[13];
             at<float>(string5, 64) = frame.camera.values[14];
             at<float>(string5, 68) = frame.camera.values[15];
-            at<s32>(string5, 72) = frame.camera.limits[0];
-            at<s32>(string5, 76) = frame.camera.limits[1];
-            at<s32>(string5, 80) = frame.camera.limits[2];
-            at<s32>(string5, 84) = frame.camera.limits[3];
+            at<float>(string5, 72) = limits.leftmost;
+            at<float>(string5, 76) = limits.rightmost;
+            at<float>(string5, 80) = limits.lowest;
+            at<float>(string5, 84) = limits.highest;
             at<u8>(string5, 88) = frame.camera.pureCut;
             frame.camera.name.destroy();
             exe::LuaObject_IterateNext(&frame.entryObject, &frame.luaObject4, &frame.luaObject6);

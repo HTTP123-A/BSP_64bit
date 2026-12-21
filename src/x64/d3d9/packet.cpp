@@ -2,9 +2,9 @@
 // unchanged), the renderer draws it from there (bsp_r4host_fp.inl, already in bsp_r4.dll). The translated path Bind -> Apply -> constants -> device calls -> records is skipped.
 // Switch: frame_packet=1 in clean/replace.ini. [d3d9] packet=1 new way, 2 = compare (both ways run, the renderer checks every object, nothing is drawn from the packet); packet_shadow / _drsh / _scne / _refl single passes.
 // packet_walk=1 (2 = compare): one walk for the four shadow cameras (cascade_walk.cpp), needs hot_scene=1.
-#include "../clean/gen_src/dll/features/frame_packet_core.cpp"
+#include "clean/gen_src/dll/features/frame_packet_core.cpp"
 #include "packet_names.h"
-#include "../clean/gen_src/modules/render_core/bind_geometry_runtime.h"
+#include "clean/gen_src/modules/render_core/bind_geometry_runtime.h"
 #include "../clean/clean.h"
 #include "../clean/asmx64.h"
 #include "facade.h"

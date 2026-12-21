@@ -1,5 +1,6 @@
 // aiming.h - where a gun has to point: ahead of a moving target, or above it when the shell falls on its way.
 #pragma once
+#include "ranges.h"
 #include "game_calls.h"
 
 namespace weapon_cpp::aiming {
@@ -44,15 +45,15 @@ inline float flightTime(float reach, const Vec3& to, const Vec3& velocity, float
 inline void __fastcall leadPoint(const Vec3* gun, Entity* target, float speed, const Vec3* ownVelocity, Vec3* point, float* distance) {
     const Vec3 place = positionOf(target);
     *point = place;
-    if (speed >= 2.0f) {
+    if (speed >= weapon_ranges::minShotSpeedForLead) {
         Vec3 velocity = velocitySoon(target) - *ownVelocity;
         if (isKind(target, kShip)) velocity.y = 0.0f;
         const Vec3 gap = place - *gun;
         const Settings* const s = settings();
-        if (const float reach = lengthOf(gap); reach > 1.0f) {
-            constexpr float kLongest = 12.0f;                                // seconds
+        if (const float reach = lengthOf(gap); reach > weapon_ranges::minLeadDistance) {
+            constexpr float kLongest = weapon_ranges::maxLeadTime;                                // seconds
             const float time = held(flightTime(reach, gap * (1.0f / reach), velocity, speed), 0.0f, kLongest);
-            *point = place + velocity * (time + s->leadExtraTime + s->leadExtraTimePerKm * reach / 1000.0f);
+            *point = place + velocity * (time + s->leadExtraTime + s->leadExtraTimePerKm * reach / weapon_ranges::metresPerKm);
         }
     }
     *distance = lengthOf(*point - *gun);

@@ -33,8 +33,10 @@ struct OcclusionQueryMarshal {
         {0xB5FC60, "endQuery", kTwinImport | kTwinExport, 0, 0, nullptr},
         {0xB5FCA0, "askQuery", kTwinImport | kTwinExport, 0, 0, nullptr},
         {0xB5FCE0, "seenOf", kTwinImport | kTwinExport, 0, 0, nullptr},
+        {0xB5FE40, "deleteQuery", kTwinImport, 16, 4, "the exe zeroes the card pointer of the dying query after Release (B5FDDA); the owner and its pointer end with the query"},
     };
     template <class L, class N> static bool importFrom(const L& from, N& to, Check& check) {
+        [[maybe_unused]] const ::game::watch::Pause importing{};     // the import reads the old place on purpose: at birth, or after the exe in a meeting (word watch)
         static_assert(sizeof(L) == 0x14, "OcclusionQuery: the shell is not 0x14 bytes");
         static_assert(offsetof(L, oldState) == 0x8 && sizeof(from.oldState) == 4, "OcclusionQuery: oldState is not at +8 (4 bytes)");
         to.state = static_cast<std::remove_cvref_t<decltype(to.state)>>(from.oldState);

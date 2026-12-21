@@ -33,9 +33,7 @@ struct World {
     u32 field_C;
     u8 unknown_10[0x8];
     u32 headers;
-    u8 unknown_1C[0x48C];
-    Ref<Object_6> field_4A8;
-    u8 isRunning;
+    u8 lists[0x488], movedChainState[9];
     u8 unknown_4AD[0x7];
     Ref<ListNode> listEnd;
     s32 listCount;

@@ -179,7 +179,7 @@ struct HudShipScreen45 {
 static_assert(sizeof(HudShipScreen45) == 0x188);
 struct Unit {
     u8 unknown_0[0x284];
-    s32 formation;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Unit) == 0x288);
 struct Object_24 {

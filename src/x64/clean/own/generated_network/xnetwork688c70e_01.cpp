@@ -4,7 +4,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork688c70e {
+namespace game::xlayout688c70e {
 namespace {
 // 688C70
 void MultiMenu_LeaveToMainInterface(MultiMenu* self) {
@@ -64,7 +64,7 @@ void MultiMenu_LeaveToMainInterface(MultiMenu* self) {
                                                     leave = true;
                                                     break;
                                                 }
-                                                exe::FrontEndManager_PushInterfaceRequest(self, 15, 0);
+                                                exe::FrontEndManager_PushInterfaceRequest(self, 16, 0);
                                                 leave = true;
                                                 break;
                                             }
@@ -348,17 +348,7 @@ void MultiMenu_Init(MultiMenu* self) {
         exe::Session_RefreshFromOnlineSession(&g_E188A8->session);
     } while (false);
     g_E198B4.address = addressOf(self);
-    auto* allocate2 = as<MultiMainMenuScreen>(allocate(248u));
-    string.length = addressOf(allocate2);
-    Object_16* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::MultiMainMenuScreen_Construct(allocate2);
-    }
-    self->field_40.address = addressOf(construct);
-    callVirtual(construct, 4);
+    self->field_40.address = 0;
     auto* allocate3 = as<MultiMainMenuScreen>(allocate(256u));
     string.length = addressOf(allocate3);
     Object_17* construct2{};
@@ -381,17 +371,7 @@ void MultiMenu_Init(MultiMenu* self) {
     }
     self->field_48.address = addressOf(construct3);
     callVirtual(construct3, 4);
-    auto* allocate5 = as<MultiMainMenuScreen>(allocate(720u));
-    string.length = addressOf(allocate5);
-    Object_19* construct4{};
-    if (!allocate5) {
-        construct4 = nullptr;
-    }
-    else {
-        construct4 = exe::MultiSessionBrowserScreen_Construct(allocate5);
-    }
-    self->field_4C.address = addressOf(construct4);
-    callVirtual(construct4, 4);
+    self->field_4C.address = 0;
     auto* allocate6 = as<MultiMainMenuScreen>(allocate(92u));
     string.length = addressOf(allocate6);
     MultiErrorScreen* construct5{};
@@ -414,45 +394,8 @@ void MultiMenu_Init(MultiMenu* self) {
     }
     self->field_54.address = addressOf(construct6);
     callVirtual(construct6, 4);
-    exe::FrontEndManager_ApplyInterfaceRequest(self, 15, 0);
+    exe::FrontEndManager_ApplyInterfaceRequest(self, 16, 0);
     exe::FileBlock_Destroy(&fileBlock);
-}
-
-// 695C50
-void function_695C50(Object_20* self, Bad_alloc_std* bad_alloc_std) {
-    if (bad_alloc_std > pointer<Bad_alloc_std>(0x3FFFFFFF)) exe::function_695940();
-    const s32 value_4 = self->field_4;
-    const u32 value = value_4 != 0 ? u32(self->field_C - value_4 >> 2) : 0u;
-    if (value >= addressOf(bad_alloc_std)) return;
-    const s32 result = exe::function_693830(bad_alloc_std);
-    const s32 value_8 = self->field_8;
-    const s32 value_42 = self->field_4;
-    const s32 value2 = value_8 - value_42 >> 2;
-    if (value2 != 0) {
-        const s32 value3 = value2 * 4;
-        exe::memmove_s(result, value3, value_42, value3);
-    }
-    const s32 value_43 = self->field_4;
-    const s32 value4 = value_43 != 0 ? self->field_8 - value_43 >> 2 : 0;
-    if (value_43 != 0) exe::free(value_43);
-    self->field_4 = result;
-    self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
-    self->field_8 = result + value4 * 4;
-}
-
-// 695E40
-void Observer_PurgeLocked(Observer* self) {
-    auto* get = exe::ObserverLockOwner_Get(self);
-    auto* child_4 = get->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    exe::function_695C50(g_E198E4, 256);
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
 }
 
 // 6BC3E0
@@ -504,14 +447,13 @@ void airbase_set_slot_write(SessionMessage* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->position, 4);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_MultiMenu_LeaveToMainInterface), "auto_network", "MultiMenu_LeaveToMainInterface", GAME_MEMBER(MultiMenu_LeaveToMainInterface)},
     {EXE_ROW(fn::hud::BSP_MultiMenu_OpenPauseInterface), "auto_network", "MultiMenu_OpenPauseInterface", GAME_MEMBER(MultiMenu_OpenPauseInterface)},
     {EXE_ROW(fn::hud::BSP_MultiMenu_UpdateOnlineInterface), "auto_network", "MultiMenu_UpdateOnlineInterface", enter_6890B0},
     {EXE_ROW(fn::network::MultiMenu_Activate), "auto_network", "MultiMenu_Activate", GAME_MEMBER(MultiMenu_Activate)},
     {EXE_ROW(fn::network::MultiMenu_Init), "auto_network", "MultiMenu_Init", GAME_MEMBER(MultiMenu_Init)},
-    {EXE_ROW(fn::network::fn_695C50), "auto_network", "function_695C50", GAME_MEMBER(function_695C50)},
-    {EXE_ROW(fn::other::BSP_Observer_PurgeLocked_00695e40), "auto_network", "Observer_PurgeLocked", GAME_MEMBER(Observer_PurgeLocked)},
     {EXE_ROW(fn::network::SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructFor), "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead", GAME_MEMBER(SessionMessage_AIRBASE_DOLAUNCHSLOT_ConstructForRead)},
     {EXE_ROW(fn::network::SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType), "auto_network", "SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType", GAME_STDCALL(SessionMessage_AIRBASE_DOLAUNCHSLOT_IsType)},
     {EXE_ROW(fn::planes::slotIsSetMessage), "auto_network", "SessionMessage_AIRBASE_SETSLOT_Construct", GAME_MEMBER(SessionMessage_AIRBASE_SETSLOT_Construct)},
@@ -521,8 +463,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00688C70 = GAME_MEMBER(MultiMenu_LeaveToMainInterface); extern "C" void k3_00688C70(x32::Cpu& c) { k3a_00688C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00689030 = GAME_MEMBER(MultiMenu_OpenPauseInterface); extern "C" void k3_00689030(x32::Cpu& c) { k3a_00689030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006890B0 = enter_6890B0; extern "C" void k3_006890B0(x32::Cpu& c) { k3a_006890B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00695C50 = GAME_MEMBER(function_695C50); extern "C" void k3_00695C50(x32::Cpu& c) { k3a_00695C50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00695E40 = GAME_MEMBER(Observer_PurgeLocked); extern "C" void k3_00695E40(x32::Cpu& c) { k3a_00695E40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,0 +1,22 @@
+type	MouseTravel
+shell	Mouse	23C
+native	MouseTravel
+field	0	20C	-	-	ignore(device history has its own owner)
+field	20C	4	-	-	ignore(DirectInput interface)
+field	210	1	-	-	ignore(poll result shared with button queries)
+field	211	3	-	-	ignore(padding)
+field	214	C	-	-	ignore(motion buffer written by DirectInput)
+field	220	8	-	-	ignore(button buffer written by DirectInput)
+field	228	C	movedInAll	totals	copy
+field	234	1	-	-	ignore(cooperation flag shared with platform)
+field	235	1	-	-	ignore(system setting shared with queries)
+field	236	2	-	-	ignore(padding)
+field	238	4	-	-	ignore(double click interval shared with platform)
+row	A9A290	constructMouse	make
+row	A9A180	pollMouse	use
+row	A99F10	getX	use
+row	A99F20	getY	use
+row	A99F30	getZ	use
+row	A99F40	setX	use
+row	A99F50	setY	use
+row	A99F60	setZ	use

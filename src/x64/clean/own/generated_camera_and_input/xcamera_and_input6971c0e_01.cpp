@@ -1,6 +1,7 @@
 // xcamera_and_input6971c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/input/action_owner/state.h"
 #include "xcamera_and_input6971c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -179,18 +180,11 @@ s32 function_69D580(s32 arg1, s32 arg2, s32 arg3) {
     return arg3 + value * 20;
 }
 
-// 69DD80
-bool function_69DD80(Object_12* object, Object_12* object2, s32 arg3, s32 arg4) {
-    checked::checkIterator(arg3 != 0);
-    checked::checkIteratorPoint(pointer<u8>(arg3), u32(arg4) + ((addressOf(object2) - addressOf(object)) & 0xFFFFFFFCu));
-    if (object != object2) {
-        const s32 value = arg4 - s32(addressOf(object));
-        while (object->field_0 == at<s32>(object, value)) {
-            object = advance(object, 4);
-            if (object == object2) break;
-        }
-    }
-    return object == object2;
+bool equalCodes(u32 first, u32 last, u32 other, u32 second) {
+    checked::checkIterator(other != 0);
+    const u32 bytes = (last - first) & ~3u;
+    checked::checkIteratorPoint(pointer<u8>(other), second + bytes);
+    return ::input::InputCodeVector::equal(first, last, second, [](u32 at) { return *pointer<u32>(at); });
 }
 
 // 69E1F0
@@ -232,7 +226,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputSettings_SuppressAlternateBinding), "auto_camera_and_input", "InputSettings_SuppressAlternateBinding", GAME_MEMBER(InputSettings_SuppressAlternateBinding)},
     {EXE_ROW(fn::camera_and_input::function_69C8A0), "auto_camera_and_input", "function_69C8A0", GAME_CDECL(function_69C8A0)},
     {EXE_ROW(fn::camera_and_input::fn_69D580), "auto_camera_and_input", "function_69D580", GAME_CDECL(function_69D580)},
-    {EXE_ROW(fn::camera_and_input::fn_69DD80), "auto_camera_and_input", "function_69DD80", GAME_CDECL(function_69DD80)},
+    {EXE_ROW(fn::camera_and_input::fn_69DD80), "auto_camera_and_input", "function_69DD80", GAME_CDECL(equalCodes)},
     {EXE_ROW(fn::camera_and_input::fn_69E1F0), "auto_camera_and_input", "function_69E1F0", GAME_MEMBER(function_69E1F0)},
     {EXE_ROW(fn::camera_and_input::InputBinding_GetDisplayName), "auto_camera_and_input", "InputBinding_GetDisplayName", GAME_STDCALL(InputBinding_GetDisplayName)},
     {EXE_ROW(fn::camera_and_input::fn_69E750), "auto_camera_and_input", "function_69E750", GAME_MEMBER(function_69E750)},
@@ -240,7 +234,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00697220 = GAME_MEMBER(NativeInputModifierVector_Resize); extern "C" void k3_00697220(x32::Cpu& c) { k3a_00697220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00699B80 = GAME_MEMBER(InputConfiguration_SetDeviceFlags); extern "C" void k3_00699B80(x32::Cpu& c) { k3a_00699B80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069D580 = GAME_CDECL(function_69D580); extern "C" void k3_0069D580(x32::Cpu& c) { k3a_0069D580(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0069DD80 = GAME_CDECL(function_69DD80); extern "C" void k3_0069DD80(x32::Cpu& c) { k3a_0069DD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069DD80 = GAME_CDECL(equalCodes); extern "C" void k3_0069DD80(x32::Cpu& c) { k3a_0069DD80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069E1F0 = GAME_MEMBER(function_69E1F0); extern "C" void k3_0069E1F0(x32::Cpu& c) { k3a_0069E1F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069E750 = GAME_MEMBER(function_69E750); extern "C" void k3_0069E750(x32::Cpu& c) { k3a_0069E750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00699BF0 = GAME_MEMBER(InputSettings_SuppressAlternateBinding); extern "C" void k3_00699BF0(x32::Cpu& c) { k3a_00699BF0(c); }   // K3 direct target

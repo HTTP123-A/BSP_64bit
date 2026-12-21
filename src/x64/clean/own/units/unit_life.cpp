@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // unit_life.cpp - who may steer a unit, whose loss it is, and what the game does when a unit is destroyed.
 #include "../shared/owners.h"
 #include "units.h"
@@ -100,10 +101,10 @@ void showLimbo(const Unit* unit) {                                        // the
 void destroyed(Unit* unit) {
     unit->isFighting = 0;
     call(::game::exe::fn::units::tickableDestroyed, unit);
-    const bool isRunning = owners::game<Ref<Game>>().get()->world->isRunning;
+    const bool isRunning = ::world::stateOf(owners::game<Ref<Game>>().get()->world.get()).active;
     if (global<float>(::game::exe::var::gameTime) > 1.0f && unit->cause == Cause::Destroyed && isRunning) countLoss(unit);              // the first second places the units
     if (call<Unit*>(::game::exe::fn::hud::playerUnit, 0) != unit) return;
-    if (owners::game<Ref<Game>>().get()->world->isRunning) showLimbo(unit);
+    if (::world::stateOf(owners::game<Ref<Game>>().get()->world.get()).active) showLimbo(unit);
     if (!unit->is(Kind::Plane) || planesIn(static_cast<const SquadronPlane*>(unit)->squadron.get()) <= 1) call(::game::exe::fn::planes::setControlledUnit, 0);                      // else he goes on with the next plane
 }
 

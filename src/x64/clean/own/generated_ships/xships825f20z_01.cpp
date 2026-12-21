@@ -1,3 +1,6 @@
+#include "own/ships/role_state.h"   // the sell time lives in the owner of the role owner layer
+#include "own/ships/lever_rates.h"
+#include "own/ships/estimate.h"
 // xships825f20z_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships825f20z_calls.h"
@@ -256,24 +259,8 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
         if (4e+01f > at<float>(self, 1308)) exe::ShipSystems_SinkSprayEffect(self->unitController_D08);
     }
     if (at<u8>(self, -687) != 0) {
-        s32 readCursor = unitOrderRing->readCursor;
-        const float x_CB4 = self->field_CB4;
-        while (readCursor != unitOrderRing->writeCursor) {
-            const s32 value4 = readCursor + 1;
-            at<float>(unitOrderRing, readCursor * 32) = x_CB4;
-            readCursor = value4 < 10 ? value4 : 0;
-        }
-        at<float>(unitOrderRing, readCursor * 32) = x_CB4;
-        unitOrderRing->currentParamA = x_CB4;
-        s32 readCursor2 = unitOrderRing->readCursor;
-        const float x_CCC = self->field_CCC;
-        while (readCursor2 != unitOrderRing->writeCursor) {
-            const s32 value5 = readCursor2 + 1;
-            at<float>(unitOrderRing, readCursor2 * 32 + 4) = x_CCC;
-            readCursor2 = value5 < 10 ? value5 : 0;
-        }
-        at<float>(unitOrderRing, readCursor2 * 32 + 4) = x_CCC;
-        unitOrderRing->currentParamB = x_CCC;
+        const auto& estimate = ::ships::estimateOf(shipUnit);
+        ::ships::followEstimate(unitOrderRing, estimate.throttle.value, estimate.rudder.value);
     }
     const bool yes = shipUnit->field_9E5 == 0 && shipUnit->field_9D8 != 0.0f;
     Object_12* object2 = pointer<Object_12>(at<s32>(self, 552));
@@ -355,7 +342,7 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
         value6 = 0;
     }
     else {
-        currentParamA = self->field_528.currentParamA;
+        currentParamA = ::ships::controlsOf(shipUnit).throttle;
         value6 = 1;
     }
     if (at<s32>(self, -588) == 8) {
@@ -382,7 +369,7 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
         x26 = shipUnit->field_9C0 * productForUnit * currentParamA * x19;
         callVirtual(self->unitController_D08.get(), 0 /* OnCollisionContact */, {dt});
         if (callVirtual<bool>(shipUnit, 23, {14})) {
-            const s32 value_678 = self->field_678;
+            const s32 value_678 = ::ships::controlsOf(shipUnit).isEmergency;
             Object_12* object3 = pointer<Object_12>(at<s32>(self, 552));
             shipUnit->field_118C = u8(value_678);
             float x_808{};
@@ -403,7 +390,7 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
     } while (false);
     if (u8(value6) != 0) {
         exe::UnitController_ApproachAxialSpeed(self->unitController_D08, x26, dt);
-        if (self->field_6D4 == 0) exe::UnitController_ApplySteering(self->unitController_D08, self->field_528.currentParamB, dt);
+        if (self->field_6D4 == 0) exe::UnitController_ApplySteering(self->unitController_D08, ::ships::controlsOf(shipUnit).rudder, dt);
     }
     exe::UnitController_UpdateStub(dt);
     s32 result3 = callVirtual<s32>(shipUnit, 123, {dt});
@@ -449,7 +436,7 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
     }
     self->field_D40 = float(std::atan2(double(matrix6->forward), double(matrix5->field_28)));
     exe::UnitController_ApplyNetworkCorrection(self->unitController_D08, 0);
-    const float yawRateFromRudder = exe::UnitInstance_ComputeYawRateFromRudder(shipUnit, shipUnit->field_984);
+    const float yawRateFromRudder = exe::UnitInstance_ComputeYawRateFromRudder(shipUnit, ::ships::controlsOf(shipUnit).rudder);
     if (shipUnit->field_C8 == 0) {
         auto* entityPose_3C19 = shipUnit->entityPose_3C.get();
         if (entityPose_3C19) exe::EntityPose_RefreshWorld(entityPose_3C19, 0);
@@ -472,10 +459,10 @@ void UnitInstance_UpdateShipMotion(Battleship* self, float dt) {
         if (0.0f > x28) {
             auto* singleton4 = exe::GameSettings_GetSingleton(shipUnit);
             self->field_E48 = singleton4->field_430 + self->field_E48;
-            exe::UnitGroup_SwapSlotsByDistance(at<s32>(self, -140));
+            exe::UnitGroup_SwapSlotsByDistance(s32(::units::roleOf(shipUnit).group));   // the unit group (+284 = self - 0x8C) lives in units::RoleState (U4f; a read of the shell gave 0, A1 flight USN03)
         }
     }
-    if (shipUnit->field_308 != 0.0f) exe::UnitInstance_ExpireAtScheduledTime(shipUnit);
+    if (::units::roleOf(shipUnit).sellTime != 0.0f) exe::UnitInstance_ExpireAtScheduledTime(shipUnit);
 }
 
 x32::Rep rows[] = {

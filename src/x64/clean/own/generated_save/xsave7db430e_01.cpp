@@ -1,3 +1,4 @@
+#include "own/planes/engine_power.h"
 // xsave7db430e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave7db430e_calls.h"
@@ -6,64 +7,6 @@
 
 namespace game::xsave7db430e {
 namespace {
-// 7DB430
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
-void enter_7DB430(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    push(c, esi);
-    push(c, edi);
-    edi = memory<u32>(esp + 0xC);
-    esi = ecx;
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 5;
-    ecx = esi + 0x18;
-    memory<u32>(eax + 4) = ecx;
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::rdata::rdata_D06864;
-    edx = memory<u32>(edi);
-    eax = memory<u32>(edx + 0x10);
-    ecx = edi;
-    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x34);
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 5;
-    ecx = esi + 0x24;
-    memory<u32>(eax + 4) = ecx;
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::Om;
-    edx = memory<u32>(edi);
-    eax = memory<u32>(edx + 0x10);
-    ecx = edi;
-    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x60);
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 3;
-    ecx = esi + 4;
-    memory<u32>(eax + 4) = ecx;
-    esp -= 8;
-    eax = esp;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::Turbo;  // "Turbo"
-    edx = memory<u32>(edi);
-    eax = memory<u32>(edx + 0x10);
-    ecx = edi;
-    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x8C);
-    ecx = esi;
-    enter(c, esp, game::exe::fn::planes::refreshLocal, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x93);  // PlaneFlightController_RefreshBodyFrame
-    ecx = esi;
-    enter(c, esp, game::exe::fn::planes::toWorldVelocity, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x9A);  // PlaneFlightController_BodyToWorldVelocity
-    edi = pop(c);
-    esi = pop(c);
-    c.esp = esp + 8; return;
-}
-
 // 7DE880
 void ActuatorChannel_LoadFromArchive(ActuatorChannel* self, s32 arg1, s32 arg2, Object_4* object) {
     ArchiveReaderRef& archiveReaderRef = argumentObject<ArchiveReaderRef>(1);
@@ -175,7 +118,9 @@ void PlaneStateBlock_LoadFromArchive(PlaneStateBlock* self, s32 arg1, s32 arg2, 
     callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_running, 3, &self->field_14});
     Object_9 local{};
     exe::ArchiveReaderRef_Open(&archiveReaderRef, &local, 0, kText_flying);
+    game::planes::publishEngineDelay(self);
     exe::PlaneTimedFlag_LoadFromArchive(&self->field_24, local.field_0, local.field_4, local.field_8);
+    game::planes::acceptEngineDelay(self);
     callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_RPM, 2, &self->field_30});
     callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_startStopTimer, 2, &self->field_40});
     exe::ArchiveReaderRef_Open(&archiveReaderRef, &local, 0, kText_runningSound);
@@ -192,7 +137,6 @@ void PlaneStateBlock_LoadFromArchive(PlaneStateBlock* self, s32 arg1, s32 arg2, 
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::render::BSP_PlaneFlightController_LoadFromArchive), "auto_save", "PlaneFlightController_LoadFromArchive", enter_7DB430},
     {EXE_ROW(fn::models::BSP_ActuatorChannel_LoadFromArchive), "auto_save", "ActuatorChannel_LoadFromArchive", GAME_MEMBER(ActuatorChannel_LoadFromArchive)},
     {EXE_ROW(fn::models::BSP_ActuatorChannel_SaveToArchive), "auto_save", "ActuatorChannel_SaveToArchive", GAME_MEMBER(ActuatorChannel_SaveToArchive)},
     {EXE_ROW(fn::models::BSP_ActuatorBlock_LoadFromArchive), "auto_save", "ActuatorBlock_LoadFromArchive", GAME_MEMBER(ActuatorBlock_LoadFromArchive)},

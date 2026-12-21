@@ -1,12 +1,18 @@
 // lua64.cpp - the game's Lua 5.1.1 as one block of x64 code. Design: lua64_design.txt. Source: own\lua64 (made by make_p4.py from the proved 64-bit port).
 // The state stays in guest memory, byte for byte as the exe keeps it, so the parts that still run translated (io, os, debug, opening of the libraries, files)
 // work on the same objects. Switch in clean\replace.ini: lua64 (all rows or none).
+#include "../../d3d9/frame_audit.h"
 #include "x64/reg_common.inc"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shared/va_places.h"
 extern "C" {
 #include "crt/crt2008_math.h"
 }
+#ifdef _WIN32
+#include <windows.h>
+#include <bcrypt.h>
+#pragma comment(lib, "bcrypt.lib")
+#endif
 #include <ctype.h>
 #include <errno.h>
 #include <float.h>
@@ -140,6 +146,7 @@ static void lua64_throw(lua_State* L, int code) {
     throw LuaError{j};
 }
 static int luaD_rawrunprotected(lua_State* L, Pfunc f, void* ud) {
+    frameaudit::Timer timer(frameaudit::Lua);
     Cpu& c = *x32::cur(); const u32 sp = c.esp; c.esp = (sp - (u32)sizeof(lua_longjmp) - 16) & ~15u; lua_longjmp* const j = x32::gp<lua_longjmp>(c.esp);
     j->previous = L->errorJmp; j->status = 0; j->fs = m32(x32::g_fs); j->esp = sp; j->ebp = c.ebp; j->ebx = c.ebx; j->esi = c.esi; j->edi = c.edi; j->top = c.top; j->df = c.df; j->cw = c.cw; L->errorJmp = j; const int pc = vm64_pc;
     try { f(L, ud); } catch (const LuaError& e) {

@@ -1,4 +1,5 @@
 // by hand: read line by line against the exe, the judge cannot show it (15.12.2026)
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "h77fe80_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -49,15 +50,15 @@ u8 Session_DispatchEntityKindMessage(Session* self, Object_2* object, s32* to) {
         return 1;
     }
     case 37: {
-        auto* unitGroup_284 = self->unitGroup_284.get();
+        auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(self).group);
         if (unitGroup_284) {
             exe::UnitGroup_ApplyFormationShape(unitGroup_284, object->field_20.field_0);
-            const s32 memberCount = self->unitGroup_284->memberCount;
+            const s32 memberCount = pointer<UnitGroup>(::units::roleOf(self).group)->memberCount;
             if (memberCount > 0) {
                 s32 value2 = 0;
                 s32 value3 = 0;
                 for (;;) {
-                    auto* memberRecordAt = exe::UnitGroup_MemberRecordAt(self->unitGroup_284, value2);
+                    auto* memberRecordAt = exe::UnitGroup_MemberRecordAt(pointer<UnitGroup>(::units::roleOf(self).group), value2);
                     ++value2;
                     memberRecordAt->field_10 = at<float>(object->field_28, value3);
                     const s32 value4 = value3 + 16;

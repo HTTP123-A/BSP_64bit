@@ -38,40 +38,6 @@ template <class R, class E> inline u32 weighted_pick_480a90(E& e, u32 seed, u32 
     return mgf::weighted_index_pick<R>(seed, count, [&](u32 i) { return mgf::float_of(e.r32(begin + 4 * i)); });
 }
 
-// 006058A0 Owner168_ComputeWeightedScore (ecx = self; ret 0) -> ST0.
-// ENV remains: the 5 virtual calls (child +5C / +210 / +220, owner +38 / +34), 00414DB0 RefreshWorld when pose +C8 is 0.
-template <class R, class E> inline float weighted_score_6058a0(E& e, u32 self) {
-    auto vt = [&](u32 obj, u32 off) { return e.r32(e.r32(obj) + off); };
-    mgf::WeightedScoreIn in{};
-    u32 c = e.r32(e.r32(self + 0x168) + 0x48);
-    for (; c; c = e.r32(c + 0x44))
-        if ((ci(e, vt(c, 0x5C), c, {0x25u}) & 0xFF) && (ci(e, vt(c, 0x210), c, {0x2Bu, 0u}) & 0xFF)) break;
-    if (c) {
-        const u32 res = ci(e, vt(c, 0x220), c, {0u});
-        const u32 pose = e.r32(self + 0x168);
-        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, ::game::exe::fn::entity::refreshWorld, pose, {});
-        in.has_child = true;
-        in.num = mgf::float_of(e.r32(pose + 0x100));
-        in.den = mgf::float_of(e.r32(res + 0xE0));
-    }
-    in.b54 = mgf::float_of(e.r32(e.r32(self + 0x168) + 0xB54));
-    {
-        const u32 o = e.r32(self + 0x168);
-        in.speed = cd(e, vt(o, 0x38), o, {});
-    }
-    if (in.speed > 1.0) {
-        const u32 mk = e.local_mark();
-        const u32 tmp = e.local(12);
-        const u32 o = e.r32(self + 0x168);
-        in.velocity = ld_raw<mgf::Vec3f>(e, ci(e, vt(o, 0x34), o, {tmp}));
-        const u32 pose = e.r32(self + 0x168);
-        if (!(e.r32(pose + 0xC8) & 0xFF)) cv(e, ::game::exe::fn::entity::refreshWorld, pose, {});
-        in.row = ld_raw<mgf::Vec3f>(e, pose + 0xDC);
-        e.local_release(mk);
-    }
-    return mgf::weighted_score<R>(in);
-}
-
 // 0092D000 BSP_GroundRayMarch (ecx = self, [4] = step, [8] = start, [C] = out; ret 0Ch) -> eax = the last al of the query.
 // ENV remains: 00903860 World_GroundHeightAt (ecx = [[self+1C]+30], point = out, &h; ret 8) per step; out is stored
 // before each query (the exe's out holds the same bits there). step must not alias out (the exe re-reads it).

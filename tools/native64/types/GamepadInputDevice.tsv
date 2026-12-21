@@ -1,0 +1,12 @@
+type	GamepadInputDevice
+shell	PadMotorShell	220
+native	GamepadInputDevice
+field	0	20C	-	-	ignore(shared device base with separate history owner)
+field	20C	4	-	-	ignore(request allocator)
+field	210	4	-	-	ignore(request tree head)
+field	214	4	-	-	ignore(request count)
+field	218	8	motors	motors	copy
+row	A949A0	refreshMotor	use
+row	A954C0	tickShakes	use
+row	A95780	addShake	use
+row	A95890	clearRequests	use

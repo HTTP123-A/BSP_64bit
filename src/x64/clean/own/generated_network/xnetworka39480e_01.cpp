@@ -271,18 +271,7 @@ s32 NetworkClient_Connect(NetworkClient* self) {
     object->field_10 = 0;
     object->field_14 = 0;
     object->field_18 = 0;
-    auto* xenonSystemManager = g_F8ABE8.get();
-    s32 value{};
-    s32 value2{};
-    if (g_F8A2FC->field_4D == 0) {
-        value2 = 1;
-        value = 1070;
-    }
-    else {
-        value2 = 0;
-        value = 1086;
-    }
-    exe::function_4254B0_1(exe::function_A4D3F2(exe::XenonSystemManager_GetActiveUserSlot(xenonSystemManager), 32778, value2), kText_cNetworkClient_Connect_XSessionCreate);
+    const s32 value = g_F8A2FC->field_4D == 0 ? 1070 : 1086;
     if (exe::XSessionCreate(value, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 8, 8, &self->field_8E0, &self->field_8A4, object, &self->field_904) != 997) {
         return -0x7FFF0001;
     }

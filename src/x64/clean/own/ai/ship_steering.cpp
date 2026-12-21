@@ -1,16 +1,108 @@
 // ship_steering.cpp - goal, heading, rudder and throttle of a ship that the computer steers.
+#include "own/scene/map_edge.h"
+#include "own/ai/driver_state.h"
 #include "../shared/owners.h"
+#include "own/weapons/director/state/settings.h"
 #include "group.h"
+#include "../shared/geometry.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_navigation.h"
 
+#include "navigation_finders.h"
+#include "own/native64/marshal_warning_clock.h"
+#include "own/native64/marshal_crowding.h"
+#include "own/native64/marshal_throttle_costs.h"
+#include "own/native64/marshal_steering_backup.h"
+#include "own/native64/marshal_steering.h"
+#include "own/native64/marshal_station.h"
+
+namespace game::ai {
+namespace {
+struct WarningClockShell { u8 brain[offsetof(ShipBrain, warningInterval)]; float interval, left; };
+struct CrowdingShell { u8 navigation[offsetof(ShipBrain, crowding) - offsetof(ShipBrain, navigation)]; float level, rises, falls; };
+struct ThrottleCostsShell { std::array<u8, kPrices> price; u8 isEmpty; };
+struct SteeringBackupShell {
+    u8 navigation[offsetof(Navigation, shellSavedSteering)];
+    Steering order;
+    u8 between[offsetof(Navigation, shellSavedStation) - offsetof(Navigation, shellSavedSteering) - sizeof(Steering)];
+    Station station;
+};
+struct SteeringBackup { Steering order; Station station; };
+
+// The shells start at the base that the machine code uses, so that field scans see the real displacements.
+struct SteeringShell { u8 navigation[offsetof(Navigation, shellSteering)]; Steering order; };
+struct StationShell { u8 navigation[offsetof(Navigation, shellStation)]; Station station; };
+using native64::Embedded;
+using Warnings = Embedded<WarningClockShell, WarningClock, native64::WarningClockMarshal, 0>;
+using Traffic = Embedded<CrowdingShell, Crowding, native64::CrowdingMarshal, 0>;
+using Costs = Embedded<ThrottleCostsShell, ThrottleCosts, native64::ThrottleCostsMarshal, offsetof(Navigation, prices)>;
+using Backup = Embedded<SteeringBackupShell, SteeringBackup, native64::SteeringBackupMarshal, 0>;
+using Live = Embedded<SteeringShell, Steering, native64::SteeringMarshal, 0>;
+using Place = Embedded<StationShell, Station, native64::StationMarshal, 0>;
+const bool driverTwins = installRows<WarningClockShell, WarningClock, native64::WarningClockMarshal, Warnings>("brain")
+    && installRows<CrowdingShell, Crowding, native64::CrowdingMarshal, Traffic>("navigation")
+    && installRows<ThrottleCostsShell, ThrottleCosts, native64::ThrottleCostsMarshal, Costs>("navigation")
+    && installRows<SteeringBackupShell, SteeringBackup, native64::SteeringBackupMarshal, Backup>("navigation")
+    && installRows<SteeringShell, Steering, native64::SteeringMarshal, Live>("navigation")
+    && installRows<StationShell, Station, native64::StationMarshal, Place>("navigation");
+SteeringBackup& backupOf(const Navigation* nav) { return Backup::read(Backup::key(nav)); }
+u32 backupKey(void* steering) { return native64::shellAddress(steering) - offsetof(Navigation, shellSteering); }
+void seed(Steering& order) {                                                 // the constructor leaves both goals and the planned length untouched
+    order.mode = order.throttleMode = order.requestedGear = 0;
+    order.throttle = order.rudder = order.heading = 0;
+    order.stopsThere = 1;
+}
+void seed(Station& station) {                                                // and the direction of the formation
+    station.heading = station.speed = station.throttle = station.behind = 0.0f;
+    station.goesAhead = 1;
+    station.isKept = station.isFar = 0;
+}
+template <class Record> auto& fresh(void* steering) {                        // no owner of an object that lay here before
+    Record::owners().drop(backupKey(steering));
+    return Record::read(backupKey(steering));
+}
+}
+Steering& steeringOf(const void* nav) { return Live::read(Live::key(nav)); }
+Steering& ordersOf(const ShipBrain* brain) { return steeringOf(&brain->navigation); }
+Station& stationOf(const void* nav) { return Place::read(Place::key(nav)); }
+void startSteering(void* steering) { seed(fresh<Live>(steering)); }
+void startStation(void* steering) { seed(fresh<Place>(steering)); }
+WarningClock& startWarnings(void* brain, float interval) {
+    auto& clock = *Warnings::owners().make(Warnings::key(brain));
+    clock.interval = interval;
+    return clock;
+}
+WarningClock& warningsOf(const void* brain) { return Warnings::read(Warnings::key(brain)); }
+void endWarnings(void* brain) { Warnings::owners().drop(Warnings::key(brain)); }
+void startCrowding(void* nav) { Traffic::owners().make(Traffic::key(nav)); }
+Crowding& crowdingOf(const void* nav) { return Traffic::read(Traffic::key(nav)); }
+ThrottleCosts& costsOf(const void* shell) { return Costs::read(native64::shellAddress(shell)); }
+void startCosts(void* shell) { Costs::owners().make(native64::shellAddress(shell))->isEmpty = 1; }
+void clearCosts(void* shell) {
+    auto& costs = costsOf(shell);
+    if (!costs.isEmpty) {
+        costs.isEmpty = 1;
+        costs.price.fill(0);
+    }
+}
+void seedBackup(void* steering) { seed(fresh<Backup>(steering).order); }
+void seedBackupStation(void* steering) { seed(Backup::read(backupKey(steering)).station); }
+void endNavigation(void* nav) {
+    Live::owners().drop(Live::key(nav));
+    Place::owners().drop(Place::key(nav));
+    Backup::owners().drop(Backup::key(nav));
+    Costs::owners().drop(Costs::key(nav));
+    Traffic::owners().drop(Traffic::key(nav));
+}
+}
 namespace game::ai {
 namespace {
 s32 priceIndex(float throttle, float rounding) { return static_cast<s32>(throttle * kPerUnit + kMiddle + rounding); }
 
-void addPrice(ThrottlePrices* prices, float from, float to, u8 price) {
+void addPrice(ThrottlePrices* shell, float from, float to, u8 price) {
     const s32 first = std::clamp(priceIndex(from, 0.0f), 0, kPrices - 1), last = std::clamp(priceIndex(to, 0.0f), 0, kPrices - 1);
     if (first > last) return;
+    auto* prices = &costsOf(shell);
     prices->isEmpty = 0;
     for (s32 i = first; i <= last; ++i) prices->price[i] = static_cast<u8>(prices->price[i] + price);
 }
@@ -18,7 +110,7 @@ struct PriceList { u32 unknown00; ThrottlePrices prices; };                  // 
 void addUnitPrice(PriceList* list, float from, float to) { addPrice(&list->prices, from, to, 1); }
 
 struct Search { s32 at; u8 price; s32 wall; };                               // the cheapest place in one direction; wall: the nearest one in between that is dearer than the start
-Search searchFrom(const ThrottlePrices& prices, s32 start, s32 end, s32 step) {
+Search searchFrom(const ThrottleCosts& prices, s32 start, s32 end, s32 step) {
     const u8 begin = prices.price[start];
     Search found{start, begin, end};
     for (s32 i = start; i != end && found.price > 0;) {
@@ -29,7 +121,7 @@ Search searchFrom(const ThrottlePrices& prices, s32 start, s32 end, s32 step) {
     }
     return found;
 }
-s32 cheapest(const ThrottlePrices& prices, s32 start, s32 lowest, s32 highest) {
+s32 cheapest(const ThrottleCosts& prices, s32 start, s32 lowest, s32 highest) {
     const Search down = searchFrom(prices, start, lowest, -1), up = searchFrom(prices, start, highest, 1);
     if (down.price != up.price) return down.price < up.price ? down.at : up.at;
     if (down.price < prices.price[start]) return start - down.at < up.at - start ? down.at : up.at;
@@ -39,7 +131,8 @@ s32 cheapest(const ThrottlePrices& prices, s32 start, s32 lowest, s32 highest) {
     return takesDown ? down.wall : up.wall;
 }
 }  // namespace
-void chooseThrottle(const ThrottlePrices* prices, float* throttle, float lowest, float highest) {
+void chooseThrottle(const ThrottlePrices* shell, float* throttle, float lowest, float highest) {
+    const auto* prices = &costsOf(shell);
     if (!prices->isEmpty) {
         if (lowest >= highest) {
             *throttle = (lowest + highest) * 0.5f;
@@ -68,19 +161,20 @@ float rudderFor(const Navigation* navigation, float headingError) {          // 
 namespace {
 // ---- goal
 void clearWay(Navigation* navigation) {
-    for (PathPlan& plan : navigation->plans) {
+    for (int i = 0; i < 2; ++i) {
+        PathPlan& plan = planOfTwo(navigation, i);
         clearPlan(&plan);
         plan.slack = 0;
     }
-    navigation->unknown2FC = navigation->isAtGoal = navigation->isAtNode = 0;
+    navigation->isReplanning = navigation->isAtGoal = navigation->isAtNode = 0;
 }
 }  // namespace
 void setGoal(Navigation* navigation, const Point* goal, bool keepsPlan, u8 stopsThere) {
     constexpr float kNewGoal = 50.0f, kNewPlan = 80.0f;                      // metres
-    Steering& steering = navigation->steering;
+    Steering& steering = steeringOf(navigation);
     bool needsPlan = false;
     steering.throttleMode = 1;
-    steering.unknown08 = 0;
+    steering.requestedGear = 0;
     if (steering.mode == kGoToPoint || steering.mode == kGoToPointDirectly) {
         if (squareOf(*goal, steering.goal) > kNewGoal * kNewGoal) {
             navigation->unknown314 = 0.0f;
@@ -96,19 +190,19 @@ void setGoal(Navigation* navigation, const Point* goal, bool keepsPlan, u8 stops
     steering.mode = kGoToPoint;
     if (!needsPlan || keepsPlan) return;
     steering.plannedGoal = *goal;
-    steering.plannedLength = lengthOf(*goal - navigation->place);
+    steering.plannedLength = exactLength(*goal - navigation->place);
 }
 bool isStillAtGoal(Navigation* navigation, const Point* goal) {              // it was there, and the goal has not moved
     constexpr float kMoved = 50.0f;
-    if (navigation->isAtGoal && squareOf(*goal, navigation->steering.goal) < kMoved * kMoved) return true;
+    if (navigation->isAtGoal && squareOf(*goal, steeringOf(navigation).goal) < kMoved * kMoved) return true;
     navigation->isAtGoal = 0;
     return false;
 }
 namespace {
 bool isStillAtNode(Navigation* navigation, const Point* place) {
     constexpr float kMoved = 80.0f;
-    const PathPlan* plan = navigation->plan.get();
-    if (navigation->isAtNode && plan && squareOf(*place, plan->lastNode) < kMoved * kMoved) return true;
+    const PathPlan* plan = planOf(navigation);
+    if (navigation->isAtNode && plan && squareOf(*place, plan->goal) < kMoved * kMoved) return true;
     navigation->isAtNode = 0;
     return false;
 }
@@ -138,7 +232,7 @@ Vec3* commandGoal(const CommandGoal* goal, Vec3* out) {                       //
 }
 }  // namespace
 void keepInWorld(Point* place, float margin) {
-    const WorldBox& world = owners::game<Ref<Game>>().get()->box;
+    const ::map::Edge& world = ::map::edgeOf(owners::game<Ref<Game>>().get());
     const auto limited = [](float value, float least, float most) { return least > value ? least : std::min(value, most); };
     place->x = limited(place->x, world.west + margin, world.east - margin);
     place->y = limited(place->y, world.south + margin, world.north - margin);
@@ -147,46 +241,51 @@ namespace {
 
 // ---- orders to the helm
 }  // namespace
-void setThrottle(ShipTask* task, float throttle) {
-    Steering& steering = task->brain->navigation.steering;
-    steering.throttleMode = steering.unknown08 = 0;
-    steering.throttle = std::clamp(throttle, -1.0f, 1.0f);
-}
-void holdHeadingAndStop(ShipTask* task) {
-    ShipBrain* brain = task->brain.get();
-    Navigation* navigation = &brain->navigation;
-    Steering& steering = navigation->steering;
-    const float heading = callVirtualFloat(brain->ship.get(), 20);
-    if (steering.mode != kHoldHeading) {
+// another way of steering begins: the way to the goal is dropped, the reverse gear may change at once
+Steering& steerBy(Navigation* navigation, s32 mode) {
+    Steering& steering = steeringOf(navigation);
+    if (steering.mode != mode) {
         navigation->reversePause = navigation->unknown360 = 0.0f;
-        steering.mode = kHoldHeading;
+        steering.mode = mode;
     }
     clearWay(navigation);
-    steering.heading = angleBetween(heading, 0.0f);
-    steering.throttleMode = steering.unknown08 = 0;
-    steering.throttle = 0.0f;
+    return steering;
 }
-void setStation(Navigation* navigation, const Station* station) {
-    std::copy(station->values, station->values + 6, navigation->station.values);
-    std::copy(station->flags, station->flags + 3, navigation->station.flags);
+void setThrottle(ShipTask* task, float throttle) {
+    Steering& steering = ordersOf(task->brain.get());
+    steering.throttleMode = steering.requestedGear = 0;
+    steering.throttle = std::clamp(throttle, -1.0f, 1.0f);
 }
+void turnRudder(ShipBrain* brain, float rudder) { steerBy(&brain->navigation, 0).rudder = std::clamp(rudder, -1.0f, 1.0f); }
+void setRudder(ShipTask* task, float rudder) { turnRudder(task->brain.get(), rudder); }
+void holdHeadingNow(ShipBrain* brain, float heading) {
+    Steering& steering = steerBy(&brain->navigation, kHoldHeading);
+    steering.heading = wrapAngle(heading);                                 // 9DFF77: 605070, the remainder; not turn by turn
+    steering.requestedGear = 0;
+}
+void holdHeading(ShipTask* task, float heading) { holdHeadingNow(task->brain.get(), heading); }
+void holdHeadingAndStop(ShipTask* task) {
+    ShipBrain* brain = task->brain.get();
+    holdHeadingNow(brain, headingOf(brain->ship.get()));
+    setThrottle(task, 0.0f);
+}
+void setStation(Navigation* navigation, const Station* station) { std::memcpy(&stationOf(navigation), station, offsetof(Station, unknown1B)); }
 namespace {
+// The flags are bytes: the padding after them stays alone.
+void copyOrders(Steering& to, const Steering& from) {
+    std::memcpy(&to, &from, offsetof(Steering, unknown21));
+    to.plannedGoal = from.plannedGoal;
+    to.plannedLength = from.plannedLength;
+}
 void saveSteering(Navigation* navigation) {
-    std::memcpy(&navigation->savedStation, &navigation->station, offsetof(Station, unknown1B));
-    Steering& saved = navigation->savedSteering;
-    const Steering& current = navigation->steering;
-    std::memcpy(&saved, &current, offsetof(Steering, unknown21));
-    saved.plannedGoal = current.plannedGoal;
-    saved.plannedLength = current.plannedLength;
+    SteeringBackup& saved = backupOf(navigation);
+    std::memcpy(&saved.station, &stationOf(navigation), offsetof(Station, unknown1B));
+    copyOrders(saved.order, steeringOf(navigation));
 }
 void restoreSteering(Navigation* navigation) {
-    // The saved flags are bytes. Leave the padding after them alone.
-    std::memcpy(&navigation->station, &navigation->savedStation, offsetof(Station, unknown1B));
-    Steering& current = navigation->steering;
-    const Steering& saved = navigation->savedSteering;
-    std::memcpy(&current, &saved, offsetof(Steering, unknown21));
-    current.plannedGoal = saved.plannedGoal;
-    current.plannedLength = saved.plannedLength;
+    const SteeringBackup& saved = backupOf(navigation);
+    std::memcpy(&stationOf(navigation), &saved.station, offsetof(Station, unknown1B));
+    copyOrders(steeringOf(navigation), saved.order);
 }
 // the outer ship of a turning formation must go faster, the inner one slower: the part of its speed that is right for the leader
 }  // namespace
@@ -198,69 +297,28 @@ float turnSpeedShare(float turnRate, float speed, float aside) {
 namespace {
 
 // ---- torpedoes
+}  // namespace
 bool mayAvoidTorpedoes(const Navigation* navigation) {
     constexpr float kDeep = -15.0f;                                          // a submarine down there lets them pass
     const Ship* ship = navigation->ship.get();
     if (!ship || isKind(ship, static_cast<UnitKind>(kTorpedoBoat)) || positionOf(ship).y < kDeep || !navigation->avoidsTorpedoes) return false;
-    struct Director { u8 unknown000[0x240]; u8 avoidsTorpedoes; };           // ? the player's setting
-    const auto* director = call<const Director*>(::game::exe::fn::unitInstance::weaponDirectorDirect, ship);
-    return director && director->avoidsTorpedoes;
+    const auto* director = call<const void*>(::game::exe::fn::unitInstance::weaponDirectorDirect, ship);
+    return director && ::weapons::director::shipSettingsOf(director).avoidsTorpedoes;   // the player's setting
 }
+namespace {
 void tickWarnings(ShipBrain* brain, float seconds) {
     constexpr s32 kCollision = 0x3F1, kTorpedo = 0x3F2;
-    if (!(seconds >= brain->warningLeft)) {                                // 9DA8E8 jb: also when one of them is no number
-        brain->warningLeft -= seconds;
+    auto& warnings = warningsOf(brain);
+    if (!(seconds >= warnings.left)) {                                // 9DA8E8 jb: also when one of them is no number
+        warnings.left -= seconds;
         return;
     }
-    brain->warningLeft += brain->warningInterval - seconds;
+    warnings.left += warnings.interval - seconds;
     const u8* flags = reinterpret_cast<const u8*>(brain);
     if (flags[kTorpedo]) playWarning(::game::exe::fn::shipAi::torpedoWarning, brain->ship.get());
     if (flags[kCollision]) playWarning(::game::exe::fn::shipAi::collisionWarning, brain->ship.get());
 }
 
-// ---- the forbidden zones near the ship. The list is made for a larger box, so that it lasts for some time
-struct ZoneSearch { u8 isOn, unknown01[3]; Box box; s32 depth; u8 zones[0xC]; };
-struct ZoneQuery { Point centre, half; s32 depth; };
-AT(ZoneSearch, depth, 0x14); AT(ZoneSearch, zones, 0x18);
-bool isInside(const Box& box, const Point& point) { return point.x >= box.least.x && point.x < box.most.x && point.y >= box.least.y && point.y < box.most.y; }
-void refreshZones(ZoneSearch* search, const ZoneQuery* query) {
-    constexpr float kLarger = 1.2f, kLeastHalf = 500.0f;
-    if (!search->isOn) return;
-    Box& box = search->box;
-    if (search->depth == query->depth && isInside(box, query->centre + query->half) && isInside(box, query->centre - query->half)) return;
-    const Point old = (box.most - box.least) * 0.5f;                         // it never gets smaller
-    const Point half{std::max({query->half.x * kLarger, old.x, kLeastHalf}), std::max({query->half.y * kLarger, old.y, kLeastHalf})};
-    box = {query->centre - half, query->centre + half};
-    search->depth = query->depth;
-    callVia<u32>(k3_00419FA0, ::game::exe::fn::avoidZoneSegmentList::setLayerAndClear, search->zones, {query->depth});
-    callVia<u32>(k3_004224C0, ::game::exe::fn::avoidZoneSegmentList::refillFromManager, search->zones, {&box});
-}
-bool crossesZone(const ZoneSearch* search, const void* arc, float from, float to, u32 unknown) { return search->isOn && call(::game::exe::fn::shipAi::refreshZones, search->zones, {arc, from, to, unknown}) != 0; }
-
-x32::Rep rows[] = {
-    {0x9D56F0, "ai_ships", "addPrice", GAME_MEMBER(addPrice)},
-    {0x9D57E0, "ai_ships", "crossesZone", GAME_MEMBER(crossesZone)},
-    {0x9D67F0, "ai_ships", "addUnitPrice", GAME_MEMBER(addUnitPrice)},
-    {0x9D6B40, "ai_ships", "chooseThrottle", GAME_MEMBER(chooseThrottle)},
-    {0x9D7050, "ai_ships", "refreshZones", GAME_MEMBER(refreshZones)},
-    {0x9DA0D0, "ai_ships", "restoreSteering", GAME_MEMBER(restoreSteering)},
-    {0x9DA1D0, "ai_ships", "mayAvoidTorpedoes", GAME_MEMBER(mayAvoidTorpedoes)},
-    {0x9DA250, "ai_ships", "rudderFor", GAME_MEMBER(rudderFor)},
-    {0x9DA3B0, "ai_ships", "setStation", GAME_MEMBER(setStation)},
-    {0x9DA4E0, "ai_ships", "clearWay", GAME_MEMBER(clearWay)},
-    {0x9DA590, "ai_ships", "isStillAtNode", GAME_MEMBER(isStillAtNode)},
-    {0x9DA610, "ai_ships", "isStillAtGoal", GAME_MEMBER(isStillAtGoal)},
-    {0x9DA8D0, "ai_ships", "tickWarnings", GAME_MEMBER(tickWarnings)},
-    {0x9DACD0, "ai_ships", "turnSpeedShare", GAME_STDCALL(turnSpeedShare)},
-    {0x9DB6C0, "ai_ships", "keepInWorld", GAME_STDCALL(keepInWorld)},
-    {0x9DB820, "ai_ships", "distanceToGoal", GAME_MEMBER(distanceToGoal)},
-    {0x9DBCC0, "ai_ships", "commandGoal", GAME_MEMBER(commandGoal)},
-    {0x9DBF90, "ai_ships", "setThrottle", GAME_MEMBER(setThrottle)},
-    {0x9DDBC0, "ai_ships", "saveSteering", GAME_MEMBER(saveSteering)},
-    {0x9DE050, "ai_ships", "setGoal", GAME_MEMBER(setGoal)},
-    {0x9E00A0, "ai_ships", "holdHeadingAndStop", GAME_MEMBER(holdHeadingAndStop)},
-};
-extern "C" const x32::Fn k3a_009D7050 = GAME_MEMBER(refreshZones); extern "C" void k3_009D7050(x32::Cpu& c) { k3a_009D7050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA4E0 = GAME_MEMBER(clearWay); extern "C" void k3_009DA4E0(x32::Cpu& c) { k3a_009DA4E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D67F0 = GAME_MEMBER(addUnitPrice); extern "C" void k3_009D67F0(x32::Cpu& c) { k3a_009D67F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA1D0 = GAME_MEMBER(mayAvoidTorpedoes); extern "C" void k3_009DA1D0(x32::Cpu& c) { k3a_009DA1D0(c); }   // K3 direct target
@@ -270,7 +328,32 @@ extern "C" const x32::Fn k3a_009DBCC0 = GAME_MEMBER(commandGoal); extern "C" voi
 extern "C" const x32::Fn k3a_009D56F0 = GAME_MEMBER(addPrice); extern "C" void k3_009D56F0(x32::Cpu& c) { k3a_009D56F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA0D0 = GAME_MEMBER(restoreSteering); extern "C" void k3_009DA0D0(x32::Cpu& c) { k3a_009DA0D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA590 = GAME_MEMBER(isStillAtNode); extern "C" void k3_009DA590(x32::Cpu& c) { k3a_009DA590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E0040 = GAME_MEMBER(holdHeading); extern "C" void k3_009E0040(x32::Cpu& c) { k3a_009E0040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DDBC0 = GAME_MEMBER(saveSteering); extern "C" void k3_009DDBC0(x32::Cpu& c) { k3a_009DDBC0(c); }   // K3 direct target
+x32::Rep rows[] = {
+    {0x9D56F0, "ai_ships", "addPrice", k3a_009D56F0},
+    {0x9D67F0, "ai_ships", "addUnitPrice", k3a_009D67F0},
+    {0x9D6B40, "ai_ships", "chooseThrottle", GAME_MEMBER(chooseThrottle)},
+    {0x9DA0D0, "ai_ships", "restoreSteering", k3a_009DA0D0},
+    {0x9DA1D0, "ai_ships", "mayAvoidTorpedoes", k3a_009DA1D0},
+    {0x9DA250, "ai_ships", "rudderFor", k3a_009DA250},
+    {0x9DA3B0, "ai_ships", "setStation", GAME_MEMBER(setStation)},
+    {0x9DA4E0, "ai_ships", "clearWay", k3a_009DA4E0},
+    {0x9DA590, "ai_ships", "isStillAtNode", k3a_009DA590},
+    {0x9DA610, "ai_ships", "isStillAtGoal", GAME_MEMBER(isStillAtGoal)},
+    {0x9DA8D0, "ai_ships", "tickWarnings", k3a_009DA8D0},
+    {0x9DACD0, "ai_ships", "turnSpeedShare", GAME_STDCALL(turnSpeedShare)},
+    {0x9DB6C0, "ai_ships", "keepInWorld", GAME_STDCALL(keepInWorld)},
+    {0x9DB820, "ai_ships", "distanceToGoal", GAME_MEMBER(distanceToGoal)},
+    {0x9DBCC0, "ai_ships", "commandGoal", k3a_009DBCC0},
+    {0x9DBF90, "ai_ships", "setThrottle", GAME_MEMBER(setThrottle)},
+    {0x9DDBC0, "ai_ships", "saveSteering", k3a_009DDBC0},
+    {0x9DE050, "ai_ships", "setGoal", GAME_MEMBER(setGoal)},
+    {0x9DFF40, "ai_ships", "holdHeadingNow", GAME_MEMBER(holdHeadingNow)},
+    {0x9DFFB0, "ai_ships", "setRudder", GAME_MEMBER(setRudder)},
+    {0x9E0040, "ai_ships", "holdHeading", k3a_009E0040},
+    {0x9E00A0, "ai_ships", "holdHeadingAndStop", GAME_MEMBER(holdHeadingAndStop)},
+};
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

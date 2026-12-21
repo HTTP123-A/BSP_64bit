@@ -1,6 +1,7 @@
 // xweapons71c490_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons71c490_calls.h"
+#include "own/weapons/director/state/progress.h"
 
 namespace game::xweapons71c490 {
 namespace {
@@ -145,13 +146,6 @@ void function_71D5C0(u32) {
 
 }
 
-// 71D5D0
-u8 WeaponDirector_StoreFlag3C(CommandControllerBase* self, s32 v) {
-    const s32 value = u8(v);
-    self->field_3C = u8(value);
-    return u8(value);
-}
-
 // 71DFD0
 void WeaponEnable_SendArtilleryMessage(WeaponEnable* self, s32 arg1) {
     SessionMessage sessionMessage{};
@@ -208,18 +202,6 @@ SessionMessage95* SessionMessage95_ScalarDelete(SessionMessage95* self, u32 arg1
     return self;
 }
 
-// 71EDA0
-s32 WeaponDirector_ActiveTargetObject(CommandControllerBase* self) {
-    if (self->field_30 == 0) return 0;
-    auto* recon_54 = self->field_34->recon_54.get();
-    return exe::Recon_FilterUndetectedUnit(recon_54, exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(self)));
-}
-
-// 71F150
-s32 WeaponDirector_FireTarget(CommandControllerBase* self) {
-    return exe::CommandTarget_ResolveObject(exe::WeaponDirector_NewestCommandTarget(self));
-}
-
 // 71F970
 DirectorPathObject* function_71F970(DirectorPathObject* self, u32 arg1) {
     self->owner04 = kTable_RefHolderDB04;
@@ -235,15 +217,6 @@ DirectorPathObject* function_71F970(DirectorPathObject* self, u32 arg1) {
 // 71FC30
 bool function_71FC30() {
     return true;
-}
-
-// 720E50
-u8 WeaponDirector_SetAvoidanceBytes(WeaponDirector* self, s32 torpedo, s32 ship, s32 land) {
-    self->field_240 = u8(torpedo);
-    const s32 value = u8(land);
-    self->field_241 = u8(ship);
-    self->field_242 = u8(value);
-    return u8(value);
 }
 
 // 720F40
@@ -275,7 +248,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::WeaponDirector_StanceIsZero), "lanec_weapons", "WeaponDirector_StanceIsZero", GAME_STDCALL(WeaponDirector_StanceIsZero)},
     {EXE_ROW(fn::weapons::function_71D5B0), "lanec_weapons", "function_71D5B0", GAME_STDCALL(function_71D5B0)},
     {EXE_ROW(fn::weapons::function_71D5C0), "lanec_weapons", "function_71D5C0", GAME_STDCALL(function_71D5C0)},
-    {EXE_ROW(fn::weapons::WeaponDirector_StoreFlag3C), "lanec_weapons", "WeaponDirector_StoreFlag3C", GAME_MEMBER(WeaponDirector_StoreFlag3C)},
     {EXE_ROW(fn::weaponEnable::sendArtilleryMessage), "lanec_weapons", "WeaponEnable_SendArtilleryMessage", GAME_MEMBER(WeaponEnable_SendArtilleryMessage)},
     {EXE_ROW(fn::weapons::function_71E350), "lanec_weapons", "function_71E350", GAME_MEMBER(function_71E350)},
     {EXE_ROW(fn::weapons::SessionMessage90_ScalarDelete), "lanec_weapons", "SessionMessage90_ScalarDelete", GAME_MEMBER(SessionMessage90_ScalarDelete)},
@@ -283,11 +255,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::SessionMessage92_ScalarDelete), "lanec_weapons", "SessionMessage92_ScalarDelete", GAME_MEMBER(SessionMessage92_ScalarDelete)},
     {EXE_ROW(fn::weapons::SessionMessage96_ScalarDelete), "lanec_weapons", "SessionMessage96_ScalarDelete", GAME_MEMBER(SessionMessage96_ScalarDelete)},
     {EXE_ROW(fn::weapons::SessionMessage95_ScalarDelete), "lanec_weapons", "SessionMessage95_ScalarDelete", GAME_MEMBER(SessionMessage95_ScalarDelete)},
-    {EXE_ROW(fn::weapons::WeaponDirector_ActiveTargetObject), "lanec_weapons", "WeaponDirector_ActiveTargetObject", GAME_MEMBER(WeaponDirector_ActiveTargetObject)},
-    {EXE_ROW(fn::weapons::WeaponDirector_FireTarget), "lanec_weapons", "WeaponDirector_FireTarget", GAME_MEMBER(WeaponDirector_FireTarget)},
     {EXE_ROW(fn::weapons::function_71F970), "lanec_weapons", "function_71F970", GAME_MEMBER(function_71F970)},
     {EXE_ROW(fn::weapons::function_71FC30), "lanec_weapons", "function_71FC30", GAME_STDCALL(function_71FC30)},
-    {EXE_ROW(fn::weapons::WeaponDirector_SetAvoidanceBytes), "lanec_weapons", "WeaponDirector_SetAvoidanceBytes", GAME_MEMBER(WeaponDirector_SetAvoidanceBytes)},
     {EXE_ROW(fn::weapons::CommandController_VSlot_NoOp), "lanec_weapons", "CommandController_VSlot_NoOp", GAME_STDCALL(CommandController_VSlot_NoOp)},
     {EXE_ROW(fn::weapons::function_720F50), "lanec_weapons", "function_720F50", GAME_STDCALL(function_720F50)},
     {EXE_ROW(fn::weapons::function_720F60), "lanec_weapons", "function_720F60", GAME_STDCALL(function_720F60)},

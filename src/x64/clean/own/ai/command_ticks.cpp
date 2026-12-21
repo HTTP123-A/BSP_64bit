@@ -1,4 +1,5 @@
 // command_ticks.cpp - what each command does every two to four seconds.
+#include "own/ships/role_state.h"   // the sell time lives in the owner of the role owner layer
 #include "commands.h"
 #include "judgement.h"
 #include "../exe/addresses.h"
@@ -113,7 +114,7 @@ static void tickRetreat(Command* command) {
     const Group* group = command->group.get();
     keepWedge(command);
     attackNear(command, 0.75f, &leaderPoint(group), nullptr);
-    const Vec3 from = leaderPoint(group), way = wayToStrongerEnemy(group);
+    const Vec3 from = leaderPoint(group), way = wayToStrongerEnemy(command);
     const Vec3 ahead{from.x + way.x, from.y + way.y, from.z + way.z}, back{from.x - way.x, from.y - way.y, from.z - way.z};
     const s32 enemy = group->side == 0 ? 1 : 0;
     const float dangerAhead = dangerAt(ahead, enemy);
@@ -128,15 +129,17 @@ static void sendSquadronsHome(const Group* group) {
         if (squadron->isLeaving == 0 && squadron->isLanding == 0) giveOrder(unit.get(), ::game::exe::var::returnToBaseOrder, Target{});
     }
 }
-static const Headquarters* nearestOwnHeadquarters(const Group* group) {
-    const Vec3 from = leaderPoint(group);
+static const Headquarters* nearestOwnHeadquarters(const Command* command) {
+    const s32 side = command->group->side;
     const Unit* best = nullptr;
     float least = 1e10f;
     for (const Unit* unit : chainOf(kAllHeadquarters)) {
-        if (unit->side != group->side) continue;
+        if (unit->side != side) continue;
         const Vec3& at = positionOf(unit);
-        const float square = squareOfDistance(from, at) + (from.y - at.y) * (from.y - at.y);
-        if (square >= least) continue;
+        const Vec3& from = leaderPoint(command->group.get());
+        const float x = from.x - at.x, y = from.y - at.y, z = from.z - at.z;
+        const float square = x * x + y * y + z * z;
+        if (!(square < least)) continue;
         least = square;
         best = unit;
     }
@@ -144,14 +147,14 @@ static const Headquarters* nearestOwnHeadquarters(const Group* group) {
 }
 static void tickSelling(Command* command) {
     const Group* group = command->group.get();
-    if (!group || !group->leader()) return;
-    if (hasAircraft(group)) return sendSquadronsHome(group);
-    const Headquarters* home = nearestOwnHeadquarters(group);
+    if (!group) return;
+    if (hasAircraft(group)) return sendSquadronsHome(command->group.get());
+    const Headquarters* home = nearestOwnHeadquarters(command);
     if (!home) return;
     const bool isFar = mapDistance(positionOf(home), leaderPoint(group)) > 0.8f * static_cast<float>(home->captureRadius);
     sendLeader(group, isFar ? positionOf(home) : leaderPoint(group));
     keepShape(command);
-    for (Ref<Unit> unit : group->members) if (unit->sellState == 0.0f && isInsideOwnHarbour(unit.get())) sellFinished(unit.get());
+    for (Ref<Unit> unit : group->members) if (::units::roleOf(unit.get()).sellTime == 0.0f && isInsideOwnHarbour(unit.get())) sellFinished(unit.get());
 }
 
 namespace {

@@ -1,0 +1,28 @@
+# TubeCache (own/ai/tube_cache.h): the tubes of the captain's ship, +AC8..+AEF of the ShipBrain. TubeList reads and writes the vectors; the allocator words are never used.
+type	TubeCache
+shell	TubeCacheShell	AF0
+native	TubeCache
+field	0	AC8	-	-	ignore(parent fields before this record)
+field	AC8	1	isKnown	isKnown	copy
+field	AC9	3	-	-	ignore(padding)
+field	ACC	10	bow	bow	Vector->list
+field	ADC	10	stern	stern	Vector->list
+field	AEC	4	slowest	slowest	copy
+row	9F1160	constructBrain	make
+row	9E5460	destroyBrain	end
+row	9E97B0	findTubes	use
+row	9E9910	countReadyBow	use
+row	9E99A0	secondsToFirstBow	use
+row	9E9A50	countReadyStern	use
+row	9E9AE0	secondsToFirstStern	use
+row	9E9BC0	firstTube	use
+row	9E9CE0	torpedoRange	use	through(attack)
+row	9E9D90	isNearEnough	use	through(attack)
+row	9E9DE0	countTubes	use	through(attack)
+row	9E9E50	chooseBand	use	through(attack)
+row	9E9EB0	stepFire	use	through(attack)
+row	9EA9C0	isTooFar	use	through(attack)
+row	9EAA10	chooseState	use	through(attack)
+row	9EAA90	stepAttack	use	through(attack)
+row	9EAAD0	ShipAiSubAttack_DebugText	use	through(attack)
+row	9EABE0	enterFire	use	through(attack)

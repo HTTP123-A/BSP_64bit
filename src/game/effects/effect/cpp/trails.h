@@ -6,11 +6,18 @@ namespace effect::trails {
 
 // ---- ribbon: a ring of points that widen and die
 inline void showPicture(RibbonModel* self, const Ribbon& ribbon, float dt) {
-    const float count = static_cast<float>(ribbon.lastPicture - ribbon.firstPicture), last = static_cast<float>(ribbon.lastPicture);
-    self->picture += count * ribbon.pictureSpeed * dt;
+    const int32_t count = static_cast<int32_t>(static_cast<uint32_t>(ribbon.lastPicture) - ribbon.firstPicture);
+    const float speed = static_cast<float>(static_cast<double>(count) * ribbon.pictureSpeed);
+    self->picture += speed * dt;
     if (!ribbon.endless) {
+        const float last = static_cast<float>(ribbon.lastPicture);
         if (self->picture >= last) self->picture = last - 0.001f;
-    } else if (count > 0.0f) while (self->picture >= last + 1.0f) self->picture -= count;
+    } else if (count > 0) {
+        const int32_t end = static_cast<int32_t>(static_cast<uint32_t>(ribbon.lastPicture) + 1u);
+        // The frame span stays an integer until after subtraction.
+        while (static_cast<double>(self->picture) >= end)
+            self->picture = static_cast<float>(static_cast<double>(self->picture) - count);
+    }
     self->thisPicture = static_cast<int32_t>(self->picture);
     self->nextPicture = self->thisPicture + 1;
     if (ribbon.endless && self->nextPicture > ribbon.lastPicture) self->nextPicture = ribbon.firstPicture;

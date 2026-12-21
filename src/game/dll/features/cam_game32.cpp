@@ -7,9 +7,51 @@
 #include "ci_round4_cbs.h"
 #include "ci_round4_iset.h"
 #include <intrin.h>
+#ifdef X64_PORT
+#include "own/camera_input/view_bridge.h"
+#endif
 
 namespace ultra::camport {
 using namespace ci;
+#ifdef X64_PORT
+// Matrix helpers use the same environment as their caller. Publish each store before a child runs.
+struct PoseEnv : EnvBase<PoseEnv> {
+    GameEnv game;
+    u32 camera;
+    camera_input::MoverPose& pose;
+    explicit PoseEnv(u32 address) : camera(address), pose(camera_input::mover(x32::gp(address))) {}
+    float* field(u32 address) {
+        const u32 offset = address - camera;
+        using Base = camera_input::MoverShell;
+        using Mode = camera_input::ModeShell;
+        if (offset == offsetof(Base, shake)) return &pose.shake;
+        if (offset == offsetof(Base, maximum)) return &pose.maximum;
+        if (offset == offsetof(Base, minimum)) return &pose.minimum;
+        const u32 index = offset - offsetof(Base, aim);
+        if (index < sizeof(pose.aim) && index % sizeof(float) == 0) return &pose.aim[index / sizeof(float)];
+        if (offset == offsetof(Mode, slide)) return &camera_input::mode(x32::gp(camera)).slide;
+        if (offset == offsetof(Mode, distance)) return &camera_input::mode(x32::gp(camera)).distance;
+        if (offset == offsetof(Mode, offset)) return &camera_input::mode(x32::gp(camera)).offset;
+        return nullptr;
+    }
+    u32 r32(u32 a) { if (auto* word = field(a)) return bf(*word); return game.r32(a); }
+    void w32(u32 a, u32 v) {
+        if (auto* word = field(a)) *word = fb(v);
+        game.w32(a, v);
+    }
+    u8 r8(u32 a) { return game.r8(a); }
+    void w8(u32 a, u8 v) { game.w8(a, v); }
+    u32 mark() { return game.mark(); }
+    void release(u32 m) { game.release(m); }
+    u32 local(u32 n) { return game.local(n); }
+    Ret raw(u32 t, u32 self, u32 d, const u32* args, int n, int kind) {
+        return game.raw(t, self, d, args, n, kind);
+    }
+};
+#else
+struct PoseEnv : GameEnv { explicit PoseEnv(u32) {} };
+#endif
+
 volatile CallCounter calls[site_count] = {};
 inline void countCall(volatile CallCounter* counter) {
 #if defined(_MSC_VER)
@@ -499,7 +541,7 @@ static void __fastcall hook_0042F0C0(u32 a0, u32) {
 
 static void __fastcall hook_004329D0(u32 a0, u32, u32 a1) {
     CAM_ENTRY(73);
-    GameEnv e;
+    PoseEnv e(a0);
     MoverApplyShake_4329D0(e, a0, fb(a1));
 }
 
@@ -572,7 +614,7 @@ static u32 __fastcall hook_0045BE40(u32 a0, u32) {
 
 static void __fastcall hook_0042F800(u32 a0, u32, u32 a1) {
     CAM_ENTRY(85);
-    GameEnv e;
+    PoseEnv e(a0);
     PlaneChaseUpdateOffsets_42F800(e, a0, fb(a1));
 }
 
@@ -940,13 +982,13 @@ static u32 __fastcall hook_00555820(u32 a0, u32) {
 
 static void __fastcall hook_00433800(u32 a0, u32, u32 a1) {
     CAM_ENTRY(130);
-    GameEnv e;
+    PoseEnv e(a0);
     SubCamPlaceSurfaced_433800(e, a0, a1);
 }
 
 static void __fastcall hook_00433CB0(u32 a0, u32, u32 a1, u32 a2) {
     CAM_ENTRY(131);
-    GameEnv e;
+    PoseEnv e(a0);
     SubCamPlaceSubmerged_433CB0(e, a0, a1, u8(a2));
 }
 

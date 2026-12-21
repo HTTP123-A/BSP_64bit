@@ -85,7 +85,8 @@ void Profile::reset() {
 // ---- names
 void Profile::showName() const {
     constexpr size_t kLongest = sizeof(Game::onlineName) - 1;
-    const std::string_view shown = (displayName.isEmpty() ? name : displayName).view().substr(0, kLongest);
+    const auto prefix = (displayName.isEmpty() ? name : displayName).view().substr(0, kLongest);
+    const auto shown = prefix.substr(0, prefix.find('\0'));
     std::memcpy((*owners::game<Ref<Game>>().get()).onlineName, shown.data(), shown.size());
     (*owners::game<Ref<Game>>().get()).onlineName[shown.size()] = 0;
 }

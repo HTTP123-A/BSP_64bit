@@ -7,7 +7,7 @@ namespace game::planes {
 namespace {
 constexpr float kGravity = 9.81f, kQuarterTurn = 1.5707964f;
 float tuned(u32 address) { return global<float>(address); }
-float tuning(u32 offset) { return at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), offset); }                                                  // PlaneGlobals, second part
+float tuning(u32 offset) { return at<float>(flightSettings(), offset); }                                                  // PlaneGlobals, second part
 float between(u32 x0, float y0, u32 x1, float y1, float x) { return interpolateClamped(tuned(x0), y0, tuned(x1), y1, x); }
 float signOf(float v) { return v > 0.0f ? 1.0f : v < 0.0f ? -1.0f : 0.0f; }
 

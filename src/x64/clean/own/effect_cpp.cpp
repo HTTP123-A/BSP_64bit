@@ -2,17 +2,17 @@
 #undef BSP_X86
 #include "gui_rows.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "../gen_src/modules/effect/cpp/curve.h"
-#include "../gen_src/modules/effect/cpp/definitions.h"
-#include "../gen_src/modules/effect/cpp/emissions.h"
-#include "../gen_src/modules/effect/cpp/particles.h"
-#include "../gen_src/modules/effect/cpp/parts.h"
-#include "../gen_src/modules/effect/cpp/point_effect.h"
-#include "../gen_src/modules/effect/cpp/post_effect.h"
-#include "../gen_src/modules/effect/cpp/sound_events.h"
-#include "../gen_src/modules/effect/cpp/sound_system.h"
-#include "../gen_src/modules/effect/cpp/sounds.h"
-#include "../gen_src/modules/effect/cpp/trails.h"
+#include "gen_src/modules/effect/cpp/curve.h"
+#include "gen_src/modules/effect/cpp/definitions.h"
+#include "gen_src/modules/effect/cpp/emissions.h"
+#include "gen_src/modules/effect/cpp/particles.h"
+#include "gen_src/modules/effect/cpp/parts.h"
+#include "gen_src/modules/effect/cpp/point_effect.h"
+#include "gen_src/modules/effect/cpp/post_effect.h"
+#include "gen_src/modules/effect/cpp/sound_events.h"
+#include "gen_src/modules/effect/cpp/sound_system.h"
+#include "gen_src/modules/effect/cpp/sounds.h"
+#include "gen_src/modules/effect/cpp/trails.h"
 namespace {
 const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0xAFFA70, CC_FASTCALL, effect::curve::straightAt, "ParticleCurve_EvaluateLinear", 0, 0x00),

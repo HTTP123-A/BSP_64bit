@@ -204,7 +204,7 @@ Stage::Stage(Random& r) : random(r) {
     for (s32 i = 0; i < 3; ++i) groupsOfSide(i).construct();
     allGroups().construct();
     emptiedGroups().construct();
-    shownGroup().address = 0;
+    owners::shownGroup<Ref<Group>>().address = 0;
     thinkingParty() = random.below(8);
     stubs.clear();
     orderStubs(); observerStubs(); questionStubs(); plannerStubs(); valueStubs();
@@ -246,10 +246,10 @@ Unit* Stage::unit(s32 kind, s32 side, float spread) {
     u->place = *place(spread);
     const float a = random.number(-3, 3);
     u->nose = {std::sin(a), 0, std::cos(a)};
-    u->cost = random.number(0, 500);
-    u->sellState = random.chance(50) ? 0.0f : 1.0f;
+    x32::mf(addressOf(u) + 0x304) = random.number(0, 500);                   // cost and sell time: shell words, the owner (units::RoleState) takes them at the first ask
+    x32::mf(addressOf(u) + 0x308) = random.chance(50) ? 0.0f : 1.0f;
     u->typeTable = makeTable(kTypeCode, {{0, classNumberStub}, {6, classKindStub}, {7, typeNumberStub}, {11, troopsStub}}, 12);
-    if (random.chance(70)) { auto* f = fresh<Formation>(); setRef(f->leader, u); setRef(u->formation, f); }
+    if (random.chance(70)) { auto* f = fresh<Formation>(); setRef(f->leader, u); test::setGroup(u, f); }
     auto* type = fresh<ShipClass>(2);
     type->table = u->typeTable;
     x32::m32(addressOf(type) + 4) = static_cast<u32>(u->classId);
@@ -276,7 +276,7 @@ Unit* Stage::unit(s32 kind, s32 side, float spread) {
     x32::m32(addressOf(u) + kPathAt) = addressOf(path);
     names.push_back({addressOf(u), say("u%d", static_cast<int>(units.size()))});
     names.push_back({addressOf(type), say("type%d", static_cast<int>(units.size()))});
-    if (u->formation) names.push_back({u->formation.address, say("f%d", static_cast<int>(units.size()))});
+    if (const u32 group = x32::m32(addressOf(u) + 0x284)) names.push_back({group, say("f%d", static_cast<int>(units.size()))});
     units.push_back(u);
     link(game->world->chains[kAllUnits], u);
     if (kind == 6 || kind == 0x1C) link(game->world->chains[kCombatants], u);

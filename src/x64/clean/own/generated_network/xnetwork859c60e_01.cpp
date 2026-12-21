@@ -3,14 +3,8 @@
 #include "xnetwork859c60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork859c60e {
+namespace game::xlayout859c60e {
 namespace {
-// 859C60
-bool Unit_IsDamaged(Unit* self) {
-    if (!(self->fullHealth > self->health)) return false;
-    return true;
-}
-
 // 859C80
 void SessionMessage_T_GUN_TURN_SYNC_Write(SessionMessage* self, BitCursor* bitCursor) {
     exe::SessionMessage_WriteExtendedHeader(self, bitCursor);
@@ -35,13 +29,6 @@ Object_4* clear_four_dwords(Object_4* self) {
     self->field_C = 0;
     self->field_0 = 0;
     return self;
-}
-
-// 8869F0
-void variant_set_int(Object_5* self, s32 arg1) {
-    exe::variant_clear(self);
-    self->field_4 = 0;
-    self->field_8 = float(arg1);
 }
 
 // 8AFEC0
@@ -239,12 +226,11 @@ void SessionMessage56_Write(SessionMessage56* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteBoolean(bitCursor, self->field_2C);
 }
 
+
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_Unit_IsDamaged), "auto_network", "Unit_IsDamaged", GAME_MEMBER(Unit_IsDamaged)},
     {EXE_ROW(fn::network::SessionMessage_T_GUN_TURN_SYNC_Write), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Write", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Write)},
     {EXE_ROW(fn::network::SessionMessage_T_GUN_TURN_SYNC_Read), "auto_network", "SessionMessage_T_GUN_TURN_SYNC_Read", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_Read)},
     {EXE_ROW(fn::other::clear_four_dwords_008849a0), "auto_network", "clear_four_dwords", GAME_MEMBER(clear_four_dwords)},
-    {EXE_ROW(fn::other::variant_set_int_008869f0), "auto_network", "variant_set_int", GAME_MEMBER(variant_set_int)},
     {EXE_ROW(fn::network::LuaBinding_ForceMultiScoreSend), "auto_network", "LuaBinding_ForceMultiScoreSend", GAME_STDCALL(LuaBinding_ForceMultiScoreSend)},
     {EXE_ROW(fn::network::MultiLobbySettings_Destroy), "auto_network", "MultiLobbySettings_Destroy", GAME_MEMBER(MultiLobbySettings_Destroy)},
     {EXE_ROW(fn::network::SessionMessage_ProcessFlagGate), "auto_network", "SessionMessage_ProcessFlagGate", GAME_STDCALL(SessionMessage_ProcessFlagGate)},
@@ -253,9 +239,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage56_MatchesType), "auto_network", "SessionMessage56_MatchesType", GAME_MEMBER(SessionMessage56_MatchesType)},
     {EXE_ROW(fn::network::SessionMessage56_Write), "auto_network", "SessionMessage56_Write", GAME_MEMBER(SessionMessage56_Write)},
 };
-extern "C" const x32::Fn k3a_008869F0 = GAME_MEMBER(variant_set_int); extern "C" void k3_008869F0(x32::Cpu& c) { k3a_008869F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DC6A0 = GAME_MEMBER(SessionMessage56_Construct); extern "C" void k3_008DC6A0(x32::Cpu& c) { k3a_008DC6A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00859C60 = GAME_MEMBER(Unit_IsDamaged); extern "C" void k3_00859C60(x32::Cpu& c) { k3a_00859C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008849A0 = GAME_MEMBER(clear_four_dwords); extern "C" void k3_008849A0(x32::Cpu& c) { k3a_008849A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -221,17 +221,19 @@ void createLayout(Layout* self, const Declaration* const* declarations, s32 coun
 }
 struct Declarations { Ref<Declaration> all[4]; s32 count; };
 void createFrom(Layout* self, const Declarations* from) {
-    const Declaration* all[4] = {};
-    for (s32 i = 0; i < from->count; ++i) {
+    if (u32(self->count) > kCardStreams) return;
+    const s32 count = std::min(from->count, kCardStreams - self->count);
+    const Declaration* all[kCardStreams] = {};
+    for (s32 i = 0; i < count; ++i) {
         call(::game::exe::fn::render::add2, self, {from->all[i]});
         all[i] = from->all[i].get();
         call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B60912: the game names each part for its debug tools; only the support object is made
     }
-    createLayout(self, all, from->count);
+    createLayout(self, all, count);
 }
 void createIfMissing(Layout* self) {
-    if (self->made) return;
-    const Declaration* all[4] = {};
+    if (self->made || u32(self->count) > kCardStreams) return;
+    const Declaration* all[kCardStreams] = {};
     for (s32 i = 0; i < self->count; ++i) all[i] = self->streams[i].declaration.get();
     createLayout(self, all, self->count);
 }

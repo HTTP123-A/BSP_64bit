@@ -1,5 +1,6 @@
 // xplanes74e230e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/planes/airframe.h"
 #include "xplanes74e230e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,25 +8,25 @@ namespace game::xplanes74e230e {
 namespace {
 // 74E230
 bool Plane_StateAdmitsAi(Plane* self) {
-    const s32 value_900 = self->field_900;
+    const s32 value_900 = game::planes::statusAt(addressOf(self)).state;
     if (value_900 != 7 && value_900 != 6 && value_900 != 4 && value_900 != 5) return false;
     return true;
 }
 
 // 74E260
 float PlaneUnitInstance_GetHeading(PlaneUnitInstance* self) {
-    return self->field_C6C;
+    return game::planes::airframeOf(as<game::planes::Plane>(self)).attitude.heading;
 }
 
 // 74E270
 s32 plane_copy_matrix_e00(BSP* self, s32 arg1) {
-    std::memcpy(pointer<void>(arg1), &self->field_E00, 64u);
+    std::memcpy(pointer<void>(arg1), &game::planes::statusAt(addressOf(self)).cockpitPose, 64u);
     return arg1;
 }
 
 // 74E290
 s32 plane_copy_matrix_e40(BSP* self, s32 arg1) {
-    std::memcpy(pointer<void>(arg1), &self->field_E40, 64u);
+    std::memcpy(pointer<void>(arg1), &game::planes::statusAt(addressOf(self)).cockpitInverse, 64u);
     return arg1;
 }
 

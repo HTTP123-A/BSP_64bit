@@ -1,0 +1,45 @@
+type	DirectorProgress
+shell	BaseDirector	0x224
+native	Progress
+field	0x0	30	-	-	ignore(orders, links, switches and base parts are not progress)
+field	0x30	4	oldActive	active	copy
+field	0x34	C	-	-	ignore(orders, links, switches and base parts are not progress)
+field	0x40	4	oldOverrideLock	overrideLock	copy
+field	0x44	1	oldQueueRuns	queue.runs	copy
+field	0x45	3	-	-	ignore(padding)
+field	0x48	4	oldQueueStage	queue.stage	copy
+field	0x4C	1	oldDirectRuns	direct.runs	copy
+field	0x4D	3	-	-	ignore(padding)
+field	0x50	4	oldDirectStage	direct.stage	copy
+field	0x54	1D0	-	-	ignore(orders, links, switches and base parts are not progress)
+row	720180	constructBase	make
+row	84D810	constructOfSquadron	make
+row	8363E0	constructWithGuns	make
+row	8366D0	constructOfShip	make
+row	71D480	destructBase	end
+row	71BE40	currentOrder	use
+row	71C130	restartQueue	use
+row	71D810	finishQueued	use
+row	71D980	sendOverride	use
+row	71D9E0	finishOverride	use
+row	71DF70	acceptsNewTarget	use
+row	71E2E0	endOverride	use
+row	71E430	endOrder	use
+row	71E610	clearOverride	use
+row	71E6C0	pushOrder	use
+row	71E7F0	setOverride	use
+row	71EB60	activeTarget	use
+row	71EBF0	newestAttackTarget	use
+row	71EDA0	activeTargetEntity	use
+row	71F290	stepBase	use
+row	71F600	startOrderOfAny	use
+row	720450	copyOrders	use
+row	720850	clearQueued	use
+row	835C70	startOrder	use
+row	836920	step	use
+row	84DDA0	startOfSquadron	use
+row	84E010	stepOfSquadron	use
+row	721280	tellBase	use	arg(1)
+row	9F5DA0	autoTargetTick	use	through(autoTarget)
+row	9F8470	lookAround	use	through(link)
+row	9F3670	stepSearch	use	through(attack)

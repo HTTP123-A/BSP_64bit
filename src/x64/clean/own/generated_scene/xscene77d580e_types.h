@@ -59,7 +59,7 @@ struct Entity {
     u8 unknown_0[0x16C];
     Ref<AiGroup> aiGroup_16C;
     u8 unknown_170[0x114];
-    Ref<Object_14> formation;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Entity) == 0x288);
 struct Object_4 {
@@ -122,7 +122,7 @@ struct Object_14 {
 static_assert(sizeof(Object_14) == 0x18);
 struct Unit {
     u8 unknown_0[0x308];
-    float sellState;
+    u8 movedSellTime[4];   // +308: units::RoleState::sellTime
 };
 static_assert(sizeof(Unit) == 0x30C);
 struct Object_16 {

@@ -18,7 +18,7 @@ OPEN = 'tools/checks/guard_proofs_open.txt'
 OPEN_MOST = 0                                                               # the list may only get shorter: lower this number with it
 GUARDS = {'safe', 'fix', 'bugfix', 'safety', 'limit'}
 KINDS = GUARDS | {'exe', 'feature', 'speed', 'faster', 'removal', 'simplification'}
-HEAD = 'va\tmodule\tkind\tdifference\tsource\tswitch\tstate\tproof'
+HEAD = 'va\tmodule\tkind\tdifference\tsource\tswitch\tstate\tproof\tjudge'   # judge (9th, may be left out): the first differences of the judge the line covers (weigh.py)
 
 def code(text):
     """C++ text without comments, strings kept"""
@@ -99,7 +99,7 @@ def check(tree):
     if len(opened) > OPEN_MOST: bad.append('%s has %d rows, at most %d are allowed: give the new row a proof' % (OPEN, len(opened), OPEN_MOST))
     for path, n, f in rows:
         where = '%s:%d %s %s' % (os.path.basename(path), n, f[0], f[1] if len(f) > 1 else '')
-        if len(f) != 8: bad.append('%s: %d columns, not 8 (%s)' % (where, len(f), HEAD.replace('\t', ' '))); continue
+        if len(f) not in (8, 9): bad.append('%s: %d columns, not 8 or 9 (%s)' % (where, len(f), HEAD.replace('\t', ' '))); continue
         if f[2] not in KINDS: bad.append('%s: unknown kind "%s"' % (where, f[2])); continue
         if f[2] == 'exe' and 'Dropped on purpose: ' not in f[3]: bad.append('%s: kind exe without "Dropped on purpose: WHY"' % where)
         if f[2] not in GUARDS: continue

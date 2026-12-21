@@ -198,20 +198,15 @@ at598A40:
     eax = memory<u32>(game::exe::var::menu::menuState);
     { const u32 left = eax, right = 1, result = u32(left - right); zero = result == 0; }
     ebp = word38;
-    if (!zero) goto at598A64;
-    word38 = 0;
+    if (!zero && eax != 3) goto at598A64;
+    word38 = eax == 3;
     ecx = esi;
     enter(c, entry - 0x38, game::exe::fn::hud::BSP_MainMenu_BuildTopLevelPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x26F);  // MainMenu_BuildTopLevelPage
     goto at598AF6;
 at598A64:
-    if (eax != 2) goto at598A75;
+    if (eax != 2) goto at598A83;
     ecx = esi;
     enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenu_BuildSinglePlayerPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x280);  // MainMenu_BuildSinglePlayerPage
-    goto at598AF6;
-at598A75:
-    if (eax != 3) goto at598A83;
-    ecx = esi;
-    enter(c, entry - 0x34, game::exe::fn::hud::BSP_MainMenu_BuildMultiplayerPage, game::exe::fn::hud::BSP_MainMenuScreen_Enter + 0x291);  // MainMenu_BuildMultiplayerPage
     goto at598AF6;
 at598A83:
     if (eax != 4) goto at598A92;

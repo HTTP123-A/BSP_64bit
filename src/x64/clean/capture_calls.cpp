@@ -130,8 +130,10 @@ void snap_dump(SnapOut& o, float clock) {          // no CRT, no heap: safe whil
     }
     const u32 tail[2] = {0x31444E45u, o.regions}; snap_w(o, tail, 8); snap_w(o, &o.bytes, 8);
 }
+// 21/12: the game changes its current folder to the game data folder, so "boot\\..." is looked for there first and, if the switch file is not found, in the folder of the exe (g_boot)
+std::string g_boot;
 bool snap_open(SnapOut& o, char* name, size_t nn) {
-    snprintf(name, nn, "boot\\captures\\snap_%lu.bin", GetCurrentProcessId()); o = {CreateFileA(name, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr), nullptr, 0, 0};
+    snprintf(name, nn, "%sboot\\captures\\snap_%lu.bin", g_boot.c_str(), GetCurrentProcessId()); o = {CreateFileA(name, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr), nullptr, 0, 0};
     if (o.f == INVALID_HANDLE_VALUE) { glog("snapshot: cannot write %s", name); return false; }
     o.buf = (u8*)VirtualAlloc(nullptr, 1u << 20, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE); if (!o.buf) { CloseHandle(o.f); glog("snapshot: no buffer"); return false; } return true;
 }
@@ -225,7 +227,10 @@ void stop_capture() {
 }
 }
 void capture_calls_install() {
-    FILE* f = _fsopen("boot\\capture_calls.txt", "r", 0x40); if (!f) return;
+    FILE* f = _fsopen("boot\\capture_calls.txt", "r", 0x40);
+    if (!f) { char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH); if (char* q = strrchr(exe, '\\')) { q[1] = 0; g_boot = exe; f = _fsopen((g_boot + "boot\\capture_calls.txt").c_str(), "r", 0x40); } }
+    if (!f) return;
+    glog("capture: switch file found (%sboot\\capture_calls.txt)", g_boot.c_str());
     std::set<std::string> wanted, skip; u32 per = 3;
     for (char w[100]; fscanf_s(f, " %99s", w, 100u) == 1;) {
         std::string s = w; u32 a = 0, n = 0;
@@ -250,11 +255,11 @@ void capture_calls_install() {
     const auto skipped = [&](const char* module, u32 va) { snprintf(h, sizeof h, "%08X", va); return skip.count(h) || (module && (skip.count(module) || !strncmp(module, "crt", 3))); };   // the CRT: start-up and the C library
     std::erase_if(list, [&](u32 va) { return skipped(nullptr, va); });
     for (Rep* r = rep_list(); r; r = r->next) if ((wanted.count("*") || wanted.count(r->module)) && rep_on(r->module, r->va) && !skipped(r->module, r->va) && seen.insert(r->va).second) list.push_back(r->va);
-    if (g_snap) { CreateDirectoryA("boot\\captures", nullptr);
+    if (g_snap) { CreateDirectoryA((g_boot + "boot").c_str(), nullptr); CreateDirectoryA((g_boot + "boot\\captures").c_str(), nullptr);
         if (g_snap_atomic && (g_snap_old = wrap_fn(kFixedStep, snap_frame)) != nullptr) glog("snapshot: armed (atomic, at the fixed step %X), %.0f s into the mission", kFixedStep, g_snap_after);
         else { if (g_snap_atomic) glog("snapshot: the fixed step %X cannot be wrapped: thread mode", kFixedStep); if (HANDLE h = CreateThread(nullptr, 0, snap_thread, nullptr, 0, nullptr)) CloseHandle(h); glog("snapshot: armed (thread), %.0f s into the mission", g_snap_after); } }
     if (list.empty()) return;
-    CreateDirectoryA("boot\\captures", nullptr); char name[80]; snprintf(name, sizeof name, "boot\\captures\\cap_%lu.bin", GetCurrentProcessId());
+    CreateDirectoryA((g_boot + "boot\\captures").c_str(), nullptr); char name[300]; snprintf(name, sizeof name, "%sboot\\captures\\cap_%lu.bin", g_boot.c_str(), GetCurrentProcessId());
     g_out = _fsopen(name, "wb", 0x20); if (!g_out) { glog("capture of calls: cannot write %s", name); return; }
     setvbuf(g_out, nullptr, _IOFBF, 4 << 20); { LARGE_INTEGER q; QueryPerformanceFrequency(&q); g_qpf = q.QuadPart; } g_win_start = now_qpc();
     g_writer = CreateThread(nullptr, 0, writer_thread, nullptr, 0, nullptr);

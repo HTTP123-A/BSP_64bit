@@ -1,4 +1,5 @@
 // powerup_choice.cpp - when and on whom the computer uses the powerups of a party: near a fight of two groups that are about as strong.
+#include "own/ai/ranges.h"
 #include "group.h"
 #include "judgement.h"
 #include "unit_values.h"
@@ -6,7 +7,7 @@
 
 namespace game::ai {
 namespace {
-constexpr float kFightDistance = 3000.0f, kFullValueDistance = 500.0f;       // metres
+constexpr float kFightDistance = ranges::fightMetres, kFullValueDistance = 500.0f;       // metres
 constexpr float kLeastWeight = 15.0f, kLeastShare = 0.5f;                    // smaller groups and one-sided fights are not worth a powerup
 enum PowerupAction : s32 { kBringsUnits = 1, kChangesUnits = 2 };
 enum PowerupScope : s32 { kOwnUnit = 1, kEnemyUnit = 2, kOwnParty = 4, kOwnSide = 5 };

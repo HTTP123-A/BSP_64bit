@@ -48,7 +48,6 @@ inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegiste
 inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, game::exe::fn::planes::BSP_EngineMovie_UpdateTracks, self); }
 inline s32 EngineMovie_Stop(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::planes::BSP_EngineMovie_Stop, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline bool XenonSystemManager_IsSignedIntoLive(Word self) { return callVia<bool>(k3_004B44F0, game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive, self); }
-inline s32 Game_RaiseMultiplayerMenu(Word self) { return callVia<s32>(k3_004BFC70, game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu, self); }
 inline s32 GameplayEffectManager_GetSingleton(Word self) { return callVia<s32>(k3_004C1650, game::exe::fn::effects::effectKinds, self); }
 inline Object_34* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_34*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
@@ -61,7 +60,6 @@ inline s32 LoadingScreen_Begin(Word self) { return callVia<s32>(k3_0057CB60, gam
 inline s32 LoadingScreen_PublishConfig(Word self) { return callVia<s32>(k3_0057CFF0, game::exe::fn::loadingScreen::publishConfig, self); }
 inline LoadingScreen* LoadingScreen_BuildDefaultConfig(Word self) { return callVia<LoadingScreen*>(k3_0057D0D0, game::exe::fn::other::BSP_LoadingScreen_BuildDefaultConfig, self); }
 inline s32 MainMenu_StartTitleMusic(Word ebx_) { return callWith<s32>(game::exe::fn::mainMenu::startTitleMusic, {{&Cpu::ebx, ebx_}}, {}); }
-inline bool Game_AcceptPendingInvite(Word ebx_) { return callWith<bool>(game::exe::fn::other::BSP_Game_AcceptPendingInvite, {{&Cpu::ebx, ebx_}}, {}); }
 inline FrontEndManager* MainMenu_Construct(Word self) { return callVia<FrontEndManager*>(k3_00686170, game::exe::fn::hud::BSP_MainMenu_Construct, self); }
 inline Object_31* MultiMenu_Construct(Word self) { return callVia<Object_31*>(k3_006887E0, game::exe::fn::hud::BSP_MultiMenu_Construct, self); }
 inline Object_29* OptionsMenu_Construct(Word self) { return callVia<Object_29*>(k3_00689800, game::exe::fn::hud::BSP_OptionsMenu_Construct, self); }

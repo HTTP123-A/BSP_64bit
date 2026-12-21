@@ -1,6 +1,7 @@
 // xai9d0c10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9d0c10e_calls.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9d0c10e {
@@ -205,6 +206,7 @@ void BotStateTorpedoDonePrepare_Tick(BotStateTorpedoDone* self, float x1) {
             if (!(subtractWrappedAngle > 0.0)) subtractWrappedAngle = -0.0 - subtractWrappedAngle;
             auto* botApproachTorpedo_03 = pilotBot->botApproachTorpedo_0.get();
             math.field_0 = exe::BotApproachTorpedo_TimeToTarget(botApproachTorpedo_03);
+            if (attack_trace::listener) attack_trace::listener->torpedo(self, math.field_0, subtractWrappedAngle, false);
             const double value_0 = math.field_0;
             if (!(value_0 > 2.5) && !(subtractWrappedAngle > 1.3962634801864624)) {
                 if (1.5 > math.field_0) {

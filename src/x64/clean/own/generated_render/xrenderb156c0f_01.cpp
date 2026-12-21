@@ -1,5 +1,6 @@
 // xrenderb156c0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xrenderb156c0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -11,8 +12,8 @@ void SceneRenderer_RenderScene(SceneRenderer* self, s32 extra, RenderCommand* re
     if (!callVirtual<bool>(g_F8D394.get(), 11)) return;
     auto* camera = exe::RenderCommand_GetCamera(renderCommand);
     Object_6 local{};
-    local.field_4 = bitsOf(camera->field_1D4);
-    exe::Camera_SetNearPlane(exe::RenderCommand_GetCamera(renderCommand), 0.5f);
+    local.field_4 = bitsOf(optics::camera(camera).nearest);
+    exe::Camera_SetNearPlane(exe::RenderCommand_GetCamera(renderCommand), optics::sceneNear);
     Object_7 local2{};
     exe::Camera_GetField190(exe::RenderCommand_GetCamera(renderCommand), &local2);
     part<u8>(local2.field_0, 3) = 255;
@@ -133,15 +134,15 @@ void SceneRenderer_RenderScene(SceneRenderer* self, s32 extra, RenderCommand* re
         if (result6 < 0) value11 += 4294967296.0;
         self->field_18C = float(value10);
         self->field_190 = float(0.5 / value11);
-        self->field_26C = float(self->field_258 / 20000.0);
-        self->field_270 = float(1.0 / (self->field_25C / 20000.0));
+        self->field_26C = float(self->field_258 / double(optics::displayFar));
+        self->field_270 = float(1.0 / (self->field_25C / double(optics::displayFar)));
         double value12 = float(1.0 - self->field_264);
         if (0.0 > value12) {
             value12 = 0.0;
         }
         else if (value12 > 1.0) value12 = 1.0;
         self->field_274 = float(value12);
-        self->field_278 = float(1.0 / (self->field_260 / 20000.0));
+        self->field_278 = float(1.0 / (self->field_260 / double(optics::displayFar)));
         double value13 = float(1.0 - self->field_268);
         if (0.0 > value13) {
             self->field_27C = float(0.0);

@@ -1,8 +1,11 @@
 // launch.cpp - how shots and flying bombs come into the world: their classes from the Lua table Bullets, the objects themselves, planes that are bombs.
+#include "own/ai/ranges.h"
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "../../shared/strings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "saved_table.h"
+#include "../random.h"
 #include "gen_src/modules/gui/mainmenu_map/missile_icons.h"
 
 namespace weapons::racks {
@@ -11,7 +14,6 @@ namespace start {
 }  // namespace start
 u32 gameField(u32 offset) { return global<u32>(owners::game<u32>() + offset); }
 template <class T> T& fieldOf(Entity* e, u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(e) + offset); }
-float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 1, {low, high}); }
 
 // ---- shots. Each class makes its own objects; bombs and torpedoes keep their Flight at 0x310, bullets at 0x170
 constexpr Matrix kNoTurn = {{1, 0, 0}, 0, {0, 1, 0}, 0, {0, 0, 1}, 0, {0, 0, 0}, 1};
@@ -218,7 +220,7 @@ void createSquadron(FlyingBomb* bomb) {
 void stepFlyingBomb(u8* step, float seconds) {
     auto* bomb = reinterpret_cast<FlyingBomb*>(step - 0x3E4);
     if (bomb->releasedAt < 0.0f && !hangsBelow(bomb)) {
-        bomb->releasedAt = global<float>(exe::var::gameTime);
+        bomb->releasedAt = gameTime();
         const Vec3& velocity = bomb->flight.velocity;
         if (dot(velocity, velocity) > 0.01f) {
             localOf(bomb).forward = velocity;
@@ -227,12 +229,12 @@ void stepFlyingBomb(u8* step, float seconds) {
     }
     call(exe::fn::bomb::step, step, {seconds});
     if (bomb->squadron.target || sessionMode() == kGuest || hangsBelow(bomb)) return;
-    if (global<float>(exe::var::gameTime) - bomb->releasedAt > bomb->flight.cls->topSpeed) createSquadron(bomb);                        // ? seconds in this kind of class
+    if (gameTime() - bomb->releasedAt > bomb->flight.cls->topSpeed) createSquadron(bomb);                        // ? seconds in this kind of class
 }
 void initFlyingBomb(FlyingBomb* bomb) {
     constexpr s32 kUnitKind = kinds::kUnit;
     call(exe::fn::entity::readState, bomb);
-    call(exe::fn::shot::setVisible, bomb, {1});
+    own::showBomb(bomb, true);
     Entity* carrier = hangsBelow(bomb);
     if (!carrier) return;
     while (Entity* above = hangsBelow(carrier)) {
@@ -256,7 +258,7 @@ void loadRack(Gun* rack) {
         saved.read("dropBombs", s.drops);
     }
     for (Entity* round = rack->firstChild.get(); round; round = round->next.get()) fieldOf<u32>(round, 0x58) = fieldOf<u32>(rack->unit.get(), 0x58);          // country
-    call(exe::fn::gun::applyNodeFlags, rack);
+    applyNodeFlags(rack);
 }
 struct DepthCharge : Entity { u8 unknown150[0x310 - 0x150]; Flight flight; u8 unknown3E4[0x84]; float sinks, slowsDown, burstsAt; };
 FIELD_AT(DepthCharge, sinks, 0x468);
@@ -289,13 +291,13 @@ void detonate(Unit* ship, Entity* target, const Vec3* towards) {
     if (target && target->isActive && isFit(target) && value(kDamage) > 0.0f) {
         struct { Ref<Entity> entity, shot; Vec3 place; float unknown14, values[5]; u8 unknown2C[0x28]; } hit{};
         static_assert(sizeof(hit) == 0x54);
-        const Vec3 end = *towards * 1000.0f;                              // ? the game does not add the own place
-        if (call<bool>(exe::fn::hit::traceInTree, callVirtual(target, 44), {&place, &end, 0, &hit, 0})) {
+        const Vec3 end = *towards * ::game::ai::ranges::approachMetres;                              // ? the game does not add the own place
+        if (call<bool>(exe::fn::hit::traceInTree, target->collisionNode(), {&place, &end, 0, &hit, 0})) {
             hit.unknown14 = value(kDamage);
             hit.values[0] = place.x; hit.values[1] = place.y; hit.values[2] = place.z;
             hit.values[3] = value(kBlastDamage);
             hit.values[4] = value(kBlast);
-            call(exe::fn::hit::setShot, &hit, {ship});
+            own::setShot(&hit, ship);
             callRegisters(exe::fn::entity::queueHit, &hit, towards);
             call(exe::fn::score::hit, gameField(0x21A0), {target, &hit});
         }
@@ -310,7 +312,7 @@ void detonate(Unit* ship, Entity* target, const Vec3* towards) {
     if (made) made->isEnding = 1;
     made.set(nullptr);
 }
-void touch(Unit* ship, u32, const Vec3* place, Entity* other, u32) {
+void touch(Unit* ship, const Vec3* place, u32, Entity* other, u32) {                            // 814607: the place comes first, the force (not used) second
     constexpr s32 kEnemy = 1, kEverybodyAlso = 7;                         // ? receiver
     if (sessionMode() == kGuest || !other) return;
     if (callRegisters<s32>(exe::fn::entity::areHostile, fieldOf<u32>(ship, 0x54), fieldOf<u32>(other, 0x54)) != kEnemy) return;
@@ -318,7 +320,7 @@ void touch(Unit* ship, u32, const Vec3* place, Entity* other, u32) {
         if (!isFit(kamikaze) || kamikaze->unknown5F || !call<bool>(exe::fn::plane::isKamikaze, kamikaze)) return;
         const Vec3 towards = *place - positionOf(kamikaze);
         Message m;
-        route(kamikaze, call(exe::fn::message::kamikaze, &m, {target, &towards}), kEverybodyAlso);
+        route(kamikaze, own::kamikazeMessage(&m, target, &towards), kEverybodyAlso);
     };
     order(ship, other);
     order(other, ship);

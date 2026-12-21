@@ -25,7 +25,7 @@ inline Object_14* GameSettings_GetSingleton(Word self) { return callVia<Object_1
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 FollowObserverMember_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_006CE8A0, game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, self, {a1}); }
-inline s32 SaveWriter_WriteObserverRef(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_006CEAD0, game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline void SaveWriter_WriteObserverRef_placed(Word self, Word a1, Word a2, const void* observer) { callPlaced(game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, {{&Cpu::ecx, self}}, {a1, a2}, observer); }
 inline s32 SaveReader_ReadObserverRef(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_006CF0A0, game::exe::fn::other::BSP_SaveReader_ReadObserverRef, self, edx_, {a1, a2}); }
 inline s32 AirOpsSite_Construct(Word self) { return callVia<s32>(k3_006CF100, game::exe::fn::other::BSP_AirOpsSite_Construct, self); }
 inline s32 AirOpsSite_ReadState(Word self, Word a1) { return callVia<s32>(k3_006CF1C0, game::exe::fn::other::BSP_AirOpsSite_ReadState, self, {a1}); }

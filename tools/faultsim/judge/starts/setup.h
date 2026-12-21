@@ -4,6 +4,8 @@
 #pragma once
 #include "int.h"
 #include <cstring>
+#include <cstdio>
+#include <cstdlib>
 namespace ori {
 inline u32& arg(u32 n) { touch(g_entry + 4 * n, 4); return *(u32*)(uintptr_t)(g_entry + 4 * n); }
 inline u32 random(u32 n) { return R_.n(n); }                                          // 0 .. n-1, another one in every case, the same on both sides
@@ -17,6 +19,9 @@ inline void setByte(u32 at, u32 value) { touch(at, 1); *(u8*)(uintptr_t)at = (u8
 inline void string(u32 at, const char* t) { set(at, (u32)std::strlen(t)); set(at + 4, *t ? text(t) : 0); }            // the game's String {length, characters}
 inline void answer(u32 callee, u32 value, u32 nth = ALWAYS) { g_fixed.push_back({callee, nth, value}); }                // only with made-up callees (second way of judging): eax behind the nth call (0 = first) of callee
 inline void fill(u32 callee, u32 argument, u32 offset, u32 value, u32 nth = ALWAYS) { g_filled.push_back({callee, nth, argument, offset, value}); }     // the callee writes value to argument + offset (argument 0 = ecx, 1 = first on the stack)
+extern "C" void fs_twin_also(u32 a, u32 va) __attribute__((weak));   // o4fs55 (patch_twinalso.py)
+inline void twin_also(u32 at, u32 row) { if (!fs_twin_also) { std::fprintf(stderr, "twin_also needs judge objects o4fs55 or later\n"); std::abort(); } fs_twin_also(at, row); }   // before the C++ run the owner of the object at "at" is imported from its shell by twin row "row" (its type's row whose self is that object), as birth gives every unit its owner
+inline void keep(u32 at, u32 bytes) { g_kept.push_back({at, bytes}); }     // o4fs52 (patch_keep.py): the edit of the odd cases leaves these bytes as the start set them: a word the game always has valid
 constexpr u32 slot(u32 offset) { return VSTUB + 4 * offset; }                       // the made-up virtual function at table + offset, as callee: answer(slot(0x5C), 1)
 }
 #define SETUP(address) static void setup_##address(x32::Cpu& c, x32::u32 self); static ori::HandSetup hand_##address{address, setup_##address, nullptr}; \

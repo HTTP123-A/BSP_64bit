@@ -68,7 +68,7 @@ void rings() {
     plain("limitThrottle", 0x9E6A90, 0, false); plain("updateRing", 0x9F3090, 1, false); plain("resetRing", 0x9F30F0, 0, false); plain("enterGunFight", 0x9F3220, 0, true); plain("leaveGunFight", 0x9E6480, 0, true);
     compare("stepGunFight", 0x9F3240, 1500, [](Run& go, Random& r) {
         Fight s(r); reinterpret_cast<GunFightState*>(s.state)->untilLanding = r.number(-0.5f, 1); if (s.target && r.chance(5)) s.target->dead = 1;
-        auto* f = fresh<Formation>(); f->count = r.below(5); setRef(s.ship->formation, f);
+        auto* f = fresh<Formation>(); f->count = r.below(5); test::setGroup(s.ship, f);
         for (s32 i = 0; i < f->count; ++i) { Ship* u = r.chance(20) ? s.ship : s.newShip(0, 900); x32::m32(addressOf(f) + 0x18 + 0x34 * static_cast<u32>(i)) = addressOf(static_cast<Unit*>(u)); }
         go(0x9F3240, s.state, {r.number(0, 1)}); return s.showRing(); });
     for (u32 va : {0x9E5E00u, 0x9E5E30u, 0x9E6120u}) compare(va == 0x9E5E00 ? "targetBase" : va == 0x9E5E30 ? "isShipTarget" : "goalOf", va, 200, [va](Run& go, Random& r) {
@@ -79,8 +79,8 @@ void rings() {
     compare("scoreAim", 0x9E6870, 600, [](Run& go, Random& r) { Fight s(r); auto* a = fresh<float>(4); a[0] = r.number(0, 3.14f); a[1] = r.number(0.01f, 0.5f); a[2] = r.number(0, 6); a[3] = r.number(0, 3); RingSlot& t = s.ring.slots[r.below(60)]; go(0x9E6870, &t, {a}); return s.numbersOf(&t.damage, 10); });
     compare("roomAhead", 0x9E6640, 1500, [](Run& go, Random& r) { Fight s(r); RingSlot& t = s.ring.slots[r.below(60)]; go(0x9E6640, &t, {r.number(0, 1), r.number(0, 6), r.below(2), r.below(2), r.number(50, 200)}); return floating(go) + s.numbersOf(&t.damage, 10) + say(" %d", t.isBlocked) + s.numbersOf(&t.room, 2); });
     compare("wayHeading", 0x9E46F0, 800, [](Run& go, Random& r) {
-        Fight s(r); Navigation& n = s.brain->navigation; auto* p = fresh<Point>(); *p = {r.number(-99, 99), r.number(-99, 99)}; auto* sides = fresh<u8>(2); sides[0] = sides[1] = 7; setRef(n.plan, &n.plans[r.below(2)]); n.plan->state = r.below(2);
-        auto* a = fresh<PathNode>(3); setRef(n.plan->first, a); if (r.chance(80)) setRef(a[0].next, a + 1); if (r.chance(80)) setRef(a[1].next, a + 2); a[1].side = static_cast<s8>(r.below(3) - 1); a[0].side = static_cast<s8>(r.below(3) - 1);
+        Fight s(r); Navigation& n = s.brain->navigation; auto* p = fresh<Point>(); *p = {r.number(-99, 99), r.number(-99, 99)}; auto* sides = fresh<u8>(2); sides[0] = sides[1] = 7; setRef(n.shellPlan, &n.shellPlans[r.below(2)]); n.shellPlan->state = r.below(2);
+        auto* a = fresh<PathNodeShell>(3); setRef(n.shellPlan->first, a); if (r.chance(80)) setRef(a[0].next, a + 1); if (r.chance(80)) setRef(a[1].next, a + 2); a[1].side = static_cast<s8>(r.below(3) - 1); a[0].side = static_cast<s8>(r.below(3) - 1);
         if (r.chance(90)) setRef(n.ship, s.ship); if (Director* d = directorOf(s.ship)) { auto* t = reinterpret_cast<Target*>(reinterpret_cast<u8*>(d) + 0x20); t->isPlace = r.chance(70); t->place = r.chance(10) ? s.ship->place : *s.place(900); }
         go(0x9E46F0, &n, {p, sides, sides + 1}); return floating(go) + say(" %d %d", sides[0], sides[1]); });
 }

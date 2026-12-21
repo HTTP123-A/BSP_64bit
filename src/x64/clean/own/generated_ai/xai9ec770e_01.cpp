@@ -1,6 +1,11 @@
 // xai9ec770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/driver_state.h"
+#include "own/ai/tube_cache.h"
+#include "own/ships/lever_rates.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai9ec770e_calls.h"
+#include "own/weapons/director/state/settings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ec770e {
@@ -10,7 +15,7 @@ bool ShipAi_ObstacleSideAccepted(ShipAi* self, Recon* recon) {
     if (s32(self->recon_3F0.address) < 0) return false;
     auto* unitInstance_3FC = self->unitInstance_3FC.get();
     auto* weaponDirectorDirect = exe::UnitInstance_WeaponDirectorDirect(unitInstance_3FC);
-    if (weaponDirectorDirect->field_241 == 0) return false;
+    if (::weapons::director::shipSettingsOf(weaponDirectorDirect).avoidsShips == 0) return false;
     const s32 singleton = exe::GameSettings_GetSingleton(unitInstance_3FC);
     if (pointer<Entity>(singleton)->next == 0) return false;
     if (recon != pointer<Recon>(0x3)) {
@@ -38,7 +43,7 @@ float UnitBot_ComputeThrottleCeiling(UnitBot* self, float x1, float x2, float x3
     const s32 singleton7 = exe::GameSettings_GetSingleton(0);
     float interpolateClamped4 = exe::Math_InterpolateClamped(1.0f, x3, 0, pointer<Entity>(singleton7)->field_6E8, interpolateClamped2);
     auto* child_3FC = self->field_3FC.get();
-    float x_980 = child_3FC->field_980;
+    float x_980 = ::ships::controlsOf(child_3FC).throttle;
     if (!(x_980 > 0.0f)) x_980 = -0.0f - x_980;
     if (interpolateClamped3 > x_980) {
         interpolateClamped4 = interpolateClamped3;
@@ -69,7 +74,7 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
         result = callVirtual<GameSettings*>(self->unitInstance_3FC.get(), 133);
     }
     else {
-        result = exe::ShipGroup_ControllerAreaKey(self->unitInstance_3FC->shipGroup_284);
+        result = exe::ShipGroup_ControllerAreaKey(pointer<ShipGroup>(::units::roleOf(self->unitInstance_3FC.get()).group));
     }
     self->gameSettings_308.address = addressOf(result);
     if (callVirtual<bool>(self->unitInstance_3FC.get(), 23 /* IsKindOf */, {12}) && callVirtual<bool>(self->unitInstance_3FC.get(), 67)) {
@@ -185,8 +190,8 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
             }
         }
         else if (0.0 >= local.field_0) {
-            const s32 value_1C4 = self->field_1C4;
-            if (value_1C4 != 3 && value_1C4 != 2) {
+            const s32 mode = game::ai::steeringOf(self).mode;
+            if (mode != game::ai::kGoToPointDirectly && mode != game::ai::kGoToPoint) {
                 self->gameSettings_310.address = self->gameSettings_164.address;
                 self->field_320 = float(10000000000.0);
                 self->field_31C = float(10000000000.0);
@@ -199,8 +204,9 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
                     const s32 singleton9 = exe::GameSettings_GetSingleton(0);
                     const double uniformFloatRange2 = exe::Random_UniformFloatRange(1, pointer<Entity>(singleton9)->field_1F4, pointer<Entity>(singleton8)->field_1F8);
                     self->field_314 = float(uniformFloatRange2 + self->field_314);
-                    vector2f2.field_0 = self->field_1DC.field_0;
-                    vector2f2.field_4 = self->field_1DC.field_4;
+                    const game::ai::Point goal = game::ai::steeringOf(self).goal;
+                    vector2f2.field_0 = goal.x;
+                    vector2f2.field_4 = goal.y;
                     vector2f.field_0 = float(double(vector2f2.field_0) - self->field_31C);
                     vector2f.field_4 = float(double(vector2f2.field_4) - self->field_320);
                     const double value_42 = vector2f.field_4;
@@ -249,12 +255,13 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
     exe::TRIV_body(self->gameSettings_30C);
     auto* gameSettings_3102 = self->gameSettings_310.get();
     if (s32(addressOf(gameSettings_3102)) < s32(self->gameSettings_30C.address)) {
-        auto* vector2f3 = &self->field_1DC;
+        const game::ai::Point goal = game::ai::steeringOf(self).goal;
+        auto* vector2f3 = &goal;
         local.field_0 = self->field_318;
         const double value_06 = local.field_0;
         local.field_0 = float(value_06 * value_06);
-        vector2f2.field_0 = float(double(self->field_184.field_0) - vector2f3->field_0);
-        vector2f2.field_4 = float(double(self->field_184.field_4) - vector2f3->field_4);
+        vector2f2.field_0 = float(double(self->field_184.field_0) - vector2f3->x);
+        vector2f2.field_4 = float(double(self->field_184.field_4) - vector2f3->y);
         const double value_43 = vector2f2.field_4;
         const double value_07 = vector2f2.field_0;
         vector2f.field_0 = float(value_43 * value_43 + value_07 * value_07);
@@ -357,446 +364,6 @@ void ShipAi_SelectNavigationLayer(ShipAi* self, float x1) {
     exe::TRIV_body(self->gameSettings_30C);
 }
 
-// 9ED3E0
-void ShipAi_RefreshPathPlan(ShipAi* self, float x1) {
-    float x{};
-    float x2{};
-    if (!exe::UnitInstance_IsOccupantOwner(self->unitInstance_3FC)) {
-        x = 2e+01f;
-        x2 = 2e+01f;
-    }
-    else {
-        x2 = exe::ShipGroup_StationExtent(self->unitInstance_3FC->shipGroup_284) + 2e+01f;
-        if (x2 > 6e+02f) x2 = 6e+02f;
-        x = exe::ShipGroup_StationExtent_70D5D0(self->unitInstance_3FC->shipGroup_284) + 2e+01f;
-        if (x > 6e+02f) x = 6e+02f;
-    }
-    s32 value_2FC = self->field_2FC;
-    if (exe::ShipAiPathPlan_CorridorWidthChanged(self->shipAiPathPlan_2F4, x2, x)) value_2FC = 1;
-    if (exe::ShipAiPathPlan_CorridorWidthChanged(self->shipAiPathPlan_2F8, x2, x)) value_2FC = 1;
-    self->field_2FC = u8(value_2FC);
-    if (u8(value_2FC) == 0 && self->shipAiPathPlan_2F4->state == 0) {
-        auto* shipAiPathPlan_2F8 = self->shipAiPathPlan_2F8.get();
-        if (shipAiPathPlan_2F8->state == 0) {
-            auto* vector2f = &self->field_184;
-            exe::ShipAi_RequestPathPlan(shipAiPathPlan_2F8, vector2f, &self->field_1DC, self->gameSettings_30C, self->unitInstance_3FC->field_9C8);
-            self->field_2FC = 1;
-        }
-    }
-    if (self->field_2FC != 0) {
-        auto* shipAiPathPlan_2F82 = self->shipAiPathPlan_2F8.get();
-        const s32 state = shipAiPathPlan_2F82->state;
-        if (state != 1 && state <= 3) {
-            if (state == 2) exe::ShipAiPathPlan_Reset(shipAiPathPlan_2F82);
-            auto* shipAiPathPlan_2F83 = self->shipAiPathPlan_2F8.get();
-            auto* vector2f2 = &self->field_184;
-            exe::ShipAi_RequestPathPlan(shipAiPathPlan_2F83, vector2f2, &self->field_1DC, self->gameSettings_30C, self->unitInstance_3FC->field_9C8);
-        }
-        exe::ShipAiPathSearch_Tick(self->shipAiPathPlan_2F8, x1);
-        auto* shipAiPathPlan_2F84 = self->shipAiPathPlan_2F8.get();
-        if (shipAiPathPlan_2F84->state > 3) {
-            auto* shipAiPathPlan_2F4 = self->shipAiPathPlan_2F4.get();
-            self->field_2FC = 0;
-            self->shipAiPathPlan_2F4.address = addressOf(shipAiPathPlan_2F84);
-            self->shipAiPathPlan_2F8.address = addressOf(shipAiPathPlan_2F4);
-        }
-        return;
-    }
-    const s32 value_9C8 = self->unitInstance_3FC->field_9C8;
-    auto* vector2f3 = &self->field_1DC;
-    if (exe::ShipAi_RequestPathPlan(self->shipAiPathPlan_2F4, &self->field_184, vector2f3, self->gameSettings_30C, value_9C8)) {
-        exe::ShipAiPathSearch_Tick(self->shipAiPathPlan_2F4, x1);
-        return;
-    }
-    auto* shipAiPathPlan_2F42 = self->shipAiPathPlan_2F4.get();
-    if (shipAiPathPlan_2F42->state != 0) shipAiPathPlan_2F42->state = 2;
-    auto* shipAiPathPlan_2F85 = self->shipAiPathPlan_2F8.get();
-    self->field_2FC = 1;
-    auto* first = shipAiPathPlan_2F85->first.get();
-    if (first) callVirtual(first, 0, {1});
-    shipAiPathPlan_2F85->current = 0;
-    shipAiPathPlan_2F85->first.address = 0;
-    shipAiPathPlan_2F85->value2c4 = 0;
-    shipAiPathPlan_2F85->field_38 = 0;
-    shipAiPathPlan_2F85->best = 1e+07f;
-    shipAiPathPlan_2F85->state = 0;
-    auto* shipAiPathPlan_2F86 = self->shipAiPathPlan_2F8.get();
-    exe::ShipAi_RequestPathPlan(shipAiPathPlan_2F86, &self->field_184, vector2f3, self->gameSettings_30C, self->unitInstance_3FC->field_9C8);
-}
-
-// 9EF230
-void ShipAi_RefreshObstacleSectors(ShipAi* self) {
-    const float bodyAxisSpeed = exe::UnitController_GetBodyAxisSpeed(self->unitInstance_3FC->unitController_1018);
-    auto* unitInstance_3FC = self->unitInstance_3FC.get();
-    auto* vehicleClass_538 = unitInstance_3FC->vehicleClass_538.get();
-    float x = vehicleClass_538->shipSpeed * 0.1f;
-    if (bodyAxisSpeed > x) x = bodyAxisSpeed;
-    const float x2 = x + 3.0f;
-    const s32 value_A18 = self->field_A18;
-    const bool yes = value_A18 >= 2;
-    s32 value = value_A18 & 0x80000001u;
-    const float x3 = x2 * x2 / vehicleClass_538->field_508 * 0.55f + floatOf(unitInstance_3FC->field_9C8) * 0.6f;
-    if (value < 0) value = ((value - 1) | 0xFFFFFFFEu) + 1;
-    const bool yes2 = value != 0;
-    if (value_A18 < 3) {
-        self->field_A18 = value_A18 + 1;
-    }
-    else {
-        self->field_A18 = 0;
-    }
-    if (yes2 < 6) {
-        auto* shipAi = advance(self, (yes2 + yes * 6) * 44 + 2056);
-        s32 value2 = (u32(5 - yes2) >> 1) + 1;
-        for (;;) {
-            shipAi->navigation = x3;
-            exe::ShipAi_ScanObstacleSector(shipAi, self);
-            shipAi = advance(shipAi, 88);
-            const s32 value3 = value2 - 1;
-            if (value2 == 1) break;
-            value2 = value3;
-        }
-    }
-}
-
-// 9F0100
-// to polish: block left with break, long
-void ShipAi_OrderTailNeighbourPass(ShipAi* self, float x1) {
-    Object_22 local{};
-    if (self->field_35C == 0) {
-        local.field_28 = bitsOf(exe::UnitController_GetBodyAxisSpeed(self->unitInstance_3FC->unitController_1018));
-        local.field_28 &= 0x7FFFFFFFu;
-        if (1.0f > floatOf(local.field_28)) {
-            if (self->field_604 <= 0) return;
-            auto* object = &self->field_608;
-            s32 value = 0;
-            for (;;) {
-                if (exe::ShipAi_NeighbourPassSideGate(object->shipAi_0, self->unitInstance_3FC, x1)) {
-                    auto* shipAi_0 = object->shipAi_0.get();
-                    shipAi_0->field_88 = 0;
-                    shipAi_0->field_75 = 0;
-                }
-                ++value;
-                object = advance(object, 4);
-                if (value >= self->field_604) return;
-            }
-        }
-    }
-    if (self->field_604 <= 0) return;
-    auto* object2 = &self->field_608;
-    s32 value2 = 0;
-    s32 value3 = 0;
-    do {
-        if (exe::ShipAi_NeighbourPassSideGate(object2->shipAi_0, self->unitInstance_3FC, x1)) value2 = 1;
-        ++value3;
-        object2 = advance(object2, 4);
-    } while (value3 < self->field_604);
-    if (u8(value2) == 0) return;
-    auto* unitInstance_3FC = self->unitInstance_3FC.get();
-    Object_22 local2{};
-    local2.field_10 = self->field_184.field_0;
-    local2.field_14 = self->field_184.field_4;
-    float result = callVirtualFloat(unitInstance_3FC, 20 /* GetHullHeading */);
-    const s32 value_35C = self->field_35C;
-    local2.field_0 = self->field_1AC;
-    const float x_1B0 = self->field_1B0;
-    local.field_27 = 0;
-    local2.field_4 = x_1B0;
-    if (value_35C == 2) {
-        result = exe::Math_AddWrappedAngle(result, 0x40490fdb);
-        local2.field_0 = -0.0f - local2.field_0;
-        local2.field_4 = -0.0f - local2.field_4;
-    }
-    u32 value_28{};
-    s32 value4{};
-    do {
-        const float subtractWrappedAngle = exe::Math_SubtractWrappedAngle(self->field_324, result);
-        const s32 singleton = exe::GameSettings_GetSingleton(0);
-        float x = 1.5707964f - self->field_324;
-        value_28 = singleton + 384;
-        local.field_28 = value_28;
-        if (std::fabs(subtractWrappedAngle) > 0.08726647f) {
-            local.field_8 = x;
-            const float x_8 = local.field_8;
-            if (0.0f > x_8) local.field_8 = x_8 + 6.2831855f;
-            local.field_18 = float(std::cos(double(local.field_8)));
-            const float x_18 = local.field_18;
-            const float x2 = float(std::sin(double(local.field_8)));
-            const s32 value_35C2 = self->field_35C;
-            const float x3 = -0.0f - x_18;
-            local2.field_18 = x_18;
-            local2.field_1C = x2;
-            local2.field_8 = x2;
-            local2.field_C = x3;
-            local.field_0 = -0.0f - x2;
-            local.field_4 = -0.0f - x3;
-            local.field_27 = 1;
-            if (value_35C2 == 2) {
-                if (!(0.0f > subtractWrappedAngle)) {
-                    const float x_190 = self->field_190;
-                    local.field_1C = self->field_18C;
-                    local.field_20 = x_190;
-                    const float x_3CC = self->field_3CC;
-                    local.field_10 = x_3CC * local.field_0;
-                    local.field_14 = x_3CC * local.field_4;
-                    local.field_0 = local.field_10 + local.field_1C;
-                    local.field_4 = local.field_14 + local.field_20;
-                    local.field_2C = local.field_0;
-                    local.field_30 = local.field_4;
-                    value4 = 0;
-                    break;
-                }
-                const float x_198 = self->field_198;
-                local.field_1C = self->field_194;
-                local.field_20 = x_198;
-                const float x_3CC2 = self->field_3CC;
-                local.field_10 = x_3CC2 * x2;
-                local.field_14 = x_3CC2 * local2.field_C;
-                local.field_0 = local.field_10 + local.field_1C;
-                local.field_4 = local.field_14 + local.field_20;
-                local.field_2C = local.field_0;
-                local.field_30 = local.field_4;
-            }
-            else {
-                if (subtractWrappedAngle > 0.0f) {
-                    const float x_1982 = self->field_198;
-                    local.field_1C = self->field_194;
-                    local.field_20 = x_1982;
-                    const float x_3CC3 = self->field_3CC;
-                    local.field_10 = x_3CC3 * local.field_0;
-                    local.field_14 = x_3CC3 * local.field_4;
-                    local.field_0 = local.field_10 + local.field_1C;
-                    local.field_4 = local.field_14 + local.field_20;
-                    local.field_2C = local.field_0;
-                    local.field_30 = local.field_4;
-                    value4 = 0;
-                    break;
-                }
-                const float x_1902 = self->field_190;
-                local.field_1C = self->field_18C;
-                local.field_20 = x_1902;
-                const float x_3CC4 = self->field_3CC;
-                local.field_10 = x_3CC4 * x2;
-                local.field_14 = x_3CC4 * local2.field_C;
-                local.field_0 = local.field_10 + local.field_1C;
-                local.field_4 = local.field_14 + local.field_20;
-                local.field_2C = local.field_0;
-                local.field_30 = local.field_4;
-            }
-        }
-        else {
-            local.field_2C = local2.field_10;
-            local.field_30 = local2.field_14;
-            if (0.0f > x) x += 6.2831855f;
-            local.field_18 = float(std::cos(double(x)));
-            const float x_182 = local.field_18;
-            const float x4 = float(std::sin(double(x)));
-            local.field_10 = -x4;
-            const float x_3CC5 = self->field_3CC;
-            local2.field_1C = x4;
-            local2.field_8 = x4;
-            local2.field_18 = x_182;
-            const float x5 = -0.0f - x_182;
-            local.field_14 = -0.0f - x5;
-            local.field_0 = local.field_10 * x_3CC5;
-            local2.field_C = x5;
-            local.field_4 = x_3CC5 * local.field_14;
-            local.field_10 = local.field_0 + local2.field_10;
-            local.field_14 = local.field_4 + local2.field_14;
-            local.field_1C = local.field_10;
-            local.field_20 = local.field_14;
-        }
-        value4 = 1;
-    } while (false);
-    const s32 value_604 = self->field_604;
-    local.field_18 = 0.0f;
-    Object_22 local3{};
-    u32 local4[2]{};
-    u32 local5[2]{};
-    u32 local6[2]{};
-    if (value_604 > 0) {
-        auto* object3 = &self->field_608;
-        Object_23* result2{};
-        UnitInstance* unitInstance_3FC2{};
-        Object_23* result3{};
-        u32 value_282{};
-        Object_23* result4{};
-        float x_10{};
-        float x_30{};
-        float x_14{};
-        float x_34{};
-        bool leave{};
-        float x_20{};
-        float x6{};
-        float x_38{};
-        float x_C{};
-        float x_3C{};
-        float x7{};
-        ShipAi* shipAi_02{};
-        float x8{};
-        float x9{};
-        float x_3CC6{};
-        for (;;) {
-            if (exe::ShipAi_NeighbourPassSideGate(object3->shipAi_0, self->unitInstance_3FC, 0)) {
-                auto* shipAi_03 = object3->shipAi_0.get();
-                local2.field_28 = bitsOf(shipAi_03->field_44 - local.field_2C);
-                local2.field_2C = shipAi_03->field_48 - local.field_30;
-                const float x_28 = floatOf(local2.field_28);
-                local.field_0 = x_28;
-                const float x_2C = local2.field_2C;
-                local.field_4 = x_2C;
-                local.field_C = x_2C * local2.field_1C + x_28 * local2.field_18;
-                const float x_3E4 = self->field_3E4;
-                const float x10 = local.field_27 == 0 ? -(x_3E4 + 2e+02f) : -x_3E4;
-                const float x_C2 = local.field_C;
-                if (x_C2 >= x10) {
-                    if (x_C2 > self->field_32C + pointer<Object_11>(value_28)->field_48) {
-                        auto* shipAi_04 = object3->shipAi_0.get();
-                        shipAi_04->field_88 = 0;
-                        shipAi_04->field_75 = 0;
-                        value_28 = local.field_28;
-                        object3->shipAi_0->field_7C = 0.9f;
-                    }
-                    else {
-                        auto* shipAi_05 = object3->shipAi_0.get();
-                        local.field_8 = x_28 * local2.field_8 + x_2C * local2.field_C;
-                        const float x_82 = local.field_8;
-                        local.field_C = x_82;
-                        local.field_C = floatOf(bitsOf(local.field_C) & 0x7FFFFFFFu);
-                        if (local.field_C > shipAi_05->field_5C + pointer<Object_11>(value_28)->field_4C) {
-                            shipAi_05->field_88 = 0;
-                            shipAi_05->field_75 = 0;
-                            value_28 = local.field_28;
-                            object3->shipAi_0->field_7C = 0.9f;
-                        }
-                        else {
-                            const s32 value_88 = shipAi_05->field_88;
-                            float x11{};
-                            if (value_88 == 1) {
-                                x11 = -0.0f - self->unitInstance_3FC->field_9CC;
-                            }
-                            else {
-                                x11 = value_88 != 2 ? 0.0f : self->unitInstance_3FC->field_9CC;
-                            }
-                            if (x_82 >= x11) {
-                                exe::ShipAi_NeighbourPostPassSide(shipAi_05, self->unitInstance_3FC, 1);
-                                value_28 = local.field_28;
-                                object3->shipAi_0->field_7C = 0.9f;
-                            }
-                            else {
-                                exe::ShipAi_NeighbourPostPassSide(shipAi_05, self->unitInstance_3FC, 2);
-                                value_28 = local.field_28;
-                                object3->shipAi_0->field_7C = 0.9f;
-                            }
-                        }
-                    }
-                }
-                else {
-                    do {
-                        shipAi_02 = object3->shipAi_0.get();
-                        result2 = exe::ShipAi_ObstacleNodeSupportPoint(shipAi_02, local5, &local2);
-                        local.field_34 = result2->field_0;
-                        local.field_38 = result2->field_4;
-                        local2.field_30 = local.field_34 - local2.field_10;
-                        local2.field_34 = local.field_38 - local2.field_14;
-                        x_30 = local2.field_30;
-                        local.field_0 = x_30;
-                        x_34 = local2.field_34;
-                        local.field_4 = x_34;
-                        local.field_C = x_30 * local2.field_0 + x_34 * local2.field_4;
-                        leave = false;
-                        if (local.field_C > -(x_3E4 + 2e+02f)) {
-                            local.field_10 = local.field_1C - shipAi_02->field_44;
-                            local.field_14 = local.field_20 - shipAi_02->field_48;
-                            x_10 = local.field_10;
-                            local.field_0 = x_10;
-                            x_14 = local.field_14;
-                            local.field_4 = x_14;
-                            local.field_C = x_10 * x_10 + x_14 * x_14;
-                            x_C = local.field_C;
-                            if (x_C > 1e-10) {
-                                local.field_C = std::sqrt(x_C);
-                                local.field_8 = local.field_C;
-                            }
-                            else {
-                                local.field_8 = 0.0f;
-                            }
-                            do {
-                                unitInstance_3FC2 = self->unitInstance_3FC.get();
-                                if (u8(value4) == 0) {
-                                    if (shipAi_02->field_88 != 1) {
-                                        x7 = unitInstance_3FC2->field_9CC + local.field_8;
-                                        break;
-                                    }
-                                }
-                                else if (shipAi_02->field_88 != 2) {
-                                    x7 = unitInstance_3FC2->field_9CC + local.field_8;
-                                    break;
-                                }
-                                x7 = local.field_8 - unitInstance_3FC2->field_9CC;
-                            } while (false);
-                            local.field_8 = x7;
-                            x_3CC6 = self->field_3CC;
-                            if (x_3CC6 >= local.field_8) {
-                                local3.field_0 = -0.0f - local.field_10;
-                                local3.field_4 = -0.0f - local.field_14;
-                                result3 = exe::ShipAi_ObstacleNodeSupportPoint(shipAi_02, local4, &local3);
-                                local.field_34 = result3->field_0;
-                                value_282 = local.field_28;
-                                local.field_38 = result3->field_4;
-                                local2.field_20 = local.field_1C - local.field_34;
-                                at<float>(&local2, 36) = local.field_20 - local.field_38;
-                                x_20 = local2.field_20;
-                                local.field_0 = x_20;
-                                x6 = at<float>(&local2, 36);
-                                local.field_4 = x6;
-                                if (x_3CC6 > pointer<Object_11>(value_282)->field_4C) {
-                                    x8 = self->field_3CC - pointer<Object_11>(value_282)->field_4C;
-                                    local.field_C = x6 * x6 + x_20 * x_20;
-                                    if (x8 * x8 > local.field_C) break;
-                                }
-                                exe::ShipAi_NeighbourPostPassSide(shipAi_02, unitInstance_3FC2, (u8(value4) != 0) + 1);
-                                value_28 = local.field_28;
-                                object3->shipAi_0->field_7C = 0.9f;
-                                leave = true;
-                            }
-                            else {
-                                result4 = exe::ShipAi_ObstacleNodeSupportPoint(shipAi_02, local6, &local);
-                                local.field_34 = result4->field_0;
-                                local.field_38 = result4->field_4;
-                                local2.field_38 = local.field_1C - local.field_34;
-                                local2.field_3C = local.field_20 - local.field_38;
-                                x_38 = local2.field_38;
-                                local.field_0 = x_38;
-                                x_3C = local2.field_3C;
-                                local.field_4 = x_3C;
-                                x9 = self->field_3CC + at<float>(pointer<u8>(local.field_28), 76);
-                                local.field_C = x_3C * x_3C + x_38 * x_38;
-                                if (!(local.field_C > x9 * x9)) {
-                                    exe::ShipAi_NeighbourPostPassSide(shipAi_02, unitInstance_3FC2, (u8(value4) != 0 ? -1 : 0) + 2);
-                                    value_28 = local.field_28;
-                                    object3->shipAi_0->field_7C = 0.9f;
-                                    leave = true;
-                                }
-                            }
-                        }
-                    } while (false);
-                    if (!leave) {
-                        shipAi_02->field_75 = 0;
-                        shipAi_02->field_88 = 0;
-                        value_28 = local.field_28;
-                        object3->shipAi_0->field_7C = 0.9f;
-                    }
-                }
-            }
-            const s32 value5 = s32(bitsOf(local.field_18)) + 1;
-            object3 = advance(object3, 4);
-            const s32 value_6042 = self->field_604;
-            local.field_18 = floatOf(value5);
-            if (value5 >= value_6042) return;
-        }
-    }
-}
-
 // 9F0AD0
 // to polish: 12 places without a name
 void ShipAi_AdmitTorpedoContactTrack_Provisional(ShipAi* self, s32 arg1) {
@@ -848,214 +415,6 @@ void ShipAi_AdmitTorpedoContactTrack_Provisional(ShipAi* self, s32 arg1) {
     ++self->field_400;
 }
 
-// 9F0D20
-void ShipAi_NeighbourListAdd(ShipAi* self, s32 arg1) {
-    if (self->field_604 >= 128 || (self->unitInstance_3FC->field_6B8 >= 0 && arg1 != 0 && callVirtual<bool>(pointer<void>(arg1), 23, {8}))) {
-        return;
-    }
-    if (!exe::VehicleClass_IsTorpedoBoatOrSmallLandingShip(self->unitInstance_3FC->vehicleClass_538) && !callVirtual<bool>(self->unitInstance_3FC.get(), 23 /* IsKindOf */, {8})) {
-        auto* recon_54 = pointer<EntityPose>(arg1)->recon_54.get();
-        auto* unitInstance_3FC = self->unitInstance_3FC.get();
-        if (unitInstance_3FC->recon_54.get() != recon_54 && recon_54 != pointer<Recon>(0x2) && callVirtual<bool>(pointer<void>(arg1), 23, {8})) {
-            return;
-        }
-    }
-    const s32 singleton = exe::GameSettings_GetSingleton(0);
-    const float x = pointer<Entity>(singleton)->field_180.field_14 + 1.2f;
-    if (self->field_604 > 0) {
-        auto* object = &self->field_608;
-        s32 value = 1;
-        s32 value2 = 0;
-        do {
-            auto* shipAi_0 = object->shipAi_0.get();
-            if (shipAi_0->deadline158 == arg1) {
-                if (x > shipAi_0->field_78) shipAi_0->field_78 = x;
-                value = 0;
-            }
-            ++value2;
-            object = advance(object, 4);
-        } while (value2 < self->field_604);
-        if (u8(value) == 0) return;
-    }
-    auto* allocate2 = as<ShipAi>(allocate(144u));
-    ShipAi* obstacleNodeConstruct{};
-    if (!allocate2) {
-        obstacleNodeConstruct = nullptr;
-    }
-    else {
-        obstacleNodeConstruct = exe::ShipAi_ObstacleNodeConstruct(allocate2, arg1, self, x);
-    }
-    at<s32>(&self->field_608, self->field_604 * 4) = addressOf(obstacleNodeConstruct);
-    ++self->field_604;
-}
-
-// 9F0EA0
-// to polish: block left with break
-void ShipAi_NeighbourListRefresh(ShipAi* self, s32 extra, float x1) {
-    auto* unitInstance_3FC = self->unitInstance_3FC.get();
-    if (unitInstance_3FC->poseIsFresh == 0) exe::EntityPose_RefreshWorld(unitInstance_3FC, extra);
-    const s32 place = unitInstance_3FC->place;
-    const s32 value_104 = unitInstance_3FC->field_104;
-    struct { Object_29 part; u8 rest[4]; } local_{};
-    Object_29& local = local_.part;
-    auto* result = callVirtual<Vec3*>(self->unitInstance_3FC.get(), 13 /* GetVelocityVector */, {&local});
-    const float z = result->z;
-    const float x = result->x;
-    u32 value = bitsOf(z);
-    const float x2 = floatOf(value);
-    local.field_0 = x;
-    local.field_4 = z;
-    const float x3 = x2 * x2 + x * x;
-    const float x4 = !(x3 > 1e-10) ? 0.0f : std::sqrt(x3);
-    auto* unitInstance_3FC2 = self->unitInstance_3FC.get();
-    auto* vehicleClass_538 = unitInstance_3FC2->vehicleClass_538.get();
-    const s32 singleton = exe::GameSettings_GetSingleton(unitInstance_3FC2);
-    const float x5 = vehicleClass_538->shipSpeed * pointer<Entity>(singleton)->field_180.field_38;
-    if (0.001f > x4) {
-        local.field_0 = 0.0f;
-        local.field_4 = 0.0f;
-    }
-    else if (x5 > x4) {
-        const float x6 = x5 / x4;
-        local.field_0 = x6 * x;
-        local.field_4 = x6 * floatOf(value);
-    }
-    auto* unitInstance_3FC3 = self->unitInstance_3FC.get();
-    const float x7 = floatOf(unitInstance_3FC3->field_9C8) * 0.55f;
-    const float x8 = unitInstance_3FC3->field_9CC * 0.75f;
-    if (self->field_604 > 0) {
-        auto* object = &self->field_608;
-        s32 value2 = 0;
-        s32 value3 = 0;
-        s32 value4 = 0;
-        Recon* recon_3F0{};
-        Object_9* weaponDirectorDirect{};
-        s32 singleton2{};
-        Recon* recon{};
-        UnitInstance* unitInstance_3FC4{};
-        do {
-            auto* shipAi_0 = object->shipAi_0.get();
-            const float x9 = shipAi_0->field_78 - x1;
-            shipAi_0->field_78 = x9;
-            if (x9 > 0.0f) {
-                const s32 deadline158 = shipAi_0->deadline158;
-                if (deadline158 != 0 && pointer<EntityPose>(deadline158)->field_5E == 0) {
-                    do {
-                        exe::ShipAi_NeighbourNearBoxRefresh(shipAi_0, &local);
-                        recon = pointer<Recon>(at<s32>(pointer<u8>(shipAi_0->deadline158), 84));
-                        if (s32(self->recon_3F0.address) < 0) {
-                            value &= 0xFFFFFF00u;
-                        }
-                        else {
-                            unitInstance_3FC4 = self->unitInstance_3FC.get();
-                            weaponDirectorDirect = exe::UnitInstance_WeaponDirectorDirect(unitInstance_3FC4);
-                            if (weaponDirectorDirect->field_241 == 0) {
-                                value &= 0xFFFFFF00u;
-                            }
-                            else {
-                                singleton2 = exe::GameSettings_GetSingleton(unitInstance_3FC4);
-                                if (pointer<Entity>(singleton2)->next == 0) {
-                                    value &= 0xFFFFFF00u;
-                                }
-                                else {
-                                    if (recon != pointer<Recon>(0x3)) {
-                                        recon_3F0 = self->recon_3F0.get();
-                                        if (recon_3F0 != pointer<Recon>(0x3) && recon != recon_3F0) {
-                                            value &= 0xFFFFFF00u;
-                                            break;
-                                        }
-                                    }
-                                    value = (value & 0xFFFFFF00u) | 1;
-                                }
-                            }
-                        }
-                    } while (false);
-                    const s32 value_1BC = self->field_1BC;
-                    exe::ShipAi_NeighbourAvoidBoxRefresh(shipAi_0, place, value_104, local.field_0, local.field_4, x7, x8, value_1BC, self->field_1C0, value);
-                    value2 = value4;
-                }
-                else {
-                    shipAi_0->field_68 = 1;
-                }
-                if (value2 > 0) at<s32>(&self->field_608, (value3 - value2) * 4) = addressOf(shipAi_0);
-            }
-            else {
-                exe::ObservedOwnerBase_Destroy(shipAi_0);
-                exe::free(shipAi_0);
-                ++value2;
-                value4 = value2;
-            }
-            object = advance(object, 4);
-            ++value3;
-        } while (value3 < self->field_604);
-        if (value2 > 0) self->field_604 -= value2;
-    }
-}
-
-// 9F1160
-// to polish: block left with break
-ShipAi* ShipAi_BrainRecordConstruct(ShipAi* self, s32 arg1) {
-    ShipAi* allocate2{};
-    do {
-        self->turnBudget08 = kTable_ShipAi;
-        exe::ShipAi_NavigationBlockConstruct(&self->navigation, arg1);
-        self->ship = arg1;
-        self->type.address = pointer<EntityPose>(arg1)->field_538.address;
-        self->skill = pointer<EntityPose>(arg1)->field_73C;
-        const s32 value = callVirtual<bool>(pointer<void>(arg1), 23, {8}) ? arg1 : 0;
-        self->submarine = value;
-        self->director.address = pointer<EntityPose>(arg1)->entityCommand_738.address;
-        if (value != 0) {
-            allocate2 = as<ShipAi>(allocate(4u));
-            if (allocate2) {
-                allocate2->turnBudget08 = self->submarine;
-                break;
-            }
-        }
-        allocate2 = nullptr;
-    } while (false);
-    self->shipAi_AC4.address = addressOf(allocate2);
-    self->knowsTubes = 0;
-    self->field_AD0 = 0;
-    self->field_AD4 = 0;
-    self->field_AD8 = 0;
-    self->field_AE0 = 0;
-    self->field_AE4 = 0;
-    self->field_AE8 = 0;
-    self->mostThrottle = 1.0f;
-    self->field_AF4 = 3;
-    self->field_AFC = 0;
-    self->field_B00 = 0;
-    self->field_B04 = 0;
-    self->field_B0C = 0;
-    self->field_B08 = 1;
-    self->field_AF8 = kTable_ShipAi_;
-    self->target = 0;
-    self->field_B24 = 0;
-    self->knowsGoal = 1;
-    self->goal = g_F87574;
-    self->field_B30 = g_F87578;
-    self->field_B34 = g_F8757C;
-    self->field_B38 = 0;
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, 1.0f, 2.0f);
-    self->warningInterval = uniformFloatRange;
-    self->warningLeft = -exe::Random_UniformFloatRange(1, 0, uniformFloatRange);
-    self->field_B44 = 1.0f;
-    self->field_B48 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
-    self->field_B4C = 1.0f;
-    self->field_B50 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
-    self->field_B54 = 2.0f;
-    self->field_B58 = -exe::Random_UniformFloatRange(1, 0, 2.0f);
-    const s32 singleton = exe::GameSettings_GetSingleton(0);
-    const s32 singleton2 = exe::GameSettings_GetSingleton(0);
-    self->field_B44 = exe::Random_UniformFloatRange(1, pointer<Entity>(singleton2)->field_1EC, pointer<Entity>(singleton)->field_1F0);
-    const s32 singleton3 = exe::GameSettings_GetSingleton(0);
-    const s32 singleton4 = exe::GameSettings_GetSingleton(0);
-    self->field_B4C = exe::Random_UniformFloatRange(1, pointer<Entity>(singleton4)->field_180.field_10, pointer<Entity>(singleton3)->field_180.field_14);
-    self->shipAi_4.address = addressOf(exe::CriticalSection_Create());
-    return self;
-}
-
 // 9F39C0
 // to polish: 4 places without a name
 ShipAi* ShipAi_BrainConstruct(ShipAi* self, s32 arg1) {
@@ -1104,31 +463,77 @@ ShipAi* ShipAi_BrainConstruct(ShipAi* self, s32 arg1) {
 }
 
 // ---- functions whose arguments come in registers
-void enter_9F0EA0(Cpu& c) { enterPrivate(c, 1, [&] { return ShipAi_NeighbourListRefresh(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax), incomingArgument<float>(c, 0)); }); }
+
+// Hand-written lifetime rows for the captain and its embedded records.
+ShipAi* constructBrain(ShipAi* self, s32 shipAddress) {
+    self->turnBudget08 = kTable_ShipAi;
+    exe::ShipAi_NavigationBlockConstruct(&self->navigation, shipAddress);
+    self->ship = shipAddress;
+    auto* ship = pointer<EntityPose>(shipAddress);
+    self->type.address = ship->field_538.address;
+    self->skill = ship->field_73C;
+    self->submarine = callVirtual<bool>(ship, 23, {8}) ? shipAddress : 0;
+    self->director.address = ship->entityCommand_738.address;
+    auto* link = self->submarine ? as<ShipAi>(allocate(4u)) : nullptr;
+    if (link) link->turnBudget08 = self->submarine;
+    self->shipAi_AC4.address = addressOf(link);
+
+    // The two tube lists are filled on first use.
+    game::ai::startTubes(self);
+    self->mostThrottle = 1.0f;
+    self->field_AF4 = 3;
+    self->field_AFC = 0;
+    self->field_B00 = 0;
+    self->field_B04 = 0;
+    self->field_B0C = 0;
+    self->field_B08 = 1;
+    self->field_AF8 = kTable_ShipAi_;
+    self->target = 0;
+    self->field_B24 = 0;
+    self->knowsGoal = 1;
+    self->goal = g_F87574;
+    self->field_B30 = g_F87578;
+    self->field_B34 = g_F8757C;
+    self->field_B38 = 0;
+
+    // Keep the random draws in the original order.
+    const float interval = exe::Random_UniformFloatRange(1, 1.0f, 2.0f);
+    auto& warnings = game::ai::startWarnings(self, interval);
+    warnings.left = -exe::Random_UniformFloatRange(1, 0, interval);
+    self->field_B44 = 1.0f;
+    self->field_B48 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
+    self->field_B4C = 1.0f;
+    self->field_B50 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
+    self->field_B54 = 2.0f;
+    self->field_B58 = -exe::Random_UniformFloatRange(1, 0, 2.0f);
+    const s32 singleton = exe::GameSettings_GetSingleton(0);
+    const s32 singleton2 = exe::GameSettings_GetSingleton(0);
+    self->field_B44 = exe::Random_UniformFloatRange(1, pointer<Entity>(singleton2)->field_1EC, pointer<Entity>(singleton)->field_1F0);
+    const s32 singleton3 = exe::GameSettings_GetSingleton(0);
+    const s32 singleton4 = exe::GameSettings_GetSingleton(0);
+    self->field_B4C = exe::Random_UniformFloatRange(1, pointer<Entity>(singleton4)->field_180.field_10, pointer<Entity>(singleton3)->field_180.field_14);
+    self->shipAi_4.address = addressOf(exe::CriticalSection_Create());
+    return self;
+}
+
+x32::Rep lifetimeRows[] = {
+    {EXE_ROW(fn::ships::BSP_ShipAi_BrainRecordConstruct), "ai_ships", "constructBrain", GAME_MEMBER(constructBrain)},
+};
+extern "C" const x32::Fn k3a_009F1160 = GAME_MEMBER(constructBrain); extern "C" void k3_009F1160(x32::Cpu& c) { k3a_009F1160(c); }   // K3 direct target
+const bool lifetimeInstalled = install(lifetimeRows);
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleSideAccepted), "auto_ai", "ShipAi_ObstacleSideAccepted", GAME_MEMBER(ShipAi_ObstacleSideAccepted)},
     {EXE_ROW(fn::planes::BSP_UnitBot_ComputeThrottleCeiling), "auto_ai", "UnitBot_ComputeThrottleCeiling", GAME_MEMBER(UnitBot_ComputeThrottleCeiling)},
     {EXE_ROW(fn::ships::BSP_ShipAi_SelectNavigationLayer), "auto_ai", "ShipAi_SelectNavigationLayer", GAME_MEMBER(ShipAi_SelectNavigationLayer)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshPathPlan), "auto_ai", "ShipAi_RefreshPathPlan", GAME_MEMBER(ShipAi_RefreshPathPlan)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshObstacleSectors), "auto_ai", "ShipAi_RefreshObstacleSectors", GAME_MEMBER(ShipAi_RefreshObstacleSectors)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_OrderTailNeighbourPass), "auto_ai", "ShipAi_OrderTailNeighbourPass", GAME_MEMBER(ShipAi_OrderTailNeighbourPass)},
     {EXE_ROW(fn::weapons::BSP_ShipAi_AdmitTorpedoContactTrack_Provisional), "auto_ai", "ShipAi_AdmitTorpedoContactTrack_Provisional", GAME_MEMBER(ShipAi_AdmitTorpedoContactTrack_Provisional)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_NeighbourListAdd), "auto_ai", "ShipAi_NeighbourListAdd", GAME_MEMBER(ShipAi_NeighbourListAdd)},
-    {s32(game::exe::fn::ships::BSP_ShipAi_NeighbourListRefresh), "auto_ai", "ShipAi_NeighbourListRefresh", enter_9F0EA0},
-    {EXE_ROW(fn::ships::BSP_ShipAi_BrainRecordConstruct), "auto_ai", "ShipAi_BrainRecordConstruct", GAME_MEMBER(ShipAi_BrainRecordConstruct)},
     {EXE_ROW(fn::ships::BSP_ShipAi_BrainConstruct), "auto_ai", "ShipAi_BrainConstruct", GAME_MEMBER(ShipAi_BrainConstruct)},
 };
 extern "C" const x32::Fn k3a_009ECA20 = GAME_MEMBER(ShipAi_SelectNavigationLayer); extern "C" void k3_009ECA20(x32::Cpu& c) { k3a_009ECA20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009EF230 = GAME_MEMBER(ShipAi_RefreshObstacleSectors); extern "C" void k3_009EF230(x32::Cpu& c) { k3a_009EF230(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009F0100 = GAME_MEMBER(ShipAi_OrderTailNeighbourPass); extern "C" void k3_009F0100(x32::Cpu& c) { k3a_009F0100(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F39C0 = GAME_MEMBER(ShipAi_BrainConstruct); extern "C" void k3_009F39C0(x32::Cpu& c) { k3a_009F39C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC770 = GAME_MEMBER(ShipAi_ObstacleSideAccepted); extern "C" void k3_009EC770(x32::Cpu& c) { k3a_009EC770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC7C0 = GAME_MEMBER(UnitBot_ComputeThrottleCeiling); extern "C" void k3_009EC7C0(x32::Cpu& c) { k3a_009EC7C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009ED3E0 = GAME_MEMBER(ShipAi_RefreshPathPlan); extern "C" void k3_009ED3E0(x32::Cpu& c) { k3a_009ED3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F0AD0 = GAME_MEMBER(ShipAi_AdmitTorpedoContactTrack_Provisional); extern "C" void k3_009F0AD0(x32::Cpu& c) { k3a_009F0AD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009F0D20 = GAME_MEMBER(ShipAi_NeighbourListAdd); extern "C" void k3_009F0D20(x32::Cpu& c) { k3a_009F0D20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009F1160 = GAME_MEMBER(ShipAi_BrainRecordConstruct); extern "C" void k3_009F1160(x32::Cpu& c) { k3a_009F1160(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

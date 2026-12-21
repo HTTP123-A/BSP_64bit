@@ -85,7 +85,7 @@ struct HudOrderScreen {
 static_assert(sizeof(HudOrderScreen) == 0x90);
 struct Unit {
     u8 unknown_0[0x284];
-    s32 formation;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x128];
     u8 field_3B0;
     u8 unknown_3B1[0x3];

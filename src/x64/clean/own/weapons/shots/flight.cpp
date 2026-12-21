@@ -1,8 +1,11 @@
 // flight.cpp - the way of bullets, bombs, torpedoes and rockets: the fixed steps, the places between two steps, trails and motors.
+#include "own/ai/ranges.h"
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shots_types.h"
+#include "../projectile/projectile.h"
 
 namespace weapons::shots {
 namespace {
@@ -29,8 +32,8 @@ void placeBullet(Bullet* bullet, float seconds, bool falls) {
 }
 void placeFallingBullet(Bullet* bullet, float seconds) { placeBullet(bullet, seconds, !bullet->flight.cls->fliesStraight); }
 void placeStraightBullet(Bullet* bullet, float seconds) { placeBullet(bullet, seconds, false); }
-void slowDown(Bullet* bullet, float seconds) { bullet->flight.velocity = bullet->flight.velocity - bullet->flight.velocity * seconds; }                        // in water
-float flightSpeed(const Flight* flight) { return lengthOf(flight->velocity); }
+void slowDown(Bullet* bullet, float seconds) { projectile::of(&bullet->flight).drag(seconds); }                        // in water
+float flightSpeed(const Flight* flight) { return projectile::of(flight).speed((game::cpu().cw & 0x300) != 0); }
 float bulletSpeed(const Bullet* bullet) { return flightSpeed(&bullet->flight); }
 void settleBullet(StepPart* step) {                                       // the end of a fixed step
     Flight& flight = bulletOf(step)->flight;
@@ -162,8 +165,7 @@ void leaveWater(Flight* flight, u32) {
     if (flight->waterTrail) call(exe::fn::pointEffect::stopAllParts, flight->waterTrail.get());
 }
 void ageOwner(Flight* flight, float seconds) {                            // after a while a shot can hit the one who fired it
-    flight->ownerIsSafe -= seconds;
-    if (flight->ownerIsSafe < 0.0f) watch(&flight->owner, nullptr);
+    if (projectile::of(flight).graceExpired(seconds)) watch(&flight->owner, nullptr);
 }
 
 // ---- torpedoes
@@ -224,7 +226,7 @@ s32 deriveRange(ShotClass* cls) {
     cls->rangeIsKnown = 1;
     const s32 kind = cls->kind;
     constexpr float kMediumShellDamage = 75.0f, kHeavyShellDamage = 150.0f;   // the larger of least damage and least armour damage
-    constexpr float kDepthChargeRange = 240.0f, kOtherRange = 3000.0f;  // metres
+    constexpr float kDepthChargeRange = 240.0f, kOtherRange = ::game::ai::ranges::fightMetres;  // metres
     if (kind >= kArtilleryShell && kind <= kHeavyShell) {                 // shells: thrown at 45 degrees they get exactly that far
         const float speed = std::sqrt(cls->givenRange * kGravity);
         cls->range = cls->givenRange;
@@ -293,3 +295,8 @@ extern "C" const x32::Fn k3a_00855C20 = GAME_MEMBER(isShorterThan); extern "C" v
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots
+namespace weapons::own {
+bool deriveRange(void* shotClass) { return shots::deriveRange(static_cast<shots::ShotClass*>(shotClass)) != 0; }
+void launchBomb(void* bomb, const void* message) { shots::launch(static_cast<shots::Bomb*>(bomb), static_cast<const shots::LaunchMessage*>(message)); }
+void showBomb(void* bomb, bool visible) { shots::setVisible(static_cast<shots::Bomb*>(bomb), visible); }
+}  // namespace weapons::own

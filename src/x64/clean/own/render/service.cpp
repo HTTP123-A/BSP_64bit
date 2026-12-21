@@ -25,10 +25,10 @@ void setHdr(Service* self, const Hdr* hdr) {
 u32* systemMatrixOf(Service* self) { return &self->systemMatrix; }
 u32 targetsOf(Service* self) { return self->targets; }
 void setSightBlur(Service* self, float a, float b) {
-    constexpr float kLeast = 0.0001f;
+    constexpr double kLeast = 0.0001;
     self->sightBlurA = a;
     self->sightBlurB = b;
-    self->hasSightBlur = b >= kLeast;
+    self->hasSightBlur = !(b < kLeast);
 }
 void setFade(Service* self, float from, float to, float time, float a, float b, float c) {
     self->fadeFrom = from;

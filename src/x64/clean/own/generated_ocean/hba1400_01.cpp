@@ -1,3 +1,4 @@
+#include "own/camera_input/lens.h"
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
 #include "hba1400_calls.h"
@@ -8,7 +9,7 @@ namespace {
 enum VertexBufferFunction { kLock = 4, kUnlock = 5 };
 enum NodeFunction { kAttachToScene = 20 };
 constexpr s32 kFormat16Float4 = 113, kTriangles = 4;
-constexpr float kFar = 50000.0f;
+constexpr float kFar = optics::oceanExtent;
 
 const char* textAt(u32 address) { return pointer<char>(address); }
 

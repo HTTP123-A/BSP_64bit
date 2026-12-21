@@ -64,9 +64,17 @@ float hash21(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.
 Texture2D<float> tHashLattice : register(t11);
 float latticeHash(float2 i) { float2 w = i - 512.0 * round(i / 512.0); return tHashLattice.Load(int3(int2(w) + 256, 0)); }   // i: integer-valued
 #define WK_LATTICE 1
+// Wrap both ends separately. At half periods round-to-even picks either edge.
+float4 latticeQuad(float2 i) {
+    float4 q = float4(i, i + 1.0);
+    int4 t = int4(q - 512.0 * round(q / 512.0)) + 256;
+    return float4(tHashLattice.Load(int3(t.xy, 0)), tHashLattice.Load(int3(t.zy, 0)),
+                  tHashLattice.Load(int3(t.xw, 0)), tHashLattice.Load(int3(t.zw, 0)));
+}
 float vnoise(float2 p) {
     float2 i = floor(p), f = frac(p); float2 w = f * f * (3.0 - 2.0 * f);
-    return lerp(lerp(latticeHash(i), latticeHash(i + float2(1, 0)), w.x), lerp(latticeHash(i + float2(0, 1)), latticeHash(i + float2(1, 1)), w.x), w.y);
+    float4 v = latticeQuad(i);
+    return lerp(lerp(v.x, v.y, w.x), lerp(v.z, v.w, w.x), w.y);
 }
 // cube troi cua game, xu ly nhu ocean0F3 (C91: x cong, y mu, z chia, w do bao hoa), lod theo roughness
 float3 skyGame(float3 d, float lod) {
@@ -177,13 +185,15 @@ PSOUT PS_OceanV5(DX9V IN) {
         // giam tiep theo khoang cach (con 40% o 3 km) -> mang sang/toi xa muot hon
         mac = 0.5 + (mac - 0.5) * v5Mix.w * lerp(1.0, 0.4, saturate(dist / 3000.0));
         // do doc + J + bot tu o song (cascade 0 = dung anh xa cua game) + cascade xoay 30 do, nho 0.243 L0
+        float fDist = saturate(1.0 - dist / (0.5 * v5Rough.z));
+        if (v5Foam2.x > 0.5) fDist = saturate(1.0 - dist / (1.2 * v5Rough.z));   // foam2: whitecaps visible to ~2.6 km (preset 3)
         float J = 1.0, foam = 0.0, h = 0.0, slopeVar = 0.0;
         float3 Nv = N;
         if (v5Foam.w > 0.5) {
             float2 uv0 = xz * v5Tile.y;
             float pixLod = log2(max(dist * 0.0015 * 64.0 * v5Tile.y, 1.0));   // ~mip theo kich thuoc pixel
             float4 s0 = tSurf.SampleLevel(sV5, uv0, pixLod);
-            J = s0.z; foam = s0.w;
+            J = s0.z;
             h = tTile.SampleLevel(sV5, uv0, pixLod).y * v5Tile.w;   // da chuan hoa: ~ +-1 = 1 do lech chuan, + = len
             float L1 = 0.243;
             float2 uv1 = mul(ROT1, xz) * v5Tile.y / L1 + 0.37;
@@ -194,30 +204,33 @@ PSOUT PS_OceanV5(DX9V IN) {
             slopeVar = (1.0 - fade1) * dot(sl1, sl1) * 0.25 * v5Haze.z;
             J = min(J, lerp(1.0, s1.z, fade1 * 0.5));
             // V5.1: bot doc o mip cao hon 1 bac (mang mem, khong cham vuong), tron o goc va o xoay theo nhieu ~170 m
-            float f0 = tSurf.SampleLevel(sV5, uv0, pixLod + 1.0).w;
-            float f1 = tSurf.SampleLevel(sV5, uv1, log2(max(dist * 0.0015 * 64.0 * v5Tile.y / L1, 1.0)) + 1.0).w;
-            float mixN = smoothstep(0.3, 0.7, vnoise(xz / v5Ext.w + 5.3));
-            foam = lerp(f0, f1, mixN * saturate(fade1 + 0.5));
-            [branch] if (v5Foam2.x > 0.5) {
-                // foam2: o song 64x64 lap lai theo chu ky L0 -> hang cham bot thang hang hoi tu ve chan troi. Xo uv bot bang nhieu
-                // cham (~90 / 230 m, +-v5Foam2.y o) va tron them cascade thu 3 (xoay 67 do, 0.61 L0): moi vung lay pha khac nhau.
-                float2 wq = float2(vnoise(xz / 93.0 + 1.7) + 0.5 * vnoise(xz / 231.0 + 4.1), vnoise(xz / 93.0 + 8.3) + 0.5 * vnoise(xz / 231.0 + 9.9)) / 1.5 - 0.5;
-                float lodF = pixLod + 1.0;
-                float g0 = tSurf.SampleLevel(sV5, uv0 + wq * v5Foam2.y, lodF).w;
-                const float2x2 ROT2 = float2x2(0.3907311, -0.9205049, 0.9205049, 0.3907311);   // 67 do
-                float L2 = 0.61;
-                float2 uv2 = mul(ROT2, xz) * v5Tile.y / L2 + 0.71 - wq.yx * v5Foam2.y;
-                float g2 = tSurf.SampleLevel(sV5, uv2, log2(max(dist * 0.0015 * 64.0 * v5Tile.y / L2, 1.0)) + 1.0).w;
-                float n3 = vnoise(xz / 127.0 + 2.9);
-                float w0 = saturate(1.0 - abs(n3 - 0.2) * 2.5), w2 = saturate(1.0 - abs(n3 - 0.8) * 2.5), w1 = saturate(1.0 - w0 - w2);
-                foam = (g0 * w0 + lerp(f0, f1, saturate(fade1 + 0.5)) * w1 + g2 * w2) / max(w0 + w1 + w2, 1e-3);
+            [branch] if (fDist > 0.0) {
+                float f0 = tSurf.SampleLevel(sV5, uv0, pixLod + 1.0).w;
+                float f1 = tSurf.SampleLevel(sV5, uv1, log2(max(dist * 0.0015 * 64.0 * v5Tile.y / L1, 1.0)) + 1.0).w;
+                [branch] if (v5Foam2.x > 0.5) {
+                    // foam2: o song 64x64 lap lai theo chu ky L0 -> hang cham bot thang hang hoi tu ve chan troi. Xo uv bot bang nhieu
+                    // cham (~90 / 230 m, +-v5Foam2.y o) va tron them cascade thu 3 (xoay 67 do, 0.61 L0): moi vung lay pha khac nhau.
+                    float2 wq = float2(vnoise(xz / 93.0 + 1.7) + 0.5 * vnoise(xz / 231.0 + 4.1), vnoise(xz / 93.0 + 8.3) + 0.5 * vnoise(xz / 231.0 + 9.9)) / 1.5 - 0.5;
+                    float lodF = pixLod + 1.0;
+                    float g0 = tSurf.SampleLevel(sV5, uv0 + wq * v5Foam2.y, lodF).w;
+                    const float2x2 ROT2 = float2x2(0.3907311, -0.9205049, 0.9205049, 0.3907311);   // 67 do
+                    float L2 = 0.61;
+                    float2 uv2 = mul(ROT2, xz) * v5Tile.y / L2 + 0.71 - wq.yx * v5Foam2.y;
+                    float g2 = tSurf.SampleLevel(sV5, uv2, log2(max(dist * 0.0015 * 64.0 * v5Tile.y / L2, 1.0)) + 1.0).w;
+                    float n3 = vnoise(xz / 127.0 + 2.9);
+                    float w0 = saturate(1.0 - abs(n3 - 0.2) * 2.5), w2 = saturate(1.0 - abs(n3 - 0.8) * 2.5), w1 = saturate(1.0 - w0 - w2);
+                    foam = (g0 * w0 + lerp(f0, f1, saturate(fade1 + 0.5)) * w1 + g2 * w2) / max(w0 + w1 + w2, 1e-3);
+                } else {
+                    float mixN = smoothstep(0.3, 0.7, vnoise(xz / v5Ext.w + 5.3));
+                    foam = lerp(f0, f1, mixN * saturate(fade1 + 0.5));
+                }
             }
         }
 #if V5_WAKE
         float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0, wkAo = 1.0; float2 wkG = 0.0; float3 wkDbg = 0.0;
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
-        [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
-            float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
+        float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
+        [branch] if ((wkHead.x > 0.5 || wkMap.w > 0.0) && (wkFade > 0.0 || v5Mix.z > 13.5)) {   // ships, or foam of ships that left
             float2 fuv = (xz - wkMap.xy) * wkMap.w;
             // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
             float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
@@ -299,6 +312,8 @@ PSOUT PS_OceanV5(DX9V IN) {
                 Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam);
                 wkSpk = wkFoam * (wkNoiseD(xz / 0.3 + 77.0).x > 0.62 ? 1.0 : 0.0) * smoothstep(1.2, 0.4, fpx);   // v7: sparkle on bubble films (near only)
             }
+        } else if (wkHead.x > 0.5 || wkMap.w > 0.0) {
+            Nv = normalize(Nv); // Keep the same normal for fwidth across the fade.
         }
 #endif
         float nv = max(dot(Nv, V), 1e-3);
@@ -320,12 +335,13 @@ PSOUT PS_OceanV5(DX9V IN) {
         float3 refl = lerp(skyR, lr.rgb, lrw) * C[87].xyz * v5Tile.z;
         // than nuoc: anh sang troi (cube mip cao) + nang
         float top = max(cmips - 1.0, 0.0);
-        float3 skyIrr = skyGame(float3(0, 1, 0), top) * 0.6 + skyGame(normalize(float3(V.x, 0.15, V.z)), top) * 0.4;
+        float3 zenith = skyGame(float3(0, 1, 0), top);
+        float3 skyIrr = zenith * 0.6 + skyGame(normalize(float3(V.x, 0.15, V.z)), top) * 0.4;
         // V5.1 do lo mat troi: cube huong mat troi (mip 2) sang hon trung binh troi bao nhieu (troi u am ~1 -> 0, nang gat -> 1)
         float sunVis = 1.0, sunRatio = 0.0;
         if (v5Ext.x > 0.5) {
             float lS = lumW(skyGame(normalize(float3(L.x, max(L.y, 0.02), L.z)), min(2.0, top)));
-            float lA = lumW(skyGame(float3(0, 1, 0), top)) * 0.5 + lumW(skyGame(normalize(float3(-L.x, 0.25, -L.z)), top)) * 0.5;
+            float lA = lumW(zenith) * 0.5 + lumW(skyGame(normalize(float3(-L.x, 0.25, -L.z)), top)) * 0.5;
             sunRatio = lS / max(lA, 1e-4);
             sunVis = saturate((sunRatio - SUNVIS_LO) / (SUNVIS_HI - SUNVIS_LO));
         }
@@ -363,8 +379,6 @@ PSOUT PS_OceanV5(DX9V IN) {
         // bot Jacobian (bac dau song) + bo nhieu. V5.1: chi tinh nhieu (6 vnoise) o pixel co bot va trong tam bot (phan lon pixel bo qua)
         float fm = 0.0;
         // V5.1: bot tat het o ~0.5 x khoang cach xa (1,5 km p1): xa hon thi o 75 m thanh luoi cham deu
-        float fDist = saturate(1.0 - dist / (0.5 * v5Rough.z));
-        if (v5Foam2.x > 0.5) fDist = saturate(1.0 - dist / (1.2 * v5Rough.z));   // foam2: whitecaps visible to ~2.6 km (preset 3)
         [branch] if (foam * fDist > 0.002) {
             float foamN = (0.5 * vnoise(xz * 0.9 + v5Mix.y * 0.05) + 0.3 * vnoise(xz * 1.83 + 7.0) + 0.2 * vnoise(xz * 3.7)) * 0.6 + vnoise(xz * 3.7 + 11.0) * 0.4;
             // V5.1: bac dau chi o cac cum (nhom song lon, ~130 m, troi cham): o song lap lai nhung cum thi khong -> het luoi cham deu
@@ -381,7 +395,7 @@ PSOUT PS_OceanV5(DX9V IN) {
         }
 #if V5_SHORE
         float shore = 0.0;
-        [branch] if (below > 0.05 && below < 1.6) {
+        [branch] if (below > 0.05 && below < 1.5) {
             float breakup = vnoise(xz * 0.7 + v5Mix.y * 0.3);
             shore = (1.0 - smoothstep(0.0, 1.5, below)) * smoothstep(0.3, 0.7, breakup);
             fm = max(fm, shore * 0.8);

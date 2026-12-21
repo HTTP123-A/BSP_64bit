@@ -1,5 +1,6 @@
 // xweapons4307f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "xweapons4307f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -28,9 +29,10 @@ void BombViewCamera_SetTarget(BombViewCamera* self, Observer* observer, Object_5
         self->field_3E0 = g_F87578;
         self->field_3E4 = g_F8757C;
         self->field_39C = self->field_94;
-        self->field_3A0 = self->field_98;
-        self->field_3A4 = self->field_9C;
-        self->field_3A8 = self->field_84;
+        ::camera_input::mode(self).slide = self->field_98;
+        ::camera_input::mode(self).distance = self->field_9C;
+        ::camera_input::mode(self).offset = self->field_84;
+        ::camera_input::publish(self);
         self->field_3AC = self->field_88;
         self->field_3B0 = self->field_8C;
         self->field_3C0 = self->field_A4;

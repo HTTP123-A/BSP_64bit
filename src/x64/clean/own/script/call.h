@@ -4,6 +4,7 @@
 // Arguments count from 0. A missing number is 0. A unit that is gone is nullptr: our functions then do nothing (the game read address 0 and ended).
 #pragma once
 #include "types.h"
+#include "../shared/owners.h"
 #include "../gui_rows.h"
 #include "../exe/addresses.h"
 
@@ -58,13 +59,46 @@ struct Text : game::OwnedString {
     Text(const Call& call, int32_t k) : OwnedString(call.text(k)) {}
 };
 
-template <void (*Body)(Call&)> int32_t __fastcall entry(LuaState* L, int) {
+struct BindingText {
+    const char* name;
+    const char* failure;
+    unsigned flagWord;
+};
+inline constexpr BindingText bindingTexts[] = {
+#include "binding_text.inc"
+};
+constexpr unsigned bindingIndex(const char* name) {
+    for (unsigned i = 0; i < sizeof(bindingTexts) / sizeof(*bindingTexts); ++i) {
+        const char* a = bindingTexts[i].name;
+        const char* b = name;
+        while (*a && *a == *b) { ++a; ++b; }
+        if (*a == *b) return i;
+    }
+    throw "Missing binding text";
+}
+
+inline void prepareBinding(const BindingText& text) {
+    // Both temporaries use the game's string pool. Only the category is guarded.
+    if (text.failure) { game::OwnedString message(text.failure); }
+    if (!text.flagWord) return;
+    struct Category { uint32_t value, flags; };
+    auto& category = owners::slot<Category>(game::exe::var::data::data_F87914
+        + (text.flagWord - 1) * sizeof(uint32_t));
+    if (!(category.flags & 1)) {
+        category.flags |= 1;
+        game::OwnedString label("luakod");
+        category.value = 0;
+    }
+}
+
+template <unsigned Index, void (*Body)(Call&)> int32_t __fastcall entry(LuaState* L, int) {
+    prepareBinding(bindingTexts[Index]);
     Call call(L);
     Body(call);
     return call.results();
 }
 using Row = x32::GuiRow;
-#define ROW(address, name, body) X64_GUI_ROW(address, CC_FASTCALL, script::entry<&body>, name, 0, 0)
+#define ROW(address, name, body) X64_GUI_ROW(address, CC_FASTCALL, (script::entry<script::bindingIndex(name), &body>), name, 0, 0)
 #define SCRIPT_MODULE(module, rows) \
     static const bool done_##module = x32::gui_register(#module, rows, sizeof rows / sizeof rows[0]); \
     extern "C" int x64_keep_##module() { return done_##module; }

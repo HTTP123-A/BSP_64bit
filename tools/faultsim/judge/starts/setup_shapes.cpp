@@ -27,6 +27,16 @@ template <Kind KIND> static void touch(x32::Cpu&, u32) {                      //
     const u32 a = object(0x200), b = object(0x200); pose(a + 8, 10.0f); pose(b + 8, 10.0f);
     arg(2) = shape(KIND, a); arg(3) = a + 8; arg(4) = shape(KIND, b); arg(5) = b + 8;
 }
+// C535E0 reads its 26 directions from the test object itself (109EA48, filled once by C48FD0); without them every direction is rubbish and the exe answers not-a-number
+static void convex(x32::Cpu& c, u32) {
+    touch<kCylinder>(c, 0); const u32 test = empty(0x300); set(test, 0xD7A1A8u); c.ecx = test; arg(1) = empty(0x200);
+    constexpr int kDirections[26][3] = {{0, 1, 0}, {0, -1, 0}, {0, 1, 1}, {0, 0, 1}, {0, -1, 1}, {0, -1, -1}, {0, 0, -1}, {0, 1, -1}, {1, 0, 0}, {1, 1, 0}, {1, 1, 1}, {1, 0, 1}, {1, -1, 1},
+        {1, -1, 0}, {1, -1, -1}, {1, 0, -1}, {1, 1, -1}, {-1, 0, 0}, {-1, 1, 0}, {-1, 1, 1}, {-1, 0, 1}, {-1, -1, 1}, {-1, -1, 0}, {-1, -1, -1}, {-1, 0, -1}, {-1, 1, -1}};
+    for (u32 i = 0; i < 26; ++i) for (u32 k = 0; k < 3; ++k) {
+        const int* d = kDirections[i]; const double part = d[k] / std::sqrt(double(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])); u32 words[2]; std::memcpy(words, &part, 8);
+        set(test + 8 + 24 * i + 8 * k, words[0]); set(test + 12 + 24 * i + 8 * k, words[1]);
+    }
+}
 // C35020: the solver is 0xEAA0 bytes long, a made-up object ends before its list of manifolds (+EA68: the exe faulted in all 1200 cases)
 static void solver(x32::Cpu&, u32) {
     const u32 s = object(0xEAA0), list = object(0x10), manifolds = 1 + random(4), items = object(4 * manifolds), normals = object(0x80), others = object(0x80);
@@ -35,6 +45,6 @@ static void solver(x32::Cpu&, u32) {
     set(list, items); set(list + 4, manifolds); set(s + 0xEA68, list); set(s + 0xEA8C, normals); set(s + 0xEA94, others); arg(1) = s;
 }
 struct Many { Many(std::initializer_list<u32> vas, Setup fn) { for (u32 v : vas) g_hand = new HandSetup{v, fn, g_hand}; } };
-static Many r1({0x00C50740}, ray<kBall>), r2({0x00C50DD0}, ray<kBrick>), r3({0x00C44780}, ray<kCylinder>), r4({0x00C518D0}, touch<kBall>), r5({0x00C535E0}, touch<kCylinder>), r6({0x00C35020}, solver);
+static Many r1({0x00C50740}, ray<kBall>), r2({0x00C50DD0}, ray<kBrick>), r3({0x00C44780}, ray<kCylinder>), r4({0x00C518D0}, touch<kBall>), r5({0x00C535E0}, convex), r6({0x00C35020}, solver);
 }
 }

@@ -22,6 +22,8 @@
 #include <cstdio>
 #include <cstring>
 #include <mutex>
+#include <vector>
+#include "wake_runout.h"
 #include <unordered_map>
 #include "../exe/addresses.h"
 
@@ -67,26 +69,40 @@ struct State {
 };
 State& state() { static State s; return s; }
 
-// one record per living, moving ship; returns false for everything else
+struct WakeUnit {
+    unsigned char beforeDead[0x5D], dead, beforeKind[0xC4-0x5E];
+    u32 kind;
+    unsigned char beforeClass[0x538-0xC8];
+    u32 shipClass;
+    unsigned char beforeController[0x1018-0x53C];
+    u32 controller;
+    unsigned char beforeRamp[0x1188-0x101C], rampIsDown, standsStill;
+};
+static_assert(offsetof(WakeUnit, rampIsDown) == 0x1188);
+
+// one record per living surface ship; returns false for everything else
 bool shipOf(u32 unit, wake::Ship2& out) {
-    if (!plausible(unit) || at<unsigned char>(unit + 0x5D)) return false;  // dead (sinking hulls keep their trail from the game)
-    const u32 ctrl = at<u32>(unit + 0x1018);
+    if (!plausible(unit)) return false;
+    const auto* hull = x32::gp<WakeUnit>(unit);
+    if (hull->dead) return false;  // dead (sinking hulls keep their trail from the game)
+    const u32 ctrl = hull->controller;
     if (!plausible(ctrl) || at<u32>(ctrl + 0x1C) != unit) return false;
-    const u32 body = at<u32>(ctrl + 0x2C), cls = at<u32>(unit + 0x538);
+    const u32 body = at<u32>(ctrl + 0x2C), cls = hull->shipClass;
     if (!plausible(body) || !plausible(cls)) return false;
     const u32 mot = at<u32>(body + 4);
     if (!plausible(mot)) return false;
-    float m[12], v[3], w[3];
-    memcpy(m, x32::gp<void>(body + 8), sizeof m); memcpy(v, x32::gp<void>(mot), sizeof v); memcpy(w, x32::gp<void>(mot + 0xC), sizeof w);
-    const float* r1 = m + 3; const float* r2 = m + 6; const float* pos = m + 9;
+    float m[12], v[3];
+    memcpy(m, x32::gp<void>(body + 8), sizeof m); memcpy(v, x32::gp<void>(mot), sizeof v);
+    const float* r2 = m + 6; const float* pos = m + 9;
     if (pos[1] < kSubmerged) return false;                                // submarine under water
     const float speed = v[0] * r2[0] + v[1] * r2[1] + v[2] * r2[2];
     const float length = at<float>(cls + 0xA0), beam = at<float>(cls + 0xA4);
-    if (!(std::fabs(speed) >= kMinSpeed) || !(length >= kMinLength) || !(beam > 0.5f)) return false;   // also drops NaN
+    if (!std::isfinite(speed) || !(length >= kMinLength) || !(beam > 0.5f)) return false;   // also drops NaN
     if (!std::isfinite(pos[0]) || !std::isfinite(pos[2]) || !std::isfinite(r2[0]) || !std::isfinite(r2[2])) return false;
-    (void)w; (void)r1;
     out = {};
-    out.x = pos[0]; out.z = pos[2]; out.fwdX = r2[0]; out.fwdZ = r2[2]; out.speed = speed; out.yawRate = 0.0f; out.length = length; out.beam = beam;
+    out.x = pos[0]; out.z = pos[2]; out.fwdX = r2[0]; out.fwdZ = r2[2];
+    const bool landed = hull->kind == 12 && hull->rampIsDown && hull->standsStill;
+    out.speed = landed ? 0.f : speed; out.yawRate = 0.0f; out.length = length; out.beam = beam;
     const float mass = at<float>(cls + 0xB0);
     out.mass = std::isfinite(mass) && mass > 0.0f ? mass : 0.0f;
     return true;
@@ -113,7 +129,7 @@ float turnRate(u32 unit, const wake::Ship2& s, u32 frame) {
 }
 // what the foam parts are checked against: the ships of the last list (centre, reach), while the renderer draws the wake
 struct Near { float x, z, r2; };
-struct Snapshot { std::mutex lock; Near ships[wake::kMaxShips]; u32 count = 0, frame = 0; };
+struct Snapshot { std::mutex lock; std::vector<Near> ships; u32 frame = 0; };
 Snapshot& snapshot() { static Snapshot s; return s; }
 std::atomic<u32> g_hidden{0}, g_names{0};
 
@@ -127,26 +143,46 @@ void send() {
     const u32 world = at<u32>(game + kGameWorld);
     if (!plausible(world)) return;
     const u32 chain = world + kChains + 0xC * kShipChain;
-    wake::Ship2 list[wake::kMaxShips]; u32 n = 0, guard = 0;
-    for (u32 node = at<u32>(chain + 4); plausible(node) && n < wake::kMaxShips && guard < 4096; node = at<u32>(node + 4), ++guard) {   // last -> previous
+    std::vector<wake::Ship2> list;
+    list.reserve(wake::kMaxShips);
+    u32 guard = 0;
+    static std::unordered_map<u32, Runout> history;
+    static std::vector<Near> nearby;
+    nearby.clear();
+    const float now = at<float>(::game::exe::var::gameTime);
+    for (u32 node = at<u32>(chain + 4); plausible(node) && guard < 4096; node = at<u32>(node + 4), ++guard) {   // last -> previous
         const u32 unit = at<u32>(node + 8);
-        if (shipOf(unit, list[n])) { list[n].yawRate = turnRate(unit, list[n], frame); memcpy(&list[n].spare, &unit, 4); ++n; }   // spare = the unit: the renderer keeps each ship's path (v9)
+        wake::Ship2 ship;
+        if (!shipOf(unit, ship)) continue;
+        const float radius = .75f * ship.length + 25.f;
+        nearby.push_back({ship.x, ship.z, radius*radius});
+        if (std::abs(ship.speed) < kMinSpeed && !history.count(unit)) continue;
+        ship.speed = history[unit].sample(ship.speed, now);
+        if (!ship.speed || list.size() >= wake::kMaxShips) continue;
+        ship.yawRate = turnRate(unit, ship, frame);
+        memcpy(&ship.spare, &unit, 4);
+        list.push_back(ship);
+    }
+    for (auto it = history.begin(); it != history.end();) {
+        const float age = now - it->second.lastTime;
+        it = age < 0 || age >= 2.5f ? history.erase(it) : std::next(it);
     }
     if (courses().size() > 4 * wake::kMaxShips)                           // ships gone: forget their course
         for (auto it = courses().begin(); it != courses().end();) it = frame - it->second.seen > 600 ? courses().erase(it) : std::next(it);
     {
         Snapshot& sn = snapshot();
         const std::lock_guard<std::mutex> guard2(sn.lock);
-        for (u32 i = 0; i < n; ++i) { const float r = 0.75f * list[i].length + 25.0f; sn.ships[i] = {list[i].x, list[i].z, r * r}; }
-        sn.count = n; sn.frame = frame;
+        sn.ships.swap(nearby);
+        sn.frame = frame;
     }
+    const u32 n = static_cast<u32>(list.size());
     const wake::Head head{n, 2, at<float>(::game::exe::var::weather::waveHeight), at<float>(::game::exe::var::weather::choppiness)};
     const u32 bytes = sizeof head + n * sizeof(wake::Ship2);
     {
         x32::gfx::Lock lock;
         unsigned char* p = x32::ring::begin(wake::OP_SHIP_WAKE, bytes, 0);
         if (!p) { ++s.refused; return; }
-        memcpy(p, &head, sizeof head); memcpy(p + sizeof head, list, n * sizeof(wake::Ship2));
+        memcpy(p, &head, sizeof head); if (n) memcpy(p + sizeof head, list.data(), n * sizeof(wake::Ship2));
     }
     s.lastFrame = frame; ++s.sends; s.ships += n;
     if (!s.told && n) { s.told = true; x32::glog("ship_wake: first list sent, frame %u, %u ships, nearest record %.0f %.0f speed %.1f m/s length %.0f beam %.1f",
@@ -168,7 +204,9 @@ bool shipTrailName(u32 tmpl) {
     const u32 len = at<u32>(tmpl + 0x1C), text = at<u32>(tmpl + 0x20);
     if (!plausible(text) || len < 7 || len > 64) return false;
     char name[65]; memcpy(name, x32::gp<void>(text), len); name[len] = 0;
-    const bool ours = !_strnicmp(name, "BowWave", 7) || !_strnicmp(name, "SternWave", 9);
+    const bool ours = !_strnicmp(name, "BowWave", 7) || !_strnicmp(name, "SternWave", 9) ||
+        (!_strnicmp(name, "Obsolete", 8) && _strnicmp(name, "ObsoletePlane", 13) &&
+         (strstr(name, "BowWave") || strstr(name, "SternWave")));
     if (ours && g_names.fetch_add(1) < 6) x32::glog("ship_wake: hides the game's trail of \"%s\" (renderer draws the wake)", name);
     return ours;
 }
@@ -180,7 +218,7 @@ bool hideThis(u32 part) {
     Snapshot& sn = snapshot();
     const std::lock_guard<std::mutex> guard(sn.lock);
     if (x32::ring::frame() - sn.frame > 120) return false;                // no recent list: the renderer does not draw the wake, keep the game's trail
-    for (u32 i = 0; i < sn.count; ++i) { const float dx = px - sn.ships[i].x, dz = pz - sn.ships[i].z; if (dx * dx + dz * dz < sn.ships[i].r2) return true; }
+    for (u32 i = 0; i < sn.ships.size(); ++i) { const float dx = px - sn.ships[i].x, dz = pz - sn.ships[i].z; if (dx * dx + dz * dz < sn.ships[i].r2) return true; }
     return false;
 }
 void foamWrapped(x32::Cpu& c) {                                           // fastcall (part, edx, float dt, const Camera*): ret 8

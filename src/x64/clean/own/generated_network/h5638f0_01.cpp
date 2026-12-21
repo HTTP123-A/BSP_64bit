@@ -100,7 +100,7 @@ void readRow(Frame& frame, s32 index) {
     setText(row.description, &frame.board, kText_TableDesc, temporary);
     setByName(&frame.list, &frame.board, kText_Columns, temporary);
     s32 count = 0;
-    while (hasIndex(&frame.list, count + 1, temporary)) {
+    while (count < 8 && hasIndex(&frame.list, count + 1, temporary)) {
         row.columns[count] = exe::LuaObject_GetInteger(exe::LuaObject_GetByIndex(&frame.list, &frame.column, count + 1));
         exe::LuaObject_Destruct(&frame.column);
         ++count;

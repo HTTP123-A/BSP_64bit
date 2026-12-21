@@ -1,5 +1,7 @@
+#include "own/planes/airframe.h"
 // gun_setup.cpp - a gun before its first shot: its barrels, its first ammunition, the order in which guns of a group fire, what kinds of guns a plane has.
 #include <vector>
+#include "../own_functions.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "guns_types.h"
 
@@ -15,7 +17,9 @@ struct ModeGun : Gun {                                                    // fie
 };
 s32 setGroup(Gun* gun, s32 size, s32 place) { gun->groupPlace = place; return gun->groupSize = size; }
 
-void selectMode(ModeGun* gun, s32 index, bool isFirst) {                  // another ammunition: every barrel must be loaded anew
+}  // namespace
+void selectMode(Gun* any, s32 index, bool isFirst) {                      // another ammunition: every barrel must be loaded anew
+    auto* gun = static_cast<ModeGun*>(any);
     if ((index == 0 && gun->modes().count == 0) || gun->modeIndex() == index) return;
     const GunClass* cls = gun->cls.get();
     gun->mode().address = gun->modes().items.address + static_cast<u32>(index) * sizeof(FireMode);         // 72D5F4: 32-bit address, wraps
@@ -35,14 +39,16 @@ void selectMode(ModeGun* gun, s32 index, bool isFirst) {                  // ano
     message[8] = static_cast<u32>(index);
     call(exe::fn::unit::sendToOthers, gun, {message, 0});
 }
-void init(ModeGun* gun) {
+void initGun(Gun* any) {
+    auto* gun = static_cast<ModeGun*>(any);
     call(exe::fn::device::place, gun);
     if (const s32 modes = gun->cls->ammunitionCount; modes > 0) {
         call(exe::fn::gun::resizeModes, &gun->modes(), {modes});
-        call(exe::fn::gun::selectMode, gun, {0, 1});
+        selectMode(gun, 0, true);
     }
     gun->unit.address = gun->parent.address;
 }
+namespace {
 
 // Guns of a group share their targets and barrels: rows = guns, columns = all barrels of the group. 3 = the first barrel of each gun, 1 = this gun
 // takes the turn, 0 = another one does. Every gun keeps its own row.
@@ -123,8 +129,8 @@ void installLineOfFire(LineOfFire* line) {
 
 // ---- planes
 struct ArmedPlane : Unit { template <class T> T& field(u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(this) + offset); } };
-Gun* rackOf(ArmedPlane* plane, s32 i) { return plane->field<Ref<Gun>>(0x974 + 4 * static_cast<u32>(i)).get(); }
-s32 rackCount(ArmedPlane* plane) { return plane->field<s32>(0x994); }
+Gun* rackOf(ArmedPlane* plane, s32 i) { return game::planes::bayOf(plane).rack<Gun>(i); }
+s32 rackCount(ArmedPlane* plane) { return game::planes::bayOf(plane).count; }
 void* firstOrdnance(ArmedPlane* plane) { return rackCount(plane) > 0 ? callVirtual<void*>(rackOf(plane, 0), 136, {1}) : nullptr; }
 bool hasEmptyRack(ArmedPlane* plane) {
     for (s32 i = 0; i < rackCount(plane); ++i) if (callVirtual<bool>(rackOf(plane, i), 131)) return true;
@@ -136,9 +142,9 @@ enum OrdnanceKind : s32 {                                                 // ../
 template <s32 KIND> bool carries(const ArmedPlane* plane, u32 which) { return call<bool>(exe::fn::armedPlane::hasOrdnance, plane, {KIND, which}); }
 s32 gunsAreBlocked(ArmedPlane* plane) { return plane->field<u8>(0xC3A) || plane->isDead; }
 bool hasGunners(const ArmedPlane* plane) {
-    bool found = false;
-    forParts(plane, kGunKind, [&](const Gun& gun) { found |= isSmall(&gun); });
-    return found;
+    for (const Entity* part = plane->firstChild.get(); part; part = part->next.get())
+        if (part->isKindOf(kGunKind) && isSmall(static_cast<const Gun*>(part))) return true;
+    return false;
 }
 // the sounds and lights that run with a gun: how strong
 struct EffectMix { u8 unknown00[0xC]; Array<Ref<void>> first, second; };
@@ -153,7 +159,7 @@ x32::Rep rows[] = {
     {0x729D30, "weapon_gun_setup", "makePatterns", GAME_MEMBER(makePatterns)},
     {0x72AA10, "weapon_gun_setup", "setMix", GAME_MEMBER(setMix)},
     {0x72D5B0, "weapon_gun_setup", "selectMode", GAME_MEMBER(selectMode)},
-    {0x72D7E0, "weapon_gun_setup", "init", GAME_MEMBER(init)},
+    {0x72D7E0, "weapon_gun_setup", "initGun", GAME_MEMBER(initGun)},
     {0x730CB0, "weapon_gun_setup", "loadClass", GAME_MEMBER(loadClass)},
     {0x731020, "weapon_gun_setup", "rangeOf", GAME_MEMBER(rangeOf)},
     {0x731040, "weapon_gun_setup", "firstShot", GAME_MEMBER(firstShot)},

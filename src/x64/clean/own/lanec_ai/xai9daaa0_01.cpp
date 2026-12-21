@@ -1,6 +1,7 @@
 // xai9daaa0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9daaa0_calls.h"
+#include "own/ai/path_plan.h"
 
 namespace game::xai9daaa0 {
 namespace {
@@ -39,8 +40,7 @@ void function_9DB590() {
 // 9DB5E0
 Object_3* ShipAi_AttackMoveEngageSubStateEnter(ShipAi* self) {
     Object_3* object = pointer<Object_3>(self->field_4 + 8);
-    object->field_234 = 1225.0f;
-    object->field_29C = 1225.0f;
+    for (int i = 0; i < 2; ++i) game::ai::planOfTwo(object, i).goalSquare = 1225.0f;
     self->navigation = 0;
     return object;
 }

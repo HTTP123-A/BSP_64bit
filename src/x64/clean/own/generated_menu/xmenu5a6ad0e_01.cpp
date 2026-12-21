@@ -1,6 +1,7 @@
 // xmenu5a6ad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu5a6ad0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -377,7 +378,7 @@ HudMap* HudMap_CreateUnitMarkerModel(HudMap* self, Unit* unit2, Node* node, u32 
         value_14 = 0;
     }
     else {
-        value_14 = unit2->formation->field_14;
+        value_14 = pointer<Object_24>(::units::roleOf(unit2).group)->field_14;
     }
     self->field_34 = value_14;
     self->field_30 = value_14;

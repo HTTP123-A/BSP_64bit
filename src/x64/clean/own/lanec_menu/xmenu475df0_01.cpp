@@ -1,6 +1,7 @@
 // xmenu475df0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu475df0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -173,7 +174,7 @@ void function_63B5E0(Object_1* self) {
 void HudShipScreen45_UpdateFormationIcon(HudShipScreen45* self) {
     auto* unit_184 = self->unit_184.get();
     if (!unit_184) return;
-    if (callVirtual<bool>(unit_184, 23, {8}) || self->unit_184->formation == 0) {
+    if (callVirtual<bool>(unit_184, 23, {8}) || ::units::roleOf(self->unit_184.get()).group == 0) {
         callVirtual(self->field_F8.get(), 13, {0});
         return;
     }
@@ -194,25 +195,6 @@ Entity* Entity_AsKind0F(Entity* self) {
 s32 function_728110(Object_3* self, s32 arg1) {
     checked::checkIndex<4>(self, arg1);
     return self->field_4 + arg1 * 4;
-}
-
-// 93A3F0
-// to polish: 2 places without a name
-float RepairTask_EngineJamSeconds(RepairTask* self) {
-    u32 value = 0u;
-    s32 value2 = 0;
-    float x_C = 0.0f;
-    for (;;) {
-        auto* byte44 = self->byte44.get();
-        if (!byte44 || value >= u32(self->field_1C - s32(addressOf(byte44)) >> 4)) return x_C;
-        checked::checkIndexShift<4>(advance(self, 0x14), value);
-        auto* byte442 = self->byte44.get();
-        const s32 value3 = at<s32>(byte442, value2 + 8);
-        auto* object = as<Object_27>(advance(byte442, value2));
-        if (value3 != 0 && exe::stricmp(value3, kText_EngineJam) == 0) x_C = object->field_C;
-        ++value;
-        value2 += 16;
-    }
 }
 
 // A68AF0
@@ -371,7 +353,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_HudShipScreen45_UpdateFormationIcon), "lanec_menu", "HudShipScreen45_UpdateFormationIcon", GAME_MEMBER(HudShipScreen45_UpdateFormationIcon)},
     {EXE_ROW(fn::menu::Entity_AsKind0F), "lanec_menu", "Entity_AsKind0F", GAME_MEMBER(Entity_AsKind0F)},
     {EXE_ROW(fn::menu::function_728110), "lanec_menu", "function_728110", GAME_MEMBER(function_728110)},
-    {EXE_ROW(fn::planes::BSP_RepairTask_EngineJamSeconds), "lanec_menu", "RepairTask_EngineJamSeconds", GAME_MEMBER(RepairTask_EngineJamSeconds)},
     {EXE_ROW(fn::script::luaD_seterrorobj), "lanec_menu", "luaD_seterrorobj", GAME_REGISTERS(luaD_seterrorobj)},
     {EXE_ROW(fn::script::luaD_pcall), "lanec_menu", "luaD_pcall", GAME_REGISTERS(luaD_pcall)},
     {EXE_ROW(fn::other::BSP_PostprocessPairs_Reserve), "lanec_menu", "PostprocessPairs_Reserve", GAME_MEMBER(PostprocessPairs_Reserve)},

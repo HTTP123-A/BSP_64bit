@@ -1,3 +1,5 @@
+#include "own/scene/world_state.h"
+#include "airframe.h"
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "plane_handle_state_message_kinds_calls.h"
 
@@ -35,7 +37,7 @@ void burnWhereWingWas(Plane* self, NodeList& wing) {
 void loseWing(Plane* self, Node* model, u32 wingName, u32 aileronName, u32 motorName) {
     NodeList wing{};
     exe::Node_CollectChildrenByNamePrefix(model, &wing, wingName);
-    Node* aileron = exe::Model_FindNoteNode(model, aileronName);
+    Node* aileron = exe::Model_FindNoteNode(model, aileronName);           // exe_receivers: holder plane->model->root, as the exe
     if (aileron && wing.size() != 0) {
         exe::Plane_HideModel(aileron);
         if (wing.size() != 0) burnWhereWingWas(self, wing);
@@ -54,7 +56,7 @@ void loseWing(Plane* self, Node* model, u32 wingName, u32 aileronName, u32 motor
 void explode(Plane* self) {
     if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self);
     if (self->height > -5.0f) {
-        if (g_session->options->debris != 0 && self->removed == 0) {
+        if (::world::stateOf(g_session->options.get()).active != 0 && self->removed == 0) {
             if (!self->debris) createDebris(self);
             if (self->debris) exe::PlaneDebris_Spawn(self->debris);
         }
@@ -112,7 +114,7 @@ void Plane_HandleStateMessageKinds(Plane* self, StateMessage* message) {
     if (self->wreckReported != 0 || self->dead != 0) return;
     self->wreckReported = 1;
     callVirtual<s32>(self, 28, {1});
-    if (0.17453294f > self->bank) self->field_9E8 = 0.0f;
+    if (0.17453294f > planes::airframeOf(reinterpret_cast<planes::Plane*>(self)).attitude.roll) self->field_9E8 = 0.0f;
 }
 
 x32::Rep rows[] = {

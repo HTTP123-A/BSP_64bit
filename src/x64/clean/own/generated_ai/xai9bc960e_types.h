@@ -23,7 +23,6 @@ struct Object_15;
 struct BotTaskMoveOnPath;
 struct Object_17;
 struct Object_18;
-struct Object_19;
 struct Object_20;
 struct Object_21;
 struct PathObject;
@@ -153,11 +152,6 @@ struct Object_18 {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Object_18) == 0x4);
-struct Object_19 {
-    u8 unknown_0[0x54];
-    s32 field_54;
-};
-static_assert(sizeof(Object_19) == 0x58);
 struct Object_20 {
     u8 unknown_0[0x4];
     Ref<Object_21> field_4;

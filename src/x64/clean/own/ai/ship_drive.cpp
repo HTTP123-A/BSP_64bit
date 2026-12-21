@@ -6,7 +6,10 @@
 //      and slow makes it wait; waiting long enough (blockage above 10) or every way blocked turns it between ahead and astern;
 //   4. the levers follow at 1.5 per second and go into the newest helm order.
 // Only caller: 0x9F50C6, with the navigation 8 bytes into the ShipBrain. Proof: tests/ai/drive_test.cpp against the exe.
+#include "own/ai/driver_state.h"
+#include "own/ships/lever_rates.h"
 #include "ship_navigation.h"
+#include "neighbour.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
 
@@ -59,7 +62,7 @@ float allowedThrottle(const Navigation* navigation, float error, float crowding,
     const auto byError = [&](const ThrottleCurve& curve) { return interpolateClamped(1.0f, full, 0.0f, curve.atLargeError, interpolateClamped(curve.errorFrom, 1.0f, curve.errorTo, 0.0f, weighted)); };
     const float least = byError(r.least), most = byError(r.most);
     const Ship* ship = navigation->ship.get();
-    const float lever = std::fabs(ship->throttleLever);
+    const float lever = std::fabs(::ships::controlsOf(ship).throttle);
     float throttle = least > lever ? least : std::min(lever, most);
     if (const SpeedOrder* order = ship->speedOrder.get(); order->isSet >= 0.0f) throttle = std::min(throttle, order->speed / navigation->topSpeed);
     return navigation->goesAhead ? throttle : std::max(-throttle, -kMostReverse);
@@ -90,7 +93,7 @@ void drive(Navigation* navigation, float seconds) {
 
     ShipBrain* brain = brainOf(navigation);
     auto* ship = static_cast<DrivenShip*>(navigation->ship.get());
-    const HelmOrder& order = ship->helm[ship->helmNewest];
+    const auto& order = ::ships::controlsOf(ship).pending();
     float rudderLever = order.rudder, throttleLever = order.throttle;
     const float speed = speedAhead(ship);
     const bool movesAstern = !(speed > -kStill), movesAhead = !(kStill > speed);
@@ -105,26 +108,27 @@ void drive(Navigation* navigation, float seconds) {
     const bool plannedOtherWay = (gear == kAhead && navigation->plannedAhead != navigation->goesAhead) || (gear == kAstern && navigation->plannedAhead == navigation->goesAhead);
 
     // how crowded it is: follows the nearness of the others, upwards after half a second, downwards after a second
-    const float crowded = interpolateClamped(kCrowdedGapFrom, 1.0f, kCrowdedGapTo, 0.0f, navigation->nearestGap / ship->unknown9CC);
-    float& crowding = brain->crowding;
+    const float crowded = interpolateClamped(kCrowdedGapFrom, 1.0f, kCrowdedGapTo, 0.0f, navigation->nearestGap / ship->beam);
+    auto& history = crowdingOf(navigation);
+    float& crowding = history.level;
     if (crowded > crowding + kCrowdBand) {
-        if (brain->crowdingRises < 1.0f) brain->crowdingRises = seconds * kRiseRate + brain->crowdingRises;
-        if (brain->crowdingFalls > 0.0f) brain->crowdingFalls -= seconds;
-        if (brain->crowdingRises >= 1.0f) crowding = stepTowards(crowding, crowded, kRiseRate * seconds);
+        if (history.rises < 1.0f) history.rises = seconds * kRiseRate + history.rises;
+        if (history.falls > 0.0f) history.falls -= seconds;
+        if (history.rises >= 1.0f) crowding = stepTowards(crowding, crowded, kRiseRate * seconds);
     } else if (crowding - kCrowdBand > crowded) {
-        if (brain->crowdingFalls < 1.0f) brain->crowdingFalls += seconds;
-        if (brain->crowdingRises > 0.0f) brain->crowdingRises -= seconds;
-        if (brain->crowdingFalls >= 1.0f) crowding = stepTowards(crowding, crowded, seconds);
+        if (history.falls < 1.0f) history.falls += seconds;
+        if (history.rises > 0.0f) history.rises -= seconds;
+        if (history.falls >= 1.0f) crowding = stepTowards(crowding, crowded, seconds);
     } else {
         crowding = stepTowards(crowding, crowded, kRiseRate * seconds);
-        if (brain->crowdingFalls > 0.0f) brain->crowdingFalls -= seconds;
-        if (brain->crowdingRises > 0.0f) brain->crowdingRises -= seconds;
+        if (history.falls > 0.0f) history.falls -= seconds;
+        if (history.rises > 0.0f) history.rises -= seconds;
     }
     if (crowding > kCrowdLeast) atLeast(ship->turnAssistSeconds, std::min(crowding + crowding, kAssistMost));
 
     // throttle and rudder that it wants
     const float sectorHeading = movesAsGeared ? heading : wrapped(heading + kPi);
-    Steering& steering = navigation->steering;
+    Steering& steering = steeringOf(navigation);
     if (gear == 0) {
         steering.throttle = 0.0f;
     } else if (steering.throttleMode != 0) {
@@ -139,7 +143,8 @@ void drive(Navigation* navigation, float seconds) {
     // the way that this rudder takes is blocked: take the next one
     s32 sector = sectorOf(steering.rudder);
     if (movesAstern) sector = 4 - sector;
-    const DriveSector (&sectors)[kRudderSectors] = brain->sectors[side];
+    const DriveSectors& ways = sectorsOf(navigation);
+    const DriveSector (&sectors)[kRudderSectors] = ways.ways[side];
     if (sectors[sector].isBlocked || sectors[sector + 1].isBlocked) {
         atLeast(navigation->alertSeconds, kAlertSeconds);
         atLeast(ship->accelerationAssistSeconds, kAssistMost);
@@ -152,11 +157,11 @@ void drive(Navigation* navigation, float seconds) {
             if (!movesAstern && movesAhead) steering.throttle = keepWithin(steering.throttle, -1.0f, 0.0f);
             if (movesAstern && !movesAhead) steering.throttle = keepWithin(steering.throttle, 0.0f, 1.0f);
         } else {
-            if (movesAsGeared && meansAsGeared && way.neighbour) {          // a neighbour in the way that is slow or will not let it pass: wait
-                const Neighbour* other = way.neighbour.get();
-                const Ship* otherShip = other->ship.get();
+            const Neighbour* other = neighbourOwners().get(way.neighbour);  // null also when it has ended since
+            if (movesAsGeared && meansAsGeared && other) {                  // a neighbour in the way that is slow or will not let it pass: wait
+                const Ship* otherShip = shipOf(*other);
                 if (otherShip && !otherShip->removed) {
-                    const bool blocks = other->passSide != way.passSide || (otherShip->unknown184 && speedPast(other, &navigation->place, way.passSide) > navigation->topSpeed * kSlowClosing);
+                    const bool blocks = other->passSide != way.passSide || (otherShip->unknown184 && speedPast(*other, navigation->place, way.passSide) > navigation->topSpeed * kSlowClosing);
                     if (blocks) {
                         navigation->blockedSeconds = 1.0f;
                         const float otherSpeed = std::fabs(speedAhead(otherShip));
@@ -177,7 +182,7 @@ void drive(Navigation* navigation, float seconds) {
     // getting free: change between ahead and astern
     if (gear != 0 && (navigation->blockedSeconds < 0.0f || navigation->blockage > kStuck)) {
         s32 reason = kNoReverse;
-        const bool aheadBlocked = allBlocked(brain->sectors[kSideAhead]), asternBlocked = allBlocked(brain->sectors[kSideAstern]);
+        const bool aheadBlocked = allBlocked(ways.ways[kSideAhead]), asternBlocked = allBlocked(ways.ways[kSideAstern]);
         const bool wayBlocked = side == kSideAhead ? aheadBlocked : asternBlocked;
         if (wayBlocked) {
             atLeast(ship->accelerationAssistSeconds, kAssistMost);
@@ -211,7 +216,7 @@ void drive(Navigation* navigation, float seconds) {
                 if (navigation->reversePause < 0.0f) {
                     navigation->blockage = 0.0f;
                     navigation->goesAhead = !goesAhead;
-                    navigation->unknown374 = -1.0f;
+                    navigation->untilLook = -1.0f;
                     navigation->reversePause = 1.0f;
                 }
                 navigation->lastReverse = goesAhead ? kWentAstern : kWentAhead;

@@ -1,6 +1,8 @@
 // xai9fb190e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/ranges.h"
 #include "xai9fb190e_calls.h"
+#include "own/ai/bot_aim.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9fb190e {
@@ -14,7 +16,9 @@ void BotApproachTargetRef_BindTarget(BotApproachTargetRef* self, Observer* obser
         return;
     }
     self->field_40 = 1;
-    self->field_60 = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    auto& aim = ai::aimOf(self);
+    aim.elapsed = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    aim.write(self);
     self->observer_18.address = addressOf(observer);
     self->observer_14.address = addressOf(callVirtual<bool>(observer, 23, {5}) ? observer : nullptr);
     exe::BotApproachTargetRef_PickBodyFrameAimOffset(self);
@@ -42,27 +46,18 @@ BotApproachTargetRef* BotApproachTargetRef_Construct(BotApproachTargetRef* self,
     self->field_48 = 0.9f;
     self->field_4C = 0.5f;
     self->field_50 = 0.9f;
-    self->field_28 = g_F87574;
-    self->field_2C = g_F87578;
-    self->field_30 = g_F8757C;
-    self->field_34.field_0 = bitsOf(self->field_28);
-    self->field_34.field_4 = self->field_2C;
-    self->field_34.field_8 = self->field_30;
-    self->field_54 = floatOf(self->field_34.field_0);
-    self->field_58 = self->field_34.field_4;
-    self->field_5C = self->field_34.field_8;
-    self->field_60 = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    const auto& aim = ai::startAim(self, g_F87574, g_F87578, g_F8757C, exe::Random_UniformFloatRange(1, 0, 2.0f));
+    self->field_54 = aim.errorX;
+    self->field_58 = aim.errorY;
+    self->field_5C = aim.errorZ;
     self->field_64 = -1.0f;
     self->field_68 = 1.0f;
     self->field_6C = 1.0f;
     self->field_70 = 1.0f;
     if (!observer) {
-        self->field_28 = g_F87574;
-        self->field_2C = g_F87578;
-        self->field_30 = g_F8757C;
-        self->field_1C = bitsOf(self->field_28);
-        self->field_20 = self->field_2C;
-        self->field_24 = self->field_30;
+        self->field_1C = bitsOf(aim.offsetX);
+        self->field_20 = aim.offsetY;
+        self->field_24 = aim.offsetZ;
         self->field_40 = 0;
         return self;
     }
@@ -88,18 +83,11 @@ BotApproachTargetRef* BotApproachTargetRef_ConstructFromStream(BotApproachTarget
     self->field_C = 0;
     self->field_10 = 0;
     self->field_0 = kTable_BotApproachTargetRef;
-    auto* object2 = &self->field_34;
-    object2->field_0 = bitsOf(g_F87574);
-    object2->field_4 = g_F87578;
-    object2->field_8 = g_F8757C;
-    self->field_60 = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    auto& aim = ai::startAim(self, g_F87574, g_F87578, g_F8757C, exe::Random_UniformFloatRange(1, 0, 2.0f));
     auto* child_8 = archiveReaderRef.field_8.get();
-    self->field_28 = g_F87574;
-    self->field_2C = g_F87578;
-    self->field_30 = g_F8757C;
-    self->field_1C = bitsOf(self->field_28);
-    self->field_20 = self->field_2C;
-    self->field_24 = self->field_30;
+    self->field_1C = bitsOf(aim.offsetX);
+    self->field_20 = aim.offsetY;
+    self->field_24 = aim.offsetZ;
     self->field_64 = -1.0f;
     self->field_40 = 0;
     self->field_68 = 1.0f;
@@ -107,7 +95,10 @@ BotApproachTargetRef* BotApproachTargetRef_ConstructFromStream(BotApproachTarget
     self->field_70 = 1.0f;
     callVirtual(child_8, 4, {0, kText_precision, 5, &self->field_48});
     callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_bullpos, 5, &self->field_54});
-    callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_error, 5, object2});
+    callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_error, 5, &self->field_34});
+    aim.errorX = floatOf(self->field_34.field_0);
+    aim.errorY = self->field_34.field_4;
+    aim.errorZ = self->field_34.field_8;
     callVirtual(archiveReaderRef.field_8.get(), 4, {0, kText_projtime, 2, &self->field_44});
     Observer observer{};
     local.observer_0.address = addressOf(&observer);
@@ -122,7 +113,8 @@ BotApproachTargetRef* BotApproachTargetRef_ConstructFromStream(BotApproachTarget
     self->field_68 = 1.0f;
     self->field_6C = 1.0f;
     self->field_70 = 1.0f;
-    self->field_60 = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    aim.elapsed = exe::Random_UniformFloatRange(1, 0, 2.0f);
+    aim.write(self);
     exe::ArchiveReaderRef_Destroy(&archiveReaderRef);
     return self;
 }
@@ -385,10 +377,10 @@ PilotBot* PilotBot_OpportunisticRocketConstruct(PilotBot* self, Object_26* task)
 
 // 9FD050
 void BotApproach_RefreshPathLeg(BotApproach* self, float d, BotPathLegManager* point) {
-    if (d >= 0.0f && 3e+03f > d) {
+    if (d >= 0.0f && game::ai::ranges::fightMetres > d) {
         auto* child_4 = self->field_4.get();
         exe::BotPathLegManager_Register(exe::BotPathLegManager_Get(point), child_4, point);
-        self->field_28 = exe::Math_InterpolateClamped(1.2e+03f, 1.0f, s32(floatBits(3e+03f)), 0, d);
+        self->field_28 = exe::Math_InterpolateClamped(1.2e+03f, 1.0f, s32(floatBits(game::ai::ranges::fightMetres)), 0, d);
         return;
     }
     auto* child_42 = self->field_4.get();

@@ -10,6 +10,7 @@
 # a key repeated inside one [section] keeps its last line
 # (autotrain obj/pack.py rule). Player check (autotrain obj/playercheck.py, class 45) on the result.
 import glob, hashlib, json, os, re, shutil, subprocess, sys, time, zipfile
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.')); import nowin   # no console windows (tools/build/nowin.py)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 X = REPO + '/src/x64'
 a = sys.argv[1:]; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
@@ -19,6 +20,15 @@ INI = REPO + '/config/game/replace.ini'
 LABEL = a[0]; LAYOUT = 'g6'; FZ = opt('--freeze', REPO + '/out/player/freeze'); OUT = opt('--out', REPO + '/out/package') + '/' + LABEL
 _b = json.load(open(FZ + '/build.json')) if os.path.exists(FZ + '/build.json') else None     # written by player.py link only when no unit FAILED (17/12)
 if not _b or _b.get('failed'): sys.exit('pack_player: %s/build.json %s: the build had FAILED units or did not link; no package' % (FZ, 'missing' if not _b else 'lists ' + ' '.join(_b['failed'])))
+# 22.12 (flight ATK_B23 flew a stale freeze: modules rebuilt for B20.3, no link, the package came from the B20.1 link): the freeze must
+# be the link of the modules as they are now, and of this checkout's commit
+_mj = REPO + '/out/player/modules.json'
+if FZ == REPO + '/out/player/freeze' and os.path.exists(_mj) and os.path.getmtime(_mj) > _b.get('modules_mtime', os.path.getmtime(FZ + '/build.json')) + 1:
+    sys.exit('pack_player: the modules were rebuilt after the last link (%s): link first (player.py link, or a full player.py build); no package' % _b.get('linked'))
+_head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip()
+if _b.get('commit') and _b['commit'] != _head:
+    sys.exit('pack_player: the freeze was linked at %s, this checkout is at %s: build and link this commit first; no package' % (_b['commit'][:9], _head[:9]))
+if _b.get('instruments') and '--instruments' not in a: sys.exit('pack_player: this build holds test instruments (%s): not for a player. For a test flight: --instruments' % ' '.join(_b['instruments']))
 _cm = subprocess.run(['git', 'grep', '-nIE', r'^(<<<<<<<|>>>>>>>) ', '--', '.', ':!*.md'], cwd=REPO, capture_output=True, text=True, errors='replace').stdout.strip()
 if _cm: sys.exit('pack_player: merge conflict markers in tracked files, no package (17/12 lane B):\n' + _cm[:2000])
 P = OUT + '/BSP64'; EXE = 'Battlestations Pacific x64.exe'
@@ -59,7 +69,7 @@ def gate_on_pack(bad):
     if bad: return
     if os.environ.get('FAULTSIM_GATE') == '0': open(f, 'w').write('SKIPPED (FAULTSIM_GATE=0)\n'); print('FAULTSIM_GATE skipped on request'); return
     if not os.path.exists(g): open(f, 'w').write('NO-GATE-TOOL in this tree\n'); print('FAULTSIM_GATE: NO-GATE-TOOL (tools/faultsim/gate/gate_on_pack.py missing)'); return
-    fl = 0x00000008 | 0x00000200 | 0x08000000 if os.name == 'nt' else 0      # DETACHED_PROCESS | NEW_PROCESS_GROUP | NO_WINDOW; the gate outlives this script
+    fl = 0x00000200 | 0x08000000 if os.name == 'nt' else 0      # NEW_PROCESS_GROUP | NO_WINDOW (never DETACHED_PROCESS: it voids NO_WINDOW and every child of the gate then flashes its own console); the gate outlives this script
     subprocess.Popen([sys.executable, '-B', g, LABEL, '--tree', REPO, '--out', OUT], stdin=subprocess.DEVNULL, stdout=open(OUT + '/faultsim_gate.log', 'w'), stderr=subprocess.STDOUT, creationflags=fl, close_fds=True)
     print('FAULTSIM_GATE started (detached); verdict -> %s' % f)
 

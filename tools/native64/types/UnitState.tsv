@@ -1,0 +1,119 @@
+# The small state of a unit that moves into units::UnitState (own/ships/unit_state.h). Everything else of the unit stays.
+type	UnitState
+shell	UnitStateShell	72C
+native	UnitState
+field	0	364	-	-	ignore(other words of the unit)
+field	364	4	healthSeen	clocks.healthSeen	copy
+field	368	1BC	-	-	ignore(other words of the unit)
+field	524	4	age	clocks.age	copy
+field	528	104	-	-	ignore(other words of the unit)
+field	62C	1	launching	launch.launching	copy
+field	62D	3	-	-	ignore(padding)
+field	630	4	lastSlot	launch.lastSlot	copy
+field	634	4	lockedWeapons	lockedWeapons	copy
+field	638	4	catapultStock	launch.catapultStock	copy
+field	63C	4	spread	fire.spread	copy
+field	640	4	triggerAt	fire.triggerAt	copy
+field	644	1	triggerWasHeld	fire.triggerWasHeld	copy
+field	645	93	-	-	ignore(other words of the unit)
+field	6D8	4	effectCheck	clocks.effectCheck	copy
+field	6DC	10	-	-	ignore(other words of the unit)
+field	6EC	4	zone	border.zone	copy
+field	6F0	4	borderSeconds	border.seconds	copy
+field	6F4	4	-	-	ignore(weapon director)
+field	6F8	4	artilleryPause	fire.artilleryPause	copy
+field	6FC	4	torpedoPause	fire.torpedoPause	copy
+field	700	4	firedAt	fire.firedAt	copy
+field	704	4	smokeAt	fire.smokeAt	copy
+field	708	4	artilleryAt	fire.artilleryAt	copy
+field	70C	1C	-	-	ignore(other words of the unit)
+field	728	4	failureSeconds	clocks.failureSeconds	copy
+row	95CC90	unitGameObjectConstruct	make
+row	81ED40	unitVehicleBaseConstruct	make
+row	848080	shipyardConstruct	make
+row	700590	dummyTargetVehicleConstruct	make
+row	6D1C20	airFieldConstruct	make
+row	7CFD20	planeUnitInstanceConstruct	make
+row	745940	landFortConstruct	make
+row	74DCC0	landVehicleConstruct	make
+row	6FB300	cruiserConstruct	make
+row	6EB160	cargoConstruct	make
+row	6FE460	unitInstanceConstruct	make
+row	74BB00	landingShipConstruct	make
+row	6DFC90	battleshipConstruct	make
+row	758550	motherShipConstruct	make
+row	852F10	submarineUnitConstruct	make
+row	857CD0	torpedoBoatConstruct	make
+row	6F5610	commandBuildingConstruct	make
+row	7D7720	mPlaneBomberConstruct	make
+row	951B60	planeDiveBomberUnitConstruct	make
+row	951C40	planeTorpedoBomberUnitConstruct	make
+row	951D20	planeKamikazeUnitConstruct	make
+row	74E0F0	reconPlaneUnitInstanceConstruct	make
+row	7DD9B0	mPlaneFighterConstruct	make
+row	74E2D0	largeReconPlaneUnitInstanceConstruct	make
+row	84C920	smallReconPlaneUnitInstanceConstruct	make
+row	701170	dummyTargetVehicleCreate	make
+row	848380	shipyardAllocate	make
+row	857E20	torpedoBoatClassCreateEntity	make
+row	8531A0	vehicleClassSubmarineCreateInstance	make
+row	758D30	motherShipCreate	make
+row	6DFEF0	battleshipCreate	make
+row	74BE00	landingShipCreate	make
+row	6FE590	vehicleClassDestroyerCreateInstance	make
+row	6EB290	vehicleClassCargoCreateInstance	make
+row	6FB430	cruiserCreate	make
+row	74DF10	landVehicleAllocate	make
+row	747000	landFortAllocate	make
+row	6F5C10	commandBuildingAllocate	make
+row	7D1C90	planeUnitInstanceCreate	make
+row	7DDAE0	mPlaneFighterClassCreate	make
+row	8091D0	reconPlaneClassCreateUnitInstance	make
+row	84CA50	smallReconPlaneClassCreateUnitInstance	make
+row	74E540	largeReconPlaneCreate	make
+row	956240	planeKamikazeClassCreateUnit	make
+row	9564E0	planeTorpedoBomberClassCreateUnit	make
+row	956390	planeDiveBomberClassCreateUnit	make
+row	7D7850	mPlaneBomberClassCreate	make
+row	6D3110	airFieldAllocate	make
+row	959940	unitGameObjectDestruct	end
+row	846A80	shipyardDestruct	end
+row	6D3B10	airFieldDestruct	end
+row	745AA0	landFortDestruct	end
+row	7D03A0	planeUnitInstanceDestruct	end
+row	81F3A0	unitVehicleBaseDestruct	end
+row	74DEB0	landVehicleDestructBody	end
+row	95A860	unitGameObjectScalarDeletingDtor	end
+row	822700	unitVehicleBaseScalarDeletingDtor	end
+row	853110	submarineUnitDestruct	end
+row	758150	motherShipDestruct	end
+row	6FE570	mDestroyerScalarDeletingDtor	end
+row	6F5AE0	commandBuildingDestruct	end
+row	826D70	watchBorderOfShip	use
+row	7C6C30	watchBorderOfPlane	use
+row	95DC40	stepSpread	use
+row	6D1FF0	stampShot	use
+row	81C830	stampShotOfSubmarine	use
+row	95BB10	saveUnit	use
+row	95E5B0	readUnitProperties	use
+row	956600	updateTimers	use
+row	958A30	reactToHealth	use
+row	95DA00	addDamage	use
+row	95ABE0	handleMessage	use
+row	9539E0	spectateLastCatapulted	use
+row	6DF520	muzzleSolutionAim	use	through(muzzleCrew)
+row	8141E0	launchTowards	use
+row	9539A0	setCatapultStock	use
+row	953A60	lastLaunched	use
+row	955420	initModel	use
+row	957450	addLaunched	use
+row	853230	launchFromSubmarine	use
+row	892DE0	luaCatapultStock	use
+row	465290	movieGunsAllowed	use	arg(1)
+row	465350	movieGunsHeld	use	arg(1)
+row	64DD30	shipHud	use
+row	651800	unitViewOrders	use
+row	8FC080	depthChargeCrew	use	through(depthChargeCrew)
+row	8FFF20	torpedoCrew	use	through(torpedoCrew)
+row	902920	leadAimCrew	use	through(bulletCrew)
+row	9030C0	ballisticCrew	use	through(shellCrew)

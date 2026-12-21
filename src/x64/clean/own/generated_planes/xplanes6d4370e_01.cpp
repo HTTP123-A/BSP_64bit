@@ -1,5 +1,6 @@
 // xplanes6d4370e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/planes/airframe.h"
 #include "own/auto/checked_iterators.h"
 #include "xplanes6d4370e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -183,7 +184,8 @@ void function_74E200(s32 value, s32 arg1) {
 
 // 74E210
 bool PlaneControlMode_IsFreeFlight(ReconPlaneUnitInstance* self) {
-    return self->field_1D4 == 7;
+    constexpr u32 kModeInPlane = 0x72C;                                   // self is the control mode, a part of the plane
+    return game::planes::statusAt(addressOf(self) - kModeInPlane).state == 7;
 }
 
 x32::Rep rows[] = {

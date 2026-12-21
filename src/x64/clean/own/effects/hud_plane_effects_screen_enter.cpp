@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
+#include "own/camera_input/lens.h"
 #include "hud_plane_effects_screen_enter_calls.h"
 
 namespace game::effects_hud_plane_effects_screen_enter {
@@ -18,8 +19,8 @@ void HudPlaneEffectsScreen_Enter(HudPlaneEffectsScreen* self) {
     std::memset(self->field_1C, 0, sizeof(self->field_1C));
     self->field_5C = 0;
     if (const auto* object = g_E188A8->field_19FC.get()) {
-        self->field_80 = object->field_1C4;
-        self->field_84 = object->field_1C4;
+        self->field_80 = optics::camera(object).angle;
+        self->field_84 = optics::camera(object).angle;
     }
     exe::RenderService_GetTransition(g_F8D39C, &self->transitionBefore.x, &self->transitionBefore.y, &self->transitionBefore.z);
     const float z = exe::GameTuning_GetSingleton()->planeTransition.z;

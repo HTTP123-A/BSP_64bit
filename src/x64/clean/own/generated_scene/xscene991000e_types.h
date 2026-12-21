@@ -116,12 +116,7 @@ struct EntityPose {
 static_assert(sizeof(EntityPose) == 0x108);
 struct GGame {
     u8 unknown_0[0x711C];
-    float lowX;
-    u8 unknown_7120[0x4];
-    float highZ;
-    float highX;
-    u8 unknown_712C[0x4];
-    float lowZ;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(GGame) == 0x7134);
 struct Object_15 {

@@ -109,7 +109,7 @@ struct GunBot {
     u32 field_1C;
     u8 unknown_20[0x14];
     s32 field_34;
-    CommandTarget field_38;
+    u8 unknown_38[0x18];
     s32 field_50;
     u8 unknown_54[0x4];
     s32 field_58;

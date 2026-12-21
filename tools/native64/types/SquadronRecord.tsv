@@ -1,0 +1,96 @@
+type	SquadronRecord
+shell	Squadron	0x40C
+native	SquadronRecord
+field	0	3B8	-	-	ignore(unit_orders_and_landing)
+field	3B8	1	leaderReturned	leaderReturned	copy
+field	3B9	7	-	-	ignore(shared_ready_count)
+field	3C0	4	interval	interval	copy
+field	3C4	4	untilCount	untilCount	copy
+field	3C8	4	fullCount	fullCount	copy
+field	3CC	20	planes	roster	copy
+field	3EC	18	-	-	ignore(rack_flag_and_watcher)
+field	404	4	home	home	ptr->ptr
+field	408	4	-	-	ignore(stow_flag_and_padding)
+row	7F2C60	beginSquadron	make
+row	7F3500	makeOneLike	make
+row	7EF9D0	endSquadron	use
+row	7EFB60	endLanding	use
+row	7F1CA0	returnPlane	use
+row	7F3BA0	step	use	through(tick)
+row	7ED0D0	addPlane	use
+row	7ED160	indexOf	use
+row	7ED260	numberPlanes	use
+row	7ED610	makeLeader	use
+row	7EE5C0	planesUnderWay	use
+row	7EE790	countReadyWingmen	use
+row	7F1C00	setHome	use
+row	7F3970	removePlane	use
+row	7F23A0	stationPoint	use
+row	7F2920	placePlanes	use
+row	7F4580	spawnPlanes	use
+row	7F4BA0	readSquadron	use
+row	7F1160	saveSquadron	use
+row	7ECF70	botOfLeader	use
+row	7ECF80	setSkill	use
+row	7ED010	leaderOf	use
+row	7ED020	setRole	use
+row	7ED070	shareRoles	use
+row	7ED1D0	setShown	use
+row	7ED3C0	clearRelease	use
+row	7ED470	speedOfLeader	use
+row	7ED480	descriptionOf	use
+row	7ED4A0	classOfLeader	use
+row	7ED4D0	headingWordOfLeader	use
+row	7ED650	reloadSquadron	use
+row	7ED690	reEquip	use
+row	7ED6E0	stow	use
+row	7ED740	allFlyOrStand	use
+row	7ED790	anyCanDrop	use
+row	7ED7E0	squadronHasBombs	use
+row	7ED830	squadronHasMen	use
+row	7ED880	squadronHasPilotBombs	use
+row	7ED8D0	squadronHasTorpedoes	use
+row	7ED920	squadronHasRockets	use
+row	7ED970	squadronHasDroppedRockets	use
+row	7EDA10	squadronHasDepthCharges	use
+row	7EDA90	leaderWaitsForKamikaze	use
+row	7EDAC0	leaderIsCommitted	use
+row	7EDAD0	squadronAmmunition	use
+row	7EDC30	meanHealth	use
+row	7EE290	headingOf	use
+row	7EE2E0	leavesOnPurpose	use
+row	7EE410	tellLeaving	use
+row	7EE4E0	leaveMap	use
+row	7EE620	removeStowed	use
+row	7EE670	leaderIsThere	use
+row	7EE6B0	allPilotsMayStop	use
+row	7EE720	allPilotsAreDone	use
+row	7EE7F0	updateArmedShare	use
+row	7EEE20	targetIsHome	use
+row	7EEE50	askForLeader	use
+row	7EEF30	release	use
+row	7EF010	sendNextFromHangar	use
+row	7EF1C0	pushProperty	use
+row	7EFBA0	acceptsOrder	use
+row	7F16D0	findWayHome	use
+row	7F1940	obey	use
+row	7F2290	setInvincible	use
+row	7F31A0	onPlaneLeftMap	use
+row	7F3820	setName	use
+row	7F3B10	onKilled	use
+row	7F44E0	appendPlanes	use
+row	7ED380	killMembers	use
+row	7ED500	leaderOrdnance	use
+row	7F0B30	sendSquadronToPeer	use
+row	7F1FE0	PlaneSquadron_BeginOrderSpeed	use
+row	7ED450	leaderPosition	use
+row	7EE150	longestStateTime	use
+row	7EF2C0	wingmenWait	use
+row	7EFFB0	promoteArmedLeader	use
+row	7F22E0	followLeaderPose	use
+row	7EE8F0	attackCommandApplies	use
+row	7EEC50	chooseAttack	use
+row	7F0030	pilotControlMessage	use
+row	7F0280	keepApart	use
+row	7F35C0	squadronDisplayName	use
+row	7F3E50	buildDebugText	use

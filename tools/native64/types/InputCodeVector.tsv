@@ -1,0 +1,7 @@
+type	InputCodeVector
+shell	CodeList	C
+native	InputCodeVector
+field	0	4	-	-	ignore(allocator stays with the caller)
+field	4	4	begin	begin	ptr->ptr
+field	8	4	end	end	copy
+row	69E860	sameCodes	use

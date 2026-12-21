@@ -4,6 +4,7 @@
 // for ours only: the test must see it.
 #include "stage.h"
 #include "../../own/ai/ship_navigation.h"
+#include "../../own/ai/neighbour.h"
 #include <cstdlib>
 using namespace stage;
 
@@ -41,20 +42,20 @@ struct Sea : Stage {
         for (HelmOrder& o : s->helm) { o.throttle = random.number(-1.5f, 1.5f); o.rudder = random.number(-1, 1); }
         s->helmNewest = random.below(kHelmOrders);
         s->throttleLever = random.number(-1.2f, 1.2f);
-        s->unknown9CC = random.number(10, 120);
+        s->beam = random.number(10, 120);
         s->unknown184 = static_cast<u8>(random.chance(50));
         s->turnAssistSeconds = random.number(0, 2);
         s->accelerationAssistSeconds = random.number(0, 2);
         return s;
     }
-    Neighbour* neighbour() {
-        auto* n = fresh<Neighbour>();
+    NeighbourShell* neighbour() {
+        auto* n = fresh<NeighbourShell>();
         if (random.chance(92)) setRef(n->ship, static_cast<Ship*>(ship()));
         if (n->ship) n->ship->removed = random.chance(8);
         const float a = random.number(-3, 3);
-        n->axisAcross = {std::cos(a), std::sin(a)}; n->axisAlong = {-std::sin(a), std::cos(a)}; n->ahead = n->axisAlong;
-        n->centre = {random.number(-300, 300), random.number(-300, 300)};
-        n->isObstacle = random.chance(15);
+        n->soon.along = n->now.along = {std::cos(a), std::sin(a)}; n->now.across = {-std::sin(a), std::cos(a)}; n->soon.across = n->now.across;
+        n->soon.centre = {random.number(-300, 300), random.number(-300, 300)};
+        n->isClear = random.chance(15);
         n->passSide = random.below(3);
         return n;
     }
@@ -65,14 +66,14 @@ struct Sea : Stage {
         const s32 dear = 1 + random.below(4); u8 now = 0;
         for (u8& p : n.prices.price) { if (random.chance(25)) now = static_cast<u8>(random.below(dear + 1)); p = now; }
         n.place = {random.number(-300, 300), random.number(-300, 300)};
-        n.steering.mode = random.below(4); n.steering.throttleMode = random.chance(70); n.steering.throttle = random.number(-1.2f, 1.2f); n.steering.rudder = random.number(-1, 1);
+        steeringOf(&n).mode = random.below(4); steeringOf(&n).throttleMode = random.chance(70); steeringOf(&n).throttle = random.number(-1.2f, 1.2f); steeringOf(&n).rudder = random.number(-1, 1);
         n.wantedHeading = random.number(-4, 7);
         n.unknown33C = random.number(-1, 1); n.throttleLimit = random.number(0, 1.3f); n.rudderLimit = random.number(0, 1);
         n.alertSeconds = random.number(0, 4);
         n.gear = random.below(3);
         n.goesAhead = static_cast<u8>(random.chance(60)); n.plannedAhead = static_cast<u8>(random.chance(50));
         n.reversePause = random.number(-1, 1);
-        n.blockReason = random.below(4); n.lastReverse = random.below(3); n.unknown374 = 7.0f;
+        n.blockReason = random.below(4); n.lastReverse = random.below(3); n.untilLook = 7.0f;
         n.nearestGap = random.number(0, 600);
         n.blockedSeconds = random.chance(50) ? -1.0f : random.number(-0.1f, 1.2f);
         n.blockage = random.chance(30) ? random.number(9, 14) : random.number(0, 9);
@@ -81,7 +82,7 @@ struct Sea : Stage {
         setRef(n.ship, static_cast<Ship*>(ship()));
         const s32 jammed = random.below(4);                                  // 1: all ahead blocked, 2: all astern, 3: both
         for (s32 side = 0; side < 2; ++side)
-            for (DriveSector& s : b->sectors[side]) {
+            for (DriveSectorShell& s : b->shellSectors[side]) {
                 s.isBlocked = static_cast<u8>((jammed & (1 << side)) || random.chance(25));
                 s.heading = random.number(-4, 7);
                 if (random.chance(60)) s.neighbour.address = addressOf(neighbour());
@@ -96,9 +97,9 @@ std::string show(const ShipBrain* b) {
     const Navigation& n = b->navigation;
     const auto* s = static_cast<const DrivenShip*>(n.ship.get());
     const HelmOrder& o = s->helm[s->helmNewest];
-    return written + "steer" + g(n.steering.throttle) + g(n.steering.rudder) + " helm" + g(o.throttle) + g(o.rudder) + " assist" + g(s->turnAssistSeconds) + g(s->accelerationAssistSeconds) +
+    return written + "steer" + g(steeringOf(&n).throttle) + g(steeringOf(&n).rudder) + " helm" + g(o.throttle) + g(o.rudder) + " assist" + g(s->turnAssistSeconds) + g(s->accelerationAssistSeconds) +
            " crowd" + g(b->crowding) + g(b->crowdingRises) + g(b->crowdingFalls) + " block" + g(n.blockedSeconds) + g(n.blockage) + g(n.alertSeconds) +
-           say(" way %d %d ", n.goesAhead, n.lastReverse) + g(n.reversePause) + g(n.unknown374);
+           say(" way %d %d ", n.goesAhead, n.lastReverse) + g(n.reversePause) + g(n.untilLook);
 }
 
 void drive() {

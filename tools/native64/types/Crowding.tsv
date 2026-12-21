@@ -1,0 +1,9 @@
+type	Crowding
+shell	CrowdingShell	A90
+native	Crowding
+field	0	A84	-	-	ignore(parent fields before this record)
+field	A84	4	level	level	copy
+field	A88	4	rises	rises	copy
+field	A8C	4	falls	falls	copy
+row	9F3F80	drive	use
+row	9E4330	constructNavigation	make

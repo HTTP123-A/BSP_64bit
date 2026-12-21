@@ -1,6 +1,8 @@
 // xai9f6170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/weapons/director/state/target_search.h"
 #include "xai9f6170e_calls.h"
+#include "own/ai/bot_aim.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -8,6 +10,7 @@ namespace game::xai9f6170e {
 namespace {
 // 9F6170
 WeaponDirectorAutoTarget* function_9F6170(WeaponDirectorAutoTarget* self, u32 arg1) {
+    ::weapons::director::endTargetSearch(self);
     self->vtable00 = kTable_WeaponDirectorAutoTarget;
     const s32 search = self->search;
     if (search != 0) exe::free(search);
@@ -108,12 +111,11 @@ void BotApproachTargetRef_PickBodyFrameAimOffset(BotApproachTargetRef* self) {
         void* p = &self->field_48;
         u32 local[3]{};
         auto* result = callVirtual<Vec3*>(child_18, 64, {local, p, &self->field_54, value_64, value_68, self->field_6C, self->field_70});
-        self->field_28 = result->x;
-        self->field_2C = result->y;
-        self->field_30 = result->z;
-        self->field_28 = self->field_34 + self->field_28;
-        self->field_2C = self->field_38 + self->field_2C;
-        self->field_30 = self->field_3C + self->field_30;
+        auto& aim = ai::aimOf(self);
+        aim.offsetX = aim.errorX + result->x;
+        aim.offsetY = aim.errorY + result->y;
+        aim.offsetZ = aim.errorZ + result->z;
+        aim.write(self);
     }
     self->field_41 = 0;
 }

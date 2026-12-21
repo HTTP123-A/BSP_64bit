@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xships747ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -96,7 +97,7 @@ void LandFort_InitSceneAndCreateStaticBody(LandFort* self) {
         }
     }
     else if (value == 1) self->field_58 = child_C0->scenePropertyBag_8->field_C4;
-    if (self->field_30->field_4A4 != 0) {
+    if (::world::stateOf(self->field_30.get()).chainMode != 0) {
         auto* entityPose_3C = self->entityPose_3C.get();
         callVirtual(self->node_4A4.get(), 14 /* SetLocalMatrix */, {&self->field_74});
         if (entityPose_3C) {

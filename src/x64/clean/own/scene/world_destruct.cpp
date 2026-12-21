@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "world_destruct_calls.h"
 
@@ -6,7 +7,8 @@ namespace {
 // 904C40
 void World_Destruct(World* self) {
     self->table = game::exe::var::rdata::rdata_CE7784;
-    self->isRunning = 0;
+    auto& state = ::world::stateOf(self);
+    state.active = 0;
     g_E0AF20 = 0;
     for (auto* entity = self->entities->get(); entity; entity = entity->nextEntity.get()) exe::MissionEntity_Kill(entity, 7);
     exe::Game_RunExtraFixedStep(0);
@@ -31,9 +33,9 @@ void World_Destruct(World* self) {
         exe::free(self->nodes);
         self->nodes.address = 0;
     }
-    if (self->field_4A8) {
-        letGo(self->field_4A8.get());
-        self->field_4A8.address = 0;
+    if (state.retained) {
+        letGo(pointer<Object_6>(state.retained));
+        state.retained = 0;
     }
     ListNode* end = self->listEnd.get();
     ListNode* node = end->next.get();
@@ -47,6 +49,7 @@ void World_Destruct(World* self) {
     }
     exe::free(self->listEnd);
     self->listEnd.address = 0;
+    ::world::end(self);
     exe::function_BF7C6E(&self->headers, 12, 97, game::exe::fn::other::BSP_ParentList_DestroyRawHeaderCallback);
     exe::ParentList_ClearRawHeaderStorage(&self->field_C);
 }

@@ -3,7 +3,7 @@
 #include "xnetwork767b90_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork767b90 {
+namespace game::xlayout767b90 {
 namespace {
 // 767B90
 SessionMessage* function_767B90(SessionMessage* self, u32 arg1) {
@@ -107,17 +107,6 @@ void SessionMessage34_Read(SessionMessage34* self, s32 arg1) {
     exe::BitCursor_ReadOwnedString(bitCursor, &self->field_18);
 }
 
-// 76EA10
-Object_9* function_76EA10(s32 arg1, s32 arg2, s32* to) {
-    auto* allocate2 = as<Object_9>(allocate(12u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* p2 = &allocate2->field_8;
-    if (p2) *p2 = *to;
-    return allocate2;
-}
-
 // 76F6F0
 void function_76F6F0(Object_10* self, s32* to) {
     auto* child_4 = self->field_4.get();
@@ -150,45 +139,6 @@ LanHostRecord* LanHostRecord_CopyConstruct(LanHostRecord* self, String* string) 
     self->field_8 = at<s32>(string, 8);
     self->field_C = at<s32>(string, 12);
     return self;
-}
-
-// 773FD0
-Object_15* function_773FD0(Object_14* self, Object_15* object, s32 arg2, Object_16* object2) {
-    auto* child_0 = object2->field_0.get();
-    if (object2 != self->field_4.get()) {
-        (*object2->field_4.get()).address = addressOf(child_0);
-        object2->field_0->field_4.address = object2->field_4.address;
-        object2->field_8.destroy();
-        exe::free_BF65AC(object2);
-        --self->field_8;
-    }
-    object->field_4.address = addressOf(child_0);
-    object->field_0 = arg2;
-    return object;
-}
-
-// 774050
-void function_774050(Length_error_std* self) {
-    auto* child_4 = self->field_4.get();
-    auto* child_0 = child_4->field_0.get();
-    child_4->field_0.address = addressOf(child_4);
-    auto* child_42 = self->field_4.get();
-    child_42->field_4.address = addressOf(child_42);
-    self->field_8 = 0u;
-    if (child_0 != self->field_4.get()) {
-        for (;;) {
-            auto* sizedStoragePool_C = child_0->sizedStoragePool_C.get();
-            auto* child_02 = child_0->field_0.get();
-            if (sizedStoragePool_C) {
-                const s32 value = child_0->field_8 + 1;
-                auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_C);
-                exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_C, value, 1);
-            }
-            exe::free_BF65AC(child_0);
-            if (child_02 == self->field_4.get()) break;
-            child_0 = child_02;
-        }
-    }
 }
 
 // 7765A0
@@ -316,28 +266,6 @@ void function_778800() {
 
 }
 
-// 77BB00
-Object_24* STL_List_BuyNode(s32 arg1, s32 arg2, s32* to) {
-    auto* allocate2 = as<Object_24>(allocate(12u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* p2 = &allocate2->field_8;
-    if (p2) *p2 = *to;
-    return allocate2;
-}
-
-// 7841A0
-Object_25* function_7841A0(s32 arg1, s32 arg2, s32* to) {
-    auto* allocate2 = as<Object_25>(allocate(12u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* p2 = &allocate2->field_8;
-    if (p2) *p2 = *to;
-    return allocate2;
-}
-
 // 784780
 bool function_784780() {
     return false;
@@ -353,7 +281,6 @@ void function_786CA0(u32, u32, u32) {
 
 }
 
-// ---- functions whose arguments come in registers
 void enter_786C90(Cpu& c) { enterPrivate(c, 3, [&] { return function_786C90(incoming<s32>(c.eax), incomingArgument<u32>(c, 0), incomingArgument<u32>(c, 1), incomingArgument<u32>(c, 2)); }); }
 
 x32::Rep rows[] = {
@@ -369,29 +296,19 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage_MOVCAM_BLACKBAR_Read), "lanec_network", "SessionMessage_MOVCAM_BLACKBAR_Read", GAME_MEMBER(SessionMessage_MOVCAM_BLACKBAR_Read)},
     {EXE_ROW(fn::network::SessionMessage34_Write), "lanec_network", "SessionMessage34_Write", GAME_MEMBER(SessionMessage34_Write)},
     {EXE_ROW(fn::network::SessionMessage34_Read), "lanec_network", "SessionMessage34_Read", GAME_MEMBER(SessionMessage34_Read)},
-    {EXE_ROW(fn::network::fn_76EA10), "lanec_network", "function_76EA10", GAME_STDCALL(function_76EA10)},
     {EXE_ROW(fn::network::fn_76F6F0), "lanec_network", "function_76F6F0", GAME_MEMBER(function_76F6F0)},
     {EXE_ROW(fn::other::BSP_LanHostRecord_CopyConstruct), "lanec_network", "LanHostRecord_CopyConstruct", GAME_MEMBER(LanHostRecord_CopyConstruct)},
-    {EXE_ROW(fn::network::fn_773FD0), "lanec_network", "function_773FD0", GAME_MEMBER(function_773FD0)},
-    {EXE_ROW(fn::network::fn_774050), "lanec_network", "function_774050", GAME_MEMBER(function_774050)},
     {EXE_ROW(fn::other::STL_List_Sort_007765a0), "lanec_network", "STL_List_Sort", GAME_MEMBER(STL_List_Sort)},
     {EXE_ROW(fn::network::fn_778800), "lanec_network", "function_778800", GAME_STDCALL(function_778800)},
-    {EXE_ROW(fn::other::STL_List_BuyNode_0077bb00), "lanec_network", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {EXE_ROW(fn::network::fn_7841A0), "lanec_network", "function_7841A0", GAME_STDCALL(function_7841A0)},
     {EXE_ROW(fn::network::function_784780), "lanec_network", "function_784780", GAME_STDCALL(function_784780)},
     {s32(game::exe::fn::network::fn_786C90), "lanec_network", "function_786C90", enter_786C90},
     {EXE_ROW(fn::network::fn_786CA0), "lanec_network", "function_786CA0", GAME_STDCALL(function_786CA0)},
 };
 extern "C" const x32::Fn k3a_0076BE10 = GAME_MEMBER(SessionMessage2E_ResolveEntity); extern "C" void k3_0076BE10(x32::Cpu& c) { k3a_0076BE10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076BEA0 = GAME_MEMBER(SessionMessage2F_ResolveEntity); extern "C" void k3_0076BEA0(x32::Cpu& c) { k3a_0076BEA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0076EA10 = GAME_STDCALL(function_76EA10); extern "C" void k3_0076EA10(x32::Cpu& c) { k3a_0076EA10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F6F0 = GAME_MEMBER(function_76F6F0); extern "C" void k3_0076F6F0(x32::Cpu& c) { k3a_0076F6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00770FA0 = GAME_MEMBER(LanHostRecord_CopyConstruct); extern "C" void k3_00770FA0(x32::Cpu& c) { k3a_00770FA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00773FD0 = GAME_MEMBER(function_773FD0); extern "C" void k3_00773FD0(x32::Cpu& c) { k3a_00773FD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00774050 = GAME_MEMBER(function_774050); extern "C" void k3_00774050(x32::Cpu& c) { k3a_00774050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00778800 = GAME_STDCALL(function_778800); extern "C" void k3_00778800(x32::Cpu& c) { k3a_00778800(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0077BB00 = GAME_STDCALL(STL_List_BuyNode); extern "C" void k3_0077BB00(x32::Cpu& c) { k3a_0077BB00(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007841A0 = GAME_STDCALL(function_7841A0); extern "C" void k3_007841A0(x32::Cpu& c) { k3a_007841A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786CA0 = GAME_STDCALL(function_786CA0); extern "C" void k3_00786CA0(x32::Cpu& c) { k3a_00786CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

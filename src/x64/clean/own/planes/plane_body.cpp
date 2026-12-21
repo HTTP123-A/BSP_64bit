@@ -1,6 +1,7 @@
 // plane_body.cpp - the body of a plane: its collision points, what its model shows, the constants of its class, its end.
 #include "../shared/owners.h"
 #include "air_base.h"
+#include "airframe.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -12,14 +13,14 @@ struct Lines {
 };
 enum SweepResult : u32 { kFree = 0, kDeepInWater = 2 };
 u32 sweep(Plane* p, u32 first, u32 second, u32 mask, float seconds) {
-    if (p->noContactSeconds > 0.0f || at<u8>(p, 0x61) != 0) { p->noContactSeconds -= seconds; return kFree; }
+    if (statusOf(p).noContactSeconds > 0.0f || at<u8>(p, 0x61) != 0) { p->noContactSeconds = statusOf(p).noContactSeconds -= seconds; return kFree; }
     const PlaneClass* c = p->cls.get();
-    const bool floats = c->hookOrWheels == 0.0f && p->state == kUnderPlayer;
+    const bool floats = c->hookOrWheels == 0.0f && statusOf(p).state == kUnderPlayer;
     const Pose before = at<Matrix>(p, 0x924).pose();
     Lines lines;
     lines.count = 0;
-    p->isSwept = 0;
-    for (Vec3 point : at<Vector<Vec3>>(c, 0x5B8)) {
+    p->isSwept = statusOf(p).isSwept = 0;
+    for (Vec3 point : c->contactPoints) {
         if (!p->isFlying()) point.x *= 0.75f;                                // folded wings or neighbours on the deck
         const Vec3 from = before.toWorld(point);
         Vec3 to = worldPose(p).pose().toWorld(point);                      // 7C0A29: the pose is made fresh for each point, not before the loop
@@ -29,7 +30,7 @@ u32 sweep(Plane* p, u32 first, u32 second, u32 mask, float seconds) {
         }
         if (lines.count < 8) lines.items[lines.count++] = {from, to};        // the game takes no more either
     }
-    p->isSwept = 1;
+    p->isSwept = statusOf(p).isSwept = 1;
     if (lines.count == 0) return kFree;
     u32 result = 0;
     return callRegisters<u32>(::game::exe::fn::hit::testLines, first & 0xFF, second & 0xFF, {&lines, &p->controlMode, p, p->modeClass.get(), mask, &result});
@@ -50,24 +51,24 @@ bool isLargeOnScreen(const Plane* p) {                                       // 
 void stepPicture(Plane* p, float seconds) {
     call(::game::exe::fn::ship::updateFort, p, {seconds});
     if (void* effects = at<Ref<void>>(p, 0xE80).get()) call(::game::exe::fn::planes::stepDamageEffects, effects, {seconds});
-    if (!p->engineIsOn && (p->isFlying() || p->state == kUnderPlayer)) p->engineIsOn = 1;
+    if (!p->engineIsOn && (p->isFlying() || statusOf(p).state == kUnderPlayer)) p->engineIsOn = 1;
     float& wantedTurn = at<float>(p, 0xA18);                                 // of the pilot's head; the game works out values here and then forgets them
     float& wantedTilt = at<float>(p, 0xA24);
     wantedTurn = wantedTilt = 0.0f;
-    p->headTurn += (wantedTurn - p->headTurn) * std::min(seconds / at<float>(p, 0xA20), 1.0f);
-    p->headTilt += (wantedTilt - p->headTilt) * std::min(seconds / at<float>(p, 0xA2C), 1.0f);
+    p->headTurn = statusOf(p).headTurn += (wantedTurn - statusOf(p).headTurn) * std::min(seconds / at<float>(p, 0xA20), 1.0f);
+    p->headTilt = statusOf(p).headTilt += (wantedTilt - statusOf(p).headTilt) * std::min(seconds / at<float>(p, 0xA2C), 1.0f);
     at<u8>(p, 0xC48) = isLargeOnScreen(p);
     ActuatorSet* parts = p->actuators.get();
     if (parts) call(::game::exe::fn::planes::movePartsOfModel, parts);
     if (p->unknown520) return;
-    const bool dropsNow = p->isSelected || at<u8>(p, 0xC25) != 0 || at<u32>(p, 0xC20) != 0;
+    const bool dropsNow = bayOf(p).queue.doorsOpen();
     Actuator& doors = at<Actuator>(parts, 0x60);
     constexpr s32 kDoors = 0x2F;                                             // ?
     if (call<bool>(::game::exe::var::planes::shallOpenDoors, p, {kDoors, 0})) parts->put(doors, true);
-    else parts->move(doors, dropsNow && (&p->wingman[0])[currentStep()].isReady != 0);
-    const bool onWheels = !p->isFlying() && !(p->state == kUnderPlayer && p->cls->hookOrWheels != 0.0f);
-    if (onWheels) { p->gearIsOut = 1; parts->put(parts->gear, true); }
-    else parts->move(parts->gear, p->gearIsOut != 0);
+    else parts->move(doors, dropsNow && insideBay(p, currentStep()) != 0);
+    const bool onWheels = !p->isFlying() && !(statusOf(p).state == kUnderPlayer && p->cls->hookOrWheels != 0.0f);
+    if (onWheels) { landingOf(p).gearIsOut = 1; parts->put(parts->gear, true); }
+    else parts->move(parts->gear, landingOf(p).gearIsOut != 0);
     call(::game::exe::fn::planes::stepEngineEffects, p, {seconds});
     if (placeOf(p).y < 30.0f) call(::game::exe::fn::planes::stepBowWave, p);
     else if (at<u8>(p, 0xC34) == 0) at<u8>(p, 0xC34) = 1;
@@ -80,7 +81,7 @@ u32 deriveNumbers(PlaneClass* c) {
     const float dropAngle = at<float>(c, 0x1F0);
     if (at<s32>(c, 0x20C) <= 0) return complain(::game::exe::var::planes::textNoKamikazeBullet);
     if (at<float>(c, 0x15C) == 0.0f) return complain(::game::exe::var::planes::textNoBombControl);
-    if (!(dropAngle > 0.0f)) return complain(::game::exe::var::planes::textNoDropAngle);
+    if (dropAngle <= 0.0f) return complain(::game::exe::var::planes::textNoDropAngle);
     setWhenMissing(c->pitchWeathercock, 1.0f);
     setWhenMissing(c->yawWeathercock, 1.0f);
     setWhenMissing(at<float>(c, 0x178), 0.5235988f);                         // 30 degrees
@@ -128,9 +129,9 @@ Wanderer* makeWanderer(Wanderer* w, Plane* plane) {
     w->unknown30 = 1.0f;
     setRef(w->plane, plane);
     at<u8>(w, 0x34) = 1;
-    w->a = w->b = w->c = global<Vec3>(::game::exe::var::nowhere);           // the game's own "no place" vector (F87574), read as the exe does
+    w->a = w->b = w->c = kNoVector;           // the game's own "no place" vector (F87574), read as the exe does
     w->unknown28 = w->unknown2C = 0;
-    w->seconds = callFloat(::game::exe::fn::random::between, 0, {0.5f, 1.5f});
+    w->seconds = randomBetween(0, 0.5f, 1.5f);
     const auto number = [](u32 to) -> float& { return global<float>(to); };
     static constexpr u32 copied[][2] = {{::game::exe::var::planes::makeWandererValue3, 0x1C0}, {::game::exe::var::planes::makeWandererValue4, 0x1C4}, {::game::exe::var::planes::makeWandererValue5, 0x1CC}, {::game::exe::var::planes::makeWandererValue6, 0x1D0}, {::game::exe::var::planes::makeWandererValue7, 0x1C8}, {::game::exe::var::planes::makeWandererValue8, 0x1D4}, {::game::exe::var::planes::makeWandererValue9, 0x1D8}, {::game::exe::var::planes::makeWandererValue10, 0x1DC}, {::game::exe::var::planes::makeWandererValue11, 0x1E0}, {::game::exe::var::planes::makeWandererValue12, 0x1E4},
                                         {::game::exe::var::planes::makeWandererValue13, 0x1E8}, {::game::exe::var::planes::makeWandererValue14, 0x1EC}, {::game::exe::var::planes::makeWandererValue15, 0x1FC}, {::game::exe::var::planes::makeWandererValue16, 0x204}, {::game::exe::var::planes::makeWandererValue17, 0x208}, {::game::exe::var::planes::makeWandererValue18, 0x20C}, {::game::exe::var::planes::makeWandererValue19, 0x200}};
@@ -149,8 +150,8 @@ void enterGame(Plane* p) {                                                   // 
     call(::game::exe::fn::planes::readUnitProperties, p);
     call(::game::exe::fn::planes::makeUnitDevices, p);
     call(::game::exe::fn::planes::paintNoseArt, p);
-    call(::game::exe::fn::planes::syncElevator, p);
-    if (p->state == kStowed || p->state == kInside) call(::game::exe::fn::planes::disableNode, p, {0});
+    syncElevatorPosition(p);
+    if (statusOf(p).state == kStowed || statusOf(p).state == kInside) call(::game::exe::fn::planes::disableNode, p, {0});
     if (p->squadron) setLuaNumber(p, "SquadronID", at<u16>(p->squadron.get(), 0x174));
     call(::game::exe::fn::planes::lookForSite, p, {-1.0f});
 }

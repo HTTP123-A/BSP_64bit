@@ -3,7 +3,7 @@
 # gen_src and wrap are generated: never edit, never commit.
 import sys,os,re,json,subprocess,hashlib,concurrent.futures as F
 C=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,C); import exe_rows   # row keys: 0x... or EXE_ROW(fn::name) (exe_rows.py)
-H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC') or (lambda r:(sys.path.insert(0,os.path.join(r,'tools','build')),__import__('stage_bsp_src').stage(os.path.join(r,'out','bsp_src_stage')),os.path.join(r,'out','bsp_src_stage'))[2])(os.path.dirname(os.path.dirname(H))); G=os.path.join(C,'gen_src')   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
+H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC') or (lambda r:(sys.path.insert(0,os.path.join(r,'tools','build')),__import__('stage_bsp_src').stage(os.path.join(r,'out','bsp_src_stage')),os.path.join(r,'out','bsp_src_stage'))[2])(os.path.dirname(os.path.dirname(H))); G=os.path.join(C,'gen_src'); B=C   # B: where build() and extra() put wrap\ and obj\ (lay() moves both). BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
 ENV64=H+'/proto/env64.txt'   # the MSVC environment: only the compile steps need it (overlay does not: the Linux host runs overlay on Ubuntu-bound trees without it)
 env=dict(l.rstrip('\n').split('=',1) for l in open(ENV64,errors='replace') if '=' in l) if os.path.exists(ENV64) else {}; P=env[next(x for x in env if x.upper()=='PATH')].split(';') if env else []
 CL=next((p+'\\cl.exe' for p in P if os.path.exists(p+'\\cl.exe')),None)
@@ -83,6 +83,10 @@ def port_asm(rel,s):
             r+=';'
         o+=[s[p:a],r+'\n'*s.count('\n',a,b)]; p=b
     return ''.join(o)+s[p:]
+def lay(root):                                                           # a check lays gen_src, wrap and obj under root (in out/), not in the source tree (21.12: header_compile and subst_compile left an ignored clean/gen_src in worktrees, fixed_limits then failed)
+    global G,B; B=os.path.abspath(root); G=os.path.join(B,'gen_src')
+def gen(rel):                                                            # a path of modules.json ("src", "extra", "inc"): in gen_src, or beside it in clean\ ("../x64/ballistic.cpp")
+    return os.path.normpath(os.path.join(C if rel.startswith('..') else G,'gen_src' if rel.startswith('..') else '',rel.replace('/','\\')))
 def overlay():
     n=w=0; left.clear(); seen=set()
     for top in('modules','shared','dll','entry_x64\\common','logic64\\adapter32'):
@@ -95,7 +99,7 @@ def overlay():
     for dp,dn,fs in os.walk(G):                                          # files the source no longer has
         for f in fs:
             if os.path.normcase(os.path.join(dp,f)) not in seen: os.remove(os.path.join(dp,f))
-    json.dump(left,open(C+'/out_asm_open.json','w'),indent=0); print('overlay: %d files, %d written, %d asm blocks open in %d files'%(n,w,sum(map(len,left.values())),len(left)))
+    os.makedirs(B,exist_ok=True); json.dump(left,open(B+'/out_asm_open.json','w'),indent=0); print('overlay: %d files, %d written, %d asm blocks open in %d files'%(n,w,sum(map(len,left.values())),len(left)))
     for b in BAD: print('RULE WITHOUT ITS TEXT',b)
     if any(len(b)>2 for b in BAD): print('CRLF CHECKOUT: git converted LF files to CRLF (core.autocrlf=true). Run tools/build/eolcheck.py; fix: git config core.autocrlf false, git rm -r --cached -q ., git reset --hard HEAD')
     if BAD: sys.exit(1)
@@ -131,13 +135,13 @@ def entries(txt):                                                        # prepr
         q='::'.join(x[2:] for x in stack if x[:2]=='n:' and len(x)>2); q=(q+'::' if q else '')+m[4]
         if q not in seen: seen.add(q); out.append((CONV[m[3]],q))
     return out
-def flags(m): return ['/nologo','/c','/O2','/GS-','/EHs','/std:c++20','/bigobj','/fp:precise','/w','/we4311','/we4302','/Brepro','/source-charset:.1252','/execution-charset:.1252','/FI'+C+r'\pre_x64.h','/DBSP_LIFT_PLAIN_COUNTER=1','/DDCALL_ENABLE=0','/DX64_PORT=1','/D_CRT_SECURE_NO_WARNINGS']+['/D'+d for d in m.get('def',[])]+['/I'+(G+'\\'+x.replace('/','\\')) for x in m['inc']]+['/I'+C]
+def flags(m): return ['/nologo','/c','/O2','/GS-','/EHs','/std:c++20','/bigobj','/fp:precise','/w','/we4311','/we4302','/Brepro','/source-charset:.1252','/execution-charset:.1252','/FI'+C+r'\pre_x64.h','/DBSP_LIFT_PLAIN_COUNTER=1','/DDCALL_ENABLE=0','/DX64_PORT=1','/D_CRT_SECURE_NO_WARNINGS']+['/D'+d for d in m.get('def',[])]+['/I'+gen(x) for x in m['inc']]+['/I'+C]+(['/I'+os.path.dirname(G)] if os.path.dirname(G)!=C else [])   # "gen_src/..." of our own files: the overlay wherever lay() put it
 def cl(a):
     sys.path.insert(0,os.path.dirname(C)+'/boot'); import run_lock     # 2 compilers in all lanes (imported here: the Linux host imports port.py without Windows locks)
     with run_lock.cl(): return subprocess.run([CL]+a,env=env,capture_output=True,creationflags=0x40)
 def extra(f):                                                            # plain source files the modules need
-    o=C+'\\obj\\x_'+os.path.basename(f)[:-4]+'.obj'; m={'inc':sorted({i for q in MOD.values() for i in q['inc']})}
-    r=cl(flags(m)+['/Fo'+o,G+'\\'+f.replace('/','\\')]); return 'extra '+f,0,'' if not r.returncode else '\n'.join([l for l in r.stdout.decode('mbcs','replace').splitlines() if 'error' in l][:12])
+    os.makedirs(B+'/obj',exist_ok=True); o=B+'\\obj\\x_'+os.path.basename(f)[:-4]+'.obj'; m={'inc':sorted({i for q in MOD.values() for i in q['inc']})}
+    r=cl(flags(m)+['/Fo'+o,gen(f)]); return 'extra '+f,0,'' if not r.returncode else '\n'.join([l for l in r.stdout.decode('mbcs','replace').splitlines() if 'error' in l][:12])
 def moved(name,m):                                                       # "moved": {"own module": [addresses]}: rows of BSP_Source that our own C++ took over
     out=[]                                                               # (vendor stays frozen: the wrap leaves them out). Each one must have its own row there.
     for own,vas in m.get('moved',{}).items():
@@ -164,13 +168,16 @@ def wrap_text(name,t,inc):                                             # the wra
 def build(name):
     m=MOD[name]
     if 'own' in m:                                                       # clean\\own\\X.cpp: registration written by hand
-        r=cl(flags(m)+['/Fo'+C+'\\obj\\'+name+'.obj',C+'\\own\\'+m['own']]); return name,0,'' if not r.returncode else '\n'.join([l for l in r.stdout.decode('mbcs','replace').splitlines() if 'error' in l][:12])
-    src=G+'\\'+m['src'].replace('/','\\'); fl=flags(m); os.makedirs(C+'/wrap',exist_ok=True); os.makedirs(C+'/obj',exist_ok=True)
+        os.makedirs(B+'/obj',exist_ok=True); r=cl(flags(m)+['/Fo'+B+'\\obj\\'+name+'.obj',C+'\\own\\'+m['own']]); return name,0,'' if not r.returncode else '\n'.join([l for l in r.stdout.decode('mbcs','replace').splitlines() if 'error' in l][:12])
+    src=gen(m['src']); fl=flags(m); os.makedirs(B+'/wrap',exist_ok=True); os.makedirs(B+'/obj',exist_ok=True)
     r=cl([x for x in fl if x!='/c']+['/E',src]); t=r.stdout.decode('latin1')
     if not t or r.returncode: return name,0,'preprocessor: '+r.stderr.decode('mbcs','replace')[-600:]
-    w=C+'\\wrap\\'+name+'.cpp'; s,E=wrap_text(name,t,src.replace('\\','/')); open(w,'w').write(s)
-    r=cl(fl+['/Fo'+C+'\\obj\\'+name+'.obj',w]); o=r.stdout.decode('mbcs','replace'); return name,len(E),'' if not r.returncode else '\n'.join([l for l in o.splitlines() if 'error' in l][:12])
+    w=B+'\\wrap\\'+name+'.cpp'; s,E=wrap_text(name,t,src.replace('\\','/')); open(w,'w').write(s)
+    r=cl(fl+['/Fo'+B+'\\obj\\'+name+'.obj',w]); o=r.stdout.decode('mbcs','replace'); return name,len(E),'' if not r.returncode else '\n'.join([l for l in o.splitlines() if 'error' in l][:12])
 MOD=json.load(open(C+'/modules.json')) if os.path.exists(C+'/modules.json') else {}
+INSTRUMENTS=os.environ.get('BSP_INSTRUMENTS','').split()               # "instrument": true in modules.json = a test instrument: built only when its name stands here, never in a release
+assert all(MOD.get(n,{}).get('instrument') for n in INSTRUMENTS),'BSP_INSTRUMENTS: '+' '.join(INSTRUMENTS)+': a name is no "instrument" of modules.json'
+MOD={n:m for n,m in MOD.items() if not m.get('instrument') or n in INSTRUMENTS}
 K3W={}                                                                   # clean/own/shared/k3_wrap.tsv: va, wrap module, cc, entry (k3/k5scan.py)
 if os.path.exists(C+'/own/shared/k3_wrap.tsv'):
     for l in open(C+'/own/shared/k3_wrap.tsv'):
@@ -180,8 +187,8 @@ if __name__=='__main__':
     if a[0]=='overlay': overlay()
     elif a[0]=='changes':                                                # clean\\changes\\*.tsv -> MOD_CHANGES.tsv
         L=sorted({l.rstrip('\r\n') for f in sorted(os.listdir(C+'/changes')) if f.endswith('.tsv') for l in open(C+'/changes/'+f,encoding='utf-8') if l.strip()})
-        bad=[l for l in L if l.count('\t')!=7]; assert not bad,bad[:3]
-        open(C+'/MOD_CHANGES.tsv','w',encoding='utf-8',newline='\n').write('va\tmodule\tkind\tdifference\tsource\tswitch\tstate\tproof\n'+'\n'.join(L)+'\n'); print('MOD_CHANGES.tsv:',len(L),'rows,',sum(l.split('\t')[6]=='open' for l in L),'open')
+        bad=[l for l in L if l.count('\t') not in (7,8)]; assert not bad,bad[:3]   # 9th column (judge, 21.12): the judge's first differences the line covers, see tools/faultsim/gate/weigh.py
+        open(C+'/MOD_CHANGES.tsv','w',encoding='utf-8',newline='\n').write('va\tmodule\tkind\tdifference\tsource\tswitch\tstate\tproof\tjudge\n'+'\n'.join(L)+'\n'); print('MOD_CHANGES.tsv:',len(L),'rows,',sum(l.split('\t')[6]=='open' for l in L),'open')
     elif a[0]=='lib':                                                    # clean.lib = every module object; the lead's build.py links it whole
         tr=subprocess.run(['git','ls-files',C+'/own'],cwd=C,capture_output=True,text=True).stdout.split(); NO=[n for n,m in MOD.items() if not os.path.exists(C+'\\obj\\'+n+'.obj') or 'own' in m and 'own/'+m['own'] not in tr]; print('left out (not committed or no object):',*NO)
         O=[C+'\\obj\\'+n+'.obj' for n in MOD if n not in NO]+sorted({C+'\\obj\\x_'+os.path.basename(x)[:-4]+'.obj' for n,m in MOD.items() if n not in NO for x in m.get('extra',[])}); r=next(p+'\\lib.exe' for p in P if os.path.exists(p+'\\lib.exe'))

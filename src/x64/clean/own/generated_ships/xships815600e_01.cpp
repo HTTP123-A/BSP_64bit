@@ -1,5 +1,7 @@
 // xships815600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/wake.h"
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xships815600e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -7,27 +9,6 @@
 
 namespace game::xships815600e {
 namespace {
-// 815600
-UnitPoseHistoryRing* UnitPoseHistoryRing_Construct(UnitPoseHistoryRing* self) {
-    self->vptr = kTable_UnitPoseHistoryRing;
-    auto* object = &self->field_18;
-    s32 value = 39;
-    for (;;) {
-        at<float>(object, -4) = 0.0f;
-        object->field_0 = 0.0f;
-        object = advance(object, 24);
-        const s32 value2 = value - 1;
-        if (value - 1 < 0) break;
-        value = value2;
-    }
-    self->criticalSection = exe::CriticalSection_Create();
-    exe::UnitPoseHistoryRing_Fill(self, game::exe::var::nowhere, 0);
-    self->field_3D0 = g_F87574;
-    self->field_3D4 = g_F87578;
-    self->field_3D8 = g_F8757C;
-    return self;
-}
-
 // 816990
 void ShipUnit_SendCreateMessageToPeer(SubmarineUnit* self, s32 arg1) {
     struct { SessionMessage part; u8 rest[20]; } sessionMessage_{};
@@ -85,9 +66,9 @@ void ShipUnit_DescribeState(ShipUnit* self, Object_10* object) {
     callVirtual(object, 3, {0, kText_camoColor, 1, self->field_115C});
     callVirtual(object, 3, {0, kText_camoColorGun, 8, &self->field_1160});
     callVirtual(object, 3, {0, kText_torpedoStock, 1, self->field_104C});
-    callVirtual(object, 3, {0, kText_thrust, 2, self->field_980});
+    callVirtual(object, 3, {0, kText_thrust, 2, bitsOf(::ships::controlsOf(self).throttle)});
     callVirtual(object, 3, {0, kText_spd, 2, exe::UnitController_GetBodyAxisSpeed(self->unitController_1018)});
-    callVirtual(object, 3, {0, kText_toTurn, 2, self->field_984});
+    callVirtual(object, 3, {0, kText_toTurn, 2, bitsOf(::ships::controlsOf(self).rudder)});
     callVirtual(object, 3, {0, kText_maxSpeed, 2, self->field_9C0});
     callVirtual(object, 3, {0, kText_shipYardLaunch, 1, self->field_1130});
     callVirtual(object, 1, {0, kText_repairPreferences});
@@ -107,19 +88,18 @@ void ShipUnit_DescribeState(ShipUnit* self, Object_10* object) {
     if (exe::UnitInstance_IsOccupantOwner(self)) {
         callVirtual(object, 1, {0, kText_formaciosGenya});
         callVirtual(object, 1, {0, kText_pathstuff});
-        auto* object3 = &self->field_BE8;
-        s32 value2 = 0;
-        do {
-            callVirtual(object, 1, {1, value2});
-            callVirtual(object, 3, {0, kText_point, 5, advance(object3, -16)});
-            callVirtual(object, 3, {0, kText_dist, 2, object3->field_0});
-            callVirtual(object, 3, {0, kText_dir, 2, at<s32>(object3, -4)});
+        const auto& wake = ::ships::vehicleWake(self);
+        for (int i = 0; i < 40; ++i) {
+            callVirtual(object, 1, {1, i});
+            const auto& sample = wake.points[i];
+            Vec3 point{sample.x, sample.y, sample.z};
+            callVirtual(object, 3, {0, kText_point, 5, &point});
+            callVirtual(object, 3, {0, kText_dist, 2, bitsOf(sample.distance)});
+            callVirtual(object, 3, {0, kText_dir, 2, bitsOf(sample.heading)});
             callVirtual(object, 2);
-            ++value2;
-            object3 = advance(object3, 24);
-        } while (value2 < 40);
+        }
         callVirtual(object, 2);
-        callVirtual(object, 3, {0, kText_actpoint, 1, self->field_F98});
+        callVirtual(object, 3, {0, kText_actpoint, 1, wake.current});
         callVirtual(object, 2);
     }
     auto* weaponDirector_738 = self->weaponDirector_738.get();
@@ -812,7 +792,6 @@ Object_28* function_81C460(Object_27* self, Object_27* object, Object_28* object
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::UnitPoseHistoryRing_Construct), "auto_ships", "UnitPoseHistoryRing_Construct", GAME_MEMBER(UnitPoseHistoryRing_Construct)},
     {EXE_ROW(fn::ships::ShipUnit_SendCreateMessageToPeer), "auto_ships", "ShipUnit_SendCreateMessageToPeer", GAME_MEMBER(ShipUnit_SendCreateMessageToPeer)},
     {EXE_ROW(fn::sceneFile::writeShip), "auto_ships", "ShipUnit_DescribeState", GAME_MEMBER(ShipUnit_DescribeState)},
     {s32(game::exe::fn::ships::BSP_ShipUnit_SetDamagedGfxLevel), "auto_ships", "ShipUnit_SetDamagedGfxLevel", enter_819CC0},

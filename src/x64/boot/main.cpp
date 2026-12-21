@@ -10,7 +10,7 @@ namespace x32 { void host_stacks_report(); }
 #include "../clean/own/shared/handles.h"
 #include <cstdio>
 #include <share.h>
-namespace x32 { void load_image(const char* path); void bind_imports(); int patches_gate(bool); void patches_args(const char*); void boot_hooks(); void boot_stop(u32); void test_after(); void replace_install(); void boot_report(const char* why); void engine_log(); int start_high(const char*& why); const std::string& home(); bool launcher_wanted(); int launcher_main(); void test_load(const std::string& here, const std::string& paths); extern std::string g_args; extern void (*g_exit)(u32); extern __declspec(thread) u32 g_fs; }
+namespace x32 { void load_image(const char* path); void bind_imports(); int patches_gate(bool); void patches_args(const char*); void boot_hooks(); void boot_marks(); void boot_stop(u32); void test_after(); void replace_install(); void boot_report(const char* why); void engine_log(); int start_high(const char*& why); const std::string& home(); bool launcher_wanted(); int launcher_main(); void test_load(const std::string& here, const std::string& paths); extern std::string g_args; extern void (*g_exit)(u32); extern __declspec(thread) u32 g_fs; }
 namespace x32::gfx { void report(); }
 using namespace x32;
 static void on_exit_(u32 code) { glog("the game ends with code %u", code); x32::gfx::report(); }
@@ -32,7 +32,7 @@ int main(int argc, char** argv) {
     for (int k = 1; k < 3; ++k) { auto& s = v[k]; if (s.empty()) gstop(nullptr, "%s: base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }
     quit_watch((u32)atoi(v[6].c_str()), boot_report);                             // limit=SECONDS: a test run always ends by itself
     quit_add("memory report", gpages_report); quit_add("stack report", host_stacks_report); quit_add("sound and films", [] { sound_stop(1500); }); quit_add("renderer", [] { ring::close(6000); }, 7000);
-    load_image("");   /* the image inside boot.exe; a file path is only for the test programs of clean/tests, tests/d3d9 */ bind_imports(); patches_gate(v[5] == "1"); patches_args(v[3].c_str()); if (!v[4].empty()) boot_stop(strtoul(v[4].c_str(), nullptr, 16)); boot_hooks(); engine_log(); test_load(here, file); replace_install(); test_after();
+    load_image("");   /* the image inside boot.exe; a file path is only for the test programs of clean/tests, tests/d3d9 */ bind_imports(); patches_gate(v[5] == "1"); patches_args(v[3].c_str()); if (!v[4].empty()) boot_stop(strtoul(v[4].c_str(), nullptr, 16)); boot_hooks(); engine_log(); test_load(here, file); replace_install(); boot_marks(); test_after();
     paths_init(std::wstring(v[1].begin(), v[1].end()).c_str(), std::wstring(v[2].begin(), v[2].end()).c_str());
     g_args = v[3]; g_exit = on_exit_;
     // the guest runs on a host stack below 4 GB, so clean code may hand addresses of its locals to translated code

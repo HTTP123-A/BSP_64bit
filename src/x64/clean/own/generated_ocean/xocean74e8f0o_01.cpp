@@ -6,72 +6,6 @@
 
 namespace game::xocean74e8f0o {
 namespace {
-// 74E8F0
-// to be polished: plain form, because: plain form asked for
-void enter_74E8F0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
-    x32::Xmm &x0 = c.x[0];
-    const Fpu fpu{c};
-    bool zero = false, less = false;
-    const u32 entry = c.esp;
-    u32 &arg6 = memory<u32>(entry + 0x18), &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC);
-    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
-    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
-    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
-    edx = memory<u32>(ecx + 0x14);
-    word1C = edx;
-    fpu.push(part<s32>(word1C, 0));
-    x0 = {};
-    eax = 0;
-    { const u32 result = u32(edx); zero = result == 0; less = s32(result) < 0; }
-    fpu[0] = fpu.div(memory<double>(game::exe::var::rdata::rdata_CE6628), fpu[0]);
-    word18 = eax;
-    word14 = eax;
-    word10 = eax;
-    wordC = eax;
-    word8 = eax;
-    word4 = eax;
-    word20 = x0.u[0];
-    part<float>(word1C, 0) = float(fpu.pop());
-    if (less || zero) goto at74E958;
-    ecx = memory<u32>(ecx + 0x1C);
-    fpu.push(part<float>(word1C, 0));
-at74E935:
-    eax = truncated(part<float>(word20, 0));
-    fpu.push(memory<float>(ecx));
-    fpu[0] = fpu.add(fpu[0], memory<float>(entry + eax * 4 - 0x18));
-    eax = entry + eax * 4 - 0x18;
-    ecx += 4;
-    { const u32 left = edx, right = 1, result = u32(left - right); edx = result; zero = result == 0; }
-    memory<float>(eax) = float(fpu.pop());
-    { const double copy = fpu[0]; fpu.push(copy); }
-    fpu[0] = fpu.add(fpu[0], part<float>(word20, 0));
-    part<float>(word20, 0) = float(fpu.pop());
-    if (!zero) goto at74E935;
-     fpu.drop();
-at74E958:
-    eax = arg5;
-    { const u32 bits = word18; x0 = {}; x0.u[0] = bits; }
-    ecx = arg3;
-    edx = arg1;
-    memory<u32>(eax) = x0.u[0];
-    { const u32 bits = word14; x0 = {}; x0.u[0] = bits; }
-    eax = arg6;
-    memory<u32>(ecx) = x0.u[0];
-    { const u32 bits = word10; x0 = {}; x0.u[0] = bits; }
-    ecx = arg4;
-    memory<u32>(edx) = x0.u[0];
-    { const u32 bits = wordC; x0 = {}; x0.u[0] = bits; }
-    edx = arg2;
-    memory<u32>(eax) = x0.u[0];
-    { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(ecx) = x0.u[0];
-    { const u32 bits = word4; x0 = {}; x0.u[0] = bits; }
-    memory<u32>(edx) = x0.u[0];
-    c.esp = entry + 0x1C; return;
-}
-
 // 774AB0
 // to be polished: plain form, because: plain form asked for
 void enter_774AB0(Cpu& c) {
@@ -259,7 +193,6 @@ at774CC4:
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::leakManager::sumWaterZones), "auto_ocean", "LeakManager_SumWaterZones", enter_74E8F0},
     {s32(game::exe::fn::network::BSP_Session_OnPeerAdded), "auto_ocean", "Session_OnPeerAdded", enter_774AB0},
 };
 const bool installed = install(rows);

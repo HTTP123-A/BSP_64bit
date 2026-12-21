@@ -120,12 +120,7 @@ struct Object_13 {
 static_assert(sizeof(Object_13) == 0x10);
 struct Object_14 {
     u8 unknown_0[0x711C];
-    float field_711C;
-    float field_7120;
-    float field_7124;
-    float field_7128;
-    float field_712C;
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Object_14) == 0x7134);
 struct Warning {

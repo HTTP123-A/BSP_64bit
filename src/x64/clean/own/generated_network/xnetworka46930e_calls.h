@@ -18,12 +18,9 @@ namespace exe {
 inline s32 XLiveStatsBlock_Destruct(Word self) { return callVia<s32>(k3_00994180, game::exe::fn::network::BSP_XLiveStatsBlock_Destruct, self); }
 inline s32 cNetworkClient_JoinRemotePlayer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A396E0, game::exe::fn::network::BSP_cNetworkClient_JoinRemotePlayer, self, {a1, a2}); }
 inline s32 cNetworkClient_JoinLocalPlayer(Word self, Word a1) { return callVia<s32>(k3_00A39C50, game::exe::fn::network::BSP_cNetworkClient_JoinLocalPlayer, self, {a1}); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
 inline s32 XenonSystemManager_GetSelectedUsername(Word self) { return callVia<s32>(k3_00A3EAE0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedUsername, self); }
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
-inline s32 XLiveSystem_RequestDownloadStorage(Word self) { return callVia<s32>(k3_00A3F500, game::exe::fn::network::BSP_XLiveSystem_RequestDownloadStorage, self); }
 inline s32 function_A43D60() { return callVia<s32>(k3_00A43D60, game::exe::fn::other::fn_A43D60, 0); }
 inline s32 function_A450B0(Word self, Word a1) { return callVia<s32>(k3_00A450B0, game::exe::fn::other::fn_A450B0, self, {a1}); }
 inline s32 function_A45150(Word self, Word a1) { return callVia<s32>(k3_00A45150, game::exe::fn::other::fn_A45150, self, {a1}); }

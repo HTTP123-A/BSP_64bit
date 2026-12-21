@@ -113,7 +113,11 @@ inline Vec3 touchdownInWorld(const Holder* h) { return h->pose.pose().toWorld(h-
 inline Vec3 placeOf(const Unit* u) { return worldPose(u).place.v; }
 inline float flatLength(Vec3 v) { const float square = v.x * v.x + v.z * v.z; return square > 1e-10f ? std::sqrt(square) : 0.0f; }
 inline float headingOf(Vec3 v) { const float angle = std::atan2(v.x, v.z); return angle < 0.0f ? angle + 6.2831855f : angle; }        // 0 .. 2 pi
-inline float tuningNumber(u32 offset) { return at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), offset); }
+inline HolderList& landingHolders() { return global<HolderList>(::game::exe::var::planes::holders); }
+inline bool baseReady(const AirBase* base) { return call<bool>(::game::exe::fn::planes::isReady, base); }
+inline float approachRadius(const AirBase* base, const Plane* plane) { return callFloat(::game::exe::fn::planes::circleRadius, base, {plane}); }
+inline s32 availableSpace(const AirBase* base) { return base->mostPlanes - call<s32>(::game::exe::fn::planes::committed, base); }
+inline float tuningNumber(u32 offset) { return at<float>(flightSettings(), offset); }
 inline void setLuaNumber(const Unit* u, std::string_view name, u32 number) {        // a field of the table the mission scripts know this unit by
     const OwnedString text(name);
     u32 room[8];

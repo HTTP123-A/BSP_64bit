@@ -30,7 +30,8 @@ struct ShotClass {                                                        // as 
     u8 bursts, unknown6D[3];                                              // explodes where it ends (impact.cpp explode)
     struct Burst { u32 unknown70; u8 staysInWater, unknown75[0xAC - 0x75]; } burst;   // what the game's burstDamage reads; staysInWater: ?
     float damageMin, damageMax, armourMin, armourMax, splash;
-    u8 unknownC0[0xD8 - 0xC0];
+    float secondSplash, thirdSplash;
+    u8 unknownC8[0xD8 - 0xC8];
     float topSpeed, acceleration;                                         // of rockets
     float valueE0;                                                        // rockets: seconds until the motor starts ?, torpedoes: greatest height to fall from ?
     float swimSpeed;                                                      // torpedoes; rockets: the first byte says that it follows its target
@@ -55,7 +56,13 @@ enum ShotKindNumber : s32 {
     kMissileShot = missile::kMissileShot,                                 // ours: a rocket that knows its missile (missile_kind.h)
 };
 
-struct Watcher { u32 unknown00[5]; Ref<Entity> target; };                 // hears of the end of its target
+inline void endWatcher(void* watcher) { call(exe::fn::director::destructTargetWatcher, watcher); }
+struct Watcher {
+    u32 table, links[3];
+    u8 active, unknown11[3];
+    Ref<Entity> target;
+    void begin(u32 type) { table = type; links[0] = links[1] = links[2] = 0; active = 1; target.address = 0; }
+};                 // hears of the end of its target
 inline void watch(Watcher* watcher, Entity* target) {
     if (watcher->target.get() == target) return;
     if (watcher->target) callRegisters(exe::fn::entity::watchEnds, watcher->target.get(), watcher);
@@ -66,18 +73,21 @@ struct Flight {                                                           // the
     u32 table;
     Ref<ShotClass> cls;
     Vec3 velocity;
-    u32 unknown14[4];
+    s32 shooterKind, side, player;
+    u8 hitAnything, oldFlag21, unknown22[2];
     Counted<Effect> waterTrail, airTrail;
     Vec3 trailPlace;                                                      // inside the shot
     Vec3 push;                                                            // of a motor: speed won per second
-    u8 isInWater, showsImpact, unknown46[0x60 - 0x46];                    // showsImpact: 1 from its birth
+    u8 isInWater, showsImpact, unknown46[0x5C - 0x46], hasTrail, unknown5D[3];                    // showsImpact: 1 from its birth
     Vec3 settledPlace, placeBefore;                                       // at the end of the last two fixed steps
-    u8 unknown78[0x94 - 0x78];
+    u32 oldAim[6];
+    u8 oldAimSet, unknown91[3];
     float ownerIsSafe;                                                    // seconds in which it does not hit who fired it
-    u8 unknown98[0xB4 - 0x98];
+    Watcher launcher;
+    game::u16 launcherId, unknownB2;
     Watcher owner;
     Ref<Entity> entity;                                                   // the shot around this part
-    u32 unknownD0;
+    float damageFactor;
     // functions of its class table
     enum Slot { kComesOut = 9, kDivesIn = 10, kMoves = 11, kEndsAtWater = 12 };
     enum Moves : s32 { kInAir = 0, kUnderWater = 1, kOther = 2 };          // kMoves: how it moves now (other: ?)
@@ -86,6 +96,8 @@ struct Flight {                                                           // the
 };
 FIELD_AT(Flight, waterTrail, 0x24); FIELD_AT(Flight, push, 0x38); FIELD_AT(Flight, isInWater, 0x44); FIELD_AT(Flight, settledPlace, 0x60); FIELD_AT(Flight, ownerIsSafe, 0x94);
 FIELD_AT(Flight, owner, 0xB4); FIELD_AT(Flight, entity, 0xCC);
+FIELD_AT(Flight, launcher, 0x98); FIELD_AT(Flight, launcherId, 0xB0); FIELD_AT(Flight, damageFactor, 0xD0);
+FIELD_AT(ShotClass, secondSplash, 0xC0); FIELD_AT(ShotClass, thirdSplash, 0xC4);
 static_assert(sizeof(Flight) == 0xD4);
 
 inline Matrix& localOf(Entity* e) { return *reinterpret_cast<Matrix*>(reinterpret_cast<u8*>(e) + 0x74); }
@@ -109,11 +121,7 @@ struct PlaneTask { u32 table; Ref<PlaneOrder> order; };
 struct Plane : Entity {
     u8 unknown150[0x538 - 0x150];
     Ref<UnitClass> cls;
-    u8 unknown53C[0x72C - 0x53C];
-    u32 steering;                                                         // the first word of its steering part (a class table)
-    u8 unknown730[0x908 - 0x730];
-    float taskSeconds;                                                    // since its task began ?
-    u8 unknown90C[0x974 - 0x90C];
+    u8 unknown53C[0x974 - 0x53C];
     Ref<Gun> racks[game::limits::kRacksPerPlane];                         // what hangs below the wings
     s32 rackCount;
     u8 unknown998[0x9D4 - 0x998];
@@ -123,9 +131,7 @@ struct Plane : Entity {
     u8 unknown9F0[0xA];
     u8 isFiring, unknown9FB[0xBF4 - 0x9FB];                               // ?
     Ref<PlaneTask> task;
-    u8 unknownBF8[0xC18 - 0xBF8];
-    s32 patience;                                                         // ? steps it may still pass through its own target
-    u8 unknownC1C[0xC24 - 0xC1C];
+    u8 unknownBF8[0xC24 - 0xBF8];
     u8 isCommitted, unknownC25[0xC40 - 0xC25];                            // ? a kamikaze on its last way
     u8 isListedAsFiring, unknownC41[0xC5C - 0xC41];
     float impactSeconds, impactHeight;                                    // of the last forecast for the bomb sight
@@ -134,7 +140,7 @@ struct Plane : Entity {
     Ref<u8> controls;                                                     // ?
     Vec3 velocity() const { Vec3 room; return *callVirtual<const Vec3*>(this, 13, {&room}); }
 };
-FIELD_AT(Plane, steering, 0x72C); FIELD_AT(Plane, taskSeconds, 0x908); FIELD_AT(Plane, squadron, 0x9D4); FIELD_AT(Plane, task, 0xBF4); FIELD_AT(Plane, patience, 0xC18);
+FIELD_AT(Plane, squadron, 0x9D4); FIELD_AT(Plane, task, 0xBF4);
 FIELD_AT(Plane, racks, 0x974); FIELD_AT(Plane, rackCount, 0x994); FIELD_AT(Plane, shake, 0x9EC); FIELD_AT(Plane, isFiring, 0x9FA); FIELD_AT(Plane, isCommitted, 0xC24);
 FIELD_AT(Plane, isListedAsFiring, 0xC40); FIELD_AT(Plane, impactSeconds, 0xC5C); FIELD_AT(Plane, pitch, 0xC64); FIELD_AT(Plane, controls, 0xDEC);
 struct PlaneSquadron : Entity {

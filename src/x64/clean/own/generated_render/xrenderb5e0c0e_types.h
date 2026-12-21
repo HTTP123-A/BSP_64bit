@@ -29,10 +29,8 @@ struct Object_22;
 struct D3D9Renderer;
 
 struct RendererSurfaceSave {
-    s32 items_0[1];
-    u8 unknown_4[0x10];
-    String items_14[1];
-    u8 unknown_1C[0x20];
+    s32 items_0[5];
+    String items_14[5];
     s32 field_3C;
     Ref<Object_4> field_40;
     u8 field_44;

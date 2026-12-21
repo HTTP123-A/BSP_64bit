@@ -158,7 +158,23 @@ inline void refreshWorld(Node& node, bool bits24 = false) {              // bits
 constexpr u32 kOutside = 0xAAA;                                           // else two bits a plane: 1 = wholly on the inner side
 inline u32 classify(const PlaneSet& set, const Sphere& sphere, u32 sides = 0) {
     const __m128 centre = load3(&sphere.centre);
-    for (s32 i = 0; i < set.count; ++i) {
+    s32 i = 0;
+    // Four planes at a time, with the same addition order as dot3.
+    for (; i + 4 <= set.count; i += 4) {
+        const Plane* p = set.planes + i;
+        __m128 x = _mm_loadu_ps(&p[0].normal.x);
+        __m128 y = _mm_loadu_ps(&p[1].normal.x);
+        __m128 z = _mm_loadu_ps(&p[2].normal.x);
+        __m128 d = _mm_loadu_ps(&p[3].normal.x);
+        _MM_TRANSPOSE4_PS(x, y, z, d);
+        const __m128 xy = _mm_add_ps(_mm_mul_ps(x, splat(sphere.centre.x)), _mm_mul_ps(y, splat(sphere.centre.y)));
+        const __m128 dist = _mm_sub_ps(_mm_add_ps(xy, _mm_mul_ps(z, splat(sphere.centre.z))), d);
+        if (_mm_movemask_ps(_mm_cmplt_ps(dist, splat(-sphere.radius)))) return kOutside;
+        unsigned mask = _mm_movemask_ps(_mm_cmpgt_ps(dist, splat(sphere.radius)));
+        mask = (mask | (mask << 2)) & 0x33;
+        sides |= ((mask | (mask << 1)) & 0x55) << (2 * i);
+    }
+    for (; i < set.count; ++i) {
         const float distance = dot3(load3(&set.planes[i].normal), centre) - set.planes[i].distance;
         if (distance < -sphere.radius) return kOutside;
         if (distance > sphere.radius) sides |= 1u << ((2 * i) & 31);

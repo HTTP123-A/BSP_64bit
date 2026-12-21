@@ -1,0 +1,66 @@
+type	DirectorSettings
+shell	BaseDirector	0x224
+native	Settings
+field	0x0	3C	-	-	ignore(orders, links and base parts stay in the shell)
+field	0x3C	1	oldMayFire	mayFire	copy
+field	0x3D	1	oldMayMove	mayMove	copy
+field	0x3E	18E	-	-	ignore(orders, links and base parts stay in the shell)
+field	0x1CC	4	oldFlags	orderFlags	copy
+field	0x1D0	4	oldLastShot[0]	lastShot[0]	copy
+field	0x1D4	4	oldLastShot[1]	lastShot[1]	copy
+field	0x1D8	4	oldLastShot[2]	lastShot[2]	copy
+field	0x1DC	4	oldLastShot[3]	lastShot[3]	copy
+field	0x1E0	4	oldLastShot[4]	lastShot[4]	copy
+field	0x1E4	4	oldLastShot[5]	lastShot[5]	copy
+field	0x1E8	4	oldLastShot[6]	lastShot[6]	copy
+field	0x1EC	4	oldLastShot[7]	lastShot[7]	copy
+field	0x1F0	4	oldLastShot[8]	lastShot[8]	copy
+field	0x1F4	4	oldLastShot[9]	lastShot[9]	copy
+field	0x1F8	4	oldLastShot[10]	lastShot[10]	copy
+field	0x1FC	4	oldLastShot[11]	lastShot[11]	copy
+field	0x200	4	oldLastShot[12]	lastShot[12]	copy
+field	0x204	4	oldLastShot[13]	lastShot[13]	copy
+field	0x208	4	oldLastShot[14]	lastShot[14]	copy
+field	0x20C	4	oldLastShot[15]	lastShot[15]	copy
+field	0x210	4	oldLastShot[16]	lastShot[16]	copy
+field	0x214	4	oldLastShot[17]	lastShot[17]	copy
+field	0x218	4	oldLastShot[18]	lastShot[18]	copy
+field	0x21C	4	oldLastShot[19]	lastShot[19]	copy
+field	0x220	1	oldArtillery	artillery	copy
+field	0x221	1	oldAntiAir	antiAir	copy
+field	0x222	1	oldTorpedoes	torpedoes	copy
+field	0x223	1	oldDepthCharges	depthCharges	copy
+row	720180	constructBase	make
+row	84D810	constructOfSquadron	make
+row	8363E0	constructWithGuns	make
+row	8366D0	constructOfShip	make
+row	71D480	destructBase	end
+row	71C0A0	setFlags	use
+row	71C1E0	applySetting	use
+row	71D5D0	keepMayFire	use
+row	71D5E0	keepMayMove	use
+row	71D600	newestShot	use
+row	720450	copyOrders	use
+row	720DE0	setSnapshotFlags	use
+row	721280	tellBase	use	arg(1)
+row	7214C0	tell	use	arg(1)
+row	721980	hear	use	arg(1)
+row	7219C0	hearOfShip	use	arg(1)
+row	80DC70	mayFireAndMove	use
+row	835700	movesByOrderOnly	use
+row	8360C0	showSettings	use
+row	836210	storeMayFire	use
+row	836510	visitSettings	use
+row	84D960	holdsFireOrPlace	use
+row	9F6AD0	holdsFire	use
+row	861970	linkMayFire	use	through(link)
+row	861980	linkTorpedoes	use	through(link)
+row	861990	linkArtillery	use	through(link)
+row	8619A0	linkAntiAir	use	through(link)
+row	8619B0	linkDepthCharges	use	through(link)
+row	8619C0	linkMayMove	use	through(link)
+row	8624C0	passPermissions	use	through(link)
+row	9F6C80	filterFor	use	through(link)
+row	9F8470	lookAround	use	through(link)
+row	9F5610	looksForTargets	use	through(autoTarget)
+row	9F1BC0	approachFrameState	use	through(approach)

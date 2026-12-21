@@ -8,6 +8,8 @@ TESTS = {                                                                   # na
     'mesh_streams': (['own/shared/mesh_streams.cpp'], 'BSP_MAX_VERTEX_STREAMS', [6, 16]),
     'effect_null_kind': ([], 'BSP_NO_SWITCH', [1]),                           # no limit: live_effects.cpp is part of the test (its starters are not exported)
     'effect_list_guards': ([], 'BSP_NO_SWITCH', [1]),                         # the guards that 3ae1f3254 took out (changes/effects_clean.tsv): stopPart, partNamed
+    'network_limits': (['own/native64/twin.cpp'], 'BSP_NO_SWITCH', [1]),        # 77CA60 asks units::RoleState (the test includes role_state.cpp; its twin needs the table)
+    'gunnery_candidates': ([], 'BSP_NO_SWITCH', [1]),                         # a unit that sees more targets than the 80 places of the exe
     'curve_guards': (['own/effects/particle_text.cpp', 'own/effects/curve_pool.cpp'], 'BSP_NO_SWITCH', [1]),   # lines of a particle file that the exe cannot take
 }
 HIGH = {'curve_guards'}                                                    # tests that run the effects owner (own/effects/curve_pool.cpp): its memory must lie above 4 GB

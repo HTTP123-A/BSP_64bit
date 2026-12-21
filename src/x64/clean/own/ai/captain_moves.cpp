@@ -1,4 +1,5 @@
 // captain_moves.cpp - what the computer's captain does in the states that are not an attack: cruise, stop, follow, go to a place or along a path.
+#include "own/ships/lever_rates.h"
 #include "../shared/owners.h"
 #include "ship_navigation.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -23,9 +24,9 @@ void copyPlayer(CruiseState* state) {
     brain->navigation.isSteeredByPlayer = brain->unknownB38 = 1;
     ship->speedOrder->isSet = -1.0f;
     state->throttle = state->rudder = kNotKnown;
-    setRudder(&state->task, ship->rudder);
-    setThrottle(&state->task, ship->throttle);
-    call(::game::exe::fn::director::latchCruise, brain->director, {ship->rudder, headingOf(ship), ship->throttle});                                 // the order for the time after
+    setRudder(&state->task, ::ships::controlsOf(ship).lastRudder);
+    setThrottle(&state->task, ::ships::controlsOf(ship).lastThrottle);
+    call(::game::exe::fn::director::latchCruise, brain->director, {::ships::controlsOf(ship).lastRudder, headingOf(ship), ::ships::controlsOf(ship).lastThrottle});                                 // the order for the time after
 }
 void keepWay(CruiseState* state) {
     ShipBrain* brain = state->task.brain.get();
@@ -33,8 +34,8 @@ void keepWay(CruiseState* state) {
     avoid(brain, kAvoidNobody, false);
     brain->unknownB38 = 1;
     if (state->throttle < -10.0f) {
-        state->throttle = ship->throttle;
-        state->rudder = isKind(ship, static_cast<UnitKind>(kTorpedoBoat)) ? 0.0f : ship->rudder;
+        state->throttle = ::ships::controlsOf(ship).lastThrottle;
+        state->rudder = isKind(ship, static_cast<UnitKind>(kTorpedoBoat)) ? 0.0f : ::ships::controlsOf(ship).lastRudder;
     }
     setRudder(&state->task, state->rudder);
     setThrottle(&state->task, state->throttle);
@@ -87,7 +88,7 @@ Point offLand(const ForbiddenZones* zones, const Point& place) { return nearestW
 void updateStation(FollowState* state) {
     const ShipBrain* brain = state->task.brain.get();
     const Ship* ship = brain->ship.get();
-    const Formation* formation = ship->formation.get();
+    const Formation* formation = formationOf(ship);
     if (!formation) return;
     const auto* leader = static_cast<const Ship*>(formation->leader.get());
     StationPoint point;
@@ -107,15 +108,15 @@ void updateStation(FollowState* state) {
     }
     state->heading = headingOf(state->direction);
     // near its place the ship goes as fast as the turn asks; far away as the order of the turn says
-    const float near = turnSpeedShare(callFloatVia(k3_00811940, ::game::exe::fn::unitInstance::getCurrentCommandYawRate, leader), speed, point.aside), far = turnSpeedShare(point.turnRate, speed, point.aside);
-    const float share = ramp(point.distance, 0.0f, near, 400.0f, far);
+    const float close = turnSpeedShare(callFloatVia(k3_00811940, ::game::exe::fn::unitInstance::getCurrentCommandYawRate, leader), speed, point.aside), away = turnSpeedShare(point.turnRate, speed, point.aside);
+    const float share = ramp(point.distance, 0.0f, close, 400.0f, away);
     state->speed = share * speed;
     callVia<u32>(k3_0070D100, ::game::exe::fn::unitGroup::publishMemberSpeed, formation, {ship, callFloatVia(k3_0080FC30, ::game::exe::fn::hullBody::referenceSpeed, ship) * 1.25f / std::max(share, 0.25f)});                    // the formation waits for its slowest ship
 }
 void noticeDistance(FollowState* state, const Point& place) {                // in two steps, so that it does not change all the time
-    const float near = turnRadius(state->task.brain->type.get()) * 2.5f, square = squareOf(place, state->goal);
-    if (state->isFar) state->isFar = !(square < near * near);
-    else state->isFar = square > 2.0f * near * near;
+    const float reach = turnRadius(state->task.brain->type.get()) * 2.5f, square = squareOf(place, state->goal);
+    if (state->isFar) state->isFar = !(square < reach * reach);
+    else state->isFar = square > 2.0f * reach * reach;
 }
 void passAside(FollowState* state, const Point& place) {                     // its place lies behind: turn round it, not on the spot
     const Point way = state->goal - place, direction = state->direction, side{-direction.y, direction.x};
@@ -127,7 +128,7 @@ void passAside(FollowState* state, const Point& place) {                     // 
 void stepFollow(FollowState* state, float) {
     ShipBrain* brain = state->task.brain.get();
     const Ship* ship = brain->ship.get();
-    const Formation* formation = ship->formation.get();
+    const Formation* formation = formationOf(ship);
     const Unit* leader = formation ? formation->leader.get() : nullptr;
     if (!leader || !isKind(leader, kShip)) return;
     const float speed = speedAhead(static_cast<const Ship*>(leader));
@@ -137,8 +138,8 @@ void stepFollow(FollowState* state, float) {
     noticeDistance(state, place);
     if (state->isFar) passAside(state, place);
     setGoal(&brain->navigation, &state->goal, false, 1);
-    Station station{{0, 0, 0, 0, 0, 0}, {1, 1, state->isFar}, 0};
-    if (!state->isFar) station = {{state->direction.x, state->direction.y, state->heading, state->speed, 0.0f, state->halfLength * 1.25f}, {state->goesAhead, 1, 0}, 0};
+    Station station{{0, 0}, 0, 0, 0, 0, 1, 1, state->isFar, 0};
+    if (!state->isFar) station = {state->direction, state->heading, state->speed, 0.0f, state->halfLength * 1.25f, state->goesAhead, 1, 0, 0};
     setStation(&brain->navigation, &station);
 }
 
@@ -146,12 +147,13 @@ void stepFollow(FollowState* state, float) {
 struct PathCursor;
 const PathCursor* pathOf(const ShipBrain* brain) { return call<const PathCursor*>(::game::exe::fn::planes::pathOfOrder, brain->director, {0}); }
 bool isOnLastLeg(const ShipBrain* brain) { return callVia<bool>(k3_007ADC60, ::game::exe::fn::entityCommand::isOnFinalLeg, pathOf(brain)); }
-bool isInsideTargetBase(const ShipBrain* brain, u32 order) {                 // the order was: to a headquarters
-    const Director* director = brain->director.get();
-    const Unit* target = director->order == order ? unitOf(&director->target) : nullptr;
+bool isInsideTargetBase(const ShipTask* task, Point place, u32 order) {                 // the order was: to a headquarters
+    const Director* director = task->brain->director.get();
+    const Unit* target = firstOrder(director) == order ? unitOf(ordersOf(director).slots[0].target) : nullptr;
     if (!target || !isKind(target, kHeadquarters)) return false;
-    const float radius = static_cast<float>(static_cast<const Headquarters*>(target)->captureRadius) - brain->ship->halfLength;
-    return lengthOf(mapPoint(positionOf(brain->ship.get())) - mapPoint(positionOf(target))) < radius;
+    const float distance = lengthOf(place - mapPoint(positionOf(target)));
+    const float radius = static_cast<float>(static_cast<const Headquarters*>(target)->captureRadius) - task->brain->ship->halfLength;
+    return distance < radius;
 }
 void finishOrder(ShipTask* task, u32 order) {
     const ShipBrain* brain = task->brain.get();
@@ -163,10 +165,12 @@ void finishOrder(ShipTask* task, u32 order) {
 }
 void stepGoTo(CaptainState* state, float) {
     ShipBrain* brain = state->task.brain.get();
+    const Point place = mapPoint(positionOf(brain->ship.get()));
+    brain = state->task.brain.get();
     const Point goal = mapPoint(brain->goal);
     const bool isLast = isOnLastLeg(brain);
-    setGoal(&brain->navigation, &goal, false, isLast);
-    if ((hasReached(state, &goal) && isLast) || isInsideTargetBase(brain, ::game::exe::var::ai::moveOrder)) finishOrder(&state->task, ::game::exe::var::ai::moveOrder);
+    setGoal(&state->task.brain->navigation, &goal, false, isLast);
+    if ((hasReached(state, &goal) && isLast) || isInsideTargetBase(&state->task, place, ::game::exe::var::ai::moveOrder)) finishOrder(&state->task, ::game::exe::var::ai::moveOrder);
 }
 struct PathState : CaptainState { u8 isDone; };
 void stepPath(PathState* state, float) {
@@ -177,10 +181,12 @@ void stepPath(PathState* state, float) {
     }
     Vec3 next;
     const Point goal = mapPoint(*callVirtual<const Vec3*>(pathOf(brain), 1, {&next, -1}));
-    const bool isLast = isOnLastLeg(brain);
+    const Point place = mapPoint(positionOf(state->task.brain->ship.get()));
+    const bool isLast = isOnLastLeg(state->task.brain.get());
+    brain = state->task.brain.get();
     if (!isLast) brain->navigation.unknown300 = 1.0f;
-    setGoal(&brain->navigation, &goal, false, isLast);
-    if (!(hasReached(state, &goal) && isOnLastLeg(brain)) && !isInsideTargetBase(brain, ::game::exe::var::ai::followPath)) return;
+    setGoal(&state->task.brain->navigation, &goal, false, isLast);
+    if (!(hasReached(state, &goal) && isOnLastLeg(state->task.brain.get())) && !isInsideTargetBase(&state->task, place, ::game::exe::var::ai::followPath)) return;
     state->isDone = 1;
     finishOrder(&state->task, ::game::exe::var::ai::followPath);
 }

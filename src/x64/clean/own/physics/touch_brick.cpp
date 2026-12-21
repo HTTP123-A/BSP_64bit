@@ -39,7 +39,7 @@ public:
         for (int i = 0; i < 3; ++i)
             for (int k = 0; k < 3; ++k) {
                 const Vec3 direction = cross(a_.axes.row(i), b_.axes.row(k));
-                if (lengthSquared(direction) >= kParallel && !offer(unit(direction), {Overlap::edges, i, k, {}, 0.0f}, best)) return false;
+                if (lengthSquared(direction) >= kParallel && !offer(direction, {Overlap::edges, i, k, {}, 0.0f}, best)) return false;
             }
         if (best.kind != Overlap::edges) best.least -= kSidesFirst;
         return true;
@@ -47,9 +47,17 @@ public:
 private:
     bool offer(Vec3 direction, Overlap candidate, Overlap& best) const {
         const float apart = dot(between_, direction);
-        candidate.least = std::fabs(apart) - a_.reach(direction) - b_.reach(direction);
-        candidate.normal = apart < 0.0f ? -direction : direction;
+        // A face already has its own half extent. Only project the other brick onto it.
+        const float reachA = candidate.kind == Overlap::sideOfA ? axisOf(a_.half, candidate.axisA) : a_.reach(direction);
+        const float reachB = candidate.kind == Overlap::sideOfB ? axisOf(b_.half, candidate.axisB) : b_.reach(direction);
+        candidate.least = std::fabs(apart) - (reachA + reachB);
         if (candidate.least > 0.0f) return false;
+        if (candidate.kind == Overlap::edges) {
+            const float size = length(direction);
+            candidate.least /= size;
+            direction = {direction.x / size, direction.y / size, direction.z / size};
+        }
+        candidate.normal = apart < 0.0f ? -direction : direction;
         if (candidate.least > best.least) best = candidate;
         return true;
     }
@@ -60,23 +68,34 @@ private:
 struct Polygon {
     Vec3 points[8];                                                       // a side cut by four planes has at most eight corners
     int count;
-    void cut(int axis, float sign, float limit) {                         // keeps what has sign * coordinate <= limit
+    // keeps what lies on this side of the limit; the order of the points is the game's (C347D0, C34240, C33710, C33CA0): the solver takes them one after the other
+    void cut(int axis, bool isUpper, float limit) {
         const Polygon all = *this;
         count = 0;
+        if (!all.count) return;
+        const auto isKept = [=](Vec3 p) { return isUpper ? !(axisOf(p, axis) > limit) : !(axisOf(p, axis) < limit); };
+        Vec3 before = all.points[all.count - 1];
         for (int i = 0; i < all.count; ++i) {
-            const Vec3 p = all.points[i], q = all.points[(i + 1) % all.count];
-            const float outP = sign * axisOf(p, axis) - limit, outQ = sign * axisOf(q, axis) - limit;
-            if (outP <= 0.0f) add(p);
-            if ((outP < 0.0f && outQ > 0.0f) || (outP > 0.0f && outQ < 0.0f)) add(p + (q - p) * (outP / (outP - outQ)));
+            const Vec3 corner = all.points[i];
+            if (isKept(before) != isKept(corner)) {
+                Vec3 crossing = before + (corner - before) * ((limit - axisOf(before, axis)) / (axisOf(corner, axis) - axisOf(before, axis)));
+                axisOf(crossing, axis) = limit;
+                add(crossing);
+            }
+            if (isKept(corner)) add(corner);
+            before = corner;
         }
     }
 private:
     void add(Vec3 p) { if (count < 8) points[count++] = p; }
 };
 
+constexpr int firstAcross(int axis) { return axis == 0 ? 1 : 0; }         // the two axes of a side, the lower one first
+constexpr int secondAcross(int axis) { return axis == 2 ? 1 : 2; }
+
 Polygon sideFacing(const Solidity& brick, Vec3 direction, const Solidity& seenFrom) {                                     // the side that looks along direction
     const Vec3 d = brick.axes.applyInverse(direction), size = magnitude(d);
-    const int axis = size.x >= size.y && size.x >= size.z ? 0 : size.y >= size.z ? 1 : 2, u = (axis + 1) % 3, v = (axis + 2) % 3;
+    const int axis = size.x >= size.y && size.x >= size.z ? 0 : size.y >= size.z ? 1 : 2, u = firstAcross(axis), v = secondAcross(axis);
     Polygon side{};
     side.count = 4;
     for (int i = 0; i < 4; ++i) {
@@ -91,11 +110,11 @@ Polygon sideFacing(const Solidity& brick, Vec3 direction, const Solidity& seenFr
 // resting = the brick whose side touches, other = the one whose corners press on it
 void touchSide(const Solidity& resting, const Solidity& other, int axis, Vec3 outward, bool isSideOfA, Touches& found, const Pose& bodyA, const Pose& bodyB, Vec3 normal) {
     Polygon area = sideFacing(other, -outward, resting);
-    for (int k = 1; k <= 2; ++k) {
-        const int across = (axis + k) % 3;
-        area.cut(across, 1.0f, axisOf(resting.half, across));
-        area.cut(across, -1.0f, axisOf(resting.half, across));
-    }
+    const int first = firstAcross(axis), second = secondAcross(axis);
+    area.cut(first, false, -axisOf(resting.half, first));
+    area.cut(first, true, axisOf(resting.half, first));
+    area.cut(second, true, axisOf(resting.half, second));
+    area.cut(second, false, -axisOf(resting.half, second));
     found.count = 0;
     for (int i = 0; i < area.count; ++i) {
         const float depth = axisOf(resting.half, axis) - std::fabs(axisOf(area.points[i], axis));

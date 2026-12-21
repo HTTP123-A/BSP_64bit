@@ -1,5 +1,7 @@
 // xai9f3ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/driver_state.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai9f3ba0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -165,16 +167,16 @@ void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
             if (exe::Unit_IsFormationFollower(self->ship)) {
                 exe::UnitGunneryAi_SetFlag7DClearGunTargets(self->ship->unitGunneryAi_6DC, 1);
                 auto* ship = self->ship.get();
-                auto* unitGroup_284 = ship->unitGroup_284.get();
+                auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(ship).group);
                 local2 = float(1.25);
                 local = float(1.0);
                 math.field_0 = exe::UnitGroup_GetSpeedCeiling(unitGroup_284) + 6.70421028137207;
                 const double referenceSpeed = exe::UnitInstance_GetReferenceSpeed(ship);
                 part<float>(math.field_0, 0) = float(math.field_0 / referenceSpeed);
                 local2 = exe::Math_ClampFloatByRef(&math, &local, &local2);
-                if (self->field_3AD != 0) {
+                if (const game::ai::Station& station = game::ai::stationOf(advance(self, 8)); station.isKept != 0) {
                     do {
-                        const double value_3A4 = self->field_3A4;
+                        const double value_3A4 = station.throttle;
                         if (self->field_364 == 1) {
                             if (!(0.0 > value_3A4)) {
                                 self->field_374 = 0;
@@ -196,7 +198,7 @@ void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
                     if (self->field_34C > local2) self->field_34C = local2;
                 }
                 auto* type = self->type.get();
-                math.field_0 = exe::UnitGroup_GetMaxFollowerTurnRadius(self->ship->unitGroup_284) * 1.25;
+                math.field_0 = exe::UnitGroup_GetMaxFollowerTurnRadius(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group)) * 1.25;
                 const double turnRadius = exe::ShipClass_GetTurnRadius(type);
                 auto* type2 = self->type.get();
                 local = float(math.field_0 / turnRadius);
@@ -209,8 +211,8 @@ void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
             }
         }
         else {
-            local = exe::UnitGroup_ReduceMemberSpeeds(self->ship->unitGroup_284);
-            local2 = exe::UnitGroup_GetSpeedCeiling(self->ship->unitGroup_284);
+            local = exe::UnitGroup_ReduceMemberSpeeds(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group));
+            local2 = exe::UnitGroup_GetSpeedCeiling(pointer<UnitGroup>(::units::roleOf(self->ship.get()).group));
             const double value3 = !(local > local2) ? local : local2;
             auto* ship2 = self->ship.get();
             local2 = float(value3);
@@ -218,7 +220,7 @@ void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
             const double referenceSpeed2 = exe::UnitInstance_GetReferenceSpeed(ship2);
             local2 = float(math.field_0 / referenceSpeed2);
             if (self->field_34C > local2) self->field_34C = local2;
-            auto* unitGroup_2842 = self->ship->unitGroup_284.get();
+            auto* unitGroup_2842 = pointer<UnitGroup>(::units::roleOf(self->ship.get()).group);
             math.field_0 = exe::ShipClass_GetTurnRadius(self->type);
             const double maxFollowerTurnRadius = exe::UnitGroup_GetMaxFollowerTurnRadius(unitGroup_2842);
             local2 = float(math.field_0 / (maxFollowerTurnRadius * 1.2000000476837158));

@@ -1,5 +1,6 @@
 // xnetwork80f710e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "xnetwork80f710e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -153,8 +154,8 @@ UnitStateMessage* UnitStateMessage_Build(UnitStateMessage* self, SubmarineUnit* 
     self->orderedRudder = result2->x;
     self->flooded = result2->y;
     self->field_3C = result2->z;
-    self->field_40 = submarineUnit->field_980;
-    self->field_44 = submarineUnit->field_984;
+    self->field_40 = ::ships::controlsOf(submarineUnit).throttle;
+    self->field_44 = ::ships::controlsOf(submarineUnit).rudder;
     const bool yes = 0.5f > submarineUnit->field_10D0;
     self->field_48 = yes;
     if (callVirtual<s32>(&submarineUnit->field_170, 0) == 2) {

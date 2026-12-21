@@ -1,3 +1,4 @@
+#include "own/camera_input/lens.h"
 // xcamera_and_inputb1bf40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -66,7 +67,7 @@ void Renderer_PrepareCamera(D3D9Renderer* self, Camera* camera) {
         exe::D3D9Renderer_SetRenderStateCached(self, 152, (1u << s32(self->field_19F0 & 0x1Fu)) - 1);
         self->field_19EC = self->field_19F0;
     }
-    auto* ambientLight_184 = camera->ambientLight_184.get();
+    auto* ambientLight_184 = static_cast<AmbientLight*>(optics::camera(camera).fog);
     if (ambientLight_184) {
         auto* convertFloatRgbaToArgb = exe::Color_ConvertFloatRgbaToArgb(&color, exe::AmbientLight_GetColor(ambientLight_184));
         exe::D3D9Renderer_SetRenderStateCached(self, 34, *convertFloatRgbaToArgb);

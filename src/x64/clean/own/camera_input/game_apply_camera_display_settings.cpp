@@ -1,4 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
+#include "own/camera_input/lens.h"
+#include "own/mission/view_kind.h"
 #include "game_apply_camera_display_settings_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -11,10 +13,10 @@ void Game_ApplyCameraDisplaySettings(Game* self) {
     exe::Camera_SetClearFlags(self->camera, 7);
     Pair size = g_screenSize;
     exe::Viewport_SetDimensions(exe::Camera_GetViewport(self->camera), &size);
-    exe::Camera_SetFarPlane(self->camera, 20000.0f);
-    const float angle = self->camera->viewAngle;
-    const float factor = exe::GlobalConfig_GetSingleton()->viewFactors[self->viewKind] * g_F889B4;
-    exe::Game_SetViewFov(self, angle / factor, self->viewKind);
+    exe::Camera_SetFarPlane(self->camera, optics::displayFar);
+    const float angle = optics::camera(self->camera.get()).angle;
+    const float factor = exe::GlobalConfig_GetSingleton()->viewFactors[::view::kindOf(self)] * g_F889B4;
+    exe::Game_SetViewFov(self, angle / factor, ::view::kindOf(self));
 }
 
 x32::Rep rows[] = {

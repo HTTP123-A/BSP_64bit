@@ -140,13 +140,6 @@ void UnitDebugInspector_PrintUnitPanel(UnitDebugInspector* self, Object_10* unit
     self->field_4 -= 2e+01f;
 }
 
-// 71C060
-bool Unit_DirectorFlagsAllow(Unit* self, Object_13* object) {
-    auto* result = callVirtual<Object_14*>(object, 69);
-    if (!result) return true;
-    return (result->field_1CC & addressOf(self)) != 0;
-}
-
 // 733030
 void MissionNarrative_Reset(MissionNarrative* self) {
     self->field_3C = 0;
@@ -168,7 +161,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_6FB880), "auto_menu", "function_6FB880", GAME_MEMBER(function_6FB880)},
     {EXE_ROW(fn::other::BSP_UnitDebugInspector_Construct), "auto_menu", "UnitDebugInspector_Construct", GAME_MEMBER(UnitDebugInspector_Construct)},
     {EXE_ROW(fn::other::BSP_UnitDebugInspector_PrintUnitPanel), "auto_menu", "UnitDebugInspector_PrintUnitPanel", GAME_MEMBER(UnitDebugInspector_PrintUnitPanel)},
-    {EXE_ROW(fn::unit::directorAllows), "auto_menu", "Unit_DirectorFlagsAllow", GAME_REGISTERS(Unit_DirectorFlagsAllow)},
     {EXE_ROW(fn::menu::MissionNarrative_Reset), "auto_menu", "MissionNarrative_Reset", GAME_MEMBER(MissionNarrative_Reset)},
     {EXE_ROW(fn::missionNarrative::size), "auto_menu", "MissionNarrative_Size", GAME_MEMBER(MissionNarrative_Size)},
 };
@@ -177,7 +169,6 @@ extern "C" const x32::Fn k3a_006FB750 = GAME_MEMBER(UnitDebugInspector_PrintFloo
 extern "C" const x32::Fn k3a_006FB7C0 = GAME_MEMBER(UnitDebugInspector_PrintLine); extern "C" void k3_006FB7C0(x32::Cpu& c) { k3a_006FB7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB920 = GAME_MEMBER(UnitDebugInspector_Construct); extern "C" void k3_006FB920(x32::Cpu& c) { k3a_006FB920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FBAD0 = GAME_MEMBER(UnitDebugInspector_PrintUnitPanel); extern "C" void k3_006FBAD0(x32::Cpu& c) { k3a_006FBAD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0071C060 = GAME_REGISTERS(Unit_DirectorFlagsAllow); extern "C" void k3_0071C060(x32::Cpu& c) { k3a_0071C060(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

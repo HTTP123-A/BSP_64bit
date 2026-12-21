@@ -6,6 +6,7 @@
 #include "resources.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
+#include "../shared/exe_frame.h"
 #include <cmath>
 
 namespace game {
@@ -275,7 +276,10 @@ AnimationKey readKey(NodeFile& file) {
     for (float& number : key.curve) number = file.readFloat();
     return key;
 }
-void readKeyInto(void*, NodeFile* file, AnimationTrack* track) { track->keys.append(readKey(*file)); }
+void readKeyInto(void*, NodeFile* file, AnimationTrack* track) {
+    ExeFrame frame(48); // B8A0A0: ten words for the key and two saved registers before the file reads
+    track->keys.append(readKey(*file));
+}
 s32 trackNumber(const String& name) {
     static constexpr const char* names[kTrackCount] = {"Position.X", "Position.Y", "Position.Z", "Rotation.H", "Rotation.P", "Rotation.B", "Scale.X", "Scale.Y", "Scale.Z", "ZoomFactor", "Dissolve"};
     for (s32 i = 0; i < kTrackCount; ++i) if (sameName(name, names[i])) return i;
@@ -326,15 +330,19 @@ ResourceItem* readAnimationItem(void*, NodeFile* file) {
 struct BoneItem : ResourceItem { String name; float numbers[7]; };        // rest place and angles of a bone, and its length
 static_assert(sizeof(BoneItem) == 0x2C);
 void readBone(BoneItem* self, NodeFile* file) {
+    ExeFrame frame(72); // B8AF30: the file reader passes its byte count to the stream by address
     file->readText(self->name);
-    for (float& number : self->numbers) number = file->readFloat();
+    float numbers[7];
+    for (float& number : numbers) number = file->readFloat();
+    std::copy_n(numbers, 7, self->numbers);
 }
 ResourceItem* readBoneItem(void*, NodeFile* file) {
+    ExeFrame frame(20);
     auto* item = static_cast<BoneItem*>(allocate(sizeof(BoneItem)));
     call(::game::exe::fn::physics::startResource, item);
     item->table = ::game::exe::vtable::ReadBoneItemTable;
     item->name.construct();
-    readBone(item, file);
+    callVirtual(item, 8, {file});
     return item;
 }
 void destroyBone(BoneItem* self) {

@@ -32,9 +32,7 @@ inline s32 XLiveStatRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_0
 inline s32 XLiveStatsBlock_FillFromGame(Word self) { return callVia<s32>(k3_00993220, game::exe::fn::network::BSP_XLiveStatsBlock_FillFromGame, self); }
 inline s32 function_993990(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00993990, game::exe::fn::network::fn_993990, self, edx_, {a1, a2}); }
 inline s32 XLiveStatsBlock_Construct(Word self) { return callVia<s32>(k3_00994080, game::exe::fn::network::BSP_XLiveStatsBlock_Construct, self); }
-inline s32 cNetworkClient_PollCreateResult(Word self) { return callVia<s32>(k3_00A39750, game::exe::fn::network::BSP_cNetworkClient_PollCreateResult, self); }
 inline bool XenonSystemManager_GetCommunicationPrivilege(Word self, Word a1) { return callVia<bool>(k3_00A3EB30, game::exe::fn::other::BSP_XenonSystemManager_GetCommunicationPrivilege, self, {a1}); }
-inline Object_20* XLiveSystem_RequestUploadStorage(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_00A3F4A0, game::exe::fn::network::BSP_XLiveSystem_RequestUploadStorage, self, {a1, a2}); }
 inline s32 function_A43D40() { return callVia<s32>(k3_00A43D40, game::exe::fn::other::fn_A43D40, 0); }
 inline s32 XLiveSystem_ClearFriendsList(Word self) { return callVia<s32>(k3_00A43FA0, game::exe::fn::network::BSP_XLiveSystem_ClearFriendsList, self); }
 inline s32 StatsListMessage_Construct(Word self, Word a1) { return callVia<s32>(k3_00A46150, game::exe::fn::other::BSP_StatsListMessage_Construct, self, {a1}); }
@@ -59,7 +57,6 @@ inline s32 XLiveMatchmaking_Reset(Word self) { return callVia<s32>(k3_00A4B250, 
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
-inline s32 OnlineStats_WriteSessionStats(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return callVia<s32>(k3_004C04C0, game::exe::fn::network::BSP_OnlineStats_WriteSessionStats, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
 inline s32 function_4C0FD0(Word self) { return callVia<s32>(k3_004C0FD0, game::exe::fn::network::fn_4C0FD0, self); }
 inline Object_26* function_4C1F50() { return callVia<Object_26*>(k3_004C1F50, game::exe::fn::other::fn_4C1F50, 0); }
 inline s32 function_4C1F70(Word self) { return callVia<s32>(k3_004C1F70, game::exe::fn::other::fn_4C1F70, self); }
@@ -75,12 +72,9 @@ inline s32 SessionRecord_Construct(Word self) { return callVia<s32>(k3_00571E50,
 inline s32 function_573490(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00573490, game::exe::fn::network::fn_573490, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_573C90(Word self) { return callVia<s32>(k3_00573C90, game::exe::fn::network::fn_573C90, self); }
 inline s32 function_575150(Word self, Word a1) { return callVia<s32>(k3_00575150, game::exe::fn::other::fn_575150, self, {a1}); }
-inline s32 MultiSessionBrowserScreen_BuildRows(Word self, Word a1) { return callVia<s32>(k3_005789C0, game::exe::fn::network::BSP_MultiSessionBrowserScreen_BuildRows, self, {a1}); }
 inline s32 MultiSessionBrowserScreen_JoinSession(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::network::BSP_MultiSessionBrowserScreen_JoinSession, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 STL_WString_AssignN(Word self, Word a1, Word a2) { return callVia<s32>(k3_0067D5A0, game::exe::fn::other::STL_WString_AssignN_0067d5a0, self, {a1, a2}); }
 inline s32 WideString_AssignZ(Word self, Word a1) { return callVia<s32>(k3_0067D6B0, game::exe::fn::other::BSP_WideString_AssignZ_0067d6b0, self, {a1}); }
-inline Object_20* MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return callVia<Object_20*>(k3_00688AD0, game::exe::fn::menu::pushNetworkScreen, self, {a1}); }
-inline s32 function_76A7A0(Word self, Word a1) { return callVia<s32>(k3_0076A7A0, game::exe::fn::network::fn_76A7A0, self, {a1}); }
 inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, game::exe::fn::mission::sendToAll, self, {a1, a2}); }
 inline s32 function_783FA0(Word self, Word a1) { return callVia<s32>(k3_00783FA0, game::exe::fn::network::fn_783FA0, self, {a1}); }
 inline s32 function_849170(Word self, Word a1) { return callVia<s32>(k3_00849170, game::exe::fn::shared::fn_849170, self, {a1}); }

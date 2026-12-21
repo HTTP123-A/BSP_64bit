@@ -1,5 +1,6 @@
 // xai70d100e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai70d100e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -47,7 +48,7 @@ UnitGroup* CG_scalar_deleting_dtor(UnitGroup* self, u32 arg1) {
 // to polish: 8 places without a name
 void UnitGroup_InitWithLeader(UnitGroup* self, Observer* leader) {
     self->observer_14.address = addressOf(leader);
-    leader->unitGroup_284.address = addressOf(self);
+    ::units::roleOf(leader).group = addressOf(self);
     self->field_18.observer_0.address = self->observer_14.address;
     self->field_18.field_4 = g_F87574;
     at<float>(&self->field_18, 8) = g_F87578;
@@ -272,7 +273,7 @@ void UnitGroup_DetachMember(UnitGroup* self, Observer* member, u32) {
             self->observer_14.address = addressOf(selectSuccessor);
         }
     }
-    member->unitGroup_284.address = 0;
+    ::units::roleOf(member).group = 0;
     exe::Observer_UnregisterPair(member, self);
     auto* object2 = as<Object_12>(advance(&self->field_18, 8));
     s32 value = 0;

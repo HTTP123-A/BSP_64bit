@@ -27,9 +27,7 @@ struct UnitGameObject {
     u8 unknown_0[0xC0];
     Ref<Object_7> field_C0;
     u8 unknown_C4[0x22C];
-    u8 field_2F0;
-    u8 unknown_2F1[0x3];
-    float field_2F4;
+    u8 unknown_2F0[0x8];                     // forced visibility and visibility: units::RoleState (own/ships/role_state.h)
     u8 unknown_2F8[0x18];
     Ref<Object_11> field_310;
     u8 unknown_314[0x78];

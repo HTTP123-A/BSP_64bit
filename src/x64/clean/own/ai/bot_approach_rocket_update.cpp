@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "bot_approach_rocket_update_calls.h"
+#include "own/shared/attack_trace.h"
 
 namespace game::ai_bot_approach_rocket_update {
 namespace {
@@ -26,10 +27,17 @@ void BotApproachRocket_Update(BotApproachRocket* self, float seconds) {
     self->nextCheck = double(self->checkEvery) - seconds + self->nextCheck;
     const auto* target = self->target.get();
     bool inRange = false;
+    double limit = 0;
+    bool alternate = false;
     if (target && target->field_5D == 0) {
-        if (self->inRange == 0) inRange = exe::GameTuning_GetSingleton(0)->field_664 > self->flatDistance;
-        else inRange = exe::PilotControl_AltLoadoutActive(self->pilotControl) || exe::GameTuning_GetSingleton(0)->field_664 + 100.0 > self->flatDistance;
+        if (self->inRange == 0) limit = exe::GameTuning_GetSingleton(0)->field_664;
+        else if (exe::PilotControl_AltLoadoutActive(self->pilotControl)) alternate = true;
+        else limit = exe::GameTuning_GetSingleton(0)->field_664 + 100.0;
+        inRange = alternate || limit > self->flatDistance;
     }
+    if (attack_trace::listener) attack_trace::listener->event(self->unit.address,
+        "event=gate gate=rocket next=%.9g interval=%.9g flat=%.9g latched=%d limit=%.9g alternate=%d test.target=%d test.live=%d test.in_range=%d",
+        self->nextCheck, self->checkEvery, self->flatDistance, self->inRange, limit, alternate, target != nullptr, target && !target->field_5D, inRange);
     self->inRange = inRange;
 }
 

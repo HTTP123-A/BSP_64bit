@@ -4,6 +4,7 @@
 #include "xshared8f7d00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "../../../patches/image_id.h"
 
 namespace game::xshared8f7d00e {
 namespace {
@@ -304,7 +305,7 @@ at8F83FC:
     ecx = esp + 0x20;
     memory<u32>(game::exe::var::effects::resourceKind) = eax;
     enter(c, esp, game::exe::fn::app::BSP_Application_Construct, game::exe::fn::other::BSP_WinMain + 0x22E);  // Application_Construct
-    push(c, 0x1252C68u);
+    push(c, IMAGE_COMMAND_LINE);
     push(c, 0);
     ecx = esp + 0x28;
     enter(c, esp, game::exe::fn::app::BSP_Application_Initialize, game::exe::fn::other::BSP_WinMain + 0x23E);  // Application_Initialize

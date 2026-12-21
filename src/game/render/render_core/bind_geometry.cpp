@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 #include "bind_geometry.h"
 #include "../render_misc/render_fields.h"
 #include <cstring>
@@ -40,8 +43,16 @@ static Matrix world(Host& host, unsigned char* node) {
 static Matrix projection(unsigned char* view) {
     if (!(view[0x2f0] & 8)) {
         Matrix p{};
+#ifdef X64_PORT
+        const float nearZ = optics::camera(view).nearest, farZ = optics::camera(view).farthest;
+#else
         const float nearZ = field<float>(view, 0x1d4), farZ = field<float>(view, 0x1d8);
+#endif
+#ifdef X64_PORT
+        p.m[5] = 1 / math::exe::Tan(optics::camera(view).angle * 0.5f, precision);
+#else
         p.m[5] = 1 / math::exe::Tan(field<float>(view, 0x1c4) * 0.5f, precision);
+#endif
         p.m[0] = p.m[5] / field<float>(view, 0x1c8);
         p.m[10] = farZ / (farZ - nearZ);
         p.m[11] = 1;

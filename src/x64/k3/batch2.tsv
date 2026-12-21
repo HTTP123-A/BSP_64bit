@@ -204,7 +204,7 @@ own/generated_ai/h9ed6b0_calls.h	24	007789D0	function_7789D0	GAME_STDCALL	own/ge
 own/generated_ai/h9ed6b0_calls.h	26	00811940	turnRateNow	GAME_MEMBER	own/ships/helm.cpp
 own/generated_ai/h9ed6b0_calls.h	28	0082E850	turnRadius	GAME_MEMBER	own/ships/turning.cpp
 own/generated_ai/h9ef910_calls.h	12	009EC770	ShipAi_ObstacleSideAccepted	GAME_MEMBER	own/generated_ai/xai9ec770e_01.cpp
-own/generated_ai/h9f50e0_calls.h	9	009DA6E0	ShipAi_RefreshAvoidZoneSearchers	GAME_MEMBER	own/generated_ai/xai9d9cc0e_01.cpp
+own/generated_ai/h9f50e0_calls.h	9	009DA6E0	switchSearches	GAME_MEMBER	own/ai/zone_search.cpp
 own/generated_ai/h9f50e0_calls.h	10	009DA8D0	tickWarnings	GAME_MEMBER	own/ai/ship_steering.cpp
 own/generated_ai/h9f50e0_calls.h	12	009E0270	ShipAi_HullPreStep	GAME_MEMBER	own/generated_ai/xai9ddcc0e_01.cpp
 own/generated_ai/h9f50e0_calls.h	20	009F4D10	ShipAi_PublishOrderSlot	GAME_MEMBER	own/generated_ai/xai9f3ba0e_01.cpp
@@ -2360,7 +2360,6 @@ own/generated_menu/xmenu55c5a0e_calls.h	97	006A9E70	InputConfiguration_SetDevice
 own/generated_menu/xmenu55c5a0e_calls.h	98	006AA2D0	InputSettings_CopyShadowToPrimary	GAME_MEMBER	own/generated_camera_and_input/xcamera_and_input69e860e_01.cpp
 own/generated_menu/xmenu57c090e_calls.h	35	00BCFCA0	SingletonLifetime_Unregister	GAME_MEMBER	own/generated_mixed/xsharedbbc4e0e_01.cpp
 own/generated_menu/xmenu57c090e_calls.h	39	0041DD40	resize	GAME_MEMBER	own/shared/strings.cpp
-own/generated_menu/xmenu57c090e_calls.h	42	004CAA90	OnlineStats_UpdateWrite	GAME_MEMBER	own/generated_network/xnetwork4c5f10e_01.cpp
 own/generated_menu/xmenu57c090e_calls.h	45	00506C80	StringVector_Assign	GAME_MEMBER	own/generated_mixed/xshared4f13e0e_01.cpp
 own/generated_menu/xmenu57c090e_calls.h	50	0057C4C0	LoadingScreen_TickHint	GAME_MEMBER	own/generated_menu/xmenu57c090e_01.cpp
 own/generated_menu/xmenu580820e_calls.h	35	00A7ACF0	SoundManager_FindClassByName	GAME_MEMBER	own/generated_sound/xsounda7abf0e_01.cpp
@@ -2394,7 +2393,6 @@ own/generated_menu/xmenu588640e_calls.h	95	00543C20	TMPL_ByteSboPair_DestroyRang
 own/generated_menu/xmenu588640e_calls.h	96	00544A70	DebugTextList_Clear	GAME_MEMBER	own/generated_menu/xmenu543bb0e_01.cpp
 own/generated_menu/xmenu588640e_calls.h	99	0057D060	LoadingScreen_SetMissionText	GAME_MEMBER	own/generated_menu/xmenu57c090e_01.cpp
 own/generated_menu/xmenu588640e_calls.h	102	005830A0	MainMenuScreen_ReleaseMissionPreview	GAME_MEMBER	own/generated_menu/xmenu580820e_01.cpp
-own/generated_menu/xmenu588640e_calls.h	105	005853C0	MainMenu_BuildMultiplayerPage	GAME_MEMBER	own/generated_menu/xmenu580820e_01.cpp
 own/generated_menu/xmenu588640e_calls.h	106	00585810	MainMenu_CheckAccountGate	GAME_MEMBER	own/generated_menu/h585810_01.cpp
 own/generated_menu/xmenu588640e_calls.h	108	00588640	LegacySboStringPair_Construct	GAME_MEMBER	own/generated_menu/xmenu588640e_01.cpp
 own/generated_menu/xmenu588640e_calls.h	115	00594A70	sumOf	GAME_MEMBER	own/mission/mission_progress.cpp
@@ -2979,7 +2977,6 @@ own/generated_menu/xmenu683380e_calls.h	49	004F8A20	MoviePlayer_Play	GAME_MEMBER
 own/generated_menu/xmenu683380e_calls.h	50	004FC150	FileStoreFactory_GetSingleton	GAME_STDCALL	own/generated_scene/xscene4f6ae0e_01.cpp
 own/generated_menu/xmenu683380e_calls.h	51	005098B0	TacticalLibraryScreen_Construct	GAME_MEMBER	own/generated_menu/xmenu506660e_01.cpp
 own/generated_menu/xmenu683380e_calls.h	53	0052FCE0	CreditsScreen_Construct	GAME_MEMBER	own/generated_menu/xmenu52e2c0e_01.cpp
-own/generated_menu/xmenu683380e_calls.h	54	00563370	LeaderboardsScreen_Construct	GAME_MEMBER	own/generated_network/xnetwork562e60e_01.cpp
 own/generated_menu/xmenu683380e_calls.h	56	005902E0	MainMenuScreen_Construct	GAME_MEMBER	own/generated_menu/xmenu588640e_01.cpp
 own/generated_menu/xmenu683380e_calls.h	58	00626630	RewardsScreen_Construct	GAME_MEMBER	own/generated_menu/xmenu625a50e_01.cpp
 own/generated_menu/xmenu683380e_calls.h	59	00683440	GuiScroller_SyncThumbPosition	GAME_MEMBER	own/generated_menu/h683440_01.cpp
@@ -4220,8 +4217,6 @@ own/generated_network/xnetwork4b5ca0e_calls.h	20	0075B4C0	SessionMessage_ReadExt
 own/generated_network/xnetwork4bb8a0e_calls.h	28	00B0FEB0	RenderResources_ResetRemapTextures	GAME_MEMBER	own/generated_render/xrenderb0f1c0e_01.cpp
 own/generated_network/xnetwork4bb8a0e_calls.h	29	00BCFCA0	SingletonLifetime_Unregister	GAME_MEMBER	own/generated_mixed/xsharedbbc4e0e_01.cpp
 own/generated_network/xnetwork4bb8a0e_calls.h	34	004BB850	Game_ParticipantSideHasRoom	GAME_MEMBER	own/generated_mission/xmission4b54f0e_01.cpp
-own/generated_network/xnetwork4bb8a0e_calls.h	35	004BC520	Game_CreateFriendsEnumerator	GAME_MEMBER	own/generated_mission/xmission4b54f0e_01.cpp
-own/generated_network/xnetwork4bb8a0e_calls.h	36	004BC580	Game_BeginFriendsLeaderboardRead	GAME_MEMBER	own/generated_network/h4bc580_01.cpp
 own/generated_network/xnetwork4bb8a0e_calls.h	37	004C53E0	WideString_Resize	GAME_MEMBER	own/generated_menu/xmenu4c53e0e_01.cpp
 own/generated_network/xnetwork4c5f10e_calls.h	28	00BCFCA0	SingletonLifetime_Unregister	GAME_MEMBER	own/generated_mixed/xsharedbbc4e0e_01.cpp
 own/generated_network/xnetwork4c5f10e_calls.h	33	00428FF0	BitCursor_WriteByteBits	GAME_MEMBER	own/generated_network/xnetwork428df0e_01.cpp
@@ -4273,7 +4268,6 @@ own/generated_network/xnetwork5294f0e_calls.h	19	00428D10	BitCursor_ReadUnsigned
 own/generated_network/xnetwork5294f0e_calls.h	20	00428D70	BitCursor_ReadBoolean	GAME_MEMBER	own/generated_mixed/xshared425b80e_01.cpp
 own/generated_network/xnetwork5294f0e_calls.h	22	00428FF0	BitCursor_WriteByteBits	GAME_MEMBER	own/generated_network/xnetwork428df0e_01.cpp
 own/generated_network/xnetwork5294f0e_calls.h	26	00429AC0	BitCursor_WriteOwnedString	GAME_MEMBER	own/generated_network/xnetwork428df0e_01.cpp
-own/generated_network/xnetwork5294f0e_calls.h	28	004BC7F0	Game_CancelLeaderboardRead	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork5294f0e_calls.h	29	005296A0	WordArray_Reserve	GAME_MEMBER	own/generated_mixed/xshared521ef0e_01.cpp
 own/generated_network/xnetwork5294f0e_calls.h	30	00529980	WordArray_Resize	GAME_MEMBER	own/generated_network/xnetwork5294f0e_01.cpp
 own/generated_network/xnetwork561660e_calls.h	20	00A9BEC0	GuiListbox_ClearRows	GAME_MEMBER	own/generated_menu/xmenua9ba90e_01.cpp
@@ -4310,7 +4304,6 @@ own/generated_network/xnetwork564220f_calls.h	39	00683790	GuiScroller_AttachCont
 own/generated_network/xnetwork564f60e_calls.h	49	0041DD20	destroy	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/xnetwork564f60e_calls.h	50	0041E350	assignText	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/xnetwork564f60e_calls.h	51	0041E870	constructText	GAME_MEMBER	own/shared/strings.cpp
-own/generated_network/xnetwork564f60e_calls.h	54	004BC7F0	Game_CancelLeaderboardRead	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork564f60e_calls.h	55	004BCD20	function_4BCD20	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork564f60e_calls.h	59	00531B00	MenuPromptScreen_Raise	GAME_MEMBER	own/generated_menu/xmenu52fd80e_01.cpp
 own/generated_network/xnetwork564f60e_calls.h	61	00561300	LeaderboardsScreen_GetSelectedRow	GAME_MEMBER	own/generated_network/xnetwork5294f0e_01.cpp
@@ -4611,7 +4604,6 @@ own/generated_network/xnetwork688c70e_calls.h	29	00BE0A30	FileBlock_Construct	GA
 own/generated_network/xnetwork688c70e_calls.h	34	0041DD40	resize	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/xnetwork688c70e_calls.h	39	004CC460	FrontEndManager_PushInterfaceRequest	GAME_MEMBER	own/generated_menu/xmenu4c53e0e_01.cpp
 own/generated_network/xnetwork688c70e_calls.h	40	004D7920	requestState	GAME_MEMBER	own/mission/game_flow.cpp
-own/generated_network/xnetwork688c70e_calls.h	42	00574240	MultiSessionBrowserScreen_Construct	GAME_MEMBER	own/generated_network/xnetwork5736a0e_01.cpp
 own/generated_network/xnetwork688c70e_calls.h	44	005CFDA0	MultiChatScreen_Construct	GAME_MEMBER	own/generated_network/xnetwork5cb8b0e_01.cpp
 own/generated_network/xnetwork688c70e_calls.h	46	005D2F90	MultiErrorScreen_Construct	GAME_MEMBER	own/generated_menu/xmenu5d20a0e_01.cpp
 own/generated_network/xnetwork688c70e_calls.h	47	005E3290	MultiGameLobbyScreen_Construct	GAME_MEMBER	own/generated_network/xnetwork5e1cf0e_01.cpp
@@ -5434,7 +5426,6 @@ own/generated_network/xnetworka4aed0e_calls.h	53	0041DD20	destroy	GAME_MEMBER	ow
 own/generated_network/xnetworka4aed0e_calls.h	54	0041E870	constructText	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/xnetworka4aed0e_calls.h	56	00425E10	append	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/xnetworka4b7f0e_calls.h	41	00A4AF70	XLiveMatchmaking_CancelSearch	GAME_MEMBER	own/generated_network/xnetworka4aed0e_01.cpp
-own/generated_network/xnetworka4b7f0e_calls.h	43	00A4BDE0	XLiveIpc_Destroy	GAME_MEMBER	own/generated_network/xnetworka4b7f0e_01.cpp
 own/generated_network/xnetworka4b7f0e_calls.h	53	00AA83F0	function_AA83F0	GAME_MEMBER	own/generated_network/xnetworka4b7f0e_01.cpp
 own/generated_network/xnetworka4b7f0e_calls.h	60	004C5E20	WideString_Assign	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetworka4b7f0e_calls.h	62	00770E50	WideString_Substring	GAME_MEMBER	own/generated_network/h770e50_01.cpp

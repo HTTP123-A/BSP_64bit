@@ -28,12 +28,6 @@ void thunk_A4D3F2(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::ex
 void thunk_A4D3F8(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5256)); }
 // A4D3FE: jmp dword ptr [CE2690] (was lanec_network/function_A4D3FE in xnetworka47a20_01.cpp)
 void thunk_A4D3FE(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5312)); }
-// A4D404: jmp dword ptr [CE268C] (was lanec_network/function_A4D404 in xnetworka47a20_01.cpp)
-void thunk_A4D404(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5281)); }
-// A4D40A: jmp dword ptr [CE2688] (was lanec_network/function_A4D40A in xnetworka47a20_01.cpp)
-void thunk_A4D40A(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5286)); }
-// A4D410: jmp dword ptr [CE2684] (was lanec_network/function_A4D410 in xnetworka47a20_01.cpp)
-void thunk_A4D410(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5284)); }
 // A4D416: jmp dword ptr [CE2680] (was lanec_network/function_A4D416 in xnetwork6e8320_01.cpp)
 void thunk_A4D416(Cpu& c) { plain::leaveTo(c, c.esp, plain::memory<u32>(game::exe::var::import::xlive_ordinal_5254)); }
 // A4D41C: jmp dword ptr [CE267C] (was lanec_mission/function_A4D41C in xmission4293f0_01.cpp)
@@ -215,9 +209,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_A4D3F2), "lanec_thunks", "thunk_A4D3F2", thunk_A4D3F2},
     {EXE_ROW(fn::mission::fn_A4D3F8), "lanec_thunks", "thunk_A4D3F8", thunk_A4D3F8},
     {EXE_ROW(fn::mission::fn_A4D3FE), "lanec_thunks", "thunk_A4D3FE", thunk_A4D3FE},
-    {EXE_ROW(fn::network::fn_A4D404), "lanec_thunks", "thunk_A4D404", thunk_A4D404},
-    {EXE_ROW(fn::network::fn_A4D40A), "lanec_thunks", "thunk_A4D40A", thunk_A4D40A},
-    {EXE_ROW(fn::network::fn_A4D410), "lanec_thunks", "thunk_A4D410", thunk_A4D410},
     {EXE_ROW(fn::network::fn_A4D416), "lanec_thunks", "thunk_A4D416", thunk_A4D416},
     {EXE_ROW(fn::mission::function_A4D41C), "lanec_thunks", "thunk_A4D41C", thunk_A4D41C},
     {EXE_ROW(fn::network::fn_A4D422), "lanec_thunks", "thunk_A4D422", thunk_A4D422},
@@ -314,9 +305,6 @@ extern "C" const x32::Fn k3a_00A4D356 = &::game::lanec_thunks::thunk_A4D356; ext
 extern "C" const x32::Fn k3a_00A4D3F2 = &::game::lanec_thunks::thunk_A4D3F2; extern "C" void k3_00A4D3F2(x32::Cpu& c) { k3a_00A4D3F2(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A4D3F8 = &::game::lanec_thunks::thunk_A4D3F8; extern "C" void k3_00A4D3F8(x32::Cpu& c) { k3a_00A4D3F8(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A4D3FE = &::game::lanec_thunks::thunk_A4D3FE; extern "C" void k3_00A4D3FE(x32::Cpu& c) { k3a_00A4D3FE(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00A4D404 = &::game::lanec_thunks::thunk_A4D404; extern "C" void k3_00A4D404(x32::Cpu& c) { k3a_00A4D404(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00A4D40A = &::game::lanec_thunks::thunk_A4D40A; extern "C" void k3_00A4D40A(x32::Cpu& c) { k3a_00A4D40A(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00A4D410 = &::game::lanec_thunks::thunk_A4D410; extern "C" void k3_00A4D410(x32::Cpu& c) { k3a_00A4D410(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A4D416 = &::game::lanec_thunks::thunk_A4D416; extern "C" void k3_00A4D416(x32::Cpu& c) { k3a_00A4D416(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A4D422 = &::game::lanec_thunks::thunk_A4D422; extern "C" void k3_00A4D422(x32::Cpu& c) { k3a_00A4D422(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A4D428 = &::game::lanec_thunks::thunk_A4D428; extern "C" void k3_00A4D428(x32::Cpu& c) { k3a_00A4D428(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,7 +1,12 @@
 // scene_walk.cpp (module hot_scene) - the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch.
 // Every kind of node draws itself through its table; the kinds known here call each other directly.
+#include "../../../d3d9/frame_audit.h"
+#include "own/camera_input/lens.h"
 #include "../shared/owners.h"
 #include "scene_walk.h"
+#include "visibility.h"
+#include "sprite_bounds.h"
+#include <unordered_map>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_levels.h"
 #include <intrin.h>
@@ -18,7 +23,7 @@ struct EntryPool { u32 unknown00; Ref<DrawEntry> entries; s32 count; };
 // ---- the game
 constexpr int kDrawSlot = 8, kBoundsSlot = 18, kReadySlot = 22;
 constexpr s32 kBatchLeastEntries = 256;                                   // a batch list grows by at least this many entries
-constexpr float kFadeDistance = 200.0f, kInvisible = 0.03f, kNearest = 0.01f, kFaintest = 0.0035f;
+constexpr float kInvisible = 0.03f, kNearest = 0.01f, kFaintest = 0.0035f;
 constexpr float kParticleOpacity = 1365.0f;                               // sic: the bits of kInsideAllMask as a number; counts as solid
 constexpr u32 kFadesInViewBits = 0x17;                                    // bit set of view kinds
 constexpr u32 kInsideAllMask = 0x555;                                    // 2 bits per plane of the view, 01 = inside
@@ -30,9 +35,10 @@ inline float distance(const Vec3& a, const Vec3& b) {
 
 }  // namespace
 
+static u32 boundsFunction(const Node& node) { return x32::m32(node.table + 4 * kBoundsSlot); }
 const Sphere& boundsOf(Cpu& c, Node& node) {
     constexpr u32 kReadyFlags = 0x30;
-    const u32 function = x32::m32(node.table + 4 * kBoundsSlot);
+    const u32 function = boundsFunction(node);
     const bool simple = function == exe::fn::hotScene::nodeBounds || (function == exe::fn::hotScene::groupBounds && !static_cast<Group&>(node).boundsFromChildren);
     if (!simple) return *x32::gp<Sphere>(callGame(c, function, {}, addressOf(&node)));
     if ((node.boundsState & kReadyFlags) == 0) {
@@ -62,7 +68,20 @@ float sizeOnScreen(Cpu& c, Camera& camera, const Sphere& sphere) {
 // ---- entries
 namespace {
 void append(Cpu& c, EntryList& list, DrawEntry& entry, u32 reserve, s32 least) {
-    if (list.count == list.capacity) callGame(c, reserve, {static_cast<u32>(std::max(2 * list.capacity, least))}, addressOf(&list));
+    const bool grow = list.count == list.capacity;
+    if (grow) {
+        // Remember recent growth only for the same batch. Groups can be tiny.
+        struct Hint { EntryList* list; s32 capacity; };
+        static thread_local Hint recent[64]{};
+        const u32 target = addressOf(&list);
+        auto& hint = recent[(target >> 4) & 63];
+        s32 next = std::max(2 * list.capacity, least);
+        if (least == kBatchLeastEntries) {
+            if (!list.capacity && hint.list == &list) next = hint.capacity;
+            hint = {&list, std::clamp(next, least, 4096)};
+        }
+        callGame(c, reserve, {static_cast<u32>(next)}, target);
+    }
     list.entries[list.count++].address = addressOf(&entry);
 }
 float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare) {
@@ -70,7 +89,7 @@ float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare) {
     refreshWorld(camera);
     refreshWorld(node);
     float byDistance = 1.0f;
-    if ((1u << (camera.kind & 31)) & kFadesInViewBits) byDistance = limit((camera.farPlane - distance(node.place(), camera.place())) / kFadeDistance);
+    if ((1u << (camera.kind & 31)) & kFadesInViewBits) byDistance = limit((camera.farPlane - distance(node.place(), camera.place())) / optics::fadeDistance);
     return fadeBySize(*entry.mesh.get(), entry.size, zoneShare) * byDistance;
 }
 void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
@@ -79,7 +98,7 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
     InstanceGroup* group = nullptr;
     if (const InstanceKind* kind = entry.surface->instances.get()) {
         if (kind->number < renderer.groupCount) group = renderer.groups[kind->number].get();
-        if (!group) return callReplaced(c, exe::fn::hotScene::collect, {addressOf(&entry)}, addressOf(&renderer));   // makes the group
+        if (!group) { callReplaced(c, exe::fn::hotScene::collect, {addressOf(&entry)}, addressOf(&renderer)); return; }   // makes the group
     }
     if (parameters.fades) {
         entry.opacity *= fadeOf(entry, *renderer.walk->camera.get(), parameters.fadeZone);
@@ -88,11 +107,11 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
     const bool solid = entry.opacity >= 1.0f;
     if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, kBatchLeastEntries);
     ++(solid ? group->solid : group->faded);
-    append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
+    return append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
 }
-DrawEntry& newEntry(Cpu& c) {
+DrawEntry& newEntry() {
     EntryPool& pool = *owners::renderEntries<Ref<EntryPool>>().get();
-    const u32 number = callGame(c, global<u32>(exe::var::imports::interlockedIncrement), {addressOf(&pool.count)});
+    const u32 number = _InterlockedIncrement(reinterpret_cast<volatile long*>(&pool.count));
     return pool.entries[number - 1];
 }
 }  // namespace
@@ -103,16 +122,64 @@ float depthInView(Cpu& c, const Walk& walk, Node& node) {
     return depthOf(boundsOf(c, node).centre, camera.inverseWorld);
 }
 void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface) {
-    DrawEntry& entry = newEntry(c);
+    DrawEntry& entry = newEntry();
     entry.size = look.size;
     entry.surface.address = addressOf(&surface);
     entry.mesh.address = addressOf(&mesh);
     entry.node.address = addressOf(look.node);
     entry.camera = walk.camera;
-    entry.depth = depthInView(c, walk, *look.node) + surface.depthShift;   // 0xB51A20 works it out for every entry, after the entry is taken
+    entry.depth = depthInView(c, walk, *look.node) + surface.depthShift;
     entry.opacity = look.opacity;
     entry.sides = look.sides;
     collect(c, *walk.renderer.get(), entry);
+}
+// Use the mesh bound even when the parent passed all planes. Never refresh a game cache here.
+void auditSection(const Walk& walk, Mesh& mesh, const Look& look, Surface& surface, bool first) {
+    using namespace frameaudit;
+    const auto& eye=*walk.camera.get();
+    const auto view=camera(&eye,eye.kind);
+    const auto copies=surface.copies;
+    const Count tris=Count(surface.triangles)*(copies>1 && copies<=0x7fffffff ? copies : 1);
+    const auto* material=surface.instances || copies>1 ? nullptr : surface.material.get();
+    scene().submit(view,reinterpret_cast<std::uintptr_t>(&mesh),reinterpret_cast<std::uintptr_t>(material),
+                   reinterpret_cast<std::uintptr_t>(&surface),tris,first);
+    if (!mesh.hasBounds || !look.node || !(look.node->flags & kWorldReady) ||
+        !(eye.state & kViewProjectionReady) || !(mesh.bounds.radius>0)) return;
+    if (target.eye!=&eye) return;
+    const auto width=target.width, height=target.height;
+    if (!width || !height || width>32768 || height>32768) return;
+    const auto& b=mesh.bounds;
+    float clip[8][4];
+    for (int i=0;i<8;++i) {
+        Vec3 point{b.centre.x+(i&1 ? b.radius : -b.radius),b.centre.y+(i&2 ? b.radius : -b.radius),
+                   b.centre.z+(i&4 ? b.radius : -b.radius)};
+        Sphere world{};
+        _mm_storeu_ps(&world.centre.x,transformPoint(point,look.node->world));
+        _mm_storeu_ps(clip[i],transformPoint(world.centre,eye.viewProjection));
+    }
+    Row bounds;
+    auto fog=optics::camera(&eye).fog;
+    bounds.box(clip,float(width),float(height),fog && eye.kind!=kShadow ? optics::fog(fog).end : 0,tris);
+    auto& row=scene().rows[view];
+    for (int i=Tested;i<=FogTris;++i) row.n[SceneTested+i-Tested]+=bounds.n[i];
+}
+namespace {
+const game::MeshLevel* stableLevel(const Walk& walk, const Look& look, const Mesh& mesh,
+                                   std::span<const game::MeshLevel> levels, const game::MeshLevel* found) {
+    if (!look.node || levels.size() < 2) return found;
+    struct Choice { const Mesh* mesh; size_t index; };
+    static thread_local std::unordered_map<const Camera*, std::unordered_map<const Node*, Choice>> views;
+    if (views.size() > 64) views.clear();
+    auto& history = views[walk.sizeCamera.get()];
+    if (history.size() > 65536) history.clear();
+    auto& last = history[look.node];
+    if (last.mesh == &mesh && last.index < levels.size()) {
+        const auto& prior = levels[last.index];
+        if (visibility::retain(look.size, prior.from, prior.to)) return &prior;
+    }
+    last = {&mesh, size_t(found - levels.data())};
+    return found;
+}
 }
 void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
     constexpr u32 kSectionCountMask = 0x3FFFFFFF;                  // the exe walks a pointer to surfaces + 4 * count, which wraps at 4 GB
@@ -125,9 +192,16 @@ void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
     }
     if (look.sides == kOutside) return;
     if (!mesh.hasBounds && tooSmall && look.node && tooSmall(c, *walk.camera.get(), boundsOf(c, *look.node))) return;
+    bool firstSurface = true;
     const auto drawChain = [&](Surface* surface) {                        // a surface with triangles, then everything chained after it
         if (!surface->triangles) return;
-        for (; surface; surface = surface->next.get()) drawSurface(c, walk, mesh, look, *surface);
+        for (; surface; surface = surface->next.get()) {
+            if (frameaudit::enabled) {
+                auditSection(walk,mesh,look,*surface,firstSurface);
+                firstSurface = false;
+            }
+            drawSurface(c, walk, mesh, look, *surface);
+        }
     };
     const auto fits = [&look](const game::MeshLevel& l) { return look.size >= l.from && look.size <= l.to; };
     const game::MeshLevel* level = nullptr;
@@ -140,7 +214,7 @@ void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
     } else if (const auto levels = game::levelsOf(&mesh); !levels.empty()) {
         const auto found = std::ranges::find_if(levels, fits);
         if (found == levels.end()) return;
-        level = &*found;
+        level = stableLevel(walk, look, mesh, levels, &*found);
     }
     if (level) {
         if (level->firstSection > level->lastSection) return;
@@ -202,6 +276,15 @@ void drawParticles(Cpu& c, const Walk& walk, ParticleNode& node, float size, flo
     if (option(c, owners::debugOptionsPlace(), exe::fn::hotScene::makeDebugOptions, 4))
         return callReplaced(c, exe::fn::hotScene::drawParticles, {addressOf(&walk), bitsOf(size), bitsOf(opacity), sides}, addressOf(&node));
     Mesh& mesh = *node.mesh.get();
+    if ((camera.state & kPlanesReady) && camera.planes.count <= 16) {
+        const auto it = sprites::buffers.find(&node);
+        if (it != sprites::buffers.end() && it->second.mesh == &mesh) {
+            for (int i = 0; i < camera.planes.count; ++i) {
+                const auto& p = camera.planes.planes[i];
+                if (it->second.outside(p.normal.x, p.normal.y, p.normal.z, p.distance)) return;
+            }
+        }
+    }
     if (x32::m32(mesh.surfaces[0].address + 0x10)) drawMesh(c, walk, mesh, {&node, 1.0f, kParticleOpacity, 0});
 }
 void drawDetailNode(Cpu& c, const Walk& walk, DetailNode& node, float size, float opacity, u32 sides) {
@@ -210,6 +293,7 @@ void drawDetailNode(Cpu& c, const Walk& walk, DetailNode& node, float size, floa
 }
 }  // namespace
 void drawNode(Cpu& c, const Walk& walk, Node& node, float size, float opacity, u32 sides) {
+    if (frameaudit::enabled) ++frameaudit::scene().rows[frameaudit::camera(walk.camera.get(),walk.camera->kind)].n[frameaudit::Nodes];
     const u32 function = x32::m32(node.table + 4 * kDrawSlot);
     switch (function) {
     case exe::fn::scene::drawChildren: return drawPlain(c, walk, node, size, opacity, sides);
@@ -226,6 +310,9 @@ namespace {
 void walkScene(Cpu& c) {
     const Scene& scene = *self<Scene>(c);
     const Walk& walk = *pointer<Walk>(c, 0);
+    frameaudit::Timer timer(frameaudit::Walk);
+    frameaudit::ViewScope scope;
+    if (frameaudit::enabled) frameaudit::current=frameaudit::camera(walk.camera.get(),walk.camera->kind);
     const bool done = ownWalk && ownWalk(c, scene, walk);
     for (Node* node = done ? nullptr : scene.first.get(); node; node = node->next.get())
         if (walk.camera->shows & node->views) drawNode(c, walk, *node, scene.size, 1.0f, 0);

@@ -3,7 +3,7 @@
 #include "xnetwork774dc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork774dc0e {
+namespace game::xlayout774dc0e {
 namespace {
 // 774DC0
 SessionMessage* SessionMessage_VOICEDATA_ConstructFromPacket(SessionMessage* self, Object_2* object) {
@@ -59,16 +59,6 @@ Object_10* function_774F40(Length_error_std* self, u32, Object_10* object, Lengt
     object3->field_4.address = object2->field_4.address;
     object2->field_4.address = addressOf(child_4);
     return object2;
-}
-
-// 7750E0
-Object_11* function_7750E0(Object_11* self, Object_12* object) {
-    auto* result = exe::function_76E990();
-    self->field_4.address = addressOf(result);
-    self->field_8 = 0;
-    auto* child_4 = object->field_4.get();
-    exe::function_7745A0(self, self, *result, object, *child_4, object, child_4, object);
-    return self;
 }
 
 // 775160
@@ -263,39 +253,6 @@ void PeerManager_PumpMessageQueues(PeerManager* self) {
     }
 }
 
-// 776540
-void function_776540(Object_28* self) {
-    auto* child_4 = self->field_4.get();
-    auto* child_0 = child_4->field_0.get();
-    child_4->field_0.address = addressOf(child_4);
-    auto* child_42 = self->field_4.get();
-    child_42->field_4.address = addressOf(child_42);
-    self->field_8 = 0;
-    if (child_0 != self->field_4.get()) {
-        for (;;) {
-            auto* child_02 = child_0->field_0.get();
-            auto* object = &child_0->field_8;
-            exe::function_774050(object);
-            exe::free(object->field_4);
-            object->field_4 = 0;
-            exe::free(child_0);
-            if (child_02 == self->field_4.get()) break;
-            child_0 = child_02;
-        }
-    }
-}
-
-// 7767F0
-Object_31* function_7767F0(s32 arg1, s32 arg2, Object_12* object) {
-    auto* allocate2 = as<Object_31>(allocate(20u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* object2 = &allocate2->field_8;
-    if (object2) exe::function_7750E0(object2, object);
-    return allocate2;
-}
-
 // 777820
 void Session_ReceiveHint(Session* self, s32 arg1) {
     if (self->role != 1) exe::AwardTracker_TriggerHint(exe::AwardTracker_GetSingleton(self), arg1 + 24, 1);
@@ -345,16 +302,14 @@ void Multiplayer_Tick(Multiplayer* self, float x1) {
     exe::Session_FlushOutboundStep(self, x1, 0);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::sound::BSP_SessionMessage_VOICEDATA_ConstructFromPacket), "auto_network", "SessionMessage_VOICEDATA_ConstructFromPacket", GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket)},
     {EXE_ROW(fn::sound::BSP_Session_SendLocalVoice), "auto_network", "Session_SendLocalVoice", GAME_MEMBER(Session_SendLocalVoice)},
     {EXE_ROW(fn::network::fn_774F40), "auto_network", "function_774F40", GAME_MEMBER(function_774F40)},
-    {EXE_ROW(fn::network::fn_7750E0), "auto_network", "function_7750E0", GAME_MEMBER(function_7750E0)},
     {EXE_ROW(fn::network::SessionHostInfo_BuildBlob), "auto_network", "SessionHostInfo_BuildBlob", GAME_MEMBER(SessionHostInfo_BuildBlob)},
     {EXE_ROW(fn::network::fn_776050), "auto_network", "function_776050", GAME_MEMBER(function_776050)},
     {EXE_ROW(fn::network::BSP_PeerManager_PumpMessageQueues), "auto_network", "PeerManager_PumpMessageQueues", GAME_MEMBER(PeerManager_PumpMessageQueues)},
-    {EXE_ROW(fn::network::fn_776540), "auto_network", "function_776540", GAME_MEMBER(function_776540)},
-    {EXE_ROW(fn::network::fn_7767F0), "auto_network", "function_7767F0", GAME_STDCALL(function_7767F0)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveHint), "auto_network", "Session_ReceiveHint", GAME_MEMBER(Session_ReceiveHint)},
     {EXE_ROW(fn::network::BSP_Session_PumpStep), "auto_network", "Session_PumpStep", GAME_MEMBER(Session_PumpStep)},
     {EXE_ROW(fn::network::Multiplayer_Tick), "auto_network", "Multiplayer_Tick", GAME_MEMBER(Multiplayer_Tick)},
@@ -363,7 +318,6 @@ extern "C" const x32::Fn k3a_00774E30 = GAME_MEMBER(Session_SendLocalVoice); ext
 extern "C" const x32::Fn k3a_00778450 = GAME_MEMBER(Session_PumpStep); extern "C" void k3_00778450(x32::Cpu& c) { k3a_00778450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774DC0 = GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket); extern "C" void k3_00774DC0(x32::Cpu& c) { k3a_00774DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774F40 = GAME_MEMBER(function_774F40); extern "C" void k3_00774F40(x32::Cpu& c) { k3a_00774F40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007750E0 = GAME_MEMBER(function_7750E0); extern "C" void k3_007750E0(x32::Cpu& c) { k3a_007750E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00776050 = GAME_MEMBER(function_776050); extern "C" void k3_00776050(x32::Cpu& c) { k3a_00776050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00776230 = GAME_MEMBER(PeerManager_PumpMessageQueues); extern "C" void k3_00776230(x32::Cpu& c) { k3a_00776230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00777820 = GAME_MEMBER(Session_ReceiveHint); extern "C" void k3_00777820(x32::Cpu& c) { k3a_00777820(c); }   // K3 direct target

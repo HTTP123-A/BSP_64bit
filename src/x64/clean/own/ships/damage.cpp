@@ -1,6 +1,8 @@
 // damage.cpp - what a hit costs, and the health of everything that has health.
 #include "../shared/owners.h"
+#include "own/ships/role_state.h"   // the last hit lives in the owner of the role owner layer
 #include "ship_calls.h"
+#include "repair_orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
@@ -51,7 +53,7 @@ HealthMessage* constructHealthMessage(HealthMessage* message, s32 value) { retur
 void setHealth(Living* unit, float value) {
     if (unit->health == value) return;
     unit->health = value < 0.0f ? 0.0f : std::min(value, unit->fullHealth);
-    if (unit->health > unit->fullHealth - 1.0f) unit->lastAttacker = -1;
+    if (unit->health > unit->fullHealth - 1.0f) units::roleOf(unit).lastHit.credit = -1;   // whole again: no attacker since
     if (isGuest()) return;
     healthChanged(unit);
     if (!isHost()) return;
@@ -113,13 +115,15 @@ Vec3* clampToHull(Ship* ship, Vec3* out, const Vec3* point) {
 Vec3* pickAim(const Ship* ship, Vec3* out, const Vec3* spread, const Vec3* middle, float chance, float rudder, float magazine, float engine) {
     const Repair& r = ship->repair;
     if (chance > 0.0f && chance > randomBetween(0.0f, 1.0f)) {
-        const auto weight = [&](float value, const HullSpot& spot, HullPart part) { return value > 0.0f && spot.isKnown && !thiscall<bool, ::game::exe::fn::ship::pickAim>(&r, part) ? value : 0.0f; };
-        const float untilRudder = weight(rudder, r.rudder, kRudder);
-        const float untilMagazine = untilRudder + weight(magazine, r.magazine, kMagazine);
-        const float all = untilMagazine + weight(engine, r.engine, kEngine);
+        const auto& crew = vehicleRepair(ship);
+        const auto weight = [&](float value, const RepairOrders::Spot& spot, HullPart part) { return value > 0.0f && spot.known && !thiscall<bool, ::game::exe::fn::ship::pickAim>(&r, part) ? value : 0.0f; };
+        const float untilRudder = weight(rudder, crew.rudder, kRudder);
+        const float untilMagazine = untilRudder + weight(magazine, crew.magazine, kMagazine);
+        const float all = untilMagazine + weight(engine, crew.engine, kEngine);
         if (all > 0.0001f) {
             const float choice = randomBetween(0.0f, all - 0.0001f);
-            *out = (untilRudder > choice ? r.rudder : untilMagazine > choice ? r.magazine : r.engine).place;
+            const auto& spot = (untilRudder > choice ? crew.rudder : untilMagazine > choice ? crew.magazine : crew.engine);
+            *out = {spot.x, spot.y, spot.z};
             return out;
         }
     }

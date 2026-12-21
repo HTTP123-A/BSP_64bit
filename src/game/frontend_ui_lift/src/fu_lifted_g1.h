@@ -8138,10 +8138,6 @@ template <int PC, class E> CallRet l_67cfb0(E& e, u32 ecx, u32 edx, u32 esp) {
     eax = esp + 0x20u;
     { u32 V = eax; esp -= 4; e.sw32(esp, V); }
     { const u32 A[] = {e.sr32(esp + 0)}; e.retslot(esp - 4, 0x67d059u); CallRet r = e.call(edx, ecx, A, 1, RET_EAX, edx); e.popchk(0x67d059u, 1); eax = r.eax; edx = r.edx; esp += 4; }   // 
-    ecx = esi;
-    { e.retslot(esp - 4, 0x67d060u); CallRet r = e.call(0x67cf50u, ecx, nullptr, 0, RET_EAX, edx); e.popchk(0x67d060u, 0); eax = r.eax; edx = r.edx; }   // BSP_PressStartScreen_RunInviteFastPath
-    { u8 A = (u8)eax, B = (u8)((u8)eax); u8 R = (u8)(A & B); zf = R == 0; (void)R; }
-    if (!zf) goto L_67d588;
     edi = e.r32(0xf8abe8u);
     ecx = edi;
     { e.retslot(esp - 4, 0x67d075u); CallRet r = e.call(0xa3e500u, ecx, nullptr, 0, RET_EAX, edx); e.popchk(0x67d075u, 0); edx = r.edx; eax = r.eax; }   // TRIV_body_00a3e500

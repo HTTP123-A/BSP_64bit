@@ -1,5 +1,6 @@
 // xscene418140e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/ranges.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene418140e_calls.h"
 #include "../auto/plain_support.h"
@@ -60,11 +61,11 @@ void function_4200D0() {
 
 // 423960
 void TerrainGridLayer_SetDimension(TerrainGridLayer* self, s32 arg1) {
-    self->halfExtent = 1.2e+04f;
+    self->halfExtent = game::ai::ranges::halfMapMetres;
     self->dimension = arg1;
     self->fileScalar = 2.0f;
     auto* object = &self->grid;
-    self->cellSize = 2.4e+04f / float(arg1);
+    self->cellSize = game::ai::ranges::mapMetres / float(arg1);
     exe::STL_ByteVector_ResizeFill(object, arg1 * arg1, 0);
     const s32 value_8 = object->field_8;
     ::game::checked::checkIteratorRange(object->field_4, value_8);
@@ -186,7 +187,7 @@ TerrainGridLayer* TerrainGridLayer_Construct(TerrainGridLayer* self, float angle
     self->grid.field_4 = 0;
     self->grid.field_8 = 0;
     self->gridEnd = 0;
-    exe::TerrainGridLayer_SetDimension(self, 10);
+    exe::TerrainGridLayer_SetDimension(self, game::ai::ranges::emptyLayerSide);
     self->slopeLimit = exe::Math_TangentX87Float(angle);
     return self;
 }

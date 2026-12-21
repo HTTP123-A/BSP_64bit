@@ -1,7 +1,11 @@
 // scene_render.cpp - a picture of the world, step by step: depths and normals first, the world, water and glass, the cockpit, light effects,
 // film and distortion on the way to the screen. And the queue of the smaller pictures (shadows, reflections) that are drawn before it.
 // Each list of entries is sorted once for a picture: nothing the order depends on changes between the steps. The game sorts again in every step.
+#include "../../../d3d9/frame_audit.h"
+#include "../../../d3d9/screen_pass.h"
+#include "own/camera_input/lens.h"
 #include "../shared/owners.h"
+#include <vector>
 #include "order_check.h"
 
 namespace game::render {
@@ -53,6 +57,13 @@ public:
 void drawCommand(Command* self) {
     if (!owners::renderer<Ref<Device>>().get()->canDraw()) return;
     CameraFields* camera = self->camera();
+    frameaudit::Timer timer(frameaudit::Build);
+    frameaudit::Pass pass;
+    if (frameaudit::enabled) {
+        auto v=frameaudit::camera(camera,camera->mode);
+        auto fog=optics::camera(camera).fog;
+        frameaudit::mark(v, fog && camera->mode!=2 ? optics::fog(fog).end : 0);
+    }
     bindTargets(self->view->targets.get());
     startCamera(camera);
     useCamera(camera, self->scene.get());
@@ -126,7 +137,7 @@ void prepareNumbers(SceneRenderer* self, CameraFields* camera) {          // wha
     for (int y = 0; y < 3; ++y) for (int x = 0; x < 3; ++x) self->nine[3 * y + x] = {static_cast<float>(x - 1) * self->point.x, static_cast<float>(y - 1) * self->point.y, 0, 0};
     call(::game::exe::fn::render::farCorners, 0, {camera, self->farCorners});
     if (self->hasFocus) {
-        constexpr float kFarthest = 20000;
+        constexpr float kFarthest = optics::displayFar;
         self->halfBlurPoint = halfPoint(self->blurred->result.get());
         float* numbers = &at<float>(self, kFocusNumbers);
         numbers[0] = self->focusNear / kFarthest;
@@ -282,25 +293,34 @@ void showOnScreen(SceneRenderer* self, CameraFields* camera) {            // ben
     use(last, 0, self->screen->texture.get());
     use(last, 1, isBent ? self->bending->result->texture.get() : at<Ref<Texture>>(self, kNothing).get());
     use(last, 2, (&at<Ref<Texture>>(self, kRemaps))[end].get());
+    if (screenpass::mark) screenpass::mark(true);
     draw(last);
+    if (screenpass::mark) screenpass::mark(false);
     if (isFilm) call(::game::exe::fn::render::oldFilm, self->oldFilm, {self->screenTargets, &at<u32>(self, kFilm), self->blackBars > 0 || self->film == kWideFilm ? 1 : 0, shape.y, self->blackBars});
 }
 void drawPicture(SceneRenderer* self, Command* command) {
     constexpr u32 kOpaque = 0xFF000000;
-    constexpr float kNearest = 0.5f;
-    constexpr u32 kNearOf = 0x1D4;
     if (!canDrawNow()) return;
     CameraFields* camera = command->camera();
-    const float nearest = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(camera) + kNearOf);
+    const float nearest = optics::camera(camera).nearest;
     const u32 clearColour = camera->clearColour | kOpaque;
-    call(::game::exe::fn::camera::setValue1D4, camera, {kNearest});
+    call(::game::exe::fn::camera::setValue1D4, camera, {optics::sceneNear});
     prepareNumbers(self, camera);
+    frameaudit::Timer timer(frameaudit::Build);
+    frameaudit::Pass pass;
+    if (frameaudit::enabled) frameaudit::mark(frameaudit::Depth,0);
     drawDepths(self, command);
+    if (frameaudit::enabled) frameaudit::mark(frameaudit::Other,0);
     call(::game::exe::fn::camera::setValue1D4, camera, {nearest});
     work({self->cloudShadow.address});
     useCamera(camera, camera->scene.get());
     camera->clearColour = clearColour;
+    if (frameaudit::enabled) {
+        auto fog=optics::camera(camera).fog;
+        frameaudit::mark(frameaudit::Main,fog ? optics::fog(fog).end : 0);
+    }
     drawWorld(self, command);
+    if (frameaudit::enabled) frameaudit::mark(frameaudit::Other,0);
     at<u8>(self, kIsDone) = 0;
     const Step step("POST");
     if (self->hasMotionBlur) blurMotion(self, command);

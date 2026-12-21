@@ -88,21 +88,8 @@ s32 XLiveSystem_WriteSessionStats(XLiveSystem* self) {
         exe::function_4C1F70(&local.field_7C);
         local.field_60.field_0 = kTable_SessionMessageRoot;
     }
-    auto* child_42 = self->field_2200.field_4.get();
-    const s32 value_0 = child_42->field_0;
-    std::memcpy(&local.field_28, pointer<void>(value_0 + 8), 56u);
-    const s32 value_48 = local.field_48;
-    const s32 value_50 = local.field_50;
-    const s32 value_40 = local.field_40;
-    const s32 value_3C = local.field_3C;
-    const s32 value_1C = local.field_1C;
-    const s32 value_34 = local.field_34;
-    const s32 value_30 = local.field_30;
-    const s32 value_10 = local.field_10;
-    auto* onlineStats2 = g_E188A8.get();
-    const s32 writeSessionStats = exe::OnlineStats_WriteSessionStats(onlineStats2, value_10, value_30, value_34, value_1C, value_3C, value_40, value_50, value_48, local.field_44, 0, local.field_54, local.field_58);
     const u32 value_44 = local.field_4;
-    if (value_44 == 0u) return writeSessionStats;
+    if (value_44 == 0u) return 0;
     exe::function_993990(value_44, local.field_8, &local, local.xLiveSystem_20);
     const s32 free = exe::free(local.field_4);
     return free;
@@ -229,7 +216,10 @@ XLiveSystem* XLiveSystem_Construct(XLiveSystem* self) {
 // A48330
 // to polish: 2 places without a name
 void XLiveSystem_JoinSessionRecord(XLiveSystem* self, SessionRecord* sessionRecord) {
-    if (!g_E198B4->multiSessionBrowserScreen_4C) return;
+    if (!g_E198B4 || !g_E198B4->multiSessionBrowserScreen_4C) {
+        self->field_4C = 0;
+        return;
+    }
     auto* result = callVirtual<Object_32*>(g_F8A2FC.get(), 32);
     if (result->field_8 == 0) exe::XLiveSystem_AddLocalPlayerRecord(self);
     callVirtual(g_F8A2FC.get(), 104 /* SetNetworkMode */, {0});
@@ -465,10 +455,6 @@ Object_20* XLiveSystem_Update(XLiveSystem* self, s32 arg1) {
             else if (self->field_1B74 != 4) break;
             self->field_EE = 0;
             exe::XLiveSystem_RefreshSessionRecords(self);
-            auto* multiMenu = g_E198B4.get();
-            if (multiMenu && multiMenu->multiSessionBrowserScreen_4C) {
-                exe::MultiSessionBrowserScreen_BuildRows(multiMenu->multiSessionBrowserScreen_4C, 6);
-            }
         }
     } while (false);
     Object_38 local{};
@@ -577,60 +563,14 @@ Object_20* XLiveSystem_Update(XLiveSystem* self, s32 arg1) {
             self->field_ED = 0;
         }
     } while (false);
-    if (self->field_4C != 0) {
-        auto* child_207C = g_E188A8->field_207C.get();
-        if (child_207C->field_9C == 6 && exe::cNetworkClient_PollCreateResult(&child_207C->field_C8) == 535) {
-            exe::function_76A7A0(&g_E188A8->field_1EF0, g_E198B4->multiSessionBrowserScreen_4C->sessionPanel);
-            auto* result3 = exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 26);
-            self->field_4C = 0;
-            return result3;
-        }
-    }
+    // A stale browser join has no screen to receive it.
+    self->field_4C = 0;
     if (!callVirtual<bool>(self, 16 /* HasPlayers */)) callVirtual(self, 17 /* Copy */);
     auto* xLiveSession = &self->field_2098;
     exe::XLiveSession_PollOverlapped(xLiveSession);
     const s32 value_158 = xLiveSession->field_158;
     if ((value_158 == 4 || value_158 == 2) && self->field_220D == 0) self->field_220D = 1;
-    Object_20* result4{};
-    do {
-        result4 = callVirtual<Object_20*>(g_F8A2FC.get(), 102 /* IsLiveMode */);
-        if (u8(addressOf(result4)) != 0) {
-            auto* xenonSystemManager = g_F8ABE8.get();
-            result4 = xenonSystemManager->field_12C.get();
-            Object_22* child_02{};
-            Object_22* child_03{};
-            if (result4 == pointer<Object_20>(0x4)) {
-                auto* onlineStats = g_E188A8.get();
-                auto* child_EC = onlineStats->field_650.field_EC.get();
-                auto* child_358 = xenonSystemManager->field_358.get();
-                local.field_0.address = addressOf(child_EC);
-                local2.field_0.address = addressOf(child_358);
-                auto* object4 = child_358 < child_EC ? &local : &local2;
-                auto* child_F0 = onlineStats->field_650.field_F0.get();
-                auto* child_35C = xenonSystemManager->field_35C.get();
-                child_02 = object4->field_0.get();
-                local2.field_0.address = addressOf(child_F0);
-                local.field_0.address = addressOf(child_35C);
-                auto* object5 = child_35C < child_F0 ? &local2 : &local;
-                child_03 = object5->field_0.get();
-                result4 = &onlineStats->field_650;
-                result4->field_EC.address = addressOf(child_02);
-                result4->field_F0.address = addressOf(child_03);
-                xenonSystemManager->field_12C.address = addressOf(pointer<Object_20>(0x1));
-                if (xenonSystemManager->field_358.get() == child_02 && xenonSystemManager->field_35C.get() == child_03) break;
-            }
-            else {
-                if (result4 != pointer<Object_20>(0xA)) break;
-                auto* object6 = &g_E188A8->field_650;
-                object6->field_EC.address = 0;
-                object6->field_F0.address = 0;
-                child_02 = nullptr;
-                child_03 = nullptr;
-            }
-            result4 = exe::XLiveSystem_RequestUploadStorage(xenonSystemManager, child_02, child_03);
-        }
-    } while (false);
-    if (self->field_1C24.field_104 == 0) return result4;
+    if (self->field_1C24.field_104 == 0) return nullptr;
     auto* updateFriendsAndVoice = exe::XLiveSystem_UpdateFriendsAndVoice(self, arg1);
     return updateFriendsAndVoice;
 }

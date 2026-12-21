@@ -1,0 +1,31 @@
+type	CrewTarget
+shell	CrewBase	0x58
+native	OrderTarget
+field	0x0	38	-	-	ignore(the step node, the observer part, the skill table and the level stay in the shell)
+field	0x38	1	oldOrdered.isEntity	isEntity	copy
+field	0x39	1	oldOrdered.isPlace	isPlace	copy
+field	0x3A	2	oldOrdered.id	id	copy
+field	0x3C	4	oldOrdered.entity	entity	copy
+field	0x40	C	oldOrdered.place	place	copy
+field	0x4C	4	oldOrdered.unknown14	unknown14	copy
+field	0x50	8	-	-	ignore(the unit and the idle time stay in the shell)
+row	72BBD0	constructBase	make
+row	7293D0	destructBase	end
+row	99A720	destructPilot	end
+row	72BCE0	onTargetDestroyed	use	through(observer)
+row	72BD10	hasFireTarget	use
+row	72BD30	fireTargetEntity	use
+row	72BD50	clearFireTarget	use
+row	72BDD0	setFireTargetPoint	use
+row	6DF170	setFireTarget	use
+row	6DF520	muzzleAimTick	use
+row	8FE660	readBaseProperties	use
+row	8FE6D0	writeBaseProperties	use
+row	8FBCE0	crewRest	use
+row	8FC080	depthChargeCrewStep	use
+row	8FFA20	spotCrewStep	use
+row	8FFF20	torpedoCrewStep	use
+row	902920	bulletCrewStep	use
+row	9030C0	shellCrewStep	use
+row	903420	measureTarget	use
+row	9035A0	setTorpedoTarget	use

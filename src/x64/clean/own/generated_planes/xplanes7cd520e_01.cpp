@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // xplanes7cd520e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -6,24 +7,6 @@
 
 namespace game::xplanes7cd520e {
 namespace {
-// 7CD520
-PlaneFxComponent* PlaneFxComponent_Construct(PlaneFxComponent* self) {
-    self->field_0 = kTable_PlaneFxComponent;
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    exe::Vector3_FillOne(&self->field_18);
-    exe::PlaneSubRecord_InitDefaults(&self->field_24);
-    exe::EffectVector_Construct(&self->field_48);
-    exe::EffectVector_Construct(&self->field_74);
-    exe::EffectVector_Construct(&self->field_A0);
-    exe::EffectVector_Construct(&self->field_CC);
-    self->field_F8 = 0;
-    self->field_FC = 0;
-    self->field_100 = 0;
-    return self;
-}
-
 // 7CD5E0
 void Plane_ScanModelPartRecords(Plane* self) {
     auto* child_360 = self->field_360.get();
@@ -389,6 +372,7 @@ PlaneUnitInstance* PlaneUnitInstance_Construct(PlaneUnitInstance* self, s32 arg1
     self->field_E34 = self->field_E74;
     self->field_E38 = self->field_E78;
     self->field_E3C = self->field_E7C;
+    game::planes::beginAirframe(self);
     return self;
 }
 
@@ -513,218 +497,6 @@ void Plane_HideOtherMeshHolders(Plane* self) {
     if (object4) exe::free(object4);
 }
 
-// 7D1360
-// to polish: block left with break, long
-void Plane_ApplyControlStateMessage(Plane* self, PlaneStateRecord* planeStateRecord) {
-    auto* object_49 = g_E188A8.get();
-    const bool yes = object_49 && object_49->field_1FE4 == 1;
-    const s32 value_900 = self->field_900;
-    s32 value{};
-    u32 value2{};
-    if (value_900 != 7 && value_900 != 6 && value_900 != 4 && value_900 != 5) {
-        value = 0;
-        value2 = 0u;
-    }
-    else {
-        value = 1;
-        value2 = 0x1000000u;
-    }
-    struct { Object_46 part; u8 rest[8]; } local_{};
-    Object_46& local = local_.part;
-    bool leave{};
-    u32 value3{};
-    do {
-        leave = false;
-        if (!yes) {
-            if (u8(value) != 0 && exe::UnitInstance_IsLocalPlayerRole(self, 1) && self->field_6E8 == 0) {
-                value3 = (value2 & 0xFF00FFFFu) | 0x10000u;
-                if (self->field_9E1 == 0) {
-                    self->field_9E1 = 1;
-                    value3 &= 0xFF00FFFFu;
-                    break;
-                }
-                if (yes) {
-                    leave = true;
-                    break;
-                }
-                local.field_0 = floatOf(self->networkId);
-                exe::function_7CF380(game::exe::var::data::data_F87284, &local);
-                leave = true;
-                break;
-            }
-        }
-        else if (u8(value) == 0 || planeStateRecord->field_8C != value_900) return;
-        value3 = value2 & 0xFF00FFFFu;
-        self->field_9E1 = 0;
-    } while (false);
-    while (!leave) {
-        if (self->field_9E1 == 0 && planeStateRecord->field_9D != 0) return;
-        if (yes) break;
-        local.field_0 = floatOf(self->networkId);
-        exe::function_7CF380(game::exe::var::data::data_F87284, &local);
-        leave = true;
-    }
-    local.field_14 = floatOf(planeStateRecord->field_C - g_F876B0);
-    s32 serialize = exe::PlaneStateRecord_Serialize(planeStateRecord, self, exe::function_77C6B0(self, planeStateRecord->field_14));
-    if (!yes && planeStateRecord->field_9F != yes) serialize = exe::PlaneFlightController_SetGravityTerm94(&self->field_AB0, 1);
-    auto* parts = self->parts.get();
-    self->poseIsFresh = 0;
-    self->inverseIsFresh = 0;
-    while (parts) {
-        exe::SceneNode_InvalidateSubtreePose(parts);
-        parts = parts->sceneNode_44.get();
-    }
-    if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, serialize);
-    local.field_18 = self->worldPosition;
-    local.field_1C = self->field_100;
-    local.field_20 = self->field_104;
-    const s32 result = callVirtual<s32>(self, 13, {&local.field_3C});
-    if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, result);
-    exe::Matrix_ExtractNormalizedBasisAngles(&self->axisX, &local.field_30, &local.field_34, &local.field_38);
-    local.field_4 = self->field_4C0;
-    local.field_8 = self->field_4C4;
-    local.field_C = self->field_4C8;
-    local.field_24 = self->field_4CC;
-    local.field_28 = self->field_4D0;
-    local.field_2C = self->field_4D4;
-    float x_4DC = self->field_4DC;
-    self->field_4CC = g_F87574;
-    self->field_4D0 = g_F87578;
-    self->field_4D4 = g_F8757C;
-    self->field_4B4 = self->field_4CC;
-    auto* vector3f = &self->field_4A8;
-    self->field_4B8 = self->field_4D0;
-    local.field_0 = x_4DC;
-    self->field_4BC = self->field_4D4;
-    self->field_4C0 = g_F87574;
-    self->field_4C4 = g_F87578;
-    self->field_4C8 = g_F8757C;
-    vector3f->field_0 = self->field_4C0;
-    vector3f->field_4 = self->field_4C4;
-    vector3f->field_8 = self->field_4C8;
-    self->field_4DC = 0.0f;
-    struct { PlaneControlState part; u8 rest[60]; } planeControlState_{};
-    PlaneControlState& planeControlState = planeControlState_.part;
-    if (!yes) {
-        exe::Plane_SetFlightStateUnguarded(self, planeStateRecord, planeStateRecord->field_8C, planeStateRecord->field_9E);
-        const s32 value_9002 = self->field_900;
-        if (value_9002 != 7 && value_9002 != 6 && value_9002 != 4 && value_9002 != 5) {
-            self->field_9E1 = yes;
-            auto* matrix = &self->field_674;
-            exe::Matrix_Copy4x4X87(&self->field_4E0, exe::Matrix_Copy4x4X87(matrix, exe::PlaneControlState_InitIdentity(planeStateRecord, &planeControlState)));
-            self->field_9E4 = planeStateRecord->field_38;
-            self->field_9E8 = planeStateRecord->field_3C;
-            self->field_9EC = planeStateRecord->field_40;
-            self->field_9F0 = planeStateRecord->field_44;
-            self->field_9F4 = planeStateRecord->field_48;
-            self->field_9F8 = planeStateRecord->field_4C;
-            self->field_9FC = planeStateRecord->field_38;
-            self->field_A00 = planeStateRecord->field_3C;
-            self->field_A04 = planeStateRecord->field_40;
-            self->field_A08 = planeStateRecord->field_44;
-            self->field_A0C = planeStateRecord->field_48;
-            self->field_A10 = planeStateRecord->field_4C;
-            exe::Matrix_Copy4x4X87(&self->local, matrix);
-            return;
-        }
-        x_4DC = local.field_0;
-    }
-    self->field_C49 = 1;
-    if (u8(value3 >> 16) != 0) {
-        if (x_4DC > 0.0f) {
-            self->field_4C0 = local.field_4;
-            self->field_4C4 = local.field_8;
-            self->field_4C8 = local.field_C;
-            self->field_4CC = local.field_24;
-            self->field_4D0 = local.field_28;
-            self->field_4D4 = local.field_2C;
-            self->field_4DC = x_4DC;
-            callVirtual(self, 119, {0});
-        }
-        self->field_C49 = 0;
-        return;
-    }
-    self->field_9E0 = 1;
-    self->field_9E4 = planeStateRecord->field_38;
-    self->field_9E8 = planeStateRecord->field_3C;
-    self->field_9EC = planeStateRecord->field_40;
-    self->field_9F0 = planeStateRecord->field_44;
-    self->field_9F4 = planeStateRecord->field_48;
-    self->field_9F8 = planeStateRecord->field_4C;
-    self->field_9FC = planeStateRecord->field_38;
-    self->field_A00 = planeStateRecord->field_3C;
-    self->field_A04 = planeStateRecord->field_40;
-    self->field_A08 = planeStateRecord->field_44;
-    self->field_A0C = planeStateRecord->field_48;
-    self->field_A10 = planeStateRecord->field_4C;
-    auto* matrix2 = &self->field_674;
-    exe::Matrix_Copy4x4X87(&self->field_4E0, exe::Matrix_Copy4x4X87(matrix2, exe::PlaneControlState_InitIdentity(planeStateRecord, &planeControlState)));
-    if (value3 >> 24 == 0u) exe::Matrix_Copy4x4X87(&self->local, matrix2);
-    exe::PlaneControlState_Copy(&planeControlState, &planeStateRecord->field_50);
-    exe::PlaneFlightController_ApplyStateRecord(&self->field_AB0, &planeControlState);
-    exe::SceneNode_InvalidateSubtreePose(self);
-    exe::Plane_UpdatePoseDerivedState(self, 0);
-    const s32 value_14 = bitsOf(local.field_14);
-    auto* simObject = &self->field_310;
-    if (value_14 == 0) {
-        callVirtual(simObject, 1, {0});
-    }
-    else {
-        exe::SimObject_RunFixedSteps_Provisional(simObject, -value_14);
-    }
-    if (call<bool>(u32(self->wheels->field_38), &self->wheels)) {
-        const float x = self->flightTime - 2.0f;
-        local.field_14 = 1.0f;
-        local.field_10.field_0 = x;
-        local.field_0 = 0.0f;
-        local.field_10.field_0 = exe::Math_ClampFloatByRef(&local.field_10, &local, &local.field_14);
-        const float x_0 = local.field_10.field_0;
-        self->field_4DC = x_0;
-        if (x_0 > 0.0f) {
-            local.field_4 = local.field_18 - self->field_6A4;
-            local.field_8 = local.field_1C - self->field_6A8;
-            local.field_C = local.field_20 - self->field_6AC;
-            vector3f->field_0 = local.field_4;
-            vector3f->field_4 = local.field_8;
-            vector3f->field_8 = local.field_C;
-            if (exe::Vector3f_LengthSquared(vector3f) > 1e+04f || planeStateRecord->field_90 > 5) {
-                vector3f->field_0 = g_F87574;
-                vector3f->field_4 = g_F87578;
-                vector3f->field_8 = g_F8757C;
-            }
-            self->field_4C0 = vector3f->field_0;
-            self->field_4C4 = vector3f->field_4;
-            self->field_4C8 = vector3f->field_8;
-            exe::Matrix_ExtractNormalizedBasisAngles(exe::EntityPose_GetWorldMatrix(self), &local.field_4, &local.field_8, &local.field_C);
-            self->field_4B4 = exe::Math_SubtractWrappedAngle(local.field_30, local.field_4);
-            self->field_4B8 = exe::Math_SubtractWrappedAngle(local.field_34, local.field_8);
-            self->field_4BC = exe::Math_SubtractWrappedAngle(local.field_38, local.field_C);
-            self->field_4CC = self->field_4B4;
-            self->field_4D0 = self->field_4B8;
-            self->field_4D4 = self->field_4BC;
-        }
-    }
-    exe::Plane_UpdatePoseDerivedState(self, 0);
-    if (self->field_6E8 != 0) {
-        self->field_4C0 = g_F87574;
-        self->field_4C4 = g_F87578;
-        self->field_4C8 = g_F8757C;
-        vector3f->field_0 = self->field_4C0;
-        vector3f->field_4 = self->field_4C4;
-        vector3f->field_8 = self->field_4C8;
-        self->field_4CC = vector3f->field_0;
-        self->field_4D0 = vector3f->field_4;
-        self->field_4D4 = vector3f->field_8;
-        self->field_4B4 = self->field_4CC;
-        self->field_4B8 = self->field_4D0;
-        self->field_4BC = self->field_4D4;
-        self->field_4DC = 0.0f;
-        self->field_6E8 = 0;
-    }
-    self->field_9E0 = 0;
-    self->field_C49 = 0;
-}
-
 // 7D1C90
 PlaneUnitInstance* PlaneUnitInstance_Create(PlaneClassBase* self, s32 arg1) {
     auto* new_ = exe::operator_new(3732);
@@ -778,7 +550,6 @@ PlaneClassBase* plane_class_construct_base(PlaneClassBase* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_Construct), "auto_planes", "PlaneFxComponent_Construct", GAME_MEMBER(PlaneFxComponent_Construct)},
     {EXE_ROW(fn::models::BSP_Plane_ScanModelPartRecords), "auto_planes", "Plane_ScanModelPartRecords", GAME_MEMBER(Plane_ScanModelPartRecords)},
     {EXE_ROW(fn::planes::fn_7CDE40), "auto_planes", "function_7CDE40", GAME_MEMBER(function_7CDE40)},
     {EXE_ROW(fn::planes::function_7CF280), "auto_planes", "function_7CF280", GAME_MEMBER(function_7CF280)},
@@ -787,12 +558,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::plane::construct), "auto_planes", "PlaneUnitInstance_Construct", GAME_MEMBER(PlaneUnitInstance_Construct)},
     {EXE_ROW(fn::planes::Plane_GetField93C), "auto_planes", "Plane_GetField93C", GAME_MEMBER(Plane_GetField93C)},
     {EXE_ROW(fn::models::BSP_Plane_HideOtherMeshHolders), "auto_planes", "Plane_HideOtherMeshHolders", GAME_MEMBER(Plane_HideOtherMeshHolders)},
-    {EXE_ROW(fn::planes::Plane_ApplyControlStateMessage), "auto_planes", "Plane_ApplyControlStateMessage", GAME_MEMBER(Plane_ApplyControlStateMessage)},
     {EXE_ROW(fn::planes::PlaneUnitInstance_Create), "auto_planes", "PlaneUnitInstance_Create", GAME_MEMBER(PlaneUnitInstance_Create)},
     {EXE_ROW(fn::planeClass::construct), "auto_planes", "plane_class_construct_base", GAME_MEMBER(plane_class_construct_base)},
 };
 extern "C" const x32::Fn k3a_007CFD20 = GAME_MEMBER(PlaneUnitInstance_Construct); extern "C" void k3_007CFD20(x32::Cpu& c) { k3a_007CFD20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007CD520 = GAME_MEMBER(PlaneFxComponent_Construct); extern "C" void k3_007CD520(x32::Cpu& c) { k3a_007CD520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CDE40 = GAME_MEMBER(function_7CDE40); extern "C" void k3_007CDE40(x32::Cpu& c) { k3a_007CDE40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D0820 = GAME_MEMBER(Plane_HideOtherMeshHolders); extern "C" void k3_007D0820(x32::Cpu& c) { k3a_007D0820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D1E50 = GAME_MEMBER(plane_class_construct_base); extern "C" void k3_007D1E50(x32::Cpu& c) { k3a_007D1E50(c); }   // K3 direct target

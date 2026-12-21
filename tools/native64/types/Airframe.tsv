@@ -1,0 +1,153 @@
+type	Airframe
+shell	Plane	0xE94
+native	Airframe
+field	0	8FC	-	-	ignore(shared_plane)
+field	8FC	1	isSwept	status.isSwept	copy
+field	8FD	1	wasReEquipped	bay.refill	copy
+field	8FE	2	-	-	ignore(shared_plane)
+field	900	4	state	status.state	copy
+field	904	1	isLanding	status.isLanding	copy
+field	905	3	-	-	ignore(shared_plane)
+field	908	4	stateSeconds	status.stateSeconds	copy
+field	90C	4	unknown90C	status.waterFill	copy
+field	910	64	-	-	ignore(shared_plane)
+field	974	20	racks	bay.devices	copy
+field	994	4	rackCount	bay.count	copy
+field	998	2B	-	-	ignore(published_flags)
+field	9C3	1	wingman[0].isReady	bay.inside[0]	copy
+field	9C4	7	-	-	ignore(formation_and_published_flags)
+field	9CB	1	wingman[1].isReady	bay.inside[1]	copy
+field	9CC	10	-	-	ignore(shared_plane)
+field	9DC	4	noContactSeconds	status.noContactSeconds	copy
+field	9E0	3C	-	-	ignore(shared_plane)
+field	A1C	4	headTurn	status.headTurn	copy
+field	A20	8	-	-	ignore(shared_plane)
+field	A28	4	headTilt	status.headTilt	copy
+field	A2C	71	-	-	ignore(shared_plane)
+field	A9D	1	isCockpitShown	status.cockpitShown	copy
+field	A9E	2	-	-	ignore(shared_plane)
+field	AA0	4	launchDelay	status.launchDelay	copy
+field	AA4	160	-	-	ignore(shared_plane)
+field	C04	4	unknownC04	landing.probeSeconds	copy
+field	C08	4	gearMode	status.gearMode	copy
+field	C0C	8	-	-	ignore(shared_plane)
+field	C14	4	wreckSeconds	status.wreckSeconds	copy
+field	C18	4	landingTries	landing.landingTries	copy
+field	C1C	1	gearIsOut	landing.gearIsOut	copy
+field	C1D	3	-	-	ignore(gear_padding)
+field	C20	4	bombsTriggered	bay.queue.pending	copy
+field	C24	1	-	-	ignore(committed)
+field	C25	1	bombing	bay.queue.dropping	copy
+field	C26	2	-	-	ignore(release_padding)
+field	C28	4	bombDelay	bay.queue.delay	copy
+field	C2C	28	-	-	ignore(repair_and_failures)
+field	C54	4	loadout	bay.loadout	copy
+field	C58	4	roundsToDrop	bay.queue.orders	copy
+field	C5C	8	-	-	ignore(shared_plane)
+field	C64	4	pitch	attitude.pitch	copy
+field	C68	4	roll	attitude.roll	copy
+field	C6C	4	heading	attitude.heading	copy
+field	C70	4	headingRate	attitude.headingRate	copy
+field	C74	4	pitchRate	attitude.pitchRate	copy
+field	C78	4	rollRate	attitude.rollRate	copy
+field	C7C	4	climb	attitude.climb	copy
+field	C80	4	climbRate	attitude.climbRate	copy
+field	C84	4	climbBefore	attitude.climbBefore	copy
+field	C88	4	climbBeforeRate	attitude.climbBeforeRate	copy
+field	C8C	164	-	-	ignore(shared_plane)
+field	DF0	1	isSelected	bay.queue.selected	copy
+field	DF1	7	-	-	ignore(pilot_and_padding)
+field	DF8	4	aiBayDoorState	bay.queue.doorMode	copy
+field	DFC	1	rammed	status.rammed	copy
+field	DFD	3	-	-	ignore(shared_plane)
+field	E00	40	cockpitPose	status.cockpitPose	copy
+field	E40	40	cockpitInverse	status.cockpitInverse	copy
+field	E80	C	-	-	ignore(shared_plane)
+field	E8C	4	commandTime	status.commandTime	copy
+field	E90	4	commandKind	status.commandKind	copy
+row	7B8CE0	setGearMode	use
+row	7C1430	setState	use
+row	7C1570	requestState	use
+row	7C1680	stopBraking	use
+row	7C16F0	startBraking	use
+row	7C17D0	goOnLanding	use
+row	7C5AC0	findSite	use
+row	7C5F60	placeOnDeck	use
+row	7C6820	stepPicture	use
+row	7C6F50	leaveParent	use
+row	7C7110	beginFlying	use
+row	7C78A0	setStateFreely	use
+row	7C9770	enterGame	use
+row	7CA3F0	startOnGround	use
+row	7CB5F0	touchDown	use
+row	7CB9E0	enterUnderPlayer	use
+row	7CC2F0	flyStep	use
+row	7CC7A0	enterShown	use
+row	7CC820	enterStowed	use
+row	7CFD20	constructPlane	make
+row	7BB110	canRelease	use
+row	7BB150	select	use
+row	7BBBA0	askToRelease	use
+row	7BCB30	reEquip	use
+row	7C7600	mayDive	use
+row	7C7750	isLevelEnough	use
+row	7CC8E0	mayDrop	use
+row	7CDC70	publishStep	use
+row	7CE040	fixedStep	use	through(tick)
+row	7BCBE0	setRoundsToDrop	use
+row	7C9860	savePlaneArchive	use
+row	7D5D20	readPlaneProperties	use
+row	7CDF20	attachPlane	use
+row	7B9320	carriesBombs	use
+row	7B9480	carriesDroppedRockets	use
+row	7B9510	firstBomb	use
+row	7BCE20	leastTorpedoValue	use
+row	7BD120	rocketDropOf	use
+row	7BC8C0	totalBombRounds	use
+row	7C3F60	firstSlotOrdnance	use
+row	7C0910	sweep	use
+row	7C18B0	updateAngles	use
+row	7C6340	chooseFirstState	use
+row	7C7430	followToGround	use
+row	7B8450	endLandingMode	use
+row	7B83F0	setLaunchDelay	use
+row	7BB170	setCommandTime	use
+row	7BB310	turnCockpit	use
+row	7BBCF0	applyHit	use
+row	7BC610	enterCockpit	use
+row	7BC690	leaveCockpit	use
+row	7B8BD0	fliesOrStands	use
+row	7B8C20	isCockpitShown	use
+row	7B9140	has_bombs	use
+row	7B9230	firstOrdnance	use
+row	7B92E0	hasEmptyRack	use
+row	7BB920	useCommand	use
+row	7BBC50	standsAheadOnDeck	use
+row	7BC550	showOnDeck	use
+row	7BC5B0	isDown	use
+row	7BC7A0	bombClearsPlane	use
+row	7BCAA0	lost	use
+row	7C11E0	stateChanged	use
+row	7C2090	requestShown	use
+row	7C2130	requestStowed	use
+row	7C2680	Plane_SendCreateMessage	use
+row	7C3CB0	stepFlash	use
+row	7CA8A0	chooseDeath	use
+row	7D0B80	Plane_HandleStateMessageKinds	use
+row	7BAD00	ram	use	through(contact)	arg(1)
+row	7BD3E0	createPlaneMessage	use	arg(2)
+row	7C2880	sendFlightToPeer	use
+row	7C29F0	sendFlightToHost	use
+row	7BD240	buildFlightDelta	use
+row	7CB7F0	touchWater	use
+row	7B91C0	hasOrdnanceKind	use
+row	7BCFA0	leastSwimSpeed	use
+row	7B9410	hasReadyRocket	use
+row	7BB9A0	localInputEnabled	use
+row	7C0F40	bombLoadFactor	use
+row	7CBFA0	groundRollStep	use
+row	7CAF10	limitAndResetControls	use
+row	7CBA50	waterSurfaceStep	use
+row	7BBFA0	startNamedEffect	use
+row	7D1360	applyFlightMessage	use
+row	7C0D90	releaseNext	use

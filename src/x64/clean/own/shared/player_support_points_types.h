@@ -33,7 +33,7 @@ struct Unit {
     u8 unknown_5F[0x1];
     u8 dying;
     u8 unknown_61[0x2A3];
-    float cost;
+    u8 movedCost[4];   // +304: units::RoleState::cost
     u8 unknown_308[0x6CC];
     Ref<Unit> squadron;
 };

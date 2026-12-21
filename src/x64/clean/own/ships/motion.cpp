@@ -1,3 +1,5 @@
+#include "own/ships/role_state.h"   // the sell time lives in the owner of the role owner layer
+#include "lever_rates.h"
 // motion.cpp - one step of a ship: timers, helm, engine, sinking, and the water it stands in; a submarine looks at the ground around it besides.
 #include "site_types.h"
 
@@ -57,17 +59,6 @@ bool sink(Ship* ship, float seconds) {
 }
 
 // ---- engine and rudder
-void followEstimate(Ship* ship) {                                            // a ship of another machine: its levers are only known from its movement
-    Helm& helm = ship->helm;
-    const float throttle = ship->estimate.throttle.value, rudder = ship->estimate.rudder.value;
-    for (s32 i = helm.current;; i = i + 1 < Helm::kOrders ? i + 1 : 0) {
-        helm.orders[i].throttle = throttle;
-        helm.orders[i].rudder = rudder;
-        if (i == helm.newest) break;
-    }
-    helm.throttle = throttle;
-    helm.rudder = rudder;
-}
 bool sternIsInWater(Ship* ship) {
     const BuildingClass& kind = *ship->shipClass.get();
     const Matrix& m = ship->matrix();
@@ -78,7 +69,7 @@ struct FastBoat : Ship { using Base = Ship; union { MORE(0x1188, float, boostSec
 struct FastBoatClass { union { FIELD(0x808, float, boostSeconds); FIELD(0x80C, float, boostSpeed); FIELD(0x810, float, refillSeconds); }; };
 void boost(FastBoat* ship, float& speed, float seconds) {                    // full speed and more, for a while; then it has to fill up again
     const auto* const kind = reinterpret_cast<const FastBoatClass*>(ship->shipClass.get());
-    ship->isBoosting = ship->helm.isEmergency;
+    ship->isBoosting = controlsOf(ship).isEmergency;
     if (!ship->isBoosting) ship->boostSeconds = std::min(ship->boostSeconds + seconds * kind->boostSeconds / kind->refillSeconds, kind->boostSeconds);
     else if (ship->boostSeconds > 0.0f) {
         speed = referenceSpeed(ship) * kind->boostSpeed;
@@ -91,7 +82,7 @@ void drive(Ship* ship, float seconds) {
     ship->mass = ship->shipClass->mass;
     forgetPose(ship);
     const bool isInWater = sternIsInWater(ship);
-    float throttle = isInWater ? ship->helm.throttle : 0.0f;
+    float throttle = isInWater ? controlsOf(ship).throttle : 0.0f;
     if (ship->kind == static_cast<s32>(Kind::Submarine) && ship->place().y < kSubmerged) throttle *= settings().submergedSpeed;
     if (ship->isDead) throttle = 0.0f;
     float speed = ship->topSpeed * modifier(kShipSpeedModifier, ship) * throttle * (engineRuns ? 1.0f : 0.0f);
@@ -100,7 +91,7 @@ void drive(Ship* ship, float seconds) {
     if (ship->is(kFastBoat)) boost(static_cast<FastBoat*>(ship), speed, seconds);
     if (!isInWater) return;
     thiscall<void, ::game::exe::fn::ship::drive>(body, speed, seconds);
-    if (!ship->steeringIsJammed) thiscall<void, ::game::exe::fn::unitController::applySteering>(body, ship->helm.rudder, seconds);
+    if (!ship->steeringIsJammed) thiscall<void, ::game::exe::fn::unitController::applySteering>(body, controlsOf(ship).rudder, seconds);
 }
 
 void stepShip(u8* vehiclePart, float seconds) {
@@ -119,19 +110,19 @@ void stepShip(u8* vehiclePart, float seconds) {
     if (ship->stepsToLaunch != 0 && --ship->stepsToLaunch == 0) thiscall<void, ::game::exe::fn::unitInstance::routeShipyardLaunch>(ship);
     if (!ship->isDead) ship->sinkingSeconds = 0.0f;
     else if (sink(ship, seconds)) return;
-    if (isGuided(ship)) followEstimate(ship);
+    if (isGuided(ship)) followEstimate(&ship->helm, estimateOf(ship).throttle.value, estimateOf(ship).rudder.value);
     drive(ship, seconds);
     vcall<void, exe::slot::unit::familyStep>(ship, seconds);                                       // what its family does besides
     const float* const forward = ship->matrix().forward;
     ship->heading = std::atan2(forward[0], forward[2]);
-    const float turn = yawRateNow(ship, ship->helm.rudder);
+    const float turn = yawRateNow(ship, controlsOf(ship).rudder);
     const Vec3& place = ship->place();
     thiscall<void, ::game::exe::fn::unitWake::appendSample>(&ship->wake, &place, vcall<float, exe::slot::unit::heading>(ship), turn);
     if (thiscall<bool, ::game::exe::fn::entity::isOccupantOwner>(ship) && (ship->formationPause -= seconds) < 0.0f) {                 // it leads a formation
         ship->formationPause += settings().formationPause;
-        thiscall<void, ::game::exe::fn::formation::step>(ship->formation.get());
+        thiscall<void, ::game::exe::fn::formation::step>(formationOf(ship));
     }
-    if (ship->endTime != 0.0f) thiscall<void, ::game::exe::fn::unitInstance::expireAtScheduledTime>(ship);
+    if (::units::roleOf(ship).sellTime != 0.0f) thiscall<void, ::game::exe::fn::unitInstance::expireAtScheduledTime>(ship);
 }
 
 // ---- soundings of a submarine: one point of the ground around it per step, thirteen make a round
@@ -143,7 +134,7 @@ Vec3 soundingPoint(const Submarine* s, float speed) {
     const BuildingClass& kind = *s->shipClass.get();
     const s32 step = s->soundingStep;
     if (step < kOnlyGround) return {kAround[step].widths * kind.width, 0.0f, kAround[step].lengths * kind.length};
-    const float share = std::fabs(speed) / kind.topSpeed, turn = 3.0f * -s->helm.rudder * share, spread = 1.0f + 1.5f * share;
+    const float share = std::fabs(speed) / kind.topSpeed, turn = 3.0f * -controlsOf(s).rudder * share, spread = 1.0f + 1.5f * share;
     const float aside = step == 10 ? spread + turn : step == 11 ? turn : turn - spread;
     return {aside * 2.0f * kind.width, 0.0f, speed * (step == 11 ? 10.0f : 9.0f) + (speed < 0.0f ? -kind.length : kind.length)};
 }

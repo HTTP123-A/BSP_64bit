@@ -59,56 +59,6 @@ void FrameJobPool_StopWorkers(FrameJobPool* self) {
     }
 }
 
-// BE2EA0
-// to polish: 6 places without a name, block left with break
-void FrameJobPool_WorkerMain(FrameJobOwner* self) {
-    s32 global_CE2220{};
-    s32 value{};
-    do {
-        exe::RandomThreads_RegisterCurrent();
-        const s32 result = call<s32>(imported(kImport_GetCurrentThreadId), 0);
-        if (self->field_14 <= 0) {
-            value = -1;
-        }
-        else {
-            value = 0;
-            bool leave = false;
-            do {
-                if (self->field_8.get()[value] == result) {
-                    leave = true;
-                    break;
-                }
-                ++value;
-            } while (value < self->field_14);
-            if (leave) {
-                global_CE2220 = g_CE2220;
-                break;
-            }
-            value = -1;
-        }
-        global_CE2220 = g_CE2220;
-    } while (false);
-    for (;;) {
-        callVirtual(self->field_C.get()[value].get(), 2);
-        callVirtual(self->field_C.get()[value].get(), 3);
-        if (self->field_1C != 0) {
-            callVirtual(self->field_10.get()[value].get(), 1);
-            exe::RandomThreads_UnregisterCurrent();
-            return;
-        }
-        void* p = &self->field_20;
-        s32 result2 = call<s32>(u32(global_CE2220), 0, {p});
-        while (result2 >= 0) {
-            callVirtual(pointer<void>(at<s32>(self, result2 * 8 + 36)), 0, {at<s32>(self, result2 * 8 + 40)});
-            at<s32>(self, result2 * 8 + 36) = 0;
-            at<s32>(self, result2 * 8 + 40) = 0;
-            result2 = call<s32>(u32(global_CE2220), 0, {p});
-        }
-        call(imported(kImport_InterlockedIncrement), 0, {p});
-        callVirtual(self->field_10.get()[value].get(), 1);
-    }
-}
-
 // BE3040
 FrameJobPool* FrameJobPool_Construct(FrameJobPool* self, s32 processorEnvironment) {
     self->table = kTable_FrameJobPool_;
@@ -198,7 +148,6 @@ void TypeInfo_InitializeRoot(TypeInfo* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::FrameJobPoolBase_ScalarDelete), "auto_mixed", "FrameJobPoolBase_ScalarDelete", GAME_MEMBER(FrameJobPoolBase_ScalarDelete)},
     {EXE_ROW(fn::app::BSP_FrameJobPool_StopWorkers), "auto_mixed", "FrameJobPool_StopWorkers", GAME_MEMBER(FrameJobPool_StopWorkers)},
-    {EXE_ROW(fn::mixed::FrameJobPool_WorkerMain), "auto_mixed", "FrameJobPool_WorkerMain", GAME_MEMBER(FrameJobPool_WorkerMain)},
     {EXE_ROW(fn::app::BSP_FrameJobPool_Construct), "auto_mixed", "FrameJobPool_Construct", GAME_MEMBER(FrameJobPool_Construct)},
     {EXE_ROW(fn::app::BSP_FrameJobPool_Destroy), "auto_mixed", "FrameJobPool_Destroy", GAME_MEMBER(FrameJobPool_Destroy)},
     {EXE_ROW(fn::ocean::BSP_FrameJobPool_WakeWorkers), "auto_mixed", "FrameJobPool_WakeWorkers", GAME_MEMBER(FrameJobPool_WakeWorkers)},

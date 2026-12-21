@@ -25,16 +25,22 @@ struct MoveToTarget;
 struct BotApproachTargetRef;
 struct BotTaskDiveBombApproach;
 struct Object_20;
+struct Object_21;
+struct Object_22;
 
 struct TimeFreqPair {
-    u8 unknown_0[0x4];
+    float period;
+    float left;
 };
-static_assert(sizeof(TimeFreqPair) == 0x4);
+static_assert(sizeof(TimeFreqPair) == 0x8);
 struct BotApproachMoveTo {
     s32 field_0;
-    u8 unknown_4[0x8];
+    u8 unknown_4[0x4];
+    Ref<Object_22> field_8;
     Ref<Object_7> field_C;
-    u8 unknown_10[0x1C];
+    u8 unknown_10[0x14];
+    float field_24;
+    u8 unknown_28[0x4];
     s32 field_2C;
     u8 unknown_30[0x14];
     s32 field_44;
@@ -42,12 +48,14 @@ struct BotApproachMoveTo {
     float field_4C;
     float field_50;
     TimeFreqPair field_54;
-    u8 unknown_58[0x4];
     u8 field_5C;
     u8 unknown_5D[0x3];
-    s32 field_60;
+    float field_60;
+    float distance_64;
+    u8 unknown_68[0x4];
+    float field_6C;
 };
-static_assert(sizeof(BotApproachMoveTo) == 0x64);
+static_assert(sizeof(BotApproachMoveTo) == 0x70);
 struct BotStateRegistry {
     s32 profileWord00;
 };
@@ -63,7 +71,6 @@ struct BotTaskMoveTo {
     Ref<BotStateFollow> botStateFollow_310;
     u8 unknown_314[0xE4];
     BotApproachMoveTo field_3F8;
-    u8 unknown_45C[0xC];
     BotStateRegistry field_468;
     u8 unknown_46C[0x28];
     BotStateFollow field_494;
@@ -174,5 +181,15 @@ struct Object_20 {
     float field_7C;
 };
 static_assert(sizeof(Object_20) == 0x80);
+struct Object_21 {
+    u8 unknown_0[0x370];
+    float field_370;
+};
+static_assert(sizeof(Object_21) == 0x374);
+struct Object_22 {
+    u8 unknown_0[0x268];
+    float field_268;
+};
+static_assert(sizeof(Object_22) == 0x26C);
 #pragma pack(pop)
 }

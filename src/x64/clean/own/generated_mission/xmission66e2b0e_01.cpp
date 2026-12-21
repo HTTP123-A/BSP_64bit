@@ -55,54 +55,6 @@ u8 Game_IsSignInStateValid() {
     return slotForInvitee == exe::XenonSystemManager_GetActiveUserSlot(xenonSystemManager);
 }
 
-// 67D6E0
-// to polish: block left with break
-bool Game_AcceptPendingInvite() {
-    if (!g_E19880) return false;
-    do {
-        const s32 slotForInvitee = exe::XenonSystemManager_FindSlotForInvitee(g_F8ABE8);
-        auto* object = as<Object_13>(advance(g_F8BBF4.get(), 180));
-        auto* child_4 = object->field_4.get();
-        if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
-            checked::checkIndex<4>(object, 0);
-            auto* object2 = (*object->field_4.get()).get();
-            if (object2) {
-                if (callVirtual<s32>(object2, 13) == slotForInvitee) break;
-                exe::Game_RebindPrimaryInput();
-            }
-        }
-        exe::InputBackend_ActivateDeviceSlot_Provisional(g_F8BBF4, 2, slotForInvitee);
-    } while (false);
-    struct { SessionRecord part; u8 rest[120]; } sessionRecord_{};
-    SessionRecord& sessionRecord = sessionRecord_.part;
-    exe::SessionRecord_Construct(&sessionRecord);
-    sessionRecord.field_4 = 255;
-    auto* allocate2 = as<Object_15>(allocate(136u));
-    if (!allocate2) {
-        allocate2 = nullptr;
-    }
-    else {
-        allocate2->field_0 = kTable_SessionSearchResult;
-    }
-    auto* object_16 = g_E19880.get();
-    sessionRecord.kind04.address = addressOf(allocate2);
-    auto* object3 = as<Object_17>(&object_16->field_40);
-    allocate2->field_C = object_16->field_40;
-    allocate2->field_10 = object3->field_4;
-    allocate2->field_14 = object3->field_8;
-    allocate2->field_18 = object3->field_C;
-    auto* object_162 = g_E19880.get();
-    allocate2->field_4 = object_162->field_14;
-    allocate2->field_8 = object_162->field_18;
-    std::memcpy(&allocate2->field_1C, &g_E19880->field_1C, 36u);
-    exe::STL_WString_AssignN(&sessionRecord.field_8, s32(game::exe::var::rdata::rdata_CF6DEC), 7);
-    sessionRecord.field_24 = -1;
-    callVirtual(g_F8A2FC.get(), 27, {&sessionRecord});
-    g_E19880.address = 0;
-    if (sessionRecord.field_20 >= 8u) exe::free(sessionRecord.field_C);
-    return true;
-}
-
 // 685170
 void LogoSequence_PollSkip(LogoSequence* self) {
     u32 local[4]{};
@@ -674,7 +626,6 @@ void enter_6AF120(Cpu& c) { enterPrivate(c, 6, [&] { return MissionLoad_DecodeSl
 x32::Rep rows[] = {
     {EXE_ROW(fn::mission::SupportSites_Filter), "auto_mission", "SupportSites_Filter", GAME_REGISTERS(SupportSites_Filter)},
     {EXE_ROW(fn::other::BSP_Game_IsSignInStateValid), "auto_mission", "Game_IsSignInStateValid", GAME_STDCALL(Game_IsSignInStateValid)},
-    {EXE_ROW(fn::other::BSP_Game_AcceptPendingInvite), "auto_mission", "Game_AcceptPendingInvite", GAME_STDCALL(Game_AcceptPendingInvite)},
     {EXE_ROW(fn::mission::LogoSequence_PollSkip), "auto_mission", "LogoSequence_PollSkip", GAME_MEMBER(LogoSequence_PollSkip)},
     {EXE_ROW(fn::mission::LogoSequence_Construct), "auto_mission", "LogoSequence_Construct", GAME_MEMBER(LogoSequence_Construct)},
     {EXE_ROW(fn::script::BSP_MissionLoad_ResolveFunctionRefByStringKey), "auto_mission", "MissionLoad_ResolveFunctionRefByStringKey", GAME_STDCALL(MissionLoad_ResolveFunctionRefByStringKey)},

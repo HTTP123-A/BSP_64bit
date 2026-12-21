@@ -137,6 +137,7 @@ void swapPS() { ctx->PSSetShader(g_cur, nullptr, 0); g_b.ps = g_cur; }   // memo
 void execNative(uint32_t prim, uint32_t start, uint32_t count) {
     gpuDraw(curPS);
     uint32_t inst; if (!prepareDraw(prim, 0, 0, inst)) return;
+    if (audit::frames) audit::rows[audit::view].draw(prim,count);
     swapPS(); ctx->Draw(vertsFor(prim, count), start); g_did = true;
 }
 void execNativeIdx(const DrawIdxRec& d) {
@@ -145,6 +146,7 @@ void execNativeIdx(const DrawIdxRec& d) {
     uint32_t inst; if (!prepareDraw(d.type, 0, 0, inst)) return;
     bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0);
     swapPS();
+    if (audit::frames) audit::rows[audit::view].draw(d.type,d.primCount,inst);
     if (inst > 1) ctx->DrawIndexedInstanced(vertsFor(d.type, d.primCount), inst, d.startIndex, d.baseVertex, 0);
     else ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex);
     g_did = true;

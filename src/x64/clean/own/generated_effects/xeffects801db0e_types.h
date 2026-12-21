@@ -111,9 +111,7 @@ struct Object_9 {
 static_assert(sizeof(Object_9) == 0x8);
 struct UnitInstance {
     u8 unknown_0[0x2F0];
-    u8 field_2F0;
-    u8 unknown_2F1[0x3];
-    float field_2F4;
+    u8 unknown_2F0[0x8];                     // forced visibility and visibility: units::RoleState (own/ships/role_state.h)
     u8 unknown_2F8[0x6D8];
     float field_9D0;
     u8 unknown_9D4[0x14];

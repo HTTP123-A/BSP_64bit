@@ -1,6 +1,7 @@
 // widget_update.cpp - what runs in every frame: widgets with their fades and the pointer, lists with their highlight, the layers that are drawn.
 #include "../../shared/owners.h"
 #include "list_parts.h"
+#include "own/input/device_owner/state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -8,8 +9,7 @@ namespace {
 constexpr char kModule[] = "menu_widget_update";
 
 // ---- a widget
-struct Pointer { u32 table; GAP(4, C); u8 isDown[0x100], wasDown[0x100]; };
-AT_OFFSET(Pointer, wasDown, 0x10C);
+struct Pointer;                                                          // the mouse; what it has down: input::historyOf
 struct InputDevices { GAP(0, 90); Vector<Ref<Pointer>> pointers; };
 AT_OFFSET(InputDevices, pointers, 0x90);
 
@@ -19,7 +19,7 @@ void tell(Widget* w, ListenerCall what) { callVirtual(w->listener.get(), what, {
 // the listener is told of the first press, and of a second one that follows in time
 void followPress(Widget* w, const Pointer* pointer) {
     if (!w->hovered) { w->pressTime = 0; return; }
-    const bool isNew = pointer->isDown[0] && !pointer->wasDown[0];
+    const bool isNew = input::historyOf(pointer).pressed(0);
     if (w->pressTime == 0) {
         if (!isNew) return;
         w->pressTime = w->clock;
@@ -40,7 +40,7 @@ void followPointer(Widget* w) {
     const Pointer* pointer = pointers[0].get();
     if (w->doubleClickMode) return followPress(w, pointer);
     for (int button = 0; button < 2; ++button)
-        if (!pointer->isDown[button] && pointer->wasDown[button]) tell(w, button ? kReleased1 : kReleased0);
+        if (input::historyOf(pointer).released(button)) tell(w, button ? kReleased1 : kReleased0);
 }
 bool hasEntry(const Widget* w) {
     for (const Ref<void>& entry : w->timedEntries) if (entry) return true;

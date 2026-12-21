@@ -369,7 +369,7 @@ void AwardTracker_StoredHintList_PushBack(AwardTracker* self, s32 arg1) {
 
 // 7FAE60
 void function_7FAE60(s32 value, String* string) {
-    RenderAliasList* renderAliasList = pointer<RenderAliasList>(value + 8);
+    RenderAliasList* renderAliasList = pointer<RenderAliasList>(u32(value) + 8u);
     String string2{};
     string2.length = 0;
     string2.characters.address = 0;
@@ -386,7 +386,11 @@ void function_7FAE60(s32 value, String* string) {
     auto* child_0 = child_4->field_0.get();
     auto* renderAliasList_0 = renderAliasList;
     u32 local[2]{};
-    while (child_0 != child_4) {
+    for (;;) {
+        checked::checkIterator(renderAliasList_0 && renderAliasList_0 == renderAliasList);
+        if (child_0 == child_4) break;
+        checked::checkIterator(renderAliasList_0 != nullptr);
+        checked::checkIterator(child_0 != renderAliasList_0->field_4.get());
         const s32 value_8 = child_0->field_8;
         if (value_8 == length2) {
             s32 stricmp{};
@@ -406,6 +410,7 @@ void function_7FAE60(s32 value, String* string) {
                 continue;
             }
         }
+        checked::checkIterator(child_0 != renderAliasList_0->field_4.get());
         child_0 = child_0->field_0.get();
     }
     auto* characters = string2.characters.get();

@@ -1,6 +1,7 @@
 // xscript929b60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/repair_orders.h"
 #include "xscript929b60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -16,22 +17,6 @@ void MissionEntity_OnKilledLua(NavPoint* self) {
 // 92BEB0
 float function_92BEB0(Object_2* self) {
     return self->field_84;
-}
-
-// 93A390
-void function_93A390(Object_3* self) {
-    self->field_34 = 0.0f;
-    self->field_38 = 0.0f;
-    u32 value = 0u;
-    s32 value2 = 0;
-    for (;;) {
-        auto* child_18 = self->field_18.get();
-        if (!child_18 || value >= u32(self->field_1C - s32(addressOf(child_18)) >> 4)) return;
-        checked::checkIndexShift<4>(advance(self, 20), value);
-        at<float>(self->field_18, value2 + 12) = 0.0f;
-        ++value;
-        value2 += 16;
-    }
 }
 
 // 93BD80
@@ -70,7 +55,7 @@ void LuaBinding_AddEngineJamFailure(LuaBinding* self, LuaObject* luaObject) {
     exe::NativeString_Resize(&local.field_4, 9, 0);
     auto* characters = local.field_4.characters.get();
     if (characters) std::memcpy(characters, pointer<void>(kText_EngineJam), u32(local.field_4.length));
-    exe::function_93BC30(&self->emissions, &local);
+    ::ships::appendRepairFailure(self, &local);
     local.field_4.destroy();
 }
 
@@ -118,7 +103,6 @@ void LuaSpawn_RingPoints(LuaSpawn* self, Vec3* to, Vec3* to2, float x2, float x3
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionEntity_OnKilledLua), "auto_script", "MissionEntity_OnKilledLua", GAME_MEMBER(MissionEntity_OnKilledLua)},
     {EXE_ROW(fn::script::function_92BEB0), "auto_script", "function_92BEB0", GAME_MEMBER(function_92BEB0)},
-    {EXE_ROW(fn::script::clearAllFailuresCall), "auto_script", "function_93A390", GAME_MEMBER(function_93A390)},
     {EXE_ROW(fn::failure::jamEngine), "auto_script", "LuaBinding_AddEngineJamFailure", GAME_MEMBER(LuaBinding_AddEngineJamFailure)},
     {EXE_ROW(fn::script::LuaSpawn_RaySphere), "auto_script", "LuaSpawn_RaySphere", GAME_REGISTERS(LuaSpawn_RaySphere)},
     {EXE_ROW(fn::script::BSP_LuaSpawn_RingPoints), "auto_script", "LuaSpawn_RingPoints", GAME_REGISTERS(LuaSpawn_RingPoints)},

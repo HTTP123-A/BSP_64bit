@@ -1,5 +1,6 @@
 // xscene991000e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xscene991000e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -191,7 +192,7 @@ float GGame_WorldEdgeOverrun(GGame* self, Vec3* p, float margin) {
     float x{};
     float x2{};
     do {
-        const float x3 = self->lowX + margin;
+        const float x3 = ::map::edgeOf(self).west + margin;
         x2 = p->x;
         if (x3 > x2) {
             x = x3 - x2;
@@ -199,18 +200,18 @@ float GGame_WorldEdgeOverrun(GGame* self, Vec3* p, float margin) {
         }
         x = 0.0f;
     } while (false);
-    const float x4 = self->highX - margin;
+    const float x4 = ::map::edgeOf(self).east - margin;
     if (x2 > x4) {
         const float x5 = x2 - x4;
         if (!(x > x5)) x = x5;
     }
-    const float x6 = self->highZ - margin;
+    const float x6 = ::map::edgeOf(self).north - margin;
     const float z = p->z;
     if (z > x6) {
         const float x7 = z - x6;
         if (!(x > x7)) x = x7;
     }
-    const float x8 = margin + self->lowZ;
+    const float x8 = margin + ::map::edgeOf(self).south;
     if (x8 > z) {
         const float x9 = x8 - z;
         if (!(x > x9)) return x9;

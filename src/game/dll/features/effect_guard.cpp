@@ -11,6 +11,8 @@
 //   not loaded -> do what 0x871B50 does for a missing name: *handle = 0, eax = handle, ret 4 (handle = ecx = 0x1230100),
 //                 log once, count. AFTERBURN2 already handles a 0 handle (no flame).
 // Engine preloads (mission load: AB_PRELOAD on jet missions) never pass through here, so jets keep their flame.
+// 22/12 (F7): Turbo_Jet_Flame is loaded with every mission by own/effects/kept_effects.h; AB_PRELOAD (bullet 82) is a borrow that
+// tools/checks/kept_effects.py --fix takes out. This guard stays as the backstop for an exe patch that names a number nobody loaded.
 #include "../ultra.h"
 #include "../../shared/ipc/patched_spots.h"
 #include <windows.h>

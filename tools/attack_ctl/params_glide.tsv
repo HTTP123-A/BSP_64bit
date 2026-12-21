@@ -1,0 +1,45 @@
+role	class	plane	param	value	lo	hi	source
+glide	38	SB2C	gamma	0.939	0.87	1.02	70 deg dives, as SBD
+glide	38	SB2C	h_rel	320.000	180	320	release 1500-2000 ft x 0.5
+glide	38	SB2C	v_dive	88.224	60	110	dive brakes, as SBD
+glide	38	SB2C	tol	8.247	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	108	SBD	gamma	1.017	0.87	1.02	70 deg historical dives; game pitch floor -1.02 (58 deg, ATK_REF2)
+glide	108	SBD	h_rel	318.410	180	320	release 1500-2000 ft (450-600 m) x 0.5
+glide	108	SBD	v_dive	60.000	60	110	split flaps held ~250 kt; game dive speed up to 111 m/s (ATK_REF2)
+glide	108	SBD	tol	5.947	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	113	TBF	gamma	0.798	0.4	0.8	glide bombing 30-45 deg (Avenger has no dive brakes)
+glide	113	TBF	h_rel	447.944	200	450	glide release 450-900 m x 0.5
+glide	113	TBF	v_dive	78.397	60	95	no brakes: speed builds in the glide
+glide	113	TBF	tol	38.685	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	118	B-25	gamma	0.335	0.15	0.52	glide / mast-head attacks (Bismarck Sea), <= 30 deg
+glide	118	B-25	h_rel	240.000	80	400	mast-head 60 m real up to glide 800 m x 0.5
+glide	118	B-25	v_dive	72.500	55	90	no brakes
+glide	118	B-25	tol	22.500	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	125	PBY	gamma	0.335	0.15	0.52	Black Cat glide / mast-head attacks, <= 30 deg
+glide	125	PBY	h_rel	275.000	100	450	mast-head 60-75 m real is below the game's pull-out floor for PitchSpd 0.17; glide release up to 900 m x 0.5
+glide	125	PBY	v_dive	70.000	55	85	no brakes; flying boat structural limit
+glide	125	PBY	tol	22.500	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	158	D3A	gamma	1.004	0.87	1.02	55-60 deg dives (Val)
+glide	158	D3A	h_rel	300.000	180	300	release ~450 m (Pearl Harbor, Indian Ocean) x 0.5, game SPNormal 350-450 too high
+glide	158	D3A	v_dive	60.000	60	105	dive brakes
+glide	158	D3A	tol	5.843	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	159	D4Y	gamma	0.975	0.87	1.02	60-70 deg (Judy)
+glide	159	D4Y	h_rel	320.000	180	320	release 450-600 m x 0.5
+glide	159	D4Y	v_dive	60.000	60	110	dive brakes
+glide	159	D4Y	tol	5.205	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	162	B5N	gamma	0.696	0.3	0.7	no Kate dive history (level bomber); shallow glide assumed as TBF
+glide	162	B5N	h_rel	241.609	220	450	as TBF
+glide	162	B5N	v_dive	69.197	60	90	no brakes
+glide	162	B5N	tol	39.912	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	167	G4M	gamma	0.300	0.15	0.45	level / shallow glide bomber, <= 25 deg assumed
+glide	167	G4M	h_rel	325.000	150	500	as H6K
+glide	167	G4M	v_dive	70.000	55	85	no brakes
+glide	167	G4M	tol	22.500	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	174	H6K	gamma	0.300	0.15	0.45	level bomber (3000-4000 m); shallow glide only, <= 25 deg assumed
+glide	174	H6K	h_rel	325.000	150	500	glide release 300-1000 m x 0.5 (assumed)
+glide	174	H6K	v_dive	70.000	55	85	no brakes
+glide	174	H6K	tol	22.500	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+glide	175	H8K	gamma	0.300	0.15	0.45	level bomber (Operation K, 4500 m); shallow glide only, <= 25 deg assumed
+glide	175	H8K	h_rel	325.000	150	500	as H6K
+glide	175	H8K	v_dive	70.000	55	85	no brakes
+glide	175	H8K	tol	22.500	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m

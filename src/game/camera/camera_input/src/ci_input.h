@@ -125,7 +125,8 @@ template <class E> u32 Listener_A91A50(E& e, u32 L, float dt, u8 prev, u8 cur) {
     return last;
 }
 template <class E> void FeedListener(E& e, u32 a, float dt) {
-    if (u32 L = e.r32(a + 0x2C)) Listener_A91A50(e, L, dt, HeldPrev(e, a), Held(e, a));
+    // the listener through its exe entry: the body the game runs there (our listen keeps its clocks in an owner), not a copy of it here
+    if (u32 L = e.r32(a + 0x2C)) e.call(::game::exe::fn::camera::BSP_InputAction_UpdateListenerState, L, {bf(dt), u32(HeldPrev(e, a)), u32(Held(e, a))});
 }
 // 00A92C40 thiscall(mgr, dt)
 template <class E> void ManagerUpdate_A92C40(E& e, u32 mgr, float dt) {

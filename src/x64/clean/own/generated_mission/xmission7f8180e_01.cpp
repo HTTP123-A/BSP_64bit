@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xmission7f8180e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -207,7 +208,7 @@ void Game_RunExtraFixedStep(Game* self) {
     exe::MissionLuaHost_DrainQueuedCalls(g_E188A8->items_18CC[79]);
     if (u8(addressOf(object)) == 0) exe::EntityThinkList_RunDue(s32(floatBits(0.05f)));
     auto* object_20 = g_E188A8.get();
-    if (object_20 && at<u8>(object_20->items_18CC[64], 1196) != 0) {
+    if (object_20 && ::world::stateOf(object_20->items_18CC[64].get()).active != 0) {
         const float x = u8(addressOf(object)) == 0 ? 0.05f : 0.0f;
         exe::Session_PumpStep(&object_20->field_1EF0, x);
         exe::Replication_ApplyPendingEntityCreates();
@@ -223,187 +224,6 @@ void Game_RunExtraFixedStep(Game* self) {
     }
 }
 
-// 875BB0
-// to polish: 13 places without a name, long
-void Game_RunFixedSimulationSteps(float scaledDelta) {
-    auto* object_20 = g_E188A8.get();
-    if (object_20) {
-        const s32 value_18CC = object_20->items_18CC[8].address;
-        auto* p = &object_20->items_18CC[value_18CC];
-        if (object_20->items_18CC[value_18CC] && s16((*p)->field_10) > 0 && (object_20->field_1FE4 != 2 || object_20->field_207C->field_9C >= 8)) {
-            const float global_F876AC = g_F876AC;
-            g_F876A4 -= global_F876AC;
-            g_F876AC = global_F876AC + scaledDelta;
-            g_F876A8 = scaledDelta + g_F876A8;
-            float global_F876AC2 = g_F876AC;
-            if (global_F876AC2 >= 0.05f) {
-                s32 value{};
-                s32 value2{};
-                s32 value3{};
-                Object_24* child_8{};
-                Object_25* child_82{};
-                Object_26* child_28{};
-                Object_27* child_282{};
-                Object_19* child_83{};
-                Object_28* child_283{};
-                s32 value4{};
-                s32 value5{};
-                Object_29* singleton{};
-                Object_29* singleton2{};
-                Object_29* singleton3{};
-                s32 value6{};
-                Object_29* singleton4{};
-                Object_29* singleton5{};
-                Object_29* singleton6{};
-                do {
-                    ++g_F876B0;
-                    g_F876A4 = 0.05f + g_F876A4;
-                    g_F876A1 = 1;
-                    g_F876B8 = g_E0B6CC;
-                    g_E0B6CC = u16(1 - u16(global<s32>(game::exe::var::planes::nextStep)));
-                    exe::Recon_ServicePeriodicRefresh(s32(floatBits(0.05f)));
-                    auto* object = pointer<Object_24>(game::exe::var::data::data_F876F4);
-                    s32 value7 = 5;
-                    for (;;) {
-                        child_8 = pointer<Object_24>(at<s32>(object, -44));
-                        if (child_8 != object) {
-                            value4 = 0;
-                            do {
-                                child_28 = child_8->field_28.get();
-                                if (child_28->field_5E == 0 && child_28->field_BD != 0) {
-                                    ++value4;
-                                    singleton2 = exe::FrameJobPool_GetSingleton(0);
-                                    callVirtual(&singleton2->field_4, 1, {exe::StepJobWave1_GetDescriptor(0), child_8});
-                                }
-                                child_8 = child_8->field_8.get();
-                            } while (child_8 != object);
-                            if (value4 != 0) {
-                                singleton = exe::FrameJobPool_GetSingleton(0);
-                                call(u32(at<s32>(pointer<u8>(singleton->field_4.table), 8)), &singleton->field_4, {g_E0B6CE});
-                            }
-                        }
-                        object = advance(object, 104);
-                        value = value7 - 1;
-                        if (value7 == 1) break;
-                        value7 = value;
-                    }
-                    auto* object2 = pointer<Object_25>(game::exe::var::data::data_F876F4);
-                    s32 value8 = 5;
-                    for (;;) {
-                        child_82 = pointer<Object_25>(at<s32>(object2, -44));
-                        if (child_82 != object2) {
-                            value5 = 0;
-                            do {
-                                child_282 = child_82->field_28.get();
-                                if (child_282->field_BD != 0 && child_282->field_5E == 0) {
-                                    ++value5;
-                                    singleton4 = exe::FrameJobPool_GetSingleton(0);
-                                    callVirtual(&singleton4->field_4, 1, {exe::StepJobWave2_GetDescriptor(0), child_82});
-                                }
-                                child_82 = child_82->field_8.get();
-                            } while (child_82 != object2);
-                            if (value5 != 0) {
-                                singleton3 = exe::FrameJobPool_GetSingleton(0);
-                                call(u32(at<s32>(pointer<u8>(singleton3->field_4.table), 8)), &singleton3->field_4, {g_E0B6CE});
-                            }
-                        }
-                        object2 = advance(object2, 104);
-                        value2 = value8 - 1;
-                        if (value8 == 1) break;
-                        value8 = value2;
-                    }
-                    auto* object3 = pointer<Object_19>(game::exe::var::data::data_F876F4);
-                    s32 value9 = 5;
-                    for (;;) {
-                        child_83 = pointer<Object_19>(at<s32>(object3, -44));
-                        if (child_83 != object3) {
-                            value6 = 0;
-                            do {
-                                child_283 = child_83->field_28.get();
-                                if (child_283->field_5E == 0 && child_283->field_BD != 0) {
-                                    ++value6;
-                                    singleton6 = exe::FrameJobPool_GetSingleton(0);
-                                    callVirtual(&singleton6->field_4, 1, {exe::StepJobWave3_GetDescriptor(0), child_83});
-                                }
-                                child_83 = child_83->field_8.get();
-                            } while (child_83 != object3);
-                            if (value6 != 0) {
-                                singleton5 = exe::FrameJobPool_GetSingleton(0);
-                                call(u32(at<s32>(pointer<u8>(singleton5->field_4.table), 8)), &singleton5->field_4, {g_E0B6CE});
-                            }
-                        }
-                        object3 = advance(object3, 104);
-                        value3 = value9 - 1;
-                        if (value9 == 1) break;
-                        value9 = value3;
-                    }
-                    exe::DYN_PhysicsWorld_Simulate(g_E188A8->dyn_18, s32(floatBits(0.05f)));
-                    exe::GameDynamicsList_ApplyBuoyancyStep(g_E188A8->gameDynamicsList_30, s32(floatBits(0.05f)));
-                    exe::SpatialIndex_RefreshMovedNodes(exe::SpatialIndex_GetSingleton(0), object3, s32(floatBits(0.05f)));
-                    exe::FixedStepCallbackList_Run();
-                    exe::DeferredEntityEventQueue_Drain();
-                    exe::MissionLuaHost_DrainQueuedCalls(g_E188A8->items_18CC[79]);
-                    exe::EntityThinkList_RunDue(s32(floatBits(0.05f)));
-                    auto* object_202 = g_E188A8.get();
-                    if (object_202 && at<u8>(object_202->items_18CC[64], 1196) != 0) {
-                        exe::Session_PumpStep(&object_202->field_1EF0, s32(floatBits(0.05f)));
-                        exe::Replication_ApplyPendingEntityCreates();
-                        exe::TickRegistry_FlushPendingGroups();
-                        exe::SEntity_InitAll(0, object3);
-                        exe::Session_FlushOutboundStep(&g_E188A8->field_1EF0, s32(floatBits(0.05f)), 1);
-                    }
-                    exe::DeferredEntityEventQueue_Drain();
-                    exe::EntityEventQueues_FlushPending();
-                    exe::World_ReleaseExpiredObjects(g_E188A8->items_18CC[64]);
-                    g_F876B4 = 0.0f;
-                    g_F876AC -= 0.05f;
-                    global_F876AC2 = g_F876AC;
-                } while (global_F876AC2 >= 0.05f);
-                g_F876A1 = 0;
-            }
-            g_F876A4 = global_F876AC2 + g_F876A4;
-            if (scaledDelta > 0.0f && g_F876AC > 0.0f) {
-                auto* descriptor = exe::StepJobInterpolation_GetDescriptor(0);
-                descriptor->field_8 = g_F876AC;
-                auto* object4 = pointer<Object_33>(game::exe::var::data::data_F876F4);
-                s32 value10 = 5;
-                Object_29* singleton7{};
-                for (;;) {
-                    Object_33* child_84 = pointer<Object_33>(at<s32>(object4, -44));
-                    if (child_84 != object4) {
-                        s32 value11 = 0;
-                        do {
-                            if (child_84->field_28->field_5E == 0) {
-                                ++value11;
-                                singleton7 = exe::FrameJobPool_GetSingleton(0);
-                                callVirtual(&singleton7->field_4, 1, {exe::StepJobInterpolation_GetDescriptor(0), child_84});
-                            }
-                            child_84 = child_84->field_8.get();
-                        } while (child_84 != object4);
-                        if (value11 != 0) {
-                            auto* singleton8 = exe::FrameJobPool_GetSingleton(0);
-                            call(u32(at<s32>(pointer<u8>(singleton8->field_4.table), 8)), &singleton8->field_4, {g_E0B6CE});
-                        }
-                    }
-                    object4 = advance(object4, 104);
-                    const s32 value12 = value10 - 1;
-                    if (value10 == 1) break;
-                    value10 = value12;
-                }
-                g_F876B4 = g_F876AC;
-            }
-            if (g_F8AB04 != 0) {
-                auto* object_35 = g_E198C4.get();
-                if (object_35 && object_35->field_54 && object_35->field_54->field_5 != 0) exe::FixedStep_TailHookStub();
-            }
-            return;
-        }
-    }
-    g_F876AC = 0.0f;
-    g_F876A4 = 0.0f;
-    g_F876A8 = 0.0f;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::mission::GameParticipant_ReleaseReferences), "auto_mission", "GameParticipant_ReleaseReferences", GAME_MEMBER(GameParticipant_ReleaseReferences)},
     {EXE_ROW(fn::mission::RaceRecord_Construct), "auto_mission", "RaceRecord_Construct", GAME_MEMBER(RaceRecord_Construct)},
@@ -416,7 +236,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SupportSite_CanSupplyClass), "auto_mission", "SupportSite_CanSupplyClass", GAME_MEMBER(SupportSite_CanSupplyClass)},
     {EXE_ROW(fn::script::BSP_MissionClock_ResetState), "auto_mission", "MissionClock_ResetState", GAME_STDCALL(MissionClock_ResetState)},
     {EXE_ROW(fn::game::runExtraFixedStep), "auto_mission", "Game_RunExtraFixedStep", GAME_MEMBER(Game_RunExtraFixedStep)},
-    {EXE_ROW(fn::mission::Game_RunFixedSimulationSteps), "auto_mission", "Game_RunFixedSimulationSteps", GAME_STDCALL(Game_RunFixedSimulationSteps)},
 };
 extern "C" const x32::Fn k3a_00815520 = GAME_MEMBER(HelmCommand_WriteThrustAndTurn); extern "C" void k3_00815520(x32::Cpu& c) { k3a_00815520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811960 = enter_811960; extern "C" void k3_00811960(x32::Cpu& c) { k3a_00811960(c); }   // K3 direct target

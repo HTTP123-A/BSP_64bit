@@ -529,7 +529,7 @@ static const char *getS (lua_State *L, void *ud, size_t *size) {
 }
 
 
-LUALIB_API int luaL_loadbuffer (lua_State *L, const char *buff, size_t size,
+static int loadSource (lua_State *L, const char *buff, size_t size,
                                 const char *name) {
   LoadS ls;
   ls.s = buff;
@@ -537,6 +537,19 @@ LUALIB_API int luaL_loadbuffer (lua_State *L, const char *buff, size_t size,
   return lua_load(L, getS, &ls, name);
 }
 
+
+#ifdef _WIN32
+#include "table_cache.h"
+#endif
+
+LUALIB_API int luaL_loadbuffer (lua_State *L, const char *buff, size_t size,
+                                const char *name) {
+#ifdef _WIN32
+  if (name && size && buff[0] != LUA_SIGNATURE[0] && tableChunk(name))
+    return loadTableChunk(L, buff, size, name);
+#endif
+  return loadSource(L, buff, size, name);
+}
 
 LUALIB_API int (luaL_loadstring) (lua_State *L, const char *s) {
   return luaL_loadbuffer(L, s, strlen(s), s);

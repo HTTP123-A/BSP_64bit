@@ -4,7 +4,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
-namespace game::xnetworka4b7f0e {
+namespace game::xlayouta4b7f0e {
 namespace {
 // A4B7F0
 // to polish: block left with break
@@ -191,25 +191,6 @@ s32 XLiveIpc_DecodeProbe(Object_18* object, s32 arg2, Object_19* object2) {
     return 0;
 }
 
-// A4BDE0
-void XLiveIpc_Destroy(XLiveIpc* self) {
-    if (!self) return;
-    call(imported(kImport_SetEvent), 0, {self->field_8});
-    call(imported(kImport_WaitForSingleObject), 0, {self->field_4, 1000});
-    const s32 global_CE225C = g_CE225C;
-    call(u32(global_CE225C), 0, {self->field_4});
-    self->field_4 = 0;
-    exe::XLivePipe_Close(self->native);
-    self->native = 0;
-    call(u32(global_CE225C), 0, {self->field_8});
-    self->field_8 = 0;
-    exe::free(self->field_C);
-    self->field_C.address = 0;
-    exe::free(self->field_18);
-    self->field_18.address = 0;
-    exe::free_BF65AC(self);
-}
-
 // A4BE50
 s32 XLiveIpc_RunLoop(XLiveIpc* self) {
     s32 local{};
@@ -320,30 +301,6 @@ s32 XLiveIpc_RunLoop(XLiveIpc* self) {
     return -0x7FFF0001;
 }
 
-// A4C280
-void XLiveIpc_CloseHandle(XLiveIpc* self) {
-    if (self && self != pointer<XLiveIpc>(0xFFFFFFFF)) exe::XLiveIpc_Destroy(self);
-}
-
-// AA83F0
-Object_25* function_AA83F0(Object_23* self) {
-    auto* child_4 = self->field_64.field_4.get();
-    auto* object = &self->field_64;
-    auto* child_0 = child_4->field_0.get();
-    for (;;) {
-        auto* child_42 = object->field_4.get();
-        if (child_0 == child_42) return child_4;
-        auto* child_8 = child_0->field_8.get();
-        child_0 = child_0->field_0.get();
-        if (child_8->field_76 == 0) {
-            child_4 = exe::function_AA83F0(child_8);
-        }
-        else {
-            child_4 = callVirtual<Object_25*>(child_8, 1, {1});
-        }
-    }
-}
-
 // CE099A
 void XLivePipeGlobals_CleanupAcquisition() {
     exe::XLivePipeProtocol_DestructValueLock(game::exe::var::data::data_F8B774);
@@ -355,23 +312,19 @@ void XLivePipeGlobals_CleanupWideA() {
     if (object_26) callVirtual(object_26, 0, {1});
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_BeginSearch), "auto_network", "XLiveMatchmaking_BeginSearch", GAME_MEMBER(XLiveMatchmaking_BeginSearch)},
     {EXE_ROW(fn::network::BSP_XLiveSessionInfo_FillFromGameSetup), "auto_network", "XLiveSessionInfo_FillFromGameSetup", GAME_MEMBER(XLiveSessionInfo_FillFromGameSetup)},
     {EXE_ROW(fn::network::BSP_XLiveIpc_LastError), "auto_network", "XLiveIpc_LastError", GAME_STDCALL(XLiveIpc_LastError)},
     {EXE_ROW(fn::network::BSP_XLiveIpc_EncodeProbe), "auto_network", "XLiveIpc_EncodeProbe", GAME_STDCALL(XLiveIpc_EncodeProbe)},
     {EXE_ROW(fn::network::BSP_XLiveIpc_DecodeProbe), "auto_network", "XLiveIpc_DecodeProbe", GAME_STDCALL(XLiveIpc_DecodeProbe)},
-    {EXE_ROW(fn::network::BSP_XLiveIpc_Destroy), "auto_network", "XLiveIpc_Destroy", GAME_MEMBER(XLiveIpc_Destroy)},
     {EXE_ROW(fn::network::BSP_XLiveIpc_RunLoop), "auto_network", "XLiveIpc_RunLoop", GAME_MEMBER(XLiveIpc_RunLoop)},
-    {EXE_ROW(fn::network::XLiveIpc_CloseHandle), "auto_network", "XLiveIpc_CloseHandle", GAME_MEMBER(XLiveIpc_CloseHandle)},
-    {EXE_ROW(fn::network::fn_AA83F0), "auto_network", "function_AA83F0", GAME_MEMBER(function_AA83F0)},
     {EXE_ROW(fn::network::XLivePipeGlobals_CleanupAcquisition), "auto_network", "XLivePipeGlobals_CleanupAcquisition", GAME_STDCALL(XLivePipeGlobals_CleanupAcquisition)},
     {EXE_ROW(fn::network::XLivePipeGlobals_CleanupWideA), "auto_network", "XLivePipeGlobals_CleanupWideA", GAME_STDCALL(XLivePipeGlobals_CleanupWideA)},
 };
 extern "C" const x32::Fn k3a_00A4B7F0 = GAME_MEMBER(XLiveMatchmaking_BeginSearch); extern "C" void k3_00A4B7F0(x32::Cpu& c) { k3a_00A4B7F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A4BDE0 = GAME_MEMBER(XLiveIpc_Destroy); extern "C" void k3_00A4BDE0(x32::Cpu& c) { k3a_00A4BDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4BE50 = GAME_MEMBER(XLiveIpc_RunLoop); extern "C" void k3_00A4BE50(x32::Cpu& c) { k3a_00A4BE50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AA83F0 = GAME_MEMBER(function_AA83F0); extern "C" void k3_00AA83F0(x32::Cpu& c) { k3a_00AA83F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // xshared66c46al_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xshared66c46al_calls.h"
 #include "../auto/plain_support.h"
 
@@ -1130,20 +1131,18 @@ at66F78F:
     memory<u32>(esp + 0x60) = x0.u[0];
     enter(c, esp, game::exe::fn::render::BSP_GUI_SetStateTexture, game::exe::fn::hud::BSP_HudSupportManagerScreen_Register + 0xD68);  // GUI_SetStateTexture
     eax = memory<u32>(game::exe::var::theGame);
-    fpu.push(memory<float>(eax + 0x711C));
-    eax += 0x711Cu;
+    fpu.push(::map::edgeOf(eax).west);
     memory<float>(esi + 0x460) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 4));
+    fpu.push(::map::edgeOf(eax).low);
     memory<float>(esi + 0x464) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 8));
+    fpu.push(::map::edgeOf(eax).north);
     memory<float>(esi + 0x468) = float(fpu.pop());
     eax = memory<u32>(game::exe::var::theGame);
-    fpu.push(memory<float>(eax + 0x7128));
-    eax += 0x7128u;
+    fpu.push(::map::edgeOf(eax).east);
     memory<float>(esi + 0x46C) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 4));
+    fpu.push(::map::edgeOf(eax).high);
     memory<float>(esi + 0x470) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 8));
+    fpu.push(::map::edgeOf(eax).south);
     memory<float>(esi + 0x474) = float(fpu.pop());
     ecx = memory<u32>(esi + 0x1C0);
     enter(c, esp, game::exe::fn::hud::BSP_GuiWidget_GetSize, game::exe::fn::hud::BSP_HudSupportManagerScreen_Register + 0xDC3);  // GuiWidget_GetSize

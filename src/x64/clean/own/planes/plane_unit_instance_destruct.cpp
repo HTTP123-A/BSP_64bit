@@ -1,12 +1,15 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "plane_unit_instance_destruct_calls.h"
+#include "history.h"
+#include "own/native64/marshal.h"
+#include "airframe.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes_plane_unit_instance_destruct {
 namespace {
 // this part is not from the game: the exe jumps here to the code of our mod at 1252476
 void modForget(const void* unit) {
-    if (g_modOn == 0 || g_modUnit != addressOf(unit)) return;
+    if (g_modOn == 0 || g_modUnit != native64::shellAddress(unit)) return;
     exe::Mod_unitGone();
     g_modUnit = 0;
     g_modState = 0;
@@ -62,11 +65,13 @@ void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     exe::LiveEffectReferences_Resize(&self->effects, 0);
     exe::free2(self->effects);
     exe::ProjectileShot_Destruct(&self->shotTable);
+    planes::endAirframe(self);
+    planes::endHistory(self);
     exe::UnitGameObject_Destruct(self);
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::planes::BSP_PlaneUnitInstance_Destruct), "planes_plane_unit_instance_destruct", "PlaneUnitInstance_Destruct", GAME_MEMBER(PlaneUnitInstance_Destruct)},
+    {EXE_ROW(fn::planes::BSP_PlaneUnitInstance_Destruct), "planes_plane_unit_instance_destruct", "PlaneUnitInstance_Destruct", k3a_007D03A0},
 };
 extern "C" const x32::Fn k3a_007D03A0 = GAME_MEMBER(PlaneUnitInstance_Destruct); extern "C" void k3_007D03A0(x32::Cpu& c) { k3a_007D03A0(c); }   // K3 direct target
 const bool installed = install(rows);

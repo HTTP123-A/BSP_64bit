@@ -19,18 +19,7 @@ void enter_6878F0(Cpu& c) {
     edx = memory<u32>(eax + 0xC);
     push(c, edi);
     enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0xC);
-    edi = memory<u32>(esi + 0x40);
     ebx = 0;
-    if (memory<u8>(edi + 5) == u8(ebx)) goto at68790F;
-    eax = memory<u32>(edi);
-    edx = memory<u32>(eax + 0x1C);
-    ecx = edi;
-    enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x1F);
-at68790F:
-    ecx = edi;
-    memory<u8>(edi + 4) = u8(u8(ebx));
-    memory<u8>(edi + 5) = u8(u8(ebx));
-    enter(c, esp, game::exe::fn::screen::commitVisibility, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x2C);  // FrontEndScreen_CommitVisibility
     edi = memory<u32>(esi + 0x44);
     if (memory<u8>(edi + 5) == u8(ebx)) goto at68792D;
     eax = memory<u32>(edi);
@@ -53,25 +42,6 @@ at68794B:
     memory<u8>(edi + 4) = u8(u8(ebx));
     memory<u8>(edi + 5) = u8(u8(ebx));
     enter(c, esp, game::exe::fn::screen::commitVisibility, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x68);  // FrontEndScreen_CommitVisibility
-    edi = memory<u32>(esi + 0x4C);
-    if (memory<u8>(edi + 5) == u8(ebx)) goto at687969;
-    eax = memory<u32>(edi);
-    edx = memory<u32>(eax + 0x1C);
-    ecx = edi;
-    enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x79);
-at687969:
-    ecx = edi;
-    memory<u8>(edi + 4) = u8(u8(ebx));
-    memory<u8>(edi + 5) = u8(u8(ebx));
-    enter(c, esp, game::exe::fn::screen::commitVisibility, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x86);  // FrontEndScreen_CommitVisibility
-    ecx = memory<u32>(esi + 0x40);
-    if (ecx == ebx) goto at687989;
-    eax = memory<u32>(ecx);
-    edx = memory<u32>(eax + 0xC);
-    push(c, 1);
-    enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0x96);
-    memory<u32>(esi + 0x40) = ebx;
-at687989:
     ecx = memory<u32>(esi + 0x44);
     if (ecx == ebx) goto at68799C;
     eax = memory<u32>(ecx);
@@ -88,14 +58,6 @@ at68799C:
     enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0xBC);
     memory<u32>(esi + 0x48) = ebx;
 at6879AF:
-    ecx = memory<u32>(esi + 0x4C);
-    if (ecx == ebx) goto at6879C2;
-    eax = memory<u32>(ecx);
-    edx = memory<u32>(eax + 0xC);
-    push(c, 1);
-    enter(c, esp, edx, game::exe::fn::other::BSP_FrontEndManager_DeactivateAndHideScreens_006 + 0xCF);
-    memory<u32>(esi + 0x4C) = ebx;
-at6879C2:
     edi = pop(c);
     esi = pop(c);
     ebx = pop(c);

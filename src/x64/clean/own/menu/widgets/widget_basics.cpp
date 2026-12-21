@@ -1,6 +1,7 @@
 // widget_basics.cpp - what every widget has: place, size, flags, the area that answers to the pointer, fades; and the short functions of the GuiManager.
 #include "../../shared/owners.h"
 #include "widget_parts.h"
+#include "own/input/device_owner/state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -63,10 +64,10 @@ void pointerOver(Widget* w, u32) {
         return;
     }
     callVirtual(listener, 0, {w});
-    const auto* mouse = call<const u8*>(::game::exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {1, 0});
+    const auto* mouse = call<const void*>(::game::exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {1, 0});
     if (!mouse) return;
     for (u32 button = 0; button < 2; ++button)
-        if (mouse[0xC + button] && !mouse[0x10C + button]) callVirtual(w->listener.get(), static_cast<int>(1 + button), {w});
+        if (input::historyOf(mouse).pressed(button)) callVirtual(w->listener.get(), static_cast<int>(1 + button), {w});
 }
 
 // ---- fades and moves

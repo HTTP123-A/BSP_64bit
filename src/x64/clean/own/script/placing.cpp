@@ -1,7 +1,10 @@
 // placing.cpp - script functions that put units somewhere, take them away, select them, ask about the border of the map, and the repair of ships.
+#include "own/scene/map_edge.h"
+#include "own/ships/repair_orders.h"
 #include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
+#include "transform.h"
 
 namespace script {
 namespace {
@@ -9,21 +12,32 @@ constexpr float kPi = 3.14159274f;
 constexpr float kRadians = kPi / 180.0f;
 
 // ---- putting
+void placeUnit(Call& call, Unit* unit, bool formation) {
+    const Vec3 place = call.vector(1);
+    const bool turn = call.count() == (formation ? 4 : 3);
+    const float angle = turn ? float(double(call.number(formation ? 3 : 2)) * 3.141592653589793 / 180.0) : 0.0f;
+    const int32_t shape = formation ? call.integer(2, -1) : 0;
+    if ((formation || unit->is(Kind::Networked)) && owners::game<Ref<Game>>().get()->sessionMode != 0) {
+        send(unit, PlaceMessage(place, shape, turn, angle), kHere);
+        return;
+    }
+    if (shape >= 1 && shape <= 3 && formationOf(unit)) arrangeFormation(formationOf(unit), shape);
+    setPlace(unit, place);
+    if (turn) setHeading(unit, angle);
+}
+
 // PutTo(unit, place [, heading in degrees])
 void putTo(Call& call) {
     Unit* const unit = call.object(0);
     if (unit == nullptr) return;
-    setPlace(unit, call.vector(1));
-    if (call.count() == 3) setHeading(unit, call.number(2) * kRadians);
+    if (unit->is(Kind::Networked)) (void)followsInFormation(unit);
+    placeUnit(call, unit, false);
 }
 // PutFormationTo(leader, place [, shape of the formation [, heading in degrees]])
 void putFormationTo(Call& call) {
     Unit* const unit = call.pointed(0);
     if (unit == nullptr) return;
-    const int32_t shape = call.integer(2, -1);
-    if (shape >= 1 && shape <= 3 && unit->formation) arrangeFormation(unit->formation.get(), shape);
-    setPlace(unit, call.vector(1));
-    if (call.count() == 4) setHeading(unit, call.number(3) * kRadians);
+    placeUnit(call, unit, true);
 }
 // PutRelTo(unit, other, place seen from the other [, heading in degrees]): with the heading of the other one. A leader takes its formation along
 void putRelTo(Call& call) {
@@ -32,15 +46,16 @@ void putRelTo(Call& call) {
     if (unit == nullptr || other == nullptr) return;
     const Vec3 p = call.vector(2);
     Matrix to = other->matrix();
-    const auto along = [&](int i) { return p.x * to.right[i] + p.y * to.up[i] + p.z * to.forward[i]; };
-    to.place = {along(0) + to.place.x, along(1) + to.place.y, along(2) + to.place.z};
+    to.place = worldPoint(p, to);
     if (unit->is(Kind::Ship) && !unit->is(Kind::Submarine)) to.place.y = 0.0f;
+    (void)weapons(unit);
+    if (unit->is(Kind::Networked)) (void)followsInFormation(unit);
     setWorldMatrix(unit, to);
     if (call.count() == 4) setHeading(unit, call.number(3) * kRadians);
     refreshNode(unit);
     if (!unit->is(Kind::Networked) || !leadsFormation(unit)) return;
-    for (int32_t i = 0; i < unit->formation->memberCount; ++i) {
-        Unit* const member = formationMember(unit->formation.get(), i);
+    for (int32_t i = 0; i < formationOf(unit)->memberCount; ++i) {
+        Unit* const member = formationMember(formationOf(unit), i);
         if (member == unit || member == nullptr) continue;
         setPlace(member, {0.0f, 0.0f, 0.0f});                                // the formation finds the place of its members itself
         refreshNode(member);
@@ -118,7 +133,7 @@ void force3dVisibility(Call& call) {
     const bool forAll = call.count() == 1;
     Vehicle* const unit = forAll ? nullptr : call.pointed<Vehicle>(0);
     const bool on = call.boolean(forAll ? 0 : 1);
-    if (unit != nullptr) unit->always3d = on;
+    if (unit != nullptr) ::units::roleOf(unit).forcedVisible = on;           // a role owner: its forced visibility lives in the owner of the role owner layer
     else everything3d() = on;
 }
 
@@ -168,8 +183,9 @@ void isInBorderZone(Call& call) {
 }
 // GetBorderZone() -> lowest corner, highest corner of the map
 void getBorderZone(Call& call) {
-    call.pushVector(owners::game<Ref<Game>>().get()->borderLow);
-    call.pushVector(owners::game<Ref<Game>>().get()->borderHigh);
+    const ::map::Edge& edge = ::map::edgeOf(owners::game<Ref<Game>>().get());
+    call.pushVector({edge.west, edge.low, edge.north});
+    call.pushVector({edge.east, edge.high, edge.south});
 }
 // GetBorderCross(unit or place, direction in degrees) -> where the way leaves the map. With a unit the direction counts from its heading
 void getBorderCross(Call& call) {
@@ -217,7 +233,7 @@ void failureRepairEnable(Call& call) {
     if (ship != nullptr && ship->is(Kind::Ship)) enableFailureRepair(ship, call.boolean(1));
 }
 void setRepairEffectivity(Call& call) {
-    if (Ship* const ship = call.object<Ship>(0)) ship->repairEffectivity = call.number(1);
+    if (Ship* const ship = call.object<Ship>(0)) ships::vehicleRepair(ship).hullRate = call.number(1);
 }
 void repairAddTimeDelay(Call& call) {
     if (Ship* const ship = call.object<Ship>(0)) ship->repairDelay = std::clamp(ship->repairDelay + call.number(1), 0.0f, 1e10f);

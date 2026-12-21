@@ -3,7 +3,7 @@
 #include "xnetwork93a2c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork93a2c0e {
+namespace game::xlayout93a2c0e {
 namespace {
 // 93A2C0
 SessionMessage9B* SessionMessage9B_Construct(SessionMessage9B* self, s32 arg1, s32 arg2, s32 arg3) {
@@ -159,27 +159,12 @@ void Session_HandleWarningStringMessage(Session* self, s32 manager, u32) {
     }
 }
 
-// 98E340
-Object_13* function_98E340(Object_13* self, u32 arg1, Object_14* object) {
-    self->field_0.address = 0;
-    if (object && arg1 != 0u) {
-        const u32 value_18 = object->field_18;
-        auto* child_0 = &object->field_4;
-        auto* object2 = value_18 < 16u ? child_0 : child_0->field_0.get();
-        if (addressOf(object2) <= arg1 && value_18 >= 16u) child_0 = child_0->field_0.get();
-    }
-    self->field_0.address = addressOf(object);
-    self->field_4 = arg1;
-    return self;
-}
-
 // 992B30
 s32 function_992B30(Object_16* self, s32 arg1) {
     const s32 value_4 = self->field_4;
     return arg1 * 80 + self->field_4;
 }
 
-// ---- functions whose arguments come in registers
 void enter_96F090(Cpu& c) { enterPrivate(c, 2, [&] { return Session_HandleHitFeedbackMessage(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_11*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
@@ -193,13 +178,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessageE6_Construct), "auto_network", "SessionMessageE6_Construct", GAME_MEMBER(SessionMessageE6_Construct)},
     {s32(game::exe::fn::network::BSP_Session_HandleHitFeedbackMessage), "auto_network", "Session_HandleHitFeedbackMessage", enter_96F090},
     {EXE_ROW(fn::network::BSP_Session_HandleWarningStringMessage), "auto_network", "Session_HandleWarningStringMessage", GAME_MEMBER(Session_HandleWarningStringMessage)},
-    {EXE_ROW(fn::network::fn_98E340), "auto_network", "function_98E340", GAME_MEMBER(function_98E340)},
     {EXE_ROW(fn::network::fn_992B30), "auto_network", "function_992B30", GAME_MEMBER(function_992B30)},
 };
 extern "C" const x32::Fn k3a_0093A2C0 = GAME_MEMBER(SessionMessage9B_Construct); extern "C" void k3_0093A2C0(x32::Cpu& c) { k3a_0093A2C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0098E340 = GAME_MEMBER(function_98E340); extern "C" void k3_0098E340(x32::Cpu& c) { k3a_0098E340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00992B30 = GAME_MEMBER(function_992B30); extern "C" void k3_00992B30(x32::Cpu& c) { k3a_00992B30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0096F090 = &::game::xnetwork93a2c0e::enter_96F090; extern "C" void k3_0096F090(x32::Cpu& c) { k3a_0096F090(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0096F090 = &::game::xlayout93a2c0e::enter_96F090; extern "C" void k3_0096F090(x32::Cpu& c) { k3a_0096F090(c); }   // K3 direct target (batch 6: adapter of this module)

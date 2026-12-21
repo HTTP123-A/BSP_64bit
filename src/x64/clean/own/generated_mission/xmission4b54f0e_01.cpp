@@ -298,19 +298,7 @@ Object_24* Game_OnQuitConfirmation(Game* self) {
 
 // 4BC4E0
 void Game_SetPresenceContext(Game* self) {
-    if (exe::XenonSystemManager_HasSelectedUser(g_F8ABE8)) {
-        exe::function_A4D3F2(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 32769, 4);
-    }
     self->presenceDirty = 1;
-}
-
-// 4BC520
-void Game_CreateFriendsEnumerator(Game* self) {
-    Object_25 local{};
-    const s32 result = exe::function_A4D3FE(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 100, &local.field_4, &local);
-    if (result == 0 && exe::function_A4D3F8(local.field_0, &self->field_22DE, 19796, &self->field_7034, result) == 0) {
-        call(imported(kImport_CloseHandle), 0, {local.field_0});
-    }
 }
 
 x32::Rep rows[] = {
@@ -324,11 +312,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Game_ParticipantSideHasRoom), "auto_mission", "Game_ParticipantSideHasRoom", GAME_MEMBER(Game_ParticipantSideHasRoom)},
     {EXE_ROW(fn::mission::Game_OnQuitConfirmation), "auto_mission", "Game_OnQuitConfirmation", GAME_MEMBER(Game_OnQuitConfirmation)},
     {EXE_ROW(fn::mission::Game_SetPresenceContext), "auto_mission", "Game_SetPresenceContext", GAME_MEMBER(Game_SetPresenceContext)},
-    {EXE_ROW(fn::other::BSP_Game_CreateFriendsEnumerator), "auto_mission", "Game_CreateFriendsEnumerator", GAME_MEMBER(Game_CreateFriendsEnumerator)},
 };
 extern "C" const x32::Fn k3a_004BB440 = GAME_MEMBER(Game_ClaimParticipantRecord); extern "C" void k3_004BB440(x32::Cpu& c) { k3a_004BB440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BB850 = GAME_MEMBER(Game_ParticipantSideHasRoom); extern "C" void k3_004BB850(x32::Cpu& c) { k3a_004BB850(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004BC520 = GAME_MEMBER(Game_CreateFriendsEnumerator); extern "C" void k3_004BC520(x32::Cpu& c) { k3a_004BC520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B6BC0 = GAME_MEMBER(Game_HasLocalPlayerSlot); extern "C" void k3_004B6BC0(x32::Cpu& c) { k3a_004B6BC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BB160 = GAME_MEMBER(Game_ResetParticipantTable); extern "C" void k3_004BB160(x32::Cpu& c) { k3a_004BB160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BB660 = GAME_MEMBER(Game_RestoreMissionParticipantRecord); extern "C" void k3_004BB660(x32::Cpu& c) { k3a_004BB660(c); }   // K3 direct target

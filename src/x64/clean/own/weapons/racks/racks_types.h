@@ -5,6 +5,7 @@
 
 namespace weapons::racks {
 using namespace weapons::shots;
+const Vec3* aimAt(Gun* rack, const Vec3* target, const Vec3* velocity);
 namespace calls {
 using namespace weapons::guns::calls;
 using namespace weapons::shots::calls;
@@ -19,7 +20,7 @@ inline s32 sessionMode() { return global<s32>(owners::game<u32>() + 0x1FE4); }
 inline bool decidesHere() { const s32 mode = sessionMode(); return mode == kAlone || mode == kHost; }
 enum Receiver : s32 { kEverybody = 1, kTheHost = 2 };                     // ?
 struct Message { u32 words[24]; };                                        // longer than the longest one
-inline void route(void* to, u32 message, s32 receiver) { call(exe::fn::message::sendToHost, to, {message, receiver, 0}); }
+inline void route(void* to, game::Word message, s32 receiver) { call(exe::fn::message::sendToHost, to, {message, receiver, 0}); }
 
 constexpr int kPlaces = game::limits::kRoundsPerRack;                    // rounds on one rack
 constexpr s32 kAnyOrdnance = 42;

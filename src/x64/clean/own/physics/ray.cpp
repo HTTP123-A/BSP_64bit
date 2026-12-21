@@ -7,15 +7,24 @@ namespace {
 constexpr double kOnSurface = 1e-3;
 constexpr int kMostSteps = 64;
 
-bool enterBall(float radius, Vec3 start, Vec3 along, RayHit& hit) {       // around zero
-    const float a = lengthSquared(along), b = dot(start, along), c = lengthSquared(start) - radius * radius;
-    if (c < 0.0f) { hit = {start, unit(along)}; return true; }
-    const float inside = b * b - a * c;
+bool enterBall(float radius, const Pose& pose, Vec3 start, Vec3 end, RayHit& hit) {
+    const Vec3 from = pose.toLocal(start), along = pose.toLocal(end) - from;
+    const float a = lengthSquared(along), b = 2.0f * dot(from, along), c = lengthSquared(from) - radius * radius;
+    const float inside = b * b - 4.0f * a * c;
     if (inside < 0.0f || a <= 0.0f) return false;
-    const float part = (-b - std::sqrt(inside)) / a;
-    if (part < 0.0f || part > 1.0f) return false;
-    hit.place = start + along * part;
-    hit.normal = unit(hit.place);
+    const float root = std::sqrt(inside), part = (-b - root) / (2.0f * a);
+    if (part > 1.0f) return false;
+    Vec3 normal;
+    if (part < 0.0f) {
+        if ((root - b) / (2.0f * a) < 0.0f) return false;
+        hit.place = start;
+        normal = end - start;
+    } else {
+        hit.place = start + (end - start) * part;
+        normal = hit.place - pose.place;
+    }
+    const float size = length(normal);
+    hit.normal = size > 0.0f ? Vec3{normal.x / size, normal.y / size, normal.z / size} : normal;
     return true;
 }
 bool enterBrick(Vec3 half, Vec3 start, Vec3 along, RayHit& hit) {
@@ -48,12 +57,12 @@ bool enterConvex(const Shape& shape, Vec3 start, Vec3 along, RayHit& hit) {     
 }
 }  // namespace
 
-bool hitByRay(const Shape& shape, Vec3 start, Vec3 end, RayHit& hit) {
+static bool castRay(ShapeKind kind, const Shape& shape, Vec3 start, Vec3 end, RayHit& hit) {
     const Pose pose = shape.local.then(shape.body->pose);
     const Vec3 from = pose.toLocal(start), along = pose.turn.applyInverse(end - start);
     bool isHit = false;
-    switch (shape.kind) {
-    case ShapeKind::ball: isHit = enterBall(static_cast<const Ball&>(shape).radius, from, along, hit); break;
+    switch (kind) {
+    case ShapeKind::ball: return enterBall(static_cast<const Ball&>(shape).radius, pose, start, end, hit);
     case ShapeKind::box: isHit = enterBrick(static_cast<const Brick&>(shape).half, from, along, hit); break;
     case ShapeKind::cylinder:
     case ShapeKind::hull: isHit = enterConvex(shape, from, along, hit); break;
@@ -63,11 +72,19 @@ bool hitByRay(const Shape& shape, Vec3 start, Vec3 end, RayHit& hit) {
     return isHit;
 }
 
-static bool rayEntry(void*, RayHit* hit, const Shape* shape, const Vec3* start, const Vec3* end) { return hitByRay(*shape, *start, *end, *hit); }
+bool hitByRay(const Shape& shape, Vec3 start, Vec3 end, RayHit& hit) {
+    return castRay(shape.kind, shape, start, end, hit);
+}
+
+// The caller has already selected the shape-specific routine.
+template<ShapeKind kind>
+static bool rayEntry(void*, RayHit* hit, const Shape* shape, const Vec3* start, const Vec3* end) {
+    return castRay(kind, *shape, *start, *end, *hit);
+}
 static x32::Rep rows[] = {
-    {0xC50740, "physics", "ball", GAME_MEMBER(rayEntry)},
-    {0xC50DD0, "physics", "brick", GAME_MEMBER(rayEntry)},
-    {0xC44780, "physics", "convex", GAME_MEMBER(rayEntry)},
+    {0xC50740, "physics", "ball", GAME_MEMBER(rayEntry<ShapeKind::ball>)},
+    {0xC50DD0, "physics", "brick", GAME_MEMBER(rayEntry<ShapeKind::box>)},
+    {0xC44780, "physics", "convex", GAME_MEMBER(rayEntry<ShapeKind::hull>)},
 };
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_ray() { return registered; }

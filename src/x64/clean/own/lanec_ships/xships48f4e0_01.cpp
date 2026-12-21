@@ -1,6 +1,7 @@
 // xships48f4e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/shared/attack_trace.h"
 #include "xships48f4e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -227,6 +228,8 @@ String* STL_StringControllerNamesPair_CopyConstruct(String* self, String* string
 void MBombPlatform_Tick(MBombPlatform* self, s32 extra, float x1) {
     exe::Gun_FixedStepTick(self, x1);
     auto* plane_E0 = self->plane_E0.get();
+    if (attack_trace::listener && (!plane_E0 || !plane_E0->inWorld || plane_E0->dead || plane_E0->dying || plane_E0->removed))
+        attack_trace::listener->event(self->plane_E0.address, "event=rack result=%s", !plane_E0 ? "parent" : !plane_E0->inWorld ? "world" : plane_E0->dead ? "dead" : plane_E0->dying ? "dying" : "removed");
     if (plane_E0 && plane_E0->inWorld != 0 && plane_E0->dead == 0 && plane_E0->dying == 0 && plane_E0->removed == 0) {
         BombProjectile* bombProjectile_44 = pointer<BombProjectile>(at<s32>(self, -712));
         while (bombProjectile_44) {
@@ -238,9 +241,12 @@ void MBombPlatform_Tick(MBombPlatform* self, s32 extra, float x1) {
         if (callVirtual<bool>(self->plane_E0.get(), 121)) {
             call(u32(at<s32>(pointer<u8>(at<s32>(self, -784)), 516)), advance(self, -784), {x1});
         }
+        if (attack_trace::listener && (!self->field_188 || !(x1 > 0) || !(self->field_184 < 0)))
+            attack_trace::listener->event(self->plane_E0.address, "event=rack result=%s timer=%.9g", !self->field_188 ? "pending" : !(x1 > 0) ? "step" : "timer", self->field_184);
         if (self->field_188 != 0 && x1 > 0.0f && 0.0f > self->field_184) {
             auto* session = as<Session>(advance(self, -784));
             if (!call<bool>(u32(at<s32>(pointer<u8>(at<s32>(self, -784)), 464)), session, {1})) {
+                if (attack_trace::listener) attack_trace::listener->event(self->plane_E0.address, "event=rack result=readiness ammo=%d", self->field_174);
                 if (self->field_A8 != 0 || self->field_174 <= 0) self->field_188 = 0;
             }
             else {
@@ -254,6 +260,7 @@ void MBombPlatform_Tick(MBombPlatform* self, s32 extra, float x1) {
                     dropAttitudeGate = callVirtual<s32>(self->plane_E0.get(), 122, {self->field_E8->field_34});
                     self->field_188 = 0;
                 }
+                if (attack_trace::listener) attack_trace::listener->event(self->plane_E0.address, "event=rack result=%s", u8(dropAttitudeGate) ? "dispatch" : "attitude");
                 if (u8(dropAttitudeGate) != 0) {
                     struct { GunFireMessage part; u8 rest[30]; } gunFireMessage_{};
                     GunFireMessage& gunFireMessage = gunFireMessage_.part;
@@ -775,69 +782,6 @@ void NativeString_ReleaseStorage(String* self) {
     as<String>(&self->characters)->destroy();
 }
 
-// 93BED0
-// to polish: 6 places without a name, block left with break
-void ShipSystems_RollComponentFailure(ShipSystems* self, Object_5* object, float x2) {
-    const s32 value_1FE4 = g_E188A8->field_1FE4;
-    if (value_1FE4 == 0 || value_1FE4 == 1) {
-        const s32 value_34 = object->field_34;
-        if (value_34 != -1) {
-            auto* damageSection = exe::UnitTickableEntity_FindDamageSection(self->unitTickableEntity_0, object->field_30, value_34);
-            if (damageSection) {
-                float x{};
-                do {
-                    auto* damageSection2 = (*damageSection).get();
-                    const float x_28 = damageSection2->field_28;
-                    if (!(0.0f > x_28)) {
-                        const float x_2C = damageSection2->field_2C;
-                        if (!(0.0f > x_2C)) {
-                            x = x_28 * x2 / x_2C;
-                            break;
-                        }
-                    }
-                    auto* singleton = exe::GameSettings_GetSingleton(0);
-                    auto* singleton2 = exe::GameSettings_GetSingleton(0);
-                    x = singleton->field_3DC * x2 / singleton2->field_3E0;
-                } while (false);
-                if (!(exe::Random_UniformFloatRange(1, 0, 1.0f) > x)) {
-                    const s32 value_30 = object->field_30;
-                    auto* failureRowByKind = exe::ShipGlobals_FindFailureRowByKind(exe::GameSettings_GetSingleton(0), value_30);
-                    if (failureRowByKind) {
-                        auto* object2 = &self->field_14;
-                        const s32 value = addressOf(advance(failureRowByKind, 4));
-                        Object_2 local{};
-                        auto* result = exe::function_93A940(object2, &local);
-                        u32 local2[2]{};
-                        auto* result2 = exe::function_93A910(object2, local2);
-                        Object_2 local3{};
-                        auto* result3 = exe::function_93A940(object2, &local3);
-                        u32 local4[2]{};
-                        if (!exe::function_93A5D0(exe::named_row_find_iterator(local4, value, result2->field_0, result2->field_4, result->field_0, result->field_4), result3)) {
-                            struct { String part; u8 rest[52]; } string_{};
-                            String& string = string_.part;
-                            string.characters.address = 0;
-                            at<s32>(&string, 8) = 0;
-                            const s32 value_302 = object->field_30;
-                            at<float>(&string, 12) = failureRowByKind->field_C;
-                            string.length = value_302;
-                            exe::NativeString_AssignHeader(&string.characters, value);
-                            const s32 construct = exe::SessionMessage9B_Construct(advance(&string, 16), object->field_30, object->field_34, 1);
-                            exe::Session_RouteMessage(self->unitTickableEntity_0, construct, 7, 0);
-                            at<s32>(&string, 16) = kTable_SessionMessageRoot;
-                            exe::function_93BC30(object2, &string);
-                            exe::WarningManager_FireFailure(g_F8A0C4, self->unitTickableEntity_0, &string.characters, at<s32>(&string, 12));
-                            exe::MissionScoring_RecordComponentFailure(g_E188A8->missionScoring_21A0, self->unitTickableEntity_0, object, string.length);
-                            callVirtual(self->unitTickableEntity_0.get(), 135, {value, object});
-                            self->field_44 = 0;
-                            exe::NativeString_ReleaseStorage(&string);
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 // B7F1B0
 // to polish: 3 places without a name
 Object_34* STL_ResourceParserMap_ConstructNode(Object_34* self, s32 arg1, s32 arg2, s32 arg3, String* string, s32 arg5) {
@@ -924,7 +868,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_List_Clear_008E7EB0), "lanec_ships", "STL_List_Clear", GAME_MEMBER(STL_List_Clear)},
     {EXE_ROW(fn::ships::fn_93A940), "lanec_ships", "function_93A940", GAME_MEMBER(function_93A940)},
     {EXE_ROW(fn::other::BSP_NativeString_ReleaseStorage_0093ac30), "lanec_ships", "NativeString_ReleaseStorage", GAME_MEMBER(NativeString_ReleaseStorage)},
-    {EXE_ROW(fn::shipSystems::rollComponentFailure), "lanec_ships", "ShipSystems_RollComponentFailure", GAME_MEMBER(ShipSystems_RollComponentFailure)},
     {EXE_ROW(fn::files::STL_ResourceParserMap_ConstructNode), "lanec_ships", "STL_ResourceParserMap_ConstructNode", GAME_MEMBER(STL_ResourceParserMap_ConstructNode)},
     {EXE_ROW(fn::ships::STL_ResourceParserMap_AllocateNode), "lanec_ships", "STL_ResourceParserMap_AllocateNode", GAME_STDCALL(STL_ResourceParserMap_AllocateNode)},
     {EXE_ROW(fn::cloudInstance::setAlpha), "lanec_ships", "CloudInstance_SetAlpha", GAME_MEMBER(CloudInstance_SetAlpha)},

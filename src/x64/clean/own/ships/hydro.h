@@ -7,8 +7,7 @@
 #include "ship_calls.h"
 #include "../physics/physics_types.h"
 #include "../shared/vectors.h"
-#include <mutex>
-#include <shared_mutex>
+#include "ship_memory.h"
 
 namespace ships::hydro {
 using game::physics::Body; using game::physics::Motion; using game::Pose; using game::Turn;
@@ -50,45 +49,11 @@ struct HullInWater {
 Vec3 oldHeel(const HullInWater& hull);                                       // the first heel law: the same for every ship, at most 15 degrees
 Vec3 waveRoll(const HullInWater& hull, u32 phase, bool fadeUnderWater);      // rolling and pitching in the waves of the mission
 float submergedShare(float meanAbove, float meanHeight);                     // of a submarine: 0 on the water .. 1 under it
-struct HeelLaw { bool isOn, subFade; };
-const HeelLaw& heelLaw();                                                    // [heel] model=1: HEEL2; sub_waveroll=1: the wave roll of a diving submarine fades
+struct HeelLaw { bool isOn, subFade; bool sea = false; };
+const HeelLaw& heelLaw();                                                    // [heel] model=1: HEEL2; sub_waveroll=1: the wave roll of a diving submarine fades;
+                                                                             // sea=1 (with model=1): heel2 rolls and pitches by sea_motion.h, waveRoll is not used
 Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull);       // HEEL2: the lean of a real ship in a turn, by kind
 void setHeelLawForTest(const HeelLaw& law);                                  // tests/ships/hydro_test.cpp: the exe has the first law
 
-// ---- per ship memory of the laws (HEEL2, turn loss): one slot per controller, only the step of that controller writes it
-template <class T> class ShipMemory {
-public:
-    T& of(const HullBody* controller, const Ship* ship, bool& isNew);
-private:
-    struct Slot { u32 controller, ship, lastStep; T value; };
-    static constexpr u32 kSlots = game::limits::kShipsRemembered;
-    Slot slots[kSlots] = {};
-    std::shared_mutex lock;
-};
-template <class T> T& ShipMemory<T>::of(const HullBody* controller, const Ship* ship, bool& isNew) {
-    const u32 key = addressOf(controller), owner = addressOf(ship), now = global<u32>(::game::exe::var::stepNumber), home = (key >> 4) % kSlots;
-    {
-        std::shared_lock reading(lock);
-        for (u32 k = 0; k < kSlots; ++k) {
-            Slot& slot = slots[(home + k) % kSlots];
-            if (slot.controller == key) {
-                if (slot.ship != owner) break;                               // the controller was used again by another ship
-                slot.lastStep = now; isNew = false;
-                return slot.value;
-            }
-            if (!slot.controller) break;
-        }
-    }
-    std::unique_lock writing(lock);
-    Slot* pick = nullptr;
-    u32 oldest = 0;
-    for (u32 k = 0; k < kSlots; ++k) {                                       // its own slot, a free one, or the one unused for the longest time
-        Slot& slot = slots[(home + k) % kSlots];
-        if (slot.controller == key || !slot.controller) { pick = &slot; break; }
-        if (!pick || now - slot.lastStep > oldest) { pick = &slot; oldest = now - slot.lastStep; }
-    }
-    *pick = {key, owner, now, T{}};
-    isNew = true;
-    return pick->value;
-}
+inline u32 simulationStep() { return static_cast<u32>(stepNumber()); }
 }  // namespace ships::hydro

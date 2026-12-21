@@ -108,13 +108,9 @@ struct ShipAi {
     u8 unknown_124[0x9A0];
     s32 field_AC4;
     u8 unknown_AC8[0x8];
-    s32 field_AD0;
-    s32 field_AD4;
-    s32 field_AD8;
+    s32 shellBowTubes[3];
     u8 unknown_ADC[0x4];
-    s32 field_AE0;
-    s32 field_AE4;
-    s32 field_AE8;
+    s32 shellSternTubes[3];
     u8 unknown_AEC[0xC];
     ObserverMember9348 field_AF8;
     u8 unknown_AFC[0x6D8];

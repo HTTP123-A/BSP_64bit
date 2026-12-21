@@ -61,7 +61,7 @@ Set-Location '$work'
 $envLines
 $idle
 `$t0 = [N64Idle]::Last()
-`$p = Start-Process -FilePath '$work\$Exe' -ArgumentList '$($args_.Replace("'", "''"))' -WorkingDirectory '$work' -PassThru -RedirectStandardOutput '$work\run$($i)_stdout.txt' -RedirectStandardError '$work\run$($i)_stderr.txt'
+`$p = Start-Process -FilePath '$work\$Exe' -ArgumentList '$($args_.Replace("'", "''"))' -WorkingDirectory '$work' -PassThru -RedirectStandardOutput '$work\run$($i)_stdout.txt' -RedirectStandardError '$work\run$($i)_stderr.txt'   # window-ok: the game exe (GUI); the wrapper itself runs hidden
 `$null = `$p.Handle   # keep the handle: without it ExitCode stays empty after Start-Process -PassThru
 `$why = ''
 `$sw = [Diagnostics.Stopwatch]::StartNew()

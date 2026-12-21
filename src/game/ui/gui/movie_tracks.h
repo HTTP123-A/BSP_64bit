@@ -257,7 +257,7 @@ inline void __fastcall updateTrack(MovieTrack* self, int /*edx*/, float time) {
             for (; child != nullptr; child = child->nextSibling) game::sceneNodeInvalidateSubtreePose(child);
         }
         entity = self->entity;
-        if (isKind(entity, 5)) static_cast<Unit*>(entity)->visibility = self->entity->isHidden != 0 ? 0.0f : 1.0f;
+        if (isKind(entity, 5)) ::units::roleOf(entity).visibility = self->entity->isHidden != 0 ? 0.0f : 1.0f;   // a unit: its visibility lives in units::RoleState
     }
     game::movieTrackRunDueActions(self, time);
 }

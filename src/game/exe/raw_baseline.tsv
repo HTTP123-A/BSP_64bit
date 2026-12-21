@@ -54,7 +54,7 @@
 1	src/game/core/audio_port/include/aup_env.h
 2	src/game/core/b8/b8_entry.cpp
 7	src/game/core/b8/b8_entry2.cpp
-27	src/game/core/b8/b8_patched.cpp
+26	src/game/core/b8/b8_patched.cpp
 2	src/game/core/b8/b8_ported.cpp
 1	src/game/core/platform_core/include/pcore_env.h
 3	src/game/core/vfs_asset/include/vfsa_env.h
@@ -263,7 +263,7 @@
 76	src/game/frontend_ui_lift/src/fu_game32_g0.cpp
 75	src/game/frontend_ui_lift/src/fu_game32_g1.cpp
 7551	src/game/frontend_ui_lift/src/fu_lifted_g0.h
-7532	src/game/frontend_ui_lift/src/fu_lifted_g1.h
+7529	src/game/frontend_ui_lift/src/fu_lifted_g1.h
 12	src/game/fxcam64/adapter32/fxcam64.cpp
 1	src/game/hard_lift/include/hl_core.h
 1	src/game/hard_lift/include/hl_env.h
@@ -349,7 +349,7 @@
 227	src/game/net_lift/src/nl_dcall_rows.cpp
 115	src/game/net_lift/src/nl_game32_g0.cpp
 114	src/game/net_lift/src/nl_game32_g1.cpp
-8756	src/game/net_lift/src/nl_lifted_g0.h
+8573	src/game/net_lift/src/nl_lifted_g0.h
 5877	src/game/net_lift/src/nl_lifted_g1.h
 11	src/game/net_lift/src/nl_lifted_hyb.h
 9	src/game/particles/hook/fxshadow.cpp
@@ -405,16 +405,16 @@
 6	src/game/script/module_keep.inc
 24	src/game/ui/gui/game_calls.h
 33	src/game/ui/gui/gui_keep.inc
-2008	src/game/ui_menu/lift/ui_00.cpp
+1944	src/game/ui_menu/lift/ui_00.cpp
 1706	src/game/ui_menu/lift/ui_01.cpp
-2006	src/game/ui_menu/lift/ui_02.cpp
-3633	src/game/ui_menu/lift/ui_03.cpp
+1981	src/game/ui_menu/lift/ui_02.cpp
+3599	src/game/ui_menu/lift/ui_03.cpp
 6039	src/game/ui_menu/lift/ui_04.cpp
 5031	src/game/ui_menu/lift/ui_05.cpp
 3652	src/game/ui_menu/lift/ui_06.cpp
 1954	src/game/ui_menu/lift/ui_07.cpp
 5379	src/game/ui_menu/lift/ui_08.cpp
-4536	src/game/ui_menu/lift/ui_09.cpp
+4513	src/game/ui_menu/lift/ui_09.cpp
 1381	src/game/ui_menu/lift/ui_10.cpp
 569	src/game/ui_menu/lift/ui_11.cpp
 1318	src/game/ui_menu/lift/ui_12.cpp
@@ -456,7 +456,7 @@
 85	src/x64/clean/own/crt.cpp
 2	src/x64/clean/own/effects/particle_looks.cpp
 1	src/x64/clean/own/effects/water_drops.cpp
-124	src/x64/clean/own/legacy/islands.cpp
+83	src/x64/clean/own/legacy/islands.cpp
 103	src/x64/clean/own/lua64.cpp
 1	src/x64/clean/own/menu/system/story.cpp
 1	src/x64/clean/own/menu/widgets/icons_texts.cpp

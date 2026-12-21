@@ -1,5 +1,6 @@
 // torpedo_crew.h - the computer at the torpedo tubes: where to aim, whether the tube can point there, and whether a friend would swim into the way.
 #pragma once
+#include "own/ai/ranges.h"
 #include "gunners.h"
 
 namespace weapon_cpp::torpedo_crew {
@@ -29,7 +30,7 @@ inline Found findCourse(const TorpedoCrew* crew, Actor* target, Plan& plan) {
     Unit* const ship = static_cast<Unit*>(static_cast<Entity*>(gun->parent));
     plan.tube = positionOf(gun);
     const Vec3 place = positionOf(target);
-    if (lengthOf(plan.tube - place) > smaller(crew->extraRange + 100.0f, ship->torpedoRange * 1.5f)) return Found::nothing;
+    if (lengthOf(plan.tube - place) > smaller(crew->extraRange + weapon_ranges::torpedoRangeMargin, ship->torpedoRange * 1.5f)) return Found::nothing;
     const Vec3 velocity = flat(velocityOf(target));
     Vec3 meeting;
     if (!meetingPoint(&plan.tube, &place, gun->ammunition->shot->swimSpeed, &velocity, &meeting)) return Found::nothing;
@@ -48,17 +49,17 @@ struct Run { float yaw; Vec3 end; };
 inline Run runOf(const Plan& plan, const Vec3& tubeForward) {
     const Vec3 curveEnd = plan.tube + tubeForward * (gapBetween(plan.yaw, plan.wantedYaw) / kDegree * 2.0f);
     const Vec3 way = unitOf(flat(plan.aim - curveEnd));
-    return {arcTangent(way.x, way.z), plan.tube + way * 1000.0f};
+    return {arcTangent(way.x, way.z), plan.tube + way * ::game::ai::ranges::approachMetres};
 }
 // would this other ship be near when the torpedo crosses its way?
 inline bool isInTheWay(Entity* ship, const Plan& plan, const Run& run, float torpedoSpeed) {
-    const Vec3 place = positionOf(ship), ahead = flat(ship->local.forward) * 1000.0f;
-    if (length2(plan.tube - place) > 2000.0f * 2000.0f) return false;
+    const Vec3 place = positionOf(ship), ahead = flat(ship->local.forward) * ::game::ai::ranges::approachMetres;
+    if (length2(plan.tube - place) > ::game::ai::ranges::nearMetres * ::game::ai::ranges::nearMetres) return false;
     Vec3 crossing;
     if (!linesCross(plan.tube, run.end, place - ahead, place + ahead, crossing)) return false;
     const float swims = lengthOf(flat(crossing - plan.tube));
     const Vec3 miss = flat(velocityOf(ship) * (swims / torpedoSpeed) + place - crossing);
-    return lengthOf(miss) < 200.0f + swims * 0.3f;
+    return lengthOf(miss) < weapon_ranges::torpedoMissMargin + swims * 0.3f;
 }
 inline bool isWaterFree(const Unit* ownShip, const Plan& plan, const Run& run, float torpedoSpeed) {
     for (const SeenNode* n = knowledgeOf(ownShip->side)->all; n != nullptr; n = n->next) {
@@ -72,9 +73,9 @@ inline bool isWaterFree(const Unit* ownShip, const Plan& plan, const Run& run, f
 inline bool isTooDeepFor(Unit* unit, const Actor* target) {                  // a submerged submarine can only be hit from another submarine
     if (target == nullptr || !isKind(target, kSubmarine)) return false;
     const Unit* const carrier = carrierOf(unit);
-    return carrier != nullptr && !isKind(carrier, kSubmarine) && !isAtTorpedoDepth(target);
+    return isKind(target, kSubmarine) && carrier != nullptr && !isKind(carrier, kSubmarine) && !isAtTorpedoDepth(target);   // 8FFFF4 asks the target again
 }
-inline bool isTooDeepToFire(Submarine* own) { return own != nullptr && positionOf(own).y <= own->periscopeDepth - 3.0f; }
+inline bool isTooDeepToFire(Submarine* own) { return own != nullptr && positionOf(own).y <= own->periscopeDepth - weapon_ranges::belowPeriscope; }
 
 inline void launchAlong(TorpedoCrew* crew, float heading) {
     Gun* const gun = crew->tube;
@@ -112,6 +113,7 @@ inline void __fastcall step(TorpedoCrew* crew, Edx, float dt) {
     if (carrier == nullptr || carrier->cannotLaunch != 0 || gun == nullptr) return;
     Actor* const target = targetOf(crew);
     if (target == nullptr) return;
+    if (isKind(target, kShip)) (void)isKind(target, kShip);                  // the exe asks twice and drops the answers (9000B5..9000D8)
     crew->untilLook -= dt;
     if (crew->untilLook > 0.0f) return;
     crew->untilLook = 0.2f;

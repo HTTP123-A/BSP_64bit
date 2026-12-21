@@ -13,7 +13,6 @@ constexpr u32 kTable_ShipAiSubAttack__ = game::exe::var::rdata::rdata_D2198C;   
 constexpr u32 kTable_ShipAiSubAttack___ = game::exe::var::rdata::rdata_D2195C;   // table of functions
 constexpr u32 kTable_ShipAiSubAttack____ = game::exe::var::rdata::rdata_D218F0;   // table of functions
 constexpr u32 kTable_ShipAiSubAttack_____ = game::exe::var::rdata::rdata_D21920;   // table of functions
-constexpr u32 kTable_WeaponDirectorAutoTarget = game::exe::var::rdata::rdata_D21B48;   // table of functions
 constexpr u32 kText_approach = game::exe::var::text::approach;   // "approach"
 constexpr u32 kText_fire = game::exe::var::text::fire;   // "fire"
 constexpr u32 kText_x = game::exe::var::rdata::rdata_D05704;   // "@>{"
@@ -21,7 +20,6 @@ inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 inline Ref<Object_7>& g_E188A8 = global<Ref<Object_7>>(game::exe::var::theGame);
 namespace exe {
-inline s32 AutoTarget_SearchStateInit(Word self, Word a1) { return callVia<s32>(k3_009F69C0, game::exe::fn::ai::BSP_AutoTarget_SearchStateInit, self, {a1}); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }

@@ -10,8 +10,10 @@ using namespace curve;
 inline void moveParticle(Particle* self, float share, float dt) {
     const ParticleDefinition& kind = *self->definition;
     self->velocity = scaled(self->startVelocity, valueAt(kind.speed, share));
-    self->velocity.y += valueAt(kind.gravity, share) * self->gravityFactor;
-    addScaled(self->velocity, wind(), valueAt(kind.wind, share) * self->windFactor);
+    const float gravity = valueAt(kind.gravity, share);
+    addScaled(self->velocity, {0.0f * gravity, gravity, 0.0f * gravity}, self->gravityFactor);
+    const Vec3 breeze = scaled(wind(), valueAt(kind.wind, share));
+    addScaled(self->velocity, breeze, self->windFactor);
     if (kind.drift) addScaled(self->velocity, self->driftVelocity, valueAt(kind.drift, share));
     addScaled(self->position, self->velocity, dt);
 }

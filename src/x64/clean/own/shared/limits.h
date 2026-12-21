@@ -76,6 +76,10 @@ inline constexpr int32_t kShotKindCount = 21;
 //   Lua's missiles of today were planes, of which a battle has a few dozen at most; 128 leaves room for big salvos. 128 x ~300 bytes.
 inline constexpr int32_t kMissilesInFlight = 128;
 
+// ---- ships whose vertical launch cells have lids (weapons/missiles/vls_lid_nodes.h): each ship that made a cell launch, with or without lids
+// (a ship without lids is kept too, so its model is searched once). Full = the ship asked longest ago gives its place. 32 x ~12 KB.
+inline constexpr int32_t kShipsWithVlsLids = 32;
+
 // ---- the hit test of one fixed step of a shot (weapons/game_calls.h FlightLines, weapons/hit_test.h)
 // kFlightLinesPerTest: a step is tested as up to this many straight pieces (also shots/impact.cpp Segments) (FlightLines: 8 x 24 bytes + count = 0xC4). Fixed by that layout:
 //   the game's hit::widen 0x428420, hit::meetsObject 0x98B370 and the sea tests 0x84B380 / 0x84B4B0 read it (static_assert there).
@@ -89,8 +93,7 @@ inline constexpr int32_t kRacksPerPlane = 8;
 inline constexpr int32_t kPlanesPerSquadron = 7;
 
 // ---- orders of a unit (weapons/director/director_types.h Director::kSlots)
-// kOrdersInQueue: the queue of a ship, plane or fort holds 10 orders (Director+0x54: 11 slots, the last one stays empty; paths[10] after the
-//   override). Fixed by the layout of the game's Director (0x260 bytes, made by translated code: constructBase 0x720180, copyBase 0x720450).
+// The shell has one path per order and an extra slot for the removed head.
 inline constexpr int32_t kOrdersInQueue = 10;
 
 // ---- racks and catapults (weapons/racks)

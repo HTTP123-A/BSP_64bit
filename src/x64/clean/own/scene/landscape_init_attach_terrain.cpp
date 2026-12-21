@@ -70,8 +70,10 @@ s32 Landscape_InitAttachTerrain(Landscape* self) {
     if (self->definition->kind == 1) readShallowWater(self, self->definition->properties);
 
     SpatialNode* node = &self->field_1E4;
-    node->matrices[node->matrixCount].address = addressOf(&self->field_344);
-    ++node->matrixCount;
+    if (u32(node->matrixCount) < 10) {
+        node->matrices[node->matrixCount].address = addressOf(&self->field_344);
+        ++node->matrixCount;
+    }
     node->owner.address = addressOf(self);
     Box box{};
     callVirtual(self->field_3D0.get(), 3 /* GetBounds */, {&box});

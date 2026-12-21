@@ -39,50 +39,42 @@ MovCam* MovCam_EnsureTarget(MovCam* self) {
     return self->movCam_30.get();
 }
 
-// 5CD260
-// to polish: 2 places without a name
-void VehicleCameraArray_ReserveCapacity(VehicleCameraArray* self, s32 arg1) {
-    if (arg1 < 1) arg1 = 1;
-    if (self->field_8 >= arg1) return;
-    auto* new_ = exe::operator_new(arg1 * 92);
-    for (s32 i = 0; i < self->field_4; ++i) {
-        const s32 value = i * 92;
-        auto* vehicleCameraRow = as<VehicleCameraRow>(&new_->items_0[value]);
-        if (vehicleCameraRow) exe::VehicleCameraRow_CopyConstruct(vehicleCameraRow, &self->field_0->items_0[value]);
+void VehicleCameraArray_ReserveCapacity(VehicleCameraArray* cameras, s32 capacity) {
+    if (capacity < 1) capacity = 1;
+    if (capacity <= cameras->field_8) return;
+    const u32 bytes = static_cast<u32>(capacity) * static_cast<u32>(sizeof(Object_5));
+    auto* block = exe::operator_new(bytes);
+    for (s32 i = 0; i < cameras->field_4; ++i) {
+        auto* to = block + i;
+        if (to) exe::VehicleCameraRow_CopyConstruct(to, cameras->field_0.get() + i);
     }
-    const s32 value2 = 0;
-    for (s32 j = 0; j < self->field_4; ++j) {
-        auto* child_0 = self->field_0.get();
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(child_0, j * 92 + 4));
-        auto* string = as<String>(child_0 + j);
-        if (sizedStoragePool) {
-            const s32 value3 = string->length + 1;
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool, value3, 1);
+    for (s32 i = 0; i < cameras->field_4; ++i) {
+        auto* name = as<String>(cameras->field_0.get() + i);
+        if (auto* storage = as<SizedStoragePool>(name->characters.get())) {
+            const u32 size = static_cast<u32>(name->length) + 1;
+            auto* pool = exe::SizedStoragePool_GetSingleton(storage);
+            exe::SizedStoragePool_ReturnBlock(pool, pool, storage, size, 1);
         }
     }
-    exe::free(self->field_0);
-    self->field_0.address = addressOf(new_);
-    self->field_8 = arg1;
+    exe::free(cameras->field_0);
+    cameras->field_0.address = addressOf(block);
+    cameras->field_8 = capacity;
 }
 
-// 5CD640
-void VehicleCameraArray_Resize(VehicleCameraArray* self, s32 arg1) {
-    if (arg1 > self->field_8) exe::VehicleCameraArray_ReserveCapacity(self, arg1);
-    for (s32 i = self->field_4; i < arg1; ++i) {
-        auto* string = as<String>(self->field_0.get() + i);
-        if (string) {
-            string->length = 0;
-            string->characters.address = 0;
-            exe::VehicleCameraLimits_Initialize(advance(string, 72));
-        }
+void VehicleCameraArray_Resize(VehicleCameraArray* cameras, s32 count) {
+    if (count > cameras->field_8) exe::VehicleCameraArray_ReserveCapacity(cameras, count);
+    for (s32 i = cameras->field_4; i < count; ++i) {
+        auto* row = as<VehicleCameraRow>(cameras->field_0.get() + i);
+        if (!row) continue;
+        row->field_0 = 0;
+        row->field_4 = 0;
+        exe::VehicleCameraLimits_Initialize(&row->field_48);
     }
-    while (arg1 < self->field_4) {
-        --self->field_4;
-        auto* string2 = as<String>(self->field_0.get() + self->field_4);
-        string2->destroy();
+    while (count < cameras->field_4) {
+        --cameras->field_4;
+        as<String>(cameras->field_0.get() + cameras->field_4)->destroy();
     }
-    self->field_4 = arg1;
+    cameras->field_4 = count;
 }
 
 // 5CD820

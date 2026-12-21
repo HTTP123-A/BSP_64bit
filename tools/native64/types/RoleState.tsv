@@ -1,0 +1,161 @@
+# The state of the role owner layer (constructor 77EED0, words +1D8..+30F) that moves into units::RoleState (own/ships/role_state.h): units, squadrons, bombs, torpedoes.
+# One owner per object, made in 77EED0 and ended in 77E380. Everything else of the object stays.
+type	RoleState
+shell	RoleStateShell	310
+native	RoleState
+field	0	1E8	-	-	ignore(other words of the object)
+field	1E8	9C	-	-	ignore(the sightings: type Sighting, three of 0x34 bytes)
+field	284	4	group	group	copy
+field	288	1	syncPriority	syncPriority	copy
+field	289	3	-	-	ignore(other words of the role owner)
+field	28C	4	spawnRequest	spawnRequest	copy
+field	290	1	playerCommand	playerCommand	copy
+field	291	3	-	-	ignore(other words of the role owner)
+field	294	4	activeStep	activeStep	copy
+field	298	18	-	-	ignore(two network lists, peer holders and queued replication rows: empty in a single player game (DESIGN H1 12 A1 flights), the destructor says it if not)
+field	2B0	14	-	-	ignore(the target watcher of the last attacker: class table, links array, armed byte; dead since the owner keeps the attacker with a host watcher, DESIGN H1 12 B3)
+field	2C4	4	attacker	lastHit.attacker	copy
+field	2C8	2	attackerId	lastHit.attackerId	copy
+field	2CA	2	-	-	ignore(the half word behind the attacker's id: nobody reads it)
+field	2CC	4	attackerCategory	lastHit.attackerCategory	copy
+field	2D0	4	attackerSide	lastHit.attackerSide	copy
+field	2D4	4	weapon	lastHit.weapon	copy
+field	2D8	4	player	lastHit.player	copy
+field	2DC	4	owner	lastHit.owner	copy
+field	2E0	2	attackerNumber	lastHit.attackerNumber	copy
+field	2E2	2	-	-	ignore(the half word behind the attacker's number: nobody reads it)
+field	2E4	4	time	lastHit.time	copy
+field	2E8	4	credit	lastHit.credit	copy
+field	2EC	4	quickSyncUntil	quickSyncUntil	copy
+field	2F0	1	forcedVisible	forcedVisible	copy
+field	2F1	3	-	-	ignore(the three bytes behind the forced visibility: nobody writes them)
+field	2F4	4	visibility	visibility	copy
+field	2F8	4	visibilityTarget	visibilityTarget	copy
+field	2FC	4	bestLevel	bestLevel	copy
+field	300	4	bestTime	bestTime	copy
+field	304	4	cost	cost	copy
+field	308	4	sellTime	sellTime	copy
+field	30C	4	powerUpPlayer	powerUpPlayer	copy
+row	77EED0	roleOwnerConstruct	make
+row	77E380	roleOwnerDestruct	end
+row	77F7B0	applyDelayedEntityMessage	use
+row	77A650	expireAtScheduledTime	use
+row	7F22E0	squadronFollowLeaderPose	use
+row	77E830	attachLuaSelfWithResourceUsage	use
+row	77F0E0	activateAndRegister	use
+row	77CE60	recordDamageAttribution	use
+row	877B90	unitSetHealth	use
+row	77C160	netEntityWriteReplicationState	use
+row	77FAD0	netEntityReadReplicationState	use
+row	6F3270	commandBuildingOnHealthChanged	use
+row	6F4D10	commandBuildingHandleMessageD3	use
+row	9744C0	killWarningConstruct	use
+row	9813A0	warningManagerReportLoss	use
+row	91BDA0	missionScoringRecordUnitKill	use
+row	915F20	missionScoringRecordHitDamage	use
+row	779AD0	contactAgeSeconds	use
+row	888FB0	playerCommandClear	use
+row	778890	unitIsOccupantOwner	use
+row	7788B0	unitIsFormationFollower	use
+row	7788D0	unitFormationLeader	use
+row	779820	entitySharesUnitGroup	use
+row	77BD70	unitGroupHandOverLeadership	use
+row	77C980	unitGroupReleaseMember	use
+row	77CA60	unitGroupSnapshotMembers	use
+row	77D600	entityIssueCommand	use
+row	77F940	unitGroupJoinOrMerge	use
+row	77FE80	sessionDispatchEntityKindMessage	use
+row	780120	sessionDispatchEntityMessage	use
+row	811E80	unitRouteUnitExited	use
+row	8193A0	unitPlaceAtWorldPosition	use
+row	8196B0	unitBroadcastRelocate	use
+row	779C60	unitSetVisibility	use
+row	815AA0	unitPublishEffectIntensity	use
+row	95E5B0	unitReadCommonLuaProperties	use
+row	956600	unitUpdateTimers	use
+row	8255B0	unitInstanceUpdate	use
+row	6FF270	unitIntensityScale	use
+row	779D00	unitKnownLevel	use
+row	953A80	unitReplaceFlyingBomb	use
+row	4F19A0	spawnPointDestruct	end
+row	6E2A20	bombProjectileDestruct	end
+row	7B3400	netPathDestruct	end
+row	4F2660	landConvoyDestruct	end
+row	77E810	unitOwnerEntityScalarDeletingDtor	end
+row	7EF9D0	planeSquadronDestruct	end
+row	87A410	unitTickableEntityDestruct	end
+row	72D950	gunDestruct	end
+row	959940	unitGameObjectDestruct	end
+row	87AC60	unitTickableEntityScalarDeletingDtor	end
+row	745AA0	landFortDestruct	end
+row	7D03A0	planeUnitInstanceDestruct	end
+row	81F3A0	unitVehicleBaseDestruct	end
+row	846A80	shipyardDestruct	end
+row	95A860	unitGameObjectScalarDeletingDtor	end
+row	6D3B10	airFieldDestruct	end
+row	74DEB0	landVehicleDestructBody	end
+row	700590	dummyTargetVehicleConstruct	make
+row	822700	unitVehicleBaseScalarDeletingDtor	end
+row	853110	submarineUnitDestruct	end
+row	758150	motherShipDestruct	end
+row	6FE570	mDestroyerScalarDeletingDtor	end
+row	758550	motherShipConstruct	make
+row	81ED40	unitVehicleBaseConstruct	make
+row	6FB300	cruiserConstruct	make
+row	6EB160	cargoConstruct	make
+row	6FE460	unitInstanceConstruct	make
+row	74BB00	landingShipConstruct	make
+row	6DFC90	battleshipConstruct	make
+row	852F10	submarineUnitConstruct	make
+row	857CD0	torpedoBoatConstruct	make
+row	6FE590	vehicleClassDestroyerCreateInstance	make
+row	951B60	planeDiveBomberUnitConstruct	make
+row	951D20	planeKamikazeUnitConstruct	make
+row	951C40	planeTorpedoBomberUnitConstruct	make
+row	6F5AE0	commandBuildingDestruct	end
+row	6EC7F0	mCatapultDestructBody	end
+row	6FC960	depthChargeProjectileConstruct	make
+row	80ACF0	rocketProjectileDestruct	end
+row	6FE8B0	dummy2DDestruct	end
+row	8562A0	torpedoProjectileDestruct	end
+row	6FF540	dummy2DDeletingAdjustor00	end
+row	6FF920	dummySubmarineDestructBody	end
+row	7B3200	netPathConstruct	make
+row	7F2C60	planeSquadronTickableEntityConstruct	make
+row	4F1610	spawnPointConstructBody	make
+row	4F2410	landConvoyConstruct	make
+row	6E2670	bombProjectileConstruct	make
+row	780DB0	multiScoreConstruct	make
+row	87B670	unitTickableEntityConstruct	make
+row	728960	gunBaseConstruct	make
+row	95CC90	unitGameObjectConstruct	make
+row	6D1C20	airFieldConstruct	make
+row	7CFD20	planeUnitInstanceConstruct	make
+row	745940	landFortConstruct	make
+row	74DCC0	landVehicleConstruct	make
+row	848080	shipyardConstruct	make
+row	6F5610	commandBuildingConstruct	make
+row	7D7720	mPlaneBomberConstruct	make
+row	74E0F0	reconPlaneUnitInstanceConstruct	make
+row	7DD9B0	mPlaneFighterConstruct	make
+row	74E2D0	largeReconPlaneUnitInstanceConstruct	make
+row	84C920	smallReconPlaneUnitInstanceConstruct	make
+row	72E510	gunConstruct	make
+row	6E3C00	mBombPlatformConstruct	make
+row	6EC640	mCatapultConstruct	make
+row	730B80	rapidFixedSlaveGunConstruct	make
+row	6FDDA0	turningGunBaseConstruct	make
+row	6FDED0	singleTurningGunConstruct	make
+row	730E80	rapidTurningGunConstruct	make
+row	6FDFC0	depthChargeLauncherConstruct	make
+row	6E42D0	mMultipleBombPlatformConstruct	make
+row	80AB40	rocketProjectileConstruct	make
+row	7AB8C0	mParatrooperConstruct	make
+row	85E9C0	waterMineConstruct	make
+row	856050	torpedoProjectileConstruct	make
+row	6FF3F0	dummy2DConstruct	make
+row	6FE950	dummyKamikazePlaneConstruct	make
+row	6FF800	dummySubmarineConstruct	make
+row	700A20	dummyTargetConstruct	make
+row	7F3500	planeSquadronCloneFrom	make
+row	77D270	unitInstanceOnKilledLua	use

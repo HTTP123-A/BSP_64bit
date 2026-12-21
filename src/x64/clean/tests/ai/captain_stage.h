@@ -2,6 +2,7 @@
 #pragma once
 #include "stage.h"
 #include "../../own/ai/ship_navigation.h"
+#include "../../own/scene/map_edge.h"
 using namespace stage;
 
 namespace {                                                                  // each test file has its own
@@ -25,12 +26,13 @@ struct Bridgehead : Stage {                                                  // 
     u32 places[3];                                                           // on the beach
     explicit Bridgehead(Random& r) : Stage((prepare(), r)) {
         answers = random.next();
-        game->box = {-8000, 0, 8000, 9000, 0, -7000};
+        map::edgeOf(game) = {-8000, 0, 8000, 9000, 0, -7000};        // the box of the map lives in its owner (map::Edge)
         ship = newShip(0, 600);
         ship->leadingParty = random.chance(40) ? 8 : random.below(8); ship->unknown184 = random.chance(30);
         if (random.chance(50)) x32::m32(addressOf(ship) + 0x1F00) = 12; else if (random.chance(20)) x32::m32(addressOf(ship) + 0x1F00) = 14;
         director = reinterpret_cast<Director*>(fresh<u8>(0x300));
-        director->order = random.chance(50) ? ::game::exe::var::ai::moveOrder : ::game::exe::var::ai::followPath;
+        ::weapons::director::endDirector(director);                          // its owners are taken from the shell written here, at their first use
+        *at<u32>(addressOf(director) + 0x54) = random.chance(50) ? ::game::exe::var::ai::moveOrder : ::game::exe::var::ai::followPath;   // the first order
         float* order = at<float>(addressOf(director) + 0x23C);                // rudder, heading?, throttle: what the exe's getters read
         order[0] = random.number(-1, 1); order[1] = random.number(0, 6); order[2] = random.chance(20) ? 0.0f : random.number(-1, 1); order[3] = random.chance(20) ? 0.0f : random.number(-1, 1);
         x32::m8(addressOf(director) + 0x243) = random.chance(50);
@@ -43,8 +45,8 @@ struct Bridgehead : Stage {                                                  // 
         brain->goal = random.chance(60) ? Vec3{ship->place.x + random.number(-300, 300), 0, ship->place.z + random.number(-300, 300)} : *place(3000);
         brain->knowsGoal = random.chance(50); brain->mostThrottle = 0.3f;
         Navigation& n = brain->navigation;
-        n.steering.mode = random.below(4); n.steering.goal = mapPoint(brain->goal); n.isAtGoal = random.chance(50); n.avoids = 7; n.avoidsShips = 5; n.isSteeredByPlayer = 5;
-        if (target) { setRef(director->target.unit, target); director->target.isUnit = random.chance(80); director->target.unitId = target->id; }
+        n.shellSteering.mode = random.below(4); n.shellSteering.goal = mapPoint(brain->goal); n.isAtGoal = random.chance(50); n.avoids = 7; n.avoidsShips = 5; n.isSteeredByPlayer = 5;
+        if (target) { Target& ordered = *at<Target>(addressOf(director) + 0x58); setRef(ordered.unit, target); ordered.isUnit = random.chance(80); ordered.unitId = target->id; }   // its target
         state = fresh<u32>(0x600);
         attackAt = addressOf(state);
         static const x32::Fn enter = [](Cpu& c) { written += "enter " + stateName(c.ecx) + "\n"; leave(c, 0); }, gone = [](Cpu& c) { written += "leave " + stateName(c.ecx) + "\n"; leave(c, 0); };
@@ -106,7 +108,7 @@ struct Bridgehead : Stage {                                                  // 
             {0x9E8360, [](Cpu& c) { std::memset(at<u8>(c.ecx), 0, 0x124); x32::m32(c.ecx + 0x14) = argument(c, 1); x32::mf(c.ecx + 0x108) = -1; x32::mf(c.ecx + 0x120) = 1; written += "threat " + now->name(argument(c, 1)) + "\n"; leave(c, 1, c.ecx); }},
             {0x952530, [](Cpu& c) { leaveFloat(c, 0, x32::mf(c.ecx)); }},
             {0x9523C0, [](Cpu& c) { leaveFloat(c, 0, x32::mf(c.ecx + 4)); }},
-            {0x955A40, [](Cpu& c) { const double d = real(c, 1), far = x32::mf(c.ecx), top = x32::mf(c.ecx + 4); leaveFloat(c, 1, top * (1 - d / far)); }},
+            {0x955A40, [](Cpu& c) { const double d = real(c, 1), reach = x32::mf(c.ecx), top = x32::mf(c.ecx + 4); leaveFloat(c, 1, top * (1 - d / reach)); }},
             {0x80DF40, [](Cpu& c) { leave(c, 0, answers >> 3 & 3); }},
             {0x827F70, [](Cpu& c) { leave(c, 0, answers >> 5 & 1); }},
             {0x424C40, [](Cpu& c) { static u32 p = 0; p = addressOf(fresh<u8>(0x500)); x32::mf(p + 0x4D4) = 40; leave(c, 0, p); }},
@@ -128,11 +130,11 @@ struct Bridgehead : Stage {                                                  // 
     }
     std::string show(int words) const {
         const Navigation& n = brain->navigation;
-        const Steering& s = n.steering;
-        std::string t = written + say("helm %d %d %d ", s.mode, s.throttleMode, s.unknown08) + number(s.throttle) + " " + number(s.rudder) + " " + number(s.heading) + " " + point(s.goal) + say(" %d at %d avoid %d %d %d %d ", s.stopsThere, n.isAtGoal, n.avoidsShips, n.avoids, n.avoidsTorpedoes, n.isSteeredByPlayer);
-        t += say("way %g most ", n.unknown300) + number(brain->mostThrottle) + say(" %d plans %g %g set %g\nstation", brain->unknownB38, n.plans[0].unknown10, n.plans[1].unknown10, ship->speedOrder->isSet);
-        for (float f : n.station.values) t += " " + number(f);
-        t += say(" %d%d%d\nstate", n.station.flags[0], n.station.flags[1], n.station.flags[2]);
+        const Steering& s = steeringOf(&n); const Station& station = stationOf(&n);   // live in their owners after the run (the exe side: made from the shell)
+        std::string t = written + say("helm %d %d %d ", s.mode, s.throttleMode, s.requestedGear) + number(s.throttle) + " " + number(s.rudder) + " " + number(s.heading) + " " + point(s.goal) + say(" %d at %d avoid %d %d %d %d ", s.stopsThere, n.isAtGoal, n.avoidsShips, n.avoids, n.avoidsTorpedoes, n.isSteeredByPlayer);
+        t += say("way %g most ", n.unknown300) + number(brain->mostThrottle) + say(" %d plans %g %g set %g\nstation", brain->unknownB38, n.shellPlans[0].goalSquare, n.shellPlans[1].goalSquare, ship->speedOrder->isSet);
+        for (float f : {station.ahead.x, station.ahead.y, station.heading, station.speed, station.throttle, station.behind}) t += " " + number(f);
+        t += say(" %d%d%d\nstate", station.goesAhead, station.isKept, station.isFar);
         for (int i = 2; i < words; ++i) { const float f = reinterpret_cast<const float*>(state)[i]; t += std::fabs(f) > 1e-4f && std::fabs(f) < 1e6f ? " " + number(f) : say(" %X", state[i]); }
         return t;
     }

@@ -1,9 +1,11 @@
+#include "own/scene/world_state.h"
 // step_jobs.cpp - the three job waves of the fixed step (875BB0 hands them to the FrameJobPool workers, 1/20 s each).
 // Wave 1 moves a thing and makes its world matrix and its inverse fresh; wave 2 runs a list of things that tick (hot_tick.cpp);
 // wave 3 lets a thing step and makes its world matrix fresh. Each job gets the thing as its one stdcall argument.
 #include "../shared/owners.h"
 #include "game_calls.h"
 #include "../shared/vectors.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/library_objects.h"
 
 namespace game {
@@ -60,7 +62,7 @@ static_assert(offsetof(ThingList, endMark) == 0x2C && sizeof(ThingList) == 0x68)
 constexpr int kLists = 5;
 struct Level { u8 unknown00[0x10]; s16 players; };
 struct Lobby { u8 unknown00[0x9C]; s32 joined; };
-struct NetworkGame { u8 unknown00[0x4AC]; u8 isOn; };
+struct NetworkGame { u8 unknown00[0x4AC]; u8 movedActive; };
 struct Game {                                                             // theGame: the parts the fixed step reads
     u8 unknown00[0x18]; Ref<void> physics;
     u8 unknown1C[0x14]; Ref<void> dynamics;
@@ -134,7 +136,7 @@ void runFixedSteps(float seconds) {
             call(fn::other::BSP_DeferredEntityEventQueue_Drain, 0);
             call(fn::script::BSP_MissionLuaHost_DrainQueuedCalls, owners::game<Ref<Game>>().get()->missionScript);
             call(fn::other::BSP_EntityThinkList_RunDue, 0, {kStep});
-            if (Game* g = owners::game<Ref<Game>>().get(); g && g->network.get()->isOn) {   // a network session
+            if (Game* g = owners::game<Ref<Game>>().get(); g && ::world::stateOf(g->network.get()).active) {   // a network session
                 call(fn::network::BSP_Session_PumpStep, g->session, {kStep});
                 call(fn::other::BSP_Replication_ApplyPendingEntityCreates, 0);
                 call(fn::other::BSP_TickRegistry_FlushPendingGroups, 0);
@@ -167,16 +169,25 @@ void runFixedSteps(float seconds) {
 
 namespace rdata = exe::var::rdata;
 using library::getStateless;
+// the four wave jobs: one adapter for the row and for its direct calls
+constexpr x32::Fn kMoveWaveJob = GAME_STDCALL((getStateless<owners::waveOneJobPlace(), 8, rdata::rdata_D0DEB4, rdata::rdata_D0DEB0>));
+constexpr x32::Fn kTickWaveJob = GAME_STDCALL((getStateless<owners::waveTwoJobPlace(), 8, rdata::rdata_D0DEC4, rdata::rdata_D0DEC0>));
+constexpr x32::Fn kStepWaveJob = GAME_STDCALL((getStateless<owners::waveThreeJobPlace(), 8, rdata::rdata_D0DEAC, rdata::rdata_D0DEA8>));
+constexpr x32::Fn kInterpolationJob = GAME_STDCALL((getStateless<owners::interpolationJobPlace(), 0xC, rdata::rdata_D0DEBC, rdata::rdata_D0DEB8>));
 x32::Rep rows[] = {
     {0x875BB0, "step_jobs", "runFixedSteps", GAME_STDCALL(runFixedSteps)},
-    {0x8755A0, "step_jobs", "moveWaveJob", GAME_STDCALL((getStateless<owners::waveOneJobPlace(), 8, rdata::rdata_D0DEB4, rdata::rdata_D0DEB0>))},
-    {0x875750, "step_jobs", "tickWaveJob", GAME_STDCALL((getStateless<owners::waveTwoJobPlace(), 8, rdata::rdata_D0DEC4, rdata::rdata_D0DEC0>))},
-    {0x8754D0, "step_jobs", "stepWaveJob", GAME_STDCALL((getStateless<owners::waveThreeJobPlace(), 8, rdata::rdata_D0DEAC, rdata::rdata_D0DEA8>))},
-    {0x875670, "step_jobs", "interpolationJob", GAME_STDCALL((getStateless<owners::interpolationJobPlace(), 0xC, rdata::rdata_D0DEBC, rdata::rdata_D0DEB8>))},
+    {0x8755A0, "step_jobs", "moveWaveJob", kMoveWaveJob},
+    {0x875750, "step_jobs", "tickWaveJob", kTickWaveJob},
+    {0x8754D0, "step_jobs", "stepWaveJob", kStepWaveJob},
+    {0x875670, "step_jobs", "interpolationJob", kInterpolationJob},
     {0x8750A0, "step_jobs", "moveWave", GAME_STDCALL(moveWave)},
     {0x875B90, "step_jobs", "tickWave", GAME_STDCALL(tickWave)},
     {0x874FE0, "step_jobs", "stepWave", GAME_STDCALL(stepWave)},
 };
 const bool installed = install(rows);
+extern "C" const x32::Fn k3a_008755A0 = kMoveWaveJob; extern "C" void k3_008755A0(x32::Cpu& c) { k3a_008755A0(c); }   // K3 direct target: the own row of this table wins at start
+extern "C" const x32::Fn k3a_00875750 = kTickWaveJob; extern "C" void k3_00875750(x32::Cpu& c) { k3a_00875750(c); }   // K3 direct target: the own row of this table wins at start
+extern "C" const x32::Fn k3a_008754D0 = kStepWaveJob; extern "C" void k3_008754D0(x32::Cpu& c) { k3a_008754D0(c); }   // K3 direct target: the own row of this table wins at start
+extern "C" const x32::Fn k3a_00875670 = kInterpolationJob; extern "C" void k3_00875670(x32::Cpu& c) { k3a_00875670(c); }   // K3 direct target: the own row of this table wins at start
 }  // namespace
 }  // namespace game

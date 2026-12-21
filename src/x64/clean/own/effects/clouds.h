@@ -78,11 +78,11 @@ struct Cloud : SceneNode {
     float scale[4], alpha[4];
     u8 movesWithWind;
     Vec3 place() const { return world().place.v; }
-    float distanceFrom(Vec3 camera, Vec3 itsPlace) const { return std::max(length(camera - itsPlace) - kind->radius, 0.0f); }
+    float distanceFrom(Vec3 camera, Vec3 itsPlace) const { return std::max(lengthAsExe(camera - itsPlace) - kind->radius, 0.0f); }
     void light();
     void step(SceneNode* camera, float seconds);
 private:
-    void returnWhenUnseen(Vec3 camera);
+    void returnWhenUnseen(SceneNode* camera);
     void drift(const Sky& sky, float seconds);
     void setMaterial();
 };

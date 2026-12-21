@@ -108,7 +108,7 @@ inline void __fastcall destructMainMenu(MainMenuObject* self) {
 // ---------------------------------------------------------------- a row of the main menu was chosen
 
 enum MenuState : int32_t {           // page that is open; 4 to 7: the side is a guess
-    kMenuTopLevel = 1, kMenuSinglePlayer = 2, kMenuMultiplayer = 3, kMenuUsCampaign = 4, kMenuJapaneseCampaign = 5,
+    kMenuTopLevel = 1, kMenuSinglePlayer = 2, kRetiredPage = 3, kMenuUsCampaign = 4, kMenuJapaneseCampaign = 5,
     kMenuUsExtra = 6, kMenuJapaneseExtra = 7, kMenuSingleMissions = 8, kMenuTacticalLibrary = 11, kMenuOther = 12
 };
 
@@ -123,12 +123,6 @@ struct MenuListListener {            // base class of the main menu screen at +8
 static_assert(offsetof(MenuListListener, list) == 0x1B0 && offsetof(MenuListListener, secondSide) == 0x55C);
 inline void* screenOf(MenuListListener* self) { return reinterpret_cast<uint8_t*>(self) - 8; }
 inline int32_t selectedRow(const MenuListListener* self) { return game::guiListboxGetSelectedData<int32_t>(self->list); }
-struct OnlineMenu { uint32_t unknown00[16]; Ptr32<void> screen; };
-static_assert(offsetof(OnlineMenu, screen) == 0x40);
-inline void* onlineMenu() { return global<Ptr32<OnlineMenu>>(game::kOnlineMenu)->screen; }
-// connection and account
-inline bool onlinePlayAllowed(uint32_t forMatch) { return game::mainMenuCheckConnectionGate() && game::mainMenuCheckAccountGate(ptr<void>(forMatch), 0); }
-
 struct Checkpoint {                  // saved place in a mission
     uint32_t unknown00, unknown04;
     int32_t vehicleClass;            // +8
@@ -198,17 +192,10 @@ inline void chooseSinglePlayerRow(MenuListListener* self) {
     case 2: page = kMenuUsExtra; break;
     case 3: page = kMenuJapaneseExtra; break;
     case 4: page = kMenuSingleMissions; break;
-    case 5: game::mainMenuRequestSessionStates(onlineMenu()); return;
+    case 5: game::mainMenuRequestSessionStates(); return;
     default: return;
     }
     game::mainMenuScreenBuildMissionListPage(screenOf(self), static_cast<int32_t>(page));
-}
-
-inline void chooseMultiplayerRow(const MenuListListener* self) {
-    const int32_t row = selectedRow(self);
-    global<int32_t>(game::kRowOfPage2) = row;
-    if (row == 1) game::mainMenuCheckLiveConnection(onlineMenu());
-    else if (row == 0 && onlinePlayAllowed(1)) game::mainMenuCheckLiveSignIn(onlineMenu());
 }
 
 struct LibraryScreen {               // the screen of the unit library, power-ups and tutorials
@@ -245,9 +232,6 @@ inline void chooseLibraryRow(MenuListListener* self) {
     case 2: openLibrary(1); return;
     case 3: openLibrary(3); return;
     case 4: openLibrary(0); return;
-    case 5:
-        if (onlinePlayAllowed(0)) requestInterface(10);
-        return;
     case 6: requestInterface(8); return;
     default: return;
     }
@@ -257,7 +241,7 @@ inline void __fastcall onMenuRowChosen(MenuListListener* self, int /*edx*/, uint
     switch (menuState()) {
     case kMenuTopLevel: game::mainMenuActivateTopLevelItem(screenOf(self)); return;
     case kMenuSinglePlayer: chooseSinglePlayerRow(self); return;
-    case kMenuMultiplayer: chooseMultiplayerRow(self); return;
+    case kRetiredPage: game::mainMenuBuildTopLevelPage(screenOf(self), 1); return;
     case kMenuUsCampaign: case kMenuJapaneseCampaign: case kMenuUsExtra: case kMenuJapaneseExtra: openMission(self); return;
     case kMenuSingleMissions: {
         const int32_t row = selectedRow(self);

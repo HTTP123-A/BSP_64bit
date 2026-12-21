@@ -1,0 +1,203 @@
+type	Gun
+shell	GunShell	0x480
+native	Gun
+field	0x0	4	-	-	ignore(vtable stays with the shared device)
+field	0x4	C	-	-	ignore(scene base stays with the shared device)
+field	0x10	4	-	-	ignore(table10 stays with the shared device)
+field	0x14	10	-	-	ignore(base links stays with the shared device)
+field	0x24	4	-	-	ignore(table24 stays with the shared device)
+field	0x28	14	-	-	ignore(ownership links stays with the shared device)
+field	0x3C	4	-	-	ignore(parent stays with the shared device)
+field	0x40	14	-	-	ignore(scene links stays with the shared device)
+field	0x54	4	-	-	ignore(side stays with the shared device)
+field	0x58	4	-	-	ignore(id stays with the shared device)
+field	0x5C	1	-	-	ignore(inWorld stays with the shared device)
+field	0x5D	1	-	-	ignore(dead stays with the shared device)
+field	0x5E	2	-	-	ignore(reserved stays with the shared device)
+field	0x60	1	-	-	ignore(dying stays with the shared device)
+field	0x61	13	-	-	ignore(scene flags stays with the shared device)
+field	0x74	54	-	-	ignore(local stays with the shared device)
+field	0xC8	1	-	-	ignore(worldIsFresh stays with the shared device)
+field	0xC9	3	-	-	ignore(reserved stays with the shared device)
+field	0xCC	40	-	-	ignore(world stays with the shared device)
+field	0x10C	1	-	-	ignore(inverseIsFresh stays with the shared device)
+field	0x10D	3	-	-	ignore(reserved stays with the shared device)
+field	0x110	40	-	-	ignore(inverse stays with the shared device)
+field	0x150	4	-	-	ignore(invincibility stays with the shared device)
+field	0x154	18	-	-	ignore(name stays with the shared device)
+field	0x16C	4	-	-	ignore(base state stays with the shared device)
+field	0x170	4	-	-	ignore(identityPart stays with the shared device)
+field	0x174	C	-	-	ignore(networkId stays with the shared device)
+field	0x180	4	-	-	ignore(value180 stays with the shared device)
+field	0x184	4	-	-	ignore(cannotLaunch stays with the shared device)
+field	0x188	24	-	-	ignore(unit state stays with the shared device)
+field	0x1AC	4	-	-	ignore(controllingPlayer stays with the shared device)
+field	0x1B0	34	-	-	ignore(gunPlayer stays with the shared device)
+field	0x1E4	4	-	-	ignore(table1e4 stays with the shared device)
+field	0x1E8	128	-	-	ignore(device base stays with the shared device)
+field	0x310	4	-	-	ignore(tickPart stays with the shared device)
+field	0x314	10	-	-	ignore(tick links stays with the shared device)
+field	0x324	4	-	-	ignore(unknown324 stays with the shared device)
+field	0x328	1C	-	-	ignore(tick state stays with the shared device)
+field	0x344	10	-	-	ignore(firing stays with the shared device)
+field	0x354	4	-	-	ignore(classAgain stays with the shared device)
+field	0x358	4	-	-	ignore(failure stays with the shared device)
+field	0x35C	4	-	-	ignore(device state stays with the shared device)
+field	0x360	4	-	-	ignore(failures stays with the shared device)
+field	0x364	C	-	-	ignore(damage state stays with the shared device)
+field	0x370	4	-	-	ignore(value370 stays with the shared device)
+field	0x374	18	-	-	ignore(mount state stays with the shared device)
+field	0x38C	4	-	-	ignore(mountIndex stays with the shared device)
+field	0x390	4	-	-	ignore(bulletCrew stays with the shared device)
+field	0x394	4	-	-	ignore(flakCrew stays with the shared device)
+field	0x398	4	-	-	ignore(shellCrew stays with the shared device)
+field	0x39C	4	-	-	ignore(torpedoCrew stays with the shared device)
+field	0x3A0	4	-	-	ignore(depthChargeCrewA stays with the shared device)
+field	0x3A4	4	-	-	ignore(depthChargeCrewB stays with the shared device)
+field	0x3A8	4	-	-	ignore(modes stays with the shared device)
+field	0x3AC	4	-	-	ignore(modeCount stays with the shared device)
+field	0x3B0	4	-	-	ignore(unknown3B0 stays with the shared device)
+field	0x3B4	4	-	-	ignore(magazine/mode stays with the shared device)
+field	0x3B8	1	-	-	ignore(destroyed stays with the shared device)
+field	0x3B9	3	-	-	ignore(reserved stays with the shared device)
+field	0x3BC	4	-	-	ignore(yawNode stays with the shared device)
+field	0x3C0	4	-	-	ignore(mesh stays with the shared device)
+field	0x3C4	4	-	-	ignore(node links stays with the shared device)
+field	0x3C8	4	-	-	ignore(pitchNode stays with the shared device)
+field	0x3CC	4	-	-	ignore(muzzleNode stays with the shared device)
+field	0x3D0	4	-	-	ignore(barrels stays with the shared device)
+field	0x3D4	4	-	-	ignore(barrelsFirst stays with the shared device)
+field	0x3D8	4	-	-	ignore(barrelsLast stays with the shared device)
+field	0x3DC	4	-	-	ignore(barrelsEnd stays with the shared device)
+field	0x3E0	4	-	-	ignore(loadedEffects stays with the shared device)
+field	0x3E4	4	-	-	ignore(loadedEffectsFirst stays with the shared device)
+field	0x3E8	4	-	-	ignore(loadedEffectsLast stays with the shared device)
+field	0x3EC	4	-	-	ignore(loadedEffectsEnd stays with the shared device)
+field	0x3F0	4	-	-	ignore(unit stays with the shared device)
+field	0x3F4	4	-	-	ignore(cls stays with the shared device)
+field	0x3F8	4	-	-	ignore(ammunition stays with the shared device)
+field	0x3FC	4	-	-	ignore(ammunitionIndex stays with the shared device)
+field	0x400	4	-	-	ignore(scatterTurn stays with the shared device)
+field	0x404	4	-	-	ignore(scatterOut stays with the shared device)
+field	0x408	C	-	-	ignore(shotPlace stays with the shared device)
+field	0x414	4	-	-	ignore(reloadLeft stays with the shared device)
+field	0x418	4	-	-	ignore(reloadTime stays with the shared device)
+field	0x41C	4	-	-	ignore(shotOrder stays with the shared device)
+field	0x420	4	oldOrderSteps	orderSteps	copy
+field	0x424	4	-	-	ignore(pending/shotDecisionTable stays with the shared device)
+field	0x428	4	-	-	ignore(shotDecisionOwner stays with the shared device)
+field	0x42C	4	-	-	ignore(linePredicate stays with the shared device)
+field	0x430	4	-	-	ignore(pendingFirst stays with the shared device)
+field	0x434	4	-	-	ignore(pendingCount stays with the shared device)
+field	0x438	4	-	-	ignore(pendingCapacity stays with the shared device)
+field	0x43C	4	-	-	ignore(shotsInOne/groupSize stays with the shared device)
+field	0x440	4	-	-	ignore(tracerPattern/groupPlace stays with the shared device)
+field	0x444	4	-	-	ignore(patternPlace stays with the shared device)
+field	0x448	4	-	-	ignore(barrelCount stays with the shared device)
+field	0x44C	4	-	-	ignore(barrel stays with the shared device)
+field	0x450	4	-	-	ignore(barrelPause stays with the shared device)
+field	0x454	1	-	-	ignore(triggerHeld stays with the shared device)
+field	0x455	3	-	-	ignore(reserved stays with the shared device)
+field	0x458	4	-	-	ignore(target stays with the shared device)
+field	0x45C	10	-	-	ignore(target observer links stays with the shared device)
+field	0x46C	4	-	-	ignore(target.object stays with the shared device)
+field	0x470	1	-	-	ignore(steadyFeelOn stays with the shared device)
+field	0x471	3	-	-	ignore(reserved stays with the shared device)
+field	0x474	4	-	-	ignore(lastShotTime stays with the shared device)
+field	0x478	4	oldTriggerPause	triggerPause	copy
+field	0x47C	4	-	-	ignore(steadyFire stays with the shared device)
+row	72E510	newGun	make
+row	730B80	newFixedGun	make
+row	6FDDA0	newTurningGun	make
+row	730E80	newRapidTurningGun	make
+row	6E3C00	newBombRack	make
+row	6E42D0	newMultipleBombRack	make
+row	6EC640	newCatapult	make
+row	6FDED0	newSingleTurningGun	make
+row	6FDFC0	newDepthChargeRack	make
+row	6E08F0	makeBombRack	make
+row	6E0970	makeMultipleBombRack	make
+row	6EC860	makeCatapult	make
+row	731C80	makeFixedGun	make
+row	731D50	makeRapidTurningGun	make
+row	731E20	makeSingleTurningGun	make
+row	6FE390	makeDepthChargeRack	make
+row	72D130	stepGun	use	through(tick)
+row	84C5B0	stepTurret	use	through(tick)
+row	6FE0D0	stepSalvo	use	through(tick)
+row	6E56F0	stepBombRack	use	through(tick)
+row	6E5900	stepMultipleBombRack	use	through(tick)
+row	6ED1C0	stepCatapult	use	through(tick)
+row	729A80	canFire	use
+row	6E3460	rackCanFire	use
+row	85A830	turretCanFire	use
+row	72D2C0	holdTrigger	use
+row	6FDC90	holdRapidTrigger	use
+row	6FDCD0	holdSingleTrigger	use
+row	727E30	fireIfReady	use
+row	6E4C10	rackFireIfReady	use
+row	84C4E0	singleFireIfReady	use
+row	729F70	releaseTrigger	use
+row	6FDC50	pullTrigger	use
+row	803480	handleTriggerMessage	use
+row	72D830	handleGunMessage	use
+row	84C7E0	handleTurningMessage	use
+row	72D950	endGun	end
+row	6EC7F0	endCatapult	end
+row	6E3340	endGunJumpA	end
+row	6E4370	endGunJumpB	end
+row	6FDC80	endGunJumpC	end
+row	6FDCC0	endGunJumpD	end
+row	6FE0A0	endGunJumpE	end
+row	730C10	endGunJumpF	end
+row	730F10	endGunJumpG	end
+row	72DD00	deleteGun	end
+row	730E60	deleteFixedGun	end
+row	6FDEB0	deleteTurningGun	end
+row	730F50	deleteRapidTurningGun	end
+row	6FDFA0	deleteSingleTurningGun	end
+row	6FE0B0	deleteDepthChargeRack	end
+row	6E3E50	deleteBombRack	end
+row	6E43F0	deleteMultipleBombRack	end
+row	6EC840	deleteCatapult	end
+row	72DC10	deleteGunAt10	use	through(at10)
+row	72DBF0	deleteGunAt24	use	through(at24)
+row	72DC00	deleteGunAt310	use	through(tick)
+row	730C50	deleteFixedGunAt10	use	through(at10)
+row	730C30	deleteFixedGunAt24	use	through(at24)
+row	730C40	deleteFixedGunAt310	use	through(tick)
+row	6FDEA0	deleteTurningGunAt10	use	through(at10)
+row	6FDE80	deleteTurningGunAt24	use	through(at24)
+row	6FDE90	deleteTurningGunAt310	use	through(tick)
+row	730F40	deleteRapidTurningGunAt10	use	through(at10)
+row	730F20	deleteRapidTurningGunAt24	use	through(at24)
+row	730F30	deleteRapidTurningGunAt310	use	through(tick)
+row	6FDF90	deleteSingleTurningGunAt10	use	through(at10)
+row	6FDF70	deleteSingleTurningGunAt24	use	through(at24)
+row	6FDF80	deleteSingleTurningGunAt310	use	through(tick)
+row	6FE040	deleteDepthChargeRackAt10	use	through(at10)
+row	6FE020	deleteDepthChargeRackAt24	use	through(at24)
+row	6FE030	deleteDepthChargeRackAt310	use	through(tick)
+row	6E3CE0	deleteBombRackAt10	use	through(at10)
+row	6E3CF0	deleteBombRackAt24	use	through(at24)
+row	6E3D00	deleteBombRackAt310	use	through(tick)
+row	6E4390	deleteMultipleBombRackAt10	use	through(at10)
+row	6E43A0	deleteMultipleBombRackAt24	use	through(at24)
+row	6E4380	deleteMultipleBombRackAt310	use	through(tick)
+row	6EC770	deleteCatapultAt10	use	through(at10)
+row	6EC780	deleteCatapultAt24	use	through(at24)
+row	6EC790	deleteCatapultAt310	use	through(tick)
+row	6DF4C0	setArtilleryTarget	use	through(crew58)
+row	8FF2B0	clearTorpedoTarget	use	through(crew58)
+row	8FF500	clearDepthChargeTarget	use	through(crew58)
+row	8FC080	depthChargeCrewStep	use	through(crew58)
+row	8FFF20	torpedoCrewStep	use	through(crew58)
+row	8FE7A0	clearLeadTarget	use	through(crew5C)
+row	902920	bulletCrewStep	use	through(crew5C)
+row	8FDBA0	clearBallisticTarget	use	through(crew68)
+row	8FEA60	clearTurretTarget	use	through(crew68)
+row	8FEF40	debounceTrigger	use	through(crew68)
+row	9030C0	shellCrewStep	use	through(crew68)
+row	8FFA20	spotCrewStep	use	through(crew68)
+row	959C20	applyAim	use	through(unitGuns)
+row	954170	assignDepthChargeRole	use	through(depthCharges)

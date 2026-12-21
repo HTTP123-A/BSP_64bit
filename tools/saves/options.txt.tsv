@@ -1,0 +1,17 @@
+order	type	name	writer_site_or_entry	length_or_checksum
+1	word	Language	8D6170	-
+2	i32	Fullscreen	8D6170	-
+3	i32x2	Resolution	8D6170	-
+4	i32	Vsync	8D6170	-
+5	i32	ShaderModel	8D6170	-
+6	i32	Antialias	8D6170	-
+7	i32	Clouds	8D6170	-
+8	i32	Foliage	8D6170	-
+9	i32	Shadow	8D6170	-
+10	i32	Reflection	8D6170	-
+11	i32	TextureDetail	8D6170	-
+12	i32	ObjectDetail	8D6170	-
+13	i32	SoundEnabled	8D6170	-
+14	i32	Firewall	8D6170	-
+15	i32	HardwareReported	8D6170	-
+end	unknown	unknown bytes	-	0

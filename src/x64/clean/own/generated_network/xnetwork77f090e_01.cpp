@@ -1,9 +1,10 @@
 // xnetwork77f090e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xnetwork77f090e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork77f090e {
+namespace game::xlayout77f090e {
 namespace {
 // 77F090
 // to polish: 2 places without a name
@@ -19,25 +20,6 @@ void Replication_FlagRemotePlayers(Replication* self) {
             }
             value += 4;
         } while (value < 6380);
-    }
-}
-
-// 77F2D0
-// to polish: 3 places without a name
-void Unit_AssignSingleDeviceRole(MParatrooper* self, MParatrooper* mParatrooper) {
-    Ref<MParatrooper> local{};
-    local.address = addressOf(mParatrooper);
-    exe::UnitSetRole(self, local);
-    if (callVirtual<bool>(self, 23 /* IsKindOf */, {5}) && !callVirtual<bool>(self, 23 /* IsKindOf */, {28}) && !callVirtual<bool>(self, 23 /* IsKindOf */, {27})) {
-        const s32 value_188 = self->field_188;
-        if (value_188 != 9) {
-            auto* object_2 = g_E188A8.get();
-            const s32 value_18EC = object_2->field_18EC;
-            if (value_188 != value_18EC && self->field_54 == at<s32>(pointer<u8>(at<s32>(object_2, value_18EC * 4 + 6348)), 40)) {
-                local.address = addressOf(self);
-                *exe::STL_UnsignedByteMap_Subscript(advance(g_F8A0C4.get(), 212), &local) = 1;
-            }
-        }
     }
 }
 
@@ -144,7 +126,7 @@ void Session_DispatchEntityMessage(Session* self, Object_16* object, Object_16* 
             if (callVirtual<bool>(object, 3, {151})) {
                 if (exe::UnitInstance_IsOccupantOwner(self)) {
                     auto* child_28 = object->field_28.get();
-                    if (s32(addressOf(child_28)) > 0) exe::UnitGroup_ApplyFormationShape(self->unitGroup_284, child_28);
+                    if (s32(addressOf(child_28)) > 0) exe::UnitGroup_ApplyFormationShape(pointer<UnitGroup>(::units::roleOf(self).group), child_28);
                 }
                 if (part<u8>(object->field_20.field_0, 1) != 0) callVirtual(self, 70, {&object->field_2C});
                 if (part<u8>(object->field_20.field_0, 0) != 0) callVirtual(self, 71, {object->field_24});
@@ -315,11 +297,9 @@ s32 NetTableSyncCreate_CreateEntity(SessionMessage* self) {
     return exe::MultiScore_Construct(new_, self->direction);
 }
 
-// ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Replication_FlagRemotePlayers), "auto_network", "Replication_FlagRemotePlayers", GAME_MEMBER(Replication_FlagRemotePlayers)},
-    {EXE_ROW(fn::network::Unit_AssignSingleDeviceRole), "auto_network", "Unit_AssignSingleDeviceRole", GAME_MEMBER(Unit_AssignSingleDeviceRole)},
     {EXE_ROW(fn::other::BSP_Replication_DrainChildQueues), "auto_network", "Replication_DrainChildQueues", GAME_STDCALL(Replication_DrainChildQueues)},
     {EXE_ROW(fn::network::BSP_Session_DispatchEntityMessage), "auto_network", "Session_DispatchEntityMessage", GAME_MEMBER(Session_DispatchEntityMessage)},
     {EXE_ROW(fn::network::SessionDeferred_ConstructStorage), "auto_network", "SessionDeferred_ConstructStorage", GAME_MEMBER(SessionDeferred_ConstructStorage)},

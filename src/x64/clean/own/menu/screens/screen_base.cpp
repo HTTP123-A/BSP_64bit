@@ -321,7 +321,6 @@ x32::Rep rows[] = {
     MENU_ROW(0x527D00, constructListening<0xCECF48, 0xCECF34, 0xCECF14>),
     MENU_ROW(0x5D3540, constructListening<0xCF1D70, 0xCF1D5C, 0xCF1D3C, 0x24>),
     MENU_ROW(0x60FD90, constructListening<0xCF4B98, 0xCF4B84, 0xCF4B64, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38>),
-    MENU_ROW(0x5E6D90, constructScrolling<0xCF2708, 0xCF26F4, 0xCF26D4, 0x6C>),
     MENU_ROW(0x5EA8C0, constructScrolling<0xCF2B44, 0xCF2B30, 0xCF2B10, 0x3C>),
     MENU_ROW(0x517D10, constructFrontEndFrame),
     MENU_ROW(0x53BA10, constructFrameStats),
@@ -393,7 +392,6 @@ extern "C" const x32::Fn k3a_005CA880 = (game::entryOf<x32::CC_THISCALL, &constr
 extern "C" const x32::Fn k3a_005CB0A0 = (game::entryOf<x32::CC_THISCALL, &constructEngineMovie>()); extern "C" void k3_005CB0A0(x32::Cpu& c) { k3a_005CB0A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CC120 = (game::entryOf<x32::CC_THISCALL, &constructMovie>()); extern "C" void k3_005CC120(x32::Cpu& c) { k3a_005CC120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D3540 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::vtable::DestroyPauseOfNetworkGameTable, ::game::exe::var::menu::destroyPauseOfNetworkGameValue, ::game::exe::var::menu::destroyPauseOfNetworkGameValue2, 0x24>>()); extern "C" void k3_005D3540(x32::Cpu& c) { k3a_005D3540(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005E6D90 = (game::entryOf<x32::CC_THISCALL, &constructScrolling<::game::exe::var::rdata::rdata_CF2708, ::game::exe::var::rdata::rdata_CF26F4, ::game::exe::var::rdata::rdata_CF26D4, 0x6C>>()); extern "C" void k3_005E6D90(x32::Cpu& c) { k3a_005E6D90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005EA8C0 = (game::entryOf<x32::CC_THISCALL, &constructScrolling<::game::exe::var::rdata::rdata_CF2B44, ::game::exe::var::rdata::rdata_CF2B30, ::game::exe::var::rdata::rdata_CF2B10, 0x3C>>()); extern "C" void k3_005EA8C0(x32::Cpu& c) { k3a_005EA8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0060FD90 = (game::entryOf<x32::CC_THISCALL, &constructListening<::game::exe::var::rdata::hudScoringScreenVtableCF4B98, ::game::exe::var::rdata::hudScoringScreenVtableCF4B84, ::game::exe::var::rdata::hudScoringScreenVtable, 0x20, 0x24, 0x28, 0x30, 0x34, 0x38>>()); extern "C" void k3_0060FD90(x32::Cpu& c) { k3a_0060FD90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00636D90 = (game::entryOf<x32::CC_THISCALL, &constructWatching<::game::exe::var::rdata::rdata_CF569C, ::game::exe::var::rdata::rdata_CF5684>>()); extern "C" void k3_00636D90(x32::Cpu& c) { k3a_00636D90(c); }   // K3 direct target

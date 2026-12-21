@@ -30,49 +30,44 @@ ShipyardSlot* function_846FD0(Object_3* self, ShipyardSlot* out, s32 index) {
 FixedStringBuilder* FixedStringBuilder_Construct(FixedStringBuilder* self, u32 arg1) {
     self->field_0 = kTable_FixedStringBuilder;
     const s32 new_ = exe::operator_new(arg1 + 1);
-    self->field_8 = arg1;
-    self->field_4 = new_;
-    self->field_C.address = 0;
+    self->room = arg1;
+    self->characters = new_;
+    self->used = 0;
     return self;
 }
 
 // 851EC0
 void FixedStringBuilder_Destruct(FixedStringBuilder* self) {
     self->field_0 = kTable_FixedStringBuilder;
-    exe::free(self->field_4);
+    exe::free(self->characters);
 }
 
 // 851F20
 FixedStringBuilder* function_851F20(FixedStringBuilder* self, u32 arg1) {
     self->field_0 = kTable_FixedStringBuilder;
-    exe::free(self->field_4);
+    exe::free(self->characters);
     if (arg1 & 1) exe::free_BF65AC(self);
     return self;
 }
 
+static void append(FixedStringBuilder* self, const void* text, u32 length) {    // what does not fit is left out whole
+    if (self->used + length > self->room) return;
+    std::memcpy(pointer<u8>(self->characters) + self->used, text, length);
+    self->used += length;
+    pointer<u8>(self->characters)[self->used] = 0;
+}
+
 // 851F50
 FixedStringBuilder* FixedStringBuilder_AppendCString(FixedStringBuilder* self, s32 arg1) {
-    const s32 value = s32(std::strlen(as<char>(pointer<void>(arg1))));
-    auto* child_C = self->field_C.get();
-    if (addressOf(child_C + value) <= self->field_8) {
-        std::memcpy(child_C + self->field_4, pointer<void>(arg1), u32(value));
-        self->field_C.address = addressOf(self->field_C.get() + value);
-        self->field_C.get()[self->field_4] = 0;
-    }
+    append(self, pointer<void>(arg1), u32(std::strlen(as<char>(pointer<void>(arg1)))));
     return self;
 }
 
 // 851FA0
 FixedStringBuilder* FixedStringBuilder_AppendInteger(FixedStringBuilder* self, s32 arg1) {
-    u32 local[8]{};
-    exe::function_BF9010(arg1, local, 10);
-    const s32 value = s32(std::strlen(as<char>(local)));
-    auto* child_C = self->field_C.get();
-    if (addressOf(child_C + value) <= self->field_8) {
-        std::memcpy(child_C + self->field_4, local, u32(value));
-        self->field_C.address = addressOf(self->field_C.get() + value);
-        self->field_C.get()[self->field_4] = 0;
-    }
+    char digits[32]{};
+    exe::function_BF9010(arg1, digits, 10);
+    append(self, digits, u32(std::strlen(digits)));
     return self;
 }
 
@@ -91,15 +86,7 @@ s32 text_buffer_append_format(BSP* self, s32 arg1, s32 arg2) {
 
 // 852140
 FixedStringBuilder* FixedStringBuilder_AppendNativeString(FixedStringBuilder* self, Object_7* object) {
-    const s32 value_0 = object->field_0;
-    s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = game::exe::var::data::data_F8756C;
-    auto* child_C = self->field_C.get();
-    if (addressOf(child_C + value_0) <= self->field_8) {
-        std::memcpy(child_C + self->field_4, pointer<void>(value_4), u32(value_0));
-        self->field_C.address = addressOf(self->field_C.get() + value_0);
-        self->field_C.get()[self->field_4] = 0;
-    }
+    append(self, pointer<void>(object->field_4 ? object->field_4 : s32(game::exe::var::data::data_F8756C)), u32(object->field_0));
     return self;
 }
 

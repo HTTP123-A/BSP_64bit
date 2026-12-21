@@ -419,11 +419,6 @@ void ObserverDispatch_Slot0C(ObserverDispatch* self, s32 arg1, s32 arg2) {
     }
 }
 
-// 696330
-void ObserverEndpoint_NotifySlot04(ObserverEndpoint* self) {
-    exe::ObserverEdges_DispatchSchedule(self, kFunction_ObserverEndpoint_InvokeCallbackSlot04);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_66CF20), "auto_scene", "function_66CF20", GAME_MEMBER(function_66CF20)},
     {EXE_ROW(fn::scene::function_66D650), "auto_scene", "function_66D650", GAME_MEMBER(function_66D650)},
@@ -436,7 +431,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ObserverEdgeArray_Erase), "auto_scene", "ObserverEdgeArray_Erase", GAME_REGISTERS(ObserverEdgeArray_Erase)},
     {EXE_ROW(fn::scene::fn_695940), "auto_scene", "function_695940", GAME_STDCALL(function_695940)},
     {EXE_ROW(fn::other::BSP_ObserverDispatch_Slot0C), "auto_scene", "ObserverDispatch_Slot0C", GAME_MEMBER(ObserverDispatch_Slot0C)},
-    {EXE_ROW(fn::observerEndpoint::notifySlot04), "auto_scene", "ObserverEndpoint_NotifySlot04", GAME_MEMBER(ObserverEndpoint_NotifySlot04)},
 };
 extern "C" const x32::Fn k3a_0066CF20 = GAME_MEMBER(function_66CF20); extern "C" void k3_0066CF20(x32::Cpu& c) { k3a_0066CF20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0066D820 = GAME_MEMBER(function_66D820); extern "C" void k3_0066D820(x32::Cpu& c) { k3a_0066D820(c); }   // K3 direct target
@@ -445,7 +439,6 @@ extern "C" const x32::Fn k3a_00684340 = GAME_CDECL(function_684340); extern "C" 
 extern "C" const x32::Fn k3a_00694F60 = GAME_REGISTERS(ObserverEdgeArray_Erase); extern "C" void k3_00694F60(x32::Cpu& c) { k3a_00694F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00695940 = GAME_STDCALL(function_695940); extern "C" void k3_00695940(x32::Cpu& c) { k3a_00695940(c); }   // K3 direct target
 // k3_00696120 moved to shared/observers.cpp (17/12 lane B: laneE7 d1ab0ac94 made that row the winner; k3verify B10.62)
-extern "C" const x32::Fn k3a_00696330 = GAME_MEMBER(ObserverEndpoint_NotifySlot04); extern "C" void k3_00696330(x32::Cpu& c) { k3a_00696330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

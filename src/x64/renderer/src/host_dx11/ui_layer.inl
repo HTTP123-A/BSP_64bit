@@ -101,7 +101,7 @@ void draw(ID3D11RenderTargetView* rtv, int W, int H) {
     ID3D11SamplerState* sm = g_smp[f.flags & 1].Get(); ctx->PSSetSamplers(0, 1, &sm);
     const float bf[4] = {}; ctx->OMSetBlendState(g_bs.Get(), bf, 0xFFFFFFFF); ctx->OMSetDepthStencilState(g_ds.Get(), 0); ctx->RSSetState(g_rs.Get());
     D3D11_VIEWPORT vp{0, 0, (float)W, (float)H, 0, 1}; ctx->RSSetViewports(1, &vp); ctx->OMSetRenderTargets(1, &rtv, nullptr);
-    for (const Run& r : runs) { ctx->PSSetShaderResources(0, 1, &r.s); ctx->Draw(r.n, r.first); }
+    for (const Run& r : runs) { ctx->PSSetShaderResources(0, 1, &r.s); if (audit::frames) audit::rows[frameaudit::Other].draw(4,r.n/3); ctx->Draw(r.n, r.first); }
     ID3D11ShaderResourceView* none = nullptr; ctx->PSSetShaderResources(0, 1, &none); invalidateBinds();
     if (++g_drawn == 1) Log("ui layer: first frame, %u quads, %zu draws", f.quads, runs.size());
 }

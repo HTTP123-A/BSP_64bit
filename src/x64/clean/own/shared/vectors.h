@@ -1,6 +1,8 @@
 // vectors.h - vectors, turns, poses and boxes for all subjects. A vector is a row: world = local.x * right + local.y * up + local.z * front + place.
 #pragma once
 #include "game.h"
+#include "../hot_node.h"
+#include <bit>
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
@@ -59,13 +61,14 @@ struct Matrix {                                                           // the
     Pose pose() const { return {turn(), place.v}; }
     static Matrix of(const Pose& p) { return {{p.turn.right, 0.0f}, {p.turn.up, 0.0f}, {p.turn.front, 0.0f}, {p.place, 1.0f}}; }
     Matrix times(const Matrix& next) const {                              // the whole 4x4 product, fourth column included (0x413920)
-        const auto* a = reinterpret_cast<const float(*)[4]>(this);
-        const auto* b = reinterpret_cast<const float(*)[4]>(&next);
-        Matrix out;
-        auto* o = reinterpret_cast<float(*)[4]>(&out);
+        const auto a = std::bit_cast<hot::Matrix>(*this);
+        const auto b = std::bit_cast<hot::Matrix>(next);
+        const bool bits24 = (cpu().cw & 0x300) == 0;
+        hot::Matrix out;
         for (int i = 0; i < 4; ++i)
-            for (int j = 0; j < 4; ++j) o[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
-        return out;
+            for (int j = 0; j < 4; ++j)
+                out.row[i][j] = bits24 ? hot::elementLikeX87<true>(a, b, i, j) : hot::elementLikeX87<false>(a, b, i, j);
+        return std::bit_cast<Matrix>(out);
     }
 };
 static_assert(sizeof(Matrix) == 0x40);

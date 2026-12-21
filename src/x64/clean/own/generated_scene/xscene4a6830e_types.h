@@ -108,12 +108,7 @@ struct SoldierRegistryNode {
 static_assert(sizeof(SoldierRegistryNode) == 0x1C);
 struct Game {
     u8 unknown_0[0x711C];
-    float box;
-    float field_7120;
-    float field_7124;
-    float field_7128;
-    float field_712C;
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Game) == 0x7134);
 struct Math {
@@ -136,12 +131,7 @@ struct Object_15 {
 static_assert(sizeof(Object_15) == 0x4C);
 struct World {
     u8 unknown_0[0x711C];
-    float field_711C;
-    float field_7120;
-    float field_7124;
-    float field_7128;
-    float field_712C;
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(World) == 0x7134);
 struct MissionEntityLock {

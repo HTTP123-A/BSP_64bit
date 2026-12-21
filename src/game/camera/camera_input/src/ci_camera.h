@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // ci_camera.h - camera leaves of the camera/input cluster (port_camera_input_1211, claude3, 11/12/2026). CHUA THU trong game.
 // Translated from the exe listing (capstone, tools\cidis.py); x87 ops -> float SSE (PC24 rounding per op; threshold rule 11/12).
 // Layouts (from the listing):
@@ -179,7 +182,11 @@ template <class E> void BinocUpdateZoom_51E7E0(E& e, u32 b) {
         if (e.rf(b + 0x38) == 1.0f) {
             const u32 m = e.r32(b + 0x40);
             e.w32(b + 0x30, 1); e.w8(b + 0x34, 1); e.wf(b + 0x38, 1.0f);
+#ifdef X64_PORT
+            if (m) if (u32 cam = e.r32(m + 0x1BC)) { e.w32(kSavedNear, bf(optics::atAddress(cam).nearest)); e.call(::game::exe::fn::camera::setValue1D4, cam, {bf(optics::binocularNear)}); }
+#else
             if (m) if (u32 cam = e.r32(m + 0x1BC)) { e.w32(kSavedNear, e.r32(cam + 0x1D4)); e.call(::game::exe::fn::camera::setValue1D4, cam, {bf(1.5f)}); }
+#endif
         }
     }
     const u32 u = e.r32(kUnit);
@@ -304,7 +311,8 @@ template <class E> void GameInputSetLevelSet_4D6410(E& e, u32 g, u32 idx, u32 x)
         if (b && (i32(e.r32(p + 4) - b) >> 2)) break;
         if (--top <= 1) break;
     }
-    if (i32(idx) < 4) SetContextLevel_A933F0(e, e.r32(kMgr), 0x1D, top);
+    // through the exe entry: the game runs our setContext there (the listeners live in their owners), not the copy of it in ci_input.h
+    if (i32(idx) < 4) e.call(::game::exe::fn::input::setContext, e.r32(kMgr), {0x1Du, top});
 }
 // 0067C970: drop the first active pad, reconfigure class 2 (pads), set [00E1987C]
 template <class E> void GameRebindPrimaryInput_67C970(E& e) {

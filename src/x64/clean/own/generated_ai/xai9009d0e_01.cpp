@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xai9009d0e_calls.h"
+#include "own/weapons/crews/state/target.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9009d0e {
@@ -264,7 +265,7 @@ void TorpedoBot_SetFireTargetFlag(GunBot* self, s32 arg1) {
 
 // 9035A0
 void TorpedoBot_SetFireTarget(GunBot* self, s32 arg1) {
-    const s32 resolveObject = exe::CommandTarget_ResolveObject(&self->field_38);
+    const s32 resolveObject = ::weapons::crewTargetOf(self).found().address;
     exe::GunBot_SetFireTarget(self, arg1);
     if (resolveObject != arg1) exe::torpedo_bot_target_size(self);
 }

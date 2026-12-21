@@ -3,23 +3,8 @@
 #include "xnetwork42a000e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork42a000e {
+namespace game::xlayout42a000e {
 namespace {
-// 42A000
-void function_42A000() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
-}
-
 // 449910
 SessionMessageRoot* SessionMessageRoot_ScalarDelete(SessionMessageRoot* self, u32 arg1) {
     self->slots = kTable_SessionMessageRoot;
@@ -164,8 +149,8 @@ void SessionMessageE1_Destruct(SessionMessageE1* self) {
     self->word04 = kTable_SessionMessageRoot;
 }
 
+
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::fn_42A000), "auto_network", "function_42A000", GAME_STDCALL(function_42A000)},
     {EXE_ROW(fn::network::SessionMessageRoot_ScalarDelete), "auto_network", "SessionMessageRoot_ScalarDelete", GAME_MEMBER(SessionMessageRoot_ScalarDelete)},
     {EXE_ROW(fn::network::SessionMessage_WriteType), "auto_network", "SessionMessage_WriteType", GAME_MEMBER(SessionMessage_WriteType)},
     {EXE_ROW(fn::network::SessionMessage_ReadType), "auto_network", "SessionMessage_ReadType", GAME_MEMBER(SessionMessage_ReadType)},
@@ -178,7 +163,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessageE1_TypeEquals), "auto_network", "SessionMessageE1_TypeEquals", GAME_STDCALL(SessionMessageE1_TypeEquals)},
     {EXE_ROW(fn::network::SessionMessageE1_Destruct), "auto_network", "SessionMessageE1_Destruct", GAME_MEMBER(SessionMessageE1_Destruct)},
 };
-extern "C" const x32::Fn k3a_0042A000 = GAME_STDCALL(function_42A000); extern "C" void k3_0042A000(x32::Cpu& c) { k3a_0042A000(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

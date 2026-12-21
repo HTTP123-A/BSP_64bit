@@ -11,18 +11,30 @@ sys.path.insert(0, os.path.join(HERE, '..', 'lenovo'))
 os.environ.setdefault('LENOVO_SSH', 'unused')            # lenovo_lock reads its own host at import; win4060 never uses it
 import lenovo_lock as L
 
-JUMP, ALIAS = (os.environ.get('W4060_SSH') or open(next(f for f in (os.path.join(HERE, '../../out/win4060_ssh.txt'), 'C:/BSP/g2d_wt/out/win4060_ssh.txt') if os.path.exists(f))).read()).split()[:2]
-ROOT = r'D:\test\w4060'
+# 20/12: the machine is data (machines/NAME.env, env W4060_MACHINE, default win4060): root folder, ssh transport (jump host or direct), waiters folder
+def _machine():
+    name = os.environ.get('W4060_MACHINE') or 'win4060'; v = {}
+    for l in open(os.path.join(HERE, 'machines', name + '.env'), encoding='utf-8'):
+        l = l.split('#')[0].strip()
+        if '=' in l: k, x = l.split('=', 1); v[k.strip()] = x.strip().strip("'")
+    f = next(f for f in (os.path.join('C:/BSP/g2d_wt/out', v['M_SSHFILE']), os.path.join(HERE, '../../out', v['M_SSHFILE'])) if os.path.exists(f))
+    return name, v, open(f).read().split()
+MNAME, MV, MSSH = _machine()
+if MV['M_MODE'] == 'jump': JUMP, ALIAS = (os.environ.get('W4060_SSH') or ' '.join(MSSH)).split()[:2]
+else: JUMP, ALIAS = None, MSSH[0]
+ROOT = MV['M_ROOT']
 L.DIR = ROOT + r'\w4060.lock'
-L.WAITERS = 'C:/BSP/g2d_wt/out/win4060_waiters'
+L.WAITERS = 'C:/BSP/g2d_wt/out/' + MV['M_WAITERS']
 
 
 def ps(script, timeout=None, tries=2):   # lenovo_lock (lockfix 20/12) calls ps(script, tries=1): same signature, win4060's own bounded transport
     script = script.replace(r"New-Item -ItemType Directory -Path 'D:\BSP_test' -Force", "New-Item -ItemType Directory -Path '%s' -Force" % ROOT).replace("'lenovo.lock.stale_'", "'w4060.lock.stale_'")
     enc = base64.b64encode(script.encode('utf-16-le')).decode()
-    r = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', JUMP, 'ssh -o BatchMode=yes %s "powershell -NoProfile -EncodedCommand %s"' % (ALIAS, enc)],
+    cmd = (['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', JUMP, 'ssh -o BatchMode=yes %s "powershell -NoProfile -EncodedCommand %s"' % (ALIAS, enc)] if JUMP else
+           ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', ALIAS, 'powershell -NoProfile -EncodedCommand ' + enc])
+    r = subprocess.run(cmd,
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout or 90)
-    return r.returncode, '\n'.join(l for l in (r.stdout or '').splitlines() if not l.startswith('#< CLIXML') and not l.startswith('<Objs')).strip()
+    return r.returncode, '\n'.join(l for l in (r.stdout or '').splitlines() if not l.startswith('#< CLIXML') and not l.startswith('<Objs') and 'quantum' not in l and 'store now' not in l and 'upgraded' not in l and 'openssh.com' not in l).strip()
 
 
 L.ps = ps

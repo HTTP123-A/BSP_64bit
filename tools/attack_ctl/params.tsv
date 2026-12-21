@@ -1,0 +1,90 @@
+role	class	plane	param	value	lo	hi	source
+dive	38	SB2C	gamma	0.914	0.87	1.02	70 deg dives, as SBD
+dive	38	SB2C	h_rel	424.839	180	450	release 1500-2000 ft x 0.5; up to 450 (robots.lua SPNormal DiveBombReleaseAlt 350-450): the game's ground avoidance takes a steep dive at ~5 s to the sea (ATK_B22), so at game speeds (scale 1.0) a 50-60 deg release needs 5.3 s of sink above the target
+dive	38	SB2C	v_dive	94.714	60	110	dive brakes, as SBD
+dive	38	SB2C	tol	31.619	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	108	SBD	gamma	0.914	0.87	1.02	70 deg historical dives; game pitch floor -1.02 (58 deg, ATK_REF2)
+dive	108	SBD	h_rel	414.930	180	450	release 1500-2000 ft (450-600 m) x 0.5; up to 450 (robots.lua SPNormal DiveBombReleaseAlt 350-450): the game's ground avoidance takes a steep dive at ~5 s to the sea (ATK_B22), so at game speeds (scale 1.0) a 50-60 deg release needs 5.3 s of sink above the target
+dive	108	SBD	v_dive	88.211	60	110	split flaps held ~250 kt; game dive speed up to 111 m/s (ATK_REF2)
+dive	108	SBD	tol	34.421	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	113	TBF	gamma	0.747	0.4	0.8	glide bombing 30-45 deg (Avenger has no dive brakes)
+dive	113	TBF	h_rel	370.799	200	450	glide release 450-900 m x 0.5
+dive	113	TBF	v_dive	90.264	60	95	no brakes: speed builds in the glide
+dive	113	TBF	tol	37.932	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	118	B-25	gamma	0.510	0.15	0.52	glide / mast-head attacks (Bismarck Sea), <= 30 deg
+dive	118	B-25	h_rel	256.577	80	400	mast-head 60 m real up to glide 800 m x 0.5
+dive	118	B-25	v_dive	89.018	55	90	no brakes
+dive	118	B-25	tol	34.704	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	125	PBY	gamma	0.512	0.15	0.52	Black Cat glide / mast-head attacks, <= 30 deg
+dive	125	PBY	h_rel	237.124	100	450	mast-head 60-75 m real is below the game's pull-out floor for PitchSpd 0.17; glide release up to 900 m x 0.5
+dive	125	PBY	v_dive	82.928	55	85	no brakes; flying boat structural limit
+dive	125	PBY	tol	22.759	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	158	D3A	gamma	0.870	0.87	1.02	55-60 deg dives (Val)
+dive	158	D3A	h_rel	381.164	180	450	release ~450 m (Pearl Harbor, Indian Ocean) x 0.5, game SPNormal 350-450 too high; up to 450 (robots.lua SPNormal DiveBombReleaseAlt 350-450): the game's ground avoidance takes a steep dive at ~5 s to the sea (ATK_B22), so at game speeds (scale 1.0) a 50-60 deg release needs 5.3 s of sink above the target
+dive	158	D3A	v_dive	88.498	60	105	dive brakes
+dive	158	D3A	tol	37.431	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	159	D4Y	gamma	0.881	0.87	1.02	60-70 deg (Judy)
+dive	159	D4Y	h_rel	421.973	180	450	release 450-600 m x 0.5; up to 450 (robots.lua SPNormal DiveBombReleaseAlt 350-450): the game's ground avoidance takes a steep dive at ~5 s to the sea (ATK_B22), so at game speeds (scale 1.0) a 50-60 deg release needs 5.3 s of sink above the target
+dive	159	D4Y	v_dive	98.083	60	110	dive brakes
+dive	159	D4Y	tol	27.327	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	162	B5N	gamma	0.570	0.3	0.7	no Kate dive history (level bomber); shallow glide assumed as TBF
+dive	162	B5N	h_rel	293.120	220	450	as TBF
+dive	162	B5N	v_dive	89.084	60	90	no brakes
+dive	162	B5N	tol	40.000	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	167	G4M	gamma	0.400	0.15	0.45	level / shallow glide bomber, <= 25 deg assumed
+dive	167	G4M	h_rel	250.000	150	500	as H6K
+dive	167	G4M	v_dive	85.000	55	85	no brakes
+dive	167	G4M	tol	30.000	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	174	H6K	gamma	0.450	0.15	0.45	level bomber (3000-4000 m); shallow glide only, <= 25 deg assumed
+dive	174	H6K	h_rel	203.603	150	500	glide release 300-1000 m x 0.5 (assumed)
+dive	174	H6K	v_dive	83.737	55	85	no brakes
+dive	174	H6K	tol	15.901	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+dive	175	H8K	gamma	0.440	0.15	0.45	level bomber (Operation K, 4500 m); shallow glide only, <= 25 deg assumed
+dive	175	H8K	h_rel	228.743	150	500	as H6K
+dive	175	H8K	v_dive	82.921	55	85	no brakes
+dive	175	H8K	tol	28.837	5	40	release when the predicted impact is within tol of the lead point (m); robots.lua aim errors are 10 / 5 m
+torpedo	112	TBD	h_drop	29.105	10	30	Mk13 1942 limits: 50-100 ft
+torpedo	112	TBD	v_drop	51.928	45	55	Mk13 <= 110 kt (TBD cruise 110 kt ~ game TravelSpeed)
+torpedo	112	TBD	r_lo	330.359	250	450	release 500-900 m real x 0.5 (Midway)
+torpedo	112	TBD	r_hi	450.000	450	700	robots.lua TorpReleaseDistFar 650
+torpedo	112	TBD	gamma_d	0.233	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	113	TBF	h_drop	30.000	10	30	Mk13 1942-43: 50-100 ft
+torpedo	113	TBF	v_drop	62.000	45	62	Mk13 <= 110-150 kt before the drag ring
+torpedo	113	TBF	r_lo	298.235	250	450	release 700-900 m real x 0.5
+torpedo	113	TBF	r_hi	508.227	450	700	as TBD
+torpedo	113	TBF	gamma_d	0.262	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	125	PBY	h_drop	18.493	10	30	Midway night attack (4 June 1942), Mk13 limits
+torpedo	125	PBY	v_drop	58.173	45	60	Mk13 <= 110 kt; PBY cruise 110 kt
+torpedo	125	PBY	r_lo	429.667	250	450	release ~800 m real x 0.5
+torpedo	125	PBY	r_hi	493.991	450	700	TorpReleaseDistFar 650
+torpedo	125	PBY	gamma_d	0.070	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	162	B5N	h_drop	18.031	10	25	Type 91 Mod 2 at Pearl Harbor: 10-20 m
+torpedo	162	B5N	v_drop	69.000	55	69	160-180 kt drop (near cruise)
+torpedo	162	B5N	r_lo	405.572	250	450	release 500-1000 m real x 0.5
+torpedo	162	B5N	r_hi	458.949	450	700	as above
+torpedo	162	B5N	gamma_d	0.134	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	163	B6N	h_drop	16.115	10	25	as B5N
+torpedo	163	B6N	v_drop	68.991	55	72	as B5N, faster aircraft
+torpedo	163	B6N	r_lo	260.157	250	450	as B5N
+torpedo	163	B6N	r_hi	455.716	450	700	as B5N
+torpedo	163	B6N	gamma_d	0.058	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	166	G3M	h_drop	31.850	15	45	Force Z (1941): Nell / Betty dropped from 20-50 m; game MaxFall JP 50
+torpedo	166	G3M	v_drop	64.160	50	66	cruise drop
+torpedo	166	G3M	r_lo	435.626	350	600	release 1000-1500 m real x 0.5
+torpedo	166	G3M	r_hi	510.522	500	900	as above
+torpedo	166	G3M	gamma_d	0.169	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	167	G4M	h_drop	20.938	15	45	as G3M
+torpedo	167	G4M	v_drop	63.895	50	64	as G3M
+torpedo	167	G4M	r_lo	416.362	350	600	as G3M
+torpedo	167	G4M	r_hi	520.110	500	900	as G3M
+torpedo	167	G4M	gamma_d	0.071	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	174	H6K	h_drop	34.148	10	40	Type 91, flying-boat attacks (rare); game MaxFall JP 50
+torpedo	174	H6K	v_drop	68.818	50	69	cruise drop
+torpedo	174	H6K	r_lo	311.574	300	550	release 600-1100 m real x 0.5
+torpedo	174	H6K	r_hi	458.316	450	800	as above
+torpedo	174	H6K	gamma_d	0.138	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)
+torpedo	175	H8K	h_drop	40.000	10	40	as H6K
+torpedo	175	H8K	v_drop	68.828	50	72	as H6K
+torpedo	175	H8K	r_lo	423.724	300	550	as H6K
+torpedo	175	H8K	r_hi	450.000	450	800	as H6K
+torpedo	175	H8K	gamma_d	0.200	0.04	0.3	descent slope; no pop-up (the recorded climb to +50 m costs exposure)

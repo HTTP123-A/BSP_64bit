@@ -1,5 +1,7 @@
 // shot_values.cpp - small questions to shots, guns and racks: speed, damage, kind, what is shown, what the trigger does.
+#include "../own_functions.h"
 #include "../racks/racks_types.h"
+#include "../projectile/projectile.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 
@@ -17,12 +19,11 @@ template <class T> const T& at(const void* object, u32 offset) { return *reinter
 float damageRoll(const ShotClass* cls) { return callFloat(exe::fn::random::between, 1, {cls->damageMin, cls->damageMax}); }
 float rollOf(const Flight* shot) { return damageRoll(shot->cls.get()); }
 float splashOf(const Flight* shot) { return shot->cls->splash; }
-float secondSplashOf(const Flight* shot) { return at<float>(shot->cls.get(), 0xC0); }                                   // ? radius and damage at its edge
-float thirdSplashOf(const Flight* shot) { return at<float>(shot->cls.get(), 0xC4); }
-u32 hasFlag(const Flight* shot) { return at<u8>(shot->cls.get(), 0x74); }                                               // ?
-constexpr u32 kDamageFactor = 0xD0;
-float damageFactor(const Flight* shot) { return at<float>(shot, kDamageFactor); }
-void setDamageFactor(Flight* shot, float factor) { at<float>(shot, kDamageFactor) = factor; }
+float secondSplashOf(const Flight* shot) { return shot->cls->secondSplash; }                                   // ? radius and damage at its edge
+float thirdSplashOf(const Flight* shot) { return shot->cls->thirdSplash; }
+u32 hasFlag(const Flight* shot) { return shot->cls->burst.staysInWater; }                                               // ?
+float damageFactor(const Flight* shot) { return projectile::of(shot).damage(); }
+void setDamageFactor(Flight* shot, float factor) { projectile::of(shot).setDamage(factor); }
 Vec3* velocityOf(const Flight* shot, Vec3* out) { *out = shot->velocity; return out; }
 const Vec3* startAt(Flight* shot, const Vec3* place) { shot->settledPlace = shot->placeBefore = *place; return place; }
 
@@ -100,15 +101,13 @@ void shootNow(Gun* gun) { at<u8>(gun, kShootsNow) = 1; }
 u32 pullTrigger(const Gun* gun) { return callVirtual(gun, 122, {1}); }
 bool isTorpedoTube(const Gun* gun) { return gun->cls->category == 5 || gun->cls->category == 6; }                       // ?
 bool isDepthChargeGun(const Gun* gun) { return gun->cls->category == 8 || gun->cls->category == 9; }
-s32 worthAShot(Gun* gun, u32 target) { return call<s32>(exe::fn::gun::worthAShot, &at<u8>(gun, 0x424), {target}); }
+s32 worthAShot(Gun* gun, u32 target) { return own::mayShootAt(&at<u8>(gun, 0x424), Ref<void>{target}.get()); }
 
 // where the gun really pointed when it last fired: for the crew of the next gun
-struct RecentShot { u8 unknown00[0x78]; float values[6]; u8 isSet; };
-void recentShot(const Gun* gun, RecentShot* out) {
+void recentShot(const Gun* gun, Flight* out) {
     constexpr float kRecent = 0.25f;
     if (!out || !(global<float>(exe::var::clockA8) - at<float>(gun, 0x4A0) < kRecent)) return;
-    std::copy_n(&at<float>(gun, 0x4A4), 6, out->values);
-    out->isSet = 1;
+    projectile::of(out).rememberAim(&at<float>(gun, 0x4A4));
 }
 
 // ---- the other computer says how a gun stands and whether it fires
@@ -116,11 +115,11 @@ struct AimMessage { u8 unknown00[0x20]; float yaw, pitch; u32 step; u8 fires, un
 FIELD_AT(AimMessage, barrel, 0x38); FIELD_AT(AimMessage, burstSeconds, 0x3C);
 constexpr s32 kDualPurposeCategory = 6;
 struct ShellOrder { u32 table; float burstSeconds; };
-void selectSecondMode(Gun* gun, u32 quietly) { if (gun->cls->category == kDualPurposeCategory) call(exe::fn::gun::selectMode, gun, {1, quietly}); }
+void selectSecondMode(Gun* gun, u32 quietly) { if (gun->cls->category == kDualPurposeCategory) selectMode(gun, 1, (quietly & 0xFF) != 0); }
 void applyAimMessage(Gun* gun, const AimMessage* message) {
     at<u32>(gun, 0x4D0) = message->step;
-    call(exe::fn::turningGun::setAngles, gun, {message->yaw, message->pitch, message->yaw, message->pitch});
-    if (message->mode == 0) call(exe::fn::gun::selectMode, gun, {0, 1});
+    setAngles(gun, message->yaw, message->pitch, message->yaw, message->pitch);
+    if (message->mode == 0) selectMode(gun, 0, true);
     else {
         selectSecondMode(gun, 1);
         auto* order = static_cast<ShellOrder*>(game::allocate(sizeof(ShellOrder)));

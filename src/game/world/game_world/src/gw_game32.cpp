@@ -199,7 +199,6 @@ extern "C" void __fastcall gw32_entity_id_table_load_used_951820(u32 s, u32, u32
 extern "C" void __fastcall gw32_game_clamp_point_xz_59e120(u32, u32, u32 pt, u32, u32) { GW_ENTER(111); Game32Env e; game_clamp_point_xz_59e120(e, pt); }
 extern "C" u32 __fastcall gw32_multiscore_construct_780db0(u32 s, u32, u32 owner) { GW_ENTER(112); Game32EnvLua e; return multiscore_construct_780db0(e, s, owner); }
 extern "C" void __fastcall gw32_game_apply_map_bounds_4d5bd0(u32 s, u32) { GW_ENTER(113); Game32Env e; game_apply_map_bounds_4d5bd0(e, s); }
-extern "C" u32 __fastcall gw32_game_complete_lb_read_4dd7c0(u32 s, u32) { GW_ENTER(114); Game32Env e; return game_complete_lb_read_4dd7c0(e, s); }
 extern "C" void __fastcall gw32_game_construct_globals_4dc6a0(u32 s, u32) { GW_ENTER(115); Game32Env e; game_construct_globals_4dc6a0(e, s); }
 extern "C" void __fastcall gw32_fixedstep_repeating_6f7360(u32 s, u32, u32 dt) { GW_ENTER(116); Game32Env e; fixedstep_repeating_6f7360(e, s, dt); }
 extern "C" void __fastcall gw32_game_begin_startup_4e5540(u32 s, u32) { GW_ENTER(117); Game32Env e; game_begin_startup_4e5540(e, s); }
@@ -342,7 +341,6 @@ extern "C" const Gw32Site gw32_sites[] = {
     S_(110, ::game::exe::fn::other::BSP_EntityIdTable_LoadUsed, 4, gw32_entity_id_table_load_used_951820, "EntityIdTable_LoadUsed", 7, 0x51, 0x53, 0x55, 0x8B, 0x6C, 0x24, 0x10),
     S_(111, ::game::exe::fn::other::BSP_Game_ClampPointToWorldBoundsXZ, 12, gw32_game_clamp_point_xz_59e120, "Game_ClampPointToWorldBoundsXZ", 9, 0x83, 0xEC, 0x14, 0x8B, 0x0D, 0xA8, 0x88, 0xE1, 0x00),
     S_(112, ::game::exe::fn::other::BSP_MultiScore_Construct, 4, gw32_multiscore_construct_780db0, "MultiScore_Construct", 7, 0x6A, 0xFF, 0x68, 0x5E, 0xA2, 0xC8, 0x00),
-    S_(114, ::game::exe::fn::other::BSP_Game_CompleteLeaderboardRead, 0, gw32_game_complete_lb_read_4dd7c0, "Game_CompleteLeaderboardRead", 6, 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8),
     S_(115, ::game::exe::fn::other::BSP_Game_ConstructGlobalSubsystems, 0, gw32_game_construct_globals_4dc6a0, "Game_ConstructGlobalSubsystems", 7, 0x6A, 0xFF, 0x68, 0x1F, 0x6A, 0xC6, 0x00),
     // 113 4D5BD0: back as a site (L 11/12, coordinator OK): hookcheck resolves its bounded jump table 4D6254 (cmp/ja/8 targets) -> ret 0.
     S_(113, ::game::exe::fn::other::BSP_Game_ApplyMapBounds, 0, gw32_game_apply_map_bounds_4d5bd0, "Game_ApplyMapBounds", 5, 0x83, 0xEC, 0x18, 0x53, 0x55),
@@ -479,7 +477,6 @@ static constexpr dcall::EntryRow kgw32_dc_rows[] = {
     {::game::exe::fn::other::BSP_EntityIdTable_LoadUsed, (const void*)&gw32_entity_id_table_load_used_951820, 1, 4, 0u},
     {::game::exe::fn::other::BSP_Game_ClampPointToWorldBoundsXZ, (const void*)&gw32_game_clamp_point_xz_59e120, 3, 12, 0u},
     {::game::exe::fn::other::BSP_MultiScore_Construct, (const void*)&gw32_multiscore_construct_780db0, 1, 4, 0u},
-    {::game::exe::fn::other::BSP_Game_CompleteLeaderboardRead, (const void*)&gw32_game_complete_lb_read_4dd7c0, 0, 0, 0u},
     {::game::exe::fn::other::BSP_Game_ConstructGlobalSubsystems, (const void*)&gw32_game_construct_globals_4dc6a0, 0, 0, 0u},
     {::game::exe::fn::other::BSP_Game_ApplyMapBounds, (const void*)&gw32_game_apply_map_bounds_4d5bd0, 0, 0, 0u},
     {::game::exe::fn::other::BSP_FixedStepCallback_RepeatingStep, (const void*)&gw32_fixedstep_repeating_6f7360, 1, 4, 0u},

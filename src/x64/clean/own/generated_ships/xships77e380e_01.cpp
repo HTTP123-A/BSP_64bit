@@ -1,5 +1,6 @@
 // xships77e380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the moved words of the role owner layer live in its owner
 #include "xships77e380e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,6 +8,7 @@ namespace game::xships77e380e {
 namespace {
 // 77E380
 void UnitOwnerEntity_Destruct(UnitOwnerEntity* self, s32 extra) {
+    ::units::noteNetworkLists(self);                                     // before the lists are cleared
     Object_4 local{};
     local.unitOwnerEntity_4.address = addressOf(self);
     self->table = kTable_UnitOwnerEntity;
@@ -24,13 +26,14 @@ void UnitOwnerEntity_Destruct(UnitOwnerEntity* self, s32 extra) {
     }
     local.unitOwnerEntity_0.address = addressOf(self);
     exe::STL_List_Remove(game::exe::var::data::data_F87194, &local);
-    exe::ObserverMember9348_Destruct(&self->field_2B0);
+    ::units::endAttackerWatch(self);                         // the watcher at +2B0 (6E0860): a host watcher of the registry (DESIGN H1 12 B3)
     auto* list = &self->field_2A4;
     exe::List_Clear(list);
     exe::free(list->end);
     list->end = 0;
     exe::STL_List_Tidy(&self->field_298);
     exe::destroyArray(&self->field_1E8, 52, 3, kFunction_ReconDetectionRecord_Destruct);
+    ::units::endRole(self);                                              // the role owner layer ends here: its owner, too
     exe::GameEntity_Destruct(self, extra);
 }
 
@@ -47,7 +50,7 @@ void UnitOwnerEntity_ActivateAndRegister(s32 value) {
     (*result->field_4.get()).address = addressOf(result);
     exe::Entity_InheritRaceAndActivateThunk(value);
     auto* child_C0 = pointer<UnitOwnerEntity>(value)->field_C0.get();
-    pointer<UnitOwnerEntity>(value)->field_294 = g_F876B0;
+    ::units::roleOf(u32(value)).activeStep = g_F876B0;
     if (child_C0) {
         const s32 value_4 = child_C0->field_4;
         const s32 value2 = value_4 - 1;
@@ -77,8 +80,8 @@ void UnitOwnerEntity_ActivateAndRegister(s32 value) {
             if (value2 == 1) {
                 auto* scenePropertyBag_82 = child_C0->scenePropertyBag_8.get();
                 pointer<UnitOwnerEntity>(value)->field_54 = scenePropertyBag_82->field_B0;
-                pointer<UnitOwnerEntity>(value)->field_28C = scenePropertyBag_82->field_40;
-                pointer<UnitOwnerEntity>(value)->field_304 = scenePropertyBag_82->field_108;
+                ::units::roleOf(u32(value)).spawnRequest = scenePropertyBag_82->field_40;
+                ::units::roleOf(u32(value)).cost = scenePropertyBag_82->field_108;
                 callVirtual(pointer<void>(value), 81, {scenePropertyBag_82->field_10C});
                 std::memcpy(pointer<void>(value + 392), &scenePropertyBag_82->field_64, 36u);
             }

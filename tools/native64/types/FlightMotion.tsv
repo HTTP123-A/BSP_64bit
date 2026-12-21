@@ -1,0 +1,29 @@
+type	FlightMotion
+shell	FlightController	0x100
+native	FlightMotion
+field	0	4	-	-	ignore(table)
+field	4	1	turbo	turbo	copy
+field	5	13	-	-	ignore(brakes_links_and_reset)
+field	18	C	velocity	velocity	copy
+field	24	C	spin	spin	copy
+field	30	D0	-	-	ignore(derived_motion_and_law_inputs)
+row	7D7EA0	constructController	make
+row	7D7A10	endController	use
+row	7D7FF0	deleteController	use
+row	7D8020	updateSpeed	use
+row	7D8230	showAhead	use
+row	7D8330	writeRecord	use
+row	7D9B70	saveController	use
+row	7D9C10	refreshLocal	use
+row	7D9C80	toWorldVelocity	use
+row	7D9CE0	changeParent	use
+row	7D9E80	setForwardSpeed	use
+row	7D9EE0	setWorldVelocity	use
+row	7DAFD0	pushAt	use
+row	7DB1F0	applyRecord	use
+row	7DB2C0	reset	use
+row	7DB430	loadController	use
+row	7DC830	freeFlight	use
+row	7DCCF0	rollOnGround	use
+row	7DCDD0	waterLaw	use
+row	7DB680	coreLaw	use

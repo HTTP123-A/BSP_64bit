@@ -22,3 +22,5 @@ row	BA5030	uploadHeights	use
 row	BA5610	createMaterials	use
 # the drawing of the sea asks the owner for the shadow parts (ocean/shadow_parts.h)
 row	B9F0A0	drawReflections	use
+row	BA6F80	endWaveField	end
+row	BA6F90	deleteWaveField	end

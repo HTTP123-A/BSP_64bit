@@ -1,4 +1,9 @@
+#include "own/scene/world_state.h"
 // devices.cpp - what units ask about their weapons, catapults when they come into the world, the steady effects of guns, the wake of a torpedo.
+#include "own/ships/unit_state.h"
+#include "own/ships/role_state.h"   // the visibility of a unit lives in the owner of the role owner layer
+#include "../director/state/settings.h"
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -18,7 +23,7 @@ template <class T> const T& at(const void* object, u32 offset) { return *reinter
 bool maySpend(const Unit* ship, const GunClass* cls) { return cls->category != kTorpedoTube || ship->spareTorpedoes != 0; }
 void spend(Unit* ship, const GunClass* cls) { if (cls->category == kTorpedoTube && ship->spareTorpedoes > 0) --ship->spareTorpedoes; }
 u32 lastLaunched(const void* ship) {
-    const s32 place = at<s32>(ship, 0x630);
+    const s32 place = ::units::stateOf(ship).launch.lastSlot;
     return place < 0 ? 0 : at<u32>(ship, 0x550 + 0x18 * static_cast<u32>(place));
 }
 bool isRocketPlane(const Unit* plane) {                                   // its class says so, or most of its many guns are rocket rails
@@ -27,7 +32,7 @@ bool isRocketPlane(const Unit* plane) {                                   // its
     for (const s32 category : {2, 3, 4, 6}) {
         if (plane->guns[category].count == 0) continue;                   // the game looks at the count before the nodes
         for (const GunNode* node = plane->guns[category].first.get(); node; node = node->next.get()) {
-            const Shot* shot = node->gun->cls354->ammunition->shot.get();
+            const Shot* shot = node->item->cls354->ammunition->shot.get();
             rockets += std::strncmp(at<game::String>(shot, 0x18).text(), "Rocket", 6) == 0;                    // strncmp of the C text, as the game
             ++guns;
         }
@@ -36,7 +41,7 @@ bool isRocketPlane(const Unit* plane) {                                   // its
 }
 bool hasNoFiringSector(const Mount* mount) { return static_cast<u32>(mount->sectors.count) <= 1 && !(mount->sectors[0].allows & kMayTurn); }           // ?
 bool flakRange(void* cls) {
-    const bool isNew = call<bool>(exe::fn::shotClass::rangeOf, cls);
+    const bool isNew = own::deriveRange(cls);
     if (isNew) at<float>(cls, 0xD8) = at<float>(cls, 0x58) / at<float>(cls, 0x50);
     return isNew;
 }
@@ -45,7 +50,7 @@ void initTorpedoBoat(Unit* boat) {
     call(exe::fn::ship::init, boat);
     if (global<u8>(owners::game<u32>() + 0x19D0)) {
         void* director = at<Ref<void>>(boat, 0x738).get();
-        call(exe::fn::director::orderFlags, director, {at<u32>(director, 0x1CC) & ~kHoldsFormation});
+        own::sendOrderFlags(director, ::weapons::director::settingsOf(director).orderFlags & ~kHoldsFormation);
     }
     at<u8>(boat, 0x118C) = 0;
     at<float>(boat, 0x1188) = at<float>(boat->cls.get(), 0x808);
@@ -54,24 +59,25 @@ void initTorpedoBoat(Unit* boat) {
 void replaceFlyingBomb(Entity* plane, s32 number) {
     constexpr s32 kFollowsUnit = 38;                                    // ? a screen
     const auto takeFade = [](Entity* to, const Entity* from) {
-        const bool isWhole = global<u8>(exe::var::showsAll) || at<u8>(from, 0x2F0);
-        at<float>(to, 0x2F4) = isWhole ? 1.0f : at<float>(from, 0x2F4);
-        at<float>(to, 0x2F8) = isWhole ? 1.0f : at<float>(from, 0x2F8);
+        const ::units::RoleState& was = ::units::roleOf(from);              // both are role owners: the visibility lives in their owners
+        const bool isWhole = global<u8>(exe::var::showsAll) || was.forcedVisible;
+        ::units::roleOf(to).visibility = isWhole ? 1.0f : was.visibility;
+        ::units::roleOf(to).visibilityTarget = isWhole ? 1.0f : was.visibilityTarget;
     };
     at<s32>(plane, 0x6B8) = number;
-    struct PlaceInList { u32 before; Ref<PlaceInList> next; Ref<Entity> entity; };
+    using PlaceInList = ListNode<Entity>;
     const void* world = at<Ref<void>>(&global<u8>(owners::game<u32>()), 0x19CC).get();
     const PlaceInList* place = at<Ref<PlaceInList>>(world, 0x238).get();
-    while (place && at<s32>(place->entity.get(), 0x484) != number) place = place->next.get();
+    while (place && at<s32>(place->item.get(), 0x484) != number) place = place->next.get();
     if (!place) return;
-    Entity* bomb = place->entity.get();
+    Entity* bomb = place->item.get();
     void* screens = owners::view<Ref<void>>().get();
     if (at<s32>(screens, 0x20) == kFollowsUnit) {
         const void* camera = at<Ref<void>>(at<Ref<void>>(screens, 0x8C).get(), 0x4C).get();
         if (camera && at<Ref<Entity>>(camera, 0x398).get() == bomb) call(exe::fn::unit::show, at<u32>(screens, 0x40), {callVirtual(plane, 80)});
     }
     takeFade(plane, bomb);
-    call(exe::fn::shot::setVisible, bomb, {0});
+    own::showBomb(bomb, false);
     if (sessionMode() != kGuest) call(exe::fn::entity::remove, bomb, {2});
 }
 
@@ -94,8 +100,8 @@ void putOnShip(Gun* catapult) {                                           // its
         call(exe::fn::node::putBelow, node, {callVirtual(catapult->parent.get(), 6)});
     }
     if (hasModel && model) {
-        catapult->pitchNode.address = call(exe::fn::node::find, model, {"base"});
-        catapult->muzzleNode.address = call(exe::fn::node::find, model, {"barrel"});
+        catapult->pitchNode.address = call(exe::fn::node::find, model, {"base"});       // exe_receivers: holder [[gun+360h]+160h], as the exe
+        catapult->muzzleNode.address = call(exe::fn::node::find, model, {"barrel"});    // exe_receivers: holder [[gun+360h]+160h], as the exe
     }
     localOf(catapult) = *call<const Matrix*>(exe::fn::gun::mountFrame, catapult, {&frame});
     forgetWorld(catapult);
@@ -121,10 +127,10 @@ void initCatapult(Gun* catapult) {
             c.rest = c.now = c.settled = c.wanted = {angle(mount->restYaw), angle(mount->restPitch)};
         }
     }
-    if (at<u8>(catapult->descriptor.get(), 0x4A4)) putOnShip(catapult);
+    if (::world::stateOf(catapult->descriptor.get()).chainMode) putOnShip(catapult);
     at<Ref<Node>>(catapult, 0x3CC) = catapult->muzzleNode ? catapult->muzzleNode : catapult->pitchNode ? catapult->pitchNode : catapult->yawNode;
     for (s32 barrel = 0; barrel < catapult->barrelCount; ++barrel) call(exe::fn::gun::setReload, catapult, {barrel, 0.0f, 0});
-    call(exe::fn::gun::applyNodeFlags, catapult);
+    applyNodeFlags(catapult);
 }
 
 // ---- the wake of a torpedo: bubbles on the surface; below two depths of its run they are cut off
@@ -192,7 +198,7 @@ void startSteadyEffect(SteadyAmmunition* ammunition, const Gun* gun) {
 bool isBomberOnDeck(const void* cls) { return callVirtual<bool>(cls, 23, {16}) || callVirtual<bool>(cls, 23, {22}); }            // ? level and dive bombers
 bool seesPlace(const void* lookout, float x, float y, float z) { return call<bool>(exe::fn::hit::traceLine, at<u32>(lookout, 0x68), {x, y, z}); }
 bool hitsOnLine(void* hit, const Vec3* from, const Vec3* to, u32 filter, const Entity* only) {                                       // only: look at this unit alone
-    return call<bool>(exe::fn::hit::lineThroughTree, call(exe::fn::hit::space, 0), {from, to, only ? callVirtual(only, 44) : 0u, filter, hit});
+    return call<bool>(exe::fn::hit::lineThroughTree, call(exe::fn::hit::space, 0), {from, to, only ? only->collisionNode() : 0u, filter, hit});
 }
 s32 idOfClass(const void* cls) { return at<s32>(cls, 0x28); }             // ?
 struct Hit { Ref<Entity> entity, shot; Vec3 place; float damage; };
@@ -237,3 +243,7 @@ const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::parts
 extern "C" const x32::Fn k3a_00470350 = &x32::FnT<decltype(&::weapons::parts::setShot)>::adapt<x32::CC_THISCALL, &::weapons::parts::setShot>; extern "C" void k3_00470350(x32::Cpu& c) { k3a_00470350(c); }   // K3 direct target (batch 6: adapter of this module)
+namespace weapons::own {
+s32 idOfClass(const void* cls) { return parts::idOfClass(cls); }
+void setShot(void* hit, void* shot) { parts::setShot(static_cast<parts::Hit*>(hit), static_cast<parts::Entity*>(shot)); }
+}  // namespace weapons::own

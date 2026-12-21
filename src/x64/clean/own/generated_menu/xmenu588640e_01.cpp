@@ -25,15 +25,15 @@ LegacySboStringPair* LegacySboStringPair_Construct(LegacySboStringPair* self, Ob
 }
 
 // 588A80
-void MainMenu_ActivateTopLevelItem(MainMenu* self, s32 extra) {
+void MainMenu_ActivateTopLevelItem(MainMenu* self) {
     const s32 selectedData = exe::GuiListbox_GetSelectedData(self->guiListbox_1B8);
+    if (selectedData != 0 && selectedData != 2 && selectedData != 3 && selectedData != 6) {
+        exe::MainMenu_BuildTopLevelPage(self, 1);
+        return;
+    }
     g_E194C4 = selectedData;
     if (selectedData == 0) {
         exe::MainMenu_BuildSinglePlayerPage(self);
-        return;
-    }
-    if (selectedData == 1) {
-        exe::MainMenu_BuildMultiplayerPage(self);
         return;
     }
     if (selectedData == 3) {
@@ -47,16 +47,7 @@ void MainMenu_ActivateTopLevelItem(MainMenu* self, s32 extra) {
         exe::MainMenu_BuildTacticalLibraryPage(self);
         return;
     }
-    if (selectedData == 4) {
-        exe::function_A4D44C(0);
-        return;
-    }
-    if (selectedData == 5) {
-        if (exe::MainMenu_CheckConnectionGate(extra) && exe::MainMenu_CheckAccountGate(0)) {
-            exe::function_A4D446(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 0, 0, -1);
-        }
-    }
-    else if (selectedData == 6) {
+    if (selectedData == 6) {
         String string3{};
         exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
         String string2{};
@@ -335,7 +326,7 @@ void MainMenu_UpdateMissionMedal(MainMenu* self) {
 }
 
 // ---- functions whose arguments come in registers
-void enter_588A80(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenu_ActivateTopLevelItem(incoming<MainMenu*>(c.ecx), incoming<s32>(c.ebx)); }); }
+void enter_588A80(Cpu& c) { enterPrivate(c, 0, [&] { return MainMenu_ActivateTopLevelItem(incoming<MainMenu*>(c.ecx)); }); }
 void enter_592640(Cpu& c) { enterPrivate(c, 1, [&] { return MainMenu_OnPlayMissionPromptResult(incoming<MainMenu*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 
 x32::Rep rows[] = {

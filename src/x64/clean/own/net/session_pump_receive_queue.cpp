@@ -1,9 +1,17 @@
-// by hand: fix_network, 15.12.2026; the judge: proven
+// by hand: fix_network, 15.12.2026; the judge: proven. 22.12 (N1 step 5): 76C600 joins, both drains are local_queue.h
 #include "session_pump_receive_queue_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "local_queue.h"   // the one queue of the local session (N1 step 5)
 
 namespace game::net_session_pump_receive_queue {
 namespace {
+// an entity's message to the entity dispatcher (780670); it sets the answer on every way: 0 not yet, 1 kept, 2 done
+s32 toEntity(SessionMessage* message) {
+    s32 outcome = 2;
+    exe::Session_DispatchQueuedMessage(message, &outcome);
+    return outcome;
+}
+
 // gives a message to whoever it is for. The answer: 0 not yet, 1 somebody keeps it, 2 done
 s32 deliver(Session* self, SessionMessage* message) {
     s32 outcome = 2;
@@ -106,7 +114,7 @@ s32 deliver(Session* self, SessionMessage* message) {
     else if (is(41)) exe::Session_ReceiveVoiceData(self, message, &outcome);
     else if (is(85)) exe::PlayerRecord_SetCameraState(message->player, message->tick, &message->value, &message->field_24, message->field_30, message->field_34);
     else if (is(215)) exe::Session_SpawnPlayerVehicles(message->flag != 0);
-    else if (is(70)) exe::Session_DispatchQueuedMessage(message, &outcome);
+    else if (is(70)) outcome = toEntity(message);
     else if (is(221)) exe::Session_ReceivePlayerUnlockUnit(self, message);
     else if (is(222)) exe::TacticalLibrary_ReceiveDlcList(g_E198AC->tacticalLibrary_70, message);
     else if (is(225)) exe::SessionMessage_StartDialog_Apply(g_E188A8->dialogue, message);
@@ -126,36 +134,41 @@ s32 deliver(Session* self, SessionMessage* message) {
     return outcome;
 }
 
-// 777850
+// the session's list as the one queue of local_queue.h (places counted, never a pointer into the list kept across a handler)
+struct SessionQueue {
+    Session* self;
+    static const Game* game() { return g_E188A8.get(); }
+    u32 size() const { return u32(self->queueLength); }
+    SessionMessage* at(u32 i) const { return self->queue.get()[i].get(); }
+    void removeAt(u32 i) { Ref<SessionMessage>* const list = self->queue.get(); for (u32 k = i; k + 1 < size(); ++k) list[k] = list[k + 1]; --self->queueLength; }
+    void setInsertAt(u32 i) { self->nextInQueue.address = addressOf(self->queue.get() + i); }
+    void clearInsertAt() { self->nextInQueue.address = 0; }
+    bool live() const { return game() != nullptr; }
+    bool keepsWaiting(const SessionMessage* message) const { return game()->state >= 10 || message->tick <= 0; }
+    void dropped(const SessionMessage* message) { exe::log(game::exe::var::text::multi_msg_s_from_tick_d_is_dropped_in_ga, table_E0AB68[message->kind], message->tick, game()->state); }
+    void discard(SessionMessage* message) { callVirtual(message, 0 /* ScalarDelete */, {1}); }
+};
+
+// 777850: the host's (and a client's) turn of the queue: the session's own kinds first, entity messages through kind 70
 void Session_PumpReceiveQueue(Session* self) {
     exe::GamePeer_FlushMatchingRecords(self->transport ? self->transport : self->fallbackTransport);
-    for (Ref<SessionMessage>* place = self->queue.get(); place != self->queue.get() + self->queueLength;) {
-        SessionMessage* const message = place->get();
-        self->nextInQueue.address = addressOf(place + 1);
-        s32 outcome = 2;
-        if (g_E188A8 && message) {
-            outcome = deliver(self, message);
-            if (outcome == 0) {
-                const Game* const game = g_E188A8.get();
-                if (!game || game->state >= 10 || message->tick <= 0) {   // stays in the queue
-                    ++place;
-                    continue;
-                }
-                exe::log(game::exe::var::text::multi_msg_s_from_tick_d_is_dropped_in_ga, table_E0AB68[message->kind], message->tick, game->state);
-                outcome = 2;
-            }
-        }
-        for (Ref<SessionMessage>* p = place; p != self->queue.get() + self->queueLength - 1; ++p) p[0] = p[1];
-        --self->queueLength;
-        if (outcome == 2 && message) callVirtual(message, 0 /* ScalarDelete */, {1});
-    }
-    self->nextInQueue.address = 0;
+    SessionQueue queue{self};
+    net::local_queue::drain(queue, [&](SessionMessage* message) { return deliver(self, message); });
 }
 
+// 76C600: the turn of the queue when the game is alone (role 0): every message goes to the entity dispatcher (780670)
+void Session_DrainMessageQueue(Session* self) {
+    SessionQueue queue{self};
+    net::local_queue::drain(queue, [](SessionMessage* message) { return toEntity(message); });
+}
+
+const x32::Fn kPumpRow = GAME_MEMBER(Session_PumpReceiveQueue), kDrainRow = GAME_MEMBER(Session_DrainMessageQueue);
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::BSP_Session_PumpReceiveQueue), "net_session_pump_receive_queue", "Session_PumpReceiveQueue", GAME_MEMBER(Session_PumpReceiveQueue)},
+    {EXE_ROW(fn::network::BSP_Session_PumpReceiveQueue), "net_session_pump_receive_queue", "Session_PumpReceiveQueue", kPumpRow},
+    {EXE_ROW(fn::network::BSP_Session_DrainMessageQueue), "net_session_pump_receive_queue", "Session_DrainMessageQueue", kDrainRow},
 };
-extern "C" const x32::Fn k3a_00777850 = GAME_MEMBER(Session_PumpReceiveQueue); extern "C" void k3_00777850(x32::Cpu& c) { k3a_00777850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076C600 = kDrainRow; extern "C" void k3_0076C600(x32::Cpu& c) { k3a_0076C600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00777850 = kPumpRow; extern "C" void k3_00777850(x32::Cpu& c) { k3a_00777850(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

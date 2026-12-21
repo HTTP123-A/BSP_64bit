@@ -1,4 +1,5 @@
 // hud_screens.cpp - the short functions of the screens shown during a battle: what is shown on entering, hidden on leaving, small states.
+#include "own/ships/lever_rates.h"
 #include "../../shared/owners.h"
 #include "../menu.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -63,7 +64,7 @@ void overlayEnter(OverlayView* s) {
     call(exe::fn::weaponGroups::bind, hudScreen(kGroupView), {s->unit, s->group});
     if (!s->unit) return;
     observeOnce(&s->observer, s->unit.get());
-    s->zoom = field<float>(s->unit.get(), 0x980);
+    s->zoom = ::ships::controlsOf(s->unit.get()).throttle;
 }
 void overlayExit(OverlayView* s) {
     call(exe::fn::weaponGroups::release, hudScreen(kGroupView));
@@ -84,8 +85,8 @@ void periscopeAttach(Periscope* s) {
     call(exe::fn::weaponGroups::bind, hudScreen(kGroupView), {s->unit, s->group});
     if (!s->unit) return;
     observeOnce(&s->observer, s->unit.get());
-    s->yaw = field<float>(s->unit.get(), 0x980);
-    s->pitch = field<float>(s->unit.get(), 0x984);
+    s->yaw = ::ships::controlsOf(s->unit.get()).throttle;
+    s->pitch = ::ships::controlsOf(s->unit.get()).rudder;
 }
 void periscopeExit(Periscope* s) {
     callVia<u32>(k3_006506E0, game::exe::fn::periscope::releaseUnit, s);                                                    // lets the unit go

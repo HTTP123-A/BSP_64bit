@@ -153,7 +153,7 @@ struct Object_13 {
 static_assert(sizeof(Object_13) == 0x38);
 struct Object_14 {
     u8 unknown_0[0x284];
-    s32 field_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0xC0];
     Ref<Object_35> field_348;
     u8 unknown_34C[0x3EC];

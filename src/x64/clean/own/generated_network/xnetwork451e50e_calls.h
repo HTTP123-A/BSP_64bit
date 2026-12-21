@@ -1,15 +1,7 @@
-// xnetwork451e50e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
-// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
-#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "xnetwork451e50e_types.h"
+#include "../generated_shared_layouts/xlayout451e50e_calls.h"
 
-namespace game::xnetwork451e50e {
-constexpr u32 kTable_MovieAction = game::exe::vtable::CatapultAction;   // table of functions
-constexpr u32 kTable_SessionMessage83 = game::exe::var::rdata::rdata_CE74B4;   // table of functions
-constexpr u32 kText_Dialogues = game::exe::var::text::Dialogues_CE4BB4;   // "Dialogues"
-inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
-namespace exe {
+namespace game::xlayout451e50e::exe {
 inline s32 PanelOwner_StartDialogFromLua_placed(Word self, Word a1, Word a2, const void* arguments) { return callPlaced<s32>(game::exe::fn::panelOwner::startDialogFromLua, {{&Cpu::ecx, self}}, {a1, a2}, arguments); }
 inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
@@ -27,5 +19,4 @@ inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_0
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B480, game::exe::fn::network::BSP_SessionMessage_WriteExtendedHeader, self, {a1}); }
 inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, game::exe::fn::message::readHeader, self, {a1}); }
-}
 }

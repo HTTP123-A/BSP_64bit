@@ -1,6 +1,7 @@
 // xai8fe170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai8fe170e_calls.h"
+#include "own/weapons/crews/state/target.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai8fe170e {
@@ -53,7 +54,7 @@ void GunBot_ReadBaseProperties(GunBot* self, Object_3* archive) {
     callVirtual(local2, 2);
     callVirtual(local2, 4, {0, kText_level, 1, &local});
     self->field_34.address = local.address;
-    exe::GunBot_ReadTargetTypeProperties(advance(self, 56), local2);
+    exe::GunBot_ReadTargetTypeProperties(::weapons::LentTarget(::weapons::crewTargetOf(self)).get(), local2);   // read into a copy, taken back
 }
 
 // 8FE6D0
@@ -62,7 +63,7 @@ void GunBot_WriteBaseProperties(GunBot* self, Object_5* archive) {
     exe::function_874700(archive);
     callVirtual(archive, 2);
     callVirtual(archive, 3, {0, kText_level, 1, self->field_34});
-    exe::GunBot_WriteTargetTypeProperties(advance(self, 56), archive);
+    exe::GunBot_WriteTargetTypeProperties(::weapons::LentTarget(::weapons::crewTargetOf(self)).get(), archive);
 }
 
 // 8FE740

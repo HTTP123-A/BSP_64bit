@@ -17,7 +17,7 @@ struct WarningManager;
 
 struct Session {
     u8 unknown_0[0x284];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Session) == 0x288);
 struct Object_3 {

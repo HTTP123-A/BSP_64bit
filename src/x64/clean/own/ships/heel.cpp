@@ -13,7 +13,11 @@
 //             Only + - * / and sqrt: the same numbers on every machine and with every x87 setting.
 //   waveRoll  patch WAVEROLL (cave 0xCE19C0): rolls and pitches every ship with the waves of the mission; the clock is the real time of the computer.
 //             The patch is used outside the water forces too (4EC1AA, 4EC1D0, 4ECA9E): it stays in the exe file.
+//   sea       [heel] sea=1 (needs model=1): instead of waveRoll, heel2 adds the roll the sea gives this hull (sea_motion.h) to phi_c, and a pitch
+//             torque the same way about the side axis: own periods, hull size against wave length, heading to the waves, game time.
 #include "hydro.h"
+#include "sea_motion.h"
+#include "../ocean/sea_state.h"
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void IniString(const char*, const char*, const char*, char*, unsigned); void Log(const char*, ...); }
 
@@ -91,7 +95,7 @@ struct HeelSettings {
         {0.040f, -0.024f, 2.5f, 0.5f, 12.0f},                                // diving: BG / B ~0.3 m / 8 m, arm / BG = -0.6 (the tower)
     };
 };
-struct HeelSetup { HeelLaw law; HeelSettings settings; };
+struct HeelSetup { HeelLaw law; HeelSettings settings; sea::SeaSettings waves; };
 HeelSetup readHeelSetup() {                                                  // [heel] of bsp_ultra.ini, once
     HeelSetup s;
     HeelSettings& p = s.settings;
@@ -104,6 +108,16 @@ HeelSetup readHeelSetup() {                                                  // 
     p.bodyDamping = ultra::IniFloat("heel", "zeta_body", p.bodyDamping);
     p.feedback = ultra::IniFloat("heel", "fb", p.feedback);
     p.limitTurn = ultra::IniInt("heel", "turn_limit", 1) != 0;
+    sea::SeaSettings& w = s.waves;
+    w.isOn = s.law.isOn && ultra::IniInt("heel", "sea", 0) != 0;
+    w.hsPerSize = ultra::IniFloat("heel", "sea_hs", w.hsPerSize);
+    w.slopeShare = ultra::IniFloat("heel", "sea_slope", w.slopeShare);
+    w.scale = ultra::IniFloat("heel", "sea_scale", w.scale);
+    w.rollZeta = sea::clampedTo(ultra::IniFloat("heel", "sea_zeta_roll", w.rollZeta), 0.02f, 2.0f);
+    w.pitchZeta = sea::clampedTo(ultra::IniFloat("heel", "sea_zeta_pitch", w.pitchZeta), 0.02f, 2.0f);
+    w.mostRollDegrees = sea::clampedTo(ultra::IniFloat("heel", "sea_most_roll", w.mostRollDegrees), 0.0f, 45.0f);
+    w.mostPitchDegrees = sea::clampedTo(ultra::IniFloat("heel", "sea_most_pitch", w.mostPitchDegrees), 0.0f, 20.0f);
+    s.law.sea = w.isOn;
     static const char* const kKeys[kHeelKinds] = {"type_BB", "type_CA", "type_CL", "type_DD", "type_CV", "type_AP", "type_LS", "type_PT", "type_SS", "type_SSDIVE"};
     for (int k = 0; k < kHeelKinds; ++k) {                                   // type_DD=gm_b,arm_b,r_l,cap_deg[,t_roll]
         char text[96] = {};
@@ -117,6 +131,8 @@ HeelSetup readHeelSetup() {                                                  // 
     }
     ultra::Log("hydro: heel %s, sub_waveroll %d, scale %.2f inward %.2f speed_loss %.2f zeta %.2f/%.2f fb %.2f turn_limit %d", s.law.isOn ? "HEEL2" : "of the exe patch",
                s.law.subFade, p.scale, p.inward, p.speedLoss, p.commandDamping, p.bodyDamping, p.feedback, p.limitTurn);
+    ultra::Log("hydro: sea %s, hs %.2f/size slope %.2f scale %.2f zeta %.2f/%.2f most %.0f/%.0f deg", w.isOn ? "by hull (sea_motion.h)" : "of the exe patch WAVEROLL",
+               w.hsPerSize, w.slopeShare, w.scale, w.rollZeta, w.pitchZeta, w.mostRollDegrees, w.mostPitchDegrees);
     return s;
 }
 HeelSetup& setup() { static HeelSetup s = readHeelSetup(); return s; }
@@ -147,12 +163,13 @@ struct HeelState {                                                           // 
     s32 unitKind;
     float commanded, commandedRate;                                          // phi_c (rad) and its rate
     float lastTurn, turnChange;                                              // turn rate counted, and its filtered change per second
+    sea::Oscillator seaRoll, seaPitch;                                       // [heel] sea=1: the angles the waves give (rad), added to phi_c / the pitch
 };
 ShipMemory<HeelState> heelStates;
 }  // namespace
 
 const HeelLaw& heelLaw() { return setup().law; }
-void setHeelLawForTest(const HeelLaw& law) { setup().law = law; }
+void setHeelLawForTest(const HeelLaw& law) { setup().law = law; setup().waves.isOn = law.isOn && law.sea; }
 
 float submergedShare(float meanAbove, float meanHeight) {
     const float height = meanHeight > 0.5f ? meanHeight : 0.5f;
@@ -196,7 +213,7 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
     const s32 n = hull.count;
     if (n <= 0 || !(hull.seconds >= 0.0f)) return {};
     bool isNew;
-    HeelState& state = heelStates.of(controller, ship, isNew);
+    HeelState& state = heelStates.of(controller, ship, simulationStep(), isNew);
     if (isNew) state.unitKind = kindOf(ship);
     const Turn& axes = hull.pose->turn;
     const bool isSub = hull.isSubmarine;
@@ -204,11 +221,12 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
     // ---- stiffness of the game's buoyancy against a roll, draught, height, how far under water. The buoyancy of an element grows with its depth by
     //      strength (1 + mix): mix = 0.5 for a ship, 0 for a submarine; its arm is the sideways place
     const float shapeFactor = isSub ? 1.0f : 1.5f;
-    float stiffness = 0.0f, sumDraught = 0.0f, sumHeight = 0.0f, sumAbove = 0.0f, widest = 0.0f;
+    float stiffness = 0.0f, pitchStiffness = 0.0f, sumDraught = 0.0f, sumHeight = 0.0f, sumAbove = 0.0f, widest = 0.0f;
     for (s32 i = 0; i < n; ++i) {
         const HullElement& e = hull.elements[i];
-        const float x = e.place.x;
+        const float x = e.place.x, z = e.place.z;
         stiffness += e.strength * shapeFactor * (x * x);
+        pitchStiffness += e.strength * shapeFactor * (z * z);
         sumDraught += e.waterline - e.keel;
         sumHeight += e.deck - e.keel;
         widest = std::max(widest, std::fabs(x));
@@ -221,7 +239,7 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
 
     // ---- start again when new, of another kind, or after a jump of more than 20 steps (1 s) or backwards (a new mission)
     const HeelKind kind = heelKindOf(state.unitKind, isSub, length);
-    const u32 step = global<u32>(::game::exe::var::stepNumber);
+    const u32 step = static_cast<u32>(stepNumber());
     bool reset = !state.isValid || state.kind != kind, advance = true;
     if (!reset) {
         const u32 gap = step - state.lastStep;
@@ -263,6 +281,29 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
     if (!(underWater > 0.0f)) underWater = 0.8f * beam / std::sqrt(std::max(diving.gmToBeam * beam, 0.02f));
     const float period = clamped(mix(onWater, underWater, under), 2.0f, 30.0f), w = 2.0f * kPi / period;
 
+    // ---- [heel] sea=1: the roll and pitch the sea gives this hull (sea_motion.h), on the game's clock
+    const sea::SeaSettings& seaSet = setup().waves;
+    if (seaSet.isOn) {
+        if (reset) {                                                         // ships do not roll together: a phase from the controller's place
+            const float phase = static_cast<float>(addressOf(controller) >> 6 & 255) * (sea::kTwoPi / 256.0f) - sea::kPi;
+            state.seaRoll = {0.0f, 0.0f, phase};
+            state.seaPitch = {0.0f, 0.0f, sea::wrapPhase(phase + 0.5f * sea::kPi)};
+        } else if (advance && dt > 0.0f) {
+            using namespace ::game::exe::var;
+            const sea::Sea s = sea::seaOf(sea::sizeOf(global<float>(weather::waveHeight), global<float>(weather::choppiness), global<u8>(weather::isRaining) != 0), seaSet);
+            float headingCos = 0.7071068f;                                   // the run of the waves unknown: a quartering sea
+            const float fx = axes.front.x, fz = axes.front.z, flat = std::sqrt(fx * fx + fz * fz);
+            if (::game::ocean::sea_state::isKnown.load(std::memory_order_acquire) && flat > 1e-3f)
+                headingCos = (fx * ::game::ocean::sea_state::runCosine.load(std::memory_order_relaxed) + fz * ::game::ocean::sea_state::runSine.load(std::memory_order_relaxed)) / flat;
+            const float fade = heelLaw().subFade ? 1.0f - under : 1.0f;     // a diving submarine leaves the waves
+            const sea::Forcing f = sea::forcingOf(s, beam, length, forward, headingCos, seaSet.scale * fade);
+            sea::step(state.seaRoll, f.roll, w, seaSet.rollZeta, f.frequency, dt, seaSet.mostRollDegrees * sea::kDegree);
+            sea::step(state.seaPitch, f.pitch, sea::kTwoPi / sea::pitchPeriodOf(length), seaSet.pitchZeta, f.frequency, dt, seaSet.mostPitchDegrees * sea::kDegree);
+        }
+    } else {
+        state.seaRoll = state.seaPitch = {0.0f, 0.0f, 0.0f};
+    }
+
     // ---- the commanded lean follows the settled one (semi-implicit Euler: stable at 0.05 s and a period of 2 s or more)
     if (reset) { state.commanded = clamped(lean, -most, most); state.commandedRate = 0.0f; }
     else if (advance && dt > 0.0f) {
@@ -277,12 +318,24 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
     const float inertia = inverseInertia > 0.0f && isNumber(inverseInertia) ? 1.0f / inverseInertia : hull.mass * (beam * beam + height * height) / 12.0f;
     const float ownStiffness = (1.0f - under) * stiffness, addedStiffness = under * inertia * (w * w) + p.feedback * ownStiffness;
     const float damping = 2.0f * p.bodyDamping * std::sqrt(std::max(ownStiffness + addedStiffness, 0.0f) * inertia);
-    const float sinCommanded = steadySin(state.commanded);
-    const float torque = ownStiffness * sinCommanded + addedStiffness * (sinCommanded - rightY) - damping * (rollRate - state.commandedRate);
+    const float commandedAll = clamped(state.commanded + state.seaRoll.angle, -1.2f, 1.2f), commandedAllRate = state.commandedRate + state.seaRoll.rate;
+    const float sinCommanded = steadySin(commandedAll);
+    const float torque = ownStiffness * sinCommanded + addedStiffness * (sinCommanded - rightY) - damping * (rollRate - commandedAllRate);
+    // the pitch the sea gives: as the roll, the game's own buoyancy (pitchStiffness) stands the hull at that angle; the rate term leads it. Only a
+    // feed-forward: the game's own pitch damping is left alone (a diving submarine's planes keep their say). Positive = bow up: a turn about
+    // -right lifts the front (front x right = up, the sign HEEL2's roll uses)
+    float pitchTorque = 0.0f;
+    if (seaSet.isOn && (state.seaPitch.angle != 0.0f || state.seaPitch.rate != 0.0f)) {
+        const float inversePitch = motionOf(controller)->inverseInertia.x;
+        const float pitchInertia = inversePitch > 0.0f && isNumber(inversePitch) ? 1.0f / inversePitch : hull.mass * (length * length + height * height) / 12.0f;
+        const float ownPitch = (1.0f - under) * pitchStiffness;
+        pitchTorque = ownPitch * steadySin(state.seaPitch.angle) + 2.0f * p.bodyDamping * std::sqrt(std::max(ownPitch, 0.0f) * pitchInertia) * state.seaPitch.rate;
+        if (!isNumber(pitchTorque)) { pitchTorque = 0.0f; state.seaPitch = {0.0f, 0.0f, 0.0f}; }
+    }
     state.isValid = true;
     state.lastStep = step;
     state.kind = kind;
     if (!isNumber(torque) || !isNumber(state.commanded)) { state.isValid = false; return {}; }   // broken numbers: nothing now, start again next time
-    return axes.front * torque;
+    return axes.front * torque - axes.right * pitchTorque;
 }
 }  // namespace ships::hydro

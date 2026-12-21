@@ -420,71 +420,6 @@ void function_931D90(Object_22* object, Object_22* object2, Object_23* object3) 
     }
 }
 
-// 93C300
-void ShipSystems_PickRandomFailure(ShipSystems* self) {
-    auto* singleton = exe::GameSettings_GetSingleton(self);
-    auto* child_3E8 = singleton->field_3E8.get();
-    s32 value{};
-    if (!child_3E8) {
-        value = 0;
-    }
-    else {
-        const s32 value2 = s32(u32(singleton->field_3EC) - addressOf(child_3E8)) / 20;
-        value = value2;
-    }
-    const auto checkIndex = [](Object_27* settings, u32 index) {
-        const u32 first = settings->field_3E8.address;
-        if (!first || index >= u32(s32(u32(settings->field_3EC) - first) / 20))
-            call(::game::exe::fn::crt::invalidParameter, 0);
-    };
-    s32 value3 = exe::RandomThreads_NextU32(1) % u32(value);
-    s32 value4{};
-    if (value3 <= 0) {
-        value4 = 0;
-    }
-    else {
-        value4 = 0;
-        for (;;) {
-            value4 = (value4 + 1) % value;
-            auto* singleton2 = exe::GameSettings_GetSingleton(0);
-            checkIndex(singleton2, u32(value4));
-            if (at<u8>(singleton2->field_3E8, s32(u32(value4) * 20 + 16)) != 0) {
-                const s32 value5 = value3 - 1;
-                if (value3 == 1) break;
-                value3 = value5;
-            }
-        }
-    }
-    auto* singleton3 = exe::GameSettings_GetSingleton(0);
-    checkIndex(singleton3, u32(value4));
-    auto* object = as<Object_29>(advance(singleton3->field_3E8, s32(u32(value4) * 20)));
-    if (object) {
-        auto* object2 = as<Object_25>(advance(self, 0x14));
-        const s32 value_8 = at<s32>(object2, 8);
-        if (u32(at<s32>(object2, 4)) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
-        const s32 value_82 = at<s32>(object2, 8);
-        if (u32(at<s32>(object2, 4)) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
-        const s32 value_4 = at<s32>(object2, 4);
-        if (u32(value_4) > u32(at<s32>(object2, 8))) call(::game::exe::fn::crt::invalidParameter, 0);
-        auto* string = as<String>(advance(object, 4));
-        const s32 find = exe::named_row_find(value_4, value_82, string);
-        if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
-        if (find == value_8) {
-            Object_26 local{};
-            local.field_4.length = 0;
-            local.field_4.characters.address = 0;
-            const float x_C = object->field_C;
-            local.field_0 = -2;
-            local.field_C = x_C;
-            local.field_4.assign(*string);
-            exe::function_93BC30(object2, &local);
-            exe::WarningManager_FireFailure(g_F8A0C4, self->field_0, &local.field_4, local.field_C);
-            callVirtual(self->field_0.get(), 135, {string, 0});
-            local.field_4.destroy();
-        }
-    }
-}
-
 // 93EEE0
 float Math_RoundToStep(float value, float step) {
     return step * float(s32(value / step + 0.5f));
@@ -568,7 +503,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::two_vector_element_destroy_0092fd50), "lanec_mission", "two_vector_element_destroy", GAME_MEMBER(two_vector_element_destroy)},
     {EXE_ROW(fn::effects::fn_92FFC0), "lanec_mission", "function_92FFC0", GAME_MEMBER(function_92FFC0)},
     {EXE_ROW(fn::ships::fn_931D90), "lanec_mission", "function_931D90", GAME_CDECL(function_931D90)},
-    {EXE_ROW(fn::mission::ShipSystems_PickRandomFailure), "lanec_mission", "ShipSystems_PickRandomFailure", GAME_MEMBER(ShipSystems_PickRandomFailure)},
     {EXE_ROW(fn::other::BSP_Math_RoundToStep), "lanec_mission", "Math_RoundToStep", GAME_STDCALL(Math_RoundToStep)},
     {EXE_ROW(fn::other::BSP_Matrix44_NotEqual), "lanec_mission", "Matrix44_NotEqual", GAME_MEMBER(Matrix44_NotEqual)},
     {EXE_ROW(fn::sound::BSP_SoundOverlay_AxisStep), "lanec_mission", "SoundOverlay_AxisStep", GAME_MEMBER(SoundOverlay_AxisStep)},

@@ -4,7 +4,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
-namespace game::xnetwork5cf010 {
+namespace game::xlayout5cf010 {
 namespace {
 // 5CF010
 s32 function_5CF010(Object_1* self) {
@@ -284,44 +284,6 @@ at5EADB8:
     c.esp = entry + 8; return;
 }
 
-// 5ED5C0
-void HudObjectivesScreen_Exit() {
-
-}
-
-// 5EDFE0
-void HudObjectivesScreen_OnListboxActivateNoOp(u32, u32) {
-
-}
-
-// 5EDFF0
-void HudObjectivesScreen_OnListboxSelectionChangedNoOp(u32, u32) {
-
-}
-
-// 5EE100
-// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
-void enter_5EE100(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
-    word4 = esi;
-    esi = ecx;
-    enter(c, entry - 4, game::exe::fn::script::BSP_HudObjectivesScreen_Destruct, game::exe::fn::shared::fn_5EE100 + 0x8);  // HudObjectivesScreen_Destruct
-    if ((part<u8>(arg1, 0) & 1) == 0) goto at5EE118;
-    word8 = esi;
-    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::shared::fn_5EE100 + 0x15);  // _free
-at5EE118:
-    eax = esi;
-    esi = word4;
-    c.esp = entry + 8; return;
-}
-
-// 5EE510
-s32 HudObjectivesScreen_CollectChildren(HudObjectivesScreen* self, s32 arg1) {
-    return exe::function_4D6790(arg1, &self->field_10);
-}
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_5CF010), "lanec_network", "function_5CF010", GAME_MEMBER(function_5CF010)},
@@ -343,11 +305,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_5E11D0), "lanec_network", "sub_5E11D0", enter_5E11D0},
     {s32(game::exe::fn::shared::fn_5E7140), "lanec_network", "sub_5E7140", enter_5E7140},
     {s32(game::exe::fn::shared::fn_5EADA0), "lanec_network", "sub_5EADA0", enter_5EADA0},
-    {EXE_ROW(fn::network::HudObjectivesScreen_Exit), "lanec_network", "HudObjectivesScreen_Exit", GAME_STDCALL(HudObjectivesScreen_Exit)},
-    {EXE_ROW(fn::network::HudObjectivesScreen_OnListboxActivateNoOp), "lanec_network", "HudObjectivesScreen_OnListboxActivateNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxActivateNoOp)},
-    {EXE_ROW(fn::network::HudObjectivesScreen_OnListboxSelectionChangedNoO), "lanec_network", "HudObjectivesScreen_OnListboxSelectionChangedNoOp", GAME_STDCALL(HudObjectivesScreen_OnListboxSelectionChangedNoOp)},
-    {s32(game::exe::fn::shared::fn_5EE100), "lanec_network", "sub_5EE100", enter_5EE100},
-    {EXE_ROW(fn::network::HudObjectivesScreen_CollectChildren), "lanec_network", "HudObjectivesScreen_CollectChildren", GAME_MEMBER(HudObjectivesScreen_CollectChildren)},
 };
 extern "C" const x32::Fn k3a_005CF010 = GAME_MEMBER(function_5CF010); extern "C" void k3_005CF010(x32::Cpu& c) { k3a_005CF010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CF8A0 = GAME_MEMBER(STL_ChatOverlayList_Erase); extern "C" void k3_005CF8A0(x32::Cpu& c) { k3a_005CF8A0(c); }   // K3 direct target

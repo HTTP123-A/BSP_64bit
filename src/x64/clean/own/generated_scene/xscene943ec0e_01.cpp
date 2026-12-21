@@ -1,6 +1,7 @@
 // xscene943ec0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the spawn request of a unit lives in the owner of the role owner layer
 #include "xscene943ec0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -8,7 +9,7 @@ namespace game::xscene943ec0e {
 namespace {
 // 943EC0
 void SpawnManager_RemoveRequestForEntity(SpawnManager* self, Object_2* object) {
-    const s32 value_28C = object->field_28C;
+    const s32 value_28C = ::units::roleOf(object).spawnRequest;
     if (value_28C != 0) {
         auto* child_0 = self->field_4->field_0.get();
         u32 local[2]{};

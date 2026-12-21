@@ -33,6 +33,7 @@ void enter_5966F0(Cpu& c) {
     ebx = eax;
     eax = memory<u32>(game::exe::var::menu::menuState);
     if (eax != 1) goto at596762;
+    if (ebx != 2 && ebx != 3 && ebx != 6) ebx = 0;
     eax = memory<u32>(ebx * 4 + game::exe::var::data::data_E087D4);
     push(c, eax);
     ecx = esp + 0x34;
@@ -45,7 +46,7 @@ void enter_5966F0(Cpu& c) {
     enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x6D);  // MainMenuCommandBar_SetHelpLine
     goto at59782B;
 at596762:
-    if (eax != 2) goto at59679E;
+    if (eax != 2) goto at5967DA;
     edx = memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);
     push(c, edx);
     ecx = esp + 0x34;
@@ -57,19 +58,6 @@ at596762:
     memory<u32>(esp + 0x90) = 1;
     enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xA9);  // MainMenuCommandBar_SetHelpLine
     goto at59782B;
-at59679E:
-    if (eax != 3) goto at5967DA;
-    ecx = memory<u32>(ebx * 4 + game::exe::var::data::data_E08828);
-    push(c, ecx);
-    ecx = esp + 0x34;
-    memory<u32>(game::exe::var::data::rowOfPage2) = ebx;
-    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xCA);  // NativeString_Assign
-    ecx = memory<u32>(game::exe::var::helpBar);
-    edx = esp + 0x30;
-    push(c, edx);
-    memory<u32>(esp + 0x90) = 2;
-    enter(c, esp, game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xE5);  // MainMenuCommandBar_SetHelpLine
-    goto at59782B;
 at5967DA:
     if (eax == 4) goto at596D80;
     if (eax == 5) goto at596D80;
@@ -78,6 +66,7 @@ at5967DA:
     if (eax == 6) goto at596D80;
     if (eax == 9) goto at597855;
     if (eax != 0xBu) goto at59686D;
+    if (ebx == 5 || ebx > 6) ebx = 0;
     eax = memory<u32>(ebx * 4 + game::exe::var::data::data_E0884C);
     push(c, eax);
     ecx = esp + 0x44;

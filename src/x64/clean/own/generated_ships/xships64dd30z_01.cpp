@@ -1,7 +1,12 @@
 // xships64dd30z_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/unit_state.h"   // the launches and locked guns of a unit live in its owner
+#include "own/ships/lever_rates.h"
+#include "own/ships/repair_orders.h"
 #include "xships64dd30z_calls.h"
 #include "../auto/plain_support.h"
+#include "own/weapons/director/state/settings.h"
+#include <bit>
 
 namespace game::xships64dd30z {
 namespace {
@@ -139,18 +144,18 @@ at64DE92:
     eax = memory<u32>(edx + 0x114);
     enter(c, esp, eax, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x1E0);
     ecx = memory<u32>(esi + 0x184);
-    { const u32 bits = memory<u32>(eax + 0x1E4); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = std::bit_cast<u32>(::weapons::director::settingsOf(eax).lastShot[5]); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x114);
     memory<u32>(esp + 0x14) = x0.u[0];
     enter(c, esp, eax, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x1FE);
     ecx = memory<u32>(esi + 0x184);
-    { const u32 bits = memory<u32>(eax + 0x1E8); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = std::bit_cast<u32>(::weapons::director::settingsOf(eax).lastShot[6]); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x114);
     memory<u32>(esp + 0x34) = x0.u[0];
     enter(c, esp, eax, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x21C);
-    fpu.push(memory<float>(eax + 0x1EC));
+    fpu.push(::weapons::director::settingsOf(eax).lastShot[7]);
     memory<float>(esp + 0x20) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x10));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -419,7 +424,7 @@ at64E30C:
     if (memory<u8>(esi + 5) == 0) goto at6500C8;
     eax = memory<u32>(esi + 0x184);
     if (eax == ebp) goto at6500C8;
-    fpu.push(memory<float>(eax + 0x980));
+    fpu.push(::ships::controlsOf(eax).throttle);
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     memory<float>(esp + 0x18) = float(fpu.pop());
     eax = esp + 0x4C;
@@ -512,7 +517,7 @@ at64E4A9:
     memory<u32>(esp + 0x18) = x0.u[0];
     if (carry || zero) goto at64E562;
     { const u32 bits = memory<u32>(esp + 0xF4); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(edi + 0x630) = ebx;
+    ::units::stateOf(edi).launch.lastSlot = s32(ebx);
     memory<u32>(esi + 0x160) = x0.u[0];
     ecx = memory<u32>(game::exe::var::view);
     edx = memory<u32>(ecx + 0x4C);
@@ -574,7 +579,7 @@ at64E5A2:
     if (!(x0.f[0] >= memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at64E5C9;
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x0 = {}; x0.u[0] = bits; }
     memory<u32>(esi + 0x160) = x0.u[0];
-    memory<u32>(edi + 0x630) = ebx;
+    ::units::stateOf(edi).launch.lastSlot = s32(ebx);
 at64E5C9:
     ecx = memory<u32>(game::exe::var::playerObject);
     if (ecx == ebp) goto at64F496;
@@ -1621,7 +1626,7 @@ at64F6AA:
     eax = memory<u32>(edx + 0x34);
     enter(c, esp, eax, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x1987);
     ecx = memory<u32>(game::exe::var::playerObject);
-    eax = memory<u32>(ecx + 0xA44);
+    eax = u32(::ships::vehicleRepair(pointer<void>(ecx)).first);
     if (eax != 0) goto at64F6D3;
     memory<u32>(esi + 0x150) = 0xFFFFFFFFu;
     goto at64F726;
@@ -1881,7 +1886,7 @@ at64FA76:
 at64FA7A:
     ebx = memory<u32>(esp + 0x20);
 at64FA7E:
-    fpu.push(memory<float>(ebx + 0xA60));
+    fpu.push(::ships::vehicleRepair(pointer<void>(ebx)).waterSum);
     edi = ebx + 0xA20;
     ecx = edi;
     memory<float>(esp + 0x24) = float(fpu.pop());
@@ -1934,7 +1939,7 @@ at64FB34:
     push(c, 0);
     enter(c, esp, edx, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x1E08);
 at64FB38:
-    fpu.push(memory<float>(ebx + 0xA5C));
+    fpu.push(::ships::vehicleRepair(pointer<void>(ebx)).fireSum);
     ecx = edi;
     memory<float>(esp + 0x24) = float(fpu.pop());
     enter(c, esp, game::exe::fn::shared::fn_939F70, game::exe::fn::ships::BSP_HudShipScreen45_Update + 0x1E19);
@@ -2274,7 +2279,7 @@ at64FFA3:
     if (memory<u8>(esi + 0x105) == 0) goto at65000A;
     fpu.push(memory<float>(esp + 0xF4));
     edx = memory<u32>(esi + 0x184);
-    x0.f[0] = float(s32(memory<u32>(edx + 0x638)));
+    x0.f[0] = float(::units::stateOf(edx).launch.catapultStock);
     esp -= 8;
     memory<float>(esp + 4) = float(fpu.pop());
     goto at650080;

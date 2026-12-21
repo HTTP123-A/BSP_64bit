@@ -1,5 +1,6 @@
 // xai41b510e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xai41b510e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -184,13 +185,13 @@ AvoidZone* AvoidZone_ConstructFromScenePath(AvoidZone* self, ScenePath* scenePat
     }
     auto* object_13 = g_E188A8.get();
     Vec3 place2{};
-    place2.x = object_13->field_711C;
-    place2.y = object_13->field_7120;
+    place2.x = ::map::edgeOf(object_13).west;
+    place2.y = ::map::edgeOf(object_13).low;
     Vec3 place{};
-    place.x = object_13->field_7128;
-    place.y = object_13->field_712C;
-    place.z = object_13->field_7124;
-    place2.z = object_13->field_7130;
+    place.x = ::map::edgeOf(object_13).east;
+    place.y = ::map::edgeOf(object_13).high;
+    place.z = ::map::edgeOf(object_13).north;
+    place2.z = ::map::edgeOf(object_13).south;
     exe::AvoidZone_ClipWorldBoundsAndRebuildCorners(self, &place2, &place);
     if (self->count != 0u) {
         exe::AvoidZone_DeriveCornerGeometryAndWinding(self, 1);

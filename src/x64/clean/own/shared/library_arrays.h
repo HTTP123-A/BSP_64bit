@@ -95,8 +95,10 @@ template <int SIZE> s32 sizeOf(VectorObject* vector) { return static_cast<s32>(v
 // ---- ranges
 template <int SIZE> void* allocateItems(u32 count) { return allocate(count * SIZE); }
 inline u8* copyRange(VectorObject*, const u8* from, const u8* to, u8* out) {
-    std::memmove(out, from, static_cast<size_t>(to - from));
-    return out + (to - from);
+    // Copy whole words and advance by the same byte count.
+    const u32 bytes = static_cast<u32>(to - from) & ~3u;
+    if (bytes && out && from) std::memmove(out, from, bytes);
+    return bytes ? elementAt(Ref<u8>{word(out)}, static_cast<s32>(bytes)) : out;
 }
 inline u8* moveBackward(const u8* from, const u8* to, u8* outEnd) {       // out ends at outEnd
     std::memmove(outEnd - (to - from), from, static_cast<size_t>(to - from));

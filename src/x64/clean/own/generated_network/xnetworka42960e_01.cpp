@@ -43,12 +43,6 @@ void XLiveSystem_StepCountdown(XLiveSystem* self, float x1) {
     }
 }
 
-// A42F90
-void* XLiveStatsBlock_EnsureLoaded(XLiveStatsBlock* self) {
-    if (self->field_74 == 0) exe::XLiveStatsBlock_FillFromGame(self);
-    return &self->field_64;
-}
-
 // A42FB0
 VoiceChangeMessage* VoiceChangeMessage_Construct(VoiceChangeMessage* self, s32 arg1, s32 arg2, s32 arg3) {
     exe::SessionMessage_ConstructBase(self, 232);
@@ -90,7 +84,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::XLiveSystem_SetSessionUserProperties), "auto_network", "XLiveSystem_SetSessionUserProperties", GAME_MEMBER(XLiveSystem_SetSessionUserProperties)},
     {EXE_ROW(fn::network::XLiveSystem_ShutdownVoice), "auto_network", "XLiveSystem_ShutdownVoice", GAME_MEMBER(XLiveSystem_ShutdownVoice)},
     {EXE_ROW(fn::network::XLiveSystem_StepCountdown), "auto_network", "XLiveSystem_StepCountdown", GAME_MEMBER(XLiveSystem_StepCountdown)},
-    {EXE_ROW(fn::network::XLiveStatsBlock_EnsureLoaded), "auto_network", "XLiveStatsBlock_EnsureLoaded", GAME_MEMBER(XLiveStatsBlock_EnsureLoaded)},
     {EXE_ROW(fn::sound::BSP_VoiceChangeMessage_Construct), "auto_network", "VoiceChangeMessage_Construct", GAME_MEMBER(VoiceChangeMessage_Construct)},
     {EXE_ROW(fn::network::function_A43040), "auto_network", "function_A43040", GAME_MEMBER(function_A43040)},
     {EXE_ROW(fn::ai::BSP_XLiveTaskStubPair_Construct), "auto_network", "XLiveTaskStubPair_Construct", GAME_MEMBER(XLiveTaskStubPair_Construct)},

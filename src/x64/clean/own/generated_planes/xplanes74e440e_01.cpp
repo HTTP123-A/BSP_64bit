@@ -1,5 +1,6 @@
 // xplanes74e440e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/planes/airframe.h"
 #include "xplanes74e440e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,7 +8,7 @@ namespace game::xplanes74e440e {
 namespace {
 // 74E440
 s32 PlaneUnit_VSlot78_StateAdmitsAi(PlaneUnit* self, u32) {
-    const s32 value_900 = self->field_900;
+    const s32 value_900 = game::planes::statusAt(addressOf(self)).state;
     if (value_900 != 7 && value_900 != 6 && value_900 != 4 && value_900 != 5 && value_900 != 2 && value_900 != 3) return 1;
     return 0;
 }

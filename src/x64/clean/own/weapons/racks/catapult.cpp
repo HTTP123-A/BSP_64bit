@@ -1,4 +1,6 @@
 // catapult.cpp - float planes of battleships, cruisers and submarines: who may start, how the catapult turns, when the plane leaves it.
+#include "own/ships/unit_state.h"
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "racks_types.h"
 #include <cmath>
@@ -15,7 +17,7 @@ struct CatapultShip : Unit {                                              // fie
     s32& planeType() { return field<s32>(0x530); }                        // below 0: what the class says
     s32& planeEquipment() { return field<s32>(0x534); }
     Launched* launched() { return &field<Launched>(0x550); }              // kLaunchedPerShip of them, in no order
-    s32& stock() { return field<s32>(0x638); }
+    s32& stock() { return ::units::stateOf(this).launch.catapultStock; }
     const ShipClass* shipClass() { return reinterpret_cast<const ShipClass*>(cls.get()); }
 };
 CatapultShip* shipOf(const Gun* catapult) { return static_cast<CatapultShip*>(catapult->unit.get()); }
@@ -60,9 +62,9 @@ void launchTowards(CatapultShip* ship, float yaw, s32 player) {
 }
 bool submarineMustStayUp(Entity* submarine) {                             // a plane is being launched
     if (!global<u8>(addressOf(submarine) + 0x1279)) return false;
-    bool launches = false;
-    forParts(submarine, kCatapultKind, [&](Gun& catapult) { launches |= catapultOf(&catapult).launchStep >= 0; });
-    return launches;
+    for (Entity* part = submarine->firstChild.get(); part; part = part->next.get())
+        if (part->isKindOf(kCatapultKind) && catapultOf(static_cast<Gun*>(part)).launchStep >= 0) return true;   // the first one is enough
+    return false;
 }
 
 // ---- one catapult
@@ -147,10 +149,10 @@ void turn(TurnPart* part, float seconds) {
 
 void startIfOrdered(Gun* catapult, float seconds) {
     CatapultState& c = catapultOf(catapult);
-    if (!c.isOrdered || seconds <= 0.0f) return;
+    if (!c.isOrdered || !(seconds > 0.0f)) return;                          // 6ED201 comiss, jbe: also for NaN
     if (canStart(catapult)) {
         Message m;
-        route(catapult, call(exe::fn::rack::gunFireMessage, &m, {0}), kEverybody);                                                          // its answer is createPlane
+        route(catapult, own::fireMessage(&m, 0), kEverybody);                                                          // its answer is createPlane
     } else if (catapult->isDestroyed || c.stock <= 0) c.isOrdered = 0;
 }
 void releasePlane(CatapultState& c) {
@@ -220,3 +222,6 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::racks
+namespace weapons::own {
+void beginLaunch(void* catapult, s32 step) { racks::beginLaunch(static_cast<racks::Gun*>(catapult), step); }
+}  // namespace weapons::own

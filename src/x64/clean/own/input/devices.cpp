@@ -3,6 +3,10 @@
 #include "../shared/owners.h"
 #include "input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/native64/marshal_device_history.h"
+#include "own/native64/marshal_mouse_travel.h"
+#include "own/native64/marshal_keyboard_device.h"
+#include "own/native64/marshal_gamepad_input_device.h"
 #include <cmath>
 #include <cstring>
 
@@ -73,8 +77,112 @@ void beforeTick(InputDevices*) {}                                          // 0x
 bool noDefault(InputDevices*) { return false; }                            // 0xA90EC0
 bool neverIgnoresPair(Device*, u32) { return false; }                      // 0xA93EA0: the default of kIgnoresPair
 
+namespace {
+using namespace game::native64;
+using HistoryShell = DeviceShell;
+template<class State> game::Owners<State>& states() {
+    static game::Owners<State> owners;
+    return owners;
+}
+template<class State, class Marshal, class Shell> State& state(const Shell* shell) {
+    return *states<State>().adopt(shellAddress(shell), [shell](State& value) {
+        Check check;
+        if (!Marshal::importFrom(*shell, value, check)) game::ownerStop(check.why, shell);
+    });
+}
+struct PadMotorShell : DeviceShell {
+    decltype(Pad::shakes) shakes;
+    std::array<float, 2> motors;
+};
+static_assert(offsetof(PadMotorShell, motors) == offsetof(Pad, motors));
+const bool keyboardTwin = registerTwin<Keyboard, KeyboardDevice, KeyboardDeviceMarshal, states<KeyboardDevice>>();
+struct PadMarshal : GamepadInputDeviceMarshal {
+    static bool importFrom(const PadMotorShell& shell, GamepadInputDevice& pad, Check& check) {
+        if (!GamepadInputDeviceMarshal::importFrom(shell, pad, check)) return false;
+        // A capture can begin with requests already playing.
+        pad.requests.clear();
+        const auto& tree = shell.shakes;
+        if (!tree.count) return true;
+        using Node = decltype(Pad::shakes)::Node;
+        if (!tree.head || tree.count < 0) return check.fail("request tree", tree.head.address, "has no valid head or count");
+        if (!check.pointer(tree.head.address, sizeof(Node), "request head")) return false;
+        auto node = tree.head->parent;
+        game::OwnedVector<decltype(node)> pending;
+        while (node.address != tree.head.address || !pending.empty()) {
+            if (node.address == tree.head.address) {
+                node = pending.back();
+                pending.pop_back();
+                node = node->right;
+                continue;
+            }
+            if (!node || pad.requests.size() >= static_cast<unsigned>(tree.count)) return check.fail("request node", node.address, "outside tree count");
+            if (!check.pointer(node.address, sizeof(Node), "request node")) return false;
+            const auto& entry = node->value;
+            if (!check.pointer(entry.request.address, sizeof(ShakeRequest), "request")) return false;
+            if (!pad.requests.emplace(entry.key, entry.request.get()).second) return check.fail("request key", entry.key, "repeated");
+            pending.push_back(node);
+            node = node->left;
+        }
+        return pad.requests.size() == static_cast<unsigned>(tree.count) || check.fail("request tree", tree.head.address, "wrong count");
+    }
+};
+const bool padTwin = registerTwin<PadMotorShell, GamepadInputDevice, PadMarshal, states<GamepadInputDevice>>();
+const bool historyTwin = registerTwin<HistoryShell, DeviceHistory, DeviceHistoryMarshal, states<DeviceHistory>>();
+const bool travelTwin = registerTwin<Mouse, MouseTravel, MouseTravelMarshal, states<MouseTravel>>();
+DeviceHistory& history(const void* shell) {
+    return state<DeviceHistory, DeviceHistoryMarshal>(static_cast<const HistoryShell*>(shell));
+}
+MouseTravel& travel(Mouse* mouse) { return state<MouseTravel, MouseTravelMarshal>(mouse); }
+}
+
+void beginKeyboard(void* shell) { states<KeyboardDevice>().make(shellAddress(shell)); }
+void endKeyboard(void* shell) { states<KeyboardDevice>().drop(shellAddress(shell)); }
+void beginPad(void* shell) { states<GamepadInputDevice>().make(shellAddress(shell)); }
+void endPad(void* shell) {
+    const u32 address = shellAddress(shell);
+    auto& owners = states<GamepadInputDevice>();
+    // The final pump writes both motor levels before the base releases its links.
+    if (auto* pad = owners.of(address))
+        GamepadInputDeviceMarshal::exportTo(*pad, *static_cast<PadMotorShell*>(shell));
+    owners.drop(address);
+    // A pad the exe made keeps its request tree in the shell (the owner only copied it): its nodes and head go as in the exe (A95B71..A95B8F).
+    // Our constructor leaves no tree (head 0). The requests themselves were deleted through the owner.
+    static_cast<PadMotorShell*>(shell)->shakes.destroy();
+}
+GamepadInputDevice& padState(void* shell) {
+    return state<GamepadInputDevice, PadMarshal>(static_cast<const PadMotorShell*>(shell));
+}
+KeyboardDevice& keyboardState(Keyboard* shell) { return state<KeyboardDevice, KeyboardDeviceMarshal>(shell); }
+
+void beginHistory(void* shell) { states<DeviceHistory>().make(shellAddress(shell)); }
+void endHistory(void* shell) { states<DeviceHistory>().drop(shellAddress(shell)); }
+void beginTravel(void* shell) { states<MouseTravel>().make(shellAddress(shell)); }
+void endTravel(void* shell) { states<MouseTravel>().drop(shellAddress(shell)); }
+const DeviceHistory& historyOf(const void* device) { return history(device); }
+void clearHistory(HistoryShell* shell) { history(shell).clear(); }
+HistoryShell* constructMouseBase(HistoryShell* shell) {
+    shell->table = exe::vtable::EffectsCounted;
+    shell->references = 1;
+    beginHistory(shell);
+    shell->table = exe::vtable::MouseDevice;
+    return shell;
+}
+
+template<class T> void updateHistory(T* device) {
+    history(device).sample([device](u32 key) { return callVirtual(device, kIsDown, {key}); });
+}
+
+// A99E90
+void updateButtonHistory(Mouse* mouse) { updateHistory(mouse); }
+
+template<int Axis> s32 accumulated(Mouse* mouse) { return travel(mouse).totals[Axis]; }
+template<int Axis> s32 setAccumulated(Mouse* mouse, s32 value) {
+    travel(mouse).totals[Axis] = value;
+    return value;
+}
+
 // ---- keyboard
-bool keyDown(Keyboard* k, u32 key) { return k->read[key] != 0; }           // 0xA95E70
+bool keyDown(Keyboard* k, u32 key) { return keyboardState(k).down[key] != 0; }           // 0xA95E70
 float keyValue(Keyboard* k, u32 key) { return callVirtual<bool>(k, kIsDown, {key}) ? 1.0f : 0.0f; }   // 0xA95E90
 u32 firstKeyDown(Keyboard* k) {                                            // 0xA95F10: for binding a key; -1 none
     for (u32 key = 0; key < limits::kKeys; ++key) if (callVirtual<bool>(k, kIsDown, {key})) return key;
@@ -84,16 +192,15 @@ u32 keysHaveInput(Keyboard* k) { return callVirtual(k, kHasInput); }       // 0x
 bool isAltDown(Keyboard* k) { return callVirtual<bool>(k, kIsDown, {kLeftAlt}) || callVirtual<bool>(k, kIsDown, {kRightAlt}); }   // 0xA2C100
 u32 keyboardName() { return game::exe::var::input::keyboardName; }        // 0xA96360: "Keyboard"
 bool tickKeyboard(Keyboard* k, float) {                                    // 0xA9A4A0
-    std::memset(k->read, 0, sizeof k->read);
+    auto& keys = keyboardState(k);
+    keys.down.fill(0);
+    k->read.fill(0);
     if (!k->directInput) return false;
     if (static_cast<s32>(directInput(k->directInput, kPoll)) < 0) { directInput(k->directInput, kAcquire); return false; }
-    directInput(k->directInput, kGetDeviceState, static_cast<u32>(sizeof k->read), addressOf(k->read));
-    for (u8& key : k->read) key = key >> 7;                               // DirectInput: bit 7 = down
-    if (owners::application<Ref<Application>>().get()->ignoresKeys) std::memset(k->read, 0, sizeof k->read);
-    for (u32 key = 0; key < limits::kKeys; ++key) {
-        k->before[key] = k->now[key];
-        k->now[key] = static_cast<u8>(callVirtual(k, kIsDown, {key}));
-    }
+    directInput(k->directInput, kGetDeviceState, static_cast<u32>(sizeof k->read), addressOf(k->read.data()));
+    keys.read(k->read.data());
+    if (owners::application<Ref<Application>>().get()->ignoresKeys) keys.down.fill(0);
+    updateHistory(k);
     return true;
 }
 
@@ -113,9 +220,9 @@ float mouseValue(Mouse* m, u32 control) {                                  // 0x
     if (control < limits::kMouseButtons) return (m->buttons[control] & 0x80) ? 1.0f : 0.0f;
     float v = 0.0f;
     if (control == kMouseX) v = static_cast<float>(m->moved[0]);
-    else if (control == kMouseY) { v = static_cast<float>(m->moved[1]); if (global<u8>(exe::var::input::mouseInverted)) v = -v; }
-    else if (control == kMouseWheel) v = static_cast<float>(-m->moved[2]);
-    return static_cast<float>(static_cast<double>(global<float>(exe::var::input::mouseSpeed)) / 100.0) * v;
+    else if (control == kMouseY) { v = static_cast<float>(m->moved[1]); if (global<u8>(exe::var::input::mouseInverted)) v = -0.0f - v; }
+    else if (control == kMouseWheel) v = static_cast<float>(static_cast<s32>(0u - static_cast<u32>(m->moved[2])));
+    return static_cast<float>(static_cast<double>(global<float>(exe::var::input::mouseSpeed)) / 100.0 * v);
 }
 bool tickMouse(Mouse* m, float) {                                          // 0xA9A180
     m->isRead = false;
@@ -132,7 +239,7 @@ bool tickMouse(Mouse* m, float) {                                          // 0x
     }
     if (static_cast<s32>(directInput(m->directInput, kPoll)) < 0) { directInput(m->directInput, kAcquire); return false; }
     if (static_cast<s32>(directInput(m->directInput, kGetDeviceState, 20u, addressOf(m->moved))) >= 0) m->isRead = true;   // DIMOUSESTATE2
-    for (int i = 0; i < 3; ++i) m->movedInAll[i] += m->moved[i];
+    travel(m).add(m->moved);
     call(exe::fn::mouse::updateButtonHistory, m);
     return true;
 }
@@ -155,6 +262,7 @@ bool tickPad(Pad* p, float) {                                              // 0x
 
 // ---- joystick (DirectInput)
 bool joystickBindingDown(Joystick* j, const JoystickBinding* b) {          // 0xA98780
+    if (u32(b->kind) - 1 > kBindHatDown - 1) return false;                         // no such kind: its control is not read
     const s32 v = j->now.get()[b->control];
     const auto range = [&] { return j->about.get()[b->control].range; };
     const auto oneOf = [v](std::initializer_list<s32> l) { for (s32 x : l) if (v == x) return true; return false; };
@@ -260,13 +368,21 @@ bool isInAxisPair(void* settings, u32 device, const InputKey* key) {       // 0x
 bool takesGameInput(PlayScreen* s) { return !(s->phase == 7 || s->phase == 6 || s->phase == 3 || (s->phase == 4 && !s->isPaused)); }   // 0x604A20
 
 namespace {
+extern "C" const x32::Fn k3a_004BA6D0 = GAME_MEMBER(activeDevice); extern "C" void k3_004BA6D0(x32::Cpu& c) { k3a_004BA6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00604A20 = GAME_MEMBER(takesGameInput); extern "C" void k3_00604A20(x32::Cpu& c) { k3a_00604A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A90180 = GAME_MEMBER(anyPadButton); extern "C" void k3_00A90180(x32::Cpu& c) { k3a_00A90180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A90EE0 = GAME_MEMBER(removeActive); extern "C" void k3_00A90EE0(x32::Cpu& c) { k3a_00A90EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A98780 = GAME_MEMBER(joystickBindingDown); extern "C" void k3_00A98780(x32::Cpu& c) { k3a_00A98780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A98E30 = GAME_MEMBER(tickJoystick); extern "C" void k3_00A98E30(x32::Cpu& c) { k3a_00A98E30(c); }   // K3 direct target
 x32::Rep rows[] = {
+    {0xA93EC0, "input_devices", "clearHistory", GAME_MEMBER(clearHistory)},
+    {0xA9A0B0, "input_devices", "constructMouseBase", GAME_MEMBER(constructMouseBase)},
     {0xA90490, "input_devices", "classIsFull", GAME_MEMBER(classIsFull)},
     {0xA918A0, "input_devices", "updateDevices", GAME_MEMBER(updateDevices)},
-    {0x4BA6D0, "input_devices", "activeDevice", GAME_MEMBER(activeDevice)},
+    {0x4BA6D0, "input_devices", "activeDevice", k3a_004BA6D0},
     {0xA90F90, "input_devices", "anyDeviceHasInput", GAME_MEMBER(anyDeviceHasInput)},
-    {0xA90180, "input_devices", "anyPadButton", GAME_MEMBER(anyPadButton)},
-    {0xA90EE0, "input_devices", "removeActive", GAME_MEMBER(removeActive)},
+    {0xA90180, "input_devices", "anyPadButton", k3a_00A90180},
+    {0xA90EE0, "input_devices", "removeActive", k3a_00A90EE0},
     {0xA97390, "input_devices", "beforeTick", GAME_MEMBER(beforeTick)},
     {0xA90EC0, "input_devices", "noDefault", GAME_MEMBER(noDefault)},
     {0xA93EA0, "input_devices", "neverIgnoresPair", GAME_MEMBER(neverIgnoresPair)},
@@ -277,22 +393,23 @@ x32::Rep rows[] = {
     {0xA2C100, "input_devices", "isAltDown", GAME_MEMBER(isAltDown)},
     {0xA96360, "input_devices", "keyboardName", GAME_MEMBER(keyboardName)},
     {0xA9A4A0, "input_devices", "tickKeyboard", GAME_MEMBER(tickKeyboard)},
+    {0xA99E90, "auto_camera_and_input", "MouseDevice_UpdateButtonHistory", GAME_MEMBER(updateButtonHistory)},
+    {0xA99F10, "auto_camera_and_input", "native_mouse_accumulated_x", GAME_MEMBER(accumulated<0>)},
+    {0xA99F20, "auto_camera_and_input", "native_mouse_accumulated_y", GAME_MEMBER(accumulated<1>)},
+    {0xA99F30, "auto_camera_and_input", "native_mouse_accumulated_z", GAME_MEMBER(accumulated<2>)},
+    {0xA99F40, "auto_camera_and_input", "set_native_mouse_accumulated_x", GAME_MEMBER(setAccumulated<0>)},
+    {0xA99F50, "auto_camera_and_input", "set_native_mouse_accumulated_y", GAME_MEMBER(setAccumulated<1>)},
+    {0xA99F60, "auto_camera_and_input", "set_native_mouse_accumulated_z", GAME_MEMBER(setAccumulated<2>)},
     {0xA99F70, "input_devices", "mouseDown", GAME_MEMBER(mouseDown)},
     {0xA99FE0, "input_devices", "mouseValue", GAME_MEMBER(mouseValue)},
     {0xA9A180, "input_devices", "tickMouse", GAME_MEMBER(tickMouse)},
     {0xA9A7F0, "input_devices", "tickPad", GAME_MEMBER(tickPad)},
-    {0xA98780, "input_devices", "joystickBindingDown", GAME_MEMBER(joystickBindingDown)},
-    {0xA98E30, "input_devices", "tickJoystick", GAME_MEMBER(tickJoystick)},
+    {0xA98780, "input_devices", "joystickBindingDown", k3a_00A98780},
+    {0xA98E30, "input_devices", "tickJoystick", k3a_00A98E30},
     {0xA97FA0, "input_devices", "putGuid", GAME_MEMBER(putGuid)},
     {0x6A9F70, "input_devices", "isInAxisPair", GAME_MEMBER(isInAxisPair)},
-    {0x604A20, "input_devices", "takesGameInput", GAME_MEMBER(takesGameInput)},
+    {0x604A20, "input_devices", "takesGameInput", k3a_00604A20},
 };
-extern "C" const x32::Fn k3a_004BA6D0 = GAME_MEMBER(activeDevice); extern "C" void k3_004BA6D0(x32::Cpu& c) { k3a_004BA6D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00604A20 = GAME_MEMBER(takesGameInput); extern "C" void k3_00604A20(x32::Cpu& c) { k3a_00604A20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A90180 = GAME_MEMBER(anyPadButton); extern "C" void k3_00A90180(x32::Cpu& c) { k3a_00A90180(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A90EE0 = GAME_MEMBER(removeActive); extern "C" void k3_00A90EE0(x32::Cpu& c) { k3a_00A90EE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A98780 = GAME_MEMBER(joystickBindingDown); extern "C" void k3_00A98780(x32::Cpu& c) { k3a_00A98780(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A98E30 = GAME_MEMBER(tickJoystick); extern "C" void k3_00A98E30(x32::Cpu& c) { k3a_00A98E30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace input

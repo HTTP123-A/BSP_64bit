@@ -5,8 +5,7 @@ import subprocess
 # coordinator 12/12: windows kept popping up on the user's screen on main -> every child of this lane gets CREATE_NO_WINDOW
 _popen = subprocess.Popen.__init__
 def _quiet(self, *a, **k):
-    if not k.get('creationflags', 0) & 0x18:   # leave an explicit DETACHED_PROCESS / CREATE_NEW_CONSOLE alone
-        k['creationflags'] = k.get('creationflags', 0) | subprocess.CREATE_NO_WINDOW
+    k['creationflags'] = (k.get('creationflags', 0) & ~0x18 | 0x200 if k.get('creationflags', 0) & 0x18 else k.get('creationflags', 0)) | subprocess.CREATE_NO_WINDOW   # DETACHED/NEW_CONSOLE would void NO_WINDOW (tools/build/nowin.py)
     _popen(self, *a, **k)
 subprocess.Popen.__init__ = _quiet
 sys.path.insert(0, r'C:\BSP\Battlestation Pacifics\MOD\tools\bsptool')

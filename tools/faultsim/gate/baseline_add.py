@@ -14,10 +14,11 @@ H = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(H, 'tria
 exec(src[src.index('def classify'):src.index('rows = []; seen')], {'re': re}, ns)
 res = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(a[1], encoding='utf-8', errors='replace') if l.count('\t') >= 3}
 ob = os.path.join(H, 'open_baseline.tsv'); have = {(l.split('\t')[0], l.split('\t')[1]) for l in open(ob, encoding='utf-8') if l[:1] != '#' and l.count('\t') >= 2}
-out = []
+out = []; refused = []
 for l in open(a[0], encoding='utf-8', errors='replace').read().split('rows to triage')[-1].splitlines()[1:]:
     p = l.strip().split('\t')
     if len(p) < 4 or (p[0], p[3]) in have: continue
+    if p[3] == 'crash': refused.append(p[0]); continue                      # needs a proof (gate_verdicts.crash_proof): written by hand after the row was examined
     r = res.get(p[0]); cls = ns['classify'](r[3], r[5] if len(r) > 5 else '') if (r and p[3] in ('diff', 'crash', 'abi')) else 'NOCASE'
     out.append('%s\t%s\t%s\ttriage(%s)\t%s' % (p[0], p[3], cls, 'judge work' if cls.startswith(('MODEL', 'NOCASE')) else 'code owner: read first', SINCE))
 for f in FS:
@@ -25,3 +26,4 @@ for f in FS:
         if (va, 'heap') not in have and not any(x.startswith(va + '\t') for x in out): out.append('%s\theap\tHEAP\ttriage(heap finding: code owner reads first)\t%s' % (va, SINCE)); have.add((va, 'heap'))
 if out: open(ob, 'a', encoding='utf-8', newline='\n').write(('# %s\n' % NOTE if NOTE else '') + '\n'.join(out) + '\n')
 print('baseline_add: %d rows added' % len(out))
+if refused: sys.exit('baseline_add: %d crash row(s) NOT added, each needs a written proof (gate_verdicts.py): %s' % (len(refused), ' '.join(refused)))

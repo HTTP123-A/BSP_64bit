@@ -1,0 +1,10 @@
+# The view kind of the game object that moves into view::Kind (own/mission/view_kind.h). Everything else of the game object stays.
+type	ViewKind
+shell	ViewKindShell	1A08
+native	Kind
+field	0	1A04	-	-	ignore(other words of the game object)
+field	1A04	4	index	index	copy
+row	4DDB90	gameConstruct	make
+row	4DCF90	gameDestruct	end
+row	4DC940	setView	use
+row	4DCDF0	applyCameraDisplaySettings	use

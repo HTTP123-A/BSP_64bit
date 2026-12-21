@@ -221,24 +221,6 @@ LegacySboString* STL_String_AppendPtrCount(LegacySboString* self, u32 arg1, u32 
     return self;
 }
 
-// 7EFFB0
-bool PlaneSquadron_PromoteArmedLeader(PlaneSquadron* self) {
-    if (exe::PlaneSquadron_AnyCanDropOrdnance(self, 0) && !exe::Unit_CanDropOrdnance(self->carrier[0], 0) && self->field_3CC > 1) {
-        auto* object = &self->field_3D4;
-        s32 value = 1;
-        do {
-            auto* unit_0 = object->unit_0.get();
-            if (unit_0->field_C25 == 0 && unit_0->field_C20 <= 0 && exe::Unit_CanDropOrdnance(unit_0, 0)) {
-                exe::PlaneSquadron_RequestLeaderPromotionMessage(self, at<s32>(self, value * 4 + 976));
-                return true;
-            }
-            ++value;
-            object = advance(object, 4);
-        } while (value < self->field_3CC);
-    }
-    return false;
-}
-
 // 7FD510
 void STL_MissionScoreMapNode_EraseSubtree(s32 value, Object_26* object) {
     if (object->field_29D == 0) {
@@ -461,7 +443,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::function_687DB0), "lanec_effects", "function_687DB0", GAME_REGISTERS(function_687DB0)},
     {EXE_ROW(fn::other::STL_EntityObserverVector_Tidy_0079d2d0), "lanec_effects", "STL_EntityObserverVector_Tidy", GAME_MEMBER(STL_EntityObserverVector_Tidy)},
     {EXE_ROW(fn::other::STL_String_AppendPtrCount_007b7cc0), "lanec_effects", "STL_String_AppendPtrCount", GAME_MEMBER(STL_String_AppendPtrCount)},
-    {EXE_ROW(fn::effects::PlaneSquadron_PromoteArmedLeader), "lanec_effects", "PlaneSquadron_PromoteArmedLeader", GAME_MEMBER(PlaneSquadron_PromoteArmedLeader)},
     {EXE_ROW(fn::stl::missionScoreMapNodeEraseSubtree), "lanec_effects", "STL_MissionScoreMapNode_EraseSubtree", GAME_MEMBER(STL_MissionScoreMapNode_EraseSubtree)},
     {EXE_ROW(fn::other::STL_FillRefPtrPair_0081AA60), "lanec_effects", "STL_FillRefPtrPair", GAME_CDECL(STL_FillRefPtrPair)},
     {EXE_ROW(fn::other::STL_UncheckedCopyBackwardRefPtrPair_0081C380), "lanec_effects", "STL_UncheckedCopyBackwardRefPtrPair", GAME_CDECL(STL_UncheckedCopyBackwardRefPtrPair)},

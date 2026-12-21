@@ -1,3 +1,5 @@
+#include "own/shared/geometry.h"
+#include "own/camera_input/view_bridge.h"
 // xmenu53ed60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -145,6 +147,7 @@ void enter_540390(Cpu& c) {
     u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
     u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
     u32 &word70 = memory<u32>(entry - 0x70);
+    camera_input::FreeMotion* motion{};
     word54 = ebx;
     word58 = ebp;
     word5C = esi;
@@ -191,10 +194,15 @@ at5403DF:
     enter(c, entry - 0x60, game::exe::fn::input::get, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0xCC);  // InputManager_GetSingleton
     edx = memory<u32>(eax + 4);
     fpu.push(memory<float>(edx + 0x1344));
+    motion = &camera_input::mover(x32::gp(memory<u32>(esi + 0x24))).state<camera_input::FreeMotion>();
+    if (!motion->ready) {
+        std::memcpy(motion->speed.data(), x32::gp(esi + 0x38), sizeof motion->speed);
+        motion->ready = true;
+    }
     ecx = esi + 0x38;
     fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEDCD0));
     part<float>(word34, 0) = float(fpu.pop());
-    fpu.push(memory<float>(ecx));
+    fpu.push(motion->speed[0]);
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word44, 0));
     fpu.push(part<float>(word48, 0));
@@ -228,15 +236,17 @@ at5403DF:
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x165);  // Math_StepTowards
+    motion->speed[0] = game::stepTowards(motion->speed[0], part<float>(word64, 0), part<float>(word68, 0));
+    memory<float>(ecx) = motion->speed[0];
     goto at540500;
 at5404F7:
     x0 = {};
 at5404FA:
-    memory<u32>(ecx) = x0.u[0];
+    motion->speed[0] = x0.f[0];
+    memory<float>(ecx) = motion->speed[0];
      fpu.drop();
 at540500:
-    fpu.push(memory<float>(esi + 0x3C));
+    fpu.push(motion->speed[1]);
     ecx = esi + 0x3C;
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word44, 0));
@@ -271,15 +281,17 @@ at540500:
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x1F7);  // Math_StepTowards
+    motion->speed[1] = game::stepTowards(motion->speed[1], part<float>(word64, 0), part<float>(word68, 0));
+    memory<float>(ecx) = motion->speed[1];
     goto at540592;
 at540589:
     x0 = {};
 at54058C:
-    memory<u32>(ecx) = x0.u[0];
+    motion->speed[1] = x0.f[0];
+    memory<float>(ecx) = motion->speed[1];
      fpu.drop();
 at540592:
-    fpu.push(memory<float>(esi + 0x40));
+    fpu.push(motion->speed[2]);
     ecx = esi + 0x40;
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word44, 0));
@@ -314,15 +326,17 @@ at540592:
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x289);  // Math_StepTowards
+    motion->speed[2] = game::stepTowards(motion->speed[2], part<float>(word64, 0), part<float>(word68, 0));
+    memory<float>(ecx) = motion->speed[2];
     goto at540624;
 at54061B:
     x0 = {};
 at54061E:
-    memory<u32>(ecx) = x0.u[0];
+    motion->speed[2] = x0.f[0];
+    memory<float>(ecx) = motion->speed[2];
      fpu.drop();
 at540624:
-    fpu.push(memory<float>(esi + 0x44));
+    fpu.push(motion->speed[3]);
     ecx = esi + 0x44;
     part<float>(word44, 0) = float(fpu.pop());
     fpu.push(part<float>(word44, 0));
@@ -357,15 +371,17 @@ at540624:
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x31B);  // Math_StepTowards
+    motion->speed[3] = game::stepTowards(motion->speed[3], part<float>(word64, 0), part<float>(word68, 0));
+    memory<float>(ecx) = motion->speed[3];
     goto at5406B6;
 at5406AD:
     x0 = {};
 at5406B0:
-    memory<u32>(ecx) = x0.u[0];
+    motion->speed[3] = x0.f[0];
+    memory<float>(ecx) = motion->speed[3];
      fpu.drop();
 at5406B6:
-    fpu.push(memory<float>(esi + 0x48));
+    fpu.push(motion->speed[4]);
     ecx = esi + 0x48;
     part<float>(word40, 0) = float(fpu.pop());
     fpu.push(part<float>(word40, 0));
@@ -400,12 +416,14 @@ at5406B6:
     fpu.push(part<float>(word38, 0));
     part<float>(word64, 0) = float(fpu.pop());
     part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::math::stepTowards, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x3AD);  // Math_StepTowards
+    motion->speed[4] = game::stepTowards(motion->speed[4], part<float>(word64, 0), part<float>(word68, 0));
+    memory<float>(ecx) = motion->speed[4];
     goto at540748;
 at54073F:
     x0 = {};
 at540742:
-    memory<u32>(ecx) = x0.u[0];
+    motion->speed[4] = x0.f[0];
+    memory<float>(ecx) = motion->speed[4];
      fpu.drop();
 at540748:
     edi = memory<u32>(esi + 0x24);
@@ -432,7 +450,7 @@ at540791:
     ecx = ebp;
     enter(c, entry - 0x60, game::exe::fn::entity::refreshWorld, game::exe::fn::camera::BSP_HudFreeCameraScreen_Update + 0x41A);  // EntityPose_RefreshWorld
 at5407AA:
-    fpu.push(memory<float>(esi + 0x40));
+    fpu.push(motion->speed[2]);
     eax = ebp + 0xCC;
     part<float>(word38, 0) = float(fpu.pop());
     ecx = entry - 0x48;
@@ -447,7 +465,7 @@ at5407AA:
     part<float>(word8, 0) = float(fpu.pop());
     fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
     part<float>(word4, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x3C));
+    fpu.push(motion->speed[1]);
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
     { const double copy = fpu[0]; fpu.push(copy); }
@@ -458,7 +476,7 @@ at5407AA:
     part<float>(word20, 0) = float(fpu.pop());
     fpu[0] = fpu.mul(fpu[0], memory<float>(ebx + 8));
     part<float>(word1C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x38));
+    fpu.push(motion->speed[0]);
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(memory<float>(eax + 0x20));
     fpu.push(part<float>(word38, 0));
@@ -566,7 +584,7 @@ at540917:
     goto at540A40;
 at540996:
     if (u8(ebx) != 0) goto at540A40;
-    fpu.push(memory<float>(esi + 0x48));
+    fpu.push(motion->speed[4]);
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));
@@ -588,7 +606,7 @@ at5409DE:
 at5409ED:
     word50 = x0.u[0];
 at5409F3:
-    fpu.push(memory<float>(esi + 0x44));
+    fpu.push(motion->speed[3]);
     fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
     part<float>(word38, 0) = float(fpu.pop());
     fpu.push(part<float>(word38, 0));

@@ -1,6 +1,8 @@
 // strings.cpp - the functions of the game's string. A string owns a block of length + 1 bytes of the small block pool.
 #include "containers.h"
+#include "string_value.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include <charconv>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -33,54 +35,57 @@ void String::assign(std::string_view from) {
     if (size > 0) std::memcpy(characters.get(), from.data(), from.size());
 }
 void String::append(std::string_view from) {
-    if (from.empty()) return;
-    const s32 before = length, size = static_cast<s32>(from.size());
-    const bool ownText = characters && from.data() >= characters.get() && from.data() < characters.get() + length;
-    const size_t at = ownText ? static_cast<size_t>(from.data() - characters.get()) : 0;
-    resize(before + size, true);
-    std::memcpy(characters.get() + before, ownText ? characters.get() + at : from.data(), from.size());
+    if (from.empty() || length < 0 || from.size() > size_t(INT_MAX - length)) return;
+    assign(string_value::join(view(), from));
 }
-// a number as a String, as the exe's constructors do it (4260B0 / 711370 / 43BDF0): printed into a String of its own (a pool block),
-// copied into s, that String freed
-static String* constructPrinted(String* s, const NumberText& number) {
-    s->construct();
-    const OwnedString printed{std::string_view(number)};
-    s->assign(printed);
-    return s;
-}
-void String::appendNumber(s32 value) {                                    // as 4CACA0: the number first as a String of its own (4260B0), appended, freed
-    OwnedString number;
-    constructPrinted(&number, NumberText(value));
-    if (number.length == 0) return;
-    const s32 before = length;
-    resize(before + number.length, true);
-    std::memcpy(characters.get() + before, number.characters.get(), static_cast<size_t>(number.length));
-}
+void String::appendNumber(s32 value) { append(NumberText(value)); }
 void String::appendNumber(float value) { append(NumberText(value)); }
 void String::erase(s32 at, s32 count) {
-    if (static_cast<u32>(at) >= static_cast<u32>(length) || count <= 0) return;
-    count = std::min(count, length - at);
+    if (at < 0 || at >= length || !count) return;
+    const u32 end = static_cast<u32>(at) + static_cast<u32>(count);
+    if (end > static_cast<u32>(length)) count = length - at;
+    if (count < 0) {
+        // A wrapped range grows the block. Only the old length survives the resize.
+        const s32 before = length;
+        if (before > INT_MAX + count) return;
+        resize(before - count, true);
+        std::memmove(characters.get() + at, characters.get() + end, size_t(before - at));
+        return;
+    }
     std::memmove(characters.get() + at, characters.get() + at + count, static_cast<size_t>(length - at - count));
     resize(length - count, true);
 }
 
 int compareNames(const char* a, const char* b) { return _stricmp(a, b); }
 
-NumberText::NumberText(s32 value) : length(std::snprintf(text, sizeof text, "%d", value)) {}
-NumberText::NumberText(u32 value) : length(std::snprintf(text, sizeof text, "%u", value)) {}
+NumberText::NumberText(s32 value) {
+    char* end = std::to_chars(text, text + sizeof text, value).ptr;
+    *end = 0;
+    length = static_cast<s32>(end - text);
+}
+NumberText::NumberText(u32 value) {
+    char* end = std::to_chars(text, text + sizeof text, value).ptr;
+    *end = 0;
+    length = static_cast<s32>(end - text);
+}
 // "%f" as the game's old runtime prints it: 17 digits, then zeros; the middle between two texts goes away from zero (today's runtimes take the even digit)
 NumberText::NumberText(float value) {
     constexpr int kDigits = 17, kBehindPoint = 6;
     char all[32];
-    std::snprintf(all, sizeof all, "%+.*e", kDigits - 1, static_cast<double>(value));                                      // "+1.2345678901234567e+01"
     if (!std::isfinite(value)) {
         length = std::snprintf(text, sizeof text, "%f", static_cast<double>(value));
         return;
     }
+    all[0] = std::signbit(value) ? '-' : '+';
+    std::to_chars(all + 1, all + sizeof all, std::fabs(static_cast<double>(value)),
+                  std::chars_format::scientific, kDigits - 1);
     char digits[kDigits + 2] = "0";                                       // a 0 in front takes the carry
     digits[1] = all[1];
     std::memcpy(digits + 2, all + 3, kDigits - 1);
-    const int whole = std::atoi(all + kDigits + 3) + 2;                   // how many of them stand in front of the point
+    // Every finite float has a two-digit decimal exponent.
+    const char* exp = all + kDigits + 3;
+    const int magnitude = 10 * (exp[1] - '0') + (exp[2] - '0');
+    const int whole = 2 + (*exp == '-' ? -magnitude : magnitude);
     const int kept = whole + kBehindPoint;
     if (kept >= 0 && kept <= kDigits && digits[kept] >= '5') {
         int i = kept - 1;
@@ -100,7 +105,6 @@ NumberText::NumberText(float value) {
 
 // ---- the replaced functions
 namespace {
-constexpr s32 kNotFound = -1;
 
 // the game often hands a text that may be missing
 std::string_view viewOf(const char* text) { return text ? std::string_view(text) : std::string_view(); }
@@ -110,18 +114,24 @@ const char* textOf(String* s) { return s->text(); }
 void resize(String* s, s32 length, bool keepText) { s->resize(length, keepText); }
 void destroy(String* s) { s->destroy(); }
 String* assignText(String* s, const char* from) { s->assign(viewOf(from)); return s; }
-String* assignString(String* s, const String* from) { s->assign(from->view()); return s; }
+String* assignString(String* s, const String* from) { s->assign(*from); return s; }
 String* constructText(String* s, const char* from) { s->construct(viewOf(from)); return s; }
-String* constructCopy(String* s, const String* from) { s->construct(s == from ? std::string_view() : from->view()); return s; }
-String* constructInteger(String* s, s32 value) { return constructPrinted(s, NumberText(value)); }
-String* constructUnsigned(String* s, u32 value) { return constructPrinted(s, NumberText(value)); }
-String* constructFloat(String* s, float value) { return constructPrinted(s, NumberText(value)); }
+String* constructCopy(String* s, const String* from) { s->construct(*from); return s; }
+String* constructInteger(String* s, s32 value) { s->construct(NumberText(value)); return s; }
+String* constructUnsigned(String* s, u32 value) { s->construct(NumberText(value)); return s; }
+String* constructFloat(String* s, float value) { s->construct(NumberText(value)); return s; }
 String* constructWide(String* s, const u16* from) {                       // only the low byte of each character
     s->construct();
-    s32 length = 0;
-    while (from && from[length] != 0) ++length;
+    // Count whole words, but stop copying at the first zero low byte.
+    if (!from) return s;
+    s32 copied = 0;
+    while (static_cast<char>(from[copied])) ++copied;
+    s32 length = copied;
+    while (from[length]) ++length;
     s->resize(length, false);
-    for (s32 i = 0; i < length; ++i) s->characters[i] = static_cast<char>(from[i]);
+    char* to = s->characters.get();
+    for (s32 i = 0; i < copied; ++i) to[i] = static_cast<char>(from[i]);
+    if (copied < length) to[copied] = 0;
     return s;
 }
 void append(String* s, const String* more) { s->append(more->view()); }
@@ -129,26 +139,24 @@ void appendInteger(String* s, s32 value) { s->appendNumber(value); }
 void appendFloat(String* s, float value) { s->appendNumber(value); }
 void erase(String* s, s32 at, s32 count) { s->erase(at, count); }
 
-// out = raw memory of the caller, and never the string itself
-String* joined(String* out, std::string_view a, std::string_view b) {
-    out->construct();
-    out->resize(static_cast<s32>(a.size() + b.size()), false);
-    if (!a.empty()) std::memcpy(out->characters.get(), a.data(), a.size());
-    if (!b.empty()) std::memcpy(out->characters.get() + a.size(), b.data(), b.size());
+String* concat(String* s, String* out, const String* more) {
+    out->construct(string_value::join(s->view(), more->view()));
     return out;
 }
-// the result is emptied before the texts are read (6AF2DE): it may be one of them
-String* concat(String* s, String* out, const String* more) { out->construct(); return joined(out, s->view(), more->view()); }
-String* concatInteger(String* s, String* out, s32 value) { out->construct(); return joined(out, s->view(), NumberText(value)); }
-String* concatFloat(String* s, String* out, float value) { out->construct(); return joined(out, s->view(), NumberText(value)); }
-String* concatPrefix(String* out, const char* prefix, const String* more) { return joined(out, viewOf(prefix), more->view()); }
+String* concatInteger(String* s, String* out, s32 value) {
+    out->construct(string_value::join(s->view(), NumberText(value)));
+    return out;
+}
+String* concatFloat(String* s, String* out, float value) {
+    out->construct(string_value::join(s->view(), NumberText(value)));
+    return out;
+}
+String* concatPrefix(String* out, const char* prefix, const String* more) {
+    out->construct(string_value::join(viewOf(prefix), more->view()));
+    return out;
+}
 String* substring(String* s, String* out, s32 at, s32 count) {
-    const std::string_view all = s->view();
-    if (at < 0) {
-        count += at;
-        at = 0;
-    }
-    out->construct(static_cast<size_t>(at) < all.size() && count > 0 ? all.substr(static_cast<size_t>(at), static_cast<size_t>(count)) : std::string_view());
+    out->construct(string_value::substring(s->view(), at, count));
     return out;
 }
 char* duplicate(const char* from) {                                       // on the heap, for callers that keep a plain text
@@ -165,73 +173,30 @@ bool equalsText(String* s, const char* other) {                           // 425
 bool equals(String* s, const String* other) { return sameName(*s, *other); }
 bool differs(String* s, const String* other) { return compareNames(*s, *other) != 0; }
 bool isBefore(const String* a, const String* b) { return compareNames(*a, *b) < 0; }
-bool hasAt(String* s, const String* part, u32 at) {
-    if (!s->characters || at > static_cast<u32>(s->length)) return false;
-    const char* text = s->characters.get() + at;                          // up to the 0, not by length: the game has names with a 0 inside
-    const char* wanted = part->text();
-    while (*text && *text == *wanted) ++text, ++wanted;
-    return *wanted == 0;
-}
+bool hasAt(String* s, const String* part, u32 at) { return s->bytes().hasAt(part->text(), at); }
 s32 toInteger(String* s) { return std::atol(s->text()); }
 
-s32 findLast(String* s, const String* part, u32 from) {                   // place 0 is never looked at: callers search for something behind a name
-    if (!s->characters || !part->characters) return kNotFound;
-    // as the exe 467CF0: from the last place the part fits before min(from, length) down to 1, compared with strncmp (stops at a 0 in the text, as the game's)
-    for (s32 at = static_cast<s32>(std::min(from, static_cast<u32>(s->length))) - part->length; at > 0; --at)
-        if (std::strncmp(s->characters.get() + at, part->characters.get(), static_cast<size_t>(part->length)) == 0) return at;
-    return kNotFound;
+s32 findLast(String* s, const String* part, u32 from) {
+    return s->bytes().findLast(part->characters ? part->view() : std::string_view{}, from);
 }
-s32 findLastOf(String* s, const char* set, s32 from) {
-    if (s->isEmpty() || !set || from < 0) return kNotFound;
-    return static_cast<s32>(s->view().find_last_of(set, static_cast<size_t>(from)));
-}
-s32 findFirstOf(String* s, const char* set, s32 from) {                 // as 5B69B0
-    if (!s->characters || s->isEmpty() || !set) return kNotFound;
-    if (from < 0) from = 0;                                               // the exe tests the length only for a start of 0 or more
-    else if (static_cast<u32>(from) > static_cast<u32>(s->length)) return kNotFound;                                         // without a sign (5B69D7 ja)
-    const s32 at = from + static_cast<s32>(std::strcspn(s->characters.get() + from, set));                                     // a 0 inside the text ends the search, too
-    return at == s->length ? kNotFound : at;
-}
-void replaceCharacter(String* s, char old, char now, s32 from) {
-    for (s32 i = std::max(from, 0); s->characters && i < s->length; ++i)
-        if (s->characters[i] == old) s->characters[i] = now;
-}
+s32 findLastOf(String* s, const char* set, s32 from) { return s->bytes().findLastOf(set, from); }
+s32 findFirstOf(String* s, const char* set, s32 from) { return s->bytes().findFirstOf(set, from); }
+void replaceCharacter(String* s, char old, char now, s32 from) { s->bytes().replace(old, now, from); }
+void lowercase(String* s) { s->bytes().lowercase(); }
 void trimRight(String* s, const char* set) {                              // the first character always stays
-    if (!set || !*set || !s->characters || s->isEmpty()) return;
-    const u32 first = s->characters.address;                              // 32-bit places as the game: a broken length wraps the same way
-    u32 at = first + static_cast<u32>(s->length) - 1;
-    const auto isTrimmed = [set](char c) { return c == 0 || std::strchr(set, c) != nullptr; };              // strchr finds the end zero, too
-    while (at > first) {
-        Ref<char> here; here.address = at;
-        if (!isTrimmed(*here.get())) break;
-        --at;
-    }
-    s->resize(static_cast<s32>(at - first + 1), true);
+    if (!set || !*set || !s->characters || s->length <= 0) return;
+    auto bytes = s->view();
+    while (bytes.size() > 1 && std::strchr(set, bytes.back())) bytes.remove_suffix(1);
+    s->resize(static_cast<s32>(bytes.size()), true);
 }
 void trimLeft(String* s, const char* set) {
-    if (!set || s->isEmpty()) return;
-    s->erase(0, static_cast<s32>(std::min(s->view().find_first_not_of(set), s->view().size())));
-}
-void lowercase(String* s) {
-    for (s32 i = 0; s->characters && i < s->length; ++i)
-        if (s->characters[i] >= 'A' && s->characters[i] <= 'Z') s->characters[i] += 'a' - 'A';
+    if (set && *set && s->characters)
+        s->erase(0, static_cast<s32>(std::strspn(s->text(), set)));
 }
 void replaceParts(String* s, const String* old, const String* now, s32 most) {                                            // most 0 or below = all of them
-    if (old->isEmpty()) return;                                           // the game never came back from here
-    for (size_t at = 0; (at = s->view().find(old->view(), at)) != std::string_view::npos;) {
-        OwnedString whole;
-        whole.resize(s->length - old->length + now->length, false);
-        char* to = whole.characters.get();
-        const std::string_view before = s->view().substr(0, at), behind = s->view().substr(at + static_cast<size_t>(old->length));
-        if (to) {
-            to = std::copy(before.begin(), before.end(), to);
-            to = std::copy(now->view().begin(), now->view().end(), to);
-            std::copy(behind.begin(), behind.end(), to);
-        }
-        std::swap(static_cast<String&>(whole), *s);
-        at += static_cast<size_t>(now->length);
-        if (--most == 0) return;
-    }
+    if (old->length <= 0 || !old->characters) return;
+    const auto result = string_value::replace(s->view(), old->view(), now->view(), most);
+    if (result != s->view()) s->assign(result);
 }
 
 // ---- strings inside larger objects, destroyed by functions of their own
@@ -257,24 +222,52 @@ void destroyBuilder(TextBuilder* b) {
     b->integerFormat.destroy();
     b->text.destroy();
 }
-// as BD1BB0 / BD1D90: printed, the text (up to its first 0) made a string of its own (a pool block), appended, that string freed
-template <class T> TextBuilder* appendFormatted(TextBuilder* b, const String& format, T value) {
-    char text[512] = {};
-    std::snprintf(text, sizeof text, format.text(), value);
-    const OwnedString piece(viewOf(text));
-    b->text.append(piece.view());
+template <class T> TextBuilder* appendFormatted(TextBuilder* b, const char* format, T value) {
+    char text[64];
+    const int count = std::snprintf(text, sizeof text, format, value);
+    if (count <= 0 || count >= static_cast<int>(sizeof text)) return b;
+    b->text.append(viewOf(text));
     return b;
 }
 TextBuilder* buildString(TextBuilder* b, const String* more) { b->text.append(more->view()); return b; }
-TextBuilder* buildText(TextBuilder* b, const char* more) { b->text.append(viewOf(more)); return b; }
-TextBuilder* buildInteger(TextBuilder* b, s32 value) { return appendFormatted(b, b->integerFormat, value); }
-TextBuilder* buildFloat(TextBuilder* b, float value) { return appendFormatted(b, b->floatFormat, static_cast<double>(value)); }
+TextBuilder* buildText(TextBuilder* b, const char* more) {
+    b->text.append(viewOf(more));
+    return b;
+}
+TextBuilder* buildInteger(TextBuilder* b, s32 value) { return appendFormatted(b, b->integerFormat.text(), value); }
+TextBuilder* buildFloat(TextBuilder* b, float value) {
+    const char* spec = b->floatFormat.text();
+    double number = value;
+    while ((spec = std::strchr(spec, '%')) != nullptr) {
+        if (*++spec != '%') break;
+        ++spec;
+    }
+    if (spec) {
+        spec += std::strspn(spec, "-+ #0123456789");
+        int places = 6;
+        if (*spec == '.') {
+            ++spec;
+            places = 0;
+            while (*spec >= '0' && *spec <= '9' && places < 64)
+                places = 10 * places + (*spec++ - '0');
+        }
+        if ((*spec == 'f' || *spec == 'F') && places < 64) {
+            // Five is odd, so scaling by 2^places detects the same exact ties as 10^places.
+            double whole;
+            if (std::modf(std::ldexp(std::fabs(number), places), &whole) == 0.5)
+                number = std::nextafter(number, std::copysign(HUGE_VAL, number));
+        }
+    }
+    return appendFormatted(b, b->floatFormat.text(), number);
+}
 
+constexpr auto destroyStorage = GAME_MEMBER(destroy);
 x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_NativeStringHeader_InitializeEmpty), "shared_strings", "initialize", GAME_MEMBER(initialize)},
     {EXE_ROW(fn::other::BSP_NativeString_DataOrEmpty), "shared_strings", "textOf", GAME_MEMBER(textOf)},
     {EXE_ROW(fn::other::BSP_NativeString_Resize), "shared_strings", "resize", GAME_MEMBER(resize)},
-    {EXE_ROW(fn::other::BSP_NativeString_DestroyStorage), "shared_strings", "destroy", GAME_MEMBER(destroy)},
+    {EXE_ROW(fn::other::BSP_NativeString_DestroyStorage), "shared_strings", "destroy", destroyStorage},
+    {EXE_ROW(fn::other::BSP_PooledString_ReleaseStorage), "lanec_shared_strings", "PooledString_ReleaseStorage", destroyStorage},
     {EXE_ROW(fn::shared_strings::destroyArgument), "shared_strings", "destroyArgument", GAME_STDCALL(destroy)},
     {EXE_ROW(fn::other::BSP_NativeString_AssignCString), "shared_strings", "assignText", GAME_MEMBER(assignText)},
     {EXE_ROW(fn::other::BSP_NativeString_AssignHeader), "shared_strings", "assignString", GAME_MEMBER(assignString)},

@@ -1,5 +1,6 @@
 // xmenu798080e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "own/auto/checked_iterators.h"
 #include "xmenu798080e_calls.h"
 #include "../auto/plain_support.h"
@@ -32,7 +33,7 @@ void MovieCameraTrack_PairKeyframe(MovieCameraTrack* self, Object_3* object) {
 
 // 798C40
 s32 function_798C40(s32 value) {
-    return exe::MovieCameraTrack_FirstActiveKeyEntity(value + 1044);
+    return exe::MovieCameraTrack_FirstActiveKeyEntity(u32(value) + 1044u);
 }
 
 // 798C50
@@ -333,9 +334,9 @@ HudMovieCamera* HudMovieCamera_Construct(HudMovieCamera* self) {
     part<u8>(self->field_328.field_68.field_8, 2) = 0;
     part<u8>(self->field_328.field_68.field_8, 3) = 0;
     self->field_328.field_74 = bitsOf(0.0f);
-    self->field_3A0 = 0.0f;
-    self->field_3A4 = 0.0f;
-    self->field_3A8 = 0.0f;
+    auto& pose = ::camera_input::mode(self);
+    pose.slide = pose.distance = pose.offset = 0.0f;
+    ::camera_input::publish(self);
     auto* object = &self->field_47C;
     self->field_3AC = 1.0f;
     self->field_414 = kTable_MovieCameraTrack;

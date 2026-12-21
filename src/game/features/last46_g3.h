@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // last46 g3: D3D9Renderer bind methods + stream tail calls as plain C++ (claude2 last46_1312 worker G, 13/12/2026). CHUA THU trong game.
 // Same frame as g2 (last46_g2.h): thiscall on the renderer, device = [renderer+1A10h]; guard byte [0108D6DCh] != 0 (DX11 host / recorder)
 // -> the exe's own code (trampoline, ++l46_fallback); guard off -> C++. Rows: last46_g3_rows.inc. Notes: work\g3_notes.md.
@@ -119,14 +122,27 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
     const u32 rs = M<u32>(int(::game::exe::var::ship::updateSubmarine)) + 0x84;
     c[137] = Fb(static_cast<float>(M<u8>(rs + 0x24)));
     c[138] = M<u32>(rs + 0x28);
+#ifdef X64_PORT
+    c[139] = Fb(1.0f / optics::atAddress(cam).angle);
+#else
     c[139] = Fb(1.0f / M<float>(cam + 0x1C4));
+#endif
     c[300] = Fb(static_cast<float>(M<u8>(cam + 0x174)));                                // c75.xy
     c[301] = Fb(static_cast<float>(M<u8>(M<u32>(int(::game::exe::var::hotScene::detailOptions)) + 0x11)));
+#ifdef X64_PORT
+    if (const u32 li = optics::fogAddress(x32::gp(cam))) {                                             // light: c35..c41, c72..c74
+        const auto& fog = optics::fog(x32::gp(li));
+        c[288] = QuietS(Fb(fog.top)); c[289] = QuietS(Fb(fog.falloff));
+        c[292] = QuietS(Fb(fog.low)); c[293] = QuietS(Fb(fog.high)); c[294] = QuietS(Fb(fog.blend));
+        c[140] = QuietS(Fb(fog.start)); c[141] = QuietS(Fb(fog.end)); c[142] = QuietS(Fb(fog.density));
+        c[144] = QuietS(Fb(fog.height)); c[145] = QuietS(Fb(fog.verticalDensity)); c[146] = QuietS(Fb(fog.bottom));
+#else
     if (const u32 li = M<u32>(cam + 0x184)) {                                             // light: c35..c41, c72..c74
         c[288] = QuietS(M<u32>(li + 0x80)); c[289] = QuietS(M<u32>(li + 0x84));
         c[292] = QuietS(M<u32>(li + 0x88)); c[293] = QuietS(M<u32>(li + 0x8C)); c[294] = QuietS(M<u32>(li + 0x90));
         c[140] = QuietS(M<u32>(li + 0x6C)); c[141] = QuietS(M<u32>(li + 0x70)); c[142] = QuietS(M<u32>(li + 0x68));
         c[144] = QuietS(M<u32>(li + 0x74)); c[145] = QuietS(M<u32>(li + 0x78)); c[146] = QuietS(M<u32>(li + 0x7C));
+#endif
         for (int i = 0; i < 16; i += 4) Copy4(c + 152 + i, li + 0x28 + 4 * i);
         Copy4(c + 148, li + 8);
         Copy4(c + 296, li + 0x18);
@@ -153,7 +169,11 @@ void __fastcall l46_b46a70(l46::u32 ctx, l46::u32 cam) {
             c[306] = Fb(1.0f / w); c[307] = Fb(1.0f / h);
         }
     }
+#ifdef X64_PORT
+    if (const u32 t = optics::depthAddress(x32::gp(cam))) Copy4(c + 284, t);
+#else
     if (const u32 t = M<u32>(cam + 0x43C)) Copy4(c + 284, t);                             // c71
+#endif
     Upload(0xB47611, int(::game::exe::fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF), nullptr, l46::A(c));
     Upload(0xB47629, int(::game::exe::fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF), nullptr, l46::A(c));
 }

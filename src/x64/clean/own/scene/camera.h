@@ -1,5 +1,6 @@
 // camera.h - the camera: a node that looks along its front. What follows from place and angle is worked out when it is asked for.
 #pragma once
+#include "own/camera_input/lens.h"
 #include "nodes.h"
 
 namespace game {
@@ -44,8 +45,8 @@ class Sight {
 public:
     Sight(Camera* camera, float nearest, float farthest) : camera_(isShadowCamera(camera) ? nullptr : camera) {
         if (!camera_) return;
-        before_[0] = camera->nearest;
-        before_[1] = camera->farthest;
+        before_[0] = optics::camera(camera).nearest;
+        before_[1] = optics::camera(camera).farthest;
         set(nearest, farthest);
     }
     ~Sight() { if (camera_) set(before_[0], before_[1]); }
@@ -54,8 +55,8 @@ public:
 private:
     void set(float nearest, float farthest) {
         camera_->known &= ~kAfterProjection;
-        camera_->nearest = nearest;
-        camera_->farthest = farthest;
+        camera_->nearest = optics::camera(camera_).nearest = nearest;
+        camera_->farthest = optics::camera(camera_).farthest = farthest;
     }
     Camera* camera_;
     float before_[2];

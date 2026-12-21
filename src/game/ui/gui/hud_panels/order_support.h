@@ -99,7 +99,7 @@ inline void __fastcall enterOrderScreen(HudOrderScreen* self) {
         showPermanent(ship->shipOrders);
         setVisible(self->widget18, 1);
         setVisible(self->widget14, 0);
-        setVisible(ship->group != nullptr ? self->widget2C : self->widget28, 1);
+        setVisible(groupOf(ship) != nullptr ? self->widget2C : self->widget28, 1);
         setVisible(self->widget1C, 1);
     } else if (isKind(controlledUnit(), kSquadron)) {
         showPermanent(controlledUnit()->squadronOrders);

@@ -1,107 +1,12 @@
 // xai9d9cc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9d9cc0e_calls.h"
+#include "own/weapons/director/state/settings.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9d9cc0e {
 namespace {
-// 9D9CC0
-ShipAiPathPlan* ShipAiPathPlan_Init(ShipAiPathPlan* self) {
-    self->value250 = 0.5f;
-    self->limit254 = 0.0f;
-    self->slack = 0.0f;
-    self->count248 = 1.6e+03f;
-    self->roomRight = 2e+01f;
-    self->roomLeft = 2e+01f;
-    self->pathObject244 = kTable_ShipAiPathPlan;
-    self->current = 0;
-    self->first = 0;
-    self->state = 0;
-    self->value2c4 = 0;
-    self->field_3C = 0;
-    self->index258 = 2.5e+03f;
-    self->field_38 = 0;
-    self->field_48 = 0;
-    self->best = 1e+07f;
-    return self;
-}
-
-// 9DA6E0
-// to polish: block left with break
-void ShipAi_RefreshAvoidZoneSearchers(ShipAi* self, u32) {
-    s32 value{};
-    do {
-        if (self->field_3F4 != 0) {
-            auto* weaponDirectorDirect = exe::UnitInstance_WeaponDirectorDirect(self->unitInstance_3FC);
-            if (weaponDirectorDirect->field_242 != 0) {
-                value = 1;
-                break;
-            }
-        }
-        value = 0;
-    } while (false);
-    auto* shipAiAvoidZoneSearcher = &self->field_A24;
-    if (self->field_A24.enabled != u8(value)) {
-        shipAiAvoidZoneSearcher->enabled = u8(value);
-        if (u8(value) == 0) {
-            exe::AvoidZoneSegmentList_Clear(&shipAiAvoidZoneSearcher->field_18);
-            shipAiAvoidZoneSearcher->layerKey = -1;
-        }
-    }
-    s32 value2{};
-    do {
-        if (self->field_3F4 != 0) {
-            auto* weaponDirectorDirect2 = exe::UnitInstance_WeaponDirectorDirect(self->unitInstance_3FC);
-            if (weaponDirectorDirect2->field_242 != 0) {
-                value2 = 1;
-                break;
-            }
-        }
-        value2 = 0;
-    } while (false);
-    if (self->field_A44 != u8(value2)) {
-        self->field_A44 = u8(value2);
-        if (u8(value2) == 0) {
-            exe::AvoidZoneSegmentList_Clear(&self->field_A5C);
-            self->field_A58 = -1;
-        }
-    }
-    s32 value3{};
-    do {
-        if (self->field_3F4 != 0) {
-            auto* weaponDirectorDirect3 = exe::UnitInstance_WeaponDirectorDirect(self->unitInstance_3FC);
-            if (weaponDirectorDirect3->field_242 != 0) {
-                value3 = 1;
-                break;
-            }
-        }
-        value3 = 0;
-    } while (false);
-    if (self->field_A64 != u8(value3)) {
-        self->field_A64 = u8(value3);
-        if (u8(value3) == 0) {
-            exe::AvoidZoneSegmentList_Clear(&self->field_A7C);
-            self->field_A78 = -1;
-        }
-    }
-    if (self->field_3F4 != 0) {
-        auto* weaponDirectorDirect4 = exe::UnitInstance_WeaponDirectorDirect(self->unitInstance_3FC);
-        if (weaponDirectorDirect4->field_242 != 0) {
-            float x = self->field_3C8 * 3.0f;
-            if (3e+02f > x) x = 3e+02f;
-            const s32 value_168 = self->field_168;
-            Object_5 local{};
-            local.field_0 = self->field_184;
-            local.field_4 = self->field_188;
-            local.field_C = x;
-            local.field_8 = x;
-            local.field_10 = value_168;
-            exe::ShipAiAvoidZoneSearcher_RefreshCachedQuery(shipAiAvoidZoneSearcher, &local);
-        }
-    }
-}
-
 // 9DA880
 void ShipAiPathNode_Destroy(ShipAiPathNode* self) {
     exe::ObservedOwnerBase_Destroy(&self->nextPenalty);
@@ -243,8 +148,6 @@ s32 ShipAiDebug_DrawCommandPath(ShipAi* self, u32, u32) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::BSP_ShipAiPathPlan_Init), "auto_ai", "ShipAiPathPlan_Init", GAME_MEMBER(ShipAiPathPlan_Init)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_RefreshAvoidZoneSearchers), "auto_ai", "ShipAi_RefreshAvoidZoneSearchers", GAME_MEMBER(ShipAi_RefreshAvoidZoneSearchers)},
     {EXE_ROW(fn::ai::ShipAiPathNode_Destroy), "auto_ai", "ShipAiPathNode_Destroy", GAME_MEMBER(ShipAiPathNode_Destroy)},
     {EXE_ROW(fn::ai::ShipAiState_GoalReachedThunk), "auto_ai", "ShipAiState_GoalReachedThunk", GAME_MEMBER(ShipAiState_GoalReachedThunk)},
     {EXE_ROW(fn::ai::VirtualReturnTwo), "auto_ai", "VirtualReturnTwo", GAME_STDCALL(VirtualReturnTwo)},
@@ -252,7 +155,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::ShipAiLand_DebugDraw), "auto_ai", "ShipAiLand_DebugDraw", enter_9DAF60},
     {EXE_ROW(fn::ai::ShipAiDebug_DrawCommandPath), "auto_ai", "ShipAiDebug_DrawCommandPath", GAME_MEMBER(ShipAiDebug_DrawCommandPath)},
 };
-extern "C" const x32::Fn k3a_009DA6E0 = GAME_MEMBER(ShipAi_RefreshAvoidZoneSearchers); extern "C" void k3_009DA6E0(x32::Cpu& c) { k3a_009DA6E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

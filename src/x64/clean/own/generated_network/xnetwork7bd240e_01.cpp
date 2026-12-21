@@ -6,118 +6,6 @@
 
 namespace game::xnetwork7bd240e {
 namespace {
-// 7BD240
-// to be polished: plain form, because: argument nobody takes at 7BD292
-void enter_7BD240(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    x32::Xmm &x0 = c.x[0];
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word8 = memory<u32>(entry - 8), &word10 = memory<u32>(entry - 0x10), &word18 = memory<u32>(entry - 0x18);
-    u32 &word20 = memory<u32>(entry - 0x20), &word28 = memory<u32>(entry - 0x28), &word30 = memory<u32>(entry - 0x30), &word38 = memory<u32>(entry - 0x38);
-    u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
-    u32 &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58);
-    u32 &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68);
-    u32 &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78);
-    u32 &word7C = memory<u32>(entry - 0x7C), &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88);
-    u32 &word8C = memory<u32>(entry - 0x8C), &word90 = memory<u32>(entry - 0x90);
-    word40 = esi;
-    esi = ecx;
-    eax = memory<u32>(esi + 0x900);
-    if (eax == 7) goto at7BD264;
-    if (eax == 6) goto at7BD264;
-    if (eax == 4) goto at7BD264;
-    if (eax != 5) goto at7BD33E;
-at7BD264:
-    eax = arg1;
-    eax = memory<u32>(eax);
-    if (eax != 0) goto at7BD275;
-    eax = 8;
-    goto at7BD278;
-at7BD275:
-    eax = memory<u32>(eax + 0x20);
-at7BD278:
-    word44 = ebx;
-    word48 = ebp;
-    word4C = edi;
-    word50 = eax;
-    enter(c, entry - 0x50, game::exe::fn::other::BSP_UnitHasRoleSlotValue, game::exe::fn::planes::BSP_Plane_BuildReplicationDelta + 0x41);  // UnitHasRoleSlotValue
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A248); x0 = {}; x0.u[0] = bits; }
-    part<u8>(word3C, 0) = u8(u8(eax));
-    eax = 0x23u;
-    word50 = eax;
-    word38 = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFA424); x0 = {}; x0.u[0] = bits; }
-    ecx = eax - 0xF;
-    edx = eax - 0x14;
-    edi = eax - 0x19;
-    ebx = eax - 0x1D;
-    ebp = eax - 0x22;
-    eax = word38;
-    word54 = eax;
-    word58 = ecx;
-    word30 = x0.u[0];
-    ecx = word30;
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D05A40); x0 = {}; x0.u[0] = bits; }
-    word5C = ecx;
-    word60 = edx;
-    word28 = x0.u[0];
-    edx = word28;
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFD714); x0 = {}; x0.u[0] = bits; }
-    word64 = edx;
-    word68 = edi;
-    word20 = x0.u[0];
-    eax = word20;
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3950); x0 = {}; x0.u[0] = bits; }
-    word6C = eax;
-    word70 = ebx;
-    word18 = x0.u[0];
-    ecx = word18;
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFD710); x0 = {}; x0.u[0] = bits; }
-    word74 = ecx;
-    ecx = word3C;
-    word10 = x0.u[0];
-    edx = word10;
-    x0 = {};
-    eax = 3;
-    word78 = eax;
-    word7C = edx;
-    edx = arg1;
-    word80 = ebp;
-    word8 = x0.u[0];
-    eax = word8;
-    word84 = eax;
-    word88 = ecx;
-    word8C = edx;
-    word90 = esi;
-    enter(c, entry - 0x90, game::exe::fn::other::BSP_Replication_BuildSyncDelta, game::exe::fn::planes::BSP_Plane_BuildReplicationDelta + 0xF8);  // Replication_BuildSyncDelta
-    edi = word4C;
-    ebp = word48;
-    ebx = word44;
-at7BD33E:
-    esi = word40;
-    c.esp = entry + 8; return;
-}
-
-// 7BD3E0
-SessionMessage* SessionMessage_PLANE_CREATE_Construct(SessionMessage* self, s32 arg1, Object_4* object, Object_5* object2, s32 arg4, s32 arg5, float x6, float x7, float x8, s32 arg9, s32 arg10) {
-    exe::NetEntityCreateMessage_Construct(self, 192, arg1, object, 1);
-    self->vtable = kText_pyv;
-    const s32 value = !object2 ? 0 : object2->field_174;
-    self->field_110 = u16(value);
-    self->field_114 = x6;
-    self->field_118 = bitsOf(x7);
-    self->field_11C = x8;
-    self->field_120 = arg4;
-    self->field_124 = arg5;
-    self->field_128 = u8(call<s32>(u32(*object->field_170.get()), &object->field_170));
-    const s32 value_900 = object->field_900;
-    self->field_12A = u8(arg9);
-    self->field_129 = u8(value_900);
-    self->field_12C = arg10;
-    return self;
-}
-
 // 7BDD30
 // to polish: 10 places without a name, block left with break
 SessionMessage* SessionMessage_PLANE_SYNC_Construct(SessionMessage* self, Plane* plane, Object_10* object, s32 arg3, s32 arg4, Matrix* matrix, Object_8* object2, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18, s32 arg19, s32 arg20, s32 arg21, s32 arg22, s32 arg23, s32 arg24, s32 arg25) {
@@ -213,36 +101,6 @@ SessionMessage* SessionMessage_PLANE_SYNC_Construct(SessionMessage* self, Plane*
     }
     self->field_94 = 1;
     return self;
-}
-
-// 7C29F0
-void Plane_SendSyncMessage(Plane* self, s32 arg1) {
-    auto* planeFlightController = &self->field_AB0;
-    const s32 value_904 = self->field_904;
-    const s32 result = exe::function_7D7A80(planeFlightController);
-    const s32 value_900 = self->field_900;
-    Object_13 local{};
-    exe::PlaneFlightController_WriteStateRecord(planeFlightController, &local);
-    auto* object = &self->field_9E4;
-    auto* matrix = &self->field_674;
-    auto* orCreate = exe::PlaneStateRecord_GetOrCreate(arg1);
-    const s32 value_0 = local.field_0;
-    const s32 value_4 = local.field_4;
-    const s32 value_8 = local.field_8;
-    const s32 value_C = local.field_C;
-    const s32 value_10 = local.field_10;
-    const s32 value_14 = local.field_14;
-    const s32 value_18 = local.field_18;
-    const s32 value_1C = local.field_1C;
-    const s32 value_20 = local.field_20;
-    const s32 value_24 = local.field_24;
-    const s32 value_28 = local.field_28;
-    const s32 value_2C = local.field_2C;
-    const s32 value_30 = local.field_30;
-    const s32 value_34 = local.field_34;
-    const s32 value_38 = local.field_38;
-    SessionMessage sessionMessage{};
-    exe::Session_SendMessageToHost(self, exe::SessionMessage_PLANE_SYNC_Construct(&sessionMessage, self, orCreate, 0, 1, matrix, object, value_0, value_4, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_900, 0, value_904, result));
 }
 
 // 7C8A80
@@ -542,10 +400,7 @@ s32 SessionMessage_PLANESQUADRON_CREATE_IsType(s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::planes::BSP_Plane_BuildReplicationDelta), "auto_network", "Plane_BuildReplicationDelta", enter_7BD240},
-    {EXE_ROW(fn::planes::BSP_SessionMessage_PLANE_CREATE_Construct), "auto_network", "SessionMessage_PLANE_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct)},
     {EXE_ROW(fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct), "auto_network", "SessionMessage_PLANE_SYNC_Construct", GAME_MEMBER(SessionMessage_PLANE_SYNC_Construct)},
-    {EXE_ROW(fn::network::Plane_SendSyncMessage), "auto_network", "Plane_SendSyncMessage", GAME_MEMBER(Plane_SendSyncMessage)},
     {EXE_ROW(fn::network::SessionMessage_PLANE_SYNC_Read), "auto_network", "SessionMessage_PLANE_SYNC_Read", GAME_MEMBER(SessionMessage_PLANE_SYNC_Read)},
     {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_ConstructFor), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_ConstructForRead)},
     {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_Destruct), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Destruct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Destruct)},
@@ -555,7 +410,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_IsType), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANESQUADRON_CREATE_IsType)},
 };
 extern "C" const x32::Fn k3a_007BDD30 = GAME_MEMBER(SessionMessage_PLANE_SYNC_Construct); extern "C" void k3_007BDD30(x32::Cpu& c) { k3a_007BDD30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007BD3E0 = GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct); extern "C" void k3_007BD3E0(x32::Cpu& c) { k3a_007BD3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007EDEB0 = GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructHeading); extern "C" void k3_007EDEB0(x32::Cpu& c) { k3a_007EDEB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

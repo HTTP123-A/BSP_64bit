@@ -73,15 +73,28 @@ void CS_WakeFoam(uint3 id : SV_DispatchThreadID) {
     // v7: seeds blend in over ~0.08 s (not max at once): a ship moving a fraction of a texel per frame no longer makes the fresh edge crawl
     const float ks = 1.0 - exp(-wkMap2.z / 0.08);
     float best = 0.0;
+    float3 original = c;
+    float clear = 0.0;
     [loop] for (int i = 0; i < (int)wkHead.x; i++) {
         float2 q0 = w - (wkA[i].xy - wkA[i].zw * (1.25 * wkB[i].x));
         float r = 1.7 * wkB[i].x + wkB[i].y;
         if (dot(q0, q0) > r * r) continue;
+        // At the speed floor, fade the foam around this hull over two seconds.
+        if (wkB[i].z <= 1.0) {
+            float2 d = w - wkA[i].xy;
+            float u = -dot(d, wkA[i].zw);
+            float v = abs(dot(d, float2(wkA[i].w, -wkA[i].z)));
+            float L = wkB[i].x, B = wkB[i].y;
+            clear = max(clear, (1.0 - smoothstep(1.4*L, 1.7*L, abs(u-1.1*L))) *
+                               (1.0 - smoothstep(B, B+0.25*L, v)));
+            continue;
+        }
         float3 sd = wkSeed(i, w);
         c = max(c, c + (sd - c) * ks);
         float m = max(sd.r, sd.g);
         if (m > 0.05 && m > best) { best = m; ang = frac(atan2(wkA[i].w, wkA[i].z) / WK_PI + 1.0); }   // fresh foam takes its ship's course
     }
+    if (clear > 0.0) c -= min(c, original) * (1.0 - exp(-3.5 * wkMap2.z * clear));
     float dz = (wkHash(float2(p) + wkMap2.w * float2(37.0, 71.0)) - 0.5) / 255.0;   // dithered rounding to 8 bits: no stall of the slow decay
     wkOut[p] = float4(saturate(c + dz), ang);
 }

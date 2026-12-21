@@ -4,6 +4,7 @@
 #include "replace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "lua_object.h"
+#include "lua_handles.h"
 
 namespace script {
 namespace {
@@ -36,7 +37,7 @@ bool equalsWord(const LuaObject* self, const char* word) {
 bool booleanOf(const LuaObject* self) { return luaToBoolean(self->state(), self->index); }
 int32_t integerOf(const LuaObject* self) { return static_cast<int32_t>(static_cast<int64_t>(luaToNumber(self->state(), self->index))); }
 const char* textOf(const LuaObject* self) { return luaToText(self->state(), self->index); }
-void* pointerOf(const LuaObject* self) { return luaToUserData(self->state(), self->index); }
+void* pointerOf(const LuaObject* self) { return objectAt(self->state(), self->index); }
 const void* anyPointerOf(const LuaObject* self) { return luaToPointer(self->state(), self->index); }
 
 // numbers 1 .. N of a table
@@ -125,14 +126,14 @@ void pushValue(LuaState* L, int32_t value) { luaPushNumber(L, value); }
 void pushValue(LuaState* L, const char* text) { luaPushText(L, text); }
 void pushValue(LuaState* L, const NativeString* text) { pushString(L, text); }
 void pushValue(LuaState* L, const LuaObject* value) { luaPushValue(L, value->index); }
-void pushValue(LuaState* L, void* pointer) { luaPushPointer(L, pointer); }
+void pushValue(LuaState* L, void* object) { luaPushHandle(L, handleOf(object)); }
 struct NewTable {};
 void pushValue(LuaState* L, NewTable) { luaCreateTable(L, 0, 0); }
 template <class Key, class Value> void set(const LuaObject* table, Key key, Value value) {
-    const Room L(table, 2);
-    pushValue(L, key);
-    pushValue(L, value);
-    luaSetTable(L, table->index);
+    luaCheckStack(table->state(), 2);
+    pushValue(table->state(), key);
+    pushValue(table->state(), value);
+    luaSetTable(table->state(), table->index);
 }
 // one entry point for each kind of key and value
 template <class Key, class Value> void setField(const LuaObject* self, Key key, Value value) { set(self, key, value); }
@@ -316,4 +317,15 @@ extern "C" const x32::Fn k3a_00B680A0 = (GAME_MEMBER(vector3Or)); extern "C" voi
 extern "C" const x32::Fn k3a_00B685C0 = (GAME_MEMBER(textOr)); extern "C" void k3_00B685C0(x32::Cpu& c) { k3a_00B685C0(c); }   // K3 direct target
 }  // namespace
 REPLACE_MODULE(script_lua_values, rows)
+void* objectAt(LuaState* L, int32_t index) {
+    void* const word = luaToUserData(L, index);
+    void* const object = word != nullptr && luaType(L, index) == kPointer ? objectOf(game::addressOf(word)) : word;
+    // the rows of the exe hand it on in 32 bits: an object of a script is a unit or an effect of the game, below 4 GB. Above: stop, never cut it
+    if (reinterpret_cast<std::uintptr_t>(object) >> 32) game::ownerStop("script object above 4 GB: the exe would get it cut to 32 bits", object);
+    return object;
+}
 }  // namespace script
+// the last step of a destructor, before the memory goes back: ue_game32.cpp (units), point_effect.h (effects)
+extern "C" void x64_script_object_ended(const void* object) { script::endObject(object); }
+// script_bindings.h, function Effect: a save knows units only
+extern "C" void x64_script_got_effect(const void* effect) { script::Handles::get().markEffect(effect); }

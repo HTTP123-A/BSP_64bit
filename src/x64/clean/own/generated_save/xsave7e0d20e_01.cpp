@@ -1,3 +1,6 @@
+#include "own/planes/squadron_record.h"
+#include "own/script/lua_handles.h"
+#include "own/planes/engine_power.h"
 // xsave7e0d20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -12,6 +15,7 @@ void PlaneStateBlock_SaveToArchive(PlaneStateBlock* self, s32 arg1, s32 arg2, Ob
     callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_running, 3, self->field_14});
     Object_5 local{};
     exe::ArchiveWriterRef_Open(&archiveWriterRef, &local, 0, kText_flying);
+    game::planes::publishEngineDelay(self);
     exe::PlaneTimedFlag_SaveToArchive(&self->field_24, local.field_0, local.field_4, local.field_8);
     callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_RPM, 2, self->field_30});
     callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_startStopTimer, 2, self->field_40});
@@ -49,14 +53,15 @@ s32 PlaneSquadron_SaveToArchive(PlaneSquadron* self, Object_10* object) {
     exe::NetEntity_WriteReplicationState(self, object);
     callVirtual(object, 1, {0, kText_planeSquadron});
     callVirtual(object, 1, {0, kText_planes});
-    auto* p = &self->carrier;
-    for (s32 i = 0; i < self->field_3CC; ++i) callVirtual(object, 3, {1, i, 4, p[i]});
+    const auto& squad = planes::recordOf(as<planes::Squadron>(self));
+    for (s32 i = 0; i < squad.roster.count; ++i)
+        callVirtual(object, 3, {1, i, 4, script::unitOnly(squad.roster.items[i])});
     callVirtual(object, 2);
     callVirtual(object, 3, {0, kText_attackRun, 1, self->field_370});
     callVirtual(object, 3, {0, kText_numFollowers, 1, self->field_3BC});
-    callVirtual(object, 3, {0, kText_initialSize, 1, self->field_3C8});
-    callVirtual(object, 3, {0, kText_psFormation, 1, self->field_3E4});
-    callVirtual(object, 3, {0, kText_homeBase, 4, self->field_404});
+    callVirtual(object, 3, {0, kText_initialSize, 1, squad.fullCount});
+    callVirtual(object, 3, {0, kText_psFormation, 1, squad.roster.formation()});
+    callVirtual(object, 3, {0, kText_homeBase, 4, script::unitOnly(squad.home)});
     callVirtual(object, 3, {0, kText_collectedDamage, 2, self->field_40C});
     callVirtual(object, 3, {0, kText_pCollectedDamage, 2, self->field_410});
     callVirtual(object, 3, {0, kText_retreatInProgress, 3, self->field_361});

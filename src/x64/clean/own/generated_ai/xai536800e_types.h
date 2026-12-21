@@ -242,7 +242,7 @@ struct Object_24 {
 static_assert(sizeof(Object_24) == 0x38);
 struct Object_26 {
     u8 unknown_0[0x284];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Object_26) == 0x288);
 struct UnitGroup {

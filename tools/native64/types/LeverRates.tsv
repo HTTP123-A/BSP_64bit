@@ -1,0 +1,31 @@
+type	LeverRates
+shell	Helm	0x168
+native	LeverRates
+field	0x0	20	orders[0]	controls.orders[0]	copy
+field	0x20	20	orders[1]	controls.orders[1]	copy
+field	0x40	20	orders[2]	controls.orders[2]	copy
+field	0x60	20	orders[3]	controls.orders[3]	copy
+field	0x80	20	orders[4]	controls.orders[4]	copy
+field	0xA0	20	orders[5]	controls.orders[5]	copy
+field	0xC0	20	orders[6]	controls.orders[6]	copy
+field	0xE0	20	orders[7]	controls.orders[7]	copy
+field	0x100	20	orders[8]	controls.orders[8]	copy
+field	0x120	20	orders[9]	controls.orders[9]	copy
+field	0x140	4	current	controls.current	copy(0..9)
+field	0x144	4	newest	controls.newest	copy(0..9)
+field	0x148	4	throttle	controls.throttle	copy
+field	0x14C	4	rudder	controls.rudder	copy
+field	0x150	1	isEmergency	controls.isEmergency	copy
+field	0x151	3	-	-	ignore(padding)
+field	0x154	4	oldThrottleSpeed	throttle	copy
+field	0x158	4	oldRudderSpeed	rudder	copy
+field	0x15C	4	lastThrottle	controls.lastThrottle	copy
+field	0x160	4	lastRudder	controls.lastRudder	copy
+field	0x164	1	lastIsEmergency	controls.lastIsEmergency	copy
+field	0x165	3	-	-	ignore(padding)
+row	812D40	constructHelm	make
+row	813020	stepHelm	use
+row	80D9B0	setThrottleNow	use
+row	80DA00	setRudderNow	use
+row	812FA0	backfill	use
+row	80DAD0	giveOrder	use	through(ship)

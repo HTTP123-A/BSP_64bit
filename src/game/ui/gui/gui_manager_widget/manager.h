@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // manager.h - the GUI manager: pages, mouse pointer, hit test
 #pragma once
 #include "../gui_common.h"
@@ -167,7 +170,11 @@ inline void __stdcall submitLayerPass(uint32_t scene, void* camera) {
     Matrix4 view;
     const Matrix4* const built = game::matrixBuildLookAt<const Matrix4*>(&view, &eye, &target, 0.0f, 1.0f, 0.0f);
     game::cameraSetViewMatrix(camera, built);
+#ifdef X64_PORT
+    game::cameraSetGuiOrthoProjection(camera, -0.5f, 0.5f, 0.375f, -0.375f, optics::initialNear, optics::displayFar);   // left, right, top, bottom, near, far
+#else
     game::cameraSetGuiOrthoProjection(camera, -0.5f, 0.5f, 0.375f, -0.375f, 1.0f, 20000.0f);   // left, right, top, bottom, near, far
+#endif
     NativeString passName;                                                // given away by value: the queue frees it
     makeString(&passName, "X");
     const void* const device = global<Ptr32<void>>(game::kDevice);

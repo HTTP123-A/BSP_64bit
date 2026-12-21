@@ -2,7 +2,8 @@
 one clear PASS/FAIL per build in ~30 min). Rows = (1) every row whose C++ object changed against the previous gated build PREV (object bytes differ / new object:
 the adapters x32::FnT<..>::adapt<.., &ns::name> inside -> names -> addresses by `judge list`; header changes show up as changed objects), (2) every row that was
 crash / diff / abi / died in gate_state.tsv (do the open findings still hold?), (3) impact: callers of changed rows (call graph, depth 2), (4) a critical set of ~450 rows (ever found, open, most captured, memory/containers, physics/AI/weapons/ships/missions); full sweep only at night.
-If the oracle core, the judge objects or the coverage copies differ from PREV (core.a / o4fs / o_cov), or there is no PREV: every row (full sweep).
+If the oracle core, the judge objects or the coverage copies differ from PREV (core.a / o4fs / o_cov), or there is no PREV: every row (full sweep); LIGHT without FULL_OK = the critical set AND the
+changed rows (20.12: LIGHT left the changed rows out, so the gate of B10.104b never judged the repaired 008145B0; the judge core says nothing about which game function changed).
 Prints the list path and a one-line reason; writes out/gate_BUILD.lst."""
 import os, sys, re, hashlib, random, subprocess, collections
 H = os.path.expanduser('~/bsp_ci/agents/faultsim'); os.chdir(H); BUILD = sys.argv[1]; B = 'builds/' + BUILD
@@ -21,6 +22,7 @@ def md5(p):
     except OSError: return None
 out = 'out/gate_%s.lst' % (BUILD[2:] if BUILD.startswith('g_') else BUILD)   # the name gate.py gives shard.sh
 NOFULL = not os.environ.get('FULL_OK')   # owner 16.12 evening: no full sweep, not even at night (one thorough test only when the code is finished, on request: FULL_OK=1 / gate.py --full)
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '')   # out/sel_REV/: the files that this gate sent (helpers.py)
 LIGHT = None
 def full(why):
     global LIGHT
@@ -34,11 +36,11 @@ cov = lambda b: sorted((f, md5(b + '/o_cov/' + f)) for f in os.listdir(b + '/o_c
 FNI = not os.environ.get('NOFNIDX')   # 16.12 agent 7: function-level change detection (fnidx.py); the coverage copies differ in EVERY build that changed anything (they hold the row list), so that test made every real build LIGHT: the change rows never ran
 if not FNI and P and cov(B) != cov(P) and not os.environ.get('FAST_FORCE'): full('coverage copies differ from %s' % PREV)
 changed = []
-for f in (sorted(os.listdir(B + '/o')) if P and not LIGHT else []):   # LIGHT: the judge itself changed (every row moves): no object diff, the critical set only
+for f in (sorted(os.listdir(B + '/o')) if P else []):   # also when the judge itself changed (LIGHT): the objects of the game are compared with those of PREV
     if f.endswith('.o') and md5(B + '/o/' + f) != md5(P + '/o/' + f): changed.append(f)
 names = set()
-if FNI and P and not LIGHT:
-    fr = subprocess.run([sys.executable, 'fnidx.py', BUILD, PREV], capture_output=True, text=True, errors='replace'); sys.stderr.write(fr.stderr)
+if FNI and P:
+    fr = subprocess.run([sys.executable, HERE + 'fnidx.py', BUILD, PREV], capture_output=True, text=True, errors='replace'); sys.stderr.write(fr.stderr)
     names = {n.split('::')[-1] for n in fr.stdout.split('\n') if n}; changed = [x for x in changed]
 for f in ([] if FNI else changed):
     nm = subprocess.run(['nm', '-C', B + '/o/' + f], capture_output=True, text=True, errors='replace').stdout
@@ -67,7 +69,7 @@ def add(vs, why, cap):
         if v in ALL and v not in ch and v not in imp and v not in {x for x, _ in crit}: crit.append((v, why)); n += 1
         if n >= cap or len(crit) >= CRIT: break
 ever = sorted(v for v, p in state.items() if p[1] in ('crash', 'diff', 'abi', 'died'))
-ob = [l.split('\t')[0] for l in open('gate/open_baseline.tsv') if l[:1] != '#'] if os.path.exists('gate/open_baseline.tsv') else []
+ob = [l.split('\t')[0] for l in open(HERE + 'open_baseline.tsv') if l[:1] != '#'] if os.path.exists(HERE + 'open_baseline.tsv') else []
 capn = collections.Counter()
 for d in os.listdir('ingest') if os.path.isdir('ingest') else []:
     f = 'ingest/%s/cases.tsv' % d
@@ -79,7 +81,16 @@ random.seed(BUILD)
 mem = [v for v in allva if re.search(r'memory|alloc|container|library|heap|pool|strings', mod.get(v, ''))]; random.shuffle(mem)
 sub = {k: [v for v in allva if re.search(k, mod.get(v, ''))] for k in ('physics', r'\bai|_ai|ai_', 'weapon|gun|missile|torpedo', 'ship', 'mission')}
 [random.shuffle(x) for x in sub.values()]
-hot = [l.split('\t')[0] for l in open('gate/hot_rows.tsv') if l[:1] != '#'] if os.path.exists('gate/hot_rows.tsv') else []   # 17.12 agent 8: the most-called rows of the flights (hot path), always
+hot = [l.split('\t')[0] for l in open(HERE + 'hot_rows.tsv') if l[:1] != '#'] if os.path.exists(HERE + 'hot_rows.tsv') else []   # 17.12 agent 8: the most-called rows of the flights (hot path), always
+if os.environ.get('GATE_SEL') == 'changed' and P:   # 21.12 owner: by default only the rows that changed against the INSTALLED package (+ callers, suspicious, smoke); select_changed.py
+    sys.path.insert(0, HERE); import select_changed as _sc
+    ever_ = sorted(v for v, p in state.items() if p[1] in ('crash', 'diff', 'abi', 'died'))
+    S = _sc.selection(allva, ch, imp, ever_ + ob, hot, int(os.environ.get('SMOKE', _sc.SMOKE))); NL = int(os.environ.get('FAST_NLOW', '12'))
+    L = sorted(v for v, w in S.items() if w != 'impact') + ['%s@%d' % (v, NL) for v, w in sorted(S.items()) if w == 'impact']
+    open(out, 'w').write('\n'.join(L) + '\n'); open(out[:-4] + '.sel', 'w').write(''.join('%s\t%s\n' % x for x in sorted(S.items())))
+    c_ = collections.Counter(S.values())
+    print(out, 'CHANGED', len(L), 'rows vs the installed %s: %d changed (%d objects), %d impact at %d cases, %d suspicious, %d smoke%s' % (PREV, c_['changed'], len(changed), c_['impact'], NL, c_['suspicious'], c_['smoke'], ' (judge objects / core differ: %s)' % LIGHT if LIGHT else '')); sys.exit(0)
+elif os.environ.get('GATE_SEL') == 'changed': sys.stderr.write('select changed: no installed judge build to compare with (%s): the FAST list instead\n' % PREV)
 CRIT += min(len(hot), int(os.environ.get('HOT', '300'))); add(hot, 'hot path', int(os.environ.get('HOT', '300')))
 add(ever, 'ever found', 150); add(random.sample(ob, len(ob)), 'open baseline', 60); add([v for v, _ in capn.most_common()], 'most captured', 80); add(mem, 'memory/containers', 60)
 for k, vs in sub.items(): add(vs, 'subsystem ' + k.split('|')[0].strip('\\b_'), 25)
@@ -90,11 +101,14 @@ cs = {v for v, _ in crit}
 MAXR = int(os.environ.get('FAST_MAX', '4500')); NLOW = int(os.environ.get('FAST_NLOW', '12')); DEF = 'out/gate_deferred.lst'
 carried = [l.strip() for l in open(DEF)] if os.path.exists(DEF) else []
 carried = [v for v in dict.fromkeys(carried) if v in ALL and v not in cs and v not in ch]
-room = MAXR - len(cs); full_rows = set(cs); later = []
-for group in (carried, sorted(ch)):
-    g = list(group)
-    if len(g) > room: random.Random(BUILD + str(len(g))).shuffle(g)
-    take = g[:max(room, 0)]; later += g[len(take):]; full_rows |= set(take); room -= len(take)
+def pick(critical, changed, carried, most, seed):   # -> (rows in full, rows for the next gate). The rows THIS build changed come first; what earlier gates left over fills the rest (20.12: the 5130 left over came first and took every place)
+    rows_, rest, left = set(critical), [], most - len(critical)
+    for group in (sorted(set(changed) - rows_), [v for v in carried if v not in changed and v not in critical]):
+        g = list(group)
+        if len(g) > left: random.Random(seed + str(len(g))).shuffle(g)
+        take = g[:max(left, 0)]; rest += g[len(take):]; rows_ |= set(take); left -= len(take)
+    return rows_, rest, left
+full_rows, later, room = pick(cs, ch, carried, MAXR, BUILD)
 low = sorted(imp - full_rows); nlow = int(max(room, 0) / 0.4)
 if len(low) > nlow: random.Random(BUILD + 'imp').shuffle(low); low = sorted(low[:nlow])
 open(DEF, 'w').write(''.join(v + '\n' for v in dict.fromkeys(later)))

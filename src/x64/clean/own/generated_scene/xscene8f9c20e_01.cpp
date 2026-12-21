@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xscene8f9c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -177,8 +178,9 @@ void SceneNode_DestroySubtree(SceneNode* self) {
 
 // 9037F0
 void World_AllocateEntityChains(World* self, s32 arg1, u32) {
-    self->field_4A8 = 0;
-    self->field_4A4 = u8(arg1);
+    auto& state = ::world::stateOf(self);
+    state.retained = 0;
+    state.chainMode = u8(arg1);
     auto* allocate2 = as<Object_20>(allocate(12u));
     if (!allocate2) {
         allocate2 = nullptr;

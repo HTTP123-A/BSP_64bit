@@ -1,4 +1,5 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
+#include "own/shared/attack_trace.h"
 #include "bot_state_depth_charge_done_tick_calls.h"
 
 namespace game::ai_bot_state_depth_charge_done_tick {
@@ -17,6 +18,9 @@ void BotStateDepthChargeDone_Tick(BotStateDepthChargeDone* self, float seconds) 
         approach = self->approach.get();
         if (approach->field_60 > 400.0f) self->nextRelease = -1.0f;
         const bool wait = !(0.0f >= self->nextRelease) && !(float(approach->field_5C + approach->field_58) > approach->field_60) && !(approach->turnSize > 1.5f);
+        if (attack_trace::listener) attack_trace::listener->event(approach->unit.address,
+            "event=gate gate=depth_done nextRelease=%.9g chargesLeft=%d turnSize=%.9g slow58=%.9g bend5C=%.9g closing60=%.9g test.release_due=%d",
+            self->nextRelease, self->chargesLeft, approach->turnSize, approach->field_58, approach->field_5C, approach->field_60, !wait);
         if (wait) {        // level, with a small turn towards the target
             approach->command->field_2BC = 0.0f;
             approach->command->field_2D0 = 2;

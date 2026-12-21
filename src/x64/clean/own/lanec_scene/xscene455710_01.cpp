@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // xscene455710_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene455710_calls.h"
@@ -169,27 +170,13 @@ Object_7* STL_Vector_EraseRange(Object_6* self, Object_7* object, s32 arg2, s32*
 
 // 7BC8C0
 float WeaponController_TotalBombRounds(WeaponController* self) {
-    s32 value{};
-    s32 value2{};
-    if (self->field_994 <= 0) {
-        value = 0;
+    auto& bay = game::planes::bayOf(self);
+    s32 rounds = 0, capacity = 0;
+    for (s32 i = 0; i < bay.count; ++i) {
+        rounds += exe::MBombPlatform_RoundCount(bay.devices.items[i]);
+        capacity += exe::function_6E3520(bay.devices.items[i]);
     }
-    else {
-        auto* object = &self->field_974;
-        value = 0;
-        s32 value3 = 0;
-        value2 = 0;
-        do {
-            value += exe::MBombPlatform_RoundCount(object->mBombPlatform_0);
-            const s32 result = exe::function_6E3520(object->mBombPlatform_0);
-            ++value3;
-            value2 += result;
-            object = advance(object, 4);
-        } while (value3 < self->field_994);
-        if (value2 > 1) return float(value) / float(value2);
-    }
-    value2 = 1;
-    return float(value) / float(value2);
+    return float(rounds) / float(capacity > 1 ? capacity : 1);
 }
 
 // 838C80

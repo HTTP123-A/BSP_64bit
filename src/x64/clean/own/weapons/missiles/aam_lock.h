@@ -53,8 +53,8 @@ static_assert(sizeof(kLooks) / sizeof(*kLooks) == static_cast<int>(Status::Locke
 constexpr const Look& lookOf(Status s) { return kLooks[static_cast<int>(s)]; }
 constexpr const char* kStatusNames[] = {"OFF", "SEARCH", "ACQUIRING", "LOCKED"};
 
-// ---- tones: the AAM's own effects of effects.lua (registered at load: the AAM bullets 194 / 203 / 1009 preload them in ExplGroundEfx /
-// ExplUnderWaterArmorEfx, memory bsp-effect-preload). Nothing else plays them.
+// ---- tones: the AAM's own effects of effects.lua, loaded with every mission by effects/kept_effects.h (kOlderFeatureEffects: no class field may
+// name them; the old preloads through the AAM bullets' ExplGroundEfx / ExplUnderWaterArmorEfx go with kept_effects.py --fix). Nothing else plays them.
 inline constexpr int32_t kLockToneEffect = 716;                            // AamLockTone: environment_sonar_02.fsb
 inline constexpr int32_t kAcquireTickEffect = 714;                         // AamCockpitTick: click_01.fsb
 inline constexpr float kTonePeriod = 1.5f;                                 // s: the lock tone again while locked

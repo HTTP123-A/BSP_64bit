@@ -49,7 +49,7 @@ struct Storage {
     void forgetFile();
 
     // ---- what the player is asked or told
-    void ask(const String& text, bool hasYes, bool hasNo, bool hasOk);
+    void ask(const String& text, u8 hasYes, u8 hasNo, u8 hasOk);
     void setAnswer(s32 to);
 
     // ---- the text of a file that is written

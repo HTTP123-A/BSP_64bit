@@ -1,6 +1,7 @@
 // xmenu426250e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu426250e_calls.h"
+#include "own/camera_input/view_bridge.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -39,7 +40,7 @@ void AutoLog_Memory(s32 extra) {
 
 // 42A930
 u8 function_42A930(Object_4* self, s32 extra) {
-    self->field_1C0 = 0.0f;
+    ::camera_input::mover(self).shake = self->field_1C0 = 0.0f;
     return u8(extra);
 }
 

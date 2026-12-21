@@ -1,0 +1,56 @@
+type	Neighbour
+shell	NeighbourShell	90
+native	Neighbour
+field	0	14	-	-	ignore(the watch on the ship, kept by the game: it empties +14 when the ship ends)
+field	14	4	-	-	ignore(the ship itself: the game empties it, shipOf reads it there)
+field	18	4	-	-	ignore(0 from the start, never read)
+field	1C	4	-	-	ignore(the navigation that keeps it: set once, the list knows it)
+field	20	8	now.centre	now.centre	copy
+field	28	8	now.along	now.along	copy
+field	30	8	now.across	now.across	copy
+field	38	4	now.halfAlong	now.halfAlong	copy
+field	3C	4	now.halfAcross	now.halfAcross	copy
+field	40	4	now.heading	now.heading	copy
+field	44	8	soon.centre	soon.centre	copy
+field	4C	8	soon.along	soon.along	copy
+field	54	8	soon.across	soon.across	copy
+field	5C	4	soon.halfAlong	soon.halfAlong	copy
+field	60	4	soon.halfAcross	soon.halfAcross	copy
+field	64	4	soon.heading	soon.heading	copy
+field	68	1	isClear	isClear	copy
+field	69	1	isIgnored	isIgnored	copy
+field	6A	2	-	-	ignore(padding)
+field	6C	4	square	square	copy
+field	70	4	bearing	bearing	copy
+field	74	1	isChosen	isChosen	copy
+field	75	1	isInWindow	isInWindow	copy
+field	76	2	-	-	ignore(padding)
+field	78	4	lifetime	lifetime	copy
+field	7C	4	agreementLeft	agreementLeft	copy
+field	80	4	top	top	copy
+field	84	4	bottom	bottom	copy
+field	88	4	passSide	passSide	copy
+field	8C	4	crossing	crossing	copy
+row	9E52E0	constructNeighbour	make
+row	9D7AF0	cornerToPass	use
+row	9D80C0	isInBoxNow	use
+row	9D8160	isInItsBox	use
+row	9D8210	clipAtEdge	use
+row	9D84E0	cornerToSteerFor	use
+row	9D8860	farthestPoint	use
+row	9D8A30	nearestPointOf	use
+row	9DCEB0	lookAtCorner	use
+row	9DD010	clipArc	use
+row	9DD540	clipRay	use
+row	9EAE20	refreshBoxNow	use
+row	9EAFC0	refreshBoxSoon	use
+row	9D8010	tickAgreement	use
+row	9D8B90	speedPast	use
+row	9D8C60	agreeOnSide	use
+row	9D8CE0	takeSide	use
+row	9F0100	agreeOnSides	use	through(navigation)
+row	9F0EA0	ageObstacles	use	through(navigation)
+row	9EF350	choosePassing	use	through(navigation)
+row	9EF910	refreshTurnClearance	use	through(navigation)
+row	9F0D20	addNeighbour	use	through(navigation)
+row	9EB660	scanSector	use	through(navigation)	arg(1)

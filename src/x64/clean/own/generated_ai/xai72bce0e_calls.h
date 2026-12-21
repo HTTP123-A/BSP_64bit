@@ -15,7 +15,6 @@ inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
 inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline Observer* CommandTarget_ResolveObject(Word self) { return callVia<Observer*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 UnitGroup_SetLeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_0070D0C0, game::exe::fn::other::BSP_UnitGroup_SetLeader, self, {a1, a2}); }
 inline UnitGroup* UnitGroup_SelectSuccessor(Word self, Word a1) { return callVia<UnitGroup*>(k3_0070D8D0, game::exe::fn::other::BSP_UnitGroup_SelectSuccessor, self, {a1}); }

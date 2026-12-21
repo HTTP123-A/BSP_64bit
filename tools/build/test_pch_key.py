@@ -11,7 +11,7 @@ open(tab, 'w').write('#pragma once\nnamespace eh {\ninline constexpr unsigned Ai
 open(pre, 'w').write('#pragma once\n#include "own/exe/addresses.h"\nstruct Pre { int a; };\n')
 open(src, 'w').write('// precompiled pre_x64.h\n')
 cmd = ['cl.exe', '/c', '/O2', '/Yc' + pre, '/FI' + pre, '/Fp' + d + '/pch.pch', '/Fo' + obj, src]
-ran = []; player.unit_boundary = lambda: None
+ran = []; player.unit_boundary = lambda: None; player.batch = type('NoBatch', (), {'checkpoint': staticmethod(lambda: None)})   # the checks batch exists only inside main()
 class _cl:
     DEVNULL = None
     def run(c, **k): ran.append(c); open(obj, 'w').write('obj'); return player.Result(0)

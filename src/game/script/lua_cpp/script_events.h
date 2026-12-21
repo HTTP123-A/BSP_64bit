@@ -93,10 +93,14 @@ template <class Key> inline Map* mapAt(Map* self, const Key& key, const MapCalls
             Key key;
             Map value;
         } entry;
+        // The empty map and its copy in the pair own separate end nodes.
+        Map empty;
+        makeMap(&empty, valueCalls);
         entry.key = key;
-        makeMap(&entry.value, valueCalls);
+        icall<Map*>(valueCalls.copyConstruct, &entry.value, &empty);
         found = insertBefore(calls, self, found, &entry);                    // copies the entry
         destroyMap(&entry.value, valueCalls);
+        destroyMap(&empty, valueCalls);
     }
     return &static_cast<Node*>(found)->value;
 }

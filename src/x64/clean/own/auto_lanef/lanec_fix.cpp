@@ -1,3 +1,4 @@
+#include "own/camera_input/lens.h"
 // own/auto_lanef/lanec_fix.cpp - lane F 17.12: lane C rows whose typed text differs from the exe on the o4fs18 judge, in their plain form (autocpp/plain.py,
 // written from the machine code). The typed lane C text is pinned off at these addresses (ADDR:lanec_*=0); module lanef_plain.
 #include "own/auto/plain_support.h"
@@ -1619,27 +1620,6 @@ void enter_5E10F0(Cpu& c) {
     c.esp = entry + 8; return;
 }
 
-// 6C71E0 function_6C71E0
-void enter_6C71E0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
-    word4 = esi;
-    esi = ecx;
-    ecx = esi + 0x14;
-    enter(c, entry - 4, 0x6C1430u, 0x6C71EBu);  // STL_List_Clear_006c1430
-    ecx = esi;
-    enter(c, entry - 4, 0x695870u, 0x6C71F2u);  // CallbackOwner_Destroy
-    if ((part<u8>(arg1, 0) & 1) == 0) goto at6C7202;
-    word8 = esi;
-    enter(c, entry - 8, 0xBF65ACu, 0x6C71FFu);  // _free
-at6C7202:
-    eax = esi;
-    esi = word4;
-    c.esp = entry + 8; return;
-}
-
 // 73FF50 DecalBatch_EnsureVertexCapacity
 void enter_73FF50(Cpu& c) {
     using namespace plain;
@@ -1999,26 +1979,6 @@ atA61611:
     c.esp = entry + 4; return;
 }
 
-// A616D0 function_A616D0
-void enter_A616D0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
-    const Fpu fpu{c};
-    const u32 entry = c.esp;
-    u32 &word4 = memory<u32>(entry - 4);
-    word4 = esi;
-    edx = 1;
-    esi = ecx;
-    enter(c, entry - 4, 0xA6A5A0u, 0xA616DDu);  // luaL_checknumber
-    fpu[0] = std::cos(fpu[0]);  // cos
-    ecx = esi;
-    memory<double>(entry - 0xC) = fpu.pop();
-    enter(c, entry - 0xC, 0xA679D0u, 0xA616EFu);
-    eax = 1;
-    esi = word4;
-    c.esp = entry + 4; return;
-}
-
 // A645C0 function_A645C0
 void enter_A645C0(Cpu& c) {
     using namespace plain;
@@ -2108,56 +2068,6 @@ atA64691:
     c.esp = entry + 4; return;
 }
 
-// A64780 function_A64780
-void enter_A64780(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
-    word4 = esi;
-    word8 = edi;
-    edx = 4;
-    esi = ecx;
-    enter(c, entry - 8, 0xA68480u, 0xA6478Eu);
-    edi = eax;
-    wordC = 0xD5796Cu;  // "FILE*"
-    edx = 0xFFFFD8F0u;
-    ecx = esi;
-    memory<u32>(edi) = 0;
-    enter(c, entry - 0xC, 0xA67C40u, 0xA647A7u);
-    edx = 0xFFFFFFFEu;
-    ecx = esi;
-    enter(c, entry - 8, 0xA67F70u, 0xA647B3u);
-    enter(c, entry - 8, 0xC0031Au, 0xA647B8u);
-    { const u32 result = u32(eax); zero = result == 0; }
-    memory<u32>(edi) = eax;
-    if (!zero) goto atA647F2;
-    enter(c, entry - 8, 0xBFFB8Bu, 0xA647C3u);  // LIBCRT_unmatched_00bffb8b
-    edi = memory<u32>(eax);
-    ecx = esi;
-    enter(c, entry - 8, 0xA679C0u, 0xA647CCu);
-    wordC = edi;
-    enter(c, entry - 0xC, 0xBFFA8Au, 0xA647D2u);
-    word10 = eax;
-    word14 = 0xCEB484u;
-    word18 = esi;
-    enter(c, entry - 0x18, 0xA67AF0u, 0xA647DEu);
-    edx = edi;
-    ecx = esi;
-    enter(c, entry - 8, 0xA679F0u, 0xA647EAu);
-    edi = word8;
-    eax = 3;
-    esi = word4;
-    c.esp = entry + 4; return;
-atA647F2:
-    edi = word8;
-    eax = 1;
-    esi = word4;
-    c.esp = entry + 4; return;
-}
-
 // A66850 function_A66850
 void enter_A66850(Cpu& c) {
     using namespace plain;
@@ -2228,7 +2138,7 @@ void enter_A8ECB0(Cpu& c) {
     enter(c, entry - 0x27C, 0xB6FC30u, 0xA8ECD9u);  // Camera_GetFovAspectProduct
     part<float>(word26C, 0) = float(fpu.pop());
     eax = memory<u32>(edi + 0x30);
-    fpu.push(memory<float>(eax + 0x1C4));
+    fpu.push(optics::camera(x32::gp(eax)).angle);
     word280 = ecx;
     part<float>(word268, 0) = float(fpu.pop());
     fpu.push(part<float>(word26C, 0));
@@ -3511,15 +3421,6 @@ void enter_CE0B60(Cpu& c) {
     { leaveTo(c, entry, 0xAE12F0u); return; }  // BushGroupModelPool_Destroy
 }
 
-// CE0B70 StaticNativeTracelinePool_DestroyAtExit
-void enter_CE0B70(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0xF8C288u;
-    { leaveTo(c, entry, 0xAF1C70u); return; }  // NativeTracelinePool_Destroy
-}
-
 // CE0B90 Static_DestroyParticleModelPool
 void enter_CE0B90(Cpu& c) {
     using namespace plain;
@@ -3610,42 +3511,6 @@ void enter_CE0CF0(Cpu& c) {
     { leaveTo(c, entry, 0xB47F70u); return; }  // HardwareVertexLayoutPool_Destroy
 }
 
-// CE0D00 PhysicalIndexBufferPool_StaticShutdown
-void enter_CE0D00(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x108FDA8u;
-    { leaveTo(c, entry, 0xB4A190u); return; }  // PhysicalBufferPool_Destroy
-}
-
-// CE0D10 PhysicalVertexBufferPool_StaticShutdown
-void enter_CE0D10(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x108FDE0u;
-    { leaveTo(c, entry, 0xB4A190u); return; }  // PhysicalBufferPool_Destroy
-}
-
-// CE0D20 LogicalVertexBufferPool_StaticShutdown
-void enter_CE0D20(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x108FE18u;
-    { leaveTo(c, entry, 0xB4A310u); return; }  // LogicalVertexBufferPool_Destroy
-}
-
-// CE0D30 LogicalIndexBufferPool_StaticShutdown
-void enter_CE0D30(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x108FE50u;
-    { leaveTo(c, entry, 0xB4A490u); return; }  // LogicalIndexBufferPool_Destroy
-}
-
 // CE0D40 Static_DestroyHardwareLayoutPool
 void enter_CE0D40(Cpu& c) {
     using namespace plain;
@@ -3653,15 +3518,6 @@ void enter_CE0D40(Cpu& c) {
     const u32 entry = c.esp;
     ecx = 0x108FE9Cu;
     { leaveTo(c, entry, 0xB60270u); return; }  // HardwareVertexLayoutPool_Destroy_00b60270
-}
-
-// CE0D50 ShaderStateListPool_StaticShutdown
-void enter_CE0D50(Cpu& c) {
-    using namespace plain;
-    u32 &ecx = c.ecx;
-    const u32 entry = c.esp;
-    ecx = 0x108FEE4u;
-    { leaveTo(c, entry, 0xB62500u); return; }  // ShaderStateListPool_Destroy
 }
 
 // CE0E20 Static_DestroyNodePool
@@ -3805,13 +3661,10 @@ x32::Rep rows[] = {
     {0x004C4600, "lanef_plain", "thunk_BSP_GameList_DestroyStorage", enter_4C4600},
     {0x004C8BF0, "lanef_plain", "thunk_BSP_GameParticipantPairs_DestroyStorage", enter_4C8BF0},
     {0x005E10F0, "lanef_plain", "MultiGameLobbyScreen_CollectChildren", enter_5E10F0},
-    {0x006C71E0, "lanef_plain", "function_6C71E0", enter_6C71E0},
     {0x0073FF50, "lanef_plain", "DecalBatch_EnsureVertexCapacity", enter_73FF50},
     {0x00740EE0, "lanef_plain", "function_740EE0", enter_740EE0},
     {0x00A613E0, "lanef_plain", "function_A613E0", enter_A613E0},
-    {0x00A616D0, "lanef_plain", "function_A616D0", enter_A616D0},
     {0x00A645C0, "lanef_plain", "function_A645C0", enter_A645C0},
-    {0x00A64780, "lanef_plain", "function_A64780", enter_A64780},
     {0x00A66850, "lanef_plain", "function_A66850", enter_A66850},
     {0x00A8ECB0, "lanef_plain", "DirectionalShadow_FitAndSubmitView_Unreferenced", enter_A8ECB0},
     {0x00AA34A0, "lanef_plain", "STL_UnguardedPartition_WidgetByName", enter_AA34A0},
@@ -3831,7 +3684,6 @@ x32::Rep rows[] = {
     {0x00CE0B40, "lanef_plain", "function_CE0B40", enter_CE0B40},
     {0x00CE0B50, "lanef_plain", "function_CE0B50", enter_CE0B50},
     {0x00CE0B60, "lanef_plain", "function_CE0B60", enter_CE0B60},
-    {0x00CE0B70, "lanef_plain", "StaticNativeTracelinePool_DestroyAtExit", enter_CE0B70},
     {0x00CE0B90, "lanef_plain", "Static_DestroyParticleModelPool", enter_CE0B90},
     {0x00CE0BF0, "lanef_plain", "NativeMaterialPool_DestroyStatic", enter_CE0BF0},
     {0x00CE0C00, "lanef_plain", "NativeMaterialParameterPool_DestroyStatic", enter_CE0C00},
@@ -3842,12 +3694,7 @@ x32::Rep rows[] = {
     {0x00CE0CD0, "lanef_plain", "MaterialPassPool_StaticShutdown", enter_CE0CD0},
     {0x00CE0CE0, "lanef_plain", "VertexDeclarationPool_StaticShutdown", enter_CE0CE0},
     {0x00CE0CF0, "lanef_plain", "HardwareVertexLayoutPool_StaticShutdown", enter_CE0CF0},
-    {0x00CE0D00, "lanef_plain", "PhysicalIndexBufferPool_StaticShutdown", enter_CE0D00},
-    {0x00CE0D10, "lanef_plain", "PhysicalVertexBufferPool_StaticShutdown", enter_CE0D10},
-    {0x00CE0D20, "lanef_plain", "LogicalVertexBufferPool_StaticShutdown", enter_CE0D20},
-    {0x00CE0D30, "lanef_plain", "LogicalIndexBufferPool_StaticShutdown", enter_CE0D30},
     {0x00CE0D40, "lanef_plain", "Static_DestroyHardwareLayoutPool", enter_CE0D40},
-    {0x00CE0D50, "lanef_plain", "ShaderStateListPool_StaticShutdown", enter_CE0D50},
     {0x00CE0E20, "lanef_plain", "Static_DestroyNodePool", enter_CE0E20},
     {0x00CE0E40, "lanef_plain", "MeshObjectPool_DestroyStatic", enter_CE0E40},
     {0x00CE0E50, "lanef_plain", "NativeModelPool_StaticDestroy", enter_CE0E50},

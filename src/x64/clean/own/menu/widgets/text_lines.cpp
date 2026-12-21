@@ -195,7 +195,11 @@ void writeLines(WrittenText* w, const WideText* text, DrawnElement* element) {
     const float height = static_cast<float>(fontHeight);
     if (&w->written != text) {
         call(::game::exe::fn::menu::resizeWide, &w->written, {text->length, 1});
-        if (text->length) std::memcpy(w->written.characters.get(), text->characters.get(), 2 * static_cast<size_t>(text->length) + 2);
+        if (text->length) {
+            const u16* from = text->characters.get();
+            u16* to = w->written.characters.get();
+            while ((*to++ = *from++) != 0) {}
+        }
     }
     Writer to(w, element);
     w->lines = 0;

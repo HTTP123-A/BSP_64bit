@@ -1,5 +1,6 @@
 // xscene719fa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene719fa0e_calls.h"
 #include "../auto/plain_support.h"
@@ -216,9 +217,9 @@ CG* CG_DirectorPathBase_ScalarDelete(CG* self, u32 arg1) {
 // 71C4F0
 bool Game_PointOutsideMapBounds(Game* self, Vec3* point) {
     const float x = point->x;
-    if (!(self->box > x) && !(x > self->field_7128)) {
+    if (!(::map::edgeOf(self).west > x) && !(x > ::map::edgeOf(self).east)) {
         const float z = point->z;
-        if (!(z > self->field_7124) && !(self->field_7130 > z)) return false;
+        if (!(z > ::map::edgeOf(self).north) && !(::map::edgeOf(self).south > z)) return false;
     }
     return true;
 }

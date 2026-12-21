@@ -1,0 +1,50 @@
+type	GunRing
+shell	GunRing	14AC
+native	FireControl
+field	0	4	brain	brain	ptr->ptr
+field	4	11D0	-	-	ignore(each heading uses RingSlotMarshal)
+field	11D4	1	passesRight	passesRight	copy
+field	11D5	1	passesLeft	passesLeft	copy
+field	11D6	1	unknown11D6	unknown11D6	copy
+field	11D7	1	-	-	ignore(padding)
+field	11D8	4	unknown11D8	unknown11D8	copy
+field	11DC	4	wayHeading	wayHeading	copy
+field	11E0	4	distance	distance	copy
+field	11E4	4	range	range	copy
+field	11E8	4	slotNow	slotNow	copy
+field	11EC	4	heading	heading	copy
+field	11F0	4	lookAhead	lookAhead	copy
+field	11F4	4	untilThreats	untilThreats	copy
+field	11F8	4	chosen	chosen	copy
+field	11FC	4	dodging	dodging	copy
+field	1200	4	dodgeHeading	dodgeHeading	copy
+field	1204	4	manoeuvre	manoeuvre	copy
+field	1208	1	hasLongGuns	hasLongGuns	copy
+field	1209	1	unknown1209	unknown1209	copy
+field	120A	2	-	-	ignore(padding)
+field	120C	4	steer	steer	copy
+field	1210	4	throttle	throttle	copy
+field	1214	4	wander	wander	copy
+field	1218	4	unknown1218	unknown1218	copy
+field	121C	C	-	-	ignore(approach state)
+field	1228	C	goal	goal	copy
+field	1234	4	kind	kind	copy
+field	1238	44	enemyFire	enemyFire	copy
+field	127C	44	ownFire	ownFire	copy
+field	12C0	F0	ownCurve	ownCurve	copy
+field	13B0	F0	enemyCurve	enemyCurve	copy
+field	14A0	C	-	-	ignore(observer list stays with the game)
+row	9E5E00	targetBase	use
+row	9E5E30	isShipTarget	use
+row	9E6120	goalOf	use
+row	9E6E80	scoreDistance	use
+row	9E74D0	scoreCourse	use
+row	9E7FC0	scoreGuns	use
+row	9E9190	scoreThreats	use
+row	9E5E90	turnTo	use
+row	9E6A90	limitThrottle	use
+row	9E76D0	chooseHeading	use
+row	9F3090	updateRing	use
+row	9F30F0	resetRing	use
+row	9F3220	enterGunFight	use	through(fight)
+row	9F3240	stepGunFight	use	through(fight)

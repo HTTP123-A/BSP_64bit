@@ -271,7 +271,6 @@ void Game_EnterFrontEndShell(Game* self) {
     callVirtual(g_E198AC.get(), 2 /* NoOpRet4 */);
     exe::MainMenu_StartTitleMusic(5);
     self->state = 5;
-    if (exe::Game_AcceptPendingInvite(5)) exe::Game_RaiseMultiplayerMenu(self);
     String string2{};
     exe::NativeString_Assign(&string2, kText_GA_HM);
     auto* game2 = g_E188A8.get();

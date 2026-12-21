@@ -1,5 +1,6 @@
 // judgement.cpp - what a unit is worth to the commander, how dangerous a place is, what a powerup would bring. The numbers come from HighLvlAIGlobals.lua.
 #include "../shared/owners.h"
+#include "../hot_node.h"
 #include "judgement.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
@@ -43,9 +44,13 @@ float leaderWeight(const Unit* unit) {                                       // 
 }
 // the damage beyond the armour when a hit does anything between least and most; never more than the target has left
 float expectedDamage(float least, float most, float armour, float healthLeft) {
-    if (most <= armour) return 0.0f;
-    const float through = most - armour;
-    const float mean = least < armour ? through * 0.5f * (through / (most - least)) : (least + most) * 0.5f - armour;
+    if (!(most > armour)) return 0.0f;
+    const bool single = (cpu().cw & 0x300) == 0;
+    const auto rounded = [single](double value) { return single ? hot::roundTo24Bits(value) : value; };
+    const double through = rounded(double{most} - armour);
+    const float mean = static_cast<float>(least >= armour
+        ? rounded(rounded(double{least} + most) * 0.5 - armour)
+        : rounded(through * 0.5 * rounded(through / rounded(double{most} - least))));
     return std::min(mean, healthLeft);
 }
 

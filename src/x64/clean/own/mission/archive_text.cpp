@@ -30,8 +30,11 @@ void send(const std::string& text) {                                      // BD6
     }
     if (out.empty()) return;
     const OwnedString data(out);
-    if (isScrambled() || owners::archiveFile<u32>()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, owners::archiveFile<u32>()});
-    else call(exe::fn::mission::appendText, owners::storage<Ref<Storage>>().get(), {&data});
+    if (isScrambled() || owners::archiveFile<u32>()) {
+        const s32 chunk = isScrambled() ? 1 : data.length;                // BD618B writes each encoded byte separately
+        for (s32 i = 0; i < data.length; i += chunk)
+            call(exe::fn::mission::writeToFile, 0, {data.text() + i, 1, chunk, owners::archiveFile<u32>()});
+    } else call(exe::fn::mission::appendText, owners::storage<Ref<Storage>>().get(), {&data});
 }
 
 // ---- numbers as the game prints them
@@ -111,7 +114,10 @@ void close(TextWriter* writer) {
     send(indent(*writer) + "}" + lineEnd(*writer));
 }
 void write(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) {
-    send(indent(*writer) + keyText(*writer, keyKind, key) + valueText(kind, value) + lineEnd(*writer));
+    send(indent(*writer));
+    send(keyText(*writer, keyKind, key));
+    send(valueText(kind, value));
+    send(lineEnd(*writer));
 }
 class Scrambled {
 public:

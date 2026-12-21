@@ -204,12 +204,7 @@ struct Object_10 {
     u8 unknown_0[0x19CC];
     Ref<Object_14> field_19CC;
     u8 unknown_19D0[0x574C];
-    float field_711C;
-    u8 unknown_7120[0x4];
-    float field_7124;
-    float field_7128;
-    u8 unknown_712C[0x4];
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Object_10) == 0x7134);
 struct DirectionalLight {

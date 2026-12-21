@@ -1,15 +1,24 @@
 // director_types.h - the orders of a ship, plane or fort ("weapon director" in the game's files): a queue of up to ten, and one that goes before the queue.
 #pragma once
+#include "../clock.h"
+#include "../world_list.h"
 #include "../../shared/owners.h"
 #include "director_calls.h"
-#include "../../shared/limits.h"
+#include "../ranges.h"
 #include "../object_kinds.h"
+#include "own/ships/role_state.h"
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/director/state/progress.h"
+#include "own/weapons/director/state/settings.h"
+#include "own/weapons/director/state/squadron.h"
+#include "own/weapons/director/state/target_search.h"
 #include <cmath>
 #include <cstddef>
 
 namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons {
 using namespace game;
+inline constexpr int kSlots = director::Orders::kSlots;
 #define FIELD_AT(TYPE, FIELD, OFFSET) static_assert(offsetof(TYPE, FIELD) == OFFSET)
 
 // ---- kinds of orders. Every kind is one object of the game; orders are compared by its address
@@ -43,7 +52,7 @@ struct Entity {
     u8 unknown176[0xE];
     u8 isSteeredByHand;                                                   // ?
     u8 unknown185[0xFF];
-    Ref<Formation> formation;
+    u8 movedGroup[4];                                                     // +284 lives in units::RoleState::group (ships/role_state.h): formationOf()
     u8 unknown288[0x2B0];
     Ref<void> unitClass;
     u8 unknown53C[0x200];
@@ -55,7 +64,7 @@ struct Entity {
     float length;                                                         // ?
 };
 FIELD_AT(Entity, side, 0x54); FIELD_AT(Entity, isDead, 0x5D); FIELD_AT(Entity, isHidden, 0x60); FIELD_AT(Entity, worldPosition, 0xFC); FIELD_AT(Entity, id, 0x174);
-FIELD_AT(Entity, isSteeredByHand, 0x184); FIELD_AT(Entity, formation, 0x284); FIELD_AT(Entity, unitClass, 0x538); FIELD_AT(Entity, navigator, 0x73C);
+FIELD_AT(Entity, isSteeredByHand, 0x184); FIELD_AT(Entity, movedGroup, 0x284); FIELD_AT(Entity, unitClass, 0x538); FIELD_AT(Entity, navigator, 0x73C);
 FIELD_AT(Entity, pathFinder, 0x740); FIELD_AT(Entity, cruiseThrust, 0x980); FIELD_AT(Entity, length, 0x9C8);
 
 enum Kind { kEntity = kinds::kInWorld2, kShip = kinds::kShip, kMayNotMove = 9, kMayNotFire = 11, kBase = 28, kAlwaysATarget = 65 };   // the last four: ?
@@ -63,31 +72,17 @@ enum Kind { kEntity = kinds::kInWorld2, kShip = kinds::kShip, kMayNotMove = 9, k
 inline bool isKind(const Entity* e, Kind kind) { return callVirtual<bool>(e, 23, {kind}); }
 inline float speedOf(const Entity* e) { return callVirtualFloat(e, 20); }
 inline const Vec3& positionOf(Entity* e) { return *call<const Vec3*>(exe::fn::entity::worldPosition, e); }
-inline Entity* leaderOf(const Entity* e) { return e->formation ? e->formation->leader.get() : nullptr; }
-inline bool isFollower(const Entity* e) { return e->formation && leaderOf(e) != e; }
+inline Formation* formationOf(const Entity* e) { return x32::gp<Formation>(::units::roleOf(e).group); }   // the unit group (formation), 0 = none
+inline Entity* leaderOf(const Entity* e) { return formationOf(e) ? formationOf(e)->leader.get() : nullptr; }
+inline bool isFollower(const Entity* e) { return formationOf(e) && leaderOf(e) != e; }
 inline float flatDistance2(const Vec3& a, const Vec3& b) { return (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z); }
 
-// ---- what an order is about: an entity, a place, or nothing
-struct OrderTarget {
-    u8 isEntity, isPlace;
-    u16 id;
-    Ref<Entity> entity;
-    Vec3 place;
-    float unknown14;
-
-    Entity* resolve() const { return call<Entity*>(exe::fn::crew::orderedTarget, this); }                     // looks the id up when entity is not known yet
-    static OrderTarget none() { return {0, 0, 0, {0}, global<Vec3>(exe::var::nowhere), 0.0f}; }
-    static OrderTarget of(Entity* e) {
-        OrderTarget target = none();
-        setRef(target.entity, e);
-        if (e) { target.isEntity = 1; target.id = e->id; }
-        return target;
-    }
-    static OrderTarget at(const Vec3& place) { return {0, 1, 0, {0}, place, 0.0f}; }
-};
-static_assert(sizeof(OrderTarget) == 0x18);
-struct OrderSlot { Ref<OrderObject> order; OrderTarget target; };
-static_assert(sizeof(OrderSlot) == 0x1C);
+inline OrderTarget OrderTarget::of(Entity* e) {
+    OrderTarget target = none();
+    setRef(target.entity, e);
+    if (e) { target.isEntity = 1; target.id = e->id; }
+    return target;
+}
 
 // ---- the points of an order "move on path"
 struct FollowMode { s32 direction, atEnd; };                              // ?
@@ -107,43 +102,79 @@ FIELD_AT(UserPath, cursor, 0x10); FIELD_AT(UserPath, restart, 0x28);
 // ---- the director
 struct Watcher { u32 table, unknown04[4]; };
 struct TargetWatcher { u32 table, unknown04[3]; u8 unknown10, unknown11[3]; Ref<Entity> entity; };
-enum Active { kNothing = 0, kQueue = 1, kOverride = 2 };
-enum Stage { kRuns = 0, kWaitsForNext = 1, kDone = 2 };
-struct Director {
-    static constexpr int kSlots = game::limits::kOrdersInQueue;
+// The fields named old... only hold what the constructors of the exe's layout would write; their values live in state/.
+struct BaseDirector {                                                     // plane squadrons have no more than this and their own two words
+    static constexpr int kShellSlots = 10;                                // how many the exe's layout has room for
 
     u32 table;
-    u8 unknown04[0x18];
+    Ref<void> stepList;                                                   // the director takes part in the fixed steps of its unit
+    u32 unknown08, unknown0C;
+    u8 unknown10, unknown11, unknown12[2];
+    u32 unknown14;
+    s32 stepGroup;
     Watcher watcher;                                                      // hears of the end of every target in the queue
-    s32 active;
+    s32 oldActive;
     Ref<Entity> unit;
     Ref<void> autoTarget;
-    u8 mayFire, mayMove, unknown3E[2];
-    float overrideLock;                                                   // below 0: a direct order may be given, above 0: no new target either ?
-    u8 queueRuns, unknown45[3];
-    s32 queueStage;
-    u8 overrideRuns, unknown4D[3];
-    s32 overrideStage;
-    OrderSlot slots[kSlots + 1];                                          // the last one stays empty
-    OrderSlot override;
-    Ref<UserPath> paths[kSlots];
-    u32 flags;                                                            // ?
-    u8 unknown1D0[0x50];
-    u8 artilleryEnabled, aaEnabled, torpedoEnabled, depthChargeEnabled;
-    TargetWatcher fireTarget;
-    u8 fireTargetIsPrimary, unknown23D, unknown23E[2];
-    u8 torpedoAvoidance, shipAvoidance, landAvoidance, cruiseIsHeading;
-    float cruiseSteerOrHeading, cruiseThrust;
-    Ref<Entity> ship;                                                     // = unit
+    u8 oldMayFire, oldMayMove, unknown3E[2];
+    float oldOverrideLock;
+    u8 oldQueueRuns, unknown45[3];
+    s32 oldQueueStage;
+    u8 oldDirectRuns, unknown4D[3];
+    s32 oldDirectStage;
+    OrderSlot oldSlots[kShellSlots + 1];
+    OrderSlot oldOverride;
+    Ref<UserPath> oldPaths[kShellSlots];
+    u32 oldFlags;
+    float oldLastShot[weapon_ranges::readingCount];
+    u8 oldArtillery, oldAntiAir, oldTorpedoes, oldDepthCharges;
 
-    int filled() const { int n = 0; while (n < kSlots && slots[n].order) ++n; return n; }
-    const OrderObject* current() const { return slots[0].order.get(); }
-    bool currentIs(Order order) const { return current() == orderOf(order); }
-    UserPath* lastPath() const { const int n = filled(); return n > 0 ? paths[n - 1].get() : nullptr; }
+    director::Orders& orders() const { return director::ordersOf(this); }
+    bool currentIs(Order order) const { return orders().current() == orderOf(order); }
 };
-FIELD_AT(Director, watcher, 0x1C); FIELD_AT(Director, active, 0x30); FIELD_AT(Director, overrideLock, 0x40); FIELD_AT(Director, slots, 0x54);
-FIELD_AT(Director, override, 0x188); FIELD_AT(Director, paths, 0x1A4); FIELD_AT(Director, flags, 0x1CC); FIELD_AT(Director, artilleryEnabled, 0x220);
-FIELD_AT(Director, fireTarget, 0x224); FIELD_AT(Director, fireTargetIsPrimary, 0x23C); FIELD_AT(Director, torpedoAvoidance, 0x240); FIELD_AT(Director, ship, 0x24C);
+struct GunDirector : BaseDirector {                                       // forts and airfields
+    TargetWatcher fireTarget;
+    u8 oldIsPrimary, oldShowsTarget, unknown23E[2];
+};
+struct Director : GunDirector {                                           // ships
+    u8 oldAvoidsTorpedoes, oldAvoidsShips, oldAvoidsLand, oldCruiseIsHeading;
+    float oldCruiseSteerOrHeading, oldCruiseThrust;
+    Ref<Entity> ship;                                                     // = unit
+};
+static_assert(director::Orders::kSlots == BaseDirector::kShellSlots);     // the marshaller of the judge names every slot
+static_assert(sizeof(BaseDirector) == 0x224 && sizeof(GunDirector) == 0x240 && sizeof(Director) == 0x250);
+FIELD_AT(Director, watcher, 0x1C); FIELD_AT(Director, oldActive, 0x30); FIELD_AT(Director, oldOverrideLock, 0x40); FIELD_AT(Director, oldSlots, 0x54);
+FIELD_AT(Director, oldOverride, 0x188); FIELD_AT(Director, oldPaths, 0x1A4); FIELD_AT(Director, oldFlags, 0x1CC); FIELD_AT(Director, oldArtillery, 0x220);
+FIELD_AT(Director, fireTarget, 0x224); FIELD_AT(Director, oldIsPrimary, 0x23C); FIELD_AT(Director, oldAvoidsTorpedoes, 0x240); FIELD_AT(Director, ship, 0x24C);
+FIELD_AT(Director, stepGroup, 0x18); FIELD_AT(Director, oldLastShot, 0x1D0); FIELD_AT(Director, oldAvoidsLand, 0x242);
+struct DirectorLink { u32 table; Ref<Director> director; };
+FIELD_AT(DirectorLink, director, 0x4);
+
+// plane squadrons: their director has the link to the squadron beside the base parts (what it knows more lives in state/squadron.h)
+struct Pilot;
+struct StepOwner { u8 unknown00[0x28]; Ref<Entity> entity; };
+struct Squadron { u8 unknown000[0x310]; StepOwner stepOwner; u8 unknown33C[0x20]; Ref<Pilot> leader; u8 unknown360[4]; s32 unknown364; };
+static_assert(offsetof(Squadron, leader) == 0x35C && offsetof(Squadron, unknown364) == 0x364);
+struct SquadronDirector : BaseDirector {
+    Ref<Squadron> squadron;
+    u8 oldSentHome, unknown229[3];
+};
+static_assert(sizeof(SquadronDirector) == 0x22C);
+FIELD_AT(SquadronDirector, oldSentHome, 0x228);
+
+// a ship that has no orders looks for something to shoot at by itself, every few moments (auto_target.cpp)
+struct Finder { u8 unknown00[0x18]; Ref<Entity> best; float score; };
+struct AutoTarget {
+    u32 table;
+    Ref<Director> unknown04;                                              // = director ?
+    Ref<Entity> unit;
+    Ref<Director> director;
+    Finder finder;
+    u8 givesOrder, unknown31[3];
+    float oldInterval, oldTimeLeft, oldScoreNow;
+};
+static_assert(sizeof(AutoTarget) == 0x40);
+FIELD_AT(AutoTarget, finder, 0x10); FIELD_AT(AutoTarget, givesOrder, 0x30); FIELD_AT(AutoTarget, oldInterval, 0x34);
 
 // functions that planes, ships and forts may do in their own way: the slots of the director's table
 inline bool turnsIntoNothing(Director* d, const OrderObject* order, OrderTarget* target) { return callVirtual<bool>(d, 5, {order, target}); }
@@ -163,7 +194,7 @@ inline bool retarget(Director* d, OrderTarget* target, bool queue) { return call
 inline bool mayBeRemoved(Director* d, const OrderObject* order, int slot) { return callVirtual<bool>(d, 29, {order, slot}); }
 
 // ---- the game around
-struct PartyUnit { u32 unknown00; Ref<PartyUnit> next; Ref<Entity> unit; };
+using PartyUnit = ListNode<Entity>;
 inline s32 gameField(u32 offset) { return global<s32>(owners::game<u32>() + offset); }
 inline bool isGuest() { return gameField(0x1FE4) == 2; }                  // in a game of several players the host decides, a guest only hears of it
 inline bool missionRuns() { return gameField(0x5D4) >= 12; }              // ?
@@ -186,7 +217,16 @@ inline void startMessage(Message& message, u32 opcode, u32 table) {
 }
 inline void route(const Director* d, const void* message) { call(exe::fn::message::sendToHost, d->unit, {message, 7, 0}); }
 
+// director_life.cpp
+BaseDirector* constructBase(BaseDirector* d, StepOwner* owner);
+void destructBase(BaseDirector* d);
+void copyOrders(BaseDirector* d, const BaseDirector* from);
 // director_queue.cpp
+const OrderObject* currentOrder(const Director* d);
+bool acceptsNewTarget(const Director* d);
+void sendOverride(const Director* d, const OrderObject* order, const OrderTarget* target);
+void clearOverride(Director* d);
+Entity* nearestPartyUnit(const Vec3* place);                              // on the map
 bool acceptsTarget(const OrderObject* order, const OrderTarget* target);
 void finishQueued(Director* d, int stage);                                // the order at the head of the queue has got this far
 void finishOverride(Director* d, int stage);
@@ -194,7 +234,8 @@ void sendRemove(const Director* d, int slot);                             // slo
 bool pushOrder(Director* d, const OrderObject* order, OrderTarget* target);
 void issue(Director* d, const OrderObject* order, OrderTarget* target);
 // director_settings.cpp
-void setFireTarget(Director* d, Entity* target, bool isPrimary);
+void latchCruise(Director* d, float steer, float heading, float thrust);
+void setFireTarget(Director* d, Entity* target, u32 isPrimary);      // the low byte counts
 void dropInvalidFireTarget(Director* d);
 bool isPresent(const Entity* e);
 }  // namespace weapons

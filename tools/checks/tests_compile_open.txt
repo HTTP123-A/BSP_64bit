@@ -1,0 +1,13 @@
+# tests_compile_open.txt - tests of src/x64/clean/tests/ai and tests/writer that do not compile yet (native64_unit.py compiles every other one, 21.12).
+# path<TAB>reason. A listed test that compiles is a fault: take it off. Found when the check was made; the lanes that own the code repair them.
+tests/writer/input_test.cpp	input::Binding lost countsFull; key arrays became u8, Keys a struct (input lane)
+tests/writer/ocean_test.cpp	HeightGenerator unknown20/38/50 renamed (ocean lane)
+tests/writer/planes_test.cpp	theGame() gone with S5 owners (fc3fca412); RackSlots no longer an array (planes lane)
+tests/writer/powerup_test.cpp	powerups() gone with S5 owners (fc3fca412)
+tests/writer/profile_test.cpp	theGame() gone with S5 owners (fc3fca412)
+tests/writer/scene_mesh_test.cpp	a counter became a function pointer (scene lane)
+tests/writer/scene_pool_test.cpp	scene kind_rows.inc needs kGun/kSquadron (scene lane)
+tests/writer/scene_test.cpp	scene simple_rows.inc needs owners:: places (S5 owners, fc3fca412)
+tests/writer/script_bindings_test.cpp	Linux only (sys/mman.h): built by the Linux harness, not here
+tests/writer/storage_test.cpp	mission::Storage lost append (mission lane)
+tests/writer/warning_test.cpp	warnings() gone with S5 owners (fc3fca412)

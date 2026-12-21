@@ -23,7 +23,6 @@ ai/captain_moves.cpp:181: via local brain: setGoal(&brain->navigation, &goal, fa
 ai/group.cpp:81: via local unit: for (Ref<Unit> unit : group->members) *counterOf(countOfClass, callVirtual<s32>(&unit->typeTable, 0)) += unitCount(unit.get());
 ai/planner_defend_debug_draw_stripped.cpp:31: via local member: member->world = parent ? *exe::Matrix_Multiply4x4(&member->field_74, &product, &parent->world) : member->field_74;
 ai/planner_defend_debug_draw_stripped.cpp:31: via local parent: member->world = parent ? *exe::Matrix_Multiply4x4(&member->field_74, &product, &parent->world) : member->field_74;
-ai/ship_ai_path_search_probe_edge.cpp:20: via local from: const auto* end = &from->field_18;
 ai/ship_steering.cpp:131: via local unit: out->x = part(&unit->axes[0][0], &unit->axes[1][0], unit->nose.x) + origin.x;
 ai/ship_steering.cpp:131: via local unit: out->x = part(&unit->axes[0][0], &unit->axes[1][0], unit->nose.x) + origin.x;
 ai/ship_steering.cpp:132: via local unit: out->y = part(&unit->axes[0][1], &unit->axes[1][1], unit->nose.y) + origin.y;

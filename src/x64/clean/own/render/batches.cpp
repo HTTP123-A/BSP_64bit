@@ -1,4 +1,5 @@
 // batches.cpp - every frame: entries of what is to be drawn, their order, and the states that are told to the graphics card when they change.
+#include <vector>
 #include "../shared/owners.h"
 #include "entries.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -29,7 +30,7 @@ void constructEntry(Entry* self, float unknown0, Section* section, u32 unknown8,
     constexpr int kCentre = 18;
     self->unknown0 = unknown0; self->unknown18 = unknown18; self->unknown1C = unknown1C; self->unknown8 = unknown8;
     self->section.address = addressOf(section); self->model.address = addressOf(model); self->camera.address = addressOf(camera);
-    if (distance <= 0) {                                                  // nobody knows it: the depth of the centre as the camera sees it
+    if (!(distance > 0)) {                                                // nobody knows it: the depth of the centre as the camera sees it
         const auto* view = call<const Matrix*>(::game::exe::fn::cameraInput::viewOfCamera, camera);
         const auto* centre = callVirtual<const Vec3*>(model, kCentre);
         distance = section->bounds[4] + (centre->x * view->right.v.z + centre->y * view->up.v.z + centre->z * view->front.v.z + view->place.v.z);

@@ -48,7 +48,6 @@ inline const Vec3& positionOf(const Unit* unit) {
 inline const Vec3& noseOf(const Unit* unit) { positionOf(unit); return unit->nose; }
 struct Director;                                                             // gives the orders and the targets to the weapons and the pilot of a unit
 inline Director* directorOf(const Unit* unit) { return callVirtual<Director*>(unit, 69); }
-inline const Target* orderedTarget(Director* director) { return callVia<const Target*>(k3_0071EB60, ::game::exe::fn::planes::orderedTarget, director); }
 inline u32 orderNow(Director* director) { return callVia<u32>(k3_0071BE40, ::game::exe::fn::director::currentOrder, director); }
 inline s32 reconLevel(const Unit* unit) { return callVia<s32>(k3_00779D00, ::game::exe::fn::unit::reconRecordValue, unit); }                                          // ? what the enemy knows about it
 inline bool isInSet(s32 side, const Unit* unit) { return call<bool>(::game::exe::fn::hud::isTarget, owners::game<Ref<Game>>().get()->sightings[side], {unit}); }   // ?

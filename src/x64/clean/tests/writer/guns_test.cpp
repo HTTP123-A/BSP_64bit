@@ -64,7 +64,7 @@ void noteReload(Cpu& c) {
 void noteLoaded(Cpu& c) {
     u32 loaded = 0;
     for (const GunNode* n = world->unit.guns[kTorpedoTube].first.get(); n; n = n->next.get())
-        for (int i = 0; i < n->gun->barrelCount; ++i) loaded += n->gun->reloadLeft.get()[i] < kNever;
+        for (int i = 0; i < n->item->barrelCount; ++i) loaded += n->item->reloadLeft.get()[i] < kNever;
     leaveStub(c, 0, loaded);
 }
 void noteDamage(Cpu& c) {                                                 // the question must come over whole
@@ -234,7 +234,7 @@ std::string sayLists() {
     for (int i = 0; i < 13; ++i) {
         const GunList& list = u.guns[i];                                  // 12 = all guns
         text += say("%d:", list.count);
-        for (const GunNode* n = list.first.get(); n; n = n->next.get()) text += nameOf(n->gun.address) + (n->previous ? "" : "^") + " ";
+        for (const GunNode* n = list.first.get(); n; n = n->next.get()) text += nameOf(n->item.address) + (n->previous ? "" : "^") + " ";
         if (i < 12) text += say("(%.1f %.1f) ", u.rangeOf[i], u.damageOf[i]);
     }
     for (const Gun& g : world->guns) text += say("group %d/%d ", g.groupPlace, g.groupSize);
@@ -306,7 +306,7 @@ void run() {
     const auto reloads = [](const World& w) { std::string text; for (const auto& gun : w.reload) for (float t : gun) text += t > 1e30f ? "- " : say("%g ", t); return text; };
     test1("emptyOneTube", 0x81DCB0, [reloads](Run& run, Random&, World& w, Gun&) -> std::string {
         u32 loaded = 0;
-        for (const GunNode* n = w.unit.guns[kTorpedoTube].first.get(); n; n = n->next.get()) for (int i = 0; i < n->gun->barrelCount; ++i) loaded += n->gun->reloadLeft.get()[i] < kNever;
+        for (const GunNode* n = w.unit.guns[kTorpedoTube].first.get(); n; n = n->next.get()) for (int i = 0; i < n->item->barrelCount; ++i) loaded += n->item->reloadLeft.get()[i] < kNever;
         if (!loaded) return "the game takes one of none";
         run(0x81DCB0, &w.unit); return reloads(w); });
     test1("setTorpedoStock", 0x81F8B0, [reloads](Run& run, Random& r, World& w, Gun&) { run(0x81F8B0, &w.unit, {r.below(30) - 2}); return say("spare %d ", w.unit.spareTorpedoes) + reloads(w); });

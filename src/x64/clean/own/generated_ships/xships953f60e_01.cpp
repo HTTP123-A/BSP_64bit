@@ -1,6 +1,7 @@
 // xships953f60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships953f60e_calls.h"
+#include "own/ships/unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships953f60e {
@@ -55,6 +56,7 @@ void Unit_AssignRoleOwnerCollectionB(Unit* self, Object_9* object) {
 // 95CC90
 UnitGameObject* UnitGameObject_Construct(UnitGameObject* self, s32 arg, s32 cls) {
     exe::UnitTickableEntity_Construct(self, arg);
+    ::units::startState(self);
     self->field_38C = kTable_UnitGameObject;
     self->field_390 = 1;
     self->field_0 = kTable_UnitGameObject_;
@@ -78,27 +80,19 @@ UnitGameObject* UnitGameObject_Construct(UnitGameObject* self, s32 arg, s32 cls)
     self->field_6D0 = 0;
     self->field_714 = 0;
     self->field_718 = 0;
-    self->field_63C = 1.0f;
-    self->field_6F0 = 6e+01f;
     self->field_528 = -9;
     self->field_324 = 0;
     self->field_6F4 = 0;
     self->field_520 = 0;
-    self->field_630 = -1;
     self->field_6B4 = 0;
     self->field_6B8 = -1;
     self->field_530 = -1;
     self->field_534 = -1;
     self->field_6C9 = 0;
     self->field_C4 = 5;
-    self->field_634 = 0;
     self->field_6D4 = 0.0f;
-    self->field_6D8 = 0.0f;
-    self->field_524 = 0.0f;
     self->field_6C8 = 1;
-    self->field_704 = -1e+10f;
-    self->field_700 = -1e+10f;
-    self->field_4D8 = 0;
+    self->field_4D8 = 0;   // the words of the jump smoothing of another machine stay as the exe leaves them (no multiplayer since N1; their readers are gone)
     self->field_6E8 = 0;
     self->field_4C0 = g_F87574;
     self->field_4C4 = g_F87578;
@@ -112,20 +106,11 @@ UnitGameObject* UnitGameObject_Construct(UnitGameObject* self, s32 arg, s32 cls)
     self->field_4B4 = self->field_4CC;
     self->field_4B8 = self->field_4D0;
     self->field_4BC = self->field_4D4;
-    self->field_644 = 0;
     self->field_70C = 0;
     self->field_71C = 0;
     self->field_720 = 0;
     self->field_724 = 0;
-    self->field_638 = 0;
     self->field_4DC = 0.0f;
-    self->field_6EC = 1;
-    self->field_708 = -1.0f;
-    self->field_704 = -1.0f;
-    self->field_700 = -1.0f;
-    self->field_6F8 = 0.0f;
-    self->field_6FC = 0.0f;
-    self->field_728 = 0.0f;
     self->field_52C = 0.0f;
     return self;
 }

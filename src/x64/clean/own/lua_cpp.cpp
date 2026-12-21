@@ -2,11 +2,11 @@
 #undef BSP_X86
 #include "gui_rows.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "../gen_src/modules/lua_cpp/lua_fields.h"
-#include "../gen_src/modules/lua_cpp/lua_object.h"
-#include "../gen_src/modules/lua_cpp/mission.h"
-#include "../gen_src/modules/lua_cpp/script_bindings.h"
-#include "../gen_src/modules/lua_cpp/script_events.h"
+#include "gen_src/modules/lua_cpp/lua_fields.h"
+#include "gen_src/modules/lua_cpp/lua_object.h"
+#include "gen_src/modules/lua_cpp/mission.h"
+#include "gen_src/modules/lua_cpp/script_bindings.h"
+#include "gen_src/modules/lua_cpp/script_events.h"
 namespace {
 const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0xBD51E0, CC_FASTCALL, lua_cpp::lua_fields::readVector2, "LuaObject_ReadVector2XY", 0, 0x00),

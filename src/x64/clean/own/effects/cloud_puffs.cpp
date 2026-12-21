@@ -9,7 +9,7 @@
 
 namespace effects {
 namespace {
-Vec3 unitOrNothing(Vec3 v) { const float size = length(v); return size > 0.0f ? v * (1.0f / size) : Vec3{0, 0, 0}; }
+Vec3 unitOrNothing(Vec3 v) { const float size = lengthAsExe(v); return v * (size > 0.0f ? 1.0f / size : 0.0f); }
 // the exe's smaller / larger of two (481C90, 481D40, BC4053): not std::min / std::max, a not-a-number "have" gives the other
 float lowerOf(float have, float other) { return other > have ? have : other; }
 float higherOf(float have, float other) { return have > other ? have : other; }
@@ -37,20 +37,23 @@ void CloudPuffs::addPuff(Vec3 place, float angle, float size) {
     if (!made) return;
     if (static_cast<s32>(puffs.size()) == room) room = std::max(static_cast<s32>(2u * static_cast<u32>(room)), 1);   // the game's growth: twice its room, at least 1
     puffs.push_back(made);
+    if (publishPuff) publishPuff(*this, made);
     shell->radius = higherOf(shell->radius, length(place) + size);
     shell->lowest = {lowerOf(shell->lowest.x, place.x - size), lowerOf(shell->lowest.y, place.y - size), lowerOf(shell->lowest.z, place.z - size)};
     shell->highest = {higherOf(shell->highest.x, place.x + size), higherOf(shell->highest.y, place.y + size), higherOf(shell->highest.z, place.z + size)};
 }
 
-void CloudPuffs::scatterPuffs(Vec3 middle, float nearest, float farthest, float count, float size) {
+void CloudPuffs::scatterPuffs(const Vec3* middle, float nearest, float farthest, float count, float size) {
     constexpr float kAny = 100.0f;
     for (s32 i = 0; static_cast<double>(i) < static_cast<double>(count); ++i) {                          // BC42BA: count as a double against i
         Vec3 way;
         way.x = bridge::random(-kAny, kAny);
         way.y = bridge::random(-kAny, kAny);
         way.z = bridge::random(-kAny, kAny);
+        way = unitOrNothing(way);
         const float distance = bridge::random(nearest, farthest);
-        addPuff(middle + unitOrNothing(way) * distance, bridge::random(0.0f, kFullTurn), size);
+        const Vec3 place = *middle + way * distance;
+        addPuff(place, bridge::random(0.0f, kFullTurn), size);
     }
 }
 

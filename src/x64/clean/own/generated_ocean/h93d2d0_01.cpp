@@ -1,4 +1,5 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
+#include "own/scene/map_edge.h"
 #include "h93d2d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -173,13 +174,13 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                                 advance(&string4, 108)->destroy();
                                 if (!(g_F89B20 & 4)) global<u32>(game::exe::var::data::data_F89B20) |= 4;
                                 object_52 = g_E188A8.get();
-                                x2 = object_52->field_7128 - object_52->field_711C;
+                                x2 = ::map::edgeOf(object_52).east - ::map::edgeOf(object_52).west;
                                 at<s32>(&string4, 32) = 0;
                                 at<s32>(&string4, 36) = 0;
                                 g_F89AF4 = x2 + 6e+03f;
-                                g_F89AF8 = 6e+03f + object_52->field_7124 - object_52->field_7130;
-                                g_F89AFC = (object_52->field_711C + object_52->field_7128) * 0.5f;
-                                g_F89B00 = 0.5f * (object_52->field_7130 + object_52->field_7124);
+                                g_F89AF8 = 6e+03f + ::map::edgeOf(object_52).north - ::map::edgeOf(object_52).south;
+                                g_F89AFC = (::map::edgeOf(object_52).west + ::map::edgeOf(object_52).east) * 0.5f;
+                                g_F89B00 = 0.5f * (::map::edgeOf(object_52).south + ::map::edgeOf(object_52).north);
                                 exe::NativeString_Resize(advance(&string4, 32), 10, 1);
                                 value2 = at<s32>(&string4, 36);
                                 if (value2 != 0) std::memcpy(pointer<void>(value2), pointer<void>(kText_cOceanSize), u32(at<s32>(&string4, 32) + 1));
@@ -196,13 +197,13 @@ void MapScene_SetupOceanMaterials(MapScene* self, GeneratedModel* generatedModel
                                 advance(&string4, 100)->destroy();
                                 if (!(g_F89B20 & 1)) global<u32>(game::exe::var::data::data_F89B20) |= 1;
                                 object_5 = g_E188A8.get();
-                                x = object_5->field_7128 - object_5->field_711C;
+                                x = ::map::edgeOf(object_5).east - ::map::edgeOf(object_5).west;
                                 at<s32>(&string4, 60) = 0;
                                 at<s32>(&string4, 64) = 0;
                                 g_F89B10 = x + 6e+03f;
-                                g_F89B14 = 6e+03f + object_5->field_7124 - object_5->field_7130;
-                                g_F89B18 = (object_5->field_7128 + object_5->field_711C) * 0.5f;
-                                g_F89B1C = 0.5f * (object_5->field_7130 + object_5->field_7124);
+                                g_F89B14 = 6e+03f + ::map::edgeOf(object_5).north - ::map::edgeOf(object_5).south;
+                                g_F89B18 = (::map::edgeOf(object_5).east + ::map::edgeOf(object_5).west) * 0.5f;
+                                g_F89B1C = 0.5f * (::map::edgeOf(object_5).south + ::map::edgeOf(object_5).north);
                                 exe::NativeString_Resize(advance(&string4, 60), 10, 1);
                                 value4 = at<s32>(&string4, 64);
                                 if (value4 != 0) std::memcpy(pointer<void>(value4), pointer<void>(kText_cOceanSize), u32(at<s32>(&string4, 60) + 1));

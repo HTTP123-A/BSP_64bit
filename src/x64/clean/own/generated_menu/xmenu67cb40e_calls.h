@@ -47,7 +47,6 @@ inline Ref<InputBackend>& g_F8BBF4 = global<Ref<InputBackend>>(game::exe::var::i
 inline Ref<RenderResources>& g_F8D39C = global<Ref<RenderResources>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
 inline bool XenonSystemManager_IsProfileChangePending(Word self) { return callVia<bool>(k3_00A3E3B0, game::exe::fn::other::BSP_XenonSystemManager_IsProfileChangePending, self); }
-inline s32 XenonSystemManager_FindSlotForInvitee(Word self) { return callVia<s32>(k3_00A3E470, game::exe::fn::other::BSP_XenonSystemManager_FindSlotForInvitee, self); }
 inline s32 TRIV_body(Word self) { return callVia<s32>(k3_00A3E500, game::exe::fn::other::TRIV_body_00a3e500, self); }
 inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
 inline bool function_A3E540(Word self) { return callVia<bool>(k3_00A3E540, game::exe::fn::save::fn_A3E540, self); }
@@ -133,7 +132,6 @@ inline s32 MainMenu_StartTitleMusic(Word ebx_) { return callWith<s32>(game::exe:
 inline bool PressStartScreen_DeviceButtonHeld(Word self) { return callVia<bool>(k3_0067C880, game::exe::fn::other::BSP_PressStartScreen_DeviceButtonHeld, self); }
 inline s32 Game_RebindPrimaryInput() { return callVia<s32>(k3_0067C970, game::exe::fn::camera::BSP_Game_RebindPrimaryInput, 0); }
 inline s32 PressStartScreen_ApplySignIn(Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_PressStartScreen_ApplySignIn, {{&Cpu::ebx, ebx_}}, {}); }
-inline bool PressStartScreen_RunInviteFastPath(Word self) { return callVia<bool>(k3_0067CF50, game::exe::fn::other::BSP_PressStartScreen_RunInviteFastPath, self); }
 inline s32 GuiText_SetSourceRange(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0067D870, game::exe::fn::hud::BSP_GuiText_SetSourceRange, self, edx_, {a1, a2, a3, a4}); }
 inline s32 DigitSpinner_StepDigit(Word self, Word a1) { return callVia<s32>(k3_0067DF40, game::exe::fn::other::BSP_DigitSpinner_StepDigit, self, {a1}); }
 inline s32 UnitLibraryScreen_ResetSelection(Word self) { return callVia<s32>(k3_0067E580, game::exe::fn::other::BSP_UnitLibraryScreen_ResetSelection, self); }

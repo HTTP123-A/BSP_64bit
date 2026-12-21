@@ -12,6 +12,7 @@
 // Heel laws and wave roll: heel.cpp. Turn loss ([turnloss] enabled=1, off unless set): a ship that turns hard aims at a lower speed (turn_loss.h).
 // Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
 #include "hydro.h"
+#include "leak_curve.h"
 #include "../shared/geometry.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "site_types.h"
@@ -45,9 +46,9 @@ template <class T> T* rowsOf(const Ref<T>& first, const Ref<T>& end, s32& count)
 
 // ---- the water in the hull (0x74F930 and 0x74F2E0). Returns the torque of its weight
 Vec3 flood(Ship* ship, float seconds) {
-    Leaks& leaks = ship->leaks;
-    float* const rate = leaks.leak.get();
-    float* const water = leaks.water.get();
+    auto& leaks = curveOf(&ship->leaks);
+    float* const rate = leaks.leak;
+    float* const water = leaks.water;
     float rateSum = 0.0f, total = 0.0f;
     for (s32 i = 0; i < leaks.count; ++i) {
         if (0.001f > rate[i]) rate[i] = 0.0f;                                // a leak this small has closed
@@ -68,7 +69,7 @@ Vec3 flood(Ship* ship, float seconds) {
     Vec3 torque{};
     if (leaks.count == 0) return torque;
     const Matrix& m = ship->matrix();
-    const Vec3* const places = leaks.places.get();
+    const Vec3* const places = leaks.places;
     for (s32 i = 0; i < leaks.count; ++i) {                                  // the weight of the water where it came in, turned with the ship
         const Vec3& p = places[i];
         const float x = m.up[0] * p.y + m.right[0] * p.x + m.forward[0] * p.z, z = m.right[2] * p.x + m.up[2] * p.y + m.forward[2] * p.z;
@@ -120,7 +121,7 @@ float afterTurnLoss(HullBody* controller, Ship* ship, float wanted, float second
     const TurnLossSetup& setup = turnLossSetup();
     if (controller->isHeld || ship->isDead) return wanted;
     bool isNew;
-    TurnLossState& state = turnLossStates.of(controller, ship, isNew);
+    TurnLossState& state = turnLossStates.of(controller, ship, simulationStep(), isNew);
     const BuildingClass& kind = *ship->shipClass.get();
     if (isNew) state = {1.0f, 0.0f, turn_loss::ShipOf(kind.length, kind.width, kind.topSpeed, static_cast<u32>(kindOf(ship)), setup.tune)};
     const Body* const body = bodyOf(controller);
@@ -167,7 +168,7 @@ void dive(HullBody* controller, Submarine* sub, const Vec3& speedBefore, const V
     Body* const body = bodyOf(controller);
     const BuildingClass& kind = *sub->shipClass.get();
     const Turn& axes = body->pose.turn;
-    HelmOrder& order = sub->helm.orders[sub->helm.newest];
+    HelmOrder& order = controlsOf(sub).pending();
     order.throttleMax = 2.0f;                                                // no limits on the engine, unless the floor is near
     order.throttleMin = -1.0f;
     s32 level = sub->depthLevel;
@@ -228,7 +229,7 @@ void waterForces(HullBody* controller, float seconds) {
         setSpeed(body, {});
         setSpin(body, {});
         body->flags |= kBodyHeld;
-        controller->pendingForce = controller->pendingTorque = game::global<Vec3>(::game::exe::var::nowhere);   // as 933B40: the "nowhere" vector, not a literal 0
+        controller->pendingForce = controller->pendingTorque = nowhere();   // as 933B40: the "nowhere" vector, not a literal 0
         return;
     }
     const BuildingClass& kind = *ship->shipClass.get();
@@ -238,7 +239,7 @@ void waterForces(HullBody* controller, float seconds) {
     const HullKind hull = isSub ? kSubmarineHull : kind.mass < kBoatMass ? kBoatHull : kShipHull;
     const WaterDrag& drag = settings().waterDrag[hull];
     const float power = hull == kBoatHull ? 2.0f : drag.depthPower;
-    const float waterInside = ship->leaks.waterSum, mixing = isSub ? 0.0f : 0.5f;
+    const float waterInside = curveOf(&ship->leaks).waterSum;
     float weight = kind.mass + waterInside;
     if (1.0f > weight) weight = 1.0f;
     const Pose& pose = body->pose;
@@ -258,6 +259,7 @@ void waterForces(HullBody* controller, float seconds) {
         float dry = above > height ? height : above;
         if (0.0f > dry) dry = 0.0f;
         const float depth = height - dry, full = e.waterline - e.keel;
+        const float mixing = ship->is(Kind::Submarine) ? 0.0f : 0.5f;         // asked for every element, as 932E2F
         const float lift = e.strength * (depth * (depth / full * mixing + (1.0f - mixing)));
         const Vec3 moving = cross(spin, arm) + speed;                        // the speed of this point of the hull
         const float speed2 = dot(moving, moving), pointSpeed = std::sqrt(speed2);
@@ -295,12 +297,12 @@ void waterForces(HullBody* controller, float seconds) {
     const HullInWater inWater{&pose, speed, spin, kind.mass, kind.length, kind.width, seconds, isSub, elements, heights.data(), count, sumAbove * perElement, sumHeight * perElement};
     const HeelLaw& law = heelLaw();
     if (!law.isOn) torque += oldHeel(inWater);
-    torque += waveRoll(inWater, addressOf(controller) >> 6 & 255, law.isOn && law.subFade);
+    if (!(law.isOn && law.sea)) torque += waveRoll(inWater, addressOf(controller) >> 6 & 255, law.isOn && law.subFade);   // sea=1: heel2 does the waves
     torque += controller->floodTorque;
     if (law.isOn) torque += heel2(controller, ship, inWater);
     addForce(body, force);
     addTorque(body, torque);
-    controller->pendingForce = controller->pendingTorque = game::global<Vec3>(::game::exe::var::nowhere);   // as 933B40: the "nowhere" vector, not a literal 0
+    controller->pendingForce = controller->pendingTorque = nowhere();   // as 933B40: the "nowhere" vector, not a literal 0
 }
 
 // ---- 0x937440
@@ -311,7 +313,7 @@ void torpedoBoatForces(HullBody* controller, float seconds) {
         const float speedShare = dot(body->motion->speed, body->pose.turn.front) / referenceSpeed(ship);
         const float mass = ship->shipClass->mass;
         const Matrix& m = ship->matrix();
-        const float lean = (1.0f - std::fabs(m.right[1])) * std::fabs(speedShare) * ship->helm.rudder * settings().boatTurnHeel;
+        const float lean = (1.0f - std::fabs(m.right[1])) * std::fabs(speedShare) * controlsOf(ship).rudder * settings().boatTurnHeel;
         addTorque(body, axis(m.forward) * (lean * (mass * mass) / 10000.0f));
     }
     waterForces(controller, seconds);
@@ -331,7 +333,7 @@ void landingShipForces(HullBody* controller, float seconds) {
     Body* const body = bodyOf(controller);
     setSpeed(body, {});
     setSpin(body, {});
-    ship->helm.orders[ship->helm.newest].throttle = 0.0f;
+    controlsOf(ship).pending().throttle = 0.0f;
 }
 
 // ---- 0x92D300

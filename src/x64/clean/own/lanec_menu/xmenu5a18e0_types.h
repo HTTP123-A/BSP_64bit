@@ -108,17 +108,15 @@ struct HudMovieScreen {
     u32 camera;
 };
 static_assert(sizeof(HudMovieScreen) == 0x34);
-struct VehicleCameraLimits {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(VehicleCameraLimits) == 0x4);
+struct VehicleCameraLimits { float left, right, low, high; };
+static_assert(sizeof(VehicleCameraLimits) == 16);
 struct VehicleCameraArray {
     s32 field_0;
     s32 field_4;
     u8 unknown_8[0x40];
     VehicleCameraLimits field_48;
 };
-static_assert(sizeof(VehicleCameraArray) == 0x4C);
+static_assert(sizeof(VehicleCameraArray) == 88);
 struct HudEngineMovieScreen {
     u8 unknown_0[0x18];
     u32 field_18;

@@ -1,0 +1,16 @@
+type	Estimate
+shell	HelmEstimate	0x50
+native	Estimate
+field	0x0	4	heading	heading	copy
+field	0x4	4	place.x	x	copy
+field	0x8	4	place.y	y	copy
+field	0xC	4	place.z	z	copy
+field	0x10	1	oldFirst	first	copy
+field	0x11	3	-	-	ignore(padding)
+field	0x14	4	oldSpeed	speed	copy
+field	0x18	18	throttle	throttle	copy
+field	0x30	18	rudder	rudder	copy
+field	0x48	4	oldTime	time	copy
+field	0x4C	4	ship	ship	ptr->ptr
+row	810A90	estimateLevers	use
+row	810CF0	estimateLeversOf	use	through(ship)

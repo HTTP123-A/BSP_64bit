@@ -1,145 +1,40 @@
 // xcamera_and_input42c940l_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
+#include "xcamera_and_input42aa00e_types.h"
+#include "gen_src/modules/camera64/cam_math.h"
 #include "xcamera_and_input42c940l_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xcamera_and_input42c940l {
 namespace {
-// 42C940
-// to be polished: plain form, because: plain form asked for
-void enter_42C940(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
-    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
-    const Fpu fpu{c};
-    bool carry = false, zero = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word144 = memory<u32>(entry - 0x144), &word148 = memory<u32>(entry - 0x148), &word14C = memory<u32>(entry - 0x14C);
-    u32 &word150 = memory<u32>(entry - 0x150), &word154 = memory<u32>(entry - 0x154), &word158 = memory<u32>(entry - 0x158), &word15C = memory<u32>(entry - 0x15C);
-    u32 &word160 = memory<u32>(entry - 0x160), &word164 = memory<u32>(entry - 0x164), &word168 = memory<u32>(entry - 0x168), &word16C = memory<u32>(entry - 0x16C);
-    u32 &word170 = memory<u32>(entry - 0x170), &word174 = memory<u32>(entry - 0x174);
-    word164 = ebx;
-    word168 = esi;
-    esi = ecx;
-    fpu.push(memory<float>(esi + 0x3EC));
-    word16C = edi;
-    part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x3F0));
-    fpu.push(part<float>(word160, 0));
-    { const double copy = fpu[0]; fpu.push(copy); }
-    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
-    std::swap(fpu[0], fpu[1]);
-    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A348));
-    part<float>(word160, 0) = float(fpu.pop());
-    fpu[0] = fpu.add(fpu[0], part<float>(word160, 0));
-    part<float>(word15C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x388));
-    part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(part<float>(word160, 0));
-    fpu.push(part<float>(word15C, 0));
-    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
-     fpu.drop();
-    if (carry || zero) goto at42C997;
-    { const u32 bits = word15C; x0 = {}; x0.u[0] = bits; }
-    goto at42C9A8;
-at42C997:
-    { const u32 bits = word160; x0 = {}; x0.u[0] = bits; }
-    x1 = {};
-    if (!(x0.f[0] > x1.f[0])) goto at42C9A8;
-    x0 = x1;
-at42C9A8:
-    fpu.push(memory<float>(esi + 0x384));
-    edx = entry - 0x160;
-    fpu[0] = fpu.add(fpu[0], part<float>(arg1, 0));
-    ecx = entry - 0x40;
-    memory<u32>(esi + 0x388) = x0.u[0];
-    part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(part<float>(word160, 0));
-    fpu[0] = -fpu[0];
-    part<float>(word160, 0) = float(fpu.pop());
-    enter(c, entry - 0x16C, game::exe::fn::matrix::buildRotationY, game::exe::fn::weaponGroups::turnCamera + 0x9B);  // Matrix_BuildRotationY
-    word170 = eax;
-    ecx = entry - 0x100;
-    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xA5);  // Matrix_Copy4x4X87
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3CC4); x0 = {}; x0.u[0] = bits; }
-    edx = entry - 0x15C;
-    ecx = entry - 0xC0;
-    word15C = x0.u[0];
-    enter(c, entry - 0x16C, game::exe::fn::ship::moveRamps, game::exe::fn::weaponGroups::turnCamera + 0xC3);  // Matrix_BuildRotationX
-    word170 = eax;
-    ecx = entry - 0x140;
-    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xCD);  // Matrix_Copy4x4X87
-    eax = entry - 0x100;
-    word170 = eax;
-    ecx = entry - 0x80;
-    word174 = ecx;
-    ecx = entry - 0x140;
-    enter(c, entry - 0x174, game::exe::fn::ship::multiplied, game::exe::fn::weaponGroups::turnCamera + 0xE3);  // Matrix_Multiply4x4
-    ebx = esi + 0x2B8;
-    word170 = eax;
-    ecx = ebx;
-    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0xF1);  // Matrix_Copy4x4X87
-    fpu.push(memory<float>(esi + 0x38C));
-    fpu[0] = fpu.add(fpu[0], fpu[0]);
-    edi = memory<u32>(esi + 0x3AC);
-    { const u8 left = memory<u8>(edi + 0xC8), right = 0, result = u8(left - right); zero = result == 0; }
-    part<float>(word160, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x2D8));
-    fpu.push(part<float>(word160, 0));
-    { const double copy = fpu[0]; fpu.push(copy); }
-    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
-    std::swap(fpu[0], fpu[1]);
-    part<float>(word158, 0) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x2DC));
-    fpu[0] = fpu.mul(fpu[0], fpu[1]);
-    part<float>(word154, 0) = float(fpu.pop());
-    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x2E0));
-    part<float>(word150, 0) = float(fpu.pop());
-    if (!zero) goto at42CA7D;
-    ecx = edi;
-    enter(c, entry - 0x16C, game::exe::fn::entity::refreshWorld, game::exe::fn::weaponGroups::turnCamera + 0x13D);  // EntityPose_RefreshWorld
-at42CA7D:
-    fpu.push(memory<float>(edi + 0xFC));
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
-    fpu[0] = fpu.sub(fpu[0], part<float>(word158, 0));
-    edx = entry - 0x160;
-    ecx = entry - 0x80;
-    part<float>(word14C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(edi + 0x100));
-    fpu[0] = fpu.sub(fpu[0], part<float>(word154, 0));
-    part<float>(word148, 0) = float(fpu.pop());
-    fpu.push(memory<float>(edi + 0x104));
-    fpu[0] = fpu.sub(fpu[0], part<float>(word150, 0));
-    part<float>(word144, 0) = float(fpu.pop());
-    fpu.push(part<float>(word14C, 0));
-    memory<float>(esi + 0x2E8) = float(fpu.pop());
-    fpu.push(part<float>(word148, 0));
-    memory<float>(esi + 0x2EC) = float(fpu.pop());
-    fpu.push(part<float>(word144, 0));
-    memory<float>(esi + 0x2F0) = float(fpu.pop());
-    x0.f[0] -= memory<float>(esi + 0x388);
-    word160 = x0.u[0];
-    enter(c, entry - 0x16C, game::exe::fn::ship::moveRamps, game::exe::fn::weaponGroups::turnCamera + 0x1AB);  // Matrix_BuildRotationX
-    word170 = eax;
-    ecx = entry - 0x140;
-    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0x1B5);  // Matrix_Copy4x4X87
-    word170 = ebx;
-    edx = entry - 0xC0;
-    word174 = edx;
-    ecx = entry - 0x140;
-    enter(c, entry - 0x174, game::exe::fn::ship::multiplied, game::exe::fn::weaponGroups::turnCamera + 0x1C7);  // Matrix_Multiply4x4
-    word170 = eax;
-    ecx = ebx;
-    enter(c, entry - 0x170, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::weaponGroups::turnCamera + 0x1CF);  // Matrix_Copy4x4X87
-    ecx = esi;
-    enter(c, entry - 0x16C, game::exe::fn::camera::BSP_CameraMover_ApplyZoom, game::exe::fn::weaponGroups::turnCamera + 0x1D6);  // CameraMover_ApplyZoom
-    edi = word16C;
-    memory<u8>(esi + 0x400) = u8(1);
-    esi = word168;
-    ebx = word164;
-    c.esp = entry + 8; return;
+using OrbitCamera = game::xcamera_and_input42aa00e::CameraMover;
+
+u32 orbitTarget(OrbitCamera* self, float turn) {
+    auto& pose = ::camera_input::mode(self);
+    const float low = self->field_3EC, high = self->field_3F0;
+    const float floor = float(double(low) + float((double(high) - low) * 0.25));
+    auto& pitch = self->field_388;
+    if (floor > pitch) pitch = floor;
+    else if (pitch > 0.0f) pitch = 0.0f;
+
+    auto aim = cam64::Mul(cam64::RotX(-0.075f), cam64::RotY(-(self->yaw + turn)));
+    pose.aim = std::bit_cast<::camera_input::MoverPose::Matrix>(aim);
+    ::camera_input::publish(self);
+    const auto back = aim.RowV(2) * (self->field_38C + self->field_38C);
+    auto* target = self->entityPose_3AC.get();
+    if (!target->worldValid) callVia<u32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, target);
+    const cam64::Vec3 center{target->field_FC, target->field_100, target->field_104};
+    aim.SetPos(center - back);
+    aim = cam64::Mul(cam64::RotX(-0.0f - pitch), aim);
+    pose.aim = std::bit_cast<::camera_input::MoverPose::Matrix>(aim);
+    ::camera_input::publish(self);
+    const auto result = callVia<u32>(k3_0042C610, game::exe::fn::camera::BSP_CameraMover_ApplyZoom, self);
+    self->field_400 = 1;
+    return result;
 }
+constexpr auto orbitEntry = GAME_MEMBER(orbitTarget);
 
 // 42D2E0
 // to be polished: plain form, because: plain form asked for
@@ -250,11 +145,11 @@ at42D412:
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::weaponGroups::turnCamera), "auto_camera_and_input", "CameraMover_OrbitTargetFromYaw", enter_42C940},
+    {s32(game::exe::fn::weaponGroups::turnCamera), "auto_camera_and_input", "CameraMover_OrbitTargetFromYaw", orbitEntry},
     {s32(game::exe::fn::matrix::extractNormalizedBasisAngles), "auto_camera_and_input", "Matrix_ExtractNormalizedBasisAngles", enter_42D2E0},
 };
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0042C940 = &::game::xcamera_and_input42c940l::enter_42C940; extern "C" void k3_0042C940(x32::Cpu& c) { k3a_0042C940(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0042C940 = ::game::xcamera_and_input42c940l::orbitEntry; extern "C" void k3_0042C940(x32::Cpu& c) { k3a_0042C940(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_0042D2E0 = &::game::xcamera_and_input42c940l::enter_42D2E0; extern "C" void k3_0042D2E0(x32::Cpu& c) { k3a_0042D2E0(c); }   // K3 direct target (batch 6: adapter of this module)

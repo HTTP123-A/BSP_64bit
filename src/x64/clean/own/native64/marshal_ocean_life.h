@@ -36,8 +36,11 @@ struct OceanLifeMarshal {
         {0xBA5030, "uploadHeights", kTwinImport | kTwinExport, 0, 0, nullptr},
         {0xBA5610, "createMaterials", kTwinImport | kTwinExport, 0, 0, nullptr},
         {0xB9F0A0, "drawReflections", kTwinImport | kTwinExport, 0, 0, nullptr},
+        {0xBA6F80, "endWaveField", kTwinImport, 0, 0, nullptr},
+        {0xBA6F90, "deleteWaveField", kTwinImport, 0, 0, nullptr},
     };
     template <class L, class N> static bool importFrom(const L& from, N& to, Check& check) {
+        [[maybe_unused]] const ::game::watch::Pause importing{};     // the import reads the old place on purpose: at birth, or after the exe in a meeting (word watch)
         static_assert(sizeof(L) == 0x6BC, "OceanLife: the shell is not 0x6BC bytes");
         static_assert(offsetof(L, gridPoints) == 0x124 && sizeof(from.gridPoints) == 4, "OceanLife: gridPoints is not at +124 (4 bytes)");
         if (!check.pointer(from.gridPoints.address, 4, "gridPoints +124")) return false;

@@ -4,7 +4,7 @@
 #include "sectors.h"
 
 namespace weapon_cpp::turret {
-constexpr float kThere = 0.01f * kDegree;                                    // closer than this = it points where it should
+constexpr float kThere = 0.000174532935f;                                   // 0.01 degrees as the exe has it (CFAA48; the product of two floats is one step lower): closer than this = it points where it should
 constexpr float kSlowDown = 10.0f * kDegree;                                 // before the target it gets slower, down to half speed
 
 // ---- angles, used all over the game

@@ -2,6 +2,7 @@
 // newest at "current". The nearest wake point picks a segment (with the nearer of its two neighbours); the point is then split into
 // the distance along the wake (along the segment, plus the lengths of the newer segments up to it) and the signed distance across it
 // (the side from the cross product's up component).
+#include "own/ships/wake.h"
 #include "own/shared/game.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls
 #include "own/shared/exe_frame.h"
@@ -16,23 +17,28 @@ namespace fn = ::game::exe::fn;
 namespace rdata = ::game::exe::var::rdata;
 
 constexpr s32 kWakePoints = 40;                                 // a ring; current is the newest
-struct WakePoint { Vec3 position; float angle; float length; float strength; };   // length: the way to the one before
-static_assert(sizeof(WakePoint) == 24 && offsetof(WakePoint, length) == 0x10);
-struct Unit { u8 unknown00[0xBD8]; WakePoint wake[kWakePoints]; s32 current; };   // BD8, F98
-static_assert(offsetof(Unit, wake) == 0xBD8 && offsetof(Unit, current) == 0xF98);
+using ::ships::WakePoint;
+struct Unit;
 
 constexpr u32 kFrameBytes = 68;                                 // sub esp,34h and four pushed registers
 constexpr s32 kSegmentAt = -12;                                 // the exe's frame place of the segment that normalize works on
 constexpr s32 kUnrolled = 4;                                    // the exe sums the lengths four at a time, then one by one
 
 float rounded(double v) { return static_cast<float>(v); }
+double intermediate(double v) {
+    return (cpu().cw & 0x300) == 0 ? hot::roundTo24Bits(v) : v;
+}
+float dotProduct(double x, double y, double z, double a, double b, double c) {
+    const double xy = intermediate(intermediate(x * a) + intermediate(y * b));
+    return rounded(xy + intermediate(z * c));
+}
 // the wake point at ring position n (n % 40 as the exe's idiv takes it: a negative n reads before the ring)
-const WakePoint& pointAt(const Unit* self, s32 n) { return *(self->wake + n % kWakePoints); }
+const WakePoint& pointAt(const ::ships::Wake& wake, s32 n) { return wake.points[n % kWakePoints]; }
 // the squared length, summed as the exe does: (x*x + y*y) + z*z, rounded to float
-float lengthSquared(float x, float y, float z) { return rounded((double(x) * x + double(y) * y) + double(z) * z); }
+float lengthSquared(float x, float y, float z) { return dotProduct(x, y, z, x, y, z); }
 float lengthSquaredFrom(float px, float py, float pz, const WakePoint& w) {
-    return lengthSquared(rounded(double(px) - x87Copy(w.position.x)), rounded(double(py) - x87Copy(w.position.y)),
-                         rounded(double(pz) - x87Copy(w.position.z)));
+    return lengthSquared(rounded(double(px) - x87Copy(w.x)), rounded(double(py) - x87Copy(w.y)),
+                         rounded(double(pz) - x87Copy(w.z)));
 }
 
 // 811180
@@ -40,13 +46,14 @@ u32 decompose(Unit* self, const Vec3* point, float* across, float* along) {
     const u32 entry = cpu().esp;
     ExeFrame frame(kFrameBytes);
     const float px = point->x, py = point->y, pz = point->z;
-    const s32 first = self->current;
+    const auto& wake = ::ships::vehicleWake(self);
+    const s32 first = wake.current;
 
     // the nearest wake point: j steps back from the newest
     float best = global<float>(rdata::rdata_D7A248);
     s32 nearest = -1;
     for (s32 j = 0; j < kWakePoints; ++j) {
-        const float d = lengthSquaredFrom(px, py, pz, pointAt(self, first + kWakePoints - j));
+        const float d = lengthSquaredFrom(px, py, pz, pointAt(wake, first + kWakePoints - j));
         if (best > d) {
             best = d;
             nearest = j;
@@ -62,9 +69,9 @@ u32 decompose(Unit* self, const Vec3* point, float* across, float* along) {
         older = nearest;
         newer = nearest - 1;
     } else {
-        const s32 back = self->current - nearest;
-        const float toOlder = lengthSquaredFrom(px, x87Copy(point->y), x87Copy(point->z), pointAt(self, back + kWakePoints - 1));
-        const float toNewer = lengthSquaredFrom(px, x87Copy(point->y), x87Copy(point->z), pointAt(self, back + kWakePoints + 1));
+        const s32 back = wake.current - nearest;
+        const float toOlder = lengthSquaredFrom(px, x87Copy(point->y), x87Copy(point->z), pointAt(wake, back + kWakePoints - 1));
+        const float toNewer = lengthSquaredFrom(px, x87Copy(point->y), x87Copy(point->z), pointAt(wake, back + kWakePoints + 1));
         if (toNewer > toOlder) {
             older = nearest + 1;
             newer = nearest;
@@ -75,32 +82,32 @@ u32 decompose(Unit* self, const Vec3* point, float* across, float* along) {
     }
 
     // the segment's direction (normalised by the game in the exe's frame) and the point against its newer end
-    s32 now = self->current;
-    const WakePoint& from = pointAt(self, now - older + kWakePoints);
-    const WakePoint& to = pointAt(self, now - newer + kWakePoints);
+    s32 now = wake.current;
+    const WakePoint& from = pointAt(wake, now - older + kWakePoints);
+    const WakePoint& to = pointAt(wake, now - newer + kWakePoints);
     Vec3& segment = frameWord<Vec3>(entry, kSegmentAt);
-    segment.x = rounded(double(to.position.x) - from.position.x);
-    segment.y = rounded(double(to.position.y) - from.position.y);
-    segment.z = rounded(double(to.position.z) - from.position.z);
+    segment.x = rounded(double(to.x) - from.x);
+    segment.y = rounded(double(to.y) - from.y);
+    segment.z = rounded(double(to.z) - from.z);
     call(fn::math::normalize, &segment);
-    now = self->current;
-    const WakePoint& end = pointAt(self, now - newer + kWakePoints);
-    const float rx = rounded(double(end.position.x) - px);
-    const float ry = rounded(double(end.position.y) - py);
-    const float rz = rounded(double(end.position.z) - pz);
-    const float dot = rounded((double(ry) * segment.y + double(rx) * segment.x) + double(rz) * segment.z);
+    now = wake.current;
+    const WakePoint& end = pointAt(wake, now - newer + kWakePoints);
+    const float rx = rounded(double(end.x) - px);
+    const float ry = rounded(double(end.y) - py);
+    const float rz = rounded(double(end.z) - pz);
+    const float dot = dotProduct(ry, rx, rz, segment.y, segment.x, segment.z);
 
     // along: the projection plus the lengths of the segments from the newest up to this one
     float total = dot;
     s32 summed = 0;
     if (newer + 1 >= kUnrolled) {
         summed = static_cast<s32>((static_cast<u32>(newer + 1) / kUnrolled) * kUnrolled);
-        for (s32 j = 0; j < summed; ++j) total = rounded(double(pointAt(self, first + kWakePoints - j).length) + total);
+        for (s32 j = 0; j < summed; ++j) total = rounded(double(pointAt(wake, first + kWakePoints - j).distance) + total);
     }
-    for (s32 j = summed; j <= newer; ++j) total = rounded(double(pointAt(self, now + kWakePoints - j).length) + total);
+    for (s32 j = summed; j <= newer; ++j) total = rounded(double(pointAt(wake, now + kWakePoints - j).distance) + total);
 
     // across: the length of the point's part off the segment, signed by the side
-    const float cross = rounded(double(segment.z) * rx - double(rz) * segment.x);
+    const float cross = rounded(intermediate(double(segment.z) * rx) - intermediate(double(rz) * segment.x));
     const s32 side = (0.0f > cross) ? -1 : (cross > 0.0f) ? 1 : 0;
     const float qx = rounded(double(segment.x) * dot);
     const float qy = rounded(double(segment.y) * dot);

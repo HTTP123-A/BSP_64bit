@@ -1,4 +1,5 @@
 // screens.cpp - script functions for what the player sees and hears: map, counters, markers, black screen, spoken messages, and for the keys he presses.
+#include "own/camera_input/lens.h"
 #include "../shared/owners.h"
 #include "call.h"
 #include "calls_screens.h"
@@ -92,7 +93,7 @@ void getCameraState(Call& call) {
     add("Position", camera.world.place);
     add("Rotation", {angle[0], angle[1], angle[2]});
     const game::OwnedString zoom("Zoom");
-    lua_cpp::setNumber(&table.value, reinterpret_cast<const lua_cpp::NativeString*>(static_cast<const String*>(&zoom)), usualViewAngle() / camera.viewAngle);
+    lua_cpp::setNumber(&table.value, reinterpret_cast<const lua_cpp::NativeString*>(static_cast<const String*>(&zoom)), usualViewAngle() / optics::camera(&camera).angle);
 }
 // the exe reads the three arguments first, in their order (8BFBA6, 8BFC05, 8BFC60), then places and zooms the camera
 void movCamSetPosRotZoom(Call& call) {
@@ -110,7 +111,7 @@ void getDistFromCrosshair(Call& call) {
     float sideways;
     const float up = angleBetween(axis(camera.world.forward), {to.x - from.x, to.y - from.y, to.z - from.z}, &sideways);
     const float square = sideways * sideways + up * up;
-    call.push((square > 1e-10f ? std::sqrt(square) : 0.0f) / camera.viewAngle);
+    call.push((square > 1e-10f ? std::sqrt(square) : 0.0f) / optics::camera(&camera).angle);
 }
 
 // ---- counters. DisplayUnitHP([slot,] table of units [, text])

@@ -172,16 +172,22 @@ void function_AE4E70(Object_15* self, s32 arg1) {
 
 // AE4F30
 void function_AE4F30(Object_17* self, s32 arg1) {
-    auto* child_10 = self->field_10.get();
-    s32 value_8{};
+    auto child_10 = self->field_10;
     do {
-        s32 value_4 = child_10->field_10.field_4;
+        const u32 owner = u32(child_10.address) + 16u;
+        u32 value_4 = child_10->field_10.field_4;
         auto* object = &child_10->field_10;
-        if (value_4 != 0 && object->field_8 - value_4 >> 2 > 0) {
+        if (value_4 != 0 && (s32(object->field_8 - value_4) >> 2) > 0) {
+            ::game::checked::checkIteratorRange(value_4, object->field_8);
             for (;;) {
-                value_8 = object->field_8;
+                const u32 value_8 = object->field_8;
+                ::game::checked::checkIteratorRange(object->field_4, value_8);
+                ::game::checked::checkIteratorOwner(owner, owner);
                 if (value_4 == value_8) break;
+                ::game::checked::checkIterator(owner != 0);
+                ::game::checked::checkIterator(value_4 < u32(object->field_8));
                 exe::TMPL_PointerArray_EraseValueSwapLast(arg1, value_4);
+                ::game::checked::checkIterator(value_4 < u32(object->field_8));
                 value_4 += 4;
             }
         }
@@ -192,7 +198,7 @@ void function_AE4F30(Object_17* self, s32 arg1) {
         if (child_30) exe::function_AE4E70(child_30, arg1);
         auto* child_34 = child_10->field_34.get();
         if (child_34) exe::function_AE4E70(child_34, arg1);
-        child_10 = child_10->field_38.get();
+        child_10 = child_10->field_38;
     } while (child_10);
 }
 

@@ -1,6 +1,7 @@
 // resource_manager.cpp - the list of loaded model files and of the parsers that read them, the registry of generated resources.
 #include "../shared/owners.h"
 #include "../shared/memory.h"
+#include "../shared/exe_frame.h"
 #include "../shared/mesh_streams.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
@@ -29,10 +30,10 @@ void endTree(NameTree& tree, u32 eraseAll) {
     tree.head.address = 0;
     tree.count = 0;
 }
-NameTree::Node* findName(NameTree& tree, u32 find, const String* name) {  // null = not there
-    NamePlace place;
-    call(find, &tree, {&place, name});
-    return place.node.address == tree.head.address ? nullptr : place.node.get();
+NameTree::Node* findName(NameTree& tree, u32 find, const String* name, NamePlace* result) {
+    const auto head = tree.head.address;
+    const auto* found = call<NamePlace*>(find, &tree, {result, name});
+    return found->node.address == head ? nullptr : found->node.get();
 }
 
 // ---- manager of the loaded files
@@ -40,18 +41,33 @@ struct ResourceManager { u32 table; Ref<void> files; NameTree parsers, loaded; }
 static_assert(offsetof(ResourceManager, loaded) == 0x14);
 
 bool registerParser(ResourceManager* self, void* parser) {                // false: there is one for this name already
-    String name;
-    name.construct();
-    callVirtual(parser, 1, {&name});
-    const bool isNew = !findName(self->parsers, ::game::exe::fn::scene::parserFind, &name);
-    if (isNew) {
-        Named entry{{}, {}};                                              // the tree makes its own copy of the text
-        callVirtual(parser, 1, {&entry.name});                            // B80AF5: the parser is asked for its name a second time
-        setRef(entry.object, parser);
-        u32 answer[3];
-        call(::game::exe::fn::scene::parserInsert, &self->parsers, {answer, &entry});
-    }
+    const u32 stack = cpu().esp;
+    ExeFrame frame(64);
+    const auto nameAt = [stack](s32 offset) -> auto& { return frameWord<String>(stack, offset); };
+    auto& name = nameAt(-48);
+    // Both result buffers belong to the parser until it returns.
+    const auto* key = callVirtual<decltype(&name)>(parser, 1, {&name});
+    auto& place = frameWord<NamePlace>(stack, -36);
+    const bool isNew = !findName(self->parsers, ::game::exe::fn::scene::parserFind, key, &place);
     name.destroy();
+    if (isNew) {
+        auto& parsed = frameWord<Named>(stack, -24);
+        {
+            ExeFrame argument(8);
+            auto& second = nameAt(-72);
+            callVirtual(parser, 1, {&second});
+            parsed.name.construct(second);
+            setRef(parsed.object, parser);
+            second.destroy();
+        }
+        auto& entry = frameWord<Named>(stack, -36);
+        entry.name.construct(parsed.name);
+        entry.object = parsed.object;
+        auto& answer = frameWord<u32>(stack, -48);
+        call(::game::exe::fn::scene::parserInsert, &self->parsers, {&answer, &entry});
+        entry.name.destroy();
+        parsed.name.destroy();
+    }
     return isNew;
 }
 ResourceManager* constructManager(ResourceManager* self) {
@@ -76,9 +92,11 @@ void destroyManager(ResourceManager* self) {
     endManagerBase(&self->table);
 }
 void forgetName(ResourceManager* self, const String* name) {
-    if (auto* node = findName(self->loaded, ::game::exe::fn::scene::loadedFind, name)) {
-        NamePlace next;
-        call(::game::exe::fn::scene::loadedErase, &self->loaded, {&next, &self->loaded, node});
+    const u32 stack = cpu().esp;
+    ExeFrame frame(20);
+    auto& place = frameWord<NamePlace>(stack, -8);
+    if (auto* node = findName(self->loaded, ::game::exe::fn::scene::loadedFind, name, &place)) {
+        call(::game::exe::fn::scene::loadedErase, &self->loaded, {&place, &self->loaded, node});
     }
 }
 void forgetAllNames(ResourceManager* self) {
@@ -109,11 +127,17 @@ void destroyRegistry(Registry* self) {
     endRegistryBase(&self->table);
 }
 u32 createResource(Registry* self, const String* name) {
-    const auto* node = findName(self->factories, ::game::exe::fn::scene::factoryFind, name);
+    const u32 stack = cpu().esp;
+    ExeFrame frame(24);
+    auto& place = frameWord<NamePlace>(stack, -8);
+    const auto* node = findName(self->factories, ::game::exe::fn::scene::factoryFind, name, &place);
     return node ? callVirtual(node->value.object.get(), 1) : 0;
 }
 void registerFactory(Registry* self, const String* name, void* factory) {
-    if (!findName(self->factories, ::game::exe::fn::scene::factoryFind, name)) setRef(*call<Ref<void>*>(::game::exe::fn::scene::factoryPlace, &self->factories, {name}), factory);
+    const u32 stack = cpu().esp;
+    ExeFrame frame(16);
+    auto& place = frameWord<NamePlace>(stack, -8);
+    if (!findName(self->factories, ::game::exe::fn::scene::factoryFind, name, &place)) setRef(*call<Ref<void>*>(::game::exe::fn::scene::factoryPlace, &self->factories, {name}), factory);
 }
 
 // ---- the one-of-a-kind objects

@@ -6,4 +6,5 @@ SETUP(0x00902920) {
     crew_world(self, 0x5C, false);
     set(self + 0x60, crew_f(5.0f)); for (u32 i = 1; i < 5; ++i) set(self + 0x60 + 4 * i, 0.05f * crew_f(1.0f));
     arg(1) = fb(0.001f * (1 + random(60)));
+    answer(slot(0x5C), random(2));                                           // "is it a plane" (5), "a submarine" (6): both answers
 }

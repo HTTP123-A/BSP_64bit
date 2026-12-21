@@ -44,11 +44,7 @@ inline s32& g_E198B0 = global<s32>(game::exe::var::data::data_E198B0);
 inline Ref<Object_40>& g_E198B8 = global<Ref<Object_40>>(game::exe::var::menus::options);
 inline Ref<MetricsSystem>& g_E1AED4 = global<Ref<MetricsSystem>>(game::exe::var::data::data_E1AED4);
 inline Ref<Object_30>& g_F8A2FC = global<Ref<Object_30>>(game::exe::var::networkSession);
-inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline s32 function_A4D446(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D446, game::exe::fn::menu::fn_A4D446, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_A4D44C(Word a1) { return callVia<s32>(k3_00A4D44C, game::exe::fn::menu::fn_A4D44C, 0, {a1}); }
 inline s32 SoundStream_RequestFade(Word self) { return callVia<s32>(k3_00A85C00, game::exe::fn::files::BSP_SoundStream_RequestFade, self); }
 inline s32 InputManager_Update(Word self, Word a1) { return callVia<s32>(k3_00A92C40, game::exe::fn::input::update, self, {a1}); }
 inline s32 TextListenerBase_Construct(Word self) { return callVia<s32>(k3_00A97260, game::exe::fn::hud::BSP_TextListenerBase_Construct, self); }
@@ -102,9 +98,6 @@ inline s32 STL_ObjectiveWidgetList_AllocateSentinel() { return callVia<s32>(k3_0
 inline s32 MainMenuScreen_ReleaseMissionPreview(Word self) { return callVia<s32>(k3_005830A0, game::exe::fn::script::BSP_MainMenuScreen_ReleaseMissionPreview, self); }
 inline s32 MainMenu_BuildTopLevelPage(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_MainMenu_BuildTopLevelPage, self, {a1}); }
 inline s32 MainMenu_BuildSinglePlayerPage(Word self) { return callVia<s32>(k3_00584F50, game::exe::fn::hud::BSP_MainMenu_BuildSinglePlayerPage, self); }
-inline s32 MainMenu_BuildMultiplayerPage(Word self) { return callVia<s32>(k3_005853C0, game::exe::fn::hud::BSP_MainMenu_BuildMultiplayerPage, self); }
-inline bool MainMenu_CheckAccountGate(Word self) { return callVia<bool>(k3_00585810, game::exe::fn::hud::BSP_MainMenu_CheckAccountGate, self); }
-inline bool MainMenu_CheckConnectionGate(Word ebx_) { return callWith<bool>(game::exe::fn::hud::BSP_MainMenu_CheckConnectionGate, {{&Cpu::ebx, ebx_}}, {}); }
 inline LegacySboStringPair* LegacySboStringPair_Construct(Word self, Word a1) { return callVia<LegacySboStringPair*>(k3_00588640, game::exe::fn::other::BSP_LegacySboStringPair_Construct_00588640, self, {a1}); }
 inline s32 MainMenu_BuildTacticalLibraryPage(Word self) { return callVia<s32>(k3_005886F0, game::exe::fn::hud::BSP_MainMenu_BuildTacticalLibraryPage, self); }
 inline s32 MainMenu_StartSelectedMission() { return callVia<s32>(k3_0058BDF0, game::exe::fn::mainMenu::startSelectedMission, 0); }

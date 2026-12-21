@@ -3,7 +3,7 @@
 #include "xnetwork784f90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork784f90e {
+namespace game::xlayout784f90e {
 namespace {
 // 784F90
 MNetwork* MNetwork_Construct(MNetwork* self, Object_3* object) {
@@ -123,21 +123,6 @@ void MNetworkClient_ClearHostLists(MNetworkClient* self) {
 s32 MNetworkClient_ClearHostsAndBeginLanSearch(MNetworkClient* self, s32 arg1, s32 arg2) {
     exe::MNetworkClient_ClearHostLists(self);
     return callVirtual<s32>(self, 11, {arg1, arg2});
-}
-
-// 7853F0
-void function_7853F0() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
 }
 
 // 785790
@@ -411,12 +396,12 @@ void MNetworkClient_PushPendingHost(MNetworkClient* self, s32 arg1) {
     call(imported(kImport_LeaveCriticalSection), 0, {child_C02});
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MNetwork_Construct), "auto_network", "MNetwork_Construct", GAME_MEMBER(MNetwork_Construct)},
     {EXE_ROW(fn::network::BSP_MNetworkClient_CheckServerSilence), "auto_network", "MNetworkClient_CheckServerSilence", GAME_MEMBER(MNetworkClient_CheckServerSilence)},
     {EXE_ROW(fn::network::BSP_MNetworkClient_ClearHostLists), "auto_network", "MNetworkClient_ClearHostLists", GAME_MEMBER(MNetworkClient_ClearHostLists)},
     {EXE_ROW(fn::network::BSP_MNetworkClient_ClearHostsAndBeginLanSearch), "auto_network", "MNetworkClient_ClearHostsAndBeginLanSearch", GAME_MEMBER(MNetworkClient_ClearHostsAndBeginLanSearch)},
-    {EXE_ROW(fn::network::function_7853F0), "auto_network", "function_7853F0", GAME_STDCALL(function_7853F0)},
     {EXE_ROW(fn::network::BSP_MNetwork_QueueIncomingPeer), "auto_network", "MNetwork_QueueIncomingPeer", GAME_MEMBER(MNetwork_QueueIncomingPeer)},
     {EXE_ROW(fn::network::BSP_MNetwork_QueuePeerRemoval), "auto_network", "MNetwork_QueuePeerRemoval", GAME_MEMBER(MNetwork_QueuePeerRemoval)},
     {EXE_ROW(fn::network::BSP_MNetwork_ReceivePacket), "auto_network", "MNetwork_ReceivePacket", GAME_MEMBER(MNetwork_ReceivePacket)},

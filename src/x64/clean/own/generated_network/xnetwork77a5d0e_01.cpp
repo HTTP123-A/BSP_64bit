@@ -1,29 +1,11 @@
 // xnetwork77a5d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the last hit and the player command of a unit live in the owner of the role owner layer
 #include "xnetwork77a5d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork77a5d0e {
+namespace game::xlayout77a5d0e {
 namespace {
-// 77A5D0
-void Unit_ApplyRoleOwnerSlots(Unit* self) {
-    const s32 value_0 = self->ownerSlot.field_0;
-    auto* object_3 = g_E188A8.get();
-    auto* object = &self->ownerSlot;
-    if (value_0 == 9 || value_0 == object_3->field_18EC) callVirtual(self, 82, {2, object_3->field_18EC});
-    s32 value = 0;
-    for (;;) {
-        const s32 value_02 = object->field_0;
-        if (value_02 < 8) {
-            const s32 value_24 = object->field_24;
-            if (value_24 < 8 && value_02 != value_24) callVirtual(self, 85, {value, 8});
-        }
-        ++value;
-        object = advance(object, 4);
-        if (value >= 9) return;
-    }
-}
-
 // 77BA60
 Object_6* NetEntityPeerHolder_BuyNode(Object_6* object, Object_6* object2, Object_8* object3) {
     auto* allocate2 = as<Object_6>(allocate(24u));
@@ -47,17 +29,17 @@ void NetEntity_WriteReplicationState(NetEntity* self, Object_13* object) {
     callVirtual(object, 1, {0, kText_reconData});
     exe::ReconDetectionSet_WriteArchive(&self->field_1E4, object);
     callVirtual(object, 2);
-    callVirtual(object, 3, {0, kText_hasPlrCmd, 3, self->field_290});
-    auto* observerMember_284 = self->observerMember_284.get();
+    callVirtual(object, 3, {0, kText_hasPlrCmd, 3, ::units::roleOf(self).playerCommand});
+    auto* observerMember_284 = pointer<ObserverMember>(::units::roleOf(self).group);
     if (observerMember_284 && observerMember_284->netEntity_14.get() == self) {
         callVirtual(object, 1, {0, kText_formation});
         exe::ObserverMember_WriteRef(observerMember_284, object);
         callVirtual(object, 2);
     }
     callVirtual(object, 1, {0, kText_lastBanto});
-    callVirtual(object, 3, {0, kText_id, 1, self->field_2C8});
+    callVirtual(object, 3, {0, kText_id, 1, ::units::roleOf(self).lastHit.attackerId});
     callVirtual(object, 2);
-    callVirtual(object, 3, {0, kText_lastBantoPlayerIndex, 1, self->field_2D8});
+    callVirtual(object, 3, {0, kText_lastBantoPlayerIndex, 1, ::units::roleOf(self).lastHit.player});
     callVirtual(object, 2);
 }
 
@@ -312,8 +294,8 @@ void NetEntity_AddPeerHolder(NetEntity* self, s32 arg1) {
     g_F87190 = 1;
 }
 
+
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_Unit_ApplyRoleOwnerSlots), "auto_network", "Unit_ApplyRoleOwnerSlots", GAME_MEMBER(Unit_ApplyRoleOwnerSlots)},
     {EXE_ROW(fn::network::BSP_NetEntityPeerHolder_BuyNode), "auto_network", "NetEntityPeerHolder_BuyNode", GAME_STDCALL(NetEntityPeerHolder_BuyNode)},
     {EXE_ROW(fn::other::BSP_NetEntity_WriteReplicationState), "auto_network", "NetEntity_WriteReplicationState", GAME_MEMBER(NetEntity_WriteReplicationState)},
     {EXE_ROW(fn::message::sendToHost), "auto_network", "Session_RouteMessage", GAME_MEMBER(Session_RouteMessage)},
@@ -327,7 +309,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetEntity_AddPeerHolder), "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
 };
 extern "C" const x32::Fn k3a_0077C2A0 = GAME_MEMBER(Session_RouteMessage); extern "C" void k3_0077C2A0(x32::Cpu& c) { k3a_0077C2A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0077A5D0 = GAME_MEMBER(Unit_ApplyRoleOwnerSlots); extern "C" void k3_0077A5D0(x32::Cpu& c) { k3a_0077A5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077BA60 = GAME_STDCALL(NetEntityPeerHolder_BuyNode); extern "C" void k3_0077BA60(x32::Cpu& c) { k3a_0077BA60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077C160 = GAME_MEMBER(NetEntity_WriteReplicationState); extern "C" void k3_0077C160(x32::Cpu& c) { k3a_0077C160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077C710 = GAME_MEMBER(Session_DeliverEntitySyncMessage); extern "C" void k3_0077C710(x32::Cpu& c) { k3a_0077C710(c); }   // K3 direct target

@@ -94,33 +94,9 @@ struct MultiLeaderboardScreen {
 };
 static_assert(offsetof(MultiLeaderboardScreen, board) == 0x20 && offsetof(MultiLeaderboardScreen, scroller) == 0x34 && offsetof(MultiLeaderboardScreen, waited) == 0x15C);
 
-inline UserId activeUser() {                                             // XenonSystemManager_GetActiveXuid: answers in edx:eax
-    const void* const manager = global<Ptr32<void>>(game::kUsers);
-    const uint64_t id = game::xenonSystemManagerGetActiveXuid(manager);
-    return {static_cast<uint32_t>(id), static_cast<uint32_t>(id >> 32)};
-}
-
-// asks for another leaderboard (the table's name is wrong)
-inline void __fastcall requestLeaderboard(MultiLeaderboardScreen* self, int /*edx*/, uint32_t board) {
-    constexpr int32_t kFriends = 1, kAroundMe = 2;                       // guesses
+// A stale event can end a drag but cannot open a wait screen.
+inline void __fastcall requestLeaderboard(MultiLeaderboardScreen* self, int, uint32_t) {
     if (self->scroller.dragging != 0) endThumbDrag(&self->scroller);
-    if (theGame()->request != 0) return;                 // a request is running (guess)
-    showScreen(pleaseWaitScreen());
-    game::pleaseWaitScreenRenderFrameNow();
-    LeaderboardEntries* const entries = &self->entries;
-    const uint32_t last = entries->last, first = entries->first;
-    uint32_t erased[2];                                                  // iterator after the erased entries, not used
-    game::localisedEntryVectorEraseRange(entries, &erased[0], entries, first, entries, last);
-    self->board = board;
-    self->value28 = self->value2C;
-    const int32_t filter = global<int32_t>(game::kFilter);
-    uint32_t start = self->value28;                                      // first place shown (guess); 0 when the list is about the player
-    UserId user = {0, 0};
-    if (filter == kAroundMe) {
-        user = activeUser();
-        start = 0;
-    }
-    game::gameBeginLeaderboardRead(theGame(), start, user.low, user.high, self->board, self->value24, 0, static_cast<uint32_t>(filter == kFriends));
     self->waited = 0.0f;
 }
 

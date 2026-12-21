@@ -201,7 +201,7 @@ struct SizedStoragePool {
 static_assert(sizeof(SizedStoragePool) == 0x4);
 struct Object_17 {
     u8 unknown_0[0x284];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Object_17) == 0x288);
 struct UnitGroup {

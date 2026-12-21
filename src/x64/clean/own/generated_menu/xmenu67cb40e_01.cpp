@@ -26,23 +26,6 @@ void PressStartScreen_Enter(PressStartScreen* self) {
     self->field_14 = 0;
 }
 
-// 67CF50
-bool PressStartScreen_RunInviteFastPath(PressStartScreen* self, s32 extra) {
-    if (g_E19880 == 0) return false;
-    callVirtual(self->signInHandled.get(), 13, {0});
-    auto* triv = g_F8ABE8.get();
-    const s32 body = exe::TRIV_body(triv);
-    if (body == 0) {
-        exe::OnlineSignin_RequestUser(triv, exe::XenonSystemManager_FindSlotForInvitee(triv));
-        return true;
-    }
-    if (body != 1 && body == 2) {
-        exe::PressStartScreen_ApplySignIn(extra);
-        exe::TitleScreen_Skip();
-    }
-    return true;
-}
-
 // 67CFB0
 // to polish: long
 void PressStartScreen_Update(PressStartScreen* self, float x1) {
@@ -54,7 +37,8 @@ void PressStartScreen_Update(PressStartScreen* self, float x1) {
     local.field_8 = 1.0f;
     local.field_C = std::fabs(float(std::sin(double(g_E19888))));
     callVirtual(signInHandled, 20, {&local});
-    if (!exe::PressStartScreen_RunInviteFastPath(self)) {
+    g_E19880 = 0;
+    {
         auto* triv = g_F8ABE8.get();
         const s32 body = exe::TRIV_body(triv);
         callVirtual(self->signInHandled.get(), 13, {0});
@@ -858,11 +842,9 @@ void HudWarningScreen_ResetWidgets(HudWarningScreen* self) {
 }
 
 // ---- functions whose arguments come in registers
-void enter_67CF50(Cpu& c) { enterPrivate(c, 0, [&] { return PressStartScreen_RunInviteFastPath(incoming<PressStartScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::PressStartScreen_Enter), "auto_menu", "PressStartScreen_Enter", GAME_MEMBER(PressStartScreen_Enter)},
-    {s32(game::exe::fn::other::BSP_PressStartScreen_RunInviteFastPath), "auto_menu", "PressStartScreen_RunInviteFastPath", enter_67CF50},
     {EXE_ROW(fn::menu::PressStartScreen_Update), "auto_menu", "PressStartScreen_Update", GAME_MEMBER(PressStartScreen_Update)},
     {EXE_ROW(fn::hud::BSP_GuiText_SetSourceRange), "auto_menu", "GuiText_SetSourceRange", GAME_REGISTERS(GuiText_SetSourceRange)},
     {EXE_ROW(fn::hud::BSP_GuiText_FitRangeToOneLine), "auto_menu", "GuiText_FitRangeToOneLine", GAME_REGISTERS(GuiText_FitRangeToOneLine)},
@@ -882,4 +864,3 @@ extern "C" const x32::Fn k3a_0067ED30 = GAME_MEMBER(UnitLibraryScreen_ReleaseMod
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0067CF50 = &::game::xmenu67cb40e::enter_67CF50; extern "C" void k3_0067CF50(x32::Cpu& c) { k3a_0067CF50(c); }   // K3 direct target (batch 6: adapter of this module)

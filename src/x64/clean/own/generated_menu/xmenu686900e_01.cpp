@@ -38,8 +38,6 @@ void MainMenu_Destroy(MainMenu* self) {
     exe::function_686C20(advance(&string, 24), &string);
     string.length = self->field_68;
     exe::function_686C20(advance(&string, 24), &string);
-    string.length = self->field_6C;
-    exe::function_686C20(advance(&string, 24), &string);
     string.length = self->field_70;
     exe::function_686C20(advance(&string, 24), &string);
     string.length = self->field_58;

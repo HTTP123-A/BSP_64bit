@@ -1,5 +1,8 @@
 // air_traffic.cpp - planes that come home: the runway, the circle where they wait, whose turn it is.
 #include "air_base.h"
+#include "airframe.h"
+#include "plane_storage.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -53,7 +56,7 @@ Holder* makeHolder(Holder* h, AirBase* base, const Vec3* offset, float width, fl
     h->length = length;
     call(::game::exe::fn::runway::followOwner, h, {0.0f});
     call(::game::exe::fn::planes::touchdown, h);
-    auto& all = global<HolderList>(::game::exe::var::planes::holders);
+    auto& all = landingHolders();
     if (all.count == 0) setRef(all.first, h);
     else setRef(all.last->next, h);
     h->previous = all.last;
@@ -66,7 +69,7 @@ Holder* makeHolder(Holder* h, AirBase* base, const Vec3* offset, float width, fl
     return h;
 }
 void addHolder(AirBase* base, const Vec3* offset, float width, float length) {
-    void* room = allocate(sizeof(Holder));
+    void* room = planeStorage<Holder>();
     setRef(base->holder, call<Holder*>(::game::exe::fn::planes::makeHolder, room, {base, offset, width, length}));
 }
 void setRunway(AirBase* base, float width, float length) {
@@ -83,7 +86,7 @@ void unlinkHolder(HolderList* all, Holder* h) {
 }
 Holder* endHolder(Holder* h, u32 alsoFree) {
     h->table = ::game::exe::vtable::PlanesHolder;
-    call(::game::exe::fn::planes::unlinkHolder, &global<HolderList>(::game::exe::var::planes::holders), {h});
+    call(::game::exe::fn::planes::unlinkHolder, &landingHolders(), {h});
     if (alsoFree & 1) release(h);
     return h;
 }
@@ -172,12 +175,12 @@ void retire(AirBase* base, Squadron* squadron) {                             // 
         if (s.squadron.get() != squadron) continue;
         if (s.state == kSlotQueued) s.wantedPlanes = s.planes;
         s.enter(kSlotAway);
-        call(::game::exe::fn::planes::publishSlot, base, {i});
+        publishSlot(base, i);
     }
 }
 void retireEverywhere(Squadron* squadron) {
     if (!squadron) return;
-    for (Holder* h = global<HolderList>(::game::exe::var::planes::holders).first.get(); h; h = h->next.get())
+    for (Holder* h = landingHolders().first.get(); h; h = h->next.get())
         if (h->base && h->base->owner) call(::game::exe::fn::planes::retire, h->base.get(), {squadron});
 }
 bool isNotRefused(const AirBase* base, const Squadron* squadron) {
@@ -223,7 +226,7 @@ float circleRadius(const AirBase* base, const Plane* plane) {                // 
 }
 Vec3* circlePoint(const Holder* h, Vec3* out, const Plane* plane, u32 onRight) {                     // later squadrons wait higher and farther behind
     const float place = static_cast<float>(call<s32>(::game::exe::fn::planes::placeInQueue, h->base.get(), {plane}));
-    const float ahead = tuningNumber(0x4F0), height = tuningNumber(0x4F4), radius = callFloat(::game::exe::fn::planes::circleRadius, h->base.get(), {plane});
+    const float ahead = tuningNumber(0x4F0), height = tuningNumber(0x4F4), radius = approachRadius(h->base.get(), plane);
     float behind = ahead + place * 60.0f;
     if (isKind(plane, kLevelBomber) || isKind(plane, kFlyingBoat)) behind += 250.0f;
     const Vec3 local{h->touchdown.x + ((onRight & 0xFF) != 0 ? radius : -radius), height + place * 20.0f, -behind};
@@ -240,14 +243,14 @@ Vec3 toCirclePoint(const AirBase* base, const Unit* plane, bool onRight) {
 float sideOf(const AirBase* base, const Unit* plane) {                       // > 0: right of the touchdown point
     const Vec3 place = placeOf(plane);
     Vec3 local;
-    return call<Vec3*>(::game::exe::fn::planes::fromTouchdown, base->holder.get(), {&local, &place})->x;
+    return fromTouchdown(base->holder.get(), local, place)->x;
 }
 bool isOnCircle(const AirBase* base, const Plane* plane) {                   // near it, and the nose along it
-    if (!plane || plane->isLanding) return false;
+    if (!plane || statusOf(plane).isLanding) return false;
     const bool onRight = sideOf(base, plane) > 0.0f;
     const Vec3 way = toCirclePoint(base, plane, onRight);
     const float distance = flatLength(way);
-    const auto radius = [&] { return callFloat(::game::exe::fn::planes::circleRadius, base, {plane}); };
+    const auto radius = [&] { return approachRadius(base, plane); };
     if (distance > radius() * 1.6f) return false;
     constexpr float kQuarterTurn = 1.5707964f;
     const float off = std::fabs(wrapAngle(headingOf(way) - (onRight ? kQuarterTurn : -kQuarterTurn) - callVirtualFloat(plane, 20)));
@@ -276,15 +279,15 @@ void planLanding(const Holder* h, const Plane* plane, LandingPlan* out) {    // 
         out->onRight = found.isRight;
     } else {                                                                 // the side where most of the squadron flies
         out->speed = 1.0f;
-        out->mode = plane->isLanding ? kOnFinal : kFarAway;
+        out->mode = statusOf(plane).isLanding ? kOnFinal : kFarAway;
         float side = 0.0f;
-        for (const Ref<Plane>& one : squadron->planes) {
+        for (Plane* one : rosterOf(squadron)) {
             if (!one) break;
-            if (one->isFlying()) side += h->toLocal.pose().toWorld(placeOf(one.get())).x - h->touchdown.x;
+            if (one->isFlying()) side += h->toLocal.pose().toWorld(placeOf(one)).x - h->touchdown.x;
         }
         out->onRight = side >= 0.0f;
     }
-    out->radius = callFloat(::game::exe::fn::planes::circleRadius, base, {plane});
+    out->radius = approachRadius(base, plane);
     Vec3 point;
     out->place = *call<Vec3*>(::game::exe::fn::planes::circlePoint, h, {&point, plane, static_cast<u32>(out->onRight)});
 }
@@ -293,19 +296,19 @@ s32 nextMode(AirBase* base, const Landing* one, bool isNext, s32 wanted) {
     const bool isHome = plane->squadron->isLanding != 0;
     const auto ask = [&](u32 question) { return call<bool>(question, base, {plane}); };
     if (isHome || isNext) {
-        if (ask(::game::exe::fn::planes::overRunway)) return call<bool>(::game::exe::fn::planes::isReady, base) && one->second > 0.0f ? kOnFinal : kOnCircle;
+        if (ask(::game::exe::fn::planes::overRunway)) return baseReady(base) && one->second > 0.0f ? kOnFinal : kOnCircle;
         if (isHome || ask(::game::exe::fn::planes::isOnCircle)) return kOnCircle;
         return ask(::game::exe::fn::planes::isFar) ? kFarAway : kStandby;
     }
     if (wanted == kStandby) return !ask(::game::exe::fn::planes::isFar) && call<bool>(::game::exe::fn::planes::nearApproach, base, {plane->squadron->leader()}) ? kStandby : kFarAway;
     if (wanted == kFarAway) return kFarAway;
-    return wanted != kOnCircle && call<bool>(::game::exe::fn::planes::isReady, base) && ask(::game::exe::fn::planes::overRunway) && one->second > 0.0f ? kOnFinal : kOnCircle;
+    return wanted != kOnCircle && baseReady(base) && ask(::game::exe::fn::planes::overRunway) && one->second > 0.0f ? kOnFinal : kOnCircle;
 }
 void chooseMode(AirBase* base, Landing* one, u32 isNextByte, s32 wanted, float before) {
     const Plane* plane = one->plane.get();
     const bool isNext = (isNextByte & 0xFF) != 0;
     const auto keep = [one](s32 mode, float first) { one->mode = mode; one->first = first; one->second = 1.0f; };
-    if (plane->isLanding) return keep(kOnFinal, -1.0f);
+    if (statusOf(plane).isLanding) return keep(kOnFinal, -1.0f);
     if (!plane->isFlying() || one->isHeld) return keep(isNext ? kStandby : kFarAway, 999999.0f);
     one->mode = nextMode(base, one, isNext, wanted);
     call(::game::exe::fn::planes::recordState, base, {one});
@@ -316,9 +319,8 @@ bool isNearTarget(const Squadron* squadron) {                                // 
     const void* director = callVirtual<void*>(squadron, 69);
     if (call<u32>(::game::exe::fn::director::currentOrder, director) != ::game::exe::var::ai::moveOrder) return false;
     const Vec3 place = placeOf(squadron);
-    Vec3 room;
-    const Vec3* target = call<const Vec3*>(::game::exe::fn::orderTarget::position, call<void*>(::game::exe::fn::planes::orderedTarget, director), {&room});
-    return length(place - *target) < at<float>(squadron->type.get(), 0x268) * 1.2f;
+    const Vec3 target = ::weapons::director::activeTarget(director).position();
+    return length(place - target) < at<float>(squadron->type.get(), 0x268) * 1.2f;
 }
 
 x32::Rep rows[] = {

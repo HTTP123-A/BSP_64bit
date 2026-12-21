@@ -6,6 +6,7 @@ with the package's own replace.ini, which posts one '[fault-sim gate B10.NN ..]'
 Skipped with FAULTSIM_GATE=0 (the package then says SKIPPED, on purpose). One gate runs at a time (gate_run.lock). Nothing runs on the main PC beyond
 git archive / scp / ssh: the sim work is on the Ubuntu hosts, nice 19, under ~/bsp_ci."""
 import os, sys, subprocess, time, re
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../../build')); import nowin   # no console windows (tools/build/nowin.py)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 a = sys.argv[1:]
 def opt(n, d=None): return a[a.index(n) + 1] if n in a else d

@@ -27,17 +27,6 @@ void function_81D0C0(Object_1* self, Bad_alloc_std* bad_alloc_std) {
     self->field_4 = result;
 }
 
-// 8362A0
-void WeaponDirector_DumpProperties(WeaponDirector* self, Object_4* archive) {
-    exe::WeaponDirector_VisitProperties(self, archive);
-    callVirtual(archive, 3, {0, kText_torpedoAvoidance, 3, self->field_240});
-    callVirtual(archive, 3, {0, kText_shipCollisionAvoidance, 3, self->field_241});
-    callVirtual(archive, 3, {0, kText_landCollisionAvoidance, 3, self->field_242});
-    callVirtual(archive, 3, {0, kText_cruiseIsHeading, 3, self->field_243});
-    callVirtual(archive, 3, {0, kText_cruiseSteerOrHeading, 2, self->field_244});
-    callVirtual(archive, 3, {0, kText_cruiseThrust, 2, self->field_248});
-}
-
 // 8364D0
 ShipWeaponDirector* function_8364D0(WeaponDirectorBase* self, u32 arg1) {
     auto* shipWeaponDirector = as<ShipWeaponDirector>(advance(self, -28));
@@ -164,13 +153,11 @@ void TorpedoProjectile_SendCreateMessage(TorpedoProjectile* self, s32 arg1) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::function_81D0C0), "auto_weapons", "function_81D0C0", GAME_MEMBER(function_81D0C0)},
-    {EXE_ROW(fn::weapons::BSP_WeaponDirector_DumpProperties), "auto_weapons", "WeaponDirector_DumpProperties", GAME_MEMBER(WeaponDirector_DumpProperties)},
     {EXE_ROW(fn::weapons::function_8364D0), "auto_weapons", "function_8364D0", GAME_MEMBER(function_8364D0)},
     {EXE_ROW(fn::weapons::RapidTurningGun_ApplyAimAndFireMessage), "auto_weapons", "RapidTurningGun_ApplyAimAndFireMessage", enter_84C6E0},
     {EXE_ROW(fn::weapons::BSP_TorpedoCreateMessage_Construct), "auto_weapons", "TorpedoCreateMessage_Construct", GAME_MEMBER(TorpedoCreateMessage_Construct)},
     {EXE_ROW(fn::weapons::TorpedoProjectile_SendCreateMessage), "auto_weapons", "TorpedoProjectile_SendCreateMessage", GAME_MEMBER(TorpedoProjectile_SendCreateMessage)},
 };
-extern "C" const x32::Fn k3a_008362A0 = GAME_MEMBER(WeaponDirector_DumpProperties); extern "C" void k3_008362A0(x32::Cpu& c) { k3a_008362A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00855CC0 = GAME_MEMBER(TorpedoCreateMessage_Construct); extern "C" void k3_00855CC0(x32::Cpu& c) { k3a_00855CC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

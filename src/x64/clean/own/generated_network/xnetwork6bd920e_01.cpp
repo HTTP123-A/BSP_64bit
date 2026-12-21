@@ -3,7 +3,7 @@
 #include "xnetwork6bd920e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork6bd920e {
+namespace game::xlayout6bd920e {
 namespace {
 // 6BD920
 void airbase_set_slot_read(SessionMessage* self, s32 arg1) {
@@ -97,19 +97,12 @@ bool airbase_type86_has_entity_bits(SessionMessage* self) {
     return yes2;
 }
 
-// 6BDBF0
-// to polish: 2 places without a name
-s32 UnitHandle_Resolve20(UnitHandle* self) {
-    const s32 value_20 = self->field_20;
-    if (value_20 >= g_F89A10) return at<s32>(g_F89AA8, (value_20 - g_F89A60) * 16 + 12);
-    return at<s32>(g_F89A54, (value_20 - g_F89A0C) * 16 + 12);
-}
-
 // 6BDCB0
 s32 SessionMessage_AIRBASE_SETORDERS_IsType(s32 arg1) {
     if (arg1 != 136 && arg1 != 73 && arg1 != 70) return 0;
     return 1;
 }
+
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::airbase_set_slot_read), "auto_network", "airbase_set_slot_read", GAME_MEMBER(airbase_set_slot_read)},
@@ -122,10 +115,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::airbase_type86_write), "auto_network", "airbase_type86_write", GAME_MEMBER(airbase_type86_write)},
     {EXE_ROW(fn::network::airbase_type86_read), "auto_network", "airbase_type86_read", GAME_MEMBER(airbase_type86_read)},
     {EXE_ROW(fn::network::airbase_type86_has_entity_bits), "auto_network", "airbase_type86_has_entity_bits", GAME_MEMBER(airbase_type86_has_entity_bits)},
-    {EXE_ROW(fn::other::BSP_UnitHandle_Resolve20_006bdbf0), "auto_network", "UnitHandle_Resolve20", GAME_MEMBER(UnitHandle_Resolve20)},
     {EXE_ROW(fn::network::SessionMessage_AIRBASE_SETORDERS_IsType), "auto_network", "SessionMessage_AIRBASE_SETORDERS_IsType", GAME_STDCALL(SessionMessage_AIRBASE_SETORDERS_IsType)},
 };
-extern "C" const x32::Fn k3a_006BDBF0 = GAME_MEMBER(UnitHandle_Resolve20); extern "C" void k3_006BDBF0(x32::Cpu& c) { k3a_006BDBF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

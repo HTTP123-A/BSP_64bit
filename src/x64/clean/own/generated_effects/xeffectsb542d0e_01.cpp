@@ -1,5 +1,6 @@
 // xeffectsb542d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xeffectsb542d0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -204,52 +205,52 @@ void SystemFogOwner_SetColor08(SystemFogOwner* self, Object_9* rgba) {
 
 // B84CA0
 float FogOwner_LoadScalar68_X87(FogOwner* self) {
-    return self->field_68;
+    return optics::fog(self).density;
 }
 
 // B84CB0
 float FogOwner_LoadScalar6C_X87(FogOwner* self) {
-    return self->field_6C;
+    return optics::fog(self).start;
 }
 
 // B84CC0
 float FogOwner_LoadScalar70_X87(FogOwner* self) {
-    return self->field_70;
+    return optics::fog(self).end;
 }
 
 // B84CD0
 float FogOwner_LoadScalar74_X87(FogOwner* self) {
-    return self->field_74;
+    return optics::fog(self).height;
 }
 
 // B84CE0
 float FogOwner_LoadScalar78_X87(FogOwner* self) {
-    return self->field_78;
+    return optics::fog(self).verticalDensity;
 }
 
 // B84CF0
 float FogOwner_LoadScalar7C_X87(FogOwner* self) {
-    return self->field_7C;
+    return optics::fog(self).bottom;
 }
 
 // B84D00
 void SystemFogOwner_SetScalar68(SystemFogOwner* self, float value) {
-    self->field_68 = value;
+    self->field_68 = optics::fog(self).density = value;
 }
 
 // B84D10
 void SystemFogOwner_SetScalar6C(SystemFogOwner* self, float value) {
-    self->field_6C = value;
+    self->field_6C = optics::fog(self).start = value;
 }
 
 // B84D20
 void SystemFogOwner_SetScalar70(SystemFogOwner* self, float value) {
-    self->field_70 = value;
+    self->field_70 = optics::fog(self).end = value;
 }
 
 // B84D30
 void SystemFogOwner_SetScalar74(SystemFogOwner* self, float value) {
-    self->field_74 = value;
+    self->field_74 = optics::fog(self).height = value;
 }
 
 x32::Rep rows[] = {

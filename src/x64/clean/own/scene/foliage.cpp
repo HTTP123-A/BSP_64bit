@@ -1,4 +1,6 @@
 // foliage.cpp - what of the bushes and trees is in the picture. For every camera the visible cells become sections of a mesh, anew in every picture.
+#include "../../../d3d9/frame_audit.h"
+#include "own/camera_input/lens.h"
 #include "../shared/owners.h"
 #include "foliage.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -37,15 +39,32 @@ struct BushView {                                                         // for
 };
 static_assert(offsetof(BushView, vertices) == 0x104 && offsetof(BushView, showsCells) == 0x114 && offsetof(BushView, layout) == 0x124);
 
-s32 addCells(BushCell* cell, const BushView* view, s32 before) {          // answers a number for statistics only; the game counts some cells twice
+s32 addBushRange(BushCell* cell, const BushView* view, s32 before, const BushGroup* group) {          // answers a number for statistics only; the game counts some cells twice
     const Side side = sideOf(view->planeCount, view->planes, &cell->middle, &cell->half);
     if (side == kOutside) return before;
     if (side == kCrossed && cell->quarterCount) {
         s32 sum = before;
-        for (int i = 0; i < 4; ++i) if (BushCell* quarter = cell->quarters[i].get()) sum += addCells(quarter, view, sum);
+        for (int i = 0; i < 4; ++i) if (BushCell* quarter = cell->quarters[i].get()) sum += addBushRange(quarter, view, sum, group);
         return sum;
     }
     const s32 indices = cell->lastIndex - cell->firstIndex + 1;
+    if (frameaudit::enabled && side==kCrossed && indices>0 && group && group->isShown) {
+        auto& row=frameaudit::scene().rows[frameaudit::current];
+        ++row.n[frameaudit::BushCells];
+        row.n[frameaudit::BushTriangles]+=indices/3;
+        auto missed=[&](float x,float z) {
+            Vec3 centre=cell->middle;
+            centre.x+=(2*x-1)*cell->half.x;
+            centre.z+=(2*z-1)*cell->half.z;
+            const Vec3 vertical{0,cell->half.y,0};
+            return sideOf(view->planeCount,view->planes,&centre,&vertical)==kOutside;
+        };
+        const auto* root=group->cells.get();
+        const int all=root->lastIndex-root->firstIndex+1;
+        if (all>0 && group->bushes>0)
+            row.n[frameaudit::BushWaste]+=frameaudit::estimate(frameaudit::Count(indices)*group->bushes/all,missed);
+        row.n[frameaudit::FoliageTris]+=frameaudit::estimate(indices/3,missed);
+    }
     const float distance = length(cell->middle - view->eye);
     NewSection section;
     section.setMaterial((distance > (*x32::gp<Foliage>(owners::foliage<u32>())).nearSight ? view->farMaterial : view->nearMaterial).get());
@@ -59,6 +78,9 @@ s32 addCells(BushCell* cell, const BushView* view, s32 before) {          // ans
     if (view->showsCells) call(::game::exe::fn::scene::showBushCell, cell, {0xFFFFFFFFu, 0.0f});
     return before + indices;
 }
+s32 addCells(BushCell* cell, const BushView* view, s32 before) {
+    return addBushRange(cell,view,before,nullptr);
+}
 SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a model with the visible cells; it lives until forgetBushes()
     constexpr u32 kModelBytes = 0x184;
     constexpr float kKeep = -1.0f, kMargin = 50.0f;                       // numbers of the model that stay; metres around the picture
@@ -68,7 +90,7 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
         const OwnedString name("BushOjjekt");
         model = call<SceneNode*>(::game::exe::fn::effects::generatedModel, model, {&name});
     }
-    const Sight sight(camera, camera->nearest, (*x32::gp<Foliage>(owners::foliage<u32>())).sight);
+    const Sight sight(camera, optics::camera(camera).nearest, (*x32::gp<Foliage>(owners::foliage<u32>())).sight);
     Mesh* mesh = newMesh();
     call(::game::exe::fn::menu::setMesh, model, {0, mesh, kKeep, kKeep});
     call(::game::exe::fn::menu::setCorners, mesh, {0, group->vertices.get()});
@@ -88,7 +110,9 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
     setRef(view.mesh, mesh);
     view.showsCells = 0;
     view.eye = worldOf(camera).place.v;
-    group->drawn = addCells(group->cells.get(), &view, 0);
+    frameaudit::ViewScope scope;
+    if (frameaudit::enabled) frameaudit::current=frameaudit::camera(camera,camera->kind);
+    group->drawn = addBushRange(group->cells.get(), &view, 0, group);
     if (!group->isShown) call(::game::exe::fn::mesh::forgetSections, mesh);
     letGo(mesh);
 
@@ -160,9 +184,11 @@ void addTrees(TreeCell* cell, const TreeView& view, s32 count) {
 }
 s32 addTreeCells(TreeCell* cell, const TreeView& view, s32 before) {      // answers how many trees are drawn
     u32 sides = 0;
+    Vec3 ground{};
     for (s32 i = view.planes->count; i-- > 0;) {
         const Plane& p = view.planes->entries[i].plane;
-        const PlaneSide side = sideOfPlane(cell, p.normal, p.distance, placeOfGround(view.ground));
+        ground=placeOfGround(view.ground);
+        const PlaneSide side = sideOfPlane(cell, p.normal, p.distance, ground);
         if (side == kTreesOutside) return before;
         sides += side;
     }
@@ -173,17 +199,35 @@ s32 addTreeCells(TreeCell* cell, const TreeView& view, s32 before) {      // ans
         return before;
     }
     const s32 count = cell->lastTree - cell->firstTree + 1;
+    if (frameaudit::enabled && sides!=kInsideOfAll && count>0) {
+        auto& row=frameaudit::scene().rows[frameaudit::current];
+        ++row.n[frameaudit::TreeCells];
+        row.n[frameaudit::Trees]+=count;
+        const auto waste=frameaudit::estimate(count,[&](float x,float z) {
+            const auto& a=cell->area;
+            const float px=a.lowX+x*(a.highX-a.lowX), pz=a.lowZ+z*(a.highZ-a.lowZ);
+            for (int i=0;i<view.planes->count;++i) {
+                const auto& plane=view.planes->entries[i].plane;
+                const Vec3 point{px,plane.normal.y>=0 ? cell->high : cell->low,pz};
+                if (dot(point+ground,plane.normal)<plane.distance) return true;
+            }
+            return false;
+        });
+        row.n[frameaudit::TreeWaste]+=waste;
+        if (view.triangles>0) row.n[frameaudit::FoliageTris]+=waste*view.triangles;
+    }
     addTrees(cell, view, count);
     return before + count;
 }
 s32 addTreesInPicture(TreeCell* cell, Camera* camera, HeightField* ground, CountedObject* places, CountedObject* shape, CountedObject* layout, Mesh* mesh, CountedObject* material, s32 before, s32 vertices, s32 triangles) {
+    frameaudit::ViewScope scope;
+    if (frameaudit::enabled) frameaudit::current=frameaudit::camera(camera,camera->kind);
     return addTreeCells(cell, {call<const PlaneSet*>(::game::exe::fn::scene::cameraPlanes, camera), ground, places, shape, layout, material, mesh, vertices, triangles}, before);
 }
 void showTrees(TreeGroup* group, Camera* camera) {
-    constexpr float kNearest = 0.01f, kFarthest = 700;
     call(::game::exe::fn::mesh::forgetSections, group->mesh.get());
     {
-        const Sight sight(camera, kNearest, kFarthest);
+        const Sight sight(camera, optics::foliageNear, optics::foliageFar);
         const TreeKind& kind = *group->kind.get();
         group->drawn = addTreesInPicture(group->cells.get(), camera, group->ground.get(), group->places.get(), group->shape.get(), group->layout.get(), group->mesh.get(), group->material.get(), 0, kind.vertices, kind.triangles);
     }
@@ -269,21 +313,30 @@ BushCell* readBushCell(BushCell* self, void* file, const Vec3* middle, const Vec
     return self;
 }
 TreeCell* readTreeCell(TreeCell* self, void* file, const Area* area) {
-    self->list.address = self->listEnd[0] = self->listEnd[1] = 0;        // as 0xAE5550: the quarters are written only when the cell is divided;
-    self->places.address = 0;                                             // every reader asks quarterCount first
-    self->quarterCount = 0;
+    self->list.address = 0;
+    self->listEnd[0] = 0;
+    self->listEnd[1] = 0;
     self->area = *area;
     const bool isDivided = readInteger(file) == 0;
     self->firstTree = readInteger(file);
+    self->places.address = 0;
+    self->quarterCount = 0;
     if (isDivided) {
         const Area& a = self->area;
-        const float x = (a.highX - a.lowX) * 0.5f + a.lowX, z = (a.highZ - a.lowZ) * 0.5f + a.lowZ;
+        const auto middle = [](float low, float high) {
+            if ((cpu().cw & 0x300) == 0) return (high - low) * 0.5f + low;
+            return float((double(high) - low) * 0.5 + low);
+        };
+        const float x = middle(a.lowX, a.highX), z = middle(a.lowZ, a.highZ);
         const Area areas[] = {{a.lowX, a.lowZ, x, z}, {x, a.lowZ, a.highX, z}, {x, z, a.highX, a.highZ}, {a.lowX, z, x, a.highZ}};
         for (int i = 0; i < 4; ++i) {
-            self->quarters[i].address = 0;
-            if (!readInteger(file)) continue;
+            if (!readInteger(file)) {
+                self->quarters[i].address = 0;
+                continue;
+            }
             ++self->quarterCount;
-            setRef(self->quarters[i], readTreeCell(static_cast<TreeCell*>(allocate(sizeof(TreeCell))), file, &areas[i]));
+            auto* child = static_cast<TreeCell*>(allocate(sizeof(TreeCell)));
+            setRef(self->quarters[i], child ? readTreeCell(child, file, &areas[i]) : nullptr);
         }
     }
     self->lastTree = readInteger(file);

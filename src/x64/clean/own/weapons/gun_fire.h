@@ -138,7 +138,10 @@ inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) 
 
     const Vec3 inGun = hasMuzzles ? gun->cls->muzzles.first[barrel] : Vec3{0, 0, 0};
     Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
-    if (isCellLaunch(gun, direction)) place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);   // ours: out of its deck cell
+    if (isCellLaunch(gun, direction)) {                                     // ours: out of its deck cell, whose lid opens first (missiles/vls_lid.h)
+        place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);
+        vls_lids::openFor(gun, place);
+    }
     const int32_t magazine = hasMuzzles ? barrel : 0;
     const bool isLast = takeRound(gun, magazine);
     weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
@@ -209,8 +212,8 @@ inline void shake(const Gun* gun) {
 }
 inline void holdOthersBack(const Gun* gun) {                                 // the guns of a ship do not fire all at once
     Unit* const unit = gun->unit;
-    if (isArtillery(gun->cls->kind)) unit->artilleryPause = randomBetween(0.075f, 0.225f);
-    if (gun->cls->kind == kTorpedoTube) unit->torpedoPause = torpedoPauseFor(unit);
+    if (isArtillery(gun->cls->kind)) ::units::stateOf(unit).fire.artilleryPause = randomBetween(0.075f, 0.225f);
+    if (gun->cls->kind == kTorpedoTube) ::units::stateOf(unit).fire.torpedoPause = torpedoPauseFor(unit);
 }
 
 // ---- what flies

@@ -1,4 +1,5 @@
 // gun_state.cpp - the state of one gun: its barrels, its kind, the order for its next shot, what happens when it fails or comes back.
+#include "../own_functions.h"
 #include "guns_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -47,6 +48,7 @@ s32 isAntiAir(const Gun* gun) {
     const s32 c = gun->cls->category;
     return c == kMachineGun || c == kFlak || c == kDualPurpose;
 }
+}  // namespace
 // two switches of the class go to the model of the gun and all its parts
 void applyNodeFlags(Gun* gun) {
     Node* root = gun->yawNode.get();
@@ -58,6 +60,7 @@ void applyNodeFlags(Gun* gun) {
     apply(4, gun->cls->nodeFlag4 != 0);
     apply(2, gun->cls->nodeFlag2 != 0);
 }
+namespace {
 
 // ---- changes
 void setShotOrder(Gun* gun, void* order) {                                // the gun owns it

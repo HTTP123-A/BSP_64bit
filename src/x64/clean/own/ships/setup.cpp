@@ -1,4 +1,5 @@
 // setup.cpp - a unit with health enters the scene: its parts, its model, the number on the hull, what the scene file says about it.
+#include "own/ships/unit_state.h"
 #include "../shared/owners.h"
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -86,7 +87,7 @@ void initModel(Ship* unit) {
             fastcall<void, ::game::exe::fn::generatedModel::registerShadowFactor>(node, game::addressOf(&unit->shadowFactor));
         }
     }
-    unit->isLaunching = 0;
+    ::units::stateOf(unit).launch.launching = 0;
 }
 
 x32::Rep rows[] = {

@@ -133,9 +133,9 @@ void TextFile::skipBlock() {
 u32 TextFile::load(const char* path) {                                     // AF5850
     name.resize(path ? static_cast<s32>(std::strlen(path)) : 0, false);    // the old text is not kept, the new one copied over it
     if (name.characters) std::memcpy(name.characters.get(), path, static_cast<size_t>(name.length));
-    void* files = owners::fileSystem<Ref<void>>().get();
-    call(exe::fn::effects::resolveName, files, {&name});
-    auto* file = callVirtual<CountedObject*>(files, 1, {&name, 0x32});
+    const auto& files = owners::fileSystem<Ref<void>>();                   // read again for each call, as the exe does
+    call(exe::fn::effects::resolveName, files.get(), {&name});
+    auto* file = callVirtual<CountedObject*>(files.get(), 1, {&name, 0x32});
     if (!file) {                                                          // the game crashed here; an empty text instead
         bytes = end = place = lines = 0;
         data.address = 0;
@@ -144,7 +144,7 @@ u32 TextFile::load(const char* path) {                                     // AF
     bytes = end = callVirtual<s32>(file, 12);
     place = lines = 0;
     setRef(data, static_cast<char*>(allocate(static_cast<u32>(bytes))));
-    u32 got = 0;
+    u32 got = word(path);  // The read count reuses the path argument slot.
     callVirtual(file, 9, {data, bytes, &got});
     if (got != static_cast<u32>(bytes)) {                                 // sic: the game keeps its hold on a file it could not read
         release(data.get());

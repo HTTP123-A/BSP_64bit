@@ -1,23 +1,30 @@
 // xai9fa350e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9fa350e_calls.h"
+#include "own/ai/bot_aim.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9fa350e {
 namespace {
+const bool aimTwins = native64::registerTwin<ai::BotAimShell, ai::BotAim, native64::BotAimMarshal, ai::AimRecords::owners>();
+
 // 9FA350
 void BotApproachTargetRef_ResetAimOffset(BotApproachTargetRef* self) {
-    self->field_28.field_0 = g_F87574;
-    self->field_28.field_4 = g_F87578;
-    self->field_28.field_8 = g_F8757C;
+    auto& aim = ai::aimOf(self);
+    aim.offsetX = g_F87574;
+    aim.offsetY = g_F87578;
+    aim.offsetZ = g_F8757C;
+    aim.write(self);
     self->field_41 = 1;
 }
 
 // 9FA380
 void BotApproachTargetRef_SetAimError(BotApproachTargetRef* self, Vec3* error) {
-    self->field_34 = error->x;
-    self->field_38 = error->y;
-    self->field_3C = error->z;
+    auto& aim = ai::aimOf(self);
+    aim.errorX = error->x;
+    aim.errorY = error->y;
+    aim.errorZ = error->z;
+    aim.write(self);
     self->field_41 = 1;
 }
 
@@ -158,6 +165,7 @@ void Bot_SetDirectionFromHeadingPitch(Bot* self, float heading, float pitch) {
 
 // 9FACC0
 void BotApproachTargetRef_Save(BotApproachTargetRef* self, s32 arg1, s32 arg2, Object_9* object) {
+    ai::aimOf(self).write(self);
     ArchiveWriterRef& archiveWriterRef = argumentObject<ArchiveWriterRef>(1);
     callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_precision, 5, &self->field_48});
     callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_bullpos, 5, &self->field_54});
@@ -169,6 +177,7 @@ void BotApproachTargetRef_Save(BotApproachTargetRef* self, s32 arg1, s32 arg2, O
 
 // 9FADA0
 void BotApproachTargetRef_Update(BotApproachTargetRef* self, Object_11* child_14, float x1) {
+    auto& aim = ai::aimOf(self);
     auto* observer_18 = self->observer_18.get();
     Vec3 place{};
     if (observer_18) {
@@ -177,6 +186,7 @@ void BotApproachTargetRef_Update(BotApproachTargetRef* self, Object_11* child_14
             auto* unregisterPair = exe::Observer_UnregisterPair(observer_18, self);
             auto* observer_182 = self->observer_18.get();
             if (observer_182->field_C8 == 0) exe::EntityPose_RefreshWorld(observer_182, unregisterPair);
+            aim.write(self);
             child_14 = exe::Vector3f_TransformAffinePoint(&self->field_28, &place, &observer_182->field_CC);
             self->field_1C = place.x;
             self->field_20 = place.y;
@@ -188,18 +198,19 @@ void BotApproachTargetRef_Update(BotApproachTargetRef* self, Object_11* child_14
     }
     u32 local[3]{};
     if (self->observer_18) {
-        const float x = self->field_60 + x1;
-        self->field_60 = x;
+        const float x = aim.elapsed + x1;
+        aim.elapsed = x;
         if (x > 2.0f) {
-            self->field_60 = exe::Random_UniformFloatRange(1, -0.5f, 0.5f);
-            const float x2 = self->field_28.field_4 - self->field_38;
-            const float x3 = self->field_28.field_8 - self->field_3C;
-            child_14 = callVirtual<Object_11*>(self->observer_18.get(), 65, {self->field_28.field_0 - self->field_34, x2, x3});
+            aim.elapsed = exe::Random_UniformFloatRange(1, -0.5f, 0.5f);
+            const float x2 = aim.offsetY - aim.errorY;
+            const float x3 = aim.offsetZ - aim.errorZ;
+            child_14 = callVirtual<Object_11*>(self->observer_18.get(), 65, {aim.offsetX - aim.errorX, x2, x3});
             if (u8(addressOf(child_14)) == 0) child_14 = exe::BotApproachTargetRef_PickBodyFrameAimOffset(self);
         }
         if (self->field_41 != 0) child_14 = exe::BotApproachTargetRef_PickBodyFrameAimOffset(self);
         auto* observer_183 = self->observer_18.get();
         if (observer_183->field_C8 == 0) exe::EntityPose_RefreshWorld(observer_183, child_14);
+        aim.write(self);
         auto* transformAffinePoint = exe::Vector3f_TransformAffinePoint(&self->field_28, &place, &observer_183->field_CC);
         self->field_1C = place.x;
         self->field_20 = place.y;

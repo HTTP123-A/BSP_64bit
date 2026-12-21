@@ -6,22 +6,6 @@
 
 namespace game::xscene925c90e {
 namespace {
-// 925C90
-void ObserverEndpoint_NotifySlot08IfAny(ObserverEndpoint* self) {
-    auto* get = exe::ObserverLockOwner_Get(self);
-    auto* child_4 = get->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    const bool yes = self->field_8 != 0;
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
-    if (yes) exe::ObserverEndpoint_NotifySlot08(self);
-}
-
 // 926420
 BSP* EntityFullPathName(BSP* self, Object_5* object) {
     exe::NativeString_Assign(self, callVirtual<s32>(object, 4));
@@ -292,7 +276,6 @@ GameEntity* GameEntity_Construct(GameEntity* self, s32 arg1, s32 arg2) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_ObserverEndpoint_NotifySlot08IfAny), "auto_scene", "ObserverEndpoint_NotifySlot08IfAny", GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny)},
     {EXE_ROW(fn::planes::pathOfUnit), "auto_scene", "EntityFullPathName", GAME_REGISTERS(EntityFullPathName)},
     {EXE_ROW(fn::other::BSP_DeferredEntityEventQueue_Drain), "auto_scene", "DeferredEntityEventQueue_Drain", GAME_STDCALL(DeferredEntityEventQueue_Drain)},
     {EXE_ROW(fn::other::BSP_SEntity_PushPending), "auto_scene", "SEntity_PushPending", GAME_MEMBER(SEntity_PushPending)},
@@ -305,7 +288,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::EntityRegistry_DeleteSceneLock), "auto_scene", "EntityRegistry_DeleteSceneLock", GAME_MEMBER(EntityRegistry_DeleteSceneLock)},
     {EXE_ROW(fn::units::constructEntity), "auto_scene", "GameEntity_Construct", GAME_MEMBER(GameEntity_Construct)},
 };
-extern "C" const x32::Fn k3a_00925C90 = GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny); extern "C" void k3_00925C90(x32::Cpu& c) { k3a_00925C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00926420 = GAME_REGISTERS(EntityFullPathName); extern "C" void k3_00926420(x32::Cpu& c) { k3a_00926420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00926700 = GAME_STDCALL(DeferredEntityEventQueue_Drain); extern "C" void k3_00926700(x32::Cpu& c) { k3a_00926700(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00926BE0 = GAME_MEMBER(SEntity_PushPending); extern "C" void k3_00926BE0(x32::Cpu& c) { k3a_00926BE0(c); }   // K3 direct target

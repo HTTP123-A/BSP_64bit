@@ -51,8 +51,13 @@ SunInWater sunInWater(const Beams& beams, Vec3 eye) {
     struct LightGroup { u8 a[0x1C]; Ref<LightNode> head; };
     const auto& group = *reinterpret_cast<const Ref<LightGroup>*>(reinterpret_cast<const u8*>(beams.model.get()) + 0x170);
     const Vec3 down = unit(group->head->next->light->direction);
-    const Vec3 direction{-down.x, -std::fabs(down.y), -down.z};
-    const float way = direction.y != 0 ? eye.y / direction.y : 0;
+    // Rebuild the two components from the rounded horizontal square.
+    const float square = 1.0f - down.y * down.y;
+    const float horizontal = std::sqrt(square);
+    const float radius = std::sqrt(down.x * down.x + down.z * down.z);
+    const float scale = radius != 0 ? 1.0f / radius : 0;
+    const Vec3 direction{-down.x * scale * horizontal, -std::sqrt(1.0f - square), -down.z * scale * horizontal};
+    const float way = eye.y / direction.y;
     return {direction, eye - direction * way};
 }
 void startBeam(Beams* self, Beam& beam, Vec3 middle) {
@@ -73,7 +78,10 @@ void writeBeam(Beams* self, const Beam& beam, const SunInWater& sun, u32 colour,
     const Vec3 at = beam.place;
     const float x = sun.place.x - at.x, z = sun.place.z - at.z, distance = std::sqrt(x * x + z * z);
     Vec3 side{1, 0, 0};                                                   // turned towards the middle
-    if (distance > 0.05f) side = {z / distance, 0, -x / distance};
+    if (distance > 0.05f) {
+        const float inverse = 1.0f / distance;
+        side = {z * inverse, 0, -x * inverse};
+    }
     Vec3 ends[2] = {{at.x - side.x * look.halfWidth, 0, at.z - side.z * look.halfWidth}, {at.x + side.x * look.halfWidth, 0, at.z + side.z * look.halfWidth}};
     auto* field = static_cast<WaveField*>(nullptr);
     if (self->field->object) field = reinterpret_cast<WaveField*>(static_cast<u8*>(self->field->object.get()) - offsetof(WaveField, watched));
@@ -94,15 +102,17 @@ void updateBeams(Beams* self, Camera* camera, float time) {
     if (self->settings.count == 0) return;
     const Vec3 eye = placeOf(camera);
     show(self->model.get(), eye.y < 0);
-    if (eye.y >= 0) return;
+    if (!(eye.y < 0)) return;
     self->before = self->now;
     self->now = self->settings.speed * time;
     if (self->before < 0) self->before = self->now;
     const SunInWater sun = sunInWater(*self, eye);
     for (u32 i = 0; i < self->shown; ++i) {
         Beam& beam = *self->beams[i].get();
-        if (beam.bornAt >= 0 && beam.endsAt < 0) maybeEndBeam(self, beam, sun.place, self->now - self->before);
-        else if (beam.bornAt < 0 || beam.endsAt < self->now) startBeam(self, beam, sun.place);
+        // An unordered timestamp takes the same branch as a negative one.
+        if (!(beam.bornAt >= 0)) startBeam(self, beam, sun.place);
+        else if (!(beam.endsAt >= 0)) maybeEndBeam(self, beam, sun.place, self->now - self->before);
+        else if (beam.endsAt < self->now) startBeam(self, beam, sun.place);
     }
     self->section->vertexCount = 4 * self->shown;
     self->section->primitiveCount = 2 * self->shown;

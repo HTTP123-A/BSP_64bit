@@ -1,5 +1,6 @@
 // xmenu651800f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/unit_state.h"   // the launches and locked guns of a unit live in its owner
 #include "xmenu651800f_calls.h"
 
 namespace game::xmenu651800f {
@@ -128,7 +129,7 @@ void HudUnitView_UpdateOrderAndView(s32 value, u32 arg1) {
                 if (object->field_28 == 0 || !(object->field_24 > 0.0) || !(pointer<HudUnitView>(value)->field_60 >= 0.0)) {
                     if (!(pointer<HudUnitView>(value)->field_60 >= 0.0)) break;
                     pointer<HudUnitView>(value)->field_60 = float(-1.0);
-                    pointer<HudUnitView>(value)->unitInstance_24->field_630 = -1;
+                    ::units::stateOf(pointer<HudUnitView>(value)->unitInstance_24.get()).launch.lastSlot = -1;
                     break;
                 }
             }
@@ -136,7 +137,7 @@ void HudUnitView_UpdateOrderAndView(s32 value, u32 arg1) {
             pointEffect.field_0 = float(value_60);
             if (0.0 > value_60) {
                 const double value_05 = pointEffect2.field_0;
-                pointer<HudUnitView>(value)->unitInstance_24->field_630 = -1;
+                ::units::stateOf(pointer<HudUnitView>(value)->unitInstance_24.get()).launch.lastSlot = -1;
                 auto* entityPose_2C2 = pointer<HudUnitView>(value)->entityPose_2C.get();
                 pointer<HudUnitView>(value)->field_60 = float(value_05);
                 const double value3 = !entityPose_2C2 ? 0.0 : entityPose_2C2->field_384;

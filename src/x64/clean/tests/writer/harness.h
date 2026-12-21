@@ -9,6 +9,11 @@
 #include <vector>
 
 namespace test {
+// the unit group of a unit (+284) lives in units::RoleState::group. A case writes the shell's word: the exe reads it there, and our body's owner takes it from
+// the shell when the body first asks (every case starts without owners, bsp_owners_reset). Asking the owner here would take the other words of the shell too early.
+inline void setGroup(const void* unit, const void* group) {
+    x32::m32(static_cast<x32::u32>(reinterpret_cast<std::uintptr_t>(unit)) + 0x284) = static_cast<x32::u32>(reinterpret_cast<std::uintptr_t>(group));
+}
 using namespace game;
 
 struct Random {

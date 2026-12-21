@@ -3,7 +3,7 @@
 #include "xnetwork763a80_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork763a80 {
+namespace game::xlayout763a80 {
 namespace {
 // 763A80
 void SessionMessage64_Read(SessionMessage63* self, s32 arg1) {
@@ -135,37 +135,11 @@ SessionMessage36* function_764940(SessionMessage36* self, u32 arg1) {
     return self;
 }
 
-// 764C20
-void STL_UninitFillN8(Object_8* self, s32 i, Object_9* object, u32, u32, u32) {
-    for (; i != 0; --i) {
-        if (self) {
-            self->field_0 = object->field_0;
-            self->field_4 = object->field_4;
-        }
-        self = advance(self, 8);
-    }
-}
-
 // 764D20
 SessionMessage36* SessionMessage88_ScalarDelete(SessionMessage36* self, u32 arg1) {
     self->slots = kTable_SessionMessageRoot;
     if (arg1 & 1) exe::free(self);
     return self;
-}
-
-// 7653F0
-// to polish: 4 places without a name
-void STL_CopyBackward8(Object_10* object, Object_10* object2, s32 arg3) {
-    if (object != object2) {
-        Object_11* object3 = pointer<Object_11>(arg3 - s32(addressOf(object2)));
-        for (;;) {
-            auto* object4 = advance(object2, -8);
-            at<s32>(object3, s32(addressOf(object4))) = at<s32>(object2, -8);
-            at<s32>(object3, s32(addressOf(object4)) + 4) = object4->field_4;
-            if (object4 == object) break;
-            object2 = object4;
-        }
-    }
 }
 
 // 765680
@@ -179,24 +153,6 @@ void SessionMessage_VOICEOVER_Read(SessionMessage* self, s32 arg1) {
     BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
     exe::BitCursor_ReadUnsignedByte(bitCursor, &self->kind, 8);
     exe::BitCursor_ReadOwnedString(bitCursor, &self->name);
-}
-
-// 766790
-// to polish: 2 places without a name
-Object_13* function_766790(Object_12* self, Object_13* object, s32 arg2, Object_14* object2, s32 arg4, Object_14* object3) {
-    if (object2 != object3) {
-        auto* child_8 = self->field_8.get();
-        auto* object4 = object2 + (s32(addressOf(child_8) - addressOf(object3)) >> 3);
-        Object_15* object5 = pointer<Object_15>(s32(addressOf(object2) - addressOf(object3)));
-        for (; object3 != child_8; ++object3) {
-            at<s32>(object5, s32(addressOf(object3))) = object3->field_0;
-            at<s32>(object5, s32(addressOf(object3)) + 4) = object3->field_4;
-        }
-        self->field_8.address = addressOf(object4);
-    }
-    object->field_4.address = addressOf(object2);
-    object->field_0 = arg2;
-    return object;
 }
 
 // 767450
@@ -219,6 +175,7 @@ SessionMessage* function_767970(SessionMessage* self, u32 arg1) {
     return self;
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage64_Read), "lanec_network", "SessionMessage64_Read", GAME_MEMBER(SessionMessage64_Read)},
     {EXE_ROW(fn::network::SessionMessage64_ScalarDelete), "lanec_network", "SessionMessage64_ScalarDelete", GAME_MEMBER(SessionMessage64_ScalarDelete)},
@@ -237,16 +194,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::function_764650), "lanec_network", "function_764650", GAME_MEMBER(function_764650)},
     {EXE_ROW(fn::network::SessionMessage36_ScalarDelete), "lanec_network", "SessionMessage36_ScalarDelete", GAME_MEMBER(SessionMessage36_ScalarDelete)},
     {EXE_ROW(fn::network::function_764940), "lanec_network", "function_764940", GAME_MEMBER(function_764940)},
-    {EXE_ROW(fn::network::STL_UninitFillN8), "lanec_network", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
     {EXE_ROW(fn::network::SessionMessage88_ScalarDelete), "lanec_network", "SessionMessage88_ScalarDelete", GAME_MEMBER(SessionMessage88_ScalarDelete)},
-    {EXE_ROW(fn::network::STL_CopyBackward8), "lanec_network", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
     {EXE_ROW(fn::network::SessionMessage_VOICEOVER_Write), "lanec_network", "SessionMessage_VOICEOVER_Write", GAME_MEMBER(SessionMessage_VOICEOVER_Write)},
     {EXE_ROW(fn::network::SessionMessage_VOICEOVER_Read), "lanec_network", "SessionMessage_VOICEOVER_Read", GAME_MEMBER(SessionMessage_VOICEOVER_Read)},
-    {EXE_ROW(fn::network::fn_766790), "lanec_network", "function_766790", GAME_MEMBER(function_766790)},
     {EXE_ROW(fn::network::SessionMessage_VOICEDATA_IsType), "lanec_network", "SessionMessage_VOICEDATA_IsType", GAME_STDCALL(SessionMessage_VOICEDATA_IsType)},
     {EXE_ROW(fn::network::function_767970), "lanec_network", "function_767970", GAME_MEMBER(function_767970)},
 };
-extern "C" const x32::Fn k3a_00766790 = GAME_MEMBER(function_766790); extern "C" void k3_00766790(x32::Cpu& c) { k3a_00766790(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

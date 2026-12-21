@@ -1,6 +1,8 @@
 // gunners.h - the computer's gun crews, one step each: find out where the target will be, turn the gun, add a human error, decide whether to fire.
 #pragma once
 #include "aiming.h"
+#include "own/ships/unit_state.h"
+#include "own/weapons/director/state/settings.h"
 #include "sectors.h"
 
 namespace weapon_cpp::gunners {
@@ -12,7 +14,7 @@ inline bool isWorthKeeping(const Actor* target, const Unit* unit) {
 }
 inline void dropBadTarget(Crew* crew) { if (!isWorthKeeping(orderedTarget(crew), crew->unit)) forgetTarget(crew); }
 inline bool computerAims(const Crew* crew) { return isComputerPlayer(crew->unit->controllingPlayer); }
-inline bool isLocked(const Gun* gun, LockedWeapons group) { return gun->unit != nullptr && (gun->unit->lockedWeapons & group) != 0; }
+inline bool isLocked(const Gun* gun, LockedWeapons group) { return gun->unit != nullptr && (::units::stateOf(gun->unit).lockedWeapons & group) != 0; }
 inline float randomDegrees(float most) { return randomBetween(0.0f, most) * kDegree; }
 struct Aim { Vec3 point; float distance; };
 inline Aim aimAhead(Gun* gun, const Unit* unit, Actor* target) {
@@ -43,7 +45,7 @@ inline float nextErrorSize(BulletCrew* crew, Actor* target, const Angles& wanted
 inline void drift(AimError& e, float dt, float distance) {
     e.yaw += e.yawRate * dt;
     e.pitch += e.pitchRate * dt;
-    const float most = 25.0f / distance;                                     // never more than 25 m beside the target
+    const float most = weapon_ranges::maxAimError / distance;                                     // never more than 25 m beside the target
     for (float* const axis : {&e.yaw, &e.pitch}) {
         if (sizeOf(*axis) <= most) continue;
         *axis = held(*axis, -most, most);
@@ -111,11 +113,11 @@ inline void __fastcall shellCrewStep(ShellCrew* crew, Edx, float dt) {
 // ---- depth charges: dropped when the submarine is, or will be, below the ship
 inline bool isAboveSubmarine(const DepthChargeCrew* crew, const Vec3& submarine, const Vec3& velocity) {
     const Vec3 ship = positionOf(crew->unit);
-    const float sinkTime = (ship.y - submarine.y - 15.0f) / crew->gun->ammunition->shot->sinkSpeed;                      // to 15 m above it
+    const float sinkTime = (ship.y - submarine.y - weapon_ranges::depthChargeClearance) / crew->gun->ammunition->shot->sinkSpeed;                      // to 15 m above it
     const Vec3 meeting = submarine + velocity * larger(0.0f, sinkTime);
     const float gap2 = smaller(length2(flat(ship - meeting)), length2(flat(ship - submarine)));
     const float radius = depthChargeSkills()[crew->level].radius;
-    return gap2 < larger(10000.0f, radius * radius);                         // 100 m always count as close
+    return gap2 < larger(weapon_ranges::minDepthChargeRadiusSquared, radius * radius);                         // 100 m always count as close
 }
 inline void __fastcall depthChargeCrewStep(DepthChargeCrew* crew, Edx, float dt) {
     dropBadTarget(crew);
@@ -144,7 +146,7 @@ inline void __fastcall depthChargeCrewStep(DepthChargeCrew* crew, Edx, float dt)
 inline bool wantsToFire(const SpotCrew* crew, float distance) {
     const Angles& is = crew->gun->now;
     const float off = gapBetween(is.pitch, crew->wanted.pitch) + gapBetween(is.yaw, crew->wanted.yaw);
-    return crew->firing != 0 ? distance <= crew->range + 20.0f && off <= 9.0f * kDegree : distance < crew->range - 40.0f && off < 6.0f * kDegree;
+    return crew->firing != 0 ? distance <= crew->range + weapon_ranges::stopFireMargin && off <= 9.0f * kDegree : distance < crew->range - weapon_ranges::startFireMargin && off < 6.0f * kDegree;
 }
 inline void __fastcall holdTriggerFor(SpotCrew* crew, Edx, bool wish, float dt) {                // a wish counts after it has lasted for a moment
     if ((crew->wishesToFire != 0) != wish) {
@@ -155,7 +157,7 @@ inline void __fastcall holdTriggerFor(SpotCrew* crew, Edx, bool wish, float dt) 
         if (crew->wishLeft <= 0.0f) crew->firing = crew->wishesToFire;
     }
     if (Actor* const target = targetOf(crew)) (void)isKind(target, 2);       // the exe asks and drops the answer (8FEF9A..8FEFB0)
-    trigger(crew->gun, crew->firing != 0);
+    vcall<void, exe::slot::gun::trigger>(crew->gun, crew->firing);           // the byte as it is (8FEFB5 movzx)
 }
 inline void chooseSpot(SpotCrew* crew, Actor* target) {
     const Vec3 box{0.6f, 0.6f, 0.6f};
@@ -172,9 +174,8 @@ inline void __fastcall spotCrewStep(SpotCrew* crew, Edx, float dt) {
     rest(crew, dt, gun);
     if (!computerAims(crew) || gun == nullptr) return;
     if (orderedTarget(crew) != nullptr && gun->unit != nullptr) {
-        struct Guard { uint8_t unknown000[0x221], awake; };                  // ?
-        const Guard* const guard = static_cast<const Guard*>(guardOf(gun->unit));
-        if (guard != nullptr && guard->awake == 0) forgetTarget(crew);
+        const void* const director = guardOf(gun->unit);
+        if (director != nullptr && ::weapons::director::settingsOf(director).antiAir == 0) forgetTarget(crew);
     }
     Actor* const target = targetOf(crew);
     if (target == nullptr) return;

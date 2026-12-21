@@ -9,7 +9,8 @@ that loses its tests again, or a new generated row without them, fails. --update
 --plant VA: run as if the C++ body of VA had no test (proof that the check fails on the planted bug). Exit 0 = ok, 1 = new rows, 2 = cannot run.
 poison1219 19.12: also the std::map / std::set rows of own/shared/library_trees.inc (one template body per kind, library_trees.h / tree_core.h): 004A67C0's
 C++-only frees came from insert(hint) and the checked ++ / -- without the exe's tests. Plant: the gate1095 tree (--tree E:/BSP_wt/gate1095_wt) gives 375 NEW rows."""
-import os, re, sys, struct
+import os, re, sys, struct, hashlib
+from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__))
 a = sys.argv[1:]
 def opt(n, d=None):
@@ -36,7 +37,7 @@ def raw(v, n):
         if s <= v < s + rs: return d[rp + v - s: rp + v - s + n]
     return b''
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-def sites(va, limit=20000):   # call sites of 00BF6713 in the exe function at va: recursive descent, conditional and direct jumps followed, calls not
+def sites(va, limit=20000, jumps=None):   # call sites of 00BF6713 in the exe function at va: recursive descent, conditional and direct jumps followed, calls not
     seen, todo, out = set(), [va], []
     while todo and len(seen) < limit:
         x = todo.pop()
@@ -47,7 +48,10 @@ def sites(va, limit=20000):   # call sites of 00BF6713 in the exe function at va
             if m == 'call' and ins.op_str == hex(INVALID): out.append(x)
             if m.startswith('ret') or m == 'int3': break
             if m == 'jmp':
-                try: x = int(ins.op_str, 16); continue
+                try:
+                    x = int(ins.op_str, 16)
+                    if jumps is not None: jumps.add(x)
+                    continue
                 except ValueError: break
             if m[0] == 'j' or m.startswith('loop'):
                 try: todo.append(int(ins.op_str, 16))
@@ -111,6 +115,71 @@ def checked_forwarder(target, f, body, checked):
         return bool(re.search(r'^inline \w+ %s\(Word self\) \{ return callVia<\w+>\(k3_%08X, [\w:]+, self\); \}$' %
                               (m[1], target), h.read(), re.M))
 
+# Conditional tails and adjusted receivers need more than a matching call name.
+# Pin the reviewed caller, adapter and checked implementation together. Any change
+# requires another review. --update never refreshes this evidence.
+own = Path(TREE) / 'src/x64/clean/own'
+def source(path):
+    return path.read_text(encoding='utf-8') if path.is_file() else ''
+
+def function(path, name):
+    m = re.search(r'^\w+ ' + name + r'\([^\n]*?\) \{(?:[^\n]*\}$|.*?^\})', source(path), re.M | re.S)
+    return m[0] if m else ''
+
+def hand_body(name):
+    world = Path(TREE) / 'src/game/world'
+    if name == 'sea::modifierProduct':
+        return function(own / 'units/power_ups.cpp', 'factorFor')
+    if name == 'other::BSP_TrafficManager_RebuildLayers':
+        return function(world / 'scene_data/src/scd_port4_rl.h', 'traffic_rebuild_layers_body')
+    if name == 'other::BSP_ObserverEdges_DispatchSchedule':
+        return function(world / 'game_world/src/gw_world4.h', 'observer_dispatch_schedule_' + format(symbols[name], 'x'))
+    if name == 'hud::BSP_GuiMovie_Skip':
+        return function(own / 'menu/widgets/icons_texts.cpp', 'filmSkip')
+    return ''
+
+symbols = {}
+for line in source(Path(TREE) / 'src/game/exe/exe.tsv').splitlines():
+    if line.startswith('fn\t'):
+        _, va, name, *_ = line.split('\t')
+        symbols[name] = int(va, 16)
+
+def adapter(f, body, name):
+    if 'leaveTo(c, entry, game::exe::fn::' + name + ')' in body: return 'leaveTo'
+    if 'call(::game::exe::fn::' + name + ',' in body: return 'call'
+    header = own / re.sub(r'_\d+\.cpp$', '_calls.h', f)
+    for line in source(header).splitlines():
+        m = re.match(r'inline \S+ (\w+)\(', line)
+        if m and 'exe::' + m[1] + '(' in body and ('k3_%08X, game::exe::fn::%s,' % (symbols[name], name)) in line:
+            return line
+    return ''
+
+def digest(*parts):
+    return hashlib.sha256('\0'.join(parts).encode()).hexdigest()
+
+reviews = {}
+for line in source(Path(HERE) / 'iter_tails.tsv').splitlines():
+    if not line or line.startswith('#'): continue
+    caller, name, proof = line.split('\t')
+    if caller in symbols and name in symbols: reviews[symbols[caller]] = (name, proof)
+targets = {symbols[name] for name, _ in reviews.values()}
+sources = {}
+def reviewed_tail(va, seen):
+    if va in seen or '%08X' % va == PLANT: return False
+    f, body = sources.get(va, ('', ''))
+    review = reviews.get(va)
+    if not review: return False
+    name, proof = review
+    target = symbols[name]
+    if '%08X' % target == PLANT: return False
+    jumps = set()
+    failures = sites(va, jumps=jumps)
+    if not failures or target not in jumps or failures != sites(target): return False
+    bridge = adapter(f, body, name)
+    callee = sources.get(target, ('', ''))[1]
+    if not bridge or not callee or digest(body, bridge, callee) != proof: return False
+    return bool(TEST.search(callee) or 'invalid_param(e)' in callee or reviewed_tail(target, seen | {va}))
+
 rows = {}
 checked = set()
 forwarders = {}
@@ -122,6 +191,7 @@ import itertools
 for va, f, body in itertools.chain(bodies(), template_rows()):
     if va < 0x401000 or va >= 0xC85000: continue
     k = '%08X' % va
+    if va in targets or va in reviews: sources[va] = (f, body)
     if ONLY and k not in needed: continue
     has = bool(TEST.search(body)) and k != PLANT
     if has: checked.add(va)
@@ -130,19 +200,26 @@ for va, f, body in itertools.chain(bodies(), template_rows()):
         target = tail_target(va)
         if target is not None: forwarders[k] = (target, f, body)
     rows.setdefault(k, [f, has])[1] |= has   # a row written twice (two owners): any body with a test counts
+for name, _ in reviews.values():
+    body = hand_body(name)
+    if body: sources[symbols[name]] = ('', body)
 bad = {}
 for k, (f, has) in sorted(rows.items()):
     if has or (k in forwarders and checked_forwarder(*forwarders[k], checked)): continue
     s = sites(int(k, 16))
-    if s: bad[k] = (len(s), f)
+    if s and not reviewed_tail(int(k, 16), set()): bad[k] = (len(s), f)
 old = {l.split('\t')[0] for l in open(BASE, encoding='utf-8') if l.strip() and not l.startswith('#')} if os.path.exists(BASE) else set()
+why = {l.split('\t')[0]: l.rstrip('\n').split('\t')[3] for l in open(BASE, encoding='utf-8') if l.count('\t') >= 3 and not l.startswith('#')} if os.path.exists(BASE) else {}   # 4th column: why the row may stay (kept by --update)
 new = sorted(k for k in bad if k not in old)
 if UPDATE and ONLY: print('iter_check: --update needs every row (no --rows)'); sys.exit(2)
+if UPDATE and new:
+    print('iter_check: refusing to add new rows: ' + ' '.join(new))
+    sys.exit(1)
 if UPDATE:
     hdr = [l for l in open(BASE, encoding='utf-8') if l.startswith('#')] if os.path.exists(BASE) else []
     if not hdr: hdr = ['# iter_baseline.tsv - generated / lane C rows whose exe calls 00BF6713 (checked iterator) and whose C++ body has no such test (iter_check.py, gate1095 19.12).\n',
                        '# Old debt, sent to the row owners: fix one by putting the exe\'s tests back (see own/generated_menu/xmenu50a380e_01.cpp), then drop its line. va<TAB>exe sites<TAB>file\n']
-    open(BASE, 'w', encoding='utf-8', newline='\n').write(''.join(hdr) + ''.join('%s\t%d\t%s\n' % (k, n, f) for k, (n, f) in sorted(bad.items())))
+    open(BASE, 'w', encoding='utf-8', newline='\n').write(''.join(hdr) + ''.join('%s\t%d\t%s%s\n' % (k, n, f, '\t' + why[k] if k in why else '') for k, (n, f) in sorted(bad.items())))
     print('iter_check: baseline written, %d rows' % len(bad)); sys.exit(0)
 print('iter_check: %d rows, %d without the exe\'s checked-iterator tests (%d in iter_baseline.tsv), %d NEW%s' % (len(rows), len(bad), len(bad) - len(new), len(new), (': ' + ' '.join('%s (%d sites, %s)' % (k, bad[k][0], bad[k][1]) for k in new[:8])) if new else ''))
 sys.exit(1 if new else 0)

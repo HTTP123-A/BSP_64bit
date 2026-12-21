@@ -1,0 +1,528 @@
+kind	type	word	how	function	count	behind	flights
+FAULT	Airframe	+C18 landing.landingTries	read	game::xweapons84bf00y::enter_84BF00	260469	191	WW5_ckpt 26538, WW5_ijn12 17945, WW5_menu 12177, WW5_siege11 106724, WW5_usn03 57416, WW5_usn05 39669
+FAULT	EnginePower	+58 engineSound	read	planes_plane_fx_component_step::startChannel	558519	22	WW5_ckpt 80836, WW5_ijn12 36000, WW5_menu 24816, WW5_siege11 214281, WW5_trn9 4800, WW5_usn03 117986, WW5_usn05 79800
+FAULT	EnginePower	+DC roarSound	read	game::xeffects7caad0e::EffectVector_Destruct	560	299	WW5_ckpt 156, WW5_ijn12 20, WW5_menu 84, WW5_siege11 92, WW5_trn9 4, WW5_usn03 120, WW5_usn05 84
+same	Airframe	+900 status.state	read	game::xplanes7f3500e::enter_7F4BA0	74	0	WW5_ckpt 28, WW5_ijn12 5, WW5_menu 7, WW5_siege11 16, WW5_trn9 1, WW5_usn03 10, WW5_usn05 7
+same	Airframe	+900 status.state	read	plaw::Gather	279082	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 58945, WW5_usn05 39879
+same	Airframe	+900 status.state	read	game::xai99d300c::enter_99D300	472420	0	WW5_ckpt 57048, WW5_ijn12 35980, WW5_menu 23215, WW5_siege11 189627, WW5_trn9 4796, WW5_usn03 95324, WW5_usn05 66430
+same	Airframe	+900 status.state	read	game::xplanes84dc50e::PlaneSquadronCommandBlock_BeginCommand	25	0	WW5_ckpt 12, WW5_ijn12 5, WW5_siege11 8
+same	Airframe	+900 status.state	read	game::xai99c8b0e::PilotBot_UpdateAvoidance	3669	0	WW5_ckpt 3062, WW5_usn03 607
+same	Airframe	+900 status.state	read	game::xmenu68c0b0o::enter_68C1F0	75899	0	WW5_menu 14382, WW5_siege11 61517
+same	Airframe	+900 status.state	read	camx::GatherChase	3258	0	WW5_usn03 3258
+same	Airframe	+900 status.state	read	??$adapt@$01$MP6A_NPEAUPlayScreen@input@@@Z1?takesGameInput@2@YA_N0@Z@?$FnT@P6A_NPEAUPlayScreen@input@@@Z@x32@@SAXAEAUCpu@1@@Z	3087	0	WW5_usn03 3087
+same	Airframe	+900 status.state	read	game::xeffects60abd0f::enter_60ABD0	3086	0	WW5_usn03 3086
+same	Airframe	+900 status.state	read	script_lua_binding_get_player_act_weapon::getPlayerActWeapon	101	0	WW5_usn03 101
+same	Airframe	+900 status.state	read	game::xai9b3c60e::BotTaskLand_StateRule	3589	0	WW5_usn03 3589
+same	Airframe	+904 status.isLanding	read	game::xplanes99a980e::TakeoffTask_Construct	31	0	WW5_ckpt 28, WW5_usn03 3
+same	Airframe	+904 status.isLanding	read	game::planes::isInTheWay	7670	0	WW5_ckpt 5624, WW5_usn03 2046
+same	Airframe	+904 status.isLanding	read	game::xai9b33a0e::BotApproachLand_Update	3589	0	WW5_usn03 3589
+same	Airframe	+908 status.stateSeconds	read	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	Airframe	+908 status.stateSeconds	read	game::xai99d300c::enter_99D300	181030	0	WW5_ckpt 20182, WW5_ijn12 8995, WW5_menu 9941, WW5_siege11 64826, WW5_trn9 2398, WW5_usn03 41473, WW5_usn05 33215
+same	Airframe	+908 status.stateSeconds	read	??$to_rule_9cfc70@UPortMem@x32@@@a3@@YAIAEAUPortMem@x32@@IPEBI@Z	1316	0	WW5_ckpt 1163, WW5_usn03 153
+same	Airframe	+908 status.stateSeconds	read	game::xshared9ce2c0f::TakeoffStateTakeoff_Step	2621	0	WW5_ckpt 2315, WW5_usn03 306
+same	Airframe	+90C status.waterFill	read	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	Airframe	+994 bay.count	read	game::planes::beginAirframe	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	Airframe	+AA0 status.launchDelay	read	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	Airframe	+AA0 status.launchDelay	read	game::xmixed9cfb60r::TakeoffStateSlow_ShouldLeave	28	0	WW5_ckpt 25, WW5_usn03 3
+same	Airframe	+C20 bay.queue.pending	read	ultra::aiclean::follow	43349	0	WW5_ckpt 5715, WW5_menu 3666, WW5_siege11 7291, WW5_usn03 13391, WW5_usn05 13286
+same	Airframe	+C20 bay.queue.pending	read	??$lb_approach_update_t@NUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@IM@Z	4180	0	WW5_siege11 4180
+same	Airframe	+C20 bay.queue.pending	read	??$lb_approach_update_t@MUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@IM@Z	47	0	WW5_siege11 47
+same	Airframe	+C25 bay.queue.dropping	read	game::xai9c26d0e::BotStateMoveToCircle_Tick	14638	0	WW5_ckpt 4273, WW5_ijn12 8995, WW5_menu 233, WW5_siege11 710, WW5_usn03 427
+same	Airframe	+C25 bay.queue.dropping	read	game::xai9be150e::BotStateMoveToTask_Tick	7625	0	WW5_ckpt 1658, WW5_menu 83, WW5_siege11 5398, WW5_usn03 486
+same	Airframe	+C25 bay.queue.dropping	read	ultra::aiclean::follow	43477	0	WW5_ckpt 5715, WW5_menu 3666, WW5_siege11 7291, WW5_usn03 13519, WW5_usn05 13286
+same	Airframe	+C25 bay.queue.dropping	read	??$mt_statetick_9c18c0@UPortMem@x32@@@a3@@YAIAEAUPortMem@x32@@IPEBI@Z	18444	0	WW5_menu 1561, WW5_siege11 3111, WW5_usn03 7129, WW5_usn05 6643
+same	Airframe	+C25 bay.queue.dropping	read	??$lb_approach_update_t@NUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@IM@Z	4275	0	WW5_siege11 4275
+same	Airframe	+C25 bay.queue.dropping	read	game::xai9b8420e::BotTaskLevelBomb_EnterAttackState	5	0	WW5_siege11 5
+same	Airframe	+C25 bay.queue.dropping	read	??$lb_approach_update_t@MUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@IM@Z	49	0	WW5_siege11 49
+same	Airframe	+C25 bay.queue.dropping	read	game::xai9b59f0e::BotStateLevelBombRelease_Enter	5	0	WW5_siege11 5
+same	Airframe	+C25 bay.queue.dropping	read	game::xai9b59f0e::BotStateLevelBombRelease_Tick	306	0	WW5_siege11 306
+same	Airframe	+C54 bay.loadout	read	weapons::racks::init	119	0	WW5_ckpt 12, WW5_ijn12 10, WW5_menu 21, WW5_siege11 30, WW5_trn9 1, WW5_usn03 21, WW5_usn05 24
+same	Airframe	+C54 bay.loadout	read	game::ai::valueOf	39767	0	WW5_menu 1890, WW5_siege11 37877
+same	Airframe	+C64 attitude.pitch	read	ultra::aiclean::attitudeOf	68580	0	WW5_ckpt 6788, WW5_menu 3106, WW5_siege11 9264, WW5_usn03 22850, WW5_usn05 26572
+same	Airframe	+C64 attitude.pitch	read	??$adapt@$01$MP6AMPEAUPilotCommand@xmission985920e@game@@@Z1?PilotCommand_GetPitchTargetOrLive@?A0x3b25c886@23@YAM0@Z@?$FnT@P6AMPEAUPilotCommand@xmission985920e@game@@@Z@x32@@SAXAEAUCpu@1@@Z	34290	0	WW5_ckpt 3394, WW5_menu 1553, WW5_siege11 4632, WW5_usn03 11425, WW5_usn05 13286
+same	Airframe	+C64 attitude.pitch	read	game::xai99c8b0e::enter_99D0A0	60879	0	WW5_ckpt 9448, WW5_ijn12 8905, WW5_menu 4102, WW5_siege11 30888, WW5_trn9 484, WW5_usn03 6457, WW5_usn05 595
+same	Airframe	+C64 attitude.pitch	read	game::xai99d300c::enter_99D300	132393	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 28070, WW5_usn05 19929
+same	Airframe	+C64 attitude.pitch	read	game::xshared9ce2c0f::TakeoffStateTakeoff_Step	1316	0	WW5_ckpt 1163, WW5_usn03 153
+same	Airframe	+C64 attitude.pitch	read	game::xai9bafc0e::BotTaskPullUp_Construct	110	0	WW5_siege11 110
+same	Airframe	+C64 attitude.pitch	read	game::xai9b9f20e::BotTaskTightTurn_Tick	348	0	WW5_siege11 348
+same	Airframe	+C64 attitude.pitch	read	game::xai9b59f0e::BotStateLevelBombRelease_Enter	5	0	WW5_siege11 5
+same	Airframe	+C64 attitude.pitch	read	game::xai9a76e0e::BotStateDogfightAvoidRoll_Weight	47	0	WW5_siege11 15, WW5_usn03 32
+same	Airframe	+C64 attitude.pitch	read	game::xai9a76e0e::BotStateDogfightAvoid_CommonTick	210	0	WW5_siege11 52, WW5_usn03 158
+same	Airframe	+C64 attitude.pitch	read	??$hud_plane_instruments@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IMII@Z	3086	0	WW5_usn03 3086
+same	Airframe	+C64 attitude.pitch	read	??$dive_aim_heading_t@NUGame32Env@guns@@@w5c@weapon@@YAMAEAUGame32Env@guns@@I@Z	3957	0	WW5_usn03 3957
+same	Airframe	+C64 attitude.pitch	read	??$dive_aim_heading_t@MUGame32Env@guns@@@w5c@weapon@@YAMAEAUGame32Env@guns@@I@Z	122	0	WW5_usn03 122
+same	Airframe	+C68 attitude.roll	read	ultra::aiclean::attitudeOf	68580	0	WW5_ckpt 6788, WW5_menu 3106, WW5_siege11 9264, WW5_usn03 22850, WW5_usn05 26572
+same	Airframe	+C68 attitude.roll	read	game::xai99c8b0e::BotTask_CommandedHeading	40093	0	WW5_ckpt 3394, WW5_menu 1553, WW5_siege11 10435, WW5_usn03 11425, WW5_usn05 13286
+same	Airframe	+C68 attitude.roll	read	ultra::aiclean::follow	34290	0	WW5_ckpt 3394, WW5_menu 1553, WW5_siege11 4632, WW5_usn03 11425, WW5_usn05 13286
+same	Airframe	+C68 attitude.roll	read	followGround	127909	0	WW5_ckpt 12085, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 27372, WW5_usn05 19929
+same	Airframe	+C68 attitude.roll	read	game::xai99d300c::enter_99D300	132393	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 28070, WW5_usn05 19929
+same	Airframe	+C68 attitude.roll	read	game::xai99ba10e::PilotBot_RepairCommandBands	132640	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6215, WW5_siege11 52340, WW5_trn9 1199, WW5_usn03 28091, WW5_usn05 19929
+same	Airframe	+C68 attitude.roll	read	game::xai9b9f20e::BotTaskTightTurn_Tick	348	0	WW5_siege11 348
+same	Airframe	+C68 attitude.roll	read	game::xai99c8b0e::PilotBot_ShapeTerrainBand	1058	0	WW5_siege11 1058
+same	Airframe	+C68 attitude.roll	read	ai_bot_state_dogfight_maneuver_tick::tick	2201	0	WW5_siege11 886, WW5_usn03 1315
+same	Airframe	+C68 attitude.roll	read	game::xai9b59f0e::BotStateLevelBombRelease_Enter	5	0	WW5_siege11 5
+same	Airframe	+C68 attitude.roll	read	game::xai9a76e0e::BotStateDogfightAvoidTurn_Weight	47	0	WW5_siege11 15, WW5_usn03 32
+same	Airframe	+C68 attitude.roll	read	game::xai9a76e0e::BotStateDogfightAvoidTurn_Enter	27	0	WW5_siege11 8, WW5_usn03 19
+same	Airframe	+C68 attitude.roll	read	game::xai9a76e0e::BotStateDogfightAvoidRoll_Enter	20	0	WW5_siege11 7, WW5_usn03 13
+same	Airframe	+C68 attitude.roll	read	??$hud_plane_instruments@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IMII@Z	3086	0	WW5_usn03 3086
+same	Airframe	+C68 attitude.roll	read	game::ai_bot_state_dogfight_avoid_turn_tick::BotStateDogfightAvoidTurn_Tick	1	0	WW5_usn03 1
+same	Airframe	+C68 attitude.roll	read	??$dive_aim_heading_t@NUGame32Env@guns@@@w5c@weapon@@YAMAEAUGame32Env@guns@@I@Z	1711	0	WW5_usn03 1711
+same	Airframe	+C68 attitude.roll	read	??$dive_aim_heading_t@MUGame32Env@guns@@@w5c@weapon@@YAMAEAUGame32Env@guns@@I@Z	56	0	WW5_usn03 56
+same	Airframe	+C70 attitude.headingRate	read	ai_plane_squadron_formation_station_point::stationPoint	43569	0	WW5_ckpt 5723, WW5_menu 3680, WW5_siege11 7311, WW5_usn03 13555, WW5_usn05 13300
+same	Airframe	+C70 attitude.headingRate	read	ultra::aiclean::attitudeOf	68580	0	WW5_ckpt 6788, WW5_menu 3106, WW5_siege11 9264, WW5_usn03 22850, WW5_usn05 26572
+same	Airframe	+C7C attitude.climb	read	followGround	127909	0	WW5_ckpt 12085, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 27372, WW5_usn05 19929
+same	Airframe	+C84 attitude.climbBefore	read	game::xai99d300c::enter_99D300	73681	0	WW5_ckpt 8252, WW5_ijn12 8995, WW5_menu 4639, WW5_siege11 30685, WW5_trn9 1199, WW5_usn03 13268, WW5_usn05 6643
+same	Airframe	+E8C status.commandTime	read	??$mbomb_drop_t@MUGame32Env@guns@@@w5f@weapon@@YAXAEAUGame32Env@guns@@IIII@Z	93	0	WW5_siege11 80, WW5_usn03 13
+same	BotAim	+28 offsetX	read	transformPoint	84948	0	WW5_menu 5178, WW5_siege11 40296, WW5_usn03 20044, WW5_usn05 19430
+same	BotAim	+28 offsetX	read	game::xai9ca310e::BotApproachStrafe_RearmTargetPoint	142	0	WW5_menu 11, WW5_siege11 130, WW5_usn03 1
+same	BotAim	+2C offsetY	read	game::xai9ca310e::BotApproachStrafe_RearmTargetPoint	142	0	WW5_menu 11, WW5_siege11 130, WW5_usn03 1
+same	BotAim	+30 offsetZ	read	hot::transformPoint	2601	0	WW5_menu 216, WW5_siege11 726, WW5_usn03 1118, WW5_usn05 541
+same	BotAim	+30 offsetZ	read	game::xai9ca310e::BotApproachStrafe_RearmTargetPoint	142	0	WW5_menu 11, WW5_siege11 130, WW5_usn03 1
+same	BotStates	+8 entries	read	game::ai::StateNames::rememberBlock	19416	0	WW5_ckpt 5488, WW5_duel10 416, WW5_ijn12 1302, WW5_menu 2472, WW5_siege11 7268, WW5_trn9 164, WW5_usn03 1844, WW5_usn05 462
+same	BotStates	+8 entries	read	??$append@$07$0EBAPOA@$0EBBMKA@@library@game@@YAXPEAUVectorObject@01@PEBX@Z	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+same	BotStates	+C entries	read	??$append@$07$0EBAPOA@$0EBBMKA@@library@game@@YAXPEAUVectorObject@01@PEBX@Z	24612	0	WW5_ckpt 6900, WW5_duel10 528, WW5_ijn12 1641, WW5_menu 3105, WW5_siege11 9201, WW5_trn9 207, WW5_usn03 2400, WW5_usn05 630
+same	BotStates	+10 entries	read	game::ai::StateNames::rememberBlock	9708	0	WW5_ckpt 2744, WW5_duel10 208, WW5_ijn12 651, WW5_menu 1236, WW5_siege11 3634, WW5_trn9 82, WW5_usn03 922, WW5_usn05 231
+same	BotStates	+10 entries	read	??$append@$07$0EBAPOA@$0EBBMKA@@library@game@@YAXPEAUVectorObject@01@PEBX@Z	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+same	CameraLens	+184 fog	read	game::UCountedObject::?$Counted::set	270	0	WW5_ckpt 33, WW5_duel10 33, WW5_ijn12 28, WW5_menu 74, WW5_siege11 18, WW5_trn9 28, WW5_usn03 28, WW5_usn05 28
+same	CameraLens	+184 fog	read	game::destroyCamera	349	0	WW5_ckpt 33, WW5_duel10 78, WW5_ijn12 32, WW5_menu 96, WW5_siege11 14, WW5_trn9 32, WW5_usn03 32, WW5_usn05 32
+same	CameraZoom	+1C0 shake	read	camx::LoadCam	98918	0	WW5_ckpt 3264, WW5_duel10 53002, WW5_ijn12 16328, WW5_menu 4288, WW5_trn9 12358, WW5_usn03 1744, WW5_usn05 7934
+same	CameraZoom	+1C0 shake	read	UMovieRunner::?$MovieGame::LoadMovie	19604	0	WW5_ckpt 4924, WW5_ijn12 4816, WW5_usn03 5312, WW5_usn05 4552
+same	CameraZoom	+1C0 shake	read	camx::LoadChase	12106	0	WW5_usn03 12106
+same	CameraZoom	+2B8 aim	read	camx::LoadCam	49459	0	WW5_ckpt 1632, WW5_duel10 26501, WW5_ijn12 8164, WW5_menu 2144, WW5_trn9 6179, WW5_usn03 872, WW5_usn05 3967
+same	CameraZoom	+2B8 aim	read	camx::LoadChase	6053	0	WW5_usn03 6053
+same	CloudPuffs	+1C puffs	read	effects::destructBody	1	0	WW5_ckpt 1
+same	CloudPuffs	+20 puffs	read	effects::destructBody	1	0	WW5_ckpt 1
+same	CloudPuffs	+20 puffs	read	??$resizeWords@$0LMDBIA@@library@game@@YAXPEAU?$Array@I@1@H@Z	1	0	WW5_ckpt 1
+same	CloudPuffs	+24 puffs	read	??$resizeWords@$0LMDBIA@@library@game@@YAXPEAU?$Array@I@1@H@Z	1	0	WW5_ckpt 1
+same	EnginePower	+34 speed	read	planes_plane_fx_component_step::beginEngines	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	EnginePower	+38 speedWanted	read	planes_plane_fx_component_step::beginEngines	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	EnginePower	+3C speedRate	read	planes_plane_fx_component_step::beginEngines	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	EnginePower	+58 engineSound	read	planes_plane_fx_component_step::collectSounds	280157	0	WW5_ckpt 41221, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107169, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+same	EnginePower	+58 engineSound	read	game::xplanes4011d0::RetainedReference_AssignFromSlot	521	0	WW5_ckpt 128, WW5_ijn12 15, WW5_menu 63, WW5_siege11 123, WW5_trn9 3, WW5_usn03 126, WW5_usn05 63
+same	EnginePower	+58 engineSound	read	planes_plane_fx_component_step::step	279809	0	WW5_ckpt 41101, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 58951, WW5_usn05 39879
+same	EnginePower	+58 engineSound	read	game::xsound7787c0e::PlaneEngineSound_StepParams	2242748	0	WW5_ckpt 325906, WW5_ijn12 143960, WW5_menu 99096, WW5_siege11 860420, WW5_trn9 19192, WW5_usn03 475142, WW5_usn05 319032
+same	EnginePower	+84 sirenSound	read	planes_plane_fx_component_step::collectSounds	280157	0	WW5_ckpt 41221, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107169, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+same	EnginePower	+B0 windSound	read	planes_plane_fx_component_step::collectSounds	280157	0	WW5_ckpt 41221, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107169, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+same	EnginePower	+DC roarSound	read	planes_plane_fx_component_step::collectSounds	280157	0	WW5_ckpt 41221, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107169, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+same	EnginePower	+DC roarSound	read	game::xeffects7caad0e::EffectHolder_StopEffectC	299	0	WW5_ckpt 70, WW5_ijn12 10, WW5_menu 42, WW5_siege11 61, WW5_trn9 2, WW5_usn03 72, WW5_usn05 42
+same	Estimate	+0 heading	read	ships::beginEstimate	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Estimate	+4 x	read	ships::beginEstimate	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Estimate	+8 y	read	ships::beginEstimate	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Estimate	+C z	read	ships::beginEstimate	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Estimate	+14 speed	read	ships::beginEstimate	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	FlightMotion	+0 several words	read	plaw::Gather	279082	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 58945, WW5_usn05 39879
+same	FlightMotion	+18 velocity	read	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+same	FlightMotion	+18 velocity	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	FlightMotion	+18 velocity	read	ue32_unit_copy_vec_ac8_7bbb70	2465063	0	WW5_ckpt 176890, WW5_ijn12 60449, WW5_menu 95723, WW5_siege11 991294, WW5_trn9 7197, WW5_usn03 753324, WW5_usn05 380186
+same	FlightMotion	+18 velocity	read	game::planes::collide	264432	0	WW5_ckpt 29094, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_usn03 57980, WW5_usn05 39879
+same	FlightMotion	+1C velocity	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	FlightMotion	+1C velocity	read	ue32_unit_copy_vec_ac8_7bbb70	2465063	0	WW5_ckpt 176890, WW5_ijn12 60449, WW5_menu 95723, WW5_siege11 991294, WW5_trn9 7197, WW5_usn03 753324, WW5_usn05 380186
+same	FlightMotion	+1C velocity	read	plaw::Gather	279082	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 58945, WW5_usn05 39879
+same	FlightMotion	+1C velocity	read	game::planes::groundRollStep	21	0	WW5_ckpt 18, WW5_usn03 3
+same	FlightMotion	+20 velocity	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	FlightMotion	+20 velocity	read	ue32_unit_copy_vec_ac8_7bbb70	2465063	0	WW5_ckpt 176890, WW5_ijn12 60449, WW5_menu 95723, WW5_siege11 991294, WW5_trn9 7197, WW5_usn03 753324, WW5_usn05 380186
+same	FlightMotion	+24 spin	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	FlightMotion	+28 spin	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	FlightMotion	+2C spin	read	??$plane_publish_step_pose@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@IM@Z	853636	0	WW5_ckpt 90024, WW5_ijn12 64815, WW5_menu 45051, WW5_siege11 336377, WW5_trn9 8574, WW5_usn03 190586, WW5_usn05 118209
+same	History	+0 pose	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAUPoseHistory@planes@game@@PEAU123@I@Z1?beginHistory@23@YAPEAU123@0I@Z@?$FnT@P6APEAUPoseHistory@planes@game@@PEAU123@I@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAUPoseHistory@planes@game@@XZ	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	History	+44 speed	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAUPoseHistory@planes@game@@PEAU123@I@Z1?beginHistory@23@YAPEAU123@0I@Z@?$FnT@P6APEAUPoseHistory@planes@game@@PEAU123@I@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAUPoseHistory@planes@game@@XZ	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+same	KeyboardDevice	+20C down	read	input::tickKeyboard	19808000	0	WW5_ckpt 1221632, WW5_duel10 5553920, WW5_ijn12 1418624, WW5_menu 5446400, WW5_siege11 3020032, WW5_trn9 1011456, WW5_usn03 1260544, WW5_usn05 875392
+same	KeyboardDevice	+20D down	read	input::tickKeyboard	19808000	0	WW5_ckpt 1221632, WW5_duel10 5553920, WW5_ijn12 1418624, WW5_menu 5446400, WW5_siege11 3020032, WW5_trn9 1011456, WW5_usn03 1260544, WW5_usn05 875392
+same	LeakCurve	+4 spacing	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+8 mostPerSecond	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+C displacement	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+10 ship	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+14 count	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+30 slope	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	LeakCurve	+34 scale	read	??R<lambda_1>@?1???$adapt@$01$MP6APEAULeaks@ships@@PEAU12@@Z1?constructLeaks@?A0x1f099443@2@YAPEAU12@0@Z@?$FnT@P6APEAULeaks@ships@@PEAU12@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAULeaks@ships@@XZ	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	NativeInputBindingVector	+0 items	read	input::bindDevices	7520	0	WW5_ckpt 940, WW5_duel10 940, WW5_ijn12 940, WW5_menu 940, WW5_siege11 940, WW5_trn9 940, WW5_usn03 940, WW5_usn05 940
+same	NativeInputBindingVector	+4 count	read	input::bindDevices	7520	0	WW5_ckpt 940, WW5_duel10 940, WW5_ijn12 940, WW5_menu 940, WW5_siege11 940, WW5_trn9 940, WW5_usn03 940, WW5_usn05 940
+same	Projectile	+78 aim[0]	read	weapons::projectile::begin	28156	0	WW5_ckpt 123, WW5_duel10 2337, WW5_ijn12 15, WW5_menu 221, WW5_siege11 20080, WW5_trn9 2, WW5_usn03 5333, WW5_usn05 45
+same	RepairOrders	+4 effects	read	ships::constructRepair	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	RepairOrders	+14 damage	read	ships::constructRepair	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	SquadronLinks	+4 director	read	??$bot_withinguard_9f7fe0@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	12553	0	WW5_menu 1959, WW5_siege11 5385, WW5_usn03 5209
+same	SquadronLinks	+8 squadron	read	??$at_score_9f7ba0@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	82815	0	WW5_ckpt 28151, WW5_menu 1725, WW5_siege11 44589, WW5_usn03 8350
+same	SquadronLinks	+8 squadron	read	game::xai9f6170e::Ai_AttackClassWeightSlot	139575	0	WW5_ckpt 49190, WW5_menu 1144, WW5_siege11 75797, WW5_usn03 13444
+same	SquadronOrders	+3C endsWhenFree	read	??$plane_squadron_cmd_block_step@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@I@Z	44	0	WW5_siege11 37, WW5_usn03 7
+same	SquadronRecord	+3CC roster	read	game::xmenu524dc0e::HudUnitPickScreen_PickUnit	417817	0	WW5_ckpt 5550, WW5_menu 43284, WW5_siege11 220752, WW5_trn9 6197, WW5_usn03 65321, WW5_usn05 76713
+same	SquadronRecord	+3CC roster	read	game::xplanes84dc50e::PlaneSquadronCommandBlock_BeginCommand	74	0	WW5_ckpt 12, WW5_ijn12 5, WW5_menu 7, WW5_siege11 50
+same	SquadronRecord	+3CC roster	read	lua_cpp::mission::countUnitTime	345	0	WW5_ckpt 105, WW5_ijn12 10, WW5_menu 91, WW5_siege11 32, WW5_trn9 2, WW5_usn03 42, WW5_usn05 63
+same	SquadronRecord	+3CC roster	read	game::xai9cc020e::TakeoffStatePrepare_Step	956	0	WW5_ckpt 956
+same	SquadronRecord	+3CC roster	read	game::xscene8d8f40e::ObjectiveSet_AddUnitExpandingGroups	118	0	WW5_ijn12 10, WW5_usn03 108
+same	SquadronRecord	+3CC roster	read	game::xai9a9c80e::BotTaskDogfight_SelectTarget	784	0	WW5_menu 160, WW5_siege11 504, WW5_usn03 120
+same	SquadronRecord	+3CC roster	read	script::Squadron::end	2386	0	WW5_menu 124, WW5_siege11 2262
+same	SquadronRecord	+3CC roster	read	x32::f_007F0280	45477	0	WW5_menu 2596, WW5_siege11 42595, WW5_usn03 286
+same	SquadronRecord	+3CC roster	read	??$pilot_avoid_gunfire_t@NUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@I@Z	218	0	WW5_siege11 195, WW5_usn03 23
+same	SquadronRecord	+3CC roster	read	??$pilot_avoid_gunfire_t@MUGame32Env@guns@@@w5b@weapon@@YAXAEAUGame32Env@guns@@I@Z	5	0	WW5_siege11 5
+same	SquadronRecord	+3CC roster	read	??$entry@$0IG@$1?getSquadronPlane@?A0x43f4fa55@script@@YAXAEAUCall@3@@Z@script@@YAHPEAULuaState@lua_cpp@@H@Z	1	0	WW5_trn9 1
+same	SquadronRecord	+3CC roster	read	script::Squadron::plane	1	0	WW5_trn9 1
+same	SquadronRecord	+3CC roster	read	game::xscript89faf0e::LuaBinding_EntityTurnToEntity	36	0	WW5_usn03 36
+same	SquadronRecord	+3CC roster	read	??$hud_findmember_523020@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	76918	0	WW5_usn03 76918
+same	SquadronRecord	+3CC roster	read	gui::hud_frame::markGroupTarget	2336	0	WW5_usn03 2336
+same	SquadronRecord	+3CC roster	read	??$hud_nearestcentre_5224c0@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	4735	0	WW5_usn03 4735
+same	SquadronRecord	+3CC roster	read	??$hud_squadmarkers_642960@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	3781	0	WW5_usn03 3781
+same	SquadronRecord	+3CC roster	read	??$hit_tail@MU?$Game32EnvT@$0CAA@@mr@@@mr@@YA_NAEAU?$Game32EnvT@$0CAA@@0@AEBUHitCtx@0@I@Z	12	0	WW5_usn03 12
+same	SquadronRecord	+3CC roster	read	units::destroyed	3	0	WW5_usn03 3
+same	SquadronRecord	+3CC roster	read	lua_cpp::script_bindings::squadronSetSpeed	28	0	WW5_usn05 28
+same	SquadronRecord	+3CC roster	read	??$forEachMember@V<lambda_1>@?3??setForcedReconLevel@script_bindings@lua_cpp@@YAHPEAULuaState@4@H@Z@@lua_cpp@@YAXPEAUUnit@0@V<lambda_1>@?3??setForcedReconLevel@script_bindings@0@YAHPEAULuaState@0@H@Z@@Z	28	0	WW5_usn05 28
+same	SquadronRecord	+3D0 roster	read	game::xplanes7f3500e::enter_7F4BA0	222	0	WW5_ckpt 84, WW5_ijn12 15, WW5_menu 21, WW5_siege11 48, WW5_trn9 3, WW5_usn03 30, WW5_usn05 21
+same	SquadronRecord	+3D0 roster	read	??$adapt@$01$MP6AHPEBE@Z1?categoryOfSquadron@?A0xdcc2a78a@ships@@YAH0@Z@?$FnT@P6AHPEBE@Z@x32@@SAXAEAUCpu@1@@Z	143	0	WW5_ckpt 38, WW5_ijn12 7, WW5_menu 21, WW5_siege11 40, WW5_trn9 3, WW5_usn03 20, WW5_usn05 14
+same	SquadronRecord	+3D0 roster	read	game::xmenu524dc0e::HudUnitPickScreen_PickUnit	177016	0	WW5_ckpt 1850, WW5_menu 14428, WW5_siege11 105029, WW5_trn9 6197, WW5_usn03 23941, WW5_usn05 25571
+same	SquadronRecord	+3D0 roster	read	??$plane_squadron_cmd_block_step@UGame32Env@phy@@@phy@@YAXAEAUGame32Env@0@I@Z	186194	0	WW5_ckpt 45754, WW5_ijn12 35990, WW5_menu 4597, WW5_siege11 54376, WW5_trn9 7197, WW5_usn03 24987, WW5_usn05 13293
+same	SquadronRecord	+3D0 roster	read	game::ai::lookAround	242464	0	WW5_ckpt 48994, WW5_ijn12 35980, WW5_menu 4326, WW5_siege11 88376, WW5_trn9 4798, WW5_usn03 33404, WW5_usn05 26586
+same	SquadronRecord	+3D0 roster	read	game::xai9be150e::BotStateFollow_Enter_Provisional	507	0	WW5_ckpt 20, WW5_menu 114, WW5_siege11 310, WW5_usn03 49, WW5_usn05 14
+same	SquadronRecord	+3D0 roster	read	game::xai99a830e::BotTask_AbandonIfStale	14612	0	WW5_ckpt 1655, WW5_ijn12 912, WW5_menu 871, WW5_siege11 6119, WW5_trn9 121, WW5_usn03 2898, WW5_usn05 2036
+same	SquadronRecord	+3D0 roster	read	ultra::aiclean::findStation	43482	0	WW5_ckpt 5715, WW5_menu 3666, WW5_siege11 7291, WW5_usn03 13524, WW5_usn05 13286
+same	SquadronRecord	+3D0 roster	read	ai::objects::PilotLinks::leader	5945	0	WW5_ckpt 575, WW5_menu 327, WW5_siege11 903, WW5_usn03 1912, WW5_usn05 2228
+same	SquadronRecord	+3D0 roster	read	game::xai99a830e::PilotBot_Tick	122806	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 48092, WW5_trn9 1199, WW5_usn03 22528, WW5_usn05 19929
+same	SquadronRecord	+3D0 roster	read	game::xplanes84dc50e::PlaneSquadronCommandBlock_BeginCommand	163	0	WW5_ckpt 24, WW5_ijn12 10, WW5_menu 14, WW5_siege11 100, WW5_usn03 15
+same	SquadronRecord	+3D0 roster	read	??$at_score_9f7ba0@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	85406	0	WW5_ckpt 28151, WW5_menu 2280, WW5_siege11 46340, WW5_usn03 8635
+same	SquadronRecord	+3D0 roster	read	game::xai9f6170e::Ai_AttackClassWeightSlot	69736	0	WW5_ckpt 24595, WW5_menu 572, WW5_siege11 37847, WW5_usn03 6722
+same	SquadronRecord	+3D0 roster	read	mission::Warnings::playRaidSounds	5066	0	WW5_ckpt 880, WW5_menu 90, WW5_siege11 1811, WW5_trn9 145, WW5_usn03 2140
+same	SquadronRecord	+3D0 roster	read	lua_cpp::mission::countUnitTime	222	0	WW5_ckpt 66, WW5_ijn12 5, WW5_menu 63, WW5_siege11 19, WW5_trn9 1, WW5_usn03 26, WW5_usn05 42
+same	SquadronRecord	+3D0 roster	read	game::xai9cc020e::TakeoffStatePrepare_Step	717	0	WW5_ckpt 717
+same	SquadronRecord	+3D0 roster	read	game::xscene8d8f40e::ObjectiveSet_AddUnitExpandingGroups	86	0	WW5_ijn12 5, WW5_usn03 81
+same	SquadronRecord	+3D0 roster	read	game::ai::valueOf	41524	0	WW5_menu 1890, WW5_siege11 39634
+same	SquadronRecord	+3D0 roster	read	game::xmenu68c0b0o::enter_68C1F0	75899	0	WW5_menu 14382, WW5_siege11 61517
+same	SquadronRecord	+3D0 roster	read	??$szurke_contains_8ddf90@U?$Game32EnvT@$0CAA@@mr@@@mr@@YAIAEAU?$Game32EnvT@$0CAA@@0@II@Z	5217	0	WW5_menu 258, WW5_siege11 4005, WW5_usn03 954
+same	SquadronRecord	+3D0 roster	read	game::xai9a65f0e::BotApproachDogfight_Construct	236	0	WW5_menu 57, WW5_siege11 168, WW5_usn03 11
+same	SquadronRecord	+3D0 roster	read	game::xai9a9c80e::BotTaskDogfight_SelectTarget	8560	0	WW5_menu 2560, WW5_siege11 4152, WW5_usn03 1848
+same	SquadronRecord	+3D0 roster	read	??$forEachPlane@V<lambda_1>@?1??getSquadronPlanes@?A0x43f4fa55@script@@YAXAEAUCall@4@@Z@@?A0x43f4fa55@script@@YAXPEBUSquadron@1@V<lambda_1>@?1??getSquadronPlanes@01@YAXAEAUCall@1@@Z@@Z	2239	0	WW5_menu 186, WW5_siege11 2053
+same	SquadronRecord	+3D0 roster	read	??$aic_closepass_a13b60@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	624	0	WW5_menu 27, WW5_siege11 597
+same	SquadronRecord	+3D0 roster	read	x32::f_007F0280	33814	0	WW5_menu 1947, WW5_siege11 31724, WW5_usn03 143
+same	SquadronRecord	+3D0 roster	read	ultra::aiclean::friendInFront	17	0	WW5_siege11 8, WW5_usn03 9
+same	SquadronRecord	+3D0 roster	read	??$bottask_gun_tick_t@NUGame32Env@guns@@@w5e@weapon@@YAXAEAUGame32Env@guns@@IM@Z	21	0	WW5_siege11 20, WW5_usn03 1
+same	SquadronRecord	+3D0 roster	read	weapon_cpp::gun_fire::shooterOf	114	0	WW5_siege11 73, WW5_usn03 41
+same	SquadronRecord	+3D0 roster	read	??$mbomb_drop_t@MUGame32Env@guns@@@w5f@weapon@@YAXAEAUGame32Env@guns@@IIII@Z	93	0	WW5_siege11 80, WW5_usn03 13
+same	SquadronRecord	+3D0 roster	read	script::Squadron::plane	1	0	WW5_trn9 1
+same	SquadronRecord	+3D0 roster	read	game::xmenu798080e::MovieCameraKeyframe_SetEntity	6	0	WW5_usn03 6
+same	SquadronRecord	+3D0 roster	read	mission::controlUnit	1	0	WW5_usn03 1
+same	SquadronRecord	+3D0 roster	read	game::xmenu68ab30e::InGameInterface_ApplyPendingInterface	1	0	WW5_usn03 1
+same	SquadronRecord	+3D0 roster	read	??$game_controlled_vehicle_4b4b00@U?$Game32EnvT@$0CAA@@gw@@@gw@@YAIAEAU?$Game32EnvT@$0CAA@@0@@Z	67566	0	WW5_usn03 67566
+same	SquadronRecord	+3D0 roster	read	game::xmenu639230y::InGameHudRootScreen_UpdateUnitRowWidgets	15430	0	WW5_usn03 15430
+same	SquadronRecord	+3D0 roster	read	??$b13_pick_self@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@@Z	3086	0	WW5_usn03 3086
+same	SquadronRecord	+3D0 roster	read	gui::hud_frame::checkUnit	3086	0	WW5_usn03 3086
+same	SquadronRecord	+3D0 roster	read	??$award_update_weapon_hints_6926f0@UGame32Env@guns@@@w5a@weapon@@YAXAEAUGame32Env@guns@@I@Z	3085	0	WW5_usn03 3085
+same	SquadronRecord	+3D0 roster	read	game::xscript89faf0e::LuaBinding_EntityTurnToEntity	27	0	WW5_usn03 27
+same	SquadronRecord	+3D0 roster	read	??$hud_findmember_523020@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	56063	0	WW5_usn03 56063
+same	SquadronRecord	+3D0 roster	read	gui::hud_frame::markGroupTarget	1722	0	WW5_usn03 1722
+same	SquadronRecord	+3D0 roster	read	gui::mainmenu_map::unitIconIndex	2210	0	WW5_usn03 2210
+same	SquadronRecord	+3D0 roster	read	gui::markers_support::updateFollowScreen	602	0	WW5_usn03 602
+same	SquadronRecord	+3D0 roster	read	??$hud_nearestcentre_5224c0@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	2827	0	WW5_usn03 2827
+same	SquadronRecord	+3D0 roster	read	??$hud_squadmarkers_642960@UMem@?A0xa17a6e69@@@aip@@YAIAEAUMem@?A0xa17a6e69@@IPEBI@Z	3781	0	WW5_usn03 3781
+same	SquadronRecord	+3D0 roster	read	??$game_on_move_4e4a40@U?$Game32EnvT@$0CAA@@gw@@@gw@@YAXAEAU?$Game32EnvT@$0CAA@@0@II@Z	2	0	WW5_usn03 2
+same	SquadronRecord	+3D0 roster	read	??$dive_approach_update_t@NUGame32Env@guns@@@w5c@weapon@@YAXAEAUGame32Env@guns@@IMI@Z	93	0	WW5_usn03 93
+same	SquadronRecord	+3D0 roster	read	game::xai9b3c60e::BotTaskLand_StateRule	3589	0	WW5_usn03 3589
+same	SquadronRecord	+3D0 roster	read	lua_cpp::script_bindings::squadronSetSpeed	21	0	WW5_usn05 21
+same	SquadronRecord	+3D0 roster	read	??$forEachMember@V<lambda_1>@?3??setForcedReconLevel@script_bindings@lua_cpp@@YAHPEAULuaState@4@H@Z@@lua_cpp@@YAXPEAUUnit@0@V<lambda_1>@?3??setForcedReconLevel@script_bindings@0@YAHPEAULuaState@0@H@Z@@Z	21	0	WW5_usn05 21
+same	SquadronRecord	+3D4 roster	read	game::xmenu524dc0e::HudUnitPickScreen_PickUnit	240801	0	WW5_ckpt 3700, WW5_menu 28856, WW5_siege11 115723, WW5_usn03 41380, WW5_usn05 51142
+same	SquadronRecord	+3D4 roster	read	game::xai9cc020e::TakeoffStatePrepare_Step	478	0	WW5_ckpt 478
+same	SquadronRecord	+404 home	read	game::xplanes7f3500e::enter_7F4BA0	148	0	WW5_ckpt 56, WW5_ijn12 10, WW5_menu 14, WW5_siege11 32, WW5_trn9 2, WW5_usn03 20, WW5_usn05 14
+same	SquadronRecord	+404 home	read	??$observer_ref_destruct@U?$Game32EnvT@$0CAA@@gw@@@gw@@YAXAEAU?$Game32EnvT@$0CAA@@0@II@Z	60	0	WW5_ckpt 21, WW5_ijn12 5, WW5_menu 7, WW5_siege11 9, WW5_trn9 1, WW5_usn03 10, WW5_usn05 7
+same	SquadronRecord	+404 home	read	??$to_alt_9cfa80@UPortMem@x32@@@a3@@YAIAEAUPortMem@x32@@IPEBI@Z	4922	0	WW5_ckpt 4162, WW5_usn03 760
+same	SquadronRecord	+404 home	read	game::xships6dfd70::ObserverMember938C_OnNotify	6	0	WW5_ckpt 6
+same	TubeCache	+AEC slowest	read	game::ai::startTubes	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+1C points[0]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+34 points[1]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+4C points[2]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+64 points[3]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+7C points[4]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+94 points[5]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+AC points[6]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+C4 points[7]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+DC points[8]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+F4 points[9]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+10C points[10]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+124 points[11]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+13C points[12]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+154 points[13]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+16C points[14]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+184 points[15]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+19C points[16]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+1B4 points[17]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+1CC points[18]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+1E4 points[19]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+1FC points[20]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+214 points[21]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+22C points[22]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+244 points[23]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+25C points[24]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+274 points[25]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+28C points[26]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+2A4 points[27]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+2BC points[28]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+2D4 points[29]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+2EC points[30]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+304 points[31]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+31C points[32]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+334 points[33]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+34C points[34]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+364 points[35]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+37C points[36]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+394 points[37]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+3AC points[38]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	Wake	+3C4 points[39]	read	ships::constructWake	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+same	ZoneSearch	+4 box	read	game::xai416270e::AvoidZone_SelectSegmentRunsInBox	209850	0	WW5_ckpt 164506, WW5_duel10 7911, WW5_ijn12 34227, WW5_menu 2173, WW5_trn9 306, WW5_usn03 727
+same	ZoneSearch	+4 box	read	game::xai811a30e::Math_BoxMeetsSegment2D	8643	0	WW5_ckpt 2546, WW5_duel10 4386, WW5_ijn12 986, WW5_menu 582, WW5_trn9 141, WW5_usn03 2
+same	ZoneSearch	+8 box	read	game::xai416270e::AvoidZone_SelectSegmentRunsInBox	34508	0	WW5_ckpt 17313, WW5_duel10 6264, WW5_ijn12 9850, WW5_menu 817, WW5_trn9 215, WW5_usn03 49
+same	ZoneSearch	+8 box	read	game::xai811a30e::Math_BoxMeetsSegment2D	8643	0	WW5_ckpt 2546, WW5_duel10 4386, WW5_ijn12 986, WW5_menu 582, WW5_trn9 141, WW5_usn03 2
+same	ZoneSearch	+C box	read	game::xai416270e::AvoidZone_SelectSegmentRunsInBox	88259	0	WW5_ckpt 53294, WW5_duel10 7094, WW5_ijn12 24966, WW5_menu 1745, WW5_trn9 316, WW5_usn03 844
+same	ZoneSearch	+C box	read	game::xai811a30e::Math_BoxMeetsSegment2D	8643	0	WW5_ckpt 2546, WW5_duel10 4386, WW5_ijn12 986, WW5_menu 582, WW5_trn9 141, WW5_usn03 2
+same	ZoneSearch	+10 box	read	game::xai416270e::AvoidZone_SelectSegmentRunsInBox	25865	0	WW5_ckpt 15045, WW5_duel10 4794, WW5_ijn12 5026, WW5_menu 751, WW5_trn9 196, WW5_usn03 53
+same	ZoneSearch	+10 box	read	game::xai811a30e::Math_BoxMeetsSegment2D	8643	0	WW5_ckpt 2546, WW5_duel10 4386, WW5_ijn12 986, WW5_menu 582, WW5_trn9 141, WW5_usn03 2
+same	ZoneSearch	+18 lines	read	??0CoastCopy@?A0xb55235eb@aiclean@ultra@@QEAA@PEBUCoastList@objects@ai@@@Z	452064	0	WW5_ckpt 124015, WW5_duel10 289364, WW5_ijn12 21068, WW5_menu 17551, WW5_trn9 12, WW5_usn03 54
+same	ZoneSearch	+18 lines	read	game::xai9db380e::ShipAiAvoidZoneSearcher_FreeBearing	25897	0	WW5_ckpt 25659, WW5_menu 184, WW5_usn03 54
+write	Airframe	+8FC status.isSwept	write	game::planes::sweep	519085	0	WW5_ckpt 53434, WW5_ijn12 35790, WW5_menu 23934, WW5_siege11 212741, WW5_usn03 114268, WW5_usn05 78918
+write	Airframe	+900 status.state	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+900 status.state	write	??R<lambda_2>@?1??chooseFirstState@?A0xe6419eea@planes@game@@YAXPEAUPlane@34@@Z@QEBA@HM@Z	162	0	WW5_ckpt 24, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 54, WW5_usn05 21
+write	Airframe	+900 status.state	write	game::planes::enter	58	0	WW5_ckpt 52, WW5_usn03 6
+write	Airframe	+900 status.state	write	??R<lambda_1>@?1???$adapt@$01$MP6A_NPEAUPlane@planes@game@@H@Z1?setState@?A0x43cb5585@23@YA_N0H@Z@?$FnT@P6A_NPEAUPlane@planes@game@@H@Z@x32@@SAXAEAUCpu@2@@Z@QEBA_NXZ	31	0	WW5_ckpt 28, WW5_usn03 3
+write	Airframe	+900 status.state	write	game::planes::changeGroundState	15	0	WW5_ckpt 12, WW5_usn03 3
+write	Airframe	+904 status.isLanding	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+904 status.isLanding	write	??R<lambda_2>@?1??chooseFirstState@?A0xe6419eea@planes@game@@YAXPEAUPlane@34@@Z@QEBA@HM@Z	162	0	WW5_ckpt 24, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 54, WW5_usn05 21
+write	Airframe	+904 status.isLanding	write	game::planes::beginGroundRun	46	0	WW5_ckpt 40, WW5_usn03 6
+write	Airframe	+904 status.isLanding	write	game::xshared9ce2c0f::TakeoffStateTakeoff_Step	4306	0	WW5_ckpt 3552, WW5_usn03 754
+write	Airframe	+904 status.isLanding	write	game::planes::beginFlying	27	0	WW5_ckpt 24, WW5_usn03 3
+write	Airframe	+908 status.stateSeconds	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+908 status.stateSeconds	write	??R<lambda_2>@?1??chooseFirstState@?A0xe6419eea@planes@game@@YAXPEAUPlane@34@@Z@QEBA@HM@Z	162	0	WW5_ckpt 24, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 54, WW5_usn05 21
+write	Airframe	+908 status.stateSeconds	write	game::planes::move	271748	0	WW5_ckpt 34259, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 57732, WW5_usn05 39879
+write	Airframe	+908 status.stateSeconds	write	game::planes::beginFlying	27	0	WW5_ckpt 24, WW5_usn03 3
+write	Airframe	+90C status.waterFill	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+90C status.waterFill	write	??R<lambda_2>@?1??chooseFirstState@?A0xe6419eea@planes@game@@YAXPEAUPlane@34@@Z@QEBA@HM@Z	162	0	WW5_ckpt 24, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 54, WW5_usn05 21
+write	Airframe	+974 bay.devices	write	game::planes::addRack	119	0	WW5_ckpt 12, WW5_ijn12 10, WW5_menu 21, WW5_siege11 30, WW5_trn9 1, WW5_usn03 21, WW5_usn05 24
+write	Airframe	+994 bay.count	write	game::planes::addRack	119	0	WW5_ckpt 12, WW5_ijn12 10, WW5_menu 21, WW5_siege11 30, WW5_trn9 1, WW5_usn03 21, WW5_usn05 24
+write	Airframe	+9DC status.noContactSeconds	write	game::planes::sweep	4877	0	WW5_ckpt 2377, WW5_ijn12 100, WW5_menu 420, WW5_siege11 720, WW5_usn03 840, WW5_usn05 420
+write	Airframe	+9DC status.noContactSeconds	write	game::planes::placeOnDeck	31	0	WW5_ckpt 28, WW5_usn03 3
+write	Airframe	+A1C status.headTurn	write	game::planes::stepPicture	600463	0	WW5_ckpt 75529, WW5_ijn12 46825, WW5_menu 32673, WW5_siege11 229288, WW5_trn9 6177, WW5_usn03 131641, WW5_usn05 78330
+write	Airframe	+A28 status.headTilt	write	game::planes::stepPicture	600463	0	WW5_ckpt 75529, WW5_ijn12 46825, WW5_menu 32673, WW5_siege11 229288, WW5_trn9 6177, WW5_usn03 131641, WW5_usn05 78330
+write	Airframe	+A9D status.cockpitShown	write	game::planes::leaveCockpit	4	0	WW5_usn03 4
+write	Airframe	+AA0 status.launchDelay	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+AA0 status.launchDelay	write	game::planes::fixedStep	286450	0	WW5_ckpt 47619, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 107097, WW5_trn9 2399, WW5_usn03 59074, WW5_usn05 39879
+write	Airframe	+C08 status.gearMode	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+C08 status.gearMode	write	game::planes::setGearMode	8	0	WW5_ckpt 8
+write	Airframe	+C14 status.wreckSeconds	write	game::planes::lost	140	0	WW5_ckpt 39, WW5_ijn12 5, WW5_menu 21, WW5_siege11 23, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+C18 landing.landingTries	write	game::xweapons84bf00y::enter_84BF00	711	0	WW5_ckpt 152, WW5_ijn12 25, WW5_menu 105, WW5_siege11 180, WW5_usn03 144, WW5_usn05 105
+write	Airframe	+C18 landing.landingTries	write	game::planes::beginGroundRun	46	0	WW5_ckpt 40, WW5_usn03 6
+write	Airframe	+C20 bay.queue.pending	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+C20 bay.queue.pending	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+C25 bay.queue.dropping	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+C28 bay.queue.delay	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+C54 bay.loadout	write	game::planes::setLoadout	141	0	WW5_ckpt 36, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 21, WW5_usn05 21
+write	Airframe	+C58 bay.queue.orders	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+C58 bay.queue.orders	write	??R<lambda_1>@?1???$adapt@$01$MP6AXPEAUPlane@planes@game@@H@Z1?setRoundsToDrop@?A0x43cb5585@23@YAX0H@Z@?$FnT@P6AXPEAUPlane@planes@game@@H@Z@x32@@SAXAEAUCpu@2@@Z@QEBAXXZ	22	0	WW5_usn03 22
+write	Airframe	+C58 bay.queue.orders	write	game::xai99a830e::PilotBot_Tick	8	0	WW5_usn03 8
+write	Airframe	+C64 attitude.pitch	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C68 attitude.roll	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C6C attitude.heading	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C70 attitude.headingRate	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C74 attitude.pitchRate	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C78 attitude.rollRate	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C7C attitude.climb	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C80 attitude.climbRate	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C84 attitude.climbBefore	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+C88 attitude.climbBeforeRate	write	game::planes::updateAngles	286643	0	WW5_ckpt 47671, WW5_ijn12 18000, WW5_menu 12408, WW5_siege11 107133, WW5_trn9 2400, WW5_usn03 59131, WW5_usn05 39900
+write	Airframe	+DF0 bay.queue.selected	write	game::xshared7c32c3l::enter_7D5D20	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	Airframe	+DF0 bay.queue.selected	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+DF0 bay.queue.selected	write	game::planes::select	132393	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 28070, WW5_usn05 19929
+write	Airframe	+DF8 bay.queue.doorMode	write	game::planes::publishQueue	273657	0	WW5_ckpt 40380, WW5_ijn12 17995, WW5_menu 12387, WW5_siege11 104384, WW5_trn9 2399, WW5_usn03 56233, WW5_usn05 39879
+write	Airframe	+DF8 bay.queue.doorMode	write	game::xai99a830e::PilotBot_Tick	132393	0	WW5_ckpt 15871, WW5_ijn12 8995, WW5_menu 6192, WW5_siege11 52137, WW5_trn9 1199, WW5_usn03 28070, WW5_usn05 19929
+write	Airframe	+DFC status.rammed	write	??R<lambda_1>@?1???$adapt@$00$MP6AXPEBU?$Ref@X@hot@@@Z1?ram@?A0x43cb5585@planes@game@@YAX0@Z@?$FnT@P6AXPEBU?$Ref@X@hot@@@Z@x32@@SAXAEAUCpu@2@@Z@QEBAXXZ	4	0	WW5_siege11 2, WW5_usn03 2
+write	Airframe	+E00 status.cockpitPose	write	game::planes::leaveCockpit	4	0	WW5_usn03 4
+write	Airframe	+E40 status.cockpitInverse	write	game::planes::leaveCockpit	4	0	WW5_usn03 4
+write	Airframe	+E8C status.commandTime	write	??$mbomb_drop_t@MUGame32Env@guns@@@w5f@weapon@@YAXAEAUGame32Env@guns@@IIII@Z	93	0	WW5_siege11 80, WW5_usn03 13
+write	BotAim	+28 offsetX	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+28 offsetX	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+28 offsetX	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+2C offsetY	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+2C offsetY	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+2C offsetY	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+30 offsetZ	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+30 offsetZ	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+30 offsetZ	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+34 errorX	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+34 errorX	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+34 errorX	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+38 errorY	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+38 errorY	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+38 errorY	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+3C errorZ	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+3C errorZ	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+3C errorZ	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotAim	+60 elapsed	write	game::ai::BotAim::write	1039	0	WW5_menu 194, WW5_siege11 710, WW5_usn03 93, WW5_usn05 42
+write	BotAim	+60 elapsed	write	game::xai9f6170e::BotApproachTargetRef_PickBodyFrameAimOffset	1677	0	WW5_menu 290, WW5_siege11 1114, WW5_usn03 231, WW5_usn05 42
+write	BotAim	+60 elapsed	write	??$exportTo@UBotAim@ai@game@@UBotAimShell@23@@BotAimMarshal@native64@game@@SAXAEBUBotAim@ai@2@AEAUBotAimShell@42@@Z	88698	0	WW5_menu 5611, WW5_siege11 41751, WW5_usn03 21344, WW5_usn05 19992
+write	BotStates	+8 entries	write	game::ai::StateNames::write	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+write	BotStates	+C entries	write	game::ai::StateNames::write	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+write	BotStates	+C entries	write	??$append@$07$0EBAPOA@$0EBBMKA@@library@game@@YAXPEAUVectorObject@01@PEBX@Z	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+write	BotStates	+10 entries	write	game::ai::StateNames::write	8204	0	WW5_ckpt 2300, WW5_duel10 176, WW5_ijn12 547, WW5_menu 1035, WW5_siege11 3067, WW5_trn9 69, WW5_usn03 800, WW5_usn05 210
+write	CameraLens	+184 fog	write	game::UCountedObject::?$Counted::set	270	0	WW5_ckpt 33, WW5_duel10 33, WW5_ijn12 28, WW5_menu 74, WW5_siege11 18, WW5_trn9 28, WW5_usn03 28, WW5_usn05 28
+write	CameraLens	+1C4 angle	write	game::constructCamera	693	0	WW5_ckpt 87, WW5_duel10 78, WW5_ijn12 81, WW5_menu 142, WW5_siege11 65, WW5_trn9 78, WW5_usn03 81, WW5_usn05 81
+write	CameraLens	+1C4 angle	write	camera_input::setFieldOfView	357762	0	WW5_ckpt 29941, WW5_duel10 121912, WW5_ijn12 36331, WW5_menu 52527, WW5_siege11 52632, WW5_trn9 18594, WW5_usn03 30469, WW5_usn05 15356
+write	CameraLens	+1C4 angle	write	UMovieRunner::?$MovieGame::KeepMovie	4901	0	WW5_ckpt 1231, WW5_ijn12 1204, WW5_usn03 1328, WW5_usn05 1138
+write	CameraLens	+1D4 nearest	write	game::constructCamera	693	0	WW5_ckpt 87, WW5_duel10 78, WW5_ijn12 81, WW5_menu 142, WW5_siege11 65, WW5_trn9 78, WW5_usn03 81, WW5_usn05 81
+write	CameraLens	+1D4 nearest	write	??$dispatch0@UGame32Env@phy@@@phy@@YAHAEAUGame32Env@0@IIPEBIHPEAIPEAM@Z	311384	0	WW5_ckpt 23819, WW5_duel10 96840, WW5_ijn12 28158, WW5_menu 51703, WW5_siege11 52632, WW5_trn9 18594, WW5_usn03 24290, WW5_usn05 15348
+write	CameraLens	+1D4 nearest	write	game::Sight::set	1024112	0	WW5_ckpt 31768, WW5_duel10 129120, WW5_ijn12 187720, WW5_menu 276300, WW5_siege11 245616, WW5_trn9 49584, WW5_usn03 32380, WW5_usn05 71624
+write	CameraLens	+1D8 farthest	write	game::constructCamera	693	0	WW5_ckpt 87, WW5_duel10 78, WW5_ijn12 81, WW5_menu 142, WW5_siege11 65, WW5_trn9 78, WW5_usn03 81, WW5_usn05 81
+write	CameraLens	+1D8 farthest	write	game::setFarthest	103826	0	WW5_ckpt 7947, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17547, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	CameraLens	+1D8 farthest	write	game::Sight::set	1024112	0	WW5_ckpt 31768, WW5_duel10 129120, WW5_ijn12 187720, WW5_menu 276300, WW5_siege11 245616, WW5_trn9 49584, WW5_usn03 32380, WW5_usn05 71624
+write	CameraLens	+43C depth	write	optics::setDepth	415184	0	WW5_ckpt 31768, WW5_duel10 129120, WW5_ijn12 37544, WW5_menu 68940, WW5_siege11 70176, WW5_trn9 24792, WW5_usn03 32380, WW5_usn05 20464
+write	CameraZoom	+1C0 shake	write	??$exportTo@UMoverPose@camera_input@@UMoverShell@2@@CameraMoverMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUMoverShell@4@@Z	84	0	WW5_ckpt 24, WW5_duel10 6, WW5_ijn12 9, WW5_menu 15, WW5_siege11 3, WW5_trn9 3, WW5_usn03 15, WW5_usn05 9
+write	CameraZoom	+1C0 shake	write	??$exportTo@UMoverPose@camera_input@@UModeShell@2@@CameraZoomMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUModeShell@4@@Z	65538	0	WW5_ckpt 4110, WW5_duel10 26518, WW5_ijn12 10575, WW5_menu 2147, WW5_trn9 6180, WW5_usn03 9762, WW5_usn05 6246
+write	CameraZoom	+1C0 shake	write	game::xmenu426250e::enter_42A930	38	0	WW5_ckpt 12, WW5_duel10 5, WW5_ijn12 5, WW5_menu 4, WW5_usn03 7, WW5_usn05 5
+write	CameraZoom	+1C0 shake	write	camx::StoreCam	432	0	WW5_duel10 432
+write	CameraZoom	+1C0 shake	write	camx::ApplyChase	48	0	WW5_usn03 48
+write	CameraZoom	+1C4 maximum	write	??$exportTo@UMoverPose@camera_input@@UMoverShell@2@@CameraMoverMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUMoverShell@4@@Z	84	0	WW5_ckpt 24, WW5_duel10 6, WW5_ijn12 9, WW5_menu 15, WW5_siege11 3, WW5_trn9 3, WW5_usn03 15, WW5_usn05 9
+write	CameraZoom	+1C4 maximum	write	??$exportTo@UMoverPose@camera_input@@UModeShell@2@@CameraZoomMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUModeShell@4@@Z	65538	0	WW5_ckpt 4110, WW5_duel10 26518, WW5_ijn12 10575, WW5_menu 2147, WW5_trn9 6180, WW5_usn03 9762, WW5_usn05 6246
+write	CameraZoom	+1C8 minimum	write	??$exportTo@UMoverPose@camera_input@@UMoverShell@2@@CameraMoverMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUMoverShell@4@@Z	84	0	WW5_ckpt 24, WW5_duel10 6, WW5_ijn12 9, WW5_menu 15, WW5_siege11 3, WW5_trn9 3, WW5_usn03 15, WW5_usn05 9
+write	CameraZoom	+1C8 minimum	write	??$exportTo@UMoverPose@camera_input@@UModeShell@2@@CameraZoomMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUModeShell@4@@Z	65538	0	WW5_ckpt 4110, WW5_duel10 26518, WW5_ijn12 10575, WW5_menu 2147, WW5_trn9 6180, WW5_usn03 9762, WW5_usn05 6246
+write	CameraZoom	+2B8 aim	write	??$exportTo@UMoverPose@camera_input@@UMoverShell@2@@CameraMoverMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUMoverShell@4@@Z	84	0	WW5_ckpt 24, WW5_duel10 6, WW5_ijn12 9, WW5_menu 15, WW5_siege11 3, WW5_trn9 3, WW5_usn03 15, WW5_usn05 9
+write	CameraZoom	+2B8 aim	write	??$exportTo@UMoverPose@camera_input@@UModeShell@2@@CameraZoomMarshal@native64@game@@SAXAEBUMoverPose@camera_input@@AEAUModeShell@4@@Z	65538	0	WW5_ckpt 4110, WW5_duel10 26518, WW5_ijn12 10575, WW5_menu 2147, WW5_trn9 6180, WW5_usn03 9762, WW5_usn05 6246
+write	CameraZoom	+2B8 aim	write	camx::StoreCam	10451	0	WW5_ckpt 1615, WW5_duel10 651, WW5_ijn12 8162, WW5_menu 18, WW5_trn9 1, WW5_usn03 2, WW5_usn05 2
+write	CameraZoom	+2B8 aim	write	camx::ApplyChase	6049	0	WW5_usn03 6049
+write	CloudPuffs	+20 puffs	write	??$resizeWords@$0LMDBIA@@library@game@@YAXPEAU?$Array@I@1@H@Z	1	0	WW5_ckpt 1
+write	EnginePower	+58 engineSound	write	??$adapt@$01$MP6APEAUEffectVector@xeffects74d780e@game@@PEAU123@@Z1?EffectVector_Construct@?A0xa223ff55@23@YAPEAU123@0@Z@?$FnT@P6APEAUEffectVector@xeffects74d780e@game@@PEAU123@@Z@x32@@SAXAEAUCpu@1@@Z	696	0	WW5_ckpt 240, WW5_ijn12 20, WW5_menu 84, WW5_siege11 144, WW5_trn9 4, WW5_usn03 120, WW5_usn05 84
+write	EnginePower	+58 engineSound	write	planes_plane_fx_component_step::publishSounds	280123	0	WW5_ckpt 41200, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107156, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+write	EnginePower	+58 engineSound	write	planes_plane_fx_component_step::startChannel	558519	0	WW5_ckpt 80836, WW5_ijn12 36000, WW5_menu 24816, WW5_siege11 214281, WW5_trn9 4800, WW5_usn03 117986, WW5_usn05 79800
+write	EnginePower	+58 engineSound	write	game::xplanes4011d0::RetainedReference_AssignFromSlot	359	0	WW5_ckpt 104, WW5_ijn12 10, WW5_menu 42, WW5_siege11 87, WW5_trn9 2, WW5_usn03 72, WW5_usn05 42
+write	EnginePower	+84 sirenSound	write	planes_plane_fx_component_step::publishSounds	280123	0	WW5_ckpt 41200, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107156, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+write	EnginePower	+B0 windSound	write	planes_plane_fx_component_step::publishSounds	280123	0	WW5_ckpt 41200, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107156, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+write	EnginePower	+DC roarSound	write	planes_plane_fx_component_step::publishSounds	280123	0	WW5_ckpt 41200, WW5_ijn12 18005, WW5_menu 12429, WW5_siege11 107156, WW5_trn9 2401, WW5_usn03 59011, WW5_usn05 39921
+write	EnginePower	+DC roarSound	write	game::xeffects7caad0e::EffectHolder_StopEffectC	299	0	WW5_ckpt 70, WW5_ijn12 10, WW5_menu 42, WW5_siege11 61, WW5_trn9 2, WW5_usn03 72, WW5_usn05 42
+write	FlightMotion	+4 turbo	write	??$exportTo@UFlightMotion@planes@game@@UFlightController@23@@FlightMotionMarshal@native64@game@@SAXAEBUFlightMotion@planes@2@AEAUFlightController@42@@Z	295279	0	WW5_ckpt 45962, WW5_ijn12 18074, WW5_menu 12688, WW5_siege11 111607, WW5_trn9 2403, WW5_usn03 64582, WW5_usn05 39963
+write	FlightMotion	+18 velocity	write	??$exportTo@UFlightMotion@planes@game@@UFlightController@23@@FlightMotionMarshal@native64@game@@SAXAEBUFlightMotion@planes@2@AEAUFlightController@42@@Z	295279	0	WW5_ckpt 45962, WW5_ijn12 18074, WW5_menu 12688, WW5_siege11 111607, WW5_trn9 2403, WW5_usn03 64582, WW5_usn05 39963
+write	FlightMotion	+18 velocity	write	plane	1533435	0	WW5_ckpt 226540, WW5_menu 74100, WW5_siege11 641883, WW5_usn03 351723, WW5_usn05 239189
+write	FlightMotion	+1C velocity	write	plane	107944	0	WW5_ijn12 107944
+write	FlightMotion	+20 velocity	write	plane	14387	0	WW5_trn9 14387
+write	FlightMotion	+24 spin	write	??$exportTo@UFlightMotion@planes@game@@UFlightController@23@@FlightMotionMarshal@native64@game@@SAXAEBUFlightMotion@planes@2@AEAUFlightController@42@@Z	295279	0	WW5_ckpt 45962, WW5_ijn12 18074, WW5_menu 12688, WW5_siege11 111607, WW5_trn9 2403, WW5_usn03 64582, WW5_usn05 39963
+write	GamepadInputDevice	+218 motors	write	input::endPad	4	0	WW5_duel10 4
+write	GunRing	+0 brain	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11D4 passesRight	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11D5 passesLeft	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11D6 unknown11D6	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11D8 unknown11D8	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11DC wayHeading	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11E0 distance	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11E4 range	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11E8 slotNow	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11EC heading	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11F0 lookAhead	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11F4 untilThreats	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11F8 chosen	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+11FC dodging	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1200 dodgeHeading	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1204 manoeuvre	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1208 hasLongGuns	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1209 unknown1209	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+120C steer	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1210 throttle	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1214 wander	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1218 unknown1218	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1228 goal	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1234 kind	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+1238 enemyFire	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+127C ownFire	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+12C0 ownCurve	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	27930	0	WW5_ckpt 2102, WW5_duel10 25260, WW5_menu 568
+write	GunRing	+13B0 enemyCurve	write	??$exportTo@UFireControl@ai@game@@UGunRing@23@@GunRingMarshal@native64@game@@SAXAEBUFireControl@ai@2@AEAUGunRing@42@@Z	25904	0	WW5_ckpt 1745, WW5_duel10 23829, WW5_menu 330
+write	History	+AC plane	write	??R<lambda_1>@?1???$adapt@$01$MP6APEAUPoseHistory@planes@game@@PEAU123@I@Z1?beginHistory@23@YAPEAU123@0I@Z@?$FnT@P6APEAUPoseHistory@planes@game@@PEAU123@I@Z@x32@@SAXAEAUCpu@2@@Z@QEBAPEAUPoseHistory@planes@game@@XZ	174	0	WW5_ckpt 60, WW5_ijn12 5, WW5_menu 21, WW5_siege11 36, WW5_trn9 1, WW5_usn03 30, WW5_usn05 21
+write	KeyboardDevice	+20C down	write	input::tickKeyboard	154750	0	WW5_ckpt 9544, WW5_duel10 43390, WW5_ijn12 11083, WW5_menu 42550, WW5_siege11 23594, WW5_trn9 7902, WW5_usn03 9848, WW5_usn05 6839
+write	KeyboardDevice	+20C down	write	m_GetDeviceState	154750	0	WW5_ckpt 9544, WW5_duel10 43390, WW5_ijn12 11083, WW5_menu 42550, WW5_siege11 23594, WW5_trn9 7902, WW5_usn03 9848, WW5_usn05 6839
+write	KeyboardDevice	+20C down	write	x32::input::take	39770750	0	WW5_ckpt 2452808, WW5_duel10 11151230, WW5_ijn12 2848331, WW5_menu 10935350, WW5_siege11 6063658, WW5_trn9 2030814, WW5_usn03 2530936, WW5_usn05 1757623
+write	LensFog	+68 density	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+68 density	write	game::xeffectsb542d0e::SystemFogOwner_SetScalar68	112824	0	WW5_ckpt 7959, WW5_duel10 32295, WW5_ijn12 18291, WW5_menu 17270, WW5_siege11 17555, WW5_trn9 6213, WW5_usn03 8110, WW5_usn05 5131
+write	LensFog	+6C start	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+6C start	write	game::xeffectsb542d0e::SystemFogOwner_SetScalar6C	112740	0	WW5_ckpt 7948, WW5_duel10 32286, WW5_ijn12 18282, WW5_menu 17249, WW5_siege11 17548, WW5_trn9 6204, WW5_usn03 8101, WW5_usn05 5122
+write	LensFog	+70 end	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+70 end	write	game::xeffectsb542d0e::SystemFogOwner_SetScalar70	112740	0	WW5_ckpt 7948, WW5_duel10 32286, WW5_ijn12 18282, WW5_menu 17249, WW5_siege11 17548, WW5_trn9 6204, WW5_usn03 8101, WW5_usn05 5122
+write	LensFog	+74 height	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+74 height	write	game::xeffectsb542d0e::SystemFogOwner_SetScalar74	103850	0	WW5_ckpt 7948, WW5_duel10 32286, WW5_ijn12 9392, WW5_menu 17249, WW5_siege11 17548, WW5_trn9 6204, WW5_usn03 8101, WW5_usn05 5122
+write	LensFog	+78 verticalDensity	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+78 verticalDensity	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar78	112824	0	WW5_ckpt 7959, WW5_duel10 32295, WW5_ijn12 18291, WW5_menu 17270, WW5_siege11 17555, WW5_trn9 6213, WW5_usn03 8110, WW5_usn05 5131
+write	LensFog	+7C bottom	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+7C bottom	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar7C	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	LensFog	+80 top	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+80 top	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar80	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	LensFog	+84 falloff	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+84 falloff	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar84	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	LensFog	+88 low	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+88 low	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar88	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	LensFog	+8C high	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+8C high	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar8C	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	LensFog	+90 blend	write	??$exportTo@ULensFog@optics@@ULensFogShell@2@@LensFogMarshal@native64@game@@SAXAEBULensFog@optics@@AEAULensFogShell@4@@Z	165	0	WW5_ckpt 20, WW5_duel10 18, WW5_ijn12 18, WW5_menu 42, WW5_siege11 13, WW5_trn9 18, WW5_usn03 18, WW5_usn05 18
+write	LensFog	+90 blend	write	game::xeffectsb84d40e::SystemFogOwner_SetScalar90	103823	0	WW5_ckpt 7945, WW5_duel10 32283, WW5_ijn12 9389, WW5_menu 17242, WW5_siege11 17546, WW5_trn9 6201, WW5_usn03 8098, WW5_usn05 5119
+write	NativeInputBindingVector	+0 items	write	??$exportTo@UNativeInputBindingVector@input@@U?$Array@UBinding@input@@@game@@@NativeInputBindingVectorMarshal@native64@game@@SAXAEBUNativeInputBindingVector@input@@AEAU?$Array@UBinding@input@@@2@@Z	64328	0	WW5_ckpt 7965, WW5_duel10 8573, WW5_ijn12 7965, WW5_menu 7965, WW5_siege11 7965, WW5_trn9 7965, WW5_usn03 7965, WW5_usn05 7965
+write	NativeInputBindingVector	+4 count	write	??$exportTo@UNativeInputBindingVector@input@@U?$Array@UBinding@input@@@game@@@NativeInputBindingVectorMarshal@native64@game@@SAXAEBUNativeInputBindingVector@input@@AEAU?$Array@UBinding@input@@@2@@Z	64328	0	WW5_ckpt 7965, WW5_duel10 8573, WW5_ijn12 7965, WW5_menu 7965, WW5_siege11 7965, WW5_trn9 7965, WW5_usn03 7965, WW5_usn05 7965
+write	NativeInputBindingVector	+4 count	write	??$resize@V<lambda_1>@?1??InputBindingVector_Resize@?A0xfe7aa27b@xcamera_and_inputa92840e@game@@YAXPEAU?$Array@UBinding@input@@@5@H@Z@V<lambda_2>@?1??2345@YAX0H@Z@@NativeInputBindingVector@input@@QEAAXHV<lambda_1>@?1??InputBindingVector_Resize@?A0xfe7aa27b@xcamera_and_inputa92840e@game@@YAXPEAU?$Array@UBinding@input@@@6@H@Z@V<lambda_2>@?1??3456@YAX0H@Z@@Z	5772	0	WW5_ckpt 658, WW5_duel10 1166, WW5_ijn12 658, WW5_menu 658, WW5_siege11 658, WW5_trn9 658, WW5_usn03 658, WW5_usn05 658
+write	NativeInputBindingVector	+8 capacity	write	??$exportTo@UNativeInputBindingVector@input@@U?$Array@UBinding@input@@@game@@@NativeInputBindingVectorMarshal@native64@game@@SAXAEBUNativeInputBindingVector@input@@AEAU?$Array@UBinding@input@@@2@@Z	64328	0	WW5_ckpt 7965, WW5_duel10 8573, WW5_ijn12 7965, WW5_menu 7965, WW5_siege11 7965, WW5_trn9 7965, WW5_usn03 7965, WW5_usn05 7965
+write	OceanLife	+124 gridPoints	write	game::hba1400::clearFields	27	0	WW5_ckpt 3, WW5_duel10 3, WW5_ijn12 3, WW5_menu 7, WW5_siege11 2, WW5_trn9 3, WW5_usn03 3, WW5_usn05 3
+write	OceanLife	+124 gridPoints	write	??$emptyPointers@UWaveField@ocean@game@@@OceanLifeMarshal@native64@game@@SAXAEAUWaveField@ocean@2@@Z	20	0	WW5_ckpt 2, WW5_duel10 3, WW5_ijn12 2, WW5_menu 6, WW5_siege11 1, WW5_trn9 2, WW5_usn03 2, WW5_usn05 2
+write	OceanLife	+498 shadow	write	game::hba1400::clearFields	27	0	WW5_ckpt 3, WW5_duel10 3, WW5_ijn12 3, WW5_menu 7, WW5_siege11 2, WW5_trn9 3, WW5_usn03 3, WW5_usn05 3
+write	OceanLife	+498 shadow	write	??$emptyPointers@UWaveField@ocean@game@@@OceanLifeMarshal@native64@game@@SAXAEAUWaveField@ocean@2@@Z	20	0	WW5_ckpt 2, WW5_duel10 3, WW5_ijn12 2, WW5_menu 6, WW5_siege11 1, WW5_trn9 2, WW5_usn03 2, WW5_usn05 2
+write	OceanLife	+49C shadowCamera	write	game::hba1400::clearFields	27	0	WW5_ckpt 3, WW5_duel10 3, WW5_ijn12 3, WW5_menu 7, WW5_siege11 2, WW5_trn9 3, WW5_usn03 3, WW5_usn05 3
+write	OceanLife	+49C shadowCamera	write	??$emptyPointers@UWaveField@ocean@game@@@OceanLifeMarshal@native64@game@@SAXAEAUWaveField@ocean@2@@Z	20	0	WW5_ckpt 2, WW5_duel10 3, WW5_ijn12 2, WW5_menu 6, WW5_siege11 1, WW5_trn9 2, WW5_usn03 2, WW5_usn05 2
+write	OceanLife	+60C shadowTargets	write	??$emptyPointers@UWaveField@ocean@game@@@OceanLifeMarshal@native64@game@@SAXAEAUWaveField@ocean@2@@Z	20	0	WW5_ckpt 2, WW5_duel10 3, WW5_ijn12 2, WW5_menu 6, WW5_siege11 1, WW5_trn9 2, WW5_usn03 2, WW5_usn05 2
+write	PathNode	+20 next	write	game::ai::dropNode	4353	0	WW5_ckpt 196, WW5_duel10 1486, WW5_ijn12 2457, WW5_menu 116, WW5_siege11 10, WW5_usn03 88
+write	PathNode	+20 next	write	game::ai::dropNodesOnSamePlace	16	0	WW5_ijn12 16
+write	PathNode	+24 other	write	game::ai::dropNode	4353	0	WW5_ckpt 196, WW5_duel10 1486, WW5_ijn12 2457, WW5_menu 116, WW5_siege11 10, WW5_usn03 88
+write	PathNode	+24 other	write	game::ai::dropNodesOnSamePlace	16	0	WW5_ijn12 16
+write	PathPlan	+4 roomLeft	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+8 roomRight	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+C leaveSquare	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+10 goalSquare	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+14 untilCheck	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+18 unknown18	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+1C state	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+20 first	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+24 last	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+2C slack	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+30 best	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+34 depth	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+38 layer	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+3C ship	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+40 goal	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+4C turnRadius	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+50 ahead	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+58 unknown58	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	PathPlan	+60 turnCentre	write	??$exportTo@UPathPlan@ai@game@@UPathPlanShell@23@@PathPlanMarshal@native64@game@@SAXAEBUPathPlan@ai@2@AEAUPathPlanShell@42@@Z	512	0	WW5_ckpt 280, WW5_duel10 32, WW5_ijn12 94, WW5_menu 30, WW5_trn9 12, WW5_usn03 64
+write	RangeCurve	+0 values	write	game::ai::clearCurve	760	0	WW5_ckpt 376, WW5_duel10 115, WW5_ijn12 94, WW5_menu 71, WW5_siege11 28, WW5_trn9 12, WW5_usn03 64
+write	SearchClock	+34 period	write	game::xmenu41c4d0::WeaponDirector_AutoTargetConstruct	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+write	SearchClock	+34 period	write	??$exportTo@USearchClock@ai@game@@USearchClockShell@23@@SearchClockMarshal@native64@game@@SAXAEBUSearchClock@ai@2@AEAUSearchClockShell@42@@Z	640150	0	WW5_ckpt 182208, WW5_duel10 84238, WW5_ijn12 169153, WW5_menu 8777, WW5_siege11 66212, WW5_trn9 14394, WW5_usn03 115168
+write	SearchClock	+38 remaining	write	game::xmenu41c4d0::WeaponDirector_AutoTargetConstruct	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+write	SearchClock	+38 remaining	write	??$exportTo@USearchClock@ai@game@@USearchClockShell@23@@SearchClockMarshal@native64@game@@SAXAEBUSearchClock@ai@2@AEAUSearchClockShell@42@@Z	640150	0	WW5_ckpt 182208, WW5_duel10 84238, WW5_ijn12 169153, WW5_menu 8777, WW5_siege11 66212, WW5_trn9 14394, WW5_usn03 115168
+write	SearchClock	+3C threshold	write	game::xmenu41c4d0::WeaponDirector_AutoTargetConstruct	318	0	WW5_ckpt 188, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_siege11 14, WW5_trn9 6, WW5_usn03 32
+write	SearchClock	+3C threshold	write	??$exportTo@USearchClock@ai@game@@USearchClockShell@23@@SearchClockMarshal@native64@game@@SAXAEBUSearchClock@ai@2@AEAUSearchClockShell@42@@Z	640150	0	WW5_ckpt 182208, WW5_duel10 84238, WW5_ijn12 169153, WW5_menu 8777, WW5_siege11 66212, WW5_trn9 14394, WW5_usn03 115168
+write	SquadronOrders	+28 hadRockets	write	??$exportTo@USquadronOrders@ai@game@@USquadronOrderShell@23@@SquadronOrdersMarshal@native64@game@@SAXAEBUSquadronOrders@ai@2@AEAUSquadronOrderShell@42@@Z	108500	0	WW5_ckpt 6232, WW5_ijn12 17995, WW5_menu 124, WW5_siege11 28251, WW5_trn9 2399, WW5_usn03 28812, WW5_usn05 24687
+write	SquadronOrders	+28 hadRockets	write	game::xplanes84ca50e::function_84DA60	66	0	WW5_ckpt 9, WW5_menu 7, WW5_siege11 37, WW5_trn9 1, WW5_usn03 5, WW5_usn05 7
+write	SquadronOrders	+3C endsWhenFree	write	??$exportTo@USquadronOrders@ai@game@@USquadronOrderShell@23@@SquadronOrdersMarshal@native64@game@@SAXAEBUSquadronOrders@ai@2@AEAUSquadronOrderShell@42@@Z	108500	0	WW5_ckpt 6232, WW5_ijn12 17995, WW5_menu 124, WW5_siege11 28251, WW5_trn9 2399, WW5_usn03 28812, WW5_usn05 24687
+write	SquadronOrders	+3C endsWhenFree	write	game::xplanes84ca50e::function_84DA60	66	0	WW5_ckpt 9, WW5_menu 7, WW5_siege11 37, WW5_trn9 1, WW5_usn03 5, WW5_usn05 7
+write	SquadronOrders	+3D endsWhenArrived	write	??$exportTo@USquadronOrders@ai@game@@USquadronOrderShell@23@@SquadronOrdersMarshal@native64@game@@SAXAEBUSquadronOrders@ai@2@AEAUSquadronOrderShell@42@@Z	108500	0	WW5_ckpt 6232, WW5_ijn12 17995, WW5_menu 124, WW5_siege11 28251, WW5_trn9 2399, WW5_usn03 28812, WW5_usn05 24687
+write	SquadronOrders	+3D endsWhenArrived	write	game::xplanes84ca50e::function_84DA60	66	0	WW5_ckpt 9, WW5_menu 7, WW5_siege11 37, WW5_trn9 1, WW5_usn03 5, WW5_usn05 7
+write	SquadronOrders	+3E isTargetLost	write	??$exportTo@USquadronOrders@ai@game@@USquadronOrderShell@23@@SquadronOrdersMarshal@native64@game@@SAXAEBUSquadronOrders@ai@2@AEAUSquadronOrderShell@42@@Z	108500	0	WW5_ckpt 6232, WW5_ijn12 17995, WW5_menu 124, WW5_siege11 28251, WW5_trn9 2399, WW5_usn03 28812, WW5_usn05 24687
+write	SquadronOrders	+3E isTargetLost	write	game::xplanes84ca50e::function_84DA60	66	0	WW5_ckpt 9, WW5_menu 7, WW5_siege11 37, WW5_trn9 1, WW5_usn03 5, WW5_usn05 7
+write	SquadronRecord	+3C8 fullCount	write	game::planes::beginSquadron	74	0	WW5_ckpt 28, WW5_ijn12 5, WW5_menu 7, WW5_siege11 16, WW5_trn9 1, WW5_usn03 10, WW5_usn05 7
+write	SquadronRecord	+3C8 fullCount	write	game::planes::setInitialSize	148	0	WW5_ckpt 56, WW5_ijn12 10, WW5_menu 14, WW5_siege11 32, WW5_trn9 2, WW5_usn03 20, WW5_usn05 14
+write	SquadronRecord	+3CC roster	write	game::planes::publishRoster	134292	0	WW5_ckpt 24664, WW5_ijn12 18015, WW5_menu 4185, WW5_siege11 49683, WW5_trn9 2403, WW5_usn03 21993, WW5_usn05 13349
+write	SquadronRecord	+3CC roster	write	game::planes::keepApartFromShell	15495	0	WW5_menu 649, WW5_siege11 14610, WW5_usn03 236
+write	SquadronRecord	+3E4 roster	write	game::xai9be150e::BotStateFollow_Enter_Provisional	507	0	WW5_ckpt 20, WW5_menu 114, WW5_siege11 310, WW5_usn03 49, WW5_usn05 14
+write	SquadronRecord	+3E8 roster	write	ultra::aiclean::findStation	43477	0	WW5_ckpt 5715, WW5_menu 3666, WW5_siege11 7291, WW5_usn03 13519, WW5_usn05 13286
+write	SquadronRecord	+404 home	write	game::planes::beginSquadron	74	0	WW5_ckpt 28, WW5_ijn12 5, WW5_menu 7, WW5_siege11 16, WW5_trn9 1, WW5_usn03 10, WW5_usn05 7
+write	SquadronRecord	+404 home	write	game::planes::watchHome	13	0	WW5_ckpt 12, WW5_usn03 1
+write	SquadronRecord	+404 home	write	game::xships6dfd70::ObserverMember938C_OnNotify	6	0	WW5_ckpt 6
+write	Threat	+14 unit	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+18 curve	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+108 untilUpdate	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+10C way	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+118 heading	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+11C distance	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	Threat	+120 strength	write	??$exportTo@UThreatTrack@ai@game@@UThreat@23@@ThreatMarshal@native64@game@@SAXAEBUThreatTrack@ai@2@AEAUThreat@42@@Z	50990	0	WW5_duel10 46756, WW5_menu 4234
+write	VehicleCameraLimits	+0 leftmost	write	??$exportTo@UVehicleCameraLimits@camera_input@@ULimitShell@2@@VehicleCameraLimitsMarshal@native64@game@@SAXAEBUVehicleCameraLimits@camera_input@@AEAULimitShell@4@@Z	1748	0	WW5_ckpt 440, WW5_duel10 155, WW5_ijn12 142, WW5_menu 335, WW5_siege11 55, WW5_trn9 263, WW5_usn03 180, WW5_usn05 178
+write	VehicleCameraLimits	+4 rightmost	write	??$exportTo@UVehicleCameraLimits@camera_input@@ULimitShell@2@@VehicleCameraLimitsMarshal@native64@game@@SAXAEBUVehicleCameraLimits@camera_input@@AEAULimitShell@4@@Z	1748	0	WW5_ckpt 440, WW5_duel10 155, WW5_ijn12 142, WW5_menu 335, WW5_siege11 55, WW5_trn9 263, WW5_usn03 180, WW5_usn05 178
+write	VehicleCameraLimits	+8 lowest	write	??$exportTo@UVehicleCameraLimits@camera_input@@ULimitShell@2@@VehicleCameraLimitsMarshal@native64@game@@SAXAEBUVehicleCameraLimits@camera_input@@AEAULimitShell@4@@Z	1748	0	WW5_ckpt 440, WW5_duel10 155, WW5_ijn12 142, WW5_menu 335, WW5_siege11 55, WW5_trn9 263, WW5_usn03 180, WW5_usn05 178
+write	VehicleCameraLimits	+C highest	write	??$exportTo@UVehicleCameraLimits@camera_input@@ULimitShell@2@@VehicleCameraLimitsMarshal@native64@game@@SAXAEBUVehicleCameraLimits@camera_input@@AEAULimitShell@4@@Z	1748	0	WW5_ckpt 440, WW5_duel10 155, WW5_ijn12 142, WW5_menu 335, WW5_siege11 55, WW5_trn9 263, WW5_usn03 180, WW5_usn05 178
+write	Wake	+4 lock	write	??$l3c_vehicle_base_destruct_81f3a0@U?$Game32EnvT@$0CAA@@ue@@@ue@@YAXAEAU?$Game32EnvT@$0CAA@@0@I@Z	256	0	WW5_ckpt 140, WW5_duel10 16, WW5_ijn12 47, WW5_menu 15, WW5_trn9 6, WW5_usn03 32
+write	ZoneSearch	+0 isOn	write	??$exportTo@UZoneSearch@ai@game@@UZoneSearchShell@23@@ZoneSearchMarshal@native64@game@@SAXAEBUZoneSearch@ai@2@AEAUZoneSearchShell@42@@Z	6264	0	WW5_ckpt 2312, WW5_duel10 822, WW5_ijn12 1052, WW5_menu 212, WW5_siege11 66, WW5_trn9 48, WW5_usn03 1752
+write	ZoneSearch	+4 box	write	??$exportTo@UZoneSearch@ai@game@@UZoneSearchShell@23@@ZoneSearchMarshal@native64@game@@SAXAEBUZoneSearch@ai@2@AEAUZoneSearchShell@42@@Z	6264	0	WW5_ckpt 2312, WW5_duel10 822, WW5_ijn12 1052, WW5_menu 212, WW5_siege11 66, WW5_trn9 48, WW5_usn03 1752
+write	ZoneSearch	+14 depth	write	??$exportTo@UZoneSearch@ai@game@@UZoneSearchShell@23@@ZoneSearchMarshal@native64@game@@SAXAEBUZoneSearch@ai@2@AEAUZoneSearchShell@42@@Z	6264	0	WW5_ckpt 2312, WW5_duel10 822, WW5_ijn12 1052, WW5_menu 212, WW5_siege11 66, WW5_trn9 48, WW5_usn03 1752
+write	ZoneSearch	+18 lines	write	??$exportTo@UZoneSearch@ai@game@@UZoneSearchShell@23@@ZoneSearchMarshal@native64@game@@SAXAEBUZoneSearch@ai@2@AEAUZoneSearchShell@42@@Z	6264	0	WW5_ckpt 2312, WW5_duel10 822, WW5_ijn12 1052, WW5_menu 212, WW5_siege11 66, WW5_trn9 48, WW5_usn03 1752
+seen in these flights: Airframe 117, BotAim 368, BotStates 1080, CameraLens 576, CameraZoom 24, CloudPuffs 2, Crowding 228, DeviceHistory 32, DriveSectors 228, EnginePower 117, Estimate 228, FlightMotion 117, GamepadInputDevice 32, Gun 4288, GunRing 9472, History 117, InputActionListener 128, InputCodeVector 512, KeyboardDevice 8, LeakCurve 228, LensFog 136, LeverRates 228, MouseTravel 8, NativeInputBindingVector 16384, Neighbour 528, Neighbours 228, OceanLife 18, PathNode 3344, PathPlan 456, PlanChoice 228, Projectile 22762, RangeCurve 1944, RepairOrders 228, SearchClock 228, SquadronLinks 53, SquadronOrders 53, SquadronRecord 53, Station 228, Steering 228, SteeringBackup 228, Threat 36864, ThrottleCosts 228, TubeCache 228, VehicleCameraLimits 1312, VehicleCameraRow 1312, Wake 228, WarningClock 228, ZoneSearch 816
+NOT seen, so not proven: CameraMover, FlightSnapshot, OcclusionQuery, OceanSettings, RingSlot
+word_watch: 3 functions read an old word that was behind its owner, 270 read one that was always equal, 251 functions write one

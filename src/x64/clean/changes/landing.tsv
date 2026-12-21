@@ -1,0 +1,6 @@
+004A2FC0	ships_landing_troop_group_tick	feature	Deliberate. Use deck and ramp height inside the held craft	own/ships/landing_troop_group_tick	always	in_clean	ships/landing_troop_group_tick.cpp#groundAt#::ships::landingFootHeight(
+004C40A0	ship_wake	feature	Deliberate. Keep stopped ships in foam suppression and fade wake input for 2.5 seconds	own/fx/ship_wake	[ship_wake] enabled=1	in_clean	fx/ship_wake.cpp#send#sn.ships.swap(nearby);
+0074A420	ship_landing	feature	Deliberate. Reset the landing timer on ramp release	own/ships/landing_ship	always	in_clean	ships/landing_ship.cpp#lowerRamp#settling.erase(ship);
+0074AC30	ship_landing	feature	Deliberate. Settle intact held Higgins and Daihatsu on six hull contacts	own/ships/landing_ship	always	in_clean	ships/landing_ship.cpp#showPlace#settle(ship);
+00872080	ship_wake	feature	Deliberate. Suppress legacy ship wave alpha at rest including obsolete names	own/fx/ship_wake	[ship_wake] enabled=1	in_clean	fx/ship_wake.cpp#alphaWrapped#if (hideThis(c.ecx))
+00872790	ship_wake	feature	Deliberate. Suppress legacy ship trail updates at rest including obsolete names	own/fx/ship_wake	[ship_wake] enabled=1	in_clean	fx/ship_wake.cpp#foamWrapped#if (!hideThis(part)) return;

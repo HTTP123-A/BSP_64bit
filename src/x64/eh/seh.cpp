@@ -30,5 +30,10 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS* p) {
     c = old; return EXCEPTION_CONTINUE_EXECUTION;                                                                   // the handler repaired the cause: the host instruction runs again
 }
 static void lost() { Cpu* c = cur(); gstop(c, "host exception nobody catches (a Resume without its owner frame?)"); }
+#if defined(BSP_WORD_WATCH)
+extern "C" void word_watch_first();                                                                                  // src/x64/watch: the map of the compiler's checks gets its memory on a fault
+void faults_on() { std::set_terminate(lost); static const PVOID h = AddVectoredExceptionHandler(1, fault); (void)h; word_watch_first(); }
+#else
 void faults_on() { std::set_terminate(lost); static const PVOID h = AddVectoredExceptionHandler(1, fault); (void)h; }
+#endif
 }

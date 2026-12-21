@@ -31,9 +31,6 @@ struct Object_24;
 struct Object_25;
 struct Object_26;
 struct Object_27;
-struct AutoTarget;
-struct WeaponDirector;
-struct Object_30;
 struct Object_31;
 struct Object_32;
 struct Bad_alloc_std;
@@ -208,27 +205,6 @@ struct Object_27 {
     s32 field_C;
 };
 static_assert(sizeof(Object_27) == 0x10);
-struct AutoTarget {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(AutoTarget) == 0x4);
-struct WeaponDirector {
-    s32 table;
-    Ref<Object_30> subKind2Value;
-    s32 field_8;
-    Ref<Object_30> fireTarget;
-    AutoTarget targetChangeGate;
-    u8 unknown_14[0x20];
-    float field_34;
-    float field_38;
-    float firesFreely;
-};
-static_assert(sizeof(WeaponDirector) == 0x40);
-struct Object_30 {
-    u8 unknown_0[0x24C];
-    s32 field_24C;
-};
-static_assert(sizeof(Object_30) == 0x250);
 struct Object_31 {
     u8 unknown_0[0x4];
     s32 field_4;

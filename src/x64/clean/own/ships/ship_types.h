@@ -2,9 +2,13 @@
 //   MORE(0x9C0, float, topSpeed);    one line per field, any order. Names come from what the functions do with the field; "?" = guessed.
 #pragma once
 #include "../shared/limits.h"
+#include "wake.h"
+#include "lever_rates.h"
+#include "estimate.h"
 #include "../exe/addresses.h"
 #include "../script/calls.h"
 #include "../shared/containers.h"
+#include "../script/transform.h"
 #include <algorithm>
 #include <cmath>
 #include <numbers>
@@ -19,7 +23,7 @@ constexpr float kPi = std::numbers::pi_v<float>;
 
 inline float dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline Vec3 plus(const Vec3& a, const Vec3& b, float times = 1.0f) { return {a.x + b.x * times, a.y + b.y * times, a.z + b.z * times}; }
-inline Vec3 transformed(const Vec3& p, const Matrix& m) { return plus(plus(plus(m.place, axis(m.right), p.x), axis(m.up), p.y), axis(m.forward), p.z); }
+inline Vec3 transformed(const Vec3& p, const Matrix& m) { return script::worldPoint(p, m); }   // 4142E0
 inline float headingOf(float x, float z) {                                   // of a direction on the map: 0 = along z, 0 .. 2 pi
     const float heading = 0.5f * kPi - std::atan2(z, x);
     return heading < 0.0f ? heading + 2.0f * kPi : heading;
@@ -35,39 +39,32 @@ inline u8& isSteeredByHand(Unit* unit) { return flagAt(unit, 0x184); }    // ?
 inline bool isAlive(Unit* unit) { return isInWorld(unit) && !unit->isDead && !isLeaving(unit) && !unit->isRemoved; }
 
 // ---- the helm: what the captain wants, one entry per step, so that a guest in a network game can fill in late orders
-struct HelmOrder {
-    float throttle, rudder;                                                  // -1 .. 1
-    u8 isFilledIn, unknown09[3];                                             // nobody gave it: copied from the step before
-    float throttleMax, throttleMin, rudderMax, rudderMin;
-    u8 isEmergency, unknown1D[3];                                            // ? third word of an order
-};
-static_assert(sizeof(HelmOrder) == 0x20);
 struct Helm {
     static constexpr int kOrders = game::limits::kHelmOrders;
     HelmOrder orders[kOrders];
     s32 current, newest;                                                     // the ship follows orders[current], orders[newest] is written
     float throttle, rudder;                                                  // where the levers are: they need time
     u8 isEmergency, unknown151[3];
-    float throttleSpeed, rudderSpeed;                                        // per second
+    float oldThrottleSpeed, oldRudderSpeed;                                        // per second
     float lastThrottle, lastRudder;                                          // of the last order that was really given
     u8 lastIsEmergency, unknown165[3];
 };
 static_assert(sizeof(Helm) == 0x168);
-struct SmoothedValue { float value; u32 unknown04[5]; };                    // ? moves towards a target with a limited rate
 struct HelmEstimate {                                                        // the levers of a ship on another machine, judged by how it moves
     float heading;
     Vec3 place;
-    u8 isFirst, unknown11[3];
-    float speed;
+    u8 oldFirst, unknown11[3];
+    float oldSpeed;
     SmoothedValue throttle, rudder;
-    float time;                                                              // below 0: nothing seen yet
+    float oldTime;
     Ref<struct Ship> ship;
 };
 static_assert(sizeof(HelmEstimate) == 0x50);
 
 // ---- water in the hull
 struct Leaks {
-    u32 vtable, unknown04;
+    u32 vtable;
+    float oldSpacing;
     float mostPerSecond;                                                     // through one leak
     float displacement;                                                      // ? times a setting = the water that sinks the ship
     Ref<struct Ship> ship;
@@ -76,8 +73,9 @@ struct Leaks {
     Ref<Vec3> places;                                                        // count, on the ship
     u8 hasWater, unknown25[3];
     float waterSum, leakSum;
+    float oldSlope, oldScale, oldDamage, oldSeconds;
 };
-static_assert(sizeof(Leaks) == 0x30);
+static_assert(sizeof(Leaks) == 0x40);
 
 // ---- repair
 enum RepairChoice : s32 { kRepairHull = 0, kRepairFailures = 1, kRepairWeapons = 2, kRepairFire = 3, kRepairWater = 4 };        // what the crew does first
@@ -87,18 +85,26 @@ struct Failure {                                                             // 
     float secondsLeft;
 };
 static_assert(sizeof(Failure) == 0x10);
+}
+template <> struct game::Element<ships::Failure> {                           // its name is a block of its own: 93B300 gives it back with the failure
+    using Failure = ships::Failure;
+    static void begin(Failure& item) { std::memset(static_cast<void*>(&item), 0, sizeof item); }
+    static void copy(Failure& to, const Failure& from) { to.kind = from.kind; to.name.construct(from.name); to.secondsLeft = from.secondsLeft; }
+    static void end(Failure& item) { item.name.destroy(); }
+    static void assign(Failure& to, const Failure& from) { to.kind = from.kind; to.name.assign(from.name); to.secondsLeft = from.secondsLeft; }
+};
+namespace ships {
 enum HullPart : s32 { kRudder = 5, kEngine = 6, kMagazine = 8 };             // ? kinds of failures with a place on the hull
 struct HullSpot { Vec3 place; u8 isKnown, unknown0D[3]; };
 struct Repair {
     Ref<struct Ship> ship;
-    u32 unknown04;
-    Ref<Counted<CountedObject>> fires, firesEnd, firesLimit;                 // effects, kFireEffects of them
+    Vector<Counted<CountedObject>> effects;
     Vector<Failure> failures;
     s32 first;                                                               // RepairChoice
     float hullRate, waterRate, fireRate;                                     // ? health lost per second of the two dangers
     float water, fire;                                                       // how long they go on, seconds
     float fireSum, waterSum;                                                 // ? since they began
-    u8 isReported, hullIsRepaired, failuresAreRepaired, unknown47;
+    u8 isReported, oldHull, oldFailures, unknown47;
     HullSpot magazine, engine, rudder;                                       // ? which is which
 };
 static_assert(sizeof(Repair) == 0x78);
@@ -106,7 +112,7 @@ constexpr int kFireEffects = game::limits::kFireEffects, kRepairKinds = game::li
 using RepairLevels = s32[kRepairKinds];
 
 // ---- classes
-struct DamageSection { u32 unknown00; s32 part, section; Vec3 place; u32 unknown18[6]; };
+struct DamageSection { u32 unknown00; s32 part, section; Vec3 place; u32 effectPlace[3], effect; float factor, threshold; };
 static_assert(sizeof(DamageSection) == 0x30);
 struct HullModel { union { FIELD(0x28, Box, box); }; };
 struct BuildingClass {                                                       // the class of every unit with health
@@ -129,6 +135,8 @@ struct BuildingClass {                                                       // 
         FIELD(0x510, float, shallowLimitA);                                  // ? one of them above 0: a wreck that keeps standing, a submarine that stays up
         FIELD(0x514, float, shallowLimitB);
         FIELD(0x520, float, turnRadius);
+        FIELD(0x54C, float, leakDamage);
+        FIELD(0x550, float, leakSeconds);
         FIELD(0x560, NavigationLayers, navigationLayers);                              // one per depth level
         FIELD(0x6E0, u32, piecesA);                                          // the two lists of what the hull breaks into
         FIELD(0x6E4, u32, piecesAEnd);
@@ -148,7 +156,6 @@ static_assert(sizeof(Watcher) == 0x18);
 constexpr int kLaunchSlots = game::limits::kLaunchSlots;
 using LaunchSlots = Watcher[kLaunchSlots];
 struct Avoidance { float value[7]; u32 unknown1C; u8 isDefault; };          // ? first part of the driver: distances to others
-enum BorderState : s32 { kInside = 1, kWarned = 2, kMustLeave = 3 };
 struct Look { u32 unknown00[4]; };
 struct Contact { u8 isActive, unknown01[3]; float secondsLeft; u32 unknown08[4]; };
 constexpr int kContacts = game::limits::kShipContacts, kOrderSlots = 2;
@@ -161,8 +168,6 @@ struct HullLooks { union { FIELD(0x16C, Ref<Look>, looks); FIELD(0x170, Ref<Look
 struct Living : Unit {                                                       // everything with health: ships, planes, buildings, guns
     using Base = Unit;
     union {
-        MORE(0x2E8, s32, lastAttacker);                                      // ? -1: nobody, it is whole again
-        MORE(0x308, float, endTime);                                         // it leaves the game then
         MORE(0x310, u8, vehiclePart);                                        // the second base class starts here
         MORE(0x340, float, cheatSpeed);                                      // above 0: its time runs that much faster
         MORE(0x348, Ref<Ref<void>>, parts);
@@ -177,6 +182,15 @@ struct Living : Unit {                                                       // 
         MORE(0x378, u8, repairs);
     };
 };
+struct WakeShell {
+    u32 table;
+    Ref<void> lock;
+    WakePoint points[40];
+    int current;
+    u8 oldShortening, padding[3];
+    float oldX, oldY, oldZ;
+};
+static_assert(sizeof(WakeShell) == 0x3DC);
 struct Ship : Living {
     using Base = Living;
     union {
@@ -186,15 +200,7 @@ struct Ship : Living {
         MORE(0x520, u8, isHeldByPlayer);                                     // ?
         MORE(0x538, Ref<BuildingClass>, shipClass);
         MORE(0x53C, LaunchSlots, launched);                        // planes that it has sent
-        MORE(0x62C, u8, isLaunching);
-        MORE(0x630, s32, lastLaunched);
-        MORE(0x634, u32, lockedWeapons);
-        MORE(0x638, s32, catapultStock);
         MORE(0x6A4, Vec3, placeBefore);                                      // ?
-        MORE(0x6EC, s32, borderState);
-        MORE(0x6F0, float, borderSeconds);                                   // until it has left
-        MORE(0x6F8, float, artilleryPause);                                  // seconds until the next gun may fire
-        MORE(0x6FC, float, torpedoPause);
         MORE(0x72C, u8, dockPart);                                           // what carries a repair zone
         MORE(0x738, Ref<void>, director);
         MORE(0x73C, Ref<Avoidance>, driver);
@@ -216,7 +222,7 @@ struct Ship : Living {
         MORE(0xA18, s32, smokeCount);
         MORE(0xA20, Repair, repair);
         MORE(0xBCC, float, wakePause);                                       // ?
-        MORE(0xBD0, u8, wake);
+        MORE(0xBD0, WakeShell, wake);
         MORE(0xFAC, HelmEstimate, estimate);
         MORE(0x100C, float, warningSeconds);                                 // until the next warning
         MORE(0x1018, Ref<void>, body);                                       // of the physics
@@ -364,6 +370,10 @@ struct Settings {                                                            // 
         FIELD(0x3D0, float, failuresFirst);
         FIELD(0x3D4, float, hullFirst);
         FIELD(0x3D8, float, weaponsFirst);
+        FIELD(0x3DC, float, failureFactor);
+        FIELD(0x3E0, float, failureThreshold);
+        FIELD(0x400, float, leakLimit);
+        FIELD(0x40C, float, leakPower);
         FIELD(0x404, float, floodedShare);                                   // of the displacement: so much water and the ship is gone
         FIELD(0x4E0, WaterDrags, waterDrag);                                 // by HullKind
         FIELD(0x588, float, boatTurnHeel);                                   // a torpedo boat leans into its turn this much

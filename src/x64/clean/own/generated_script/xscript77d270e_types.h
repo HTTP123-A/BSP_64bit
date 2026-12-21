@@ -71,7 +71,7 @@ struct MParatrooper {
     u8 unknown_0[0xC0];
     Ref<Object_11> field_C0;
     u8 unknown_C4[0x240];
-    float field_304;
+    u8 movedCost[4];   // +304: units::RoleState::cost
 };
 static_assert(sizeof(MParatrooper) == 0x308);
 struct Object_11 {

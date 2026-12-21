@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // phy_planeset.h - bo mat phang (PlaneSet: 16 mat x 0x14 byte {nx,ny,nz,d,flags}, so mat o +140h) dung cho
 // cat cau/frustum cua may bay, camera va luoi bien. Dich tu ma may bsp_vanilla.exe (capstone, 11/12/2026).
 // So thuc: tinh trong double roi lam tron float o cho exe FSTP dword (kiem theo NGUONG). CHUA THU trong game.
@@ -77,7 +80,12 @@ template <class E> u32 planeset_copy_records(E& e, u32 d, u32 s) {
 // 00B6FBF0 Camera_SetNearPlane(float) thiscall ret 4: xoa co bang 0xFFFFFF41 o +2F0, near = +1D4.
 template <class E> void camera_set_near(E& e, u32 cam, u32 fbits_) {
     e.w32(cam + 0x2F0, e.r32(cam + 0x2F0) & 0xFFFFFF41u);
+#ifdef X64_PORT
+    optics::atAddress(cam).nearest = std::bit_cast<float>(fbits_);
     e.w32(cam + 0x1D4, fbits_);
+#else
+    e.w32(cam + 0x1D4, fbits_);
+#endif
 }
 
 // 00B70410 Camera_SetExtraClipPlane(plane*) thiscall ret 4: +2E0 = plane; bo mat +2F4: count = 6, Append(plane, 3);

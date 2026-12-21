@@ -3,6 +3,8 @@
 #include "../shared/owners.h"
 #include "input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/native64/marshal_input_action_listener.h"
+#include "binding_bridge.h"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -53,7 +55,7 @@ void pollBindings(Action* action) {                                       // 0xA
     action->value = 0.0f;
     action->down = false;
     const bool ignoresPair = anyIgnoresPair(action);
-    const bool full = std::any_of(action->bindings.begin(), action->bindings.end(), [](const Binding& b) { return b.countsFull; });
+    const bool full = std::any_of(action->bindings.begin(), action->bindings.end(), [](const Binding& b) { return b.scaleFlags[0] != 0; });
     for (const Binding& b : action->bindings) {
         if (!b.isUsable || !modifiersAllow(b)) continue;
         Device* device = b.device.get();
@@ -69,46 +71,57 @@ void pollBindings(Action* action) {                                       // 0xA
     }
 }
 
+namespace {
+using namespace game::native64;
+game::Owners<InputActionListener>& listeners() {
+    static game::Owners<InputActionListener> owners;
+    return owners;
+}
+bool actionListener(u32 self, Check& check, std::vector<u32>& found) {
+    if (!self || !check.pointer(self, sizeof(Action), "action")) return false;
+    const auto& action = *reinterpret_cast<const Action*>(static_cast<std::uintptr_t>(self));
+    if (action.listener) found.push_back(action.listener.address);
+    return true;
+}
+const bool listenerTwins = registerTwin<Listener, InputActionListener, InputActionListenerMarshal, listeners>()
+    && registerThrough<Listener, InputActionListener, InputActionListenerMarshal, listeners, actionListener>("action");
+InputActionListener& listenerState(Listener* shell) {
+    return *listeners().adopt(shellAddress(shell), [shell](InputActionListener& value) {
+        Check check;
+        if (!InputActionListenerMarshal::importFrom(*shell, value, check)) game::ownerStop(check.why, shell);
+    });
+}
+}
+void beginListener(void* shell) { listeners().make(shellAddress(shell)); }
+void endListener(void* shell) { listeners().drop(shellAddress(shell)); }
+
 // ---- taps and holds
 u32 listen(Listener* l, float seconds, bool before, bool now) {           // 0xA91A50; eax = releasedOnce, which callers read
-    l->pressedQuickly = l->pressedTwice = l->releasedQuickly = l->releasedTwice = l->repeats = l->heldLong = l->heldLongNow = false;
-    const float tap = global<float>(exe::var::input::tapSeconds);
-    l->sinceRelease += seconds;
-    l->sincePress += seconds;
-    if (l->sinceRelease > tap || l->sincePress > tap) l->armedPress = l->armedRelease = false;
-    if (now) {
-        l->heldFor += seconds;
-        l->repeatClock = seconds + l->repeatClock;
-        if (!before) {
-            const bool second = l->armedPress;
-            l->waitsForHold = true;
-            if (second) l->pressedTwice = true;
-            if (tap > l->sinceRelease) l->pressedQuickly = l->armedPress = true;
-            l->sincePress = 0.0f;
-        } else if (l->repeatClock > global<float>(exe::var::input::repeatSeconds)) {
-            l->repeats = true;
-            l->repeatClock -= global<float>(exe::var::input::repeatStepSeconds);
-        }
-        if (l->heldFor >= tap) {
-            const bool first = l->waitsForHold;
-            l->heldLong = true;
-            if (first) { l->heldLongNow = true; l->waitsForHold = false; }
-        }
-    } else {
-        l->heldFor = l->repeatClock = 0.0f;
-        l->waitsForHold = false;
-        if (before) {
-            if (l->armedRelease) l->releasedTwice = true;
-            if (tap > l->sincePress) l->releasedQuickly = l->armedRelease = true;
-            l->sinceRelease = 0.0f;
-        }
-    }
-    l->pressedOnce = l->pressedQuickly && !l->pressedTwice;
-    l->releasedOnce = l->releasedQuickly && !l->releasedTwice;
-    return l->releasedOnce;
+    return listenerState(l).tick(*l, seconds, before, now, global<float>(exe::var::input::tapSeconds),
+                                 global<float>(exe::var::input::repeatSeconds), global<float>(exe::var::input::repeatStepSeconds));
 }
 void tickListener(Action* action, float seconds) {
     if (Listener* l = action->listener.get()) listen(l, seconds, wasDown(*action), isDown(*action));
+}
+
+void resetAction(Action* action) {
+    Listener* listener = action->listener.get();
+    action->valueBefore = 0.0f;
+    action->downBefore = false;
+    action->value = 0.0f;
+    action->down = false;
+    if (listener) {
+        listener->pressedQuickly = false;
+        listener->pressedTwice = false;
+        listener->releasedQuickly = false;
+        listener->releasedTwice = false;
+        listener->repeats = false;
+        listener->heldLong = false;
+        listener->heldLongNow = false;
+        listener->pressedOnce = false;
+        listener->releasedOnce = false;
+        listenerState(listener) = {};
+    }
 }
 
 // ---- contexts: an action listens while one of its contexts has the manager's level
@@ -116,9 +129,7 @@ void activate(Action* action, const Array<u32>* levels, bool usesLevels, u32 lev
     action->isActive = std::any_of(action->contexts.begin(), action->contexts.end(),
                                    [&](u32 context) { return context == kAnyContext || (usesLevels && (*levels)[static_cast<s32>(context)] == level); });
     if (!action->isActive) {
-        action->valueBefore = action->value = 0.0f;
-        action->downBefore = action->down = false;
-        if (Listener* l = action->listener.get()) std::memset(&l->pressedQuickly, 0, sizeof(Listener) - offsetof(Listener, pressedQuickly));
+        resetAction(action);
         return;
     }
     pollBindings(action);
@@ -155,7 +166,7 @@ void update(InputManager* m, float seconds) {                             // 0xA
 bool wasPressed(u32 number) { const Action& a = actionNumber(number); return isDown(a) && !wasDown(a); }   // 0x4C43C0
 bool isHeld(u32 number) { return isDown(actionNumber(number)); }                                         // 0x4C5090
 bool wasReleased(u32 number) { const Action& a = actionNumber(number); return !isDown(a) && wasDown(a); } // 0x535EE0
-bool wentDown(u32 number) { const Action& a = actionNumber(number); return a.down && !a.downBefore; }      // 0x4C50D0: the flag only, any value
+bool wentDown(u32 number) { const Action& a = actionNumber(number); return *reinterpret_cast<const u8*>(&a.down) != 0 && *reinterpret_cast<const u8*>(&a.downBefore) == 0; }      // 0x4C50D0: the flag only, any value
 bool wasReleasedIn(InputManager* m, u32 number) { const Action& a = m->actions[static_cast<s32>(number)]; return !isDown(a) && wasDown(a); }   // 0x534E90
 
 // ---- bindings
@@ -179,17 +190,19 @@ void bindDevices(Action* action) {                                        // 0xA
     }
 }
 u32 removeBinding(Array<Binding>* bindings, Ref<Binding>* at) {           // 0xA934B0: the last binding takes the place of *at; eax as the game leaves it
-    Binding* last = &(*bindings)[bindings->count - 1];
+    BindingEdit edit(bindings);
+    Binding* last = edit.at(static_cast<s32>(static_cast<u32>(edit.value.count) - 1));
     if (at->get() != last) call(exe::fn::binding::assign, at->get(), {last});
     const u32 eax = call(exe::fn::binding::end, last);
-    --bindings->count;
+    edit.value.count = static_cast<s32>(static_cast<u32>(edit.value.count) - 1);
     return eax;
 }
 void appendBinding(Array<Binding>* bindings, const Binding* from) {       // 0xA93440
-    if (bindings->count == bindings->capacity) call(exe::fn::binding::reserve, bindings, {std::max(bindings->capacity * 2, 1)});
-    const u32 place = bindings->items.address + static_cast<u32>(bindings->count) * sizeof(Binding);
+    BindingEdit edit(bindings);
+    if (edit.value.count == edit.value.capacity) call(exe::fn::binding::reserve, bindings, {edit.value.nextCapacity()});
+    auto* place = edit.at(edit.value.count);
     if (place) call(exe::fn::binding::copy, place, {from});
-    ++bindings->count;
+    edit.value.count = static_cast<s32>(static_cast<u32>(edit.value.count) + 1);
 }
 Array<u32>* assignWords(Array<u32>* to, const Array<u32>* from) {         // 0xA92E70: the contexts of an action
     call(exe::fn::words::resize, to, {0});
@@ -204,25 +217,6 @@ Array<u32>* assignWords(Array<u32>* to, const Array<u32>* from) {         // 0xA
 }
 
 namespace {
-x32::Rep rows[] = {
-    {0x4C43C0, "input_actions", "wasPressed", GAME_STDCALL(wasPressed)},
-    {0x4C5090, "input_actions", "isHeld", GAME_STDCALL(isHeld)},
-    {0x535EE0, "input_actions", "wasReleased", GAME_STDCALL(wasReleased)},
-    {0x4C50D0, "input_actions", "wentDown", GAME_STDCALL(wentDown)},
-    {0x534E90, "input_actions", "wasReleasedIn", GAME_MEMBER(wasReleasedIn)},
-    {0xA92090, "input_actions", "anyIgnoresPair", GAME_MEMBER(anyIgnoresPair)},
-    {0xA92370, "input_actions", "pollBindings", GAME_MEMBER(pollBindings)},
-    {0xA91A50, "input_actions", "listen", GAME_MEMBER(listen)},
-    {0xA92C40, "input_actions", "update", GAME_MEMBER(update)},
-    {0xA92D40, "input_actions", "activate", GAME_MEMBER(activate)},
-    {0xA93020, "input_actions", "refreshContexts", GAME_MEMBER(refreshContexts)},
-    {0xA933F0, "input_actions", "setContext", GAME_MEMBER(setContext)},
-    {0xA91E80, "input_actions", "bindDevices", GAME_MEMBER(bindDevices)},
-    {0xA934B0, "input_actions", "removeBinding", GAME_MEMBER(removeBinding)},
-    {0xA93440, "input_actions", "appendBinding", GAME_MEMBER(appendBinding)},
-    {0xA92E70, "input_actions", "assignWords", GAME_MEMBER(assignWords)},
-    {0xA91D60, "input_actions", "squaredPair", GAME_STDCALL(squaredPair)},
-};
 extern "C" const x32::Fn k3a_004C43C0 = GAME_STDCALL(wasPressed); extern "C" void k3_004C43C0(x32::Cpu& c) { k3a_004C43C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C5090 = GAME_STDCALL(isHeld); extern "C" void k3_004C5090(x32::Cpu& c) { k3a_004C5090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C50D0 = GAME_STDCALL(wentDown); extern "C" void k3_004C50D0(x32::Cpu& c) { k3a_004C50D0(c); }   // K3 direct target
@@ -233,6 +227,25 @@ extern "C" const x32::Fn k3a_00A92C40 = GAME_MEMBER(update); extern "C" void k3_
 extern "C" const x32::Fn k3a_00A92D40 = GAME_MEMBER(activate); extern "C" void k3_00A92D40(x32::Cpu& c) { k3a_00A92D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A933F0 = GAME_MEMBER(setContext); extern "C" void k3_00A933F0(x32::Cpu& c) { k3a_00A933F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93440 = GAME_MEMBER(appendBinding); extern "C" void k3_00A93440(x32::Cpu& c) { k3a_00A93440(c); }   // K3 direct target
+x32::Rep rows[] = {
+    {0x4C43C0, "input_actions", "wasPressed", k3a_004C43C0},
+    {0x4C5090, "input_actions", "isHeld", k3a_004C5090},
+    {0x535EE0, "input_actions", "wasReleased", GAME_STDCALL(wasReleased)},
+    {0x4C50D0, "input_actions", "wentDown", k3a_004C50D0},
+    {0x534E90, "input_actions", "wasReleasedIn", k3a_00534E90},
+    {0xA92090, "input_actions", "anyIgnoresPair", k3a_00A92090},
+    {0xA92370, "input_actions", "pollBindings", GAME_MEMBER(pollBindings)},
+    {0xA91A50, "input_actions", "listen", GAME_MEMBER(listen)},
+    {0xA92C40, "input_actions", "update", k3a_00A92C40},
+    {0xA92D40, "input_actions", "activate", k3a_00A92D40},
+    {0xA93020, "input_actions", "refreshContexts", GAME_MEMBER(refreshContexts)},
+    {0xA933F0, "input_actions", "setContext", k3a_00A933F0},
+    {0xA91E80, "input_actions", "bindDevices", k3a_00A91E80},
+    {0xA934B0, "input_actions", "removeBinding", GAME_MEMBER(removeBinding)},
+    {0xA93440, "input_actions", "appendBinding", k3a_00A93440},
+    {0xA92E70, "input_actions", "assignWords", GAME_MEMBER(assignWords)},
+    {0xA91D60, "input_actions", "squaredPair", GAME_STDCALL(squaredPair)},
+};
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace input

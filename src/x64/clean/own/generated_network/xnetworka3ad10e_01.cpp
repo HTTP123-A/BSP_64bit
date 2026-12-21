@@ -81,16 +81,6 @@ void NetworkConsoleChannel_RequestDisconnect(NetworkConsoleChannel* self, float 
     self->field_1C = x_1C;
 }
 
-// A3AEA0
-bool NetworkConsoleTimer_IsDue(NetworkConsoleTimer* self) {
-    u32 local[4]{};
-    auto* result = callVirtual<Object_8*>(g_1090AB0.get(), 8, {local});
-    if (self->field_18 != 0 && float(double(std::int64_t(result->field_0)) / double(std::int64_t(result->field_8))) >= self->field_1C) {
-        return true;
-    }
-    return false;
-}
-
 // A3AEF0
 // to polish: 2 places without a name
 float NetworkConsoleChannel_EstimateLatency(NetworkConsoleChannel* self, float* to) {
@@ -159,18 +149,6 @@ float NetworkConsoleChannel_EstimateLatency(NetworkConsoleChannel* self, float* 
         }
     }
     return 0.1f;
-}
-
-// A3B0F0
-float NetworkConsoleChannel_GetAverageLatency(NetworkConsoleChannel* self, s32* to) {
-    *to = self->field_494;
-    const s32 value_48C = self->field_48C;
-    if (value_48C == 0) return 0.1f;
-    if (u32(value_48C) < 5u) return at<float>(g_F8ABDC, self->field_494 * 20 + 16);
-    const float x_490 = self->field_490;
-    float x = float(value_48C);
-    if (value_48C < 0) x += 4.2949673e+09f;
-    return x_490 / x;
 }
 
 // A3B150
@@ -450,29 +428,6 @@ void NetworkClient_StopThreads(NetworkClient* self) {
     call(u32(global_CE225C), 0, {self->field_158});
 }
 
-// A3B780
-void NetworkConsoleSend_TickLatencyEstimates(NetworkConsoleSend* self, s32 arg1) {
-    float local2{};
-    local2 = floatOf(arg1);
-    local2 += self->field_4;
-    const float local22 = local2;
-    self->field_4 = local22;
-    if (local22 > 1.0f) {
-        self->field_4 = 0.0f;
-        u32 local[4]{};
-        callVirtual(g_1090AB0.get(), 8, {local});
-        auto* networkConsoleChannel = &self->field_19C;
-        s32 value = 16;
-        for (;;) {
-            if (networkConsoleChannel->field_0 == 0) exe::NetworkConsoleChannel_EstimateLatency(networkConsoleChannel, &local2);
-            networkConsoleChannel = advance(networkConsoleChannel, 1180);
-            const s32 value2 = value - 1;
-            if (value == 1) break;
-            value = value2;
-        }
-    }
-}
-
 // A3B7F0
 void NetworkConsoleSend_RegisterSocket(NetworkConsoleSend* self, s32 arg1, s32 arg2) {
     auto* child_148 = self->field_148.get();
@@ -515,15 +470,12 @@ void NetworkConsoleSend_RegisterSocket(NetworkConsoleSend* self, s32 arg1, s32 a
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_Reset), "auto_network", "NetworkConsoleChannel_Reset", GAME_MEMBER(NetworkConsoleChannel_Reset)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_RequestDisconnect), "auto_network", "NetworkConsoleChannel_RequestDisconnect", GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect)},
-    {EXE_ROW(fn::network::NetworkConsoleTimer_IsDue), "auto_network", "NetworkConsoleTimer_IsDue", GAME_MEMBER(NetworkConsoleTimer_IsDue)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_EstimateLatency), "auto_network", "NetworkConsoleChannel_EstimateLatency", GAME_MEMBER(NetworkConsoleChannel_EstimateLatency)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_GetAverageLatency), "auto_network", "NetworkConsoleChannel_GetAverageLatency", GAME_MEMBER(NetworkConsoleChannel_GetAverageLatency)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset), "auto_network", "NetworkConsoleChannel_ReturnQueuesAndReset", GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_QueuePacket), "auto_network", "NetworkConsoleChannel_QueuePacket", GAME_MEMBER(NetworkConsoleChannel_QueuePacket)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ProcessAcks), "auto_network", "NetworkConsoleChannel_ProcessAcks", GAME_MEMBER(NetworkConsoleChannel_ProcessAcks)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ClassifyReceived), "auto_network", "NetworkConsoleChannel_ClassifyReceived", GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived)},
     {EXE_ROW(fn::network::BSP_NetworkClient_StopThreads), "auto_network", "NetworkClient_StopThreads", GAME_MEMBER(NetworkClient_StopThreads)},
-    {EXE_ROW(fn::network::NetworkConsoleSend_TickLatencyEstimates), "auto_network", "NetworkConsoleSend_TickLatencyEstimates", GAME_MEMBER(NetworkConsoleSend_TickLatencyEstimates)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RegisterSocket), "auto_network", "NetworkConsoleSend_RegisterSocket", GAME_MEMBER(NetworkConsoleSend_RegisterSocket)},
 };
 extern "C" const x32::Fn k3a_00A3ADF0 = GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect); extern "C" void k3_00A3ADF0(x32::Cpu& c) { k3a_00A3ADF0(c); }   // K3 direct target
@@ -535,7 +487,6 @@ extern "C" const x32::Fn k3a_00A3B150 = GAME_MEMBER(NetworkConsoleChannel_Return
 extern "C" const x32::Fn k3a_00A3B210 = GAME_MEMBER(NetworkConsoleChannel_QueuePacket); extern "C" void k3_00A3B210(x32::Cpu& c) { k3a_00A3B210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B5F0 = GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived); extern "C" void k3_00A3B5F0(x32::Cpu& c) { k3a_00A3B5F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B6E0 = GAME_MEMBER(NetworkClient_StopThreads); extern "C" void k3_00A3B6E0(x32::Cpu& c) { k3a_00A3B6E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3B0F0 = GAME_MEMBER(NetworkConsoleChannel_GetAverageLatency); extern "C" void k3_00A3B0F0(x32::Cpu& c) { k3a_00A3B0F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

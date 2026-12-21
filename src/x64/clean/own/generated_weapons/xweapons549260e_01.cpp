@@ -1,5 +1,6 @@
 // xweapons549260e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xweapons549260e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -751,7 +752,7 @@ void HudTorpedoBoatView_BindUnitCamera(HudTorpedoBoatView* self, UnitInstance* u
     if (unitInstance_244) {
         void* p2 = &self->field_8;
         if (!exe::Observer_IsPairRegistered(unitInstance_244, p2)) exe::Observer_RegisterPair(self->unitInstance_24, p2);
-        self->field_1C = self->unitInstance_24->field_980;
+        self->field_1C = ::ships::controlsOf(self->unitInstance_24.get()).throttle;
     }
 }
 

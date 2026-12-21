@@ -1,0 +1,30 @@
+# G1 guest off (step 2b S11): exe functions whose translated body is cut from game_core.lib (src/x64/k2/k2gen.py via tools/build/core_c.py).
+# The C++ row always runs there; the entry STOPs with GUEST_OFF_CALL if anything asks for the translation. Checked by tools/checks/guest_off.py.
+# address<TAB>module<TAB>row file (under src/x64/clean/own)<TAB>native64 done entry it adapts. A row file is listed whole.
+00B9A330	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA2470	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA24B0	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA2B50	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA5030	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA5240	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA6BD0	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA6C40	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BA6FB0	ocean_life	ocean/field_life_bridge.cpp	ocean/field_life.cpp
+00BBD310	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BBE640	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BBE8B0	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC3100	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC3430	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC3930	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC3EF0	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC40F0	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC4660	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC4D20	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+00BC64C0	weather_clouds	effects/clouds.cpp	effects/cloud_puffs.cpp
+0069E860	input_bindings	camera_input/bindings.cpp	input/action_owner
+00A92150	input_bindings	camera_input/bindings.cpp	input/action_owner
+00A937E0	input_bindings	camera_input/bindings.cpp	input/action_owner
+00A938E0	input_bindings	camera_input/bindings.cpp	input/action_owner
+00A93900	input_bindings	camera_input/bindings.cpp	input/action_owner
+00A93F30	input_gamepad	camera_input/gamepad.cpp	input/device_owner
+00A95D70	input_gamepad	camera_input/gamepad.cpp	input/device_owner

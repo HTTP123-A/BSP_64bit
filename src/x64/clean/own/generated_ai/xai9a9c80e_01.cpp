@@ -1,6 +1,7 @@
 // xai9a9c80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9a9c80e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9a9c80e {
@@ -17,7 +18,7 @@ s32 BotTaskDogfight_IsCommandStillValid(BotTaskDogfight* self) {
     auto* result = callVirtual<WeaponDirector*>(child_C, 69);
     const s32 currentCommand = exe::WeaponDirector_CurrentCommand(result);
     if (currentCommand == game::exe::var::ai::land || currentCommand == game::exe::var::attackMoveOrder) {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        auto* resolveObject = as<EntityPose>(::weapons::director::activeTarget(result).resolve());
         if (resolveObject && (resolveObject == self->field_3F8.entityPose_CC.get() || resolveObject == self->field_3F8.entityPose_B4.get())) {
             return 1;
         }

@@ -1,26 +1,26 @@
 // point_effect.h - life of an effect placed in the world: made from a template, moved with its parent, updated, stopped, deleted.
 #pragma once
 #include "effect_objects.h"
+extern "C" void x64_script_object_ended(const void* object);               // own/script/lua_values.cpp: the handles that scripts hold find nothing from now on
 
 namespace effect::point_effect {
 
 // ---- the parts of an effect
 // stops what runs in the place and lets it fade out in the other list
 inline void moveToFading(PointEffect* self, Ptr32<EffectInstance>& place) {
-    EffectInstance* const part = place;
-    if (part->running) {
+    if (EffectInstance* const part = place; part->running) {
         part->running = 0;
         stopPart(part);
     }
     appendInstance(&self->fading, &place);
-    releaseField(place);
+    release(place);                                                          // 867842: the place is emptied after its part has gone
+    place = nullptr;
 }
 // lets component number i make its part and puts that into its place
 inline void makePart(PointEffect* self, EffectComponent* component, int32_t i) {
     EffectInstance* const made = createPart(component, self);
-    EffectInstance* const old = self->running[i];
-    self->running[i] = made;                                                 // the reference from the maker goes with it
-    release(old);
+    assignReference(self->running[i], made);
+    release(made);                                                           // the reference from the maker
 }
 inline bool nothingLeft(const PointEffect* self) {
     if (self->fading.count > 0 || self->restartPending) return false;
@@ -97,13 +97,15 @@ inline void __fastcall setIntensity(PointEffect* self, Edx, float value) {
 inline bool runsOnJobThread(const EffectInstance* part) { return part->type == kModelPart || part->type == kFoamPart; }
 // updates the parts, lets finished ones go, makes those whose time has come
 inline void __fastcall updateAllParts(PointEffect* self, Edx, float dt, Camera* camera) {
-    const Array<Ptr32<EffectComponent>>& components = self->definition->components;
-    for (int32_t i = 0; i < self->running.count; ++i) {
-        if (EffectInstance* const part = self->running[i]) {
-            if (!runsOnJobThread(part)) updatePart(part, dt, camera);
-            if (!part->running || isPartFinished(part)) moveToFading(self, self->running[i]);
+    Ptr32<EffectComponent>* const components = self->definition->components.begin();   // both lists: where they begin and how long they are is read once, as in the exe
+    Ptr32<EffectInstance>* const running = self->running.begin();
+    const int32_t count = self->running.count;
+    for (int32_t i = 0; i < count; ++i) {
+        if (running[i]) {                                                    // asked again after every call, as the exe does
+            if (!runsOnJobThread(running[i])) updatePart(running[i], dt, camera);
+            if (!running[i]->running || isPartFinished(running[i])) moveToFading(self, running[i]);
         }
-        if (self->running[i] || self->stopped) continue;
+        if (running[i] || self->stopped) continue;
         EffectComponent* const waiting = components[i];
         if (startsAnyTime(waiting) || (!waiting->atStart && waiting->startStep == self->updates)) makePart(self, waiting, i);
     }
@@ -157,12 +159,12 @@ inline void __fastcall dispatchJobs(LiveEffects* self, Edx, float dt, Camera* ca
     waitForJobs(jobQueue());
 }
 inline void __fastcall updateLiveEffects(LiveEffects* self, Edx, float dt, Camera* camera) {
-    for (int32_t i = 0; i < self->effects.count; ++i) if (self->effects[i]) advanceEffect(self->effects[i], dt, camera);
+    for (int32_t i = 0; i < self->effects.count; ++i) if (self->effects[i]) advance(self->effects[i], 0, dt, camera);
     startJobs(self, dt, camera);
     Ptr32<Ptr32<PointEffect>> cursor = self->effects.begin();
     while (static_cast<Ptr32<PointEffect>*>(cursor) != self->effects.end()) {
         PointEffect* const live = *static_cast<Ptr32<PointEffect>*>(cursor);
-        if (live != nullptr) updateParts(live, dt, camera);
+        if (live != nullptr) updateAllParts(live, 0, dt, camera);
         if (live == nullptr || (live->released && nothingLeft(live))) eraseEffectAt(&self->effects, &cursor);
         else ++cursor;
     }
@@ -202,6 +204,7 @@ inline void __fastcall destroyEffect(PointEffect* self, Edx) {
     resizeInstanceList(&self->running, 0);
     freeArray(self->running.data);
     destroyRefCountedBase(self);
+    x64_script_object_ended(self);
 }
 inline PointEffect* __fastcall deleteEffect(PointEffect* self, Edx, uint32_t flags) {
     destructEffect(self);

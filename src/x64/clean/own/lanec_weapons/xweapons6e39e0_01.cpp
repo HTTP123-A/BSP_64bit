@@ -1,6 +1,8 @@
+#include "own/planes/airframe.h"
 // xweapons6e39e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons6e39e0_calls.h"
+#include "own/shared/attack_trace.h"
 
 namespace game::xweapons6e39e0 {
 namespace {
@@ -382,6 +384,7 @@ void MBombPlatform_Drop(MMultipleBombPlatform* self, s32 arg1, float x2, float x
                     }
                 } while (false);
                 auto* registerProjectile = exe::Owner_RegisterProjectile(self->owner_3F0, result2);
+                if (attack_trace::listener) attack_trace::listener->event(self->owner_3F0.address, "event=shot_added");
                 if (pointer<EntityPose>(value_48)->worldValid == 0) exe::EntityPose_RefreshWorld(value_48, registerProjectile);
                 if (self->field_484 <= 0) {
                     self->field_4F8 = 0;
@@ -400,7 +403,7 @@ void MBombPlatform_Drop(MMultipleBombPlatform* self, s32 arg1, float x2, float x
         auto* entityAncestor2 = exe::EntityAncestor(self, 1);
         const float x_E8C = entityAncestor2->field_E8C;
         const s32 value_9D4 = entityAncestor2->field_9D4;
-        entityAncestor2->field_E8C = 0.0f;
+        game::planes::statusOf(as<game::planes::Plane>(entityAncestor2)).commandTime = entityAncestor2->field_E8C = 0.0f;
         auto* child_3D0 = pointer<Object_29>(value_9D4)->field_3D0.get();
         pointEffect.table = bitsOf(g_F876A4 - x_E8C);
         if (child_3D0 == entityAncestor2 && entityAncestor2->field_1B0 > 7u && floatOf(pointEffect.table) > 0.0f && x_E8C > 0.0f) {

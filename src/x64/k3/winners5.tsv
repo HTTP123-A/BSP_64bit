@@ -4928,7 +4928,6 @@
 00578580	auto_network	SessionBrowserRow_UpdatePingIcons
 005787E0	auto_network	MultiSessionBrowserScreen_OnListboxSelectionChanged
 005789C0	auto_network	MultiSessionBrowserScreen_BuildRows
-00579980	auto_network	MultiSessionBrowserScreen_AppendRecordRows
 0057A0F0	auto_network	MultiSessionBrowserScreen_SetPage
 0057A680	auto_network	MultiSessionBrowserScreen_Enter
 0057A910	auto_network	MultiSessionBrowserScreen_ApplyFilterEdit
@@ -5974,7 +5973,6 @@
 005EA720	menu_screens	registerNetworkMainMenu
 005EA7C0	menu_screens	registerModeSelector
 005EA7F0	menu_menu_screens	modeReset
-005EA810	auto_network	MultiSessionBrowser_ReleaseQos
 005EA8C0	menu_screens	constructScrolling<0xCF2B44, 0xCF2B30, 0xCF2B10, 0x3C>
 005EA930	menu_screens	screenNumber<0x11>
 005EA940	menu_menu_screens	recaptureScrollerAt<0x30>
@@ -6252,7 +6250,6 @@
 00605600	shared_library	letGo
 00605630	weapon_turning	gapOf
 006057E0	auto_script	ResponseCurve_Evaluate
-006058A0	lanec_network	Unknown_Owner168_ComputeWeightedScore
 00605B20	auto_planes	HudPlaneScreen_StepLowAltitudeBlink
 00605CC0	auto_effects	HudPlaneEffectsScreen_Exit
 00605E50	auto_planes	PlaneHudScreen_EnsureChaseCamera
@@ -11757,8 +11754,6 @@
 0076AA00	auto_network	Session_UpdateTransport
 0076B200	auto_mixed	OptionalBuffer_Destruct
 0076B220	auto_network	function_76B220
-0076B320	auto_network	MNetwork_LockIncomingPeers
-0076B350	auto_network	MNetwork_LockRemovalQueue
 0076B400	auto_network	SessionStartGate_TickCounter
 0076B630	lanec_network	function_76B630
 0076B640	shared_library	deleteObject
@@ -20647,7 +20642,6 @@
 00A39CC0	auto_network	cNetworkClient_LeaveLocalPlayer
 00A39D10	auto_network	cNetworkClient_Update
 00A39D40	auto_network	cNetworkClient_SetServerAddress
-00A39D90	auto_network	cNetworkClient_Close
 00A39DC0	auto_network	cNetworkClient_DisconnectFromServer
 00A39E30	auto_network	cNetworkClient_Destruct
 00A39F00	auto_network	cNetworkClient_RemoveRemotePlayer
@@ -20672,22 +20666,18 @@
 00A3AC80	auto_network	NetworkConsoleSend_SetOption150
 00A3AD10	auto_network	NetworkConsoleChannel_Reset
 00A3ADF0	auto_network	NetworkConsoleChannel_RequestDisconnect
-00A3AEA0	auto_network	NetworkConsoleTimer_IsDue
 00A3AEF0	auto_network	NetworkConsoleChannel_EstimateLatency
-00A3B0F0	auto_network	NetworkConsoleChannel_GetAverageLatency
 00A3B150	auto_network	NetworkConsoleChannel_ReturnQueuesAndReset
 00A3B210	auto_network	NetworkConsoleChannel_QueuePacket
 00A3B420	auto_network	NetworkConsoleChannel_ProcessAcks
 00A3B5F0	auto_network	NetworkConsoleChannel_ClassifyReceived
 00A3B6E0	auto_network	NetworkClient_StopThreads
-00A3B780	auto_network	NetworkConsoleSend_TickLatencyEstimates
 00A3B7F0	auto_network	NetworkConsoleSend_RegisterSocket
 00A3B870	net_offline	NetworkConsoleSend_ResetForSocket
 00A3BAA0	auto_network	NetworkConsoleSend_ActivateFirstFreeChannel
 00A3BB30	auto_network	NetworkConsoleSend_FindChannelByIpv4
 00A3BBB0	auto_network	NetworkConsoleSend_RequestDisconnectByIpv4
 00A3BC60	auto_network	NetworkConsoleSend_RemoveChannelByIpv4
-00A3BD20	auto_network	NetworkConsoleSend_GetAverageLatencyByIpv4
 00A3BDA0	auto_network	NetworkConsoleSend_EstimateLatencyByIpv4
 00A3BE60	auto_network	NetworkConsoleSend_GetProfileValueByIpv4
 00A3BEE0	auto_network	NetworkConsoleSend_GetPendingCountByIpv4
@@ -20707,11 +20697,9 @@
 00A3D060	auto_network	NetworkConsoleSend_Construct
 00A3D1A0	auto_network	NetworkConsoleSend_Destroy
 00A3D260	shared_library	deleteObject
-00A3D280	auto_network	cNetworkServer_CloseSystemLink
 00A3D480	auto_network	cNetworkServer_Open
 00A3D540	auto_network	cNetworkServer_AnswerLanProbes
 00A3D6F0	auto_network	cNetworkServer_Update
-00A3D740	auto_network	cNetworkServer_SetKey
 00A3D980	shared_library	makeListEnd
 00A3DA20	lanec_shared	function_A3DA20
 00A3DB10	auto_network	cNetworkServer_ResolvePacketSource
@@ -20847,7 +20835,6 @@
 00A42870	auto_network	XLiveSystem_GetSlotFlag1C02
 00A428A0	auto_network	XLiveSystem_GetBlock1F1C
 00A428B0	auto_network	XLiveSystem_GetVoiceMaskRecord
-00A428D0	auto_network	XLiveSystem_HasPlayersDispatch_Unreferenced
 00A428F0	auto_network	XLiveSystem_GetFlag2060
 00A42900	auto_network	XLiveSystem_GetFlag205C
 00A42910	auto_network	XLiveSystem_ClearFlag2060
@@ -20863,7 +20850,6 @@
 00A42A30	auto_network	XLiveSystem_ShutdownVoice
 00A42A50	auto_network	XLiveSystem_StepCountdown
 00A42AA0	lanec_network	XLiveSystem_ReturnTrue_Slot30
-00A42F90	auto_network	XLiveStatsBlock_EnsureLoaded
 00A42FB0	auto_network	VoiceChangeMessage_Construct
 00A43030	islands	XLiveTaskStubPair_ResetToBase_Island
 00A43040	auto_network	function_A43040
@@ -20880,7 +20866,6 @@
 00A433F0	auto_network	XLiveSystem_HostRefreshSessionInfo
 00A43460	lanec_network	XLiveSystem_HostRefreshSessionInfo_Copy
 00A434D0	auto_network	XLiveSystem_HostFlagSession
-00A43520	auto_network	XLiveSystem_RestartVoiceEngine_Unreferenced
 00A43560	auto_network	XLiveSystem_GetCurrentSessionInfo
 00A435B0	auto_network	XLiveSystem_RestartVoiceEngine
 00A435E0	auto_network	XLiveSystem_OnCountdownExpired
@@ -20922,7 +20907,6 @@
 00A456D0	auto_network	function_A456D0
 00A45840	auto_network	sub_A45840
 00A459D0	auto_network	XLiveStatRecords_InsertionSort
-00A45C20	auto_network	XLiveSystem_AddFriend
 00A45C60	auto_network	XLiveSystem_RefreshFriends
 00A45D90	auto_network	XLiveSystem_ClearList168
 00A45DA0	shared_library	append
@@ -21027,7 +21011,6 @@
 00A49D20	auto_network	XLiveMatchmaking_ReleaseQosAndRelinkResults
 00A49DF0	auto_network	XLiveMatchmaking_PollSearch
 00A4A380	auto_network	XLiveHostQos_Construct
-00A4A3A0	auto_network	XLiveHostQos_ReleaseLookup
 00A4A3D0	auto_network	XLiveHostQos_FinishIfComplete
 00A4A420	auto_network	XLiveHostQos_ReleaseAndRelinkEntries
 00A4A4E0	auto_network	XLiveHostQos_Poll
@@ -21056,12 +21039,10 @@
 00A4BC80	auto_network	XLiveIpc_LastError
 00A4BD40	auto_network	XLiveIpc_EncodeProbe
 00A4BD80	auto_network	XLiveIpc_DecodeProbe
-00A4BDE0	auto_network	XLiveIpc_Destroy
 00A4BE50	auto_network	XLiveIpc_RunLoop
 00A4C000	b8	XLiveIpc_ThreadEntry
 00A4C030	auto_network	XLiveIpc_Create
 00A4C250	no_xlive_pipe	open
-00A4C280	auto_network	XLiveIpc_CloseHandle
 00A4C2C0	lanec_network	function_A4C2C0
 00A4C2D0	lanec_render	function_A4C2D0
 00A4C470	shared_library	deleteSingleton

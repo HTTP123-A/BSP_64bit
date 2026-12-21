@@ -1,0 +1,25 @@
+type	World
+shell	WorldShell	4AD
+native	State
+field	0	4A4	-	-	ignore(class table, chain pointers and list headers)
+field	4A4	1	chainMode	chainMode	copy
+field	4A5	3	-	-	ignore(padding)
+field	4A8	4	retained	retained	copy
+field	4AC	1	active	active	copy
+row	4CB030	worldConstruct	make
+row	904C40	worldDestruct	end
+row	9037F0	allocateEntityChains	use
+row	481640	entityManagerUpdate	use	through(gameWorld)
+row	534BC0	refreshFormation	use	through(gameWorld)
+row	7D0B80	planeMessage	use	through(gameWorld)
+row	7F3A60	releaseControlledUnit	use	through(gameWorld)
+row	7F3B10	aircraftDestroyed	use	through(gameWorld)
+row	806F00	reconRemoved	use	through(gameWorld)
+row	874D00	extraStep	use	through(gameWorld)
+row	875BB0	fixedSteps	use	through(gameWorld)
+row	959450	unitDestroyed	use	through(gameWorld)
+row	6ECBE0	initCatapult	use	through(entityWorld)
+row	72E6D0	setUpGun	use	through(entityWorld)
+row	7482B0	initLandFort	use	through(entityWorld)
+row	822C20	initUnit	use	through(entityWorld)
+row	85A3D0	setUpTurningGun	use	through(entityWorld)

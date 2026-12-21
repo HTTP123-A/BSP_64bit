@@ -16,6 +16,7 @@
 #include "rocket_object.h"
 #include "guest_text.h"
 #include "cell_launch.h"
+#include "vls_lid.h"
 #include "launch_style.h"
 #include "aam_lock.h"
 #include "../shots/shots_types.h"
@@ -84,6 +85,7 @@ struct InFlight {
     double id = 0;                                                         // its ID in Lua; key "s<id>" in SmartShots
     float lastStep = 0;                                                    // game seconds
     float launchedAt = 0;                                                  // game seconds when the fixed step thread took its launch
+    float lidWaited = 0;                                                   // seconds it waited in its cell for the lid (vls_lid.h)
     bool born = false, gone = false, unguided = false;                     // gone: its Lua table waits to be dropped
     bool endLogged = false;                                                // its "MSL ... end:" line is written
     s32 vehicle = 0;                                                       // its vehicle class, once stepped
@@ -254,9 +256,13 @@ void stepOne(lua::State* L, u32 rocket) {
     RocketBody body{reinterpret_cast<Entity*>(self), &self->flight};
     const s32 vehicleId = vehicleIdOf(body.flight);
     m->vehicle = vehicleId;
-    if (launch::inShipExit(m->born, isSwitchedAirMissile(vehicleId), static_cast<float>(body.forward().y), now() - m->launchedAt)) {
+    const float age = now() - m->launchedAt;
+    if (launch::inShipExit(m->born, isSwitchedAirMissile(vehicleId), static_cast<float>(body.forward().y), age - m->lidWaited)) {
                                                                            // out of its cell / tube, slowly, along the launch direction (launch_style.h)
-        body.setSpeed(cell::exitSpeed(now() - m->launchedAt));
+        const msl::Vec3 at = body.place();                                 // first its cell's lid opens (vls_lid.h; no lid: no wait)
+        const lid::Wait wait = lid::waitInCell(age, m->lidWaited, now(), lid::cellWaits().openAt(lid::Place{static_cast<float>(at.x), static_cast<float>(at.y), static_cast<float>(at.z)}, now()));
+        m->lidWaited = wait.waited;
+        body.setSpeed(wait.waits ? 0.0 : cell::exitSpeed(age - m->lidWaited));
         return;                                                            // the law's launch tick runs when the exit is over
     }
     char key[24];

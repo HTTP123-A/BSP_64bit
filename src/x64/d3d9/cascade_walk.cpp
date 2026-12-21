@@ -2,8 +2,9 @@
 // The game walks the whole scene once per shadow camera (four jobs, one after the other, on the main thread). Here the first of the four visits every node once, with the set of cameras
 // that still see it. A surface the renderer can draw goes into the frame packet once, with that set as a mask; everything else gets its entry in each camera's queue as before.
 #define NOMINMAX
+#include "../clean/own/camera_input/lens.h"
 #include "../clean/own/scene/scene_walk.h"
-#include "../clean/gen_src/dll/features/frame_packet_core.h"
+#include "clean/gen_src/dll/features/frame_packet_core.h"
 #include "facade.h"
 
 namespace {
@@ -14,7 +15,7 @@ constexpr u32 kDrawNode = 0xB6D990, kDrawGroup = 0xB8EF10, kDrawMeshNode = 0xB74
 constexpr u32 kWalkJob = 0xD5B570, kJobPool = 0x109CF08;                  // a job that walks one shadow camera; the pool runs its last entry first
 constexpr u32 kPlainDraw = 0xB45360, kPointLight = 0x109019C;             // draw function of the usual shader; class number of a point light
 constexpr int kDrawSlot = 8, kReadySlot = 22, kMost = 4;
-constexpr float kFadeDistance = 200.0f, kInvisible = 0.03f;
+constexpr float kInvisible = 0.03f;
 
 struct Job { u32 object; Ref<Renderer> renderer; };
 struct JobPool { u8 unknown00[0x24]; s32 running; Job jobs[kMost]; };     // running = the entry that runs now; 0 .. running-1 come after it
@@ -63,7 +64,7 @@ void drawSurface(Mesh& mesh, Node& node, float size, float opacity, u32 set, con
             const float bySize = fadeBySize(mesh, size, parameters.fadeZone);
             u32 seen = 0;
             each(set, [&](int i) {
-                const float shown = opacity * (bySize * limit((all.cameras[i]->farPlane - all.distances[i]) / kFadeDistance));
+                const float shown = opacity * (bySize * limit((all.cameras[i]->farPlane - all.distances[i]) / optics::fadeDistance));
                 if (shown < kInvisible) return;
                 seen |= 1u << i;
                 if (shown >= 1.0f) solid |= 1u << i;

@@ -1,0 +1,252 @@
+# accepted_kinds.tsv - the differences of the rows marked KINDS in known.tsv, as accepted.py writes them down: address<TAB>kind; - = no difference on record. Any other kind fails the gate (step U3k).
+# New lines only for a difference the owner accepted; made with accepted.py list BUILD on the judges of b1104g and b10105, 20/12/2026.
+# 0088E000 0088EB50 0088EFF0 0088F3C0 0088F710: not a decision of the owner but a deliberate repair (a squadron handle is refused), 21/12/2026.
+004BC4E0	first: call: the exe calls import #5277 (returns to 4BC50A), C++ makes no more calls
+004BC4E0	only the exe calls import #5277
+004BFC70	first: ONLY EXE object of global E198B4, +60
+004BFC70	first: memory made-up object, +0; the exe writes it last in block 687DC0
+004BFC70	first: memory object of global E198B4, +20; the exe writes it last in block 4BEF48
+004BFC70	word made-up object, +0: C++ 4, exe writes it
+004BFC70	word made-up object, +0: C++ C, exe writes it
+004BFC70	word object of global E198B4, +20: C++ 10, exe writes it
+004BFC70	word object of global E198B4, +60: C++ leaves it, exe writes it
+004C0170	first: call: the exe calls import #5277 (returns to 4C0285), C++ makes no more calls
+004C0170	first: call: the exe calls import #5292 (returns to 4C0409), C++ makes no more calls
+004C0170	only the exe calls import #5277
+004C0170	only the exe calls import #5292
+004D8000	first: ONLY EXE a place of the heap
+004D8000	first: ONLY EXE made-up object, +0
+004D8000	first: ONLY EXE made-up object, +118
+004D8000	first: ONLY EXE made-up object, +11C
+004D8000	first: ONLY EXE made-up object, +124
+004D8000	first: ONLY EXE made-up object, +2C
+004D8000	first: ONLY EXE made-up object, +30
+004D8000	first: ONLY EXE made-up object, +3B8
+004D8000	first: ONLY EXE made-up object, +4
+004D8000	first: ONLY EXE made-up object, +8
+004D8000	first: ONLY EXE object of global E188A8, +22DC
+004D8000	first: ONLY EXE this+218C
+004D8000	first: ONLY EXE this+5E4
+004D8000	first: ONLY EXE this+5E8
+004D8000	first: call: the exe calls import #5277 (returns to 4D8031), C++ makes no more calls
+004D8000	first: memory global E19880; the exe writes it last in block A3E460
+004D8000	first: pool: only the exe gives back a block of 2147483647 bytes
+004D8000	first: pool: only the exe takes a block of 16 bytes
+004D8000	only the exe calls import #5277
+004D8000	word global E19880: C++ 0, exe writes it
+004D8000	word in allocated memory
+004D8000	word made-up object, +118: C++ leaves it, exe writes it
+004D8000	word made-up object, +11C: C++ leaves it, exe writes it
+004D8000	word made-up object, +124: C++ leaves it, exe writes it
+004D8000	word made-up object, +2C: C++ leaves it, exe writes it
+004D8000	word made-up object, +30: C++ leaves it, exe writes it
+004D8000	word made-up object, +3B8: C++ leaves it, exe writes it
+004D8000	word made-up object, +4: C++ leaves it, exe writes it
+004D8000	word made-up object, +8: C++ leaves it, exe writes it
+004D8000	word object of global E188A8, +22DC: C++ leaves it, exe writes it
+004D8000	word this+218C: C++ leaves it, exe writes it
+004D8000	word this+5DC: C++ leaves it, exe writes it
+004D8000	word this+5E0: C++ leaves it, exe writes it
+004D8000	word this+5E4: C++ leaves it, exe writes it
+004D8000	word this+5E8: C++ leaves it, exe writes it
+004DB290	first: memory made-up object, +30; the exe leaves it alone
+004DB290	first: pool: only the exe takes a block of 11 bytes
+004DB290	only the exe calls import #5277
+004DB290	only the exe calls import #82
+004DB290	word global E18E6C: C++ leaves it, exe writes it
+004DB290	word global E19880: C++ leaves it, exe writes it
+004DB290	word in allocated memory
+004DB290	word made-up object, +30 byte 1: C++ 0, exe leaves it
+004DB290	word object of global E188A8, +22DC: C++ leaves it, exe writes it
+004DB290	word this+218C: C++ leaves it, exe writes it
+005635F0	first: memory this+15C; the exe leaves it alone
+005635F0	word this+15C: C++ 0, exe leaves it
+00564F60	first: memory this+15C; the exe leaves it alone
+00564F60	word this+15C: C++ 0, exe leaves it
+00588A80	-
+005993A0	first: C++ faults behind block 518C66
+005993A0	the exe returns with 00000003, C++ faults behind block 518C66
+005D2310	-
+005D2F90	first: pool: only the exe takes a block of 13 bytes
+005D2F90	word in allocated memory
+005D2F90	word this+34 byte 0: C++ 50, exe writes it
+005D2F90	word this+38 byte 0: C++ 68, exe writes it
+005D2F90	word this+3C byte 0,1: C++ another value, exe writes it
+005D2F90	word this+44 byte 0,1: C++ another value, exe writes it
+005D2F90	word this+48 byte 0,1: C++ another value, exe writes it
+005D2F90	word this+4C byte 0,1: C++ another value, exe writes it
+0067CFB0	-
+006878F0	first: call virtual slot +1C (returns to 68790F): C++ calls virtual slot +24 instead
+006878F0	first: call virtual slot +1C (returns to 68790F): another ecx
+006878F0	first: call virtual slot +24 (returns to 4F83EE): C++ calls virtual slot +1C instead
+006878F0	first: call virtual slot +24 (returns to 4F83EE): another ecx
+006878F0	only the exe calls virtual slot +1C
+006878F0	only the exe calls virtual slot +24
+006878F0	only the exe calls virtual slot +C
+006878F0	word made-up object, +1C: C++ leaves it, exe writes it
+006878F0	word made-up object, +40 byte 2,3: C++ another value, exe leaves it
+006878F0	word made-up object, +44: C++ leaves it, exe writes it
+006878F0	word made-up object, +48: C++ leaves it, exe writes it
+006878F0	word made-up object, +4: C++ 7, exe leaves it
+006878F0	word made-up object, +4: C++ leaves it, exe writes it
+006878F0	word made-up object, +4C byte 2,3: C++ another value, exe leaves it
+006878F0	word made-up object, +4C: C++ leaves it, exe writes it
+006878F0	word made-up object, +C: C++ leaves it, exe writes it
+006878F0	word object of global 109E310, +4C: C++ leaves it, exe writes it
+006878F0	word object of global 109ED68, +48: C++ leaves it, exe writes it
+006878F0	word object of global 109ED68, +4: C++ leaves it, exe writes it
+006878F0	word object of global 109ED68, +C: C++ leaves it, exe writes it
+006878F0	word object of global 109ED70, +4: C++ leaves it, exe writes it
+006878F0	word this+40: C++ leaves it, exe writes it
+006878F0	word this+4C: C++ leaves it, exe writes it
+00688B20	first: memory this+20; the exe writes it last in block 4BEF48
+00688B20	first: memory this+20; the exe writes it last in block 688C1C
+00688B20	word this+20: C++ 10, exe writes it
+00688E40	first: ONLY EXE global E18BA0
+00688E40	first: ONLY EXE this+40
+00688E40	first: memory at the stop global E18BA0; the exe writes it last in block 5E6E00
+00688E40	word global E18BA0: C++ leaves it, exe writes it
+00688E40	word global E18BA4: C++ another value, exe leaves it
+00688E40	word in allocated memory
+00688E40	word this+40: C++ leaves it, exe writes it
+00688E40	word this+44: C++ another value, exe leaves it
+00688E40	word thread block +0 byte 0,1: C++ another value, exe writes it
+00689540	-
+0088E000	first: call virtual slot +1AC (returns to 88E15D): C++ calls virtual slot +5C instead
+0088E000	only C++ calls virtual slot +5C
+0088E000	word in allocated memory
+0088EB50	first: call virtual slot +1A0 (returns to 88ED44): C++ calls virtual slot +5C instead
+0088EB50	only C++ calls virtual slot +5C
+0088EB50	word in allocated memory
+0088EB50	word made-up object, +1A0 byte 2,3: C++ another value, exe leaves it
+0088EB50	word made-up object, +1A0: C++ leaves it, exe writes it
+0088EFF0	first: call virtual slot +194 (returns to 88F14E): C++ calls virtual slot +5C instead
+0088EFF0	only C++ calls virtual slot +5C
+0088EFF0	word in allocated memory
+0088EFF0	word made-up object, +194: C++ leaves it, exe writes it
+0088F3C0	first: call virtual slot +19C (returns to 88F51E): C++ calls virtual slot +5C instead
+0088F3C0	only C++ calls virtual slot +5C
+0088F3C0	word in allocated memory
+0088F3C0	word made-up object, +19C: C++ leaves it, exe writes it
+0088F710	first: call virtual slot +1B4 (returns to 88F853): C++ calls virtual slot +5C instead
+0088F710	only C++ calls virtual slot +5C
+0088F710	word in allocated memory
+00A39B80	first: call import #5277 (returns to A39BD3): C++ calls import #5300 instead
+00A39B80	only the exe calls import #5277
+00A39B80	word made-up object, +10: C++ 0, exe leaves it
+00A39B80	word made-up object, +14: C++ leaves it, exe writes it
+00A39B80	word made-up object, +18: C++ 0, exe leaves it
+00A39B80	word made-up object, +18: C++ leaves it, exe writes it
+00A39B80	word made-up object, +4 byte 2: C++ 52, exe leaves it
+00A39B80	word made-up object, +4: C++ leaves it, exe writes it
+00A39B80	word made-up object, +C: C++ leaves it, exe writes it
+00A39B80	word this+908: C++ leaves it, exe writes it
+00A39B80	word this+90C: C++ leaves it, exe writes it
+00A3F4A0	first: memory this+12C; the exe leaves it alone
+00A3F4A0	first: memory this+354; the exe leaves it alone
+00A3F4A0	word this+12C: C++ 8, exe leaves it
+00A3F4A0	word this+354: C++ 8007065B, exe leaves it
+00A3F500	first: memory this+12C; the exe leaves it alone
+00A3F500	first: memory this+354; the exe leaves it alone
+00A3F500	word this+12C: C++ 5, exe leaves it
+00A3F500	word this+354: C++ 8007065B, exe leaves it
+00A3FA70	first: pool: only the exe gives back a block of 2147483647 bytes
+00A3FA70	first: pool: only the exe takes a block of 10240 bytes
+00A3FA70	first: pool: only the exe takes a block of 14336 bytes
+00A3FA70	first: pool: only the exe takes a block of 2048 bytes
+00A3FA70	first: pool: only the exe takes a block of 20480 bytes
+00A3FA70	first: pool: only the exe takes a block of 4096 bytes
+00A3FA70	first: pool: only the exe takes a block of 6144 bytes
+00A3FA70	first: pool: only the exe takes a block of 8192 bytes
+00A3FA70	only C++ calls import #1083
+00A3FA70	only the exe calls import #5278
+00A3FA70	word in allocated memory
+00A3FA70	word this+368 byte 1: C++ 0, exe leaves it
+00A3FA70	word this+368 byte 1: C++ 18, exe leaves it
+00A3FA70	word this+384: C++ leaves it, exe writes it
+00A3FA70	word this+388: C++ leaves it, exe writes it
+00A3FA70	word this+38C: C++ leaves it, exe writes it
+00A3FA70	word this+390: C++ leaves it, exe writes it
+00A3FA70	word this+394: C++ leaves it, exe writes it
+00A3FA70	word this+3A0: C++ leaves it, exe writes it
+00A3FA70	word this+3A4: C++ leaves it, exe writes it
+00A3FA70	word this+3A8: C++ leaves it, exe writes it
+00A429E0	first: call: the exe calls import #5276 (returns to A4A901), C++ makes no more calls
+00A429E0	first: call: the exe calls import #5276 (returns to A4A990), C++ makes no more calls
+00A429E0	only the exe calls import #5276
+00A43330	first: call import #5277 (returns to A4AC93): C++ calls import #5300 instead
+00A43330	only the exe calls import #5276
+00A43330	only the exe calls import #5277
+00A43330	word made-up object, +170: C++ leaves it, exe writes it
+00A43330	word object of global 109E310, +170: C++ leaves it, exe writes it
+00A43330	word object of global E188A8, +1BD8: C++ leaves it, exe writes it
+00A43330	word object of global E188A8, +1C24: C++ leaves it, exe writes it
+00A43330	word object of global E188A8, +2150: C++ leaves it, exe writes it
+00A43330	word object of global E188A8, +220C: C++ leaves it, exe writes it
+00A43330	word this+215C byte 0,1,2: C++ 0, exe leaves it
+00A43330	word this+21F0: C++ 1, exe writes it
+00A43330	word this+220C byte 2,3: C++ another value, exe writes it
+00A48330	first: memory this+4C; the exe leaves it alone
+00A48330	word this+4C byte 0: C++ 0, exe leaves it
+00A48330	word this+4C: C++ 0, exe leaves it
+00A488D0	first: call virtual slot +198 (returns to A48DA4): C++ calls virtual slot +34 instead
+00A488D0	first: call: the exe calls virtual slot +198 (returns to A48DA4), C++ makes no more calls
+00A488D0	only the exe calls virtual slot +198
+00A488D0	word made-up object, +44: C++ leaves it, exe writes it
+00A488D0	word this+1C28 byte 1,2,3: C++ another value, exe writes it
+00A488D0	word this+1C28 byte 1: C++ 14, exe writes it
+00A488D0	word this+1C28: C++ another value, exe writes it
+00A488D0	word this+4C byte 0: C++ 0, exe leaves it
+00A488D0	word this+4C: C++ 0, exe leaves it
+00A4A850	first: call: the exe calls import #5276 (returns to A4A882), C++ makes no more calls
+00A4A850	only the exe calls import #5276
+00A4A850	word object of global E188A8, +5FC: C++ leaves it, exe writes it
+00A4A850	word this+5FC: C++ leaves it, exe writes it
+00A4A890	first: call: the exe calls import #5276 (returns to A4A901), C++ makes no more calls
+00A4A890	first: call: the exe calls import #5276 (returns to A4A990), C++ makes no more calls
+00A4A890	only the exe calls import #5276
+00A4A890	word made-up object, +1C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +20: C++ leaves it, exe writes it
+00A4A890	word made-up object, +24: C++ leaves it, exe writes it
+00A4A890	word made-up object, +30: C++ leaves it, exe writes it
+00A4A890	word made-up object, +4C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +5C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +60: C++ leaves it, exe writes it
+00A4A890	word made-up object, +6C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +70: C++ leaves it, exe writes it
+00A4A890	word made-up object, +74: C++ leaves it, exe writes it
+00A4A890	word made-up object, +78: C++ leaves it, exe writes it
+00A4A890	word made-up object, +7C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +80: C++ leaves it, exe writes it
+00A4A890	word made-up object, +88: C++ leaves it, exe writes it
+00A4A890	word made-up object, +90: C++ leaves it, exe writes it
+00A4A890	word made-up object, +9C: C++ leaves it, exe writes it
+00A4A890	word made-up object, +A0: C++ leaves it, exe writes it
+00A4A890	word made-up object, +B8: C++ leaves it, exe writes it
+00A4A890	word made-up object, +C: C++ leaves it, exe writes it
+00A4AC40	first: call import #5277 (returns to A4AC93): C++ calls import #5300 instead
+00A4AC40	only the exe calls import #5276
+00A4AC40	only the exe calls import #5277
+00A4AC40	word made-up object, +10: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +110: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +14: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +158: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +160: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +18: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +34: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +358 byte 3: C++ C4, exe leaves it
+00A4AC40	word made-up object, +35C: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +3C: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +4: C++ leaves it, exe writes it
+00A4AC40	word made-up object, +8: C++ leaves it, exe writes it
+00A4AC40	word object of global E188A8, +14: C++ leaves it, exe writes it
+00A4AC40	word object of global E188A8, +18: C++ leaves it, exe writes it
+00A4AC40	word object of global E188A8, +201C: C++ leaves it, exe writes it
+00A4AC40	word object of global E188A8, +358: C++ leaves it, exe writes it
+00A4AC40	word object of global F8A2FC, +158: C++ leaves it, exe writes it
+00A4AC40	word object of global F8ABE8, +14: C++ leaves it, exe writes it
+00A4AC40	word object of global F8ABE8, +3C: C++ leaves it, exe writes it
+00A4AC40	word object of global F8ABE8, +C: C++ leaves it, exe writes it
+00A4AC40	word this+10: C++ leaves it, exe writes it
+00A4AC40	word this+158: C++ 0, exe writes it
+00A4AC40	word this+158: C++ leaves it, exe writes it

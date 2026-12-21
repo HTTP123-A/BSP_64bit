@@ -1,0 +1,24 @@
+type	RingSlot
+shell	RingSlot	4C
+native	HeadingScore
+field	0	4	ship	ship	ptr->ptr
+field	4	4	ring	ring	ptr->ptr
+field	8	4	heading	heading	copy
+field	C	C	direction	direction	copy
+field	18	4	damage	damage	copy
+field	1C	4	answers[0]	answers[0]	copy
+field	20	4	answers[1]	answers[1]	copy
+field	24	4	answers[2]	answers[2]	copy
+field	28	4	answers[3]	answers[3]	copy
+field	2C	4	guns	guns	copy
+field	30	4	distance	distance	copy
+field	34	4	steadiness	steadiness	copy
+field	38	4	change	change	copy
+field	3C	4	safety	safety	copy
+field	40	1	isBlocked	isBlocked	copy
+field	41	3	-	-	ignore(padding)
+field	44	4	room	room	copy
+field	48	4	untilLook	untilLook	copy
+row	9E6400	scoreBroadside	use
+row	9E6870	scoreAim	use
+row	9E6640	roomAhead	use

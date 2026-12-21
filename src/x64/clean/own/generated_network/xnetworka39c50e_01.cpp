@@ -53,14 +53,6 @@ void cNetworkClient_SetServerAddress(BSP* self, Object_3* sockaddrIn) {
     exe::NetworkConsoleSend_ActivateFirstFreeChannel(g_F8ABDC, self->field_874 + 3444);
 }
 
-// A39D90
-void cNetworkClient_Close(BSP* self) {
-    exe::cNetworkConsole_UnregisterKey(self);
-    exe::cNetworkConsole_CloseSockets(self);
-    if (self->field_860 == 0) exe::cNetworkClient_DeleteSession(self);
-    self->field_818 = 0;
-}
-
 // A39DC0
 void cNetworkClient_DisconnectFromServer(BSP* self, s32 extra) {
     exe::function_4254B0_0(extra);
@@ -232,7 +224,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_cNetworkClient_LeaveLocalPlayer), "auto_network", "cNetworkClient_LeaveLocalPlayer", enter_A39CC0},
     {EXE_ROW(fn::network::BSP_cNetworkClient_Update), "auto_network", "cNetworkClient_Update", GAME_MEMBER(cNetworkClient_Update)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_SetServerAddress), "auto_network", "cNetworkClient_SetServerAddress", GAME_MEMBER(cNetworkClient_SetServerAddress)},
-    {EXE_ROW(fn::network::cNetworkClient_Close), "auto_network", "cNetworkClient_Close", GAME_MEMBER(cNetworkClient_Close)},
     {s32(game::exe::fn::network::BSP_cNetworkClient_DisconnectFromServer), "auto_network", "cNetworkClient_DisconnectFromServer", enter_A39DC0},
     {EXE_ROW(fn::network::BSP_cNetworkClient_Destruct), "auto_network", "cNetworkClient_Destruct", GAME_MEMBER(cNetworkClient_Destruct)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_RemoveRemotePlayer), "auto_network", "cNetworkClient_RemoveRemotePlayer", GAME_MEMBER(cNetworkClient_RemoveRemotePlayer)},

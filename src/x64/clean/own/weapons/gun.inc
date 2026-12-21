@@ -1,3 +1,7 @@
+GUI_ROW(0x4646B0, "exe", resetReload, "Gun_ResetAllBarrelReloadTimers", void)
+GUI_ROW(0x7BA3E0, "exe", antiAirDevice, "Unit_IsAntiAirGun", eax)
+GUI_ROW(0x953170, "exe", planeDevice, "Device_IsPlaneGun", eax)
+GUI_ROW(0x9531A0, "exe", artilleryDevice, "Device_IsArtilleryGun", eax)
 GUI_ROW(0x729F10, "exe", isOperational, "Gun_IsOperational", al)
 GUI_ROW(0x727D30, "exe", hasBarrelReadyIn, "Gun_AnyBarrelReadyWithin", al)
 GUI_ROW(0x729A80, "exe", canFire, "Gun_CanFire", al)

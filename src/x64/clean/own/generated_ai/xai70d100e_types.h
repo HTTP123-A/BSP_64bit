@@ -63,7 +63,7 @@ struct Observer {
     u8 unknown_5[0x58];
     u8 field_5D;
     u8 unknown_5E[0x226];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x2B0];
     Ref<ShipClass> shipClass_538;
 };

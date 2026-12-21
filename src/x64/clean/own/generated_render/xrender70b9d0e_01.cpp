@@ -269,157 +269,6 @@ NoseArt* NoseArt_GetTexturePathRet(NoseArt* self, NoseArt* noseArt, s32 arg2) {
     return noseArt;
 }
 
-// 810160
-// to polish: 2 places without a name
-UnitWake* UnitWake_CopySample24_Provisional(UnitWake* self, UnitWake* unitWake) {
-    part<float>(self->items_0, 0) = part<float>(unitWake->items_0, 0);
-    part<float>(self->items_0, 4) = part<float>(unitWake->items_0, 4);
-    part<float>(self->items_0, 8) = part<float>(unitWake->items_0, 8);
-    part<float>(self->items_0, 12) = part<float>(unitWake->items_0, 12);
-    part<float>(self->items_0, 16) = part<float>(unitWake->items_0, 16);
-    part<float>(self->items_0, 20) = part<float>(unitWake->items_0, 20);
-    return self;
-}
-
-// 810190
-// to polish: 26 places without a name, block left with break
-void UnitWake_AppendSample(UnitWake* self, Vec3* to, float x2, float x3) {
-    const s32 value = part<s32>(self->items_0, 968);
-    auto* vector32 = &self->field_3D0;
-    Vector2f vector2f{};
-    vector2f.field_C = to->x + self->field_3D0.field_0;
-    const s32 value2 = value * 3;
-    const float x = vector32->field_4 + to->y;
-    Vector3 vector3{};
-    vector3.field_C = at<float>(self, value2 * 8 + 8);
-    const float x4 = at<float>(self, value2 * 8 + 16);
-    vector2f.field_10 = x;
-    vector3.field_14 = x4;
-    const float x5 = vector32->field_8 + to->z;
-    vector3.field_4 = 0.0f;
-    vector2f.field_14 = x5;
-    vector3.field_0 = vector2f.field_C - vector3.field_C;
-    vector3.field_8 = vector2f.field_14 - vector3.field_14;
-    const float x_0 = vector3.field_0;
-    const float x_8 = vector3.field_8;
-    const float x6 = x_0 * x_0 + 0.0f * 0.0f + x_8 * x_8;
-    if (!(16.0f > x6)) {
-        if (vector32->field_0 != g_F87574 || vector32->field_4 != g_F87578 || vector32->field_8 != g_F8757C) {
-            vector2f.field_0 = exe::Vector3_LengthFloatThreshold(vector32);
-            const float x_02 = vector2f.field_0;
-            const float x7 = std::sqrt(x6) * 0.25f;
-            if (x7 >= x_02) {
-                vector32->field_0 = g_F87574;
-                vector32->field_4 = g_F87578;
-                vector32->field_8 = g_F8757C;
-            }
-            else {
-                const float x8 = (x_02 - x7) / x_02;
-                vector32->field_0 *= x8;
-                vector32->field_4 *= x8;
-                vector32->field_8 = x8 * vector32->field_8;
-            }
-            vector2f.field_0 = to->x + vector32->field_0;
-            vector2f.field_4 = vector32->field_4 + to->y;
-            vector2f.field_8 = vector32->field_8 + to->z;
-            vector2f.field_C = vector2f.field_0;
-            vector2f.field_10 = vector2f.field_4;
-            vector2f.field_14 = vector2f.field_8;
-        }
-        s32 value3{};
-        s32 value4{};
-        s32 value5{};
-        do {
-            value3 = part<s32>(self->items_0, 968);
-            if (value3 > 0) {
-                value4 = value3 - 1;
-                if (value4 <= 0) {
-                    value5 = 39;
-                    break;
-                }
-            }
-            else {
-                value4 = 39;
-            }
-            value5 = value4 - 1;
-        } while (false);
-        const s32 value6 = value3 * 3;
-        at<float>(self, value6 * 8 + 8) = vector2f.field_C;
-        at<float>(self, value6 * 8 + 12) = vector2f.field_10;
-        at<float>(self, value6 * 8 + 16) = vector2f.field_14;
-        at<float>(self, (part<s32>(self->items_0, 968) + 1) * 24) = 0.0f;
-        at<float>(self, part<s32>(self->items_0, 968) * 24 + 20) = x2;
-        at<float>(self, part<s32>(self->items_0, 968) * 24 + 28) = x3;
-        const s32 value7 = value4 * 3;
-        auto* object = as<Object_32>(advance(self, value7 * 8));
-        vector2f.field_0 = at<float>(self, value7 * 8 + 8);
-        const s32 value8 = value5 * 3;
-        const float x9 = at<float>(self, value8 * 8 + 8);
-        vector2f.field_8 = object->field_10;
-        auto* object2 = as<Object_32>(advance(self, value8 * 8));
-        vector3.field_C = x9;
-        vector3.field_14 = object2->field_10;
-        vector3.field_18 = vector2f.field_C - vector2f.field_0;
-        vector3.field_4 = 0.0f;
-        vector3.field_20 = vector2f.field_14 - vector2f.field_8;
-        vector3.field_0 = vector3.field_18;
-        vector3.field_8 = vector3.field_20;
-        const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
-        vector2f.field_0 = vector2f.field_14 - vector3.field_14;
-        const float x_03 = vector2f.field_0;
-        vector2f.field_0 = vector2f.field_C - vector3.field_C;
-        vector2f.field_0 = float(std::atan2(double(x_03), double(vector2f.field_0)));
-        vector2f.field_0 = 1.5707964f - vector2f.field_0;
-        const float x_04 = vector2f.field_0;
-        if (0.0f > x_04) vector2f.field_0 = x_04 + 6.2831855f;
-        object->field_14 = vector2f.field_0;
-        if (object->field_18 > lengthFloatThreshold) {
-            self->items_0[972] = 1;
-            object->field_18 = lengthFloatThreshold;
-        }
-        else if (s32(self->items_0[972]) == 0) {
-            object->field_18 = lengthFloatThreshold;
-        }
-        else {
-            vector3.field_18 = vector3.field_C - vector2f.field_C;
-            vector3.field_20 = vector3.field_14 - vector2f.field_14;
-            vector2f.field_0 = vector3.field_18;
-            vector2f.field_4 = vector3.field_20;
-            vector2f.field_0 = exe::Vector2f_LengthWithCutoff(&vector2f);
-            if (55.0f > vector2f.field_0) {
-                object2->field_18 = vector2f.field_0;
-                object->field_8 = vector2f.field_C;
-                object->field_C = vector2f.field_10;
-                object->field_10 = vector2f.field_14;
-                object->field_18 = 0.0f;
-                object->field_14 = x2;
-                object->field_1C = x3;
-                const s32 value9 = part<s32>(self->items_0, 968);
-                const s32 value10 = value9 < 39 ? value9 + 1 : 0;
-                exe::UnitWake_CopySample24_Provisional(advance(self, value9 * 24 + 8), advance(self, value10 * 24 + 8));
-                part<s32>(self->items_0, 968) = value4;
-            }
-            else {
-                object->field_18 = lengthFloatThreshold;
-                self->items_0[972] = 0;
-            }
-        }
-        if (object->field_18 > 5e+01f && s32(self->items_0[972]) == 0) {
-            const s32 value11 = part<s32>(self->items_0, 968);
-            const s32 value12 = value11 < 39 ? value11 + 1 : 0;
-            const float x_C = vector2f.field_C;
-            part<s32>(self->items_0, 968) = value12;
-            const s32 value13 = value12 * 3;
-            at<float>(self, value13 * 8 + 8) = x_C;
-            at<float>(self, value13 * 8 + 12) = vector2f.field_10;
-            at<float>(self, value13 * 8 + 16) = vector2f.field_14;
-            at<float>(self, (part<s32>(self->items_0, 968) + 1) * 24) = 0.0f;
-            at<float>(self, part<s32>(self->items_0, 968) * 24 + 20) = x2;
-            at<float>(self, part<s32>(self->items_0, 968) * 24 + 28) = x3;
-        }
-    }
-}
-
 // 811150
 void Unit_WakePointAtDistance(Unit* self, float x1, s32 arg2, s32 arg3, s32 arg4) {
     exe::UnitWake_SampleAtDistance(&self->field_BD0, x1, arg2, arg3, arg4);
@@ -724,16 +573,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::Application_RunFrame), "auto_render", "Application_RunFrame", GAME_MEMBER(Application_RunFrame)},
     {EXE_ROW(fn::generatedModel::registerShadowFactor), "auto_render", "GeneratedModel_RegisterShadowFactor", GAME_REGISTERS(GeneratedModel_RegisterShadowFactor)},
     {EXE_ROW(fn::render::BSP_NoseArt_GetTexturePathRet), "auto_render", "NoseArt_GetTexturePathRet", GAME_MEMBER(NoseArt_GetTexturePathRet)},
-    {EXE_ROW(fn::ocean::BSP_UnitWake_CopySample24_Provisional), "auto_render", "UnitWake_CopySample24_Provisional", GAME_MEMBER(UnitWake_CopySample24_Provisional)},
-    {EXE_ROW(fn::unitWake::appendSample), "auto_render", "UnitWake_AppendSample", GAME_MEMBER(UnitWake_AppendSample)},
     {EXE_ROW(fn::ocean::BSP_Unit_WakePointAtDistance), "auto_render", "Unit_WakePointAtDistance", GAME_MEMBER(Unit_WakePointAtDistance)},
     {EXE_ROW(fn::render::DebugDraw_ArcInFrame), "auto_render", "DebugDraw_ArcInFrame", GAME_REGISTERS(DebugDraw_ArcInFrame)},
     {EXE_ROW(fn::render::debug_draw_basis_arc), "auto_render", "debug_draw_basis_arc", GAME_REGISTERS(debug_draw_basis_arc)},
     {s32(game::exe::fn::render::BSP_DebugDraw_Circle64), "auto_render", "DebugDraw_Circle64", enter_860710},
     {EXE_ROW(fn::render::BSP_DebugDraw_CircleWithHeading), "auto_render", "DebugDraw_CircleWithHeading", GAME_MEMBER(DebugDraw_CircleWithHeading)},
 };
-extern "C" const x32::Fn k3a_00810160 = GAME_MEMBER(UnitWake_CopySample24_Provisional); extern "C" void k3_00810160(x32::Cpu& c) { k3a_00810160(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00810190 = GAME_MEMBER(UnitWake_AppendSample); extern "C" void k3_00810190(x32::Cpu& c) { k3a_00810190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811150 = GAME_MEMBER(Unit_WakePointAtDistance); extern "C" void k3_00811150(x32::Cpu& c) { k3a_00811150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008608B0 = GAME_MEMBER(DebugDraw_CircleWithHeading); extern "C" void k3_008608B0(x32::Cpu& c) { k3a_008608B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070B9D0 = GAME_MEMBER(FlagModel_BuildMaterial); extern "C" void k3_0070B9D0(x32::Cpu& c) { k3a_0070B9D0(c); }   // K3 direct target

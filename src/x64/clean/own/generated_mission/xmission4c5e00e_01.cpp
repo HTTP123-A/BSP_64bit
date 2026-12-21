@@ -1,5 +1,6 @@
 // xmission4c5e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
 #include "own/auto/checked_iterators.h"
 #include "xmission4c5e00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -313,7 +314,7 @@ at4D57BE:
     if (memory<u8>(ecx + 9) == 0) goto at4D592E;
     if (memory<u8>(ecx + 0xA) != 0) goto at4D592E;
 at4D5831:
-    { const u32 bits = memory<u32>(eax + 0x304); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(::units::roleOf(eax).cost); x0 = {}; x0.u[0] = bits; }
     { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
     setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
     { const u8 result = u8(high(eax) & 0x44u); parity = even(result); }
@@ -338,7 +339,7 @@ at4D5881:
     enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x1AB);  // LIBCRT_unmatched_00bf6713
 at4D588B:
     edx = memory<u32>(esi + 8);
-    fpu.push(memory<float>(edx + 0x304));
+    fpu.push(::units::roleOf(edx).cost);
     fpu.push(memory<float>(esp + 0x54));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
@@ -445,7 +446,7 @@ at4D59AE:
     enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop + 0x2DB);  // LIBCRT_unmatched_00bf6713
 at4D59BB:
     eax = memory<u32>(esi + 8);
-    fpu.push(memory<float>(eax + 0x304));
+    fpu.push(::units::roleOf(eax).cost);
     edx = memory<u32>(edi);
     eax = memory<u32>(edx + 0x10);
     memory<float>(esp + 0x4C) = float(fpu.pop());
@@ -550,7 +551,7 @@ at4D5B1A:
 at4D5B40:
     fpu.push(memory<float>(esp + ebp * 4 + 0x7C));
     ecx = memory<u32>(esi + 8);
-    fpu[0] = fpu.sub(fpu[0], memory<float>(ecx + 0x304));
+    fpu[0] = fpu.sub(fpu[0], ::units::roleOf(ecx).cost);
     ebp = esp + ebp * 4 + 0x7C;
     memory<float>(ebp) = float(fpu.pop());
 at4D5B54:

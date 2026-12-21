@@ -21,7 +21,6 @@ inline s32 XLiveMatchmaking_RemoveResultAt(Word self, Word a1) { return callVia<
 inline s32 XLiveHostQos_RemoveEntryAt(Word self, Word a1) { return callVia<s32>(k3_00A49990, game::exe::fn::network::BSP_XLiveHostQos_RemoveEntryAt, self, {a1}); }
 inline s32 XLiveSession_End(Word self) { return callVia<s32>(k3_00A49B30, game::exe::fn::network::BSP_XLiveSession_End, self); }
 inline s32 XLiveSession_SetUserProperties(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00A4A890, game::exe::fn::network::BSP_XLiveSession_SetUserProperties, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D3F2, game::exe::fn::network::fn_A4D3F2, 0, {a1, a2, a3}); }
 inline s32 function_A4D416(Word a1) { return callVia<s32>(k3_00A4D416, game::exe::fn::network::fn_A4D416, 0, {a1}); }
 inline s32 function_A4D422(Word a1) { return callVia<s32>(k3_00A4D422, game::exe::fn::network::fn_A4D422, 0, {a1}); }
 inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D42E, game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
@@ -33,7 +32,6 @@ inline s32 XSessionCreate(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, 
 inline s32 XSessionJoinLocal(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D52A, game::exe::fn::network::XSessionJoinLocal, 0, {a1, a2, a3, a4, a5}); }
 inline s32 XNetQosListen(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D5F6, game::exe::fn::other::XNetQosListen, 0, {a1, a2, a3, a4, a5}); }
 inline s32 XNetQosLookup(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return callVia<s32>(k3_00A4D5FC, game::exe::fn::other::XNetQosLookup, 0, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
-inline s32 XUserSetProperty(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A4D602, game::exe::fn::other::XUserSetProperty, 0, {a1, a2, a3, a4}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
 }
 }

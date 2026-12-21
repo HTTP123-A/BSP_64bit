@@ -1,0 +1,168 @@
+type	DriveSectors
+shell	DriveSectorsShell	A24
+native	DriveSectors
+field	0	808	-	-	ignore(parent fields before this record)
+field	808	1	sectors[0][0].isAhead	ways[0][0].isAhead	copy
+field	809	3	-	-	ignore(padding)
+field	80C	4	sectors[0][0].turnRadius	ways[0][0].turnRadius	copy
+field	810	4	sectors[0][0].lookAhead	ways[0][0].lookAhead	copy
+field	814	4	sectors[0][0].nearest	ways[0][0].nearest	copy
+field	818	4	sectors[0][0].along	ways[0][0].along	copy
+field	81C	1	sectors[0][0].isBlocked	ways[0][0].isBlocked	copy
+field	81D	3	-	-	ignore(padding)
+field	820	4	sectors[0][0].aim[0]	ways[0][0].aim.x	copy
+field	824	4	sectors[0][0].aim[1]	ways[0][0].aim.z	copy
+field	828	4	sectors[0][0].heading	ways[0][0].heading	copy
+field	82C	4	sectors[0][0].neighbour	ways[0][0].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	830	4	sectors[0][0].passSide	ways[0][0].passSide	copy
+field	834	1	sectors[0][1].isAhead	ways[0][1].isAhead	copy
+field	835	3	-	-	ignore(padding)
+field	838	4	sectors[0][1].turnRadius	ways[0][1].turnRadius	copy
+field	83C	4	sectors[0][1].lookAhead	ways[0][1].lookAhead	copy
+field	840	4	sectors[0][1].nearest	ways[0][1].nearest	copy
+field	844	4	sectors[0][1].along	ways[0][1].along	copy
+field	848	1	sectors[0][1].isBlocked	ways[0][1].isBlocked	copy
+field	849	3	-	-	ignore(padding)
+field	84C	4	sectors[0][1].aim[0]	ways[0][1].aim.x	copy
+field	850	4	sectors[0][1].aim[1]	ways[0][1].aim.z	copy
+field	854	4	sectors[0][1].heading	ways[0][1].heading	copy
+field	858	4	sectors[0][1].neighbour	ways[0][1].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	85C	4	sectors[0][1].passSide	ways[0][1].passSide	copy
+field	860	1	sectors[0][2].isAhead	ways[0][2].isAhead	copy
+field	861	3	-	-	ignore(padding)
+field	864	4	sectors[0][2].turnRadius	ways[0][2].turnRadius	copy
+field	868	4	sectors[0][2].lookAhead	ways[0][2].lookAhead	copy
+field	86C	4	sectors[0][2].nearest	ways[0][2].nearest	copy
+field	870	4	sectors[0][2].along	ways[0][2].along	copy
+field	874	1	sectors[0][2].isBlocked	ways[0][2].isBlocked	copy
+field	875	3	-	-	ignore(padding)
+field	878	4	sectors[0][2].aim[0]	ways[0][2].aim.x	copy
+field	87C	4	sectors[0][2].aim[1]	ways[0][2].aim.z	copy
+field	880	4	sectors[0][2].heading	ways[0][2].heading	copy
+field	884	4	sectors[0][2].neighbour	ways[0][2].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	888	4	sectors[0][2].passSide	ways[0][2].passSide	copy
+field	88C	1	sectors[0][3].isAhead	ways[0][3].isAhead	copy
+field	88D	3	-	-	ignore(padding)
+field	890	4	sectors[0][3].turnRadius	ways[0][3].turnRadius	copy
+field	894	4	sectors[0][3].lookAhead	ways[0][3].lookAhead	copy
+field	898	4	sectors[0][3].nearest	ways[0][3].nearest	copy
+field	89C	4	sectors[0][3].along	ways[0][3].along	copy
+field	8A0	1	sectors[0][3].isBlocked	ways[0][3].isBlocked	copy
+field	8A1	3	-	-	ignore(padding)
+field	8A4	4	sectors[0][3].aim[0]	ways[0][3].aim.x	copy
+field	8A8	4	sectors[0][3].aim[1]	ways[0][3].aim.z	copy
+field	8AC	4	sectors[0][3].heading	ways[0][3].heading	copy
+field	8B0	4	sectors[0][3].neighbour	ways[0][3].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	8B4	4	sectors[0][3].passSide	ways[0][3].passSide	copy
+field	8B8	1	sectors[0][4].isAhead	ways[0][4].isAhead	copy
+field	8B9	3	-	-	ignore(padding)
+field	8BC	4	sectors[0][4].turnRadius	ways[0][4].turnRadius	copy
+field	8C0	4	sectors[0][4].lookAhead	ways[0][4].lookAhead	copy
+field	8C4	4	sectors[0][4].nearest	ways[0][4].nearest	copy
+field	8C8	4	sectors[0][4].along	ways[0][4].along	copy
+field	8CC	1	sectors[0][4].isBlocked	ways[0][4].isBlocked	copy
+field	8CD	3	-	-	ignore(padding)
+field	8D0	4	sectors[0][4].aim[0]	ways[0][4].aim.x	copy
+field	8D4	4	sectors[0][4].aim[1]	ways[0][4].aim.z	copy
+field	8D8	4	sectors[0][4].heading	ways[0][4].heading	copy
+field	8DC	4	sectors[0][4].neighbour	ways[0][4].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	8E0	4	sectors[0][4].passSide	ways[0][4].passSide	copy
+field	8E4	1	sectors[0][5].isAhead	ways[0][5].isAhead	copy
+field	8E5	3	-	-	ignore(padding)
+field	8E8	4	sectors[0][5].turnRadius	ways[0][5].turnRadius	copy
+field	8EC	4	sectors[0][5].lookAhead	ways[0][5].lookAhead	copy
+field	8F0	4	sectors[0][5].nearest	ways[0][5].nearest	copy
+field	8F4	4	sectors[0][5].along	ways[0][5].along	copy
+field	8F8	1	sectors[0][5].isBlocked	ways[0][5].isBlocked	copy
+field	8F9	3	-	-	ignore(padding)
+field	8FC	4	sectors[0][5].aim[0]	ways[0][5].aim.x	copy
+field	900	4	sectors[0][5].aim[1]	ways[0][5].aim.z	copy
+field	904	4	sectors[0][5].heading	ways[0][5].heading	copy
+field	908	4	sectors[0][5].neighbour	ways[0][5].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	90C	4	sectors[0][5].passSide	ways[0][5].passSide	copy
+field	910	1	sectors[1][0].isAhead	ways[1][0].isAhead	copy
+field	911	3	-	-	ignore(padding)
+field	914	4	sectors[1][0].turnRadius	ways[1][0].turnRadius	copy
+field	918	4	sectors[1][0].lookAhead	ways[1][0].lookAhead	copy
+field	91C	4	sectors[1][0].nearest	ways[1][0].nearest	copy
+field	920	4	sectors[1][0].along	ways[1][0].along	copy
+field	924	1	sectors[1][0].isBlocked	ways[1][0].isBlocked	copy
+field	925	3	-	-	ignore(padding)
+field	928	4	sectors[1][0].aim[0]	ways[1][0].aim.x	copy
+field	92C	4	sectors[1][0].aim[1]	ways[1][0].aim.z	copy
+field	930	4	sectors[1][0].heading	ways[1][0].heading	copy
+field	934	4	sectors[1][0].neighbour	ways[1][0].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	938	4	sectors[1][0].passSide	ways[1][0].passSide	copy
+field	93C	1	sectors[1][1].isAhead	ways[1][1].isAhead	copy
+field	93D	3	-	-	ignore(padding)
+field	940	4	sectors[1][1].turnRadius	ways[1][1].turnRadius	copy
+field	944	4	sectors[1][1].lookAhead	ways[1][1].lookAhead	copy
+field	948	4	sectors[1][1].nearest	ways[1][1].nearest	copy
+field	94C	4	sectors[1][1].along	ways[1][1].along	copy
+field	950	1	sectors[1][1].isBlocked	ways[1][1].isBlocked	copy
+field	951	3	-	-	ignore(padding)
+field	954	4	sectors[1][1].aim[0]	ways[1][1].aim.x	copy
+field	958	4	sectors[1][1].aim[1]	ways[1][1].aim.z	copy
+field	95C	4	sectors[1][1].heading	ways[1][1].heading	copy
+field	960	4	sectors[1][1].neighbour	ways[1][1].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	964	4	sectors[1][1].passSide	ways[1][1].passSide	copy
+field	968	1	sectors[1][2].isAhead	ways[1][2].isAhead	copy
+field	969	3	-	-	ignore(padding)
+field	96C	4	sectors[1][2].turnRadius	ways[1][2].turnRadius	copy
+field	970	4	sectors[1][2].lookAhead	ways[1][2].lookAhead	copy
+field	974	4	sectors[1][2].nearest	ways[1][2].nearest	copy
+field	978	4	sectors[1][2].along	ways[1][2].along	copy
+field	97C	1	sectors[1][2].isBlocked	ways[1][2].isBlocked	copy
+field	97D	3	-	-	ignore(padding)
+field	980	4	sectors[1][2].aim[0]	ways[1][2].aim.x	copy
+field	984	4	sectors[1][2].aim[1]	ways[1][2].aim.z	copy
+field	988	4	sectors[1][2].heading	ways[1][2].heading	copy
+field	98C	4	sectors[1][2].neighbour	ways[1][2].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	990	4	sectors[1][2].passSide	ways[1][2].passSide	copy
+field	994	1	sectors[1][3].isAhead	ways[1][3].isAhead	copy
+field	995	3	-	-	ignore(padding)
+field	998	4	sectors[1][3].turnRadius	ways[1][3].turnRadius	copy
+field	99C	4	sectors[1][3].lookAhead	ways[1][3].lookAhead	copy
+field	9A0	4	sectors[1][3].nearest	ways[1][3].nearest	copy
+field	9A4	4	sectors[1][3].along	ways[1][3].along	copy
+field	9A8	1	sectors[1][3].isBlocked	ways[1][3].isBlocked	copy
+field	9A9	3	-	-	ignore(padding)
+field	9AC	4	sectors[1][3].aim[0]	ways[1][3].aim.x	copy
+field	9B0	4	sectors[1][3].aim[1]	ways[1][3].aim.z	copy
+field	9B4	4	sectors[1][3].heading	ways[1][3].heading	copy
+field	9B8	4	sectors[1][3].neighbour	ways[1][3].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	9BC	4	sectors[1][3].passSide	ways[1][3].passSide	copy
+field	9C0	1	sectors[1][4].isAhead	ways[1][4].isAhead	copy
+field	9C1	3	-	-	ignore(padding)
+field	9C4	4	sectors[1][4].turnRadius	ways[1][4].turnRadius	copy
+field	9C8	4	sectors[1][4].lookAhead	ways[1][4].lookAhead	copy
+field	9CC	4	sectors[1][4].nearest	ways[1][4].nearest	copy
+field	9D0	4	sectors[1][4].along	ways[1][4].along	copy
+field	9D4	1	sectors[1][4].isBlocked	ways[1][4].isBlocked	copy
+field	9D5	3	-	-	ignore(padding)
+field	9D8	4	sectors[1][4].aim[0]	ways[1][4].aim.x	copy
+field	9DC	4	sectors[1][4].aim[1]	ways[1][4].aim.z	copy
+field	9E0	4	sectors[1][4].heading	ways[1][4].heading	copy
+field	9E4	4	sectors[1][4].neighbour	ways[1][4].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	9E8	4	sectors[1][4].passSide	ways[1][4].passSide	copy
+field	9EC	1	sectors[1][5].isAhead	ways[1][5].isAhead	copy
+field	9ED	3	-	-	ignore(padding)
+field	9F0	4	sectors[1][5].turnRadius	ways[1][5].turnRadius	copy
+field	9F4	4	sectors[1][5].lookAhead	ways[1][5].lookAhead	copy
+field	9F8	4	sectors[1][5].nearest	ways[1][5].nearest	copy
+field	9FC	4	sectors[1][5].along	ways[1][5].along	copy
+field	A00	1	sectors[1][5].isBlocked	ways[1][5].isBlocked	copy
+field	A01	3	-	-	ignore(padding)
+field	A04	4	sectors[1][5].aim[0]	ways[1][5].aim.x	copy
+field	A08	4	sectors[1][5].aim[1]	ways[1][5].aim.z	copy
+field	A0C	4	sectors[1][5].heading	ways[1][5].heading	copy
+field	A10	4	sectors[1][5].neighbour	ways[1][5].neighbour	ptr->handle(game::ai::neighbourOwners(); game::ai::NeighbourShell; NeighbourMarshal)
+field	A14	4	sectors[1][5].passSide	ways[1][5].passSide	copy
+field	A18	4	step	step	copy
+field	A1C	4	unknownA1C	unknownA1C	copy
+field	A20	4	unknownA20	unknownA20	copy
+row	9E4330	constructNavigation	make
+row	9E0270	layOutProbes	use
+row	9EF230	refreshSectors	use
+row	9EB660	scanSector	use	arg(1)
+row	9F3F80	drive	use

@@ -225,54 +225,6 @@ void Plane_UpdateBowWaveEffect(Plane* self, Object_8* setWorldPoint) {
     }
 }
 
-// 7CB7F0
-// to polish: 9 places without a name, block left with break
-void Plane_OnWaterContact(Plane* self) {
-    const bool yes = self->field_538->field_198 == 0.0f;
-    Object_8* isDownOrHumanHeld = pointer<Object_8>(exe::Plane_IsDownOrHumanHeld(self));
-    struct { String part; u8 rest[36]; } string_{};
-    String& string = string_.part;
-    if (u8(addressOf(isDownOrHumanHeld)) != 0 || yes) {
-        if (self->leadingParty < 8) {
-            isDownOrHumanHeld = callVirtual<Object_8*>(self, 23, {20});
-            if (u8(addressOf(isDownOrHumanHeld)) != 0 && 8.0f > callVirtualFloat(self, 129) && 0.1 > self->field_9F0) {
-                isDownOrHumanHeld = pointer<Object_8>(exe::UnitInstance_IsAliveAndVisible(self));
-                if (u8(addressOf(isDownOrHumanHeld)) != 0 && self->field_C34 != 0) {
-                    isDownOrHumanHeld = exe::MissionScoring_PlaneAchievement(g_E188A8->missionScoring_21A0, self, 3);
-                }
-            }
-        }
-        do {
-            if (yes) {
-                if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, isDownOrHumanHeld);
-                if (self->field_E0 > 0.8f) break;
-            }
-            if (g_E188A8->field_1FE4 != 2) {
-                exe::NativeString_Assign(&string, kText_powerlost);
-                callVirtual(self, 101, {&string, 0});
-                string.destroy();
-            }
-        } while (false);
-        const s32 value_900 = self->field_900;
-        if (value_900 != 6) {
-            if (g_E188A8->field_1FE4 == 2) {
-                if (value_900 == 7 || value_900 == 4 || value_900 == 5) exe::Plane_SetFlightState(self, 6);
-            }
-            else {
-                exe::SessionMessage_ConstructBase(advance(&string, 8), 195);
-                at<u16>(&string, 32) = 0;
-                at<u8>(&string, 34) = 0;
-                at<s32>(&string, 12) = 1;
-                at<u8>(&string, 36) = 0;
-                at<s32>(&string, 8) = kText_v;
-                at<u8>(&string, 40) = u8(value_900);
-                at<u8>(&string, 41) = 6;
-                exe::Session_RouteMessage(self, advance(&string, 8), 7, 0);
-            }
-        }
-    }
-}
-
 // ---- functions whose arguments come in registers
 void enter_7C3700(Cpu& c) { enterPrivate(c, 0, [&] { return Plane_UpdateBowWaveEffect(incoming<Plane*>(c.ecx), incoming<Object_8*>(c.eax)); }); }
 
@@ -286,9 +238,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::DepthChargeProjectile_AdvanceInWater), "auto_ocean", "DepthChargeProjectile_AdvanceInWater", GAME_MEMBER(DepthChargeProjectile_AdvanceInWater)},
     {EXE_ROW(fn::sea::waveHeight), "auto_ocean", "GameWorld_SampleWaterHeight", GAME_MEMBER(GameWorld_SampleWaterHeight)},
     {s32(game::exe::fn::planes::stepBowWave), "auto_ocean", "Plane_UpdateBowWaveEffect", enter_7C3700},
-    {EXE_ROW(fn::planes::touchWater), "auto_ocean", "Plane_OnWaterContact", GAME_MEMBER(Plane_OnWaterContact)},
 };
-extern "C" const x32::Fn k3a_007CB7F0 = GAME_MEMBER(Plane_OnWaterContact); extern "C" void k3_007CB7F0(x32::Cpu& c) { k3a_007CB7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E6450 = GAME_MEMBER(ProjectileShot_SetWaterMode); extern "C" void k3_006E6450(x32::Cpu& c) { k3a_006E6450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

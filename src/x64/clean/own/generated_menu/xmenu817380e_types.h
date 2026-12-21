@@ -43,9 +43,9 @@ struct ShipyardSlot {
 static_assert(sizeof(ShipyardSlot) == 0x4);
 struct FixedStringBuilder {
     s32 field_0;
-    s32 field_4;
-    u32 field_8;
-    Ref<u8> field_C;
+    s32 characters;
+    u32 room;
+    u32 used;                                                              // a count, not an address
 };
 static_assert(sizeof(FixedStringBuilder) == 0x10);
 struct BSP {

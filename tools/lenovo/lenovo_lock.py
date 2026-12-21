@@ -141,12 +141,21 @@ def _main(a):
         try: os.remove(wf)
         except OSError: pass
 
+def older_waiter(wf):   # first come, first served: True while somebody who began to wait earlier (creation time of the file) is still active
+    mine = (os.path.getctime(wf), os.path.basename(wf))
+    for f in os.listdir(WAITERS):
+        p = WAITERS + '/' + f
+        try:
+            if f.endswith('.txt') and time.time() - os.path.getmtime(p) < 60 and (os.path.getctime(p), f) < mine: return True
+        except OSError: pass                                                     # it has just left
+    return False
+
 def wait_loop(token, owner, wait, stale, t0, wf):
     said = False
     while True:
         open(wf, 'w').write('%s since %s' % (owner, time.strftime('%H:%M:%S', time.localtime(t0))))   # fresh mtime = still waiting
         try:
-            if try_take(token, owner): print(token); return 0
+            if not older_waiter(wf) and try_take(token, owner): print(token); return 0
             held, now = read()
         except Unreachable as e:
             sys.stderr.write('lenovo_lock: the Lenovo does not answer (%s), trying again\n' % e)

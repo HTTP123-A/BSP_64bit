@@ -1,15 +1,33 @@
 // gun.h - a gun between two shots: reloading, barrels that jump back, the trigger, and whether it can fire at all.
 #pragma once
+#include "own/shared/attack_trace.h"
 #include "../shared/owners.h"
 #include "reload_keeper.h"
+#include "object_kinds.h"
+#include "gun_owner/gun.h"
 #include "game_calls.h"
+#include "own/ships/unit_state.h"
 #include "missile_kind.h"
 #include "missiles/missile_reach.h"
+#include "missiles/vls_lid_nodes.h"
 
 namespace weapon_cpp::gun {
 inline Gun* gunOf(uint32_t* tickPart) { return reinterpret_cast<Gun*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Gun, tickPart)); }
 inline bool isArtillery(int32_t kind) { return (kind >= kLightArtillery && kind <= kHeavyArtillery) || kind == kDualPurpose; }
 inline bool isAntiAir(int32_t kind) { return kind == kMachineGun || kind == kFlak || kind == kDualPurpose; }
+
+inline int32_t __fastcall antiAirDevice(const Entity* device, Edx) {
+    return isKind(device, weapons::kinds::kGun) && isAntiAir(static_cast<const Gun*>(device)->cls->kind);
+}
+inline int32_t __fastcall planeDevice(const Entity* device, Edx) {
+    return isKind(device, weapons::kinds::kGun) && static_cast<const Gun*>(device)->cls->kind == kPlaneBarrels;
+}
+inline int32_t __fastcall artilleryDevice(const Entity* device, Edx) {
+    return isKind(device, weapons::kinds::kGun) && isArtillery(static_cast<const Gun*>(device)->cls->kind);
+}
+inline void __fastcall resetReload(Gun* gun, Edx) {
+    for (int32_t i = 0; i < gun->barrelCount; ++i) weapon_cpp::setReload(gun, i, 0.0f, false);
+}
 
 // ---- can it fire?
 inline bool __fastcall isOperational(const Gun* gun, Edx) { return gun->unit->outOfAction == 0 && gun->destroyed == 0 && gun->dead == 0; }
@@ -19,13 +37,21 @@ inline bool __fastcall hasBarrelReadyIn(const Gun* gun, Edx, float seconds) {
 }
 // now = the pauses and the reload count, too
 inline bool __fastcall canFire(Gun* gun, Edx, bool now) {
-    if (gun->ammunition->shot == nullptr || gun->destroyed != 0 || gun->failure > 0) return false;
-    if (now && (gun->barrelPause > 0.0f || gun->triggerPause > 0.0f)) return false;
+    const auto refused = [gun](const char* reason) {
+        if (attack_trace::listener) attack_trace::listener->event(reinterpret_cast<uintptr_t>(static_cast<Unit*>(gun->unit)), "event=gun result=%s", reason);
+        return false;
+    };
+    if (gun->ammunition->shot == nullptr) return refused("shot");
+    if (gun->destroyed != 0) return refused("destroyed");
+    if (gun->failure > 0) return refused("failure");
+    if (now && gun->barrelPause > 0.0f) return refused("barrel_pause");
+    if (now && weapons::gun::of(gun).waiting()) return refused("waiting");
     const int32_t kind = gun->cls->kind;
-    if (isArtillery(kind) && gun->unit->artilleryPause > 0.0f) return false;
-    if (kind == kTorpedoTube && gun->unit->torpedoPause > 0.0f) return false;
-    if (positionOf(gun).y < 1.0f && (isAntiAir(kind) || isArtillery(kind))) return false;                // under water
-    return now ? hasBarrelReadyIn(gun, 0, 0.0f) : gun->barrelCount > 0;
+    if (isArtillery(kind) && ::units::stateOf(gun->unit).fire.artilleryPause > 0.0f) return refused("artillery_pause");
+    if (kind == kTorpedoTube && ::units::stateOf(gun->unit).fire.torpedoPause > 0.0f) return refused("torpedo_pause");
+    if (positionOf(gun).y < 1.0f && (isAntiAir(kind) || isArtillery(kind))) return refused("underwater");                // under water
+    if (now ? hasBarrelReadyIn(gun, 0, 0.0f) : gun->barrelCount > 0) return true;
+    return refused("barrel");
 }
 // a missile is fired by the one crew its launcher's Function has (missile_kind.h kMissileCrewByFunction); nullptr = no crew: never by the AI
 inline constexpr Ptr32<Crew> Gun::* kCrewOf[] = {nullptr, &Gun::bulletCrew, &Gun::flakCrew, &Gun::shellCrew, &Gun::torpedoCrew};   // by missile::Crew
@@ -113,12 +139,13 @@ inline void sendFireOnce(const Gun* gun, uint16_t targetId) {
 }
 inline void __fastcall step(uint32_t* tickPart, Edx, float dt) {
     Gun* const gun = gunOf(tickPart);
-    if (gun->shotOrderSteps > 0 && --gun->shotOrderSteps == 0 && gun->shotOrder != nullptr) {
+    auto& timers = weapons::gun::of(gun);
+    if (timers.orderExpired() && gun->shotOrder != nullptr) {
         destroyOrder(gun->shotOrder);
         gun->shotOrder = nullptr;
     }
     agePending(gun->pending, dt);
-    gun->triggerPause -= dt;
+    timers.ageTrigger(dt);
     gun->barrelPause -= dt;
     if (!isOperational(gun, 0)) return;
     const ReloadKeeper* const keeper = reloadKeeper;
@@ -160,7 +187,7 @@ inline void __fastcall holdTrigger(Gun* gun, Edx, uint8_t wish) {
         sendToAll(gun, &m.base);
     }
     gun->triggerHeld = holds;
-    if (holds) gun->triggerPause = randomBetween(0.0f, 0.12f);
+    if (holds) weapons::gun::of(gun).triggerPause = randomBetween(0.0f, 0.12f);
     else stopFiringEffects(gun);
 }
 
@@ -200,6 +227,7 @@ inline void __fastcall updateBarrels(Gun* gun, Edx, float dt) {
     }
     syncAnimation(gun, dt);
     for (uint32_t i = 0; i < gun->barrels.size(); ++i) moveBarrel(gun->barrels.first[i], gun->cls, dt);
+    vls_lids::showFor(gun);                                                  // ours: the cell lids this launcher opened (missiles/vls_lid_nodes.h)
 }
 
 // ---- damage

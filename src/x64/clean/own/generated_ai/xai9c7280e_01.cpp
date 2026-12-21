@@ -1,6 +1,7 @@
 // xai9c7280e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9c7280e_calls.h"
+#include "own/weapons/director/state/orders.h"
 
 namespace game::xai9c7280e {
 namespace {
@@ -85,7 +86,7 @@ s32 BotTaskDiveBomb_IsCommandStillValid(BotTaskDiveBomb* self) {
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
     if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::cmdBomb || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
-        const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        const s32 resolveObject = ::weapons::director::activeTarget(result).found().address;
         const s32 value_440 = self->field_440;
         if (value_440 == 0 || resolveObject == value_440) return 1;
     }

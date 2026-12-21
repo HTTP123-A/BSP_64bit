@@ -1,5 +1,6 @@
 // xmenu54e6b0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu54e6b0y_calls.h"
 
 namespace game::xmenu54e6b0y {
@@ -245,7 +246,7 @@ void HudOrderScreen_Enter(HudOrderScreen* self) {
         callVirtual(self->field_C.get(), 13, {self->permanent});
         callVirtual(self->field_18.get(), 13, {1});
         callVirtual(self->field_14.get(), 13, {0});
-        auto* object = object_14->field_284 == 0 ? self->field_28.get() : self->field_2C.get();
+        auto* object = ::units::roleOf(object_14).group == 0 ? self->field_28.get() : self->field_2C.get();
         callVirtual(object, 13, {1});
         child_30 = self->field_1C.get();
         table = pointer<Object_13>(child_30->table);

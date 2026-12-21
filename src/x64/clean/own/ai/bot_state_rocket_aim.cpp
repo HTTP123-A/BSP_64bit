@@ -2,6 +2,7 @@
 // above the flat distance, the lead time to the aim point, and when the timer ran out and the aim point is close enough the
 // rocket is told its target and released. Then the controls are set from the heading and the pitch.
 #include "own/shared/game.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
 #include "own/shared/crt_x87.h"
@@ -97,6 +98,9 @@ void tick(RocketAim* self, float dt) {
         aim.z = 0.0f;
         const double ratio = double(callFloat(::game::exe::fn::math::length, &aim)) / lead;
         Settings* settings = pilot->settings.get();
+        if (attack_trace::listener) attack_trace::listener->event(pilot->plane.address,
+            "event=gate gate=rocket_aim timer18=%.9g lead=%.9g near=%.9g far=%.9g ratio=%.9g limit=%.9g releaseRange=%.9g timerScale=%.9g test.timer=1 test.far=1 test.rocket=1 test.forward=1 test.near=1 test.ratio=%d",
+            work, lead, pilot->nearestLead, pilot->farthestLead, ratio, settings->releaseRatio, settings->releaseRange, settings->timerScale, settings->releaseRatio > ratio);
         if (settings->releaseRatio > ratio) {
             const u32 rocket = pilot->rocket.address;
             const u32 target = pilot->target;
@@ -108,6 +112,11 @@ void tick(RocketAim* self, float dt) {
             const float jitter = callFloat(::game::exe::fn::random::between, 1, {global<float>(::game::exe::var::rdata::rdata_CE74F8), global<float>(::game::exe::var::rdata::rdata_CE3814)});
             self->timer = rounded(double(jitter) * settings->timerScale);
         }
+    } else if (attack_trace::listener) {
+        attack_trace::listener->event(pilot->plane.address,
+            "event=gate gate=rocket_aim timer18=%.9g lead=%.9g near=%.9g far=%.9g forward=%.9g test.timer=%d test.far=%d test.rocket=%d test.forward=%d test.near=%d",
+            work, lead, pilot->nearestLead, pilot->farthestLead, relative.z, 0.0f > work, pilot->farthestLead > lead,
+            !rocketMissing, !(0.0f > relative.z), !(pilot->nearestLead > lead));
     }
 
     pilot = self->pilot.get();

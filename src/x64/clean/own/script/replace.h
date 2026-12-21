@@ -7,7 +7,7 @@
 namespace lua_cpp {
 inline void* luaToUserData(LuaState* L, int32_t index) { return fastcall<void*, ::game::exe::fn::script::luaToUserDataCall>(L, word(index)); }
 inline const void* luaToPointer(LuaState* L, int32_t index) { return fastcall<const void*, ::game::exe::fn::lua::topointer>(L, word(index)); }
-inline void luaPushPointer(LuaState* L, const void* pointer) { fastcall<void, ::game::exe::fn::script::pushUserdata>(L, addressOf(pointer)); }
+inline void luaPushHandle(LuaState* L, uint32_t handle) { fastcall<void, ::game::exe::fn::script::pushUserdata>(L, handle); }              // own/script/lua_handles.h
 }  // namespace lua_cpp
 #define REPLACE_MODULE(module, rows) \
     static const bool done_##module = game::install(rows); \

@@ -125,7 +125,7 @@ struct World {
 static_assert(sizeof(World) == 0x1FE8);
 struct EntityRegistry {
     u8 unknown_0[0x4AC];
-    u8 field_4AC;
+    u8 movedActive;
     u8 unknown_4AD[0x3];
 };
 static_assert(sizeof(EntityRegistry) == 0x4B0);

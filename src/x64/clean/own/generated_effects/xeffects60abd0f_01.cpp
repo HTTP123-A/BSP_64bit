@@ -1,7 +1,9 @@
+#include "own/camera_input/lens.h"
 // xeffects60abd0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects60abd0f_calls.h"
 #include "../auto/plain_support.h"
+#include "own/weapons/director/state/orders.h"
 
 namespace game::xeffects60abd0f {
 namespace {
@@ -1566,10 +1568,7 @@ at60B4F3:
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x114);
     enter(c, entry - 0x1D4, eax, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x946);
-    ecx = eax;
-    enter(c, entry - 0x1D4, game::exe::fn::planes::orderedTarget, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x94D);  // EntityCommand_ActiveTargetDescriptor
-    ecx = eax;
-    enter(c, entry - 0x1D4, game::exe::fn::crew::orderedTarget, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Update + 0x954);  // CommandTarget_ResolveObject
+    eax = ::weapons::director::activeTarget(eax).found().address;    // the unit it was ordered to
     { const u32 left = memory<u32>(esi + 0x94), right = 0, result = u32(left - right); zero = result == 0; }
     edi = eax;
     if (zero) goto at60B7D7;
@@ -2421,7 +2420,7 @@ at60C33E:
     { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
     if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at60C591;
     eax = memory<u32>(eax + 0x19FC);
-    { const u32 bits = memory<u32>(eax + 0x1C4); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(optics::camera(x32::gp(eax)).angle); x0 = {}; x0.u[0] = bits; }
     edx = memory<u32>(ecx);
     eax = memory<u32>(edx + 0x204);
     word1C4 = x0.u[0];

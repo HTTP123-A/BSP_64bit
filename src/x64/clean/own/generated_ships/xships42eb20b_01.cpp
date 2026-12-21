@@ -1,55 +1,26 @@
 // xships42eb20b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "xships42eb20b_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xships42eb20b {
 namespace {
-// 42EB20
-// to be polished: plain form, because: plain form asked for
-void enter_42EB20(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    push(c, esi);
-    esi = memory<u32>(esp + 8);
-    push(c, edi);
-    edi = ecx;
-    eax = memory<u32>(edi);
-    edx = memory<u32>(eax + 0xAC);
-    push(c, esi);
-    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x13);
-    if (esi == 0) goto at42EB5D;
-    eax = memory<u32>(esi);
-    edx = memory<u32>(eax + 0x5C);
-    push(c, 0x46u);
-    ecx = esi;
-    enter(c, esp, edx, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x22);
-    if (u8(eax) == 0) goto at42EB5D;
-    esi += 0x730u;
-    push(c, esi);
-    ecx = edi + 0x2B8;
-    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x38);  // Matrix_Copy4x4X87
-    edi = pop(c);
-    esi = pop(c);
-    c.esp = esp + 8; return;
-at42EB5D:
-    setLow(edx, 0);
-    ecx = esi;
-    enter(c, esp, game::exe::fn::planes::airBaseOf, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x46);  // AirOps_GetBlock
-    if (eax == 0) goto at42EB7F;
-    edx = memory<u32>(eax);
-    ecx = eax;
-    eax = memory<u32>(edx + 0x18);
-    enter(c, esp, eax, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x53);
-    push(c, eax);
-    ecx = edi + 0x2B8;
-    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::ships::BSP_ShipyardCamera_Setup + 0x5F);  // Matrix_Copy4x4X87
-at42EB7F:
-    edi = pop(c);
-    esi = pop(c);
-    c.esp = esp + 8; return;
+void* setupShipyard(::camera_input::MoverShell* self, void* unit) {
+    callVirtual(self, 43, {unit});
+    const void* frame;
+    if (unit && callVirtual<bool>(unit, 23, {70})) {
+        frame = static_cast<const u8*>(unit) + 1840;
+    } else {
+        auto* block = callRegistersVia<void*>(k3_006BCD20, game::exe::fn::planes::airBaseOf, unit, 0);
+        if (!block) return 0;
+        frame = callVirtual<const void*>(block, 6);
+    }
+    auto& pose = ::camera_input::mover(self);
+    std::memcpy(pose.aim.data(), frame, sizeof(pose.aim));
+    ::camera_input::publish(self);
+    return &self->aim;
 }
 
 // 437BD0
@@ -114,12 +85,13 @@ at437C46:
     c.esp = entry + 8; return;
 }
 
+constexpr auto shipyardEntry = GAME_MEMBER(setupShipyard);
 x32::Rep rows[] = {
-    {s32(game::exe::fn::ships::BSP_ShipyardCamera_Setup), "auto_ships", "ShipyardCamera_Setup", enter_42EB20},
+    {s32(game::exe::fn::ships::BSP_ShipyardCamera_Setup), "auto_ships", "ShipyardCamera_Setup", shipyardEntry},
     {s32(game::exe::fn::vehicleClassRegistry::resizeCache), "auto_ships", "VehicleClassRegistry_ResizeCache", enter_437BD0},
 };
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0042EB20 = &::game::xships42eb20b::enter_42EB20; extern "C" void k3_0042EB20(x32::Cpu& c) { k3a_0042EB20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0042EB20 = ::game::xships42eb20b::shipyardEntry; extern "C" void k3_0042EB20(x32::Cpu& c) { k3a_0042EB20(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00437BD0 = &::game::xships42eb20b::enter_437BD0; extern "C" void k3_00437BD0(x32::Cpu& c) { k3a_00437BD0(c); }   // K3 direct target (batch 6: adapter of this module)

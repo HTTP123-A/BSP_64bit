@@ -1,7 +1,7 @@
 // xai99ba10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai99ba10e_calls.h"
-#include "../auto/plain_support.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai99ba10e {
@@ -239,103 +239,29 @@ s32 BotTask_CurrentStateQuery18(BotTask* self) {
 }
 
 // 99C2C0
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
-void enter_99C2C0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    const Fpu fpu{c};
-    bool carry = false, zero = false;
-    esp -= 0x28u;
-    push(c, esi);
-    push(c, edi);
-    edi = ecx;
-    if (memory<u32>(edi + 0x2FC) == 0) goto at99C3A9;
-    eax = memory<u32>(edi);
-    edx = memory<u32>(eax + 0x3C);
-    enter(c, esp, edx, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x1B);
-    esi = eax;
-    if (esi == 0) goto at99C3A9;
-    ecx = memory<u32>(edi + 0x2FC);
-    eax = memory<u32>(ecx);
-    edx = memory<u32>(eax + 0x114);
-    push(c, ebx);
-    push(c, ebp);
-    enter(c, esp, edx, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x37);
-    ebp = eax;
-    ecx = ebp;
-    setLow(ebx, 0);
-    enter(c, esp, game::exe::fn::director::currentOrder, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x42);  // WeaponDirector_CurrentCommand
-    if (eax != esi) goto at99C308;
-    setLow(ebx, 1);
-at99C308:
-    ecx = ebp;
-    enter(c, esp, game::exe::fn::director::currentOrder, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x4F);  // WeaponDirector_CurrentCommand
-    if (eax != game::exe::var::attackMoveOrder) goto at99C329;
-    eax = memory<u32>(esi);
-    edx = memory<u32>(eax + 0xC);
-    ecx = esi;
-    enter(c, esp, edx, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x5F);
-    if (eax == 1) goto at99C32D;
-    if (eax == 2) goto at99C32D;
-at99C329:
-    if (u8(ebx) == 0) goto at99C39F;
-at99C32D:
-    eax = memory<u32>(edi);
-    edx = memory<u32>(eax + 0xC);
-    ecx = esp + 0x28;
-    push(c, ecx);
-    ecx = edi;
-    enter(c, esp, edx, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x7B);
-    setLow(eax, memory<u8>(esp + 0x34));
-    { const u8 old = u8(eax), result = u8(0 - old); setLow(eax, result); carry = old != 0; }
-    eax = carry ? 0xFFFFFFFFu : 0;
-    if ((eax & 16282324u) == 0) goto at99C392;
-    ecx = esp + 0x1C;
-    push(c, ecx);
-    ecx = ebp;
-    enter(c, esp, game::exe::fn::planes::orderedTarget, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x96);  // EntityCommand_ActiveTargetDescriptor
-    ecx = eax;
-    enter(c, esp, game::exe::fn::orderTarget::position, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0x9D);  // TargetDescriptor_ResolvePosition
-    fpu.push(memory<float>(eax));
-    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x28));
-    ecx = esp + 0x10;
-    memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 4));
-    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x2C));
-    memory<float>(esp + 0x14) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 8));
-    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x30));
-    memory<float>(esp + 0x18) = float(fpu.pop());
-    enter(c, esp, game::exe::fn::math::length, game::exe::fn::ai::BotTask_IsCommandStillValidBase + 0xC6);  // Vector3_LengthFloatThreshold
-    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220));
-    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
-     fpu.drop();
-    if (carry || zero) goto at99C39F;
-at99C392:
-    ebp = pop(c);
-    ebx = pop(c);
-    edi = pop(c);
-    eax = 1;
-    esi = pop(c);
-    esp += 0x28u;
-    c.esp = esp + 4; return;
-at99C39F:
-    ebp = pop(c);
-    ebx = pop(c);
-    edi = pop(c);
-    eax = 0;
-    esi = pop(c);
-    esp += 0x28u;
-    c.esp = esp + 4; return;
-at99C3A9:
-    edi = pop(c);
-    eax = 2;
-    esi = pop(c);
-    esp += 0x28u;
-    c.esp = esp + 4; return;
+// 2 = nothing to ask, 1 = the unit still has the order of this task and its target is where the task goes, 0 = not any more
+s32 BotTask_IsCommandStillValidBase(BotTask* self) {
+    auto* squadron = self->ownerBot.field_2F8.get();
+    if (!squadron) return 2;
+    auto* order = callVirtual<Object_19*>(self, 15 /* GetCommandClass */);
+    if (!order) return 2;
+    auto* director = callVirtual<WeaponDirector*>(squadron, 69);
+    const bool isSameOrder = exe::WeaponDirector_CurrentCommand(director) == order;
+    bool isAttackOnTheWay = false;                                        // "attack move" may have chosen this attack
+    if (addressOf(exe::WeaponDirector_CurrentCommand(director)) == game::exe::var::attackMoveOrder) {
+        const s32 purpose = callVirtual<s32>(order, 3);
+        isAttackOnTheWay = purpose == 1 || purpose == 2;
+    }
+    if (!isAttackOnTheWay && !isSameOrder) return 0;
+    Object_18 point{};
+    callVirtual(self, 3 /* GetTargetPoint */, {&point});
+    if (point.field_C == 0) return 1;
+    Vec3 way = ::weapons::director::activeTarget(director).position();
+    way.x -= point.field_0;
+    way.y -= point.field_4;
+    way.z -= point.field_8;
+    return 100.0 > exe::Vector3_LengthFloatThreshold(&way) ? 1 : 0;
 }
-
 
 // 99C6F0
 BotTask* BotTask_ConstructBase(BotTask* self, Object_13* object, s32 arg2) {
@@ -381,7 +307,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_BotTask_BreakOffAllowedForUnit), "auto_ai", "BotTask_BreakOffAllowedForUnit", GAME_MEMBER(BotTask_BreakOffAllowedForUnit)},
     {EXE_ROW(fn::ai::BSP_BotTask_TickGatePasses), "auto_ai", "BotTask_TickGatePasses", GAME_MEMBER(BotTask_TickGatePasses)},
     {EXE_ROW(fn::ai::BotTask_CurrentStateQuery18), "auto_ai", "BotTask_CurrentStateQuery18", GAME_MEMBER(BotTask_CurrentStateQuery18)},
-    {EXE_ROW(fn::ai::BotTask_IsCommandStillValidBase), "auto_ai", "BotTask_IsCommandStillValidBase", enter_99C2C0},
+    {EXE_ROW(fn::ai::BotTask_IsCommandStillValidBase), "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
     {EXE_ROW(fn::ai::BSP_BotTask_ConstructBase), "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
 };
 extern "C" const x32::Fn k3a_0099BF30 = GAME_MEMBER(PilotBot_RepairCommandBands); extern "C" void k3_0099BF30(x32::Cpu& c) { k3a_0099BF30(c); }   // K3 direct target

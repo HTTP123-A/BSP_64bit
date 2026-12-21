@@ -3,7 +3,7 @@
 #include "xnetwork76e710e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork76e710e {
+namespace game::xlayout76e710e {
 namespace {
 // 76E710
 void Session_ReceiveSceneName(s32 extra, Object_1* object, u32) {
@@ -44,19 +44,6 @@ bool WideString_MatchesAt(WideString* self, Object_6* needle, u32 pos) {
         child_4 = advance(child_4, 2);
     }
     return child_4->field_0 == 0;
-}
-
-// 76EB40
-Object_10* function_76EB40(Object_9* self, Object_9* object, Object_10* object2, u32, u32, u32) {
-    for (; self != object; self = advance(self, 10)) {
-        if (object2) {
-            object2->field_0 = self->field_0;
-            object2->field_4 = self->field_4;
-            object2->field_8 = self->field_8;
-        }
-        object2 = advance(object2, 10);
-    }
-    return object2;
 }
 
 // 76F0E0
@@ -119,14 +106,6 @@ void Session_StepEntityReplication(Session* self, u32, s32 arg2) {
             }
         }
     }
-}
-
-// 76F280
-void function_76F280(Object_21* self) {
-    if (self->field_20 >= 16u) exe::free(self->field_C);
-    self->field_20 = 15u;
-    self->field_1C = 0;
-    part<u8>(self->field_C, 0) = 0;
 }
 
 // 76F2B0
@@ -220,17 +199,14 @@ void Session_ReceiveMovCamRefPosPolar(SessionMessage2E* sessionMessage2E, u32) {
     }
 }
 
-// ---- functions whose arguments come in registers
 void enter_76E710(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveSceneName(incoming<s32>(c.ebx), incomingArgument<Object_1*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_Session_ReceiveSceneName), "auto_network", "Session_ReceiveSceneName", enter_76E710},
     {EXE_ROW(fn::network::Session_BroadcastMovCamAddInterpolator), "auto_network", "Session_BroadcastMovCamAddInterpolator", GAME_MEMBER(Session_BroadcastMovCamAddInterpolator)},
     {EXE_ROW(fn::other::BSP_WideString_MatchesAt), "auto_network", "WideString_MatchesAt", GAME_MEMBER(WideString_MatchesAt)},
-    {EXE_ROW(fn::network::fn_76EB40), "auto_network", "function_76EB40", GAME_REGISTERS(function_76EB40)},
     {EXE_ROW(fn::network::BSP_Session_RefreshFromOnlineSession), "auto_network", "Session_RefreshFromOnlineSession", GAME_MEMBER(Session_RefreshFromOnlineSession)},
     {EXE_ROW(fn::network::BSP_Session_StepEntityReplication), "auto_network", "Session_StepEntityReplication", GAME_MEMBER(Session_StepEntityReplication)},
-    {EXE_ROW(fn::network::fn_76F280), "auto_network", "function_76F280", GAME_MEMBER(function_76F280)},
     {EXE_ROW(fn::network::BSP_Session_ReassignPeerUnits), "auto_network", "Session_ReassignPeerUnits", GAME_STDCALL(Session_ReassignPeerUnits)},
     {EXE_ROW(fn::network::BSP_Session_CollectIncompatibleClients), "auto_network", "Session_CollectIncompatibleClients", GAME_MEMBER(Session_CollectIncompatibleClients)},
     {EXE_ROW(fn::network::BSP_Session_AllPeersSceneChecked), "auto_network", "Session_AllPeersSceneChecked", GAME_MEMBER(Session_AllPeersSceneChecked)},
@@ -239,14 +215,12 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_0076F210 = GAME_MEMBER(Session_StepEntityReplication); extern "C" void k3_0076F210(x32::Cpu& c) { k3a_0076F210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F0E0 = GAME_MEMBER(Session_RefreshFromOnlineSession); extern "C" void k3_0076F0E0(x32::Cpu& c) { k3a_0076F0E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0076F280 = GAME_MEMBER(function_76F280); extern "C" void k3_0076F280(x32::Cpu& c) { k3a_0076F280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F2B0 = GAME_STDCALL(Session_ReassignPeerUnits); extern "C" void k3_0076F2B0(x32::Cpu& c) { k3a_0076F2B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F360 = GAME_MEMBER(Session_CollectIncompatibleClients); extern "C" void k3_0076F360(x32::Cpu& c) { k3a_0076F360(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F400 = GAME_MEMBER(Session_AllPeersSceneChecked); extern "C" void k3_0076F400(x32::Cpu& c) { k3a_0076F400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F4C0 = GAME_STDCALL(Session_ReceiveBlackout); extern "C" void k3_0076F4C0(x32::Cpu& c) { k3a_0076F4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F560 = GAME_STDCALL(Session_ReceiveMovCamRefPosPolar); extern "C" void k3_0076F560(x32::Cpu& c) { k3a_0076F560(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0076EB40 = GAME_REGISTERS(function_76EB40); extern "C" void k3_0076EB40(x32::Cpu& c) { k3a_0076EB40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_0076E710 = &::game::xnetwork76e710e::enter_76E710; extern "C" void k3_0076E710(x32::Cpu& c) { k3a_0076E710(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0076E710 = &::game::xlayout76e710e::enter_76E710; extern "C" void k3_0076E710(x32::Cpu& c) { k3a_0076E710(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,6 +1,7 @@
 // xscene71d2a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/weapons/director/state/progress.h"
 #include "xscene71d2a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -77,24 +78,6 @@ void PathFollower_SendClearUserPathPoint(DirectorPathObject* self) {
 s32 PathFollowMode_Write(PathFollowMode* self, Object_7* object) {
     callVirtual(object, 3, {0, kText_followMode, 1, self->field_0});
     return callVirtual<s32>(object, 3, {0, kText_startMode, 1, self->field_4});
-}
-
-// 71EB60
-void* EntityCommand_ActiveTargetDescriptor(EntityCommand* self) {
-    const s32 value_30 = self->field_30;
-    if (value_30 == 1) return &self->field_58;
-    if (value_30 == 2) return &self->field_18C;
-    if (g_E19BB0 & 1) return pointer<void>(game::exe::var::data::data_E19B98);
-    global<u32>(game::exe::var::data::data_E19BB0) |= 1;
-    g_E19BA0 = g_F87574;
-    g_E19BA4 = g_F87578;
-    g_E19BA8 = g_F8757C;
-    g_E19B98 = 0;
-    g_E19B9C = 0;
-    global<u8>(game::exe::var::data::data_E19B98) = 0;
-    g_E19B9A = 0;
-    g_E19BAC = 0.0f;
-    return pointer<void>(game::exe::var::data::data_E19B98);
 }
 
 // 71F110
@@ -226,7 +209,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::PathFollower_SendAddUserPathPoint), "auto_scene", "PathFollower_SendAddUserPathPoint", GAME_MEMBER(PathFollower_SendAddUserPathPoint)},
     {EXE_ROW(fn::scene::PathFollower_SendClearUserPathPoint), "auto_scene", "PathFollower_SendClearUserPathPoint", GAME_MEMBER(PathFollower_SendClearUserPathPoint)},
     {EXE_ROW(fn::scene::PathFollowMode_Write), "auto_scene", "PathFollowMode_Write", GAME_MEMBER(PathFollowMode_Write)},
-    {EXE_ROW(fn::planes::orderedTarget), "auto_scene", "EntityCommand_ActiveTargetDescriptor", GAME_MEMBER(EntityCommand_ActiveTargetDescriptor)},
     {EXE_ROW(fn::other::BSP_RefPtr_Assign_0071f110), "auto_scene", "RefPtr_Assign", GAME_MEMBER(RefPtr_Assign)},
     {EXE_ROW(fn::scene::fn_71F3E0), "auto_scene", "function_71F3E0", GAME_MEMBER(function_71F3E0)},
     {EXE_ROW(fn::scene::function_71F4A0), "auto_scene", "function_71F4A0", GAME_MEMBER(function_71F4A0)},
@@ -237,7 +219,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_0071F110 = GAME_MEMBER(RefPtr_Assign); extern "C" void k3_0071F110(x32::Cpu& c) { k3a_0071F110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071F3E0 = GAME_MEMBER(function_71F3E0); extern "C" void k3_0071F3E0(x32::Cpu& c) { k3a_0071F3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071F9F0 = GAME_MEMBER(Vec3Vector_Assign); extern "C" void k3_0071F9F0(x32::Cpu& c) { k3a_0071F9F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0071EB60 = GAME_MEMBER(EntityCommand_ActiveTargetDescriptor); extern "C" void k3_0071EB60(x32::Cpu& c) { k3a_0071EB60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

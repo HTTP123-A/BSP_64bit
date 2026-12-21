@@ -2,13 +2,13 @@
 #undef BSP_X86
 #include "gui_rows.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "../gen_src/modules/anim_cpp/assorted.h"
-#include "../gen_src/modules/anim_cpp/kind_of.h"
-#include "../gen_src/modules/anim_cpp/mesh.h"
-#include "../gen_src/modules/anim_cpp/model.h"
-#include "../gen_src/modules/anim_cpp/pose.h"
-#include "../gen_src/modules/anim_cpp/trace.h"
-#include "../gen_src/modules/anim_cpp/water_trail.h"
+#include "gen_src/modules/anim_cpp/assorted.h"
+#include "gen_src/modules/anim_cpp/kind_of.h"
+#include "gen_src/modules/anim_cpp/mesh.h"
+#include "gen_src/modules/anim_cpp/model.h"
+#include "gen_src/modules/anim_cpp/pose.h"
+#include "gen_src/modules/anim_cpp/trace.h"
+#include "gen_src/modules/anim_cpp/water_trail.h"
 namespace {
 const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0x725830, CC_FASTCALL, anim::assorted::destroyElement, "GeomMeshElement_Destruct", 0, 0x00),

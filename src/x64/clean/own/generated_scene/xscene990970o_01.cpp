@@ -1,5 +1,6 @@
 // xscene990970o_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xscene990970o_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -646,11 +647,11 @@ at9FDD39:
     enter(c, esp, game::exe::fn::other::BSP_GGame_WorldEdgeOverrun, game::exe::fn::ai::BSP_Bot_FlyToPointHeading + 0x815);  // GGame_WorldEdgeOverrun
     fpu[0] = fpu.div(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D68));
     memory<float>(esp + 0x10) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x7128));
-    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x711C));
+    fpu.push(::map::edgeOf(esi).east);
+    fpu[0] = fpu.add(fpu[0], ::map::edgeOf(esi).west);
     memory<float>(esp + 0x4C) = float(fpu.pop());
-    fpu.push(memory<float>(esi + 0x7130));
-    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x7124));
+    fpu.push(::map::edgeOf(esi).south);
+    fpu[0] = fpu.add(fpu[0], ::map::edgeOf(esi).north);
     memory<float>(esp + 0x54) = float(fpu.pop());
     fpu.push(memory<float>(esp + 0x4C));
     fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));

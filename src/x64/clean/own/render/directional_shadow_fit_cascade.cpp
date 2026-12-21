@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
+#include "own/camera_input/lens.h"
 #include "directional_shadow_fit_cascade_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,10 +8,10 @@ namespace {
 // A8BD20
 // Perspective shadow maps (the sample "Practical PSM" of Direct3D 9): the light looks at the scene behind the projection of the
 // eye, so that near things get more of the shadow texture.
-constexpr float kSunDistance = 10000.0f;
+constexpr float kSunDistance = optics::shadowSunDistance;
 constexpr float kFar = 10000000000.0f;
 constexpr float kLeast = 0.001f;
-constexpr float kOrthoMargin = 30.0f;
+constexpr float kOrthoMargin = optics::shadowMargin;
 constexpr float kNearShare = 0.6f;
 
 Vec3 sum(const Vec3& a, const Vec3& b) { return {a.x + b.x, a.y + b.y, a.z + b.z}; }
@@ -68,7 +69,7 @@ Vec3 projected(const Vec3& point, const Matrix& matrix) {
 // 4 corners of the view at the near distance, 4 at the far one, as the eye sees them
 void findCorners(Camera* eye, float nearPlane, float farPlane, Vec3 (&corners)[8]) {
     const float wide = exe::Math_TangentX87Float(exe::Camera_GetFovAspectProduct(eye) * 0.5f);
-    const float high = exe::Math_TangentX87Float(eye->fieldOfView * 0.5f);
+    const float high = exe::Math_TangentX87Float(optics::camera(eye).angle * 0.5f);
     s32 count = 0;
     for (const float distance : {nearPlane, farPlane}) {
         const float x = wide * distance, y = high * distance;

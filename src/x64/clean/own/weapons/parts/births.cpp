@@ -7,6 +7,9 @@
 #include "../../shared/views.h"
 #include "../../exe/addresses.h"
 #include "../object_kinds.h"
+#include "../shots/shots_types.h"
+#include "../projectile/projectile.h"
+#include "../gun_owner/gun.h"
 
 namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons::births {
@@ -44,37 +47,9 @@ struct Watcher {                                                          // hea
 static_assert(sizeof(Watcher) == 0x18);
 
 // ---- shots
-struct ShotPart {                                                         // in every shot: how it flies
-    u32 table;
-    Ref<void> cls;
-    Vec3 velocity;
-    s32 state, unknown18, unknown1C;
-    u8 unknown20, unknown21, unknown22[2];
-    Counted<CountedObject> waterTrail, airTrail;
-    Vec3 trailPlace, push;
-    u8 isInWater, unknown45, unknown46[0x5C - 0x46];
-    u8 unknown5C, unknown5D[0x90 - 0x5D];
-    u8 unknown90, unknown91[7];
-    Watcher target;
-    u16 unknownB0, unknownB2;
-    Watcher owner;
-    Ref<void> entity;
-    float damageFactor;
-};
-static_assert(offsetof(ShotPart, waterTrail) == 0x24 && offsetof(ShotPart, isInWater) == 0x44 && offsetof(ShotPart, target) == 0x98 && offsetof(ShotPart, owner) == 0xB4 && sizeof(ShotPart) == 0xD4);
+using ShotPart = shots::Flight;
 ShotPart* newShotPart(ShotPart* shot) {
-    shot->table = exe::vtable::ShotPart;
-    shot->waterTrail.address = shot->airTrail.address = 0;                // what lies there is old memory, nothing to let go
-    shot->target.construct(exe::vtable::TargetWatcher);
-    shot->owner.construct(exe::vtable::TargetWatcher);
-    shot->unknownB0 = 0;
-    shot->entity.address = 0;
-    shot->state = 19;                                                     // ?
-    shot->unknown18 = shot->unknown1C = -1;
-    shot->unknown20 = shot->unknown21 = shot->isInWater = shot->unknown5C = shot->unknown90 = 0;
-    shot->unknown45 = 1;
-    shot->trailPlace = {0, 0, 0};
-    shot->damageFactor = 1.0f;
+    projectile::begin(shot);
     return shot;
 }
 struct Bomb { union {                                                     // the ordnance that every bomb, torpedo and dummy is built on
@@ -104,7 +79,7 @@ Object* newBomb(Object* bomb, u32 parent) {
     b.isVisible = 1;
     b.unknown45C = -1.0f;
     b.rackPlace = -1;
-    setRef(b.flight.entity, static_cast<void*>(bomb));
+    setRef(b.flight.entity, reinterpret_cast<guns::Entity*>(bomb));
     return bomb;
 }
 Object* newDepthCharge(Object* charge, u32 parent) {
@@ -173,12 +148,12 @@ struct Gun { union {
     FIELD(0x3D4, u32, barrelsFirst); FIELD(0x3D8, u32, barrelsLast); FIELD(0x3DC, u32, barrelsEnd);
     FIELD(0x3E4, u32, loadedEffectsFirst); FIELD(0x3E8, u32, loadedEffectsLast); FIELD(0x3EC, u32, loadedEffectsEnd);
     FIELD(0x3F4, Ref<struct Class>, cls); FIELD(0x3FC, s32, ammunitionIndex);
-    FIELD(0x414, u32, reloadLeft); FIELD(0x418, u32, reloadTime); FIELD(0x41C, u32, shotOrder); FIELD(0x420, u32, shotOrderSteps);
+    FIELD(0x414, u32, reloadLeft); FIELD(0x418, u32, reloadTime); FIELD(0x41C, u32, shotOrder);
     FIELD(0x424, u32, shotDecisionTable); FIELD(0x428, Ref<void>, shotDecisionOwner);                                    // the part that decides whether a shot is worth it
     FIELD(0x42C, u32, unknown42C); FIELD(0x430, u32, pendingFirst); FIELD(0x434, u32, pendingCount); FIELD(0x438, u32, unknown438);
     FIELD(0x43C, s32, groupSize); FIELD(0x440, s32, tracerPattern); FIELD(0x444, u32, patternPlace);
     FIELD(0x454, u8, triggerHeld); FIELD(0x458, Watcher, target); FIELD(0x470, u8, hasLoopedEffect); FIELD(0x474, float, lastShotTime);
-    FIELD(0x478, float, triggerPause); FIELD(0x47C, u32, steadyFire); FIELD(0x490, u8, blocked); FIELD(0x4BC, SentAngles, sent); FIELD(0x4CC, s32, sentStep);
+    FIELD(0x47C, u32, steadyFire); FIELD(0x490, u8, blocked); FIELD(0x4BC, SentAngles, sent); FIELD(0x4CC, s32, sentStep);
     FIELD(0x4D8, u8, unknown4D8);
 }; };
 struct BombRack { union {
@@ -196,6 +171,7 @@ Object* newGunBase(Object* gun, u32 parent) {
     return gun;
 }
 Object* newGun(Object* gun, u32 parent) {
+    weapons::gun::begin(gun);
     newGunBase(gun, parent);
     putTables(gun, {vt::Gun, vt::Gun_at10, vt::Gun_at24, vt::Gun_at170, vt::Gun_at1E4, vt::Gun_at310}, kinds::kGun);
     Gun& g = as<Gun>(gun);
@@ -204,7 +180,7 @@ Object* newGun(Object* gun, u32 parent) {
     g.unknown3A8 = g.unknown3AC = g.unknown3B0 = g.mesh = 0;
     g.barrelsFirst = g.barrelsLast = g.barrelsEnd = g.loadedEffectsFirst = g.loadedEffectsLast = g.loadedEffectsEnd = 0;                  // two empty lists
     g.cls.address = 0;
-    g.reloadLeft = g.reloadTime = g.shotOrder = g.shotOrderSteps = 0;
+    g.reloadLeft = g.reloadTime = g.shotOrder = 0;
     g.unknown42C = g.pendingFirst = g.pendingCount = g.unknown438 = g.patternPlace = g.steadyFire = 0;
     g.shotDecisionTable = exe::vtable::ShotDecision;
     setRef(g.shotDecisionOwner, static_cast<void*>(gun));
@@ -212,7 +188,7 @@ Object* newGun(Object* gun, u32 parent) {
     g.groupSize = 1;                                                      // guns in the group
     g.triggerHeld = g.hasLoopedEffect = 0;
     g.target.construct(exe::vtable::EntityWatcherB);
-    g.lastShotTime = g.triggerPause = 0.0f;
+    g.lastShotTime = 0.0f;
     return gun;
 }
 Object* newFixedGun(Object* gun, u32 parent) {

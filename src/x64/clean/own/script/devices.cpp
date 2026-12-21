@@ -133,7 +133,7 @@ void getKamikazeByDummy(Call& call) {
 void getFormationPositions(Call& call) {
     const Unit* const unit = call.object(0);
     lua_cpp::LuaTable table(call);
-    const Formation* const formation = unit != nullptr ? unit->formation.get() : nullptr;
+    const Formation* const formation = unit != nullptr ? formationOf(unit) : nullptr;
     if (formation == nullptr) return;
     for (int32_t i = 0; i < formation->memberCount; ++i) {
         const FormationPlaces& places = *formationPlaces(formation, i);

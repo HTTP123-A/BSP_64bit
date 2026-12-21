@@ -24,7 +24,7 @@ Under the hood, guided `Missile` shots reuse the engine's `Rocket` entity (`Shot
 | `src/x64/clean/own/weapons/racks/racks.cpp` | `weapon_racks` module: under-wing racks and ship rails (`init()`, `stepRack()`, `reloadRack()`, `fireIfReady()`, `rackHandlesMessage()`). |
 | `src/x64/clean/own/weapons/shots/flight.cpp` | `weapon_flight` module: `deriveRange()`, `deriveTorpedoRange()`, `secondsToRange()`, `setHomingTarget()`, `startMotor()`, `settleTorpedo()`, `placeTorpedo()`, and `showTrails()`. |
 | `src/x64/clean/own/weapons/shots/plane_weapons.cpp` | `weapon_planes` module: aircraft rocket/torpedo queries (`carriesDroppedRockets()`, `rocketsLeft()`, `rocketToAim()`, `dropBeforeIgnition()`, `rocketDistanceIndex()`, `leastTorpedoValue()`). |
-| `src/x64/clean/own/weapons/shots/impact.cpp` | `weapon_impact` module: `traceStep()`, `hitsUnit()`, water entry/exit, `finish()`, and `explode()`. |
+| `src/x64/clean/own/weapons/shots/impact.cpp` | `weapon_impact` module: `finish()`, `explode()`, soldiers hit on a beach. The step with water entry and exit (84BF00) is `generated_weapons/xweapons84bf00y_01.cpp`. |
 | `src/x64/clean/own/weapons/parts/kinds.cpp`, `shot_values.cpp`, `guns/unit_guns.cpp` | Kind checks (`rocketClassIs()`, `rocketIs()`, `torpedoIs()`), `shotKindName()`/`shotKindNamed()`, `rocketLeaves()`, `torpedoReach()`, and ship tube/stock helpers (`allTorpedoTubes()`, `readyTorpedoTubes()`, `setTorpedoStock()`, `torpedoHitsToSink()`). |
 
 ## Data flow

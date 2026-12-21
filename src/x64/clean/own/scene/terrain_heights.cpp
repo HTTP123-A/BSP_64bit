@@ -2,6 +2,7 @@
 //
 // Places: "world" = metres in the world, "grid" = in samples from the corner of the first tile, "sample" = whole numbers of that.
 #include "terrain.h"
+#include "../shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include <emmintrin.h>
@@ -61,12 +62,18 @@ void splitSample(HeightField* f, s32* column, s32* row, s32* x, s32* z, s32 samp
 }
 struct Sample { HeightTile* tile; s32 x, z; };
 Sample findSample(HeightField* f, s32 x, s32 z) {                         // tile = none outside of the ground
-    if (x < 0 || x >= callVirtual<s32>(f, kWide) || z < 0 || z >= callVirtual<s32>(f, kDeep)) return {};
-    s32 column = 0, row = 0;
-    Sample s{};
-    callVirtual(f, kSplit, {&column, &row, &s.x, &s.z, x, z});
-    s.tile = f->tile(column, row);
-    return s;
+    const u32 stack = cpu().esp;
+    ExeFrame frame(20);
+    if (x < 0 || x >= callVirtual<s32>(f, kWide)) return {};
+    ExeFrame savedIndex(4);
+    if (z < 0 || z >= callVirtual<s32>(f, kDeep)) return {};
+    // The splitter writes the row over the first argument.
+    auto& column = frameWord<s32>(stack, -12);
+    auto& row = frameWord<s32>(stack, 4);
+    auto& inX = frameWord<s32>(stack, -4);
+    auto& inZ = frameWord<s32>(stack, -8);
+    callVirtual(f, kSplit, {&column, &row, &inX, &inZ, x, z});
+    return {f->tile(column, row), inX, inZ};
 }
 float heightOfSample(HeightField* f, s32 x, s32 z) {
     const Sample s = findSample(f, x, z);
@@ -86,10 +93,17 @@ void raiseLayer(ByteLayer* layer, s32 x, s32 z, u32 value) {              // nev
     old = std::max(old, static_cast<u8>(value));
 }
 void raiseAt(HeightField* f, float x, float z, float metres) {            // x, z count from the corner of the first tile. The place of the node is left out, as in the game
+    const u32 stack = cpu().esp;
+    ExeFrame frame(20);
     const float scale = samplesPerMetre(f);
     const s32 wantedX = cut(x * scale), wantedZ = cut(z * scale);
+    frameWord<float>(stack, -8) = scale;
+    frameWord<float>(stack, 4) = z * scale;
     const s32 sampleX = std::min(std::max(wantedX, 0), callVirtual<s32>(f, kWide)), sampleZ = std::min(std::max(wantedZ, 0), callVirtual<s32>(f, kDeep));
-    s32 column = 0, row = 0, inX = 0, inZ = 0;
+    auto& column = frameWord<s32>(stack, -4);
+    auto& row = frameWord<s32>(stack, -8);
+    auto& inX = frameWord<s32>(stack, 8);
+    auto& inZ = frameWord<s32>(stack, 4);
     callVirtual(f, kSplit, {&column, &row, &inX, &inZ, sampleX, sampleZ});
     const HeightTile* tile = f->tile(column, row);
     if (!tile) return;

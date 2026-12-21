@@ -1,6 +1,7 @@
 // shape_drawing.cpp - fills the buffers of pictures, frames and round bars: done again whenever the picture or the size changes.
 // Heights are multiplied with heightOfScreen: the width of the screen is 1, its height less.
 #include "drawn_shape.h"
+#include "../../hot_node.h"
 
 namespace menu {
 namespace {
@@ -28,7 +29,6 @@ static_assert(sizeof(IconPicture) == 0x40);
 AT_OFFSET(DrawnIcon, shader, 0x104); AT_OFFSET(DrawnIcon, area, 0x118); AT_OFFSET(DrawnIcon, isSmooth, 0x134);
 const float& heightOfIcons = global<float>(::game::exe::var::menu::valueValue);
 
-float between(float a, float b, float share) { return share >= 1.0f ? b : a + (b - a) * share; }
 void writeIcon(DrawnIcon* w, CornerStream* corners, const Edges* part, float left, float top, float right, float bottom, const Vec2* size) {
     if (w->share < 0.0f) w->share = 0.0f;
     else if (w->share > 1.0f) w->share = 1.0f;
@@ -43,11 +43,18 @@ void writeIcon(DrawnIcon* w, CornerStream* corners, const Edges* part, float lef
     }
     const float width = part->right - part->left, height = part->bottom - part->top;
     const Edges picture{part->left + width * left, part->top + height * top, part->left + width * right, part->top + height * bottom};
-    const float x[2] = {size->x * shown.left, size->x * shown.right}, y[2] = {size->y * heightOfIcons * shown.top, size->y * heightOfIcons * shown.bottom};
-    const float u[2] = {between(picture.left, picture.right, shown.left), between(picture.left, picture.right, shown.right)};
-    const float v[2] = {between(picture.top, picture.bottom, shown.top), between(picture.top, picture.bottom, shown.bottom)};
-    for (s32 i = 0; i < 4; ++i) {
-        corners->position(i) = {x[i & 1], y[i >> 1], 0};
+    const float du = picture.right - picture.left, dv = picture.bottom - picture.top;
+    const float u[2] = {w->fill == kFromRight ? picture.left + du * shown.left : picture.left,
+                        w->fill == kFromLeft ? picture.left + du * shown.right : picture.right};
+    const float v[2] = {w->fill == kFromBottom ? picture.top + dv * shown.top : picture.top,
+                        w->fill == kFromTop ? picture.top + dv * shown.bottom : picture.bottom};
+    // Write the bottom right before the bottom left, even for overlapping streams.
+    for (s32 i : {0, 1, 3, 2}) {
+        const float x = (i & 1) ? (w->fill == kFromLeft ? size->x * shown.right : size->x)
+                                : (w->fill == kFromRight ? size->x * shown.left : 0.0f);
+        const float y = (i & 2) ? (w->fill == kFromTop ? size->y * heightOfIcons * shown.bottom : size->y * heightOfIcons)
+                                : (w->fill == kFromBottom ? size->y * heightOfIcons * shown.top : 0.0f);
+        corners->position(i) = {x, y, 0};
         corners->picture(i) = {u[i & 1], v[i >> 1]};
     }
 }
@@ -105,15 +112,22 @@ void writeRectangle(CornerStream* corners, s32* next, const Rect* place, const R
 struct Thirds { float from[3], size[3]; };
 Thirds thirds(float from, float first, float middle, float last) { return {{from, from + first, from + first + middle}, {first, middle, last}}; }
 void writeFrame(DrawnFrame* w, CornerStream* corners, const Vec2* size) {
-    const Edges& part = callVirtual<const FramePicture*>(w, 38, {static_cast<u16>(w->state)})->part;
+    const Edges part = callVirtual<const FramePicture*>(w, 38, {static_cast<u16>(w->state)})->part;
     alignas(8) Vec2 whole;
     callRegisters(::game::exe::fn::guiFrameBox::textureNativeSize, &whole, w->states[w->state].texture);         // size of the picture on the screen
     const float u = part.right - part.left, v = part.bottom - part.top, pictureWidth = whole.x * u, pictureHeight = whole.y * v;
     const float top = w->top * heightOfFrames, bottom = w->bottom * heightOfFrames;
-    const float leftU = w->left / pictureWidth * u, rightU = w->right / pictureWidth * u;
-    const float topV = top / pictureHeight / heightOfFrames * v, bottomV = bottom / pictureHeight / heightOfFrames * v;
-    const Thirds x = thirds(0, w->left, size->x - w->left - w->right, w->right), y = thirds(0, top, size->y * heightOfFrames - top - bottom, bottom);
-    const Thirds pictureX = thirds(part.left, leftU, u - leftU - rightU, rightU), pictureY = thirds(part.top, topV, v - topV - bottomV, bottomV);
+    const bool bits24 = (game::cpu().cw & 0x300) == 0;
+    const auto rounded = [bits24](double x) { return bits24 ? hot::roundTo24Bits(x) : x; };
+    const auto horizontal = [&](double edge) { return static_cast<float>(rounded(edge / pictureWidth) * u); };
+    const auto vertical = [&](double edge) { return static_cast<float>(rounded(rounded(edge / pictureHeight) / heightOfFrames) * v); };
+    const auto middle = [&](double span, float first, float last) { return static_cast<float>(rounded(span - first) - last); };
+    const float leftU = horizontal(w->left), rightU = horizontal(w->right);
+    const float topV = vertical(top), bottomV = vertical(bottom);
+    const Thirds x = thirds(0, w->left, middle(size->x, w->left, w->right), w->right);
+    const Thirds y = thirds(0, top, middle(rounded(double(size->y) * heightOfFrames), top, bottom), bottom);
+    const Thirds pictureX = thirds(part.left, leftU, middle(u, leftU, rightU), rightU);
+    const Thirds pictureY = thirds(part.top, topV, middle(v, topV, bottomV), bottomV);
     static constexpr u8 kOrder[9][2] = {{0, 0}, {2, 0}, {0, 2}, {2, 2}, {1, 0}, {0, 1}, {2, 1}, {1, 2}, {1, 1}};
     s32 next = 0;
     for (const auto& [i, k] : kOrder) {

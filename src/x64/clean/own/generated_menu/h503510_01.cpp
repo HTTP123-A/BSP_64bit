@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
+#include "own/camera_input/lens.h"
 #include "h503510_calls.h"
 #include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -96,8 +97,8 @@ void FrontEndPreview_Draw(FrontEndPreview* self) {
     Vec3 eye = cameraPlace(distance, height);
     setCamera(self, exe::Matrix_BuildLookAt(&look, &eye, &target, 0, 1.0f, 0));
     exe::Camera_SetFieldOfView(self->camera_10, s32(floatBits(0.7853982f)));
-    exe::Camera_SetNearPlane(self->camera_10, 1.0f);
-    exe::Camera_SetFarPlane(self->camera_10, 10000.0f);
+    exe::Camera_SetNearPlane(self->camera_10, optics::initialNear);
+    exe::Camera_SetFarPlane(self->camera_10, optics::menuFar);
 
     // moves the picture so that the middle of the two points is the middle of the screen
     const Point4 first = onScreen(self, self->firstPoint.get());

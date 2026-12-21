@@ -3,7 +3,7 @@
 #include "xnetwork7ef490e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork7ef490e {
+namespace game::xlayout7ef490e {
 namespace {
 // 7EF490
 SessionMessage* SessionMessage_PLANESQUADRON_CREATE_Construct(SessionMessage* self, s32 arg1, Object_4* object, Object_5* object2, s32 arg4) {
@@ -91,27 +91,6 @@ void SessionMessageByteVec3Word_ReadBits(SessionMessage* self, s32 arg1) {
     }
 }
 
-// 7F81C0
-// to polish: 4 places without a name
-void NoseArt_SetSelection(NoseArt* self, Object_2* object) {
-    auto* object2 = &self->field_104;
-    s32 value = 0;
-    for (;;) {
-        const s32 value2 = at<s32>(object, value * 4);
-        if (at<s32>(object2, -36) != value2) {
-            at<s32>(object2, -36) = value2;
-            auto* child_0 = object2->field_0.get();
-            if (child_0) {
-                letGo(child_0);
-                object2->field_0.address = 0;
-            }
-        }
-        ++value;
-        object2 = advance(object2, 4);
-        if (value >= 3) return;
-    }
-}
-
 // 7F8210
 // to polish: 2 places without a name
 void Session_ReceiveMessageE3(Session* self) {
@@ -150,43 +129,6 @@ void Session_SendMessageE3(Object_17* object) {
     exe::function_76A9F0(&g_E188A8->field_1EF0, &sessionMessage, 0);
 }
 
-// 7FBA30
-void ByteListRecord_Assign(ByteListRecord* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    self->field_20 = arg1;
-    self->field_24 = arg2;
-    self->field_28 = arg3;
-    auto* child_4 = self->field_14.field_4.get();
-    auto* child_0 = child_4->field_0.get();
-    auto* object = &self->field_14;
-    child_4->field_0.address = addressOf(child_4);
-    auto* child_42 = object->field_4.get();
-    child_42->field_4.address = addressOf(child_42);
-    object->field_8 = 0;
-    if (child_0 != object->field_4.get()) {
-        for (;;) {
-            auto* child_02 = child_0->field_0.get();
-            exe::free(child_0);
-            if (child_02 == object->field_4.get()) break;
-            child_0 = child_02;
-        }
-    }
-    if (arg5 > 0) {
-        s32 value = arg5;
-        for (;;) {
-            auto* child_43 = object->field_4.get();
-            auto* result = exe::AllocateNativeFileblockGateNode(child_43, child_43->field_4, arg4);
-            exe::STL_list_GrowSizeChecked(object, 1);
-            child_43->field_4.address = addressOf(result);
-            ++arg4;
-            const s32 value2 = value - 1;
-            result->field_4->field_0.address = addressOf(result);
-            if (value == 1) break;
-            value = value2;
-        }
-    }
-    self->field_2C = arg5;
-}
-
 // 80E2C0
 SessionMessage* SessionMessage_SHIP_CREATE_ConstructForRead(SessionMessage* self) {
     exe::NetEntityCreateMessage_ConstructForRead(self);
@@ -219,6 +161,7 @@ void SessionMessage_SHIP_CREATE_Destruct(SessionMessage* self) {
     exe::NetEntityCreateMessage_Destruct(self);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_SessionMessage_PLANESQUADRON_CREATE_Construc), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Construct", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct)},
     {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_Write), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_Write", GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Write)},
@@ -226,18 +169,14 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_7F7450), "auto_network", "function_7F7450", GAME_MEMBER(function_7F7450)},
     {EXE_ROW(fn::network::SessionMessageByteVec3Word_WriteBits), "auto_network", "SessionMessageByteVec3Word_WriteBits", GAME_MEMBER(SessionMessageByteVec3Word_WriteBits)},
     {EXE_ROW(fn::network::SessionMessageByteVec3Word_ReadBits), "auto_network", "SessionMessageByteVec3Word_ReadBits", GAME_MEMBER(SessionMessageByteVec3Word_ReadBits)},
-    {EXE_ROW(fn::other::BSP_NoseArt_SetSelection), "auto_network", "NoseArt_SetSelection", GAME_MEMBER(NoseArt_SetSelection)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveMessageE3), "auto_network", "Session_ReceiveMessageE3", GAME_MEMBER(Session_ReceiveMessageE3)},
     {EXE_ROW(fn::network::BSP_Session_SendMessageE3), "auto_network", "Session_SendMessageE3", GAME_STDCALL(Session_SendMessageE3)},
-    {EXE_ROW(fn::other::BSP_ByteListRecord_Assign), "auto_network", "ByteListRecord_Assign", GAME_MEMBER(ByteListRecord_Assign)},
     {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_ConstructForRead), "auto_network", "SessionMessage_SHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead)},
     {EXE_ROW(fn::ships::BSP_SessionMessage_SHIP_CREATE_Destruct), "auto_network", "SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct)},
 };
 extern "C" const x32::Fn k3a_007EF490 = GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct); extern "C" void k3_007EF490(x32::Cpu& c) { k3a_007EF490(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007F81C0 = GAME_MEMBER(NoseArt_SetSelection); extern "C" void k3_007F81C0(x32::Cpu& c) { k3a_007F81C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F8210 = GAME_MEMBER(Session_ReceiveMessageE3); extern "C" void k3_007F8210(x32::Cpu& c) { k3a_007F8210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F8690 = GAME_STDCALL(Session_SendMessageE3); extern "C" void k3_007F8690(x32::Cpu& c) { k3a_007F8690(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007FBA30 = GAME_MEMBER(ByteListRecord_Assign); extern "C" void k3_007FBA30(x32::Cpu& c) { k3a_007FBA30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080E2C0 = GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead); extern "C" void k3_0080E2C0(x32::Cpu& c) { k3a_0080E2C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080E380 = GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct); extern "C" void k3_0080E380(x32::Cpu& c) { k3a_0080E380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F7450 = GAME_MEMBER(function_7F7450); extern "C" void k3_007F7450(x32::Cpu& c) { k3a_007F7450(c); }   // K3 direct target

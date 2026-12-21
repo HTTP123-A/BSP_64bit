@@ -10,7 +10,6 @@ constexpr u32 kTable_MultiModeSelectorScreen = game::exe::var::rdata::rdata_CF2B
 constexpr u32 kTable_MultiModeSelectorScreen_ = game::exe::var::rdata::rdata_CF2B30;   // table of functions
 constexpr u32 kTable_MultiModeSelectorScreen__ = game::exe::var::rdata::rdata_CF2B10;   // table of functions
 constexpr u32 kText_FE_main_skirmish_title = game::exe::var::text::FE_main_skirmish_title;   // "FE.main_skirmish_title"
-constexpr u32 kText_FE_pc_xsm_requireslive = game::exe::var::text::FE_pc_xsm_requireslive;   // "FE_pc.xsm_requireslive"
 constexpr u32 kText_MainListbox_Text = game::exe::var::text::MainListbox_Text;   // "MainListbox_Text"
 constexpr u32 kText_connection_t_Text = game::exe::var::text::connection_t_Text;   // "connection_t_Text"
 constexpr u32 kText_globals_back = game::exe::var::text::globals_back;   // "globals.back"

@@ -1,6 +1,28 @@
 # subst_weapons.py : what the weapon / gun / physics / collision modules need for x64 besides the asm blocks. Registration: clean\x64\*.inc
 _END=lambda f:(r'\Z(?!\n)','\n#include "x64/%s.inc"\n'%f)
 SUBST += [
+ # the permissions of a unit live in the 64-bit owner of its director
+ ('physics_port\\src\\phy_port6_e9f1bc0.h',r'\A','#include "own/weapons/director/state/settings.h"\n'),
+ ('physics_port\\src\\phy_port6_e9f1bc0.h',r'e\.r8\(WD\(\) \+ 0x220\)','::weapons::director::settingsOf(WD()).artillery'),
+ ('physics_port\\src\\phy_port6_e9f1bc0.h',r'e\.r8\(WD\(\) \+ 0x221\)','::weapons::director::settingsOf(WD()).antiAir'),
+ ('physics_port\\src\\phy_port6_e9f1bc0.h',r'e\.r8\(WD\(\) \+ 0x222\)','::weapons::director::settingsOf(WD()).torpedoes'),
+ ('physics_port\\src\\phy_port6_e9f1bc0.h',r'e\.r8\(WD\(\) \+ 0x223\)','::weapons::director::settingsOf(WD()).depthCharges'),
+ ('unit_entity\\src\\ue_l3_c.h',r'\A','#include "own/weapons/director/state/progress.h"\n'),
+ ('unit_entity\\src\\ue_l3_c.h',r'e\.w32\(e\.r32\(s \+ 0x738\) \+ 0x40, ::game::exe::floatBits\(3\.0f\)\)','::weapons::director::progressOf(e.r32(s + 0x738)).overrideLock = 3.0f'),
+ ('unit_entity\\src\\ue_l3_c.h',r'\A','#include "own/weapons/director/state/orders.h"\n'),
+ ('unit_entity\\src\\ue_l3_c.h',r'l3c_ci\(e, kResolve, e\.r32\(s \+ 0x738\) \+ 0x18C, \{\}\)','::game::addressOf(::weapons::director::ordersOf(e.r32(s + 0x738)).override.target.resolve())'),
+ ('unit_entity\\src\\ue_l3_c.h',r'e\.r32\(e\.r32\(s \+ 0x738\) \+ \(i \+ 3\) \* 28\)','::weapons::director::ordersOf(e.r32(s + 0x738)).slots[i].order.address'),
+ ('unit_entity\\src\\ue_l3_c.h',r'l3c_ci\(e, kResolve, e\.r32\(s \+ 0x738\) \+ i \* 28 \+ 0x58, \{\}\)','::game::addressOf(::weapons::director::ordersOf(e.r32(s + 0x738)).slots[i].target.resolve())'),
+ ('physics_port\\src\\phy_port4.h',r'\A','#include "own/weapons/director/state/settings.h"\n'),
+ ('physics_port\\src\\phy_port4.h',r'e\.rf\(vc\(e, e\.r32\(s \+ 0x184\), 0x114\) \+ 0x1E4\)','::weapons::director::settingsOf(vc(e, e.r32(s + 0x184), 0x114)).lastShot[5]'),
+ ('physics_port\\src\\phy_port4.h',r'e\.rf\(vc\(e, e\.r32\(s \+ 0x184\), 0x114\) \+ 0x1E8\)','::weapons::director::settingsOf(vc(e, e.r32(s + 0x184), 0x114)).lastShot[6]'),
+ ('physics_port\\src\\phy_port4.h',r'e\.rf\(vc\(e, e\.r32\(s \+ 0x184\), 0x114\) \+ 0x1EC\)','::weapons::director::settingsOf(vc(e, e.r32(s + 0x184), 0x114)).lastShot[7]'),
+ ('lua_cpp\\script_bindings.h',r'\A','#include "own/weapons/director/state/settings.h"\n'),
+ ('lua_cpp\\script_bindings.h',r'director->stanceA != 0, b = director->stanceB != 0','::weapons::director::settingsOf(director).mayFire != 0, b = ::weapons::director::settingsOf(director).mayMove != 0'),
+ ('lua_cpp\\script_bindings.h',r'director->lastShot\[group\]','::weapons::director::settingsOf(director).lastShot[group]'),
+ # The existing destructor releases the shared parts before the native gun ends.
+ ('weapon\\src\\weapon_game32.cpp', r'#include "weapon_thunks5.inc"', '#include "own/weapons/gun_owner/gun.h"\n#include "weapon_thunks5.inc"'),
+ ('weapon\\src\\weapon_thunks5_g.inc', r'w5g::gun_destruct_72d950\(e, s\);', 'w5g::gun_destruct_72d950(e, s); ::weapons::gun::end(reinterpret_cast<void*>(static_cast<uintptr_t>(s)));'),
  ('guns\\fast\\gun_chain.h',r'static_assert\(sizeof\(Rec\) == 64, "one cache line"\);','static_assert(sizeof(Rec) <= 128);'),
  ('guns\\fast\\gun_chain.h',r'__readfsdword\(0x24\)','static_cast<u32>(__readgsdword(0x48))'),   # thread number in the 64-bit TEB
  # a pointer in guest memory has 4 bytes: At<T*> / Field<T*> give a slot that converts to the pointer

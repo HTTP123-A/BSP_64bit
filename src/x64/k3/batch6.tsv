@@ -449,7 +449,7 @@ own/generated_menu/xmenu5161c0e_calls.h	36	00AA7E00	&::x32::gui_entry<3,&gui::gu
 own/generated_menu/xmenu5161c0e_calls.h	50	004FC9D0	&::x32::gui_entry<3,&gui::tactical_library::unlockChosenEntry,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu5161c0e_calls.h	55	00514FB0	&::x32::gui_entry<3,&gui::tactical_library::openOrderOfBattleView,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu5161c0e_calls.h	63	00637620	&::x32::gui_entry<3,&gui::powerup_markers::setViewCentre,0,0>	TU	own/gui_cpp.cpp
-own/generated_menu/xmenu5161c0e_calls.h	67	007BB9A0	&::ultra::physport::Guest<36>	WRAP	wrap/physics_port
+own/generated_menu/xmenu5161c0e_calls.h	67	007BB9A0	localInputEnabled	GAME_MEMBER	own/planes/plane_steps.cpp
 own/generated_menu/xmenu51aa70e_calls.h	26	00AA31F0	&::x32::gui_entry<3,&gui::gui_manager_widget::destroyPage,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu51aa70e_calls.h	28	00AA7E00	&::x32::gui_entry<3,&gui::gui_manager_widget::findChildByName,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu51aa70e_calls.h	48	0051DDA0	&::x32::gui_entry<3,&gui::pick_counters::loadObjectivePages,0,0>	TU	own/gui_cpp.cpp
@@ -789,7 +789,7 @@ own/generated_menu/xmenu68ab30e_calls.h	95	0061A480	&::x32::gui_entry<3,&gui::po
 own/generated_menu/xmenu68ab30e_calls.h	116	00684FA0	&::x32::gui_entry<3,&gui::library_hints::destroyManagerBase,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu68ab30e_calls.h	123	0068BF60	&::x32::gui_entry<3,&gui::library_hints::constructHudRoot,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu68ab30e_calls.h	124	0068E600	&::x32::gui_entry<3,&gui::library_hints::hasHintBeenShown,0,0>	TU	own/gui_cpp.cpp
-own/generated_menu/xmenu68ab30e_calls.h	126	007BB9A0	&::ultra::physport::Guest<36>	WRAP	wrap/physics_port
+own/generated_menu/xmenu68ab30e_calls.h	126	007BB9A0	localInputEnabled	GAME_MEMBER	own/planes/plane_steps.cpp
 own/generated_menu/xmenu68ab30e_calls.h	127	007F8E00	&::x32::gui_entry<3,&gui::movcam_listbox::storedHintListContains,0,0>	TU	own/gui_cpp.cpp
 own/generated_menu/xmenu68f030f_calls.h	37	00B67190	&::x32::gui_entry<3,&lua_cpp::lua_object::iterateNext,0,0>	TU	own/lua_cpp.cpp
 own/generated_menu/xmenu68f030f_calls.h	39	00B67800	&::x32::gui_entry<3,&lua_cpp::lua_object::getByNameObject,0,0>	TU	own/lua_cpp.cpp
@@ -1177,7 +1177,7 @@ own/generated_planes/xplanes608280e_calls.h	20	0043DFF0	&::x32::gui_entry<3,&gui
 own/generated_planes/xplanes608280e_calls.h	33	00637620	&::x32::gui_entry<3,&gui::powerup_markers::setViewCentre,0,0>	TU	own/gui_cpp.cpp
 own/generated_planes/xplanes608280e_calls.h	39	00867B10	&::x32::gui_entry<3,&effect::point_effect::stopAllParts,0,0>	TU	own/effect_cpp.cpp
 own/generated_planes/xplanes60c7d0e_calls.h	14	00AA31F0	&::x32::gui_entry<3,&gui::gui_manager_widget::destroyPage,0,0>	TU	own/gui_cpp.cpp
-own/generated_planes/xplanes60c7d0e_calls.h	33	007BB9A0	&::ultra::physport::Guest<36>	WRAP	wrap/physics_port
+own/generated_planes/xplanes60c7d0e_calls.h	33	007BB9A0	localInputEnabled	GAME_MEMBER	own/planes/plane_steps.cpp
 own/generated_planes/xplanes64a520e_calls.h	20	00AA7E00	&::x32::gui_entry<3,&gui::gui_manager_widget::findChildByName,0,0>	TU	own/gui_cpp.cpp
 own/generated_planes/xplanes666dc0f_calls.h	12	00AA6750	&::x32::gui_entry<3,&gui::gui_manager_widget::getResolvedPosition,0,0>	TU	own/gui_cpp.cpp
 own/generated_planes/xplanes666dc0f_calls.h	13	00AA7E00	&::x32::gui_entry<3,&gui::gui_manager_widget::findChildByName,0,0>	TU	own/gui_cpp.cpp

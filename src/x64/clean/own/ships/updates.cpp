@@ -1,4 +1,5 @@
 // updates.cpp - what some families do in every frame besides moving: the water on a submarine and its periscope, the ramp of a landing craft, the fires of a damaged fort.
+#include "own/ships/repair_orders.h"
 #include "../shared/owners.h"
 #include "site_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -82,7 +83,7 @@ void showPeriscopeWake(Submarine* s) {                                       // 
 enum : s32 { kPeriscopeDown = 0, kPeriscopeUp = 1 };
 void choosePeriscope(Submarine* s, float seconds) {
     if (s->periscopeState == kPeriscopeBroken) {
-        if (s->repair.first == kRepairFailures) seconds *= settings().failuresFirst;
+        if (vehicleRepair(s).first == kRepairFailures) seconds *= settings().failuresFirst;
         s->periscopeBrokenSeconds += seconds;
         s->periscopeSeconds += seconds;
         if (s->periscopeSeconds < s->periscopeMendTime) return;

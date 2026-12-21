@@ -5,6 +5,7 @@
 // Reading never needs a null check: view() and text() of an empty string are empty.
 #pragma once
 #include "memory.h"
+#include "own/shared/string_bytes.h"
 #include <cstring>
 
 namespace game {
@@ -12,6 +13,7 @@ struct String {
     s32 length;
     Ref<char> characters;                                                 // 0-terminated; null while empty
 
+    StringBytes bytes() { return {characters.get(), length}; }
     const char* text() const { return characters ? characters.get() : ""; }
     std::string_view view() const { return {text(), static_cast<size_t>(characters ? length : 0)}; }
     bool isEmpty() const { return length == 0; }

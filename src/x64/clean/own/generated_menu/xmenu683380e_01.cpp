@@ -406,16 +406,7 @@ void MainMenu_Init(MainMenu* self, s32 extra) {
     self->field_68.address = addressOf(construct5);
     callVirtual(construct5, 4);
     exe::LoadingScreen_ReportProgress(s32(floatBits(0.94f)));
-    auto* allocate7 = as<LeaderboardsScreen>(allocate(364u));
-    Object_36* construct6{};
-    if (!allocate7) {
-        construct6 = nullptr;
-    }
-    else {
-        construct6 = exe::LeaderboardsScreen_Construct(allocate7);
-    }
-    self->field_6C.address = addressOf(construct6);
-    callVirtual(construct6, 4);
+    self->field_6C.address = 0;
     exe::LoadingScreen_ReportProgress(s32(floatBits(0.96f)));
     auto* allocate8 = as<TacticalLibraryScreen>(allocate(1488u));
     Object_38* construct7{};

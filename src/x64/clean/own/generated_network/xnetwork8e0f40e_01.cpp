@@ -4,26 +4,8 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
-namespace game::xnetwork8e0f40e {
+namespace game::xlayout8e0f40e {
 namespace {
-// 8E0F40
-s32 function_8E0F40(u32 value, s32 arg1, s32 arg2, s32 arg3) {
-    exe::function_8E0CD0(arg1, arg2, arg3, value, arg3, value & 0xFFFFFF00u);
-    return arg1 + arg2 * 28;
-}
-
-// 8E0FC0
-Object_2* function_8E0FC0(Object_1* self, Object_2* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    if (arg3 != arg5) {
-        const s32 result = exe::function_8E09C0(arg5, self->field_8, arg3);
-        exe::STL_Receive28Range_Destroy(result, self->field_8, self, object);
-        self->field_8 = result;
-    }
-    object->field_0 = arg2;
-    object->field_4 = arg3;
-    return object;
-}
-
 // 8E1380
 SessionMessage55* SessionMessage55_ConstructObjCreateSnapshot(SessionMessage55* self, Object_6* object) {
     Ref<Object_6> local{};
@@ -444,9 +426,8 @@ void SessionMessage69_Write(SessionMessage69* self, BitCursor* bitCursor) {
     }
 }
 
+
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::fn_8E0F40), "auto_network", "function_8E0F40", GAME_MEMBER(function_8E0F40)},
-    {EXE_ROW(fn::network::fn_8E0FC0), "auto_network", "function_8E0FC0", GAME_MEMBER(function_8E0FC0)},
     {EXE_ROW(fn::network::SessionMessage55_ConstructObjCreateSnapshot), "auto_network", "SessionMessage55_ConstructObjCreateSnapshot", GAME_MEMBER(SessionMessage55_ConstructObjCreateSnapshot)},
     {EXE_ROW(fn::network::SessionMessage55_Destroy), "auto_network", "SessionMessage55_Destroy", enter_8E1480},
     {EXE_ROW(fn::network::SessionMessage_CreateTypes55To62), "auto_network", "SessionMessage_CreateTypes55To62", GAME_MEMBER(SessionMessage_CreateTypes55To62)},
@@ -457,8 +438,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage68_Read), "auto_network", "SessionMessage68_Read", GAME_MEMBER(SessionMessage68_Read)},
     {EXE_ROW(fn::network::SessionMessage69_Write), "auto_network", "SessionMessage69_Write", GAME_MEMBER(SessionMessage69_Write)},
 };
-extern "C" const x32::Fn k3a_008E0F40 = GAME_MEMBER(function_8E0F40); extern "C" void k3_008E0F40(x32::Cpu& c) { k3a_008E0F40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E0FC0 = GAME_MEMBER(function_8E0FC0); extern "C" void k3_008E0FC0(x32::Cpu& c) { k3a_008E0FC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

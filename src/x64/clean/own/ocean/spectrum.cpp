@@ -1,7 +1,9 @@
 // spectrum.cpp - the waves as frequencies: how strong each one is, the way back to heights, and heights and slopes at a place.
 #include "ocean_types.h"
+#include "../hot_node.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
+#include "sea_state.h"
 
 namespace game::ocean {
 namespace {
@@ -15,24 +17,33 @@ void transformLine(s32 direction, float* real, float* imaginary) {
         for (; bit <= j; bit >>= 1) j -= bit;
         j += bit;
     }
+    const float scale = 1.0f / std::sqrt(2.0f);   // CD8870 rounds the root before the reciprocal
+    const bool bits24 = (cpu().cw & 0x300) == 0;
+    const auto product = [bits24](double a, double b) {
+        const double value = a * b;
+        return bits24 ? hot::roundTo24Bits(value) : value;
+    };
     float cosine = -1, sine = 0;
     for (int half = 1; half < kGrid; half *= 2) {
         float turnReal = 1, turnImaginary = 0;
         for (int first = 0; first < half; ++first) {
             for (int a = first; a < kGrid; a += 2 * half) {
                 const int b = a + half;
-                const float r = real[b] * turnReal - imaginary[b] * turnImaginary, i = imaginary[b] * turnReal + real[b] * turnImaginary;
+                const double x = real[b], y = imaginary[b];
+                const float r = static_cast<float>(product(x, turnReal) - product(y, turnImaginary));
+                const float i = static_cast<float>(product(y, turnReal) + product(x, turnImaginary));
                 real[b] = real[a] - r;
                 imaginary[b] = imaginary[a] - i;
                 real[a] += r;
                 imaginary[a] += i;
             }
-            const float next = turnReal * cosine - turnImaginary * sine;
-            turnImaginary = turnReal * sine + turnImaginary * cosine;
+            const double x = turnReal, y = turnImaginary;
+            const float next = static_cast<float>(product(x, cosine) - product(y, sine));
+            turnImaginary = static_cast<float>(product(x, sine) + product(y, cosine));
             turnReal = next;
         }
-        sine = std::sqrt((1 - cosine) * 0.5f) * static_cast<float>(-direction);
-        cosine = std::sqrt((1 + cosine) * 0.5f);
+        sine = std::sqrt(1 - cosine) * scale * static_cast<float>(static_cast<s32>(0u - direction));
+        cosine = std::sqrt(1 + cosine) * scale;
     }
     if (direction != 1) return;
     for (int i = 0; i < kGrid; ++i) { real[i] *= 1.0f / kGrid; imaginary[i] *= 1.0f / kGrid; }
@@ -56,31 +67,46 @@ float strengthOf(Spectrum* self, float x, float z) {
     const float number = std::max(std::sqrt(x * x + z * z), kShortestWave);
     const float longEdge = number * self->longest, shortEdge = number * self->shortest;
     const float edges = std::exp(-1 / (longEdge * longEdge) - shortEdge * shortEdge);
-    const float along = (x * self->windCosine + z * self->windSine) / number;
+    // Normalize each component before projecting it onto the wind.
+    const float inverse = 1.0f / number;
+    const float nx = x * inverse, nz = z * inverse;
+    const bool bits24 = (cpu().cw & 0x300) == 0;
+    const auto rounded = [bits24](double v) { return bits24 ? hot::roundTo24Bits(v) : v; };
+    const float along = static_cast<float>(rounded(double(nx) * self->windCosine) + rounded(double(nz) * self->windSine));
     const float aligned = along == 0 ? 0 : std::pow(std::fabs(along), self->alignment);
     return self->amplitude * edges * aligned / (number * number * number * number);
+}
+
+// Round the difference and product before adding the first corner.
+float blendCorners(float first, float last, double fraction) {
+    const bool bits24 = (cpu().cw & 0x300) == 0;
+    const auto rounded = [bits24](double v) { return bits24 ? hot::roundTo24Bits(v) : v; };
+    const double difference = rounded(double(last) - first);
+    return static_cast<float>(first + rounded(difference * rounded(fraction)));
 }
 
 // ---- heights at a place, 0 ... 1 over the whole grid
 // B960C0 as the exe: corners clamped to the grid, every read through a check. Guard: a place without a height (a sea that is not made yet) counts 0, the exe ends there;
 // the corners negated (the exe: -0 - height); the blends in x87 precision, each stored as a float.
 float sampleGrid(Spectrum* self, float x, float z) {
-    const auto whole = [](float v) { return v > -2147483649.0 && v < 2147483648.0 ? static_cast<s32>(v) : static_cast<s32>(2147483648u); };   // fistp of a whole number
-    const auto inside = [](s32 i) { return i < 0 ? 0 : i > kGrid - 1 ? kGrid - 1 : i; };
-    const float atX = static_cast<float>(x * static_cast<double>(kGrid - 1)), atZ = static_cast<float>(z * static_cast<double>(kGrid - 1));
-    const float cellX = static_cast<float>(std::floor(static_cast<double>(atX))), cellZ = static_cast<float>(std::floor(static_cast<double>(atZ)));
+    // A float product by 63 fits exactly before rounding in the old double product.
+    const float atX = x * (kGrid - 1), atZ = z * (kGrid - 1);
+    const float cellX = std::floor(atX), cellZ = std::floor(atZ);
     const float restX = atX - cellX, restZ = atZ - cellZ;
-    const s32 left = inside(whole(cellX)), upper = inside(whole(cellZ));
-    const s32 right = inside((left + 1) % kGrid), lower = inside((upper + 1) % kGrid);
+    const auto inside = [](float cell) {
+        return std::clamp(_mm_cvttss_si32(_mm_set_ss(cell)), 0, kGrid - 1);
+    };
+    const s32 left = inside(cellX), upper = inside(cellZ);
+    const s32 right = (left + 1) % kGrid, lower = (upper + 1) % kGrid;
     const auto at = [&](s32 row, s32 column) {
         const u32 index = static_cast<u32>(row * kGrid + column), first = self->height.first.address;
         if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->height.last.address - first) >> 3)) return 0.0f;
         return self->height.first.get()[index].real;
     };
     const float v00 = -at(upper, left), v01 = -at(upper, right), v10 = -at(lower, left), v11 = -at(lower, right);
-    const float above = static_cast<float>(v00 + (static_cast<double>(v01) - v00) * restX);
-    const float below = static_cast<float>(v10 + (static_cast<double>(v11) - v10) * restX);
-    return static_cast<float>(above + (static_cast<double>(below) - above) * restZ);
+    const float above = blendCorners(v00, v01, restX);
+    const float below = blendCorners(v10, v11, restX);
+    return blendCorners(above, below, restZ);
 }
 // the grid repeats, so every place is inside
 // B962E0 / B96450 as the exe: every corner read through a check (guard: a place without a slope counts 0, the exe ends there),
@@ -97,15 +123,16 @@ template <float Complex::*PART> float sampleSlopePart(const Spectrum* self, floa
     };
     const float v00 = at(r0 + c0), v01 = at(r0 + c1), v10 = at(r1 + c0), v11 = at(r1 + c1);
     const double restX = static_cast<double>(atX) - static_cast<s32>(column), restZ = static_cast<double>(atZ) - static_cast<s32>(row);
-    const float upper = static_cast<float>(v00 + (static_cast<double>(v01) - v00) * restX);
-    const float lower = static_cast<float>(v10 + (static_cast<double>(v11) - v10) * restX);
-    return static_cast<float>(upper + (static_cast<double>(lower) - upper) * restZ);
+    const float upper = blendCorners(v00, v01, restX);
+    const float lower = blendCorners(v10, v11, restX);
+    return blendCorners(upper, lower, restZ);
 }
 
 // ---- settings: every change makes the first spectrum again
 void setAll(Spectrum* self, float windAngle, float windSpeed, float amplitude, float alignment, float smallHeight, float unknown) {
     self->windCosine = std::cos(windAngle);
     self->windSine = std::sin(windAngle);
+    sea_state::tellWind(self->windCosine, self->windSine);
     self->windSpeed = windSpeed;
     self->amplitude = amplitude;
     self->alignment = alignment;
@@ -119,6 +146,7 @@ void setEverything(Spectrum* self, u32, float windAngle, float windSpeed, float 
 void setWind(Spectrum* self, float angle, float speed) {
     self->windCosine = std::cos(angle);
     self->windSine = std::sin(angle);
+    sea_state::tellWind(self->windCosine, self->windSine);
     self->windSpeed = speed;
     call(::game::exe::fn::ocean::buildSpectrum, self);
 }

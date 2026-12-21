@@ -1,4 +1,5 @@
 // unit_guns.cpp - the guns of a unit as a whole: lists by category, how far and how hard it shoots, how many barrels and torpedoes it has.
+#include "own/ai/ranges.h"
 #include "guns_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -10,7 +11,8 @@ void GunList::clear() {
         game::release(node);
         node = next;
     }
-    *this = {};
+    count = 0;
+    first.address = last.address = 0;
 }
 void GunList::append(Gun* gun) {
     auto* node = static_cast<GunNode*>(game::allocate(sizeof(GunNode)));
@@ -50,7 +52,7 @@ void rebuildGunLists(Unit* unit) {
     for (s32 category = 0; category < kNoCategory; ++category) {
         float range = kLeastRange, damage = 0.0f;
         for (const GunNode* node = unit->guns[category].first.get(); node; node = node->next.get()) {
-            const GunClass* cls = node->gun->cls.get();
+            const GunClass* cls = node->item->cls.get();
             const Shot *shell = shotOf(cls, false), *shot = shotOf(cls, category == kDualPurpose);
             const float reach = shell ? shell->range : 1.0f;
             range = std::max({range, reach, shot && category == kDualPurpose ? shot->range : 0.0f});
@@ -84,7 +86,7 @@ void findAntiAirReach(Unit* unit) {
 float antiAirRange(const Unit* unit) { return std::max({unit->rangeOf[kMachineGun], unit->rangeOf[kFlak], unit->rangeOf[kDualPurpose]}); }
 const Shot* firstShotOf(const Unit* unit, s32 category) {
     const GunList& list = unit->guns[category];
-    const Gun* gun = list.count > 0 ? list.first->gun.get() : nullptr;
+    const Gun* gun = list.count > 0 ? list.first->item.get() : nullptr;
     const GunClass* cls = gun ? gun->cls354.get() : nullptr;
     return cls && cls->ammunition ? cls->ammunition->shot.get() : nullptr;
 }
@@ -145,7 +147,7 @@ s32 allTorpedoTubes(const Unit* unit) {
 s32 readyTorpedoTubes(const Unit* unit) {
     s32 ready = 0;
     for (const GunNode* node = unit->guns[kTorpedoTube].first.get(); node; node = node->next.get()) {
-        const Gun* gun = node->gun.get();
+        const Gun* gun = node->item.get();
         if (!gun || !gun->isOperational()) continue;
         for (s32 i = 0; i < gun->barrelCount; ++i) ready += gun->reloadLeft.get()[i] <= 0.0f;
     }
@@ -157,7 +159,7 @@ bool isEmpty(float reloadLeft) { return reloadLeft >= kNever; }
 void emptyOneTube(Unit* ship) {                                           // any one that is loaded or loading
     std::vector<std::pair<Gun*, s32>> loaded;
     for (const GunNode* node = ship->guns[kTorpedoTube].first.get(); node; node = node->next.get())
-        for (s32 i = 0; i < node->gun->barrelCount; ++i) if (!isEmpty(node->gun->reloadLeft.get()[i])) loaded.emplace_back(node->gun.get(), i);
+        for (s32 i = 0; i < node->item->barrelCount; ++i) if (node->item->reloadLeft.get()[i] < kNever) loaded.emplace_back(node->item.get(), i);
     if (loaded.empty()) return;
     const s32 count = static_cast<s32>(loaded.size());
     const s32 chosen = static_cast<s32>(callFloat(exe::fn::random::between, 1, {0.0f, static_cast<float>(count)}));
@@ -202,9 +204,9 @@ static_assert(sizeof(DamageQuestion) == 0x4C);
 // words under every compiler (a by-value struct of this size is a hidden pointer for MSVC x64 but a copy on the host stack for g++/SysV,
 // where the old by-value version read garbage: the harness fault of 16/12). As in the game, the place of the results and "prefers far"
 // are read once, and the distance grows by 50 m on what the question holds after each call.
-void damageByDistance(Unit* unit, DamageQuestion& question) {             // 60 steps of 50 m
-    constexpr s32 kSteps = 60;
-    constexpr float kStep = 50.0f;
+void damageByDistance(Unit* unit, DamageQuestion& question) {
+    constexpr s32 kSteps = ::game::ai::ranges::curveCells;
+    constexpr float kStep = ::game::ai::ranges::cellMetres;
     float* const results = question.results.get();
     const bool prefersFar = (question.unknown48 & 0xFF) != 0;
     question.distance = kStep;

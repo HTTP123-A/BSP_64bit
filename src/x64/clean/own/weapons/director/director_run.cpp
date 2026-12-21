@@ -1,4 +1,5 @@
 // director_run.cpp - how the orders of a unit run: the start of an order, the fixed step, and the life of a director.
+#include "own/ships/lever_rates.h"
 #include "../../shared/owners.h"
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -13,8 +14,8 @@ void report(const Director* d, const OrderTarget* target, const OrderObject* ord
     const OwnedString text(what);
     call(exe::fn::missionScript::reportOrder, events, {d->unit, target, order, &text});
 }
-void reportStart(const Director* d, const OrderSlot& slot) {
-    report(d, &slot.target, slot.order.get(), "start");
+void reportStart(const Director* d, OrderSlot& slot) {
+    report(d, LentTarget(slot.target).get(), slot.order.get(), "start");
     void* const events = owners::missionEvents<Ref<void>>().get();
     if (!events) return;
     if (Entity* const entity = slot.target.resolve()) call(exe::fn::missionScript::reportTarget, events, {d->unit, entity});
@@ -29,8 +30,8 @@ bool putOrder(Director* d, const OrderObject* order, OrderTarget* target) {
 }
 void startPath(Director* d) {
     Entity* const unit = d->unit.get();
-    UserPath* const path = d->paths[0].get();
-    const OrderTarget& target = d->slots[0].target;
+    UserPath* const path = d->orders().pathOf(0);
+    const OrderTarget& target = d->orders().slots[0].target;
     Ref<void> source{0};
     const FollowMode alongPoints{1, 5};
     const FollowMode* mode = &alongPoints;
@@ -43,8 +44,8 @@ void startPath(Director* d) {
     call(exe::fn::path::releaseSource, &source);
 }
 bool startOrderOfAny(Director* d, bool queue) {
-    u8& runs = queue ? d->queueRuns : d->overrideRuns;
-    OrderSlot& slot = queue ? d->slots[0] : d->override;
+    u8& runs = director::progressOf(d).of(queue).runs;
+    OrderSlot& slot = queue ? d->orders().slots[0] : d->orders().override;
     if (!slot.order) { runs = 0; return true; }
     if (queue) {                                                          // an attack on a base that is ours by now is a move
         const Entity* entity = slot.target.resolve();
@@ -52,19 +53,20 @@ bool startOrderOfAny(Director* d, bool queue) {
     }
     runs = acceptsTarget(slot.order.get(), &slot.target);
     if (!runs) return false;
-    if (queue && d->currentIs(Order::moveOnPath) && d->paths[0]) startPath(d);
+    if (queue && d->currentIs(Order::moveOnPath) && d->orders().paths[0]) startPath(d);
     reportStart(d, slot);
     return true;
 }
 bool startsFollowing(const Director* d, const Entity* leader) {
     const Entity* ship = d->ship.get();
-    return (leader && ship->formation && ship->formation.get() == leader->formation.get()) || isFollower(ship);
+    return (leader && formationOf(ship) && formationOf(ship) == formationOf(leader)) || isFollower(ship);
 }
 bool startOrder(Director* d, bool queue) {
-    const OrderObject* const order = queue ? d->current() : d->override.order.get();
-    const OrderTarget target = queue ? d->slots[0].target : d->override.target;
+    const auto& orders = d->orders();
+    const auto [given, target] = queue ? orders.slots[0] : orders.override;
+    const OrderObject* const order = given.get();
     for (int i : {0, 1})
-        if (d->paths[i]) d->paths[i]->restart = 1;
+        if (UserPath* path = orders.pathOf(i)) path->restart = 1;
     Entity* const ship = d->ship.get();
     const bool cruises = order == orderOf(Order::cruise), stops = order == orderOf(Order::stop);
     if (ship && ship->isSteeredByHand && (cruises || stops)) return true;
@@ -75,39 +77,38 @@ bool startOrder(Director* d, bool queue) {
         isFine = startsFollowing(d, target.resolve());
     } else if (cruises || stops) {
         finishQueued(d, kWaitsForNext);                                   // holds until the next order comes
-        if (cruises) call(exe::fn::director::latchCruise, d, {ship->cruiseSteer, speedOf(ship), ship->cruiseThrust});
+        if (cruises) latchCruise(d, ::ships::controlsOf(ship).rudder, speedOf(ship), ::ships::controlsOf(ship).throttle);
     } else if (order == orderOf(Order::attackMove)) {
         Entity* const entity = target.resolve();
         if ((call<bool>(exe::fn::entity::computerHolds, ship, {0}) || !fireTargetOf(d)) && fireTargetOf(d) != entity) setFireTarget(d, entity, queue);
     }
-    if (order) (queue ? d->queueRuns : d->overrideRuns) = isFine;
+    if (order) director::progressOf(d).of(queue).runs = isFine;
     return isFine;
 }
 void restartOfShip(Director* d, bool queue) {
-    (queue ? d->queueRuns : d->overrideRuns) = 0;
-    (queue ? d->queueStage : d->overrideStage) = kRuns;
+    director::progressOf(d).of(queue).restart();
     float& stopTime = d->ship->navigator->stopTime;
-    const bool isPast = stopTime >= 0.0f && std::trunc(global<float>(exe::var::gameTime)) - stopTime > 1.0f;
+    const bool isPast = stopTime >= 0.0f && std::trunc(gameTime()) - stopTime > 1.0f;
     if (!queue || isPast) stopTime = -1.0f;
     if (queue) call(exe::fn::ship::resetNavigator, d->ship, {0});
 }
 
 // ---- the fixed step: is the running order done?
 bool attackIsNear(const Director* d) {                                    // moving before an attack ends 2 km from its target
-    const int n = d->filled();
-    if (n < 2 || d->queueStage >= kWaitsForNext || isAttack(d->current())) return false;
-    const OrderSlot& last = d->slots[n - 1];
+    const int n = d->orders().filled();
+    if (n < 2 || director::progressOf(d).queue.stage >= kWaitsForNext || isAttack(d->orders().current())) return false;
+    const OrderSlot& last = d->orders().slots[n - 1];
     if (!isAttack(last.order.get())) return false;
     Entity* const target = last.target.resolve();
-    return target && flatDistance2(positionOf(d->ship.get()), positionOf(target)) < 2000.0f * 2000.0f;
+    return target && flatDistance2(positionOf(d->ship.get()), positionOf(target)) < weapon_ranges::attackApproach * weapon_ranges::attackApproach;
 }
-bool holdsStop(const Director* d) { return d->filled() <= 1 && !d->ship->isSteeredByHand && d->ship->navigator->stopTime < 0.0f; }
+bool holdsStop(const Director* d) { return d->orders().filled() <= 1 && !d->ship->isSteeredByHand && d->ship->navigator->stopTime < 0.0f; }
 bool holdsFollow(const Director* d) {
     const Entity* leader = leaderOf(d->ship.get());
-    return leader && leader != d->ship.get() && leader == d->slots[0].target.resolve() && d->filled() <= 1;
+    return leader && leader != d->ship.get() && leader == d->orders().slots[0].target.resolve() && d->orders().filled() <= 1;
 }
 bool holdsAttackMove(Director* d) {
-    Entity* const target = d->slots[0].target.resolve();
+    Entity* const target = d->orders().slots[0].target.resolve();
     if (!target) return false;
     if (isKind(target, kAlwaysATarget)) return true;
     if (!isKind(target, kBase)) return call<bool>(exe::fn::entity::isAliveAndVisible, target) && call<bool>(exe::fn::entity::isHostileTo, d->ship, {target->side});
@@ -119,7 +120,7 @@ bool holdsAttackMove(Director* d) {
 struct MapPoint { float x, z; };
 bool walksPath(Director* d) {
     Entity* const ship = d->ship.get();
-    UserPath* const path = d->paths[0].get();
+    UserPath* const path = d->orders().paths[0].get();
     if (!path) return false;
     const float reach = std::min(ship->length * 2.5f, callFloat(exe::fn::ship::turnRadius, ship->unitClass) * 1.2f);                // this near counts as reached
     const Vec3& here = positionOf(ship);
@@ -143,7 +144,7 @@ bool queueGoesOn(Director* d) {
 }
 bool overrideGoesOn(const Director* d, const OrderObject* order) {
     if (order != orderOf(Order::attackMove)) return true;
-    const Entity* target = d->override.target.resolve();
+    const Entity* target = d->orders().override.target.resolve();
     if (!target || !isPresent(target)) return false;
     return (target->side != d->ship->side && target->side != 2) || (isKind(target, kBase) && target->side >= 2);
 }
@@ -156,62 +157,65 @@ void orderByHabit(Director* d) {                                          // not
 }
 void step(Director* d) {
     dropInvalidFireTarget(d);
-    const bool wasEmpty = !d->current();
-    if (d->queueStage == kWaitsForNext && (d->filled() > 1 || d->ship->isSteeredByHand)) finishQueued(d, kDone);
-    if (d->overrideStage == kWaitsForNext) finishOverride(d, kDone);
+    const bool wasEmpty = !d->orders().current();
+    auto& progress = director::progressOf(d);
+    if (progress.queue.stage == kWaitsForNext && (d->orders().filled() > 1 || d->ship->isSteeredByHand)) finishQueued(d, kDone);
+    if (progress.direct.stage == kWaitsForNext) finishOverride(d, kDone);
     if (attackIsNear(d)) finishQueued(d, kDone);
-    if (d->queueStage != kDone) {
-        const OrderObject* const override = d->override.order.get();
+    if (progress.queue.stage != kDone) {
+        const OrderObject* const override = d->orders().override.order.get();
         if (!queueGoesOn(d)) finishQueued(d, kDone);
         if (!overrideGoesOn(d, override)) finishOverride(d, kDone);
     }
-    const int left = d->filled(), done = d->queueStage == kDone ? 1 : 0;
+    const int left = d->orders().filled(), done = progress.queue.stage == kDone ? 1 : 0;
     if ((wasEmpty || done) && left <= done) orderByHabit(d);
 }
 
 // ---- life of a director
-Director* constructBase(Director* d, Entity* unit, u8 flag) {
-    call(exe::fn::director::constructBase, d, {unit});
+Director* constructWithGuns(Director* d, Entity* unit, u8 flag) {
+    constructBase(d, reinterpret_cast<StepOwner*>(unit));
     d->table = exe::vtable::DirectorBase;
     d->watcher.table = exe::vtable::DirectorBaseWatcher;
     d->fireTarget.table = exe::vtable::TargetWatcher;
     for (u32& word : d->fireTarget.unknown04) word = 0;
     d->fireTarget.unknown10 = 1;
     d->fireTarget.entity.address = 0;
-    d->fireTargetIsPrimary = 0;
-    d->unknown23D = flag;
-    if (!isKind(d->unit.get(), kMayNotFire) && !isKind(d->unit.get(), kMayNotMove)) d->mayFire = d->mayMove = 1;
+    director::beginTargetRule(d);
+    director::targetRuleOf(d).showsTarget = flag;
+    if (!isKind(d->unit.get(), kMayNotFire) && !isKind(d->unit.get(), kMayNotMove)) {
+        auto& may = director::settingsOf(d);
+        may.mayFire = may.mayMove = 1;
+    }
     return d;
 }
 Director* construct(Director* d, Entity* ship) {
-    constructBase(d, callVirtual<Entity*>(ship, 24, {1}), true);         // 8366F9: the exe asks with 1
+    constructWithGuns(d, callVirtual<Entity*>(ship, 24), true);
     d->table = exe::vtable::Director;
     d->watcher.table = exe::vtable::DirectorWatcher;
-    d->torpedoAvoidance = d->shipAvoidance = d->landAvoidance = 1;
-    d->cruiseIsHeading = 0;
-    d->cruiseSteerOrHeading = d->cruiseThrust = 0.0f;
+    director::beginShipSettings(d);
     setRef(d->ship, ship);
     d->autoTarget.address = call(exe::fn::director::constructAutoTarget, allocate(64), {d});
     return d;
 }
 void destruct(Director* d) {
     call(exe::fn::director::destructTargetWatcher, &d->fireTarget);
-    call(exe::fn::director::destructBase, d);
+    destructBase(d);
 }
 
+extern "C" const x32::Fn k3a_0071F600 = GAME_MEMBER(startOrderOfAny); extern "C" void k3_0071F600(x32::Cpu& c) { k3a_0071F600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00835F10 = GAME_MEMBER(destruct); extern "C" void k3_00835F10(x32::Cpu& c) { k3a_00835F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008363E0 = GAME_MEMBER(constructWithGuns); extern "C" void k3_008363E0(x32::Cpu& c) { k3a_008363E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008366D0 = GAME_MEMBER(construct); extern "C" void k3_008366D0(x32::Cpu& c) { k3a_008366D0(c); }   // K3 direct target
 x32::Rep rows[] = {
-    {0x71F600, "weapon_director", "startOrderOfAny", GAME_MEMBER(startOrderOfAny)},
+    {0x71F600, "weapon_director", "startOrderOfAny", k3a_0071F600},
     {0x8358D0, "weapon_director", "putOrder", GAME_MEMBER(putOrder)},
     {0x835BF0, "weapon_director", "restartOfShip", GAME_MEMBER(restartOfShip)},
     {0x835C70, "weapon_director", "startOrder", GAME_MEMBER(startOrder)},
-    {0x835F10, "weapon_director", "destruct", GAME_MEMBER(destruct)},
-    {0x8363E0, "weapon_director", "constructBase", GAME_MEMBER(constructBase)},
-    {0x8366D0, "weapon_director", "construct", GAME_MEMBER(construct)},
+    {0x835F10, "weapon_director", "destruct", k3a_00835F10},
+    {0x8363E0, "weapon_director", "constructWithGuns", k3a_008363E0},
+    {0x8366D0, "weapon_director", "construct", k3a_008366D0},
     {0x836920, "weapon_director", "step", GAME_MEMBER(step)},
 };
-extern "C" const x32::Fn k3a_00835F10 = GAME_MEMBER(destruct); extern "C" void k3_00835F10(x32::Cpu& c) { k3a_00835F10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008363E0 = GAME_MEMBER(constructBase); extern "C" void k3_008363E0(x32::Cpu& c) { k3a_008363E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008366D0 = GAME_MEMBER(construct); extern "C" void k3_008366D0(x32::Cpu& c) { k3a_008366D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons

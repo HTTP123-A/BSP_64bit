@@ -5,7 +5,6 @@
 
 namespace game::xai902920y {
 #pragma pack(push, 1)
-struct CommandTarget;
 struct Math;
 struct GunBot;
 struct Object_4;
@@ -27,10 +26,6 @@ struct Object_19;
 struct Object_20;
 struct Party;
 
-struct CommandTarget {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(CommandTarget) == 0x4);
 struct Math {
     s32 field_0;
     float field_4;
@@ -49,8 +44,7 @@ struct GunBot {
     u32 field_24;
     u8 unknown_28[0xC];
     s32 field_34;
-    CommandTarget field_38;
-    u8 unknown_3C[0x14];
+    u8 unknown_38[0x18];
     Ref<Object_7> field_50;
     u8 unknown_54[0x4];
     float field_58;

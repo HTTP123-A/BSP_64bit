@@ -1,21 +1,140 @@
 // plane_control.cpp - stick and throttle of a plane, what damage leaves of them, planes flown by another machine, and the angles other code reads.
 #include "../shared/owners.h"
+#include "own/shared/attack_trace.h"
 #include "planes_types.h"
+#include "history.h"
+#include "airframe.h"
+#include "plane_storage.h"
+#include "own/native64/marshal_history.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
-void Follower::step(float wanted, float seconds) {
+template<class Real>
+void follow(Follower& f, float wanted, float seconds) {
     if (seconds <= 0.0f) return;
-    const float wantedRate = (wanted - value) / std::max(seconds, 0.2f);
-    const float step = acceleration * seconds;
-    if (wantedRate >= rate) rate = std::min(wantedRate, rate + step);
-    else rate = std::max(wantedRate, rate - step);
-    if (rate < -mostRate) rate = -mostRate;
-    else if (rate > mostRate) rate = mostRate;
-    value += rate * seconds;
-    if (value < low) value = low;
-    else if (value > high) value = high;
+    const float target = float((Real(wanted) - f.value) / std::max(seconds, 0.2f));
+    const Real step = Real(f.acceleration) * seconds;
+    f.rate = target >= f.rate ? std::min(target, float(f.rate + step)) : std::max(target, float(f.rate - step));
+    // The lower bound wins when the limits overlap.
+    if (f.rate < -f.mostRate) f.rate = -f.mostRate;
+    else if (f.rate > f.mostRate) f.rate = f.mostRate;
+    f.value = float(f.value + Real(f.rate) * seconds);
+    if (f.value < f.low) f.value = f.low;
+    else if (f.value > f.high) f.value = f.high;
 }
+void Follower::step(float wanted, float seconds) {
+    if ((cpu().cw & 0x300) == 0) follow<float>(*this, wanted, seconds);
+    else follow<double>(*this, wanted, seconds);
+}
+namespace {
+using namespace native64;
+using Address = std::uint32_t;
+constexpr Address historyOffset = offsetof(Plane, history);
+
+Owners<History>& histories() {
+    static Owners<History> all;
+    return all;
+}
+
+struct Marshal : HistoryMarshal {
+    static constexpr auto kRows = [] {
+        auto rows = std::to_array(HistoryMarshal::kRows);
+        for (auto& row : rows)
+            if (row.va == ::game::exe::fn::plane::construct || row.va == ::game::exe::fn::planes::BSP_PlaneUnitInstance_Destruct)
+                row.via = "projectile";
+        return rows;
+    }();
+    static bool live(Address self, Check& check) {
+        if (self <= historyOffset || (self & 3) || self > UINT32_MAX - (sizeof(PoseHistory) - 1))
+            return check.fail("History", self, "invalid embedded address");
+        const Address body = self - historyOffset;
+        if (!check.pointer(body, historyOffset + sizeof(PoseHistory), "Plane")) return false;
+        const auto* plane = reinterpret_cast<const Plane*>(static_cast<std::uintptr_t>(body));
+        if (plane->history.plane.address != body)
+            return check.fail("History", self, "wrong plane link");
+        namespace vt = ::game::exe::vtable;
+        namespace data = ::game::exe::var::rdata;
+        struct Pair { Address body, tick; };
+        static constexpr Pair types[] = {
+            {data::rdata_D05F20, data::rdata_D05EDC},
+            {data::rdata_D00070, data::rdata_D0002C},
+            {data::rdata_D00308, data::rdata_D002C4},
+            {data::rdata_D0BA80, data::rdata_D0BA3C},
+            {data::rdata_D06920, data::rdata_D068DC},
+            {vt::LevelBomber, vt::LevelBomber_at310},
+            {vt::DiveBomber, vt::DiveBomber_at310},
+            {vt::TorpedoBomber, vt::TorpedoBomber_at310},
+            {vt::Kamikaze, vt::Kamikaze_at310},
+        };
+        Address tick;
+        std::memcpy(&tick, reinterpret_cast<const u8*>(plane) + 0x310, sizeof tick);
+        for (const auto& type : types)
+            if (plane->table == type.body && tick == type.tick) return true;
+        return check.fail("History", self, "wrong plane tables");
+    }
+};
+
+bool fromPlane(Address body, Check& check, std::vector<Address>& found) {
+    if (body > UINT32_MAX - historyOffset || !Marshal::live(body + historyOffset, check)) return false;
+    found.push_back(body + historyOffset);
+    return true;
+}
+// Projectile already registers the plane constructor and destructor.
+// Its constructor exports every owner. Its destructor needs both imports.
+using PlaneTwin = ThroughTwin<PoseHistory, History, Marshal, histories, fromPlane>;
+FsTwinRow projectileTwin{};
+using Known = int (*)(Address, Address);
+int checkPlane(Address self, Known known, char* why, Address size) {
+    const int first = projectileTwin.check_shell(self, known, why, size);
+    return first == 1 ? PlaneTwin::checkShell(self, known, why, size) : first;
+}
+int importPlane(Address self, Known known, char* why, Address size) {
+    const int first = projectileTwin.import_shell(self, known, why, size);
+    return first == 1 ? PlaneTwin::importShell(self, known, why, size) : first;
+}
+bool registerHistory() {
+    static TwinExtension extra{::game::exe::fn::planes::BSP_PlaneUnitInstance_Destruct, [](FsTwinRow& row) {
+        projectileTwin = row;
+        row.check_shell = &checkPlane;
+        row.import_shell = &importPlane;
+    }};
+    extendTwinRow(&extra);
+    return registerTwin<PoseHistory, History, Marshal, histories>()
+        && PlaneTwin::add("plane");
+}
+const bool historyTwins = registerHistory();
+
+History& historyOf(PoseHistory* shell) {
+    const Address address = shellAddress(shell);
+    return *histories().adopt(address, [=](History& history) {
+        Check check;
+        if (!Marshal::live(address, check) || !Marshal::importFrom(*shell, history, check))
+            ownerStop(check.why, shell);
+    });
+}
+}
+
+const History& samplesOf(void* plane) {
+    return historyOf(&static_cast<Plane*>(plane)->history);
+}
+
+PoseHistory* beginHistory(PoseHistory* h, u32 plane) {
+    History& history = *histories().make(native64::shellAddress(h));
+    std::memcpy(&history.speed, &h->speed, sizeof history.speed);
+    history.time = -1.0f;
+    history.isNew = 1;
+    h->plane.address = plane;
+    history.plane = h->plane.get();
+    std::memcpy(&history.pose, &h->pose, sizeof history.pose);
+    history.yaw = history.pitch = history.roll = {0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+    history.power = {0.0f, 0.1f, 1.0f, 0.0f, 1.0f, 1.0f};
+    return h;
+}
+
+void endHistory(void* plane) {
+    histories().drop(native64::shellAddress(plane) + historyOffset);
+}
+
 namespace {
 // ---- the stick
 void keepInput(Plane* p) {                                                   // what holds for the whole step
@@ -29,7 +148,7 @@ void setCommand(Plane* p, const PilotCommand* command) {
 }
 void useCommand(Plane* p) {
     if (isSteeredFromElsewhere(p) || !p->commandIsNew) return;
-    if (!isOutside(p->state)) p->command.unknown10 = 1.0f;
+    if (!isOutside(statusOf(p).state)) p->command.unknown10 = 1.0f;
     if (isKind(p, kKamikaze) && !p->isCommitted) p->command.power = 1.0f;
     call(::game::exe::fn::planes::roundControls, p, {&p->command});
     p->commandIsNew = 0;
@@ -43,12 +162,12 @@ void setCommandTime(Plane* p, u32 kind, float time) {                        // 
         call(::game::exe::fn::planes::sendBySecondWay, &at<u8>(game, calls::kPeersOfGame), {&m});
         return;
     }
-    if (!p->squadron || p->commandTime == time) return;
-    p->commandTime = time;
-    p->commandKind = kind;
+    if (!p->squadron || statusOf(p).commandTime == time) return;
+    p->commandTime = statusOf(p).commandTime = time;
+    p->commandKind = statusOf(p).commandKind = kind;
     if (p->index != 0) return;
-    const PlaneList& planes = p->squadron->planes;
-    for (s32 i = 1; i < planes.count; ++i) call(::game::exe::fn::planes::setCommandTime, planes.items[i].get(), {kind, time});
+    const auto& planes = rosterOf(p->squadron.get());
+    for (s32 i = 1; i < planes.count; ++i) call(::game::exe::fn::planes::setCommandTime, planes.items[i], {kind, time});
 }
 void setEngine(Plane* p, u32 on) {
     const bool starts = (on & 0xFF) != 0 && !p->engineIsOn;
@@ -56,6 +175,7 @@ void setEngine(Plane* p, u32 on) {
     p->engineIsOn = static_cast<u8>(on);
 }
 void setSkill(Plane* p, u32 level) {
+    if (attack_trace::listener) attack_trace::listener->event(reinterpret_cast<uintptr_t>(p), "event=skill level=%u", level);
     if (p->skill) callVirtual(p->skill.get(), 6, {level});
     call(::game::exe::fn::planes::setSkill, p, {level});
 }
@@ -78,7 +198,7 @@ bool setShare(Plane* p, const String* name, s32 engine, float share) {
     Message m(0xC9, ::game::exe::var::planes::sharesMessage);
     static_assert(sizeof m.words == sizeof p->shares);
     std::memcpy(m.words, &p->shares, sizeof m.words);
-    call(::game::exe::fn::unit::sendToOthers, p, {&m, 0});
+    notifyOthers(p, &m);
     return true;
 }
 bool getShare(const Plane* p, const String* name, s32 engine, float* out) {
@@ -91,42 +211,95 @@ bool getShare(const Plane* p, const String* name, s32 engine, float* out) {
 
 // ---- a plane that another machine flies
 struct Sample { Vec3 place, front, up; float time; };
-void startHistory(PoseHistory* h) {
-    h->speed = 0.0f;
-    h->isNew = 1;
-    const PlaneClass* cls = h->plane ? h->plane->cls.get() : nullptr;
+void startHistory(History& history) {
+    history.speed = 0.0f;
+    history.isNew = 1;
+    const PlaneClass* cls = history.plane ? history.plane->cls.get() : nullptr;
     if (!cls) return;
     const auto limit = [](Follower& f, float rate, float acceleration) { f.mostRate = rate; f.acceleration = acceleration; };
-    limit(h->power, 1.5f, 3.0f);
-    limit(h->yaw, cls->yawGain, cls->yawGain * 3.0f);
-    limit(h->pitch, cls->pitchGain, cls->pitchGain * 3.0f);
-    limit(h->roll, cls->rollGain, cls->rollGain * 3.0f);
+    limit(history.power, 1.5f, 3.0f);
+    limit(history.yaw, cls->yawGain, cls->yawGain * 3.0f);
+    limit(history.pitch, cls->pitchGain, cls->pitchGain * 3.0f);
+    limit(history.roll, cls->rollGain, cls->rollGain * 3.0f);
 }
-void guessStick(PoseHistory* h, const Sample& now, float seconds) {          // from what the plane has turned since the last sample
-    const Turn before = h->pose.turn();
-    const Angles turned = anglesOf(squareToFront({{1.0f, 0.0f, 0.0f}, before.applyInverse(now.up), before.applyInverse(now.front)}));
-    const PlaneClass* cls = h->plane->cls.get();
+// The length routine stores each square. Projection stores only the sum.
+template<class Real>
+struct SampleFrame {
+    static float squares(Vec3 v) {
+        return float(Real(v.x * v.x) + v.y * v.y + v.z * v.z);
+    }
+    static float project(Vec3 a, Vec3 b) {
+        return float(Real(a.y) * b.y + Real(a.x) * b.x + Real(a.z) * b.z);
+    }
+    static Vec3 normal(Vec3 v) {
+        const float length = std::sqrt(squares(v));
+        return v * (length > 0 ? 1.0f / length : 0.0f);
+    }
+    static Vec3 perpendicular(Vec3 a, Vec3 b) {
+        return {float(Real(a.y)*b.z - Real(a.z)*b.y), float(Real(a.z)*b.x - Real(a.x)*b.z),
+                float(Real(a.x)*b.y - Real(a.y)*b.x)};
+    }
+    static Turn frame(Turn t) {
+        const Vec3 front = normal(t.front);
+        const float along = project(t.up, front);
+        if (std::fabs(along) > 0.999f) {
+            const Vec3 right = normal(t.right - front * project(t.right, front));
+            return {right, normal(Vec3{-0.0f,-0.0f,-0.0f} - perpendicular(right, front)), front};
+        }
+        const Vec3 up = normal(t.up - front * along);
+        return {normal(perpendicular(up, front)), up, front};
+    }
+    static Vec3 divide(Vec3 v, float d) {
+        return {v.x/d, v.y/d, v.z/d};
+    }
+    static Vec3 axis(Vec3 v) {
+        const float sum = project(v, v);
+        return divide(v, sum > 1e-10 ? std::sqrt(sum) : 1e-5f);
+    }
+    static Angles change(Turn before, const Sample& now) {
+        const auto local = [&](Vec3 v) {
+            const auto component = [&](Vec3 a) { return project(v, divide(a, squares(a))); };
+            return Vec3{component(before.right), component(before.up), component(before.front)};
+        };
+        const Turn t = frame({{1,0,0}, local(now.up), local(now.front)});
+        const Vec3 right = axis(t.right), up = axis(t.up), front = axis(t.front);
+        const float y = std::clamp(front.y, -1.0f, 1.0f);
+        const float half = float(y / (Real(1) + std::sqrt(1.0f - y*y)));
+        const float pitch = -2.0f * float(std::atan(double(half)));
+        const float c = float(std::cos(double(pitch)));
+        if (std::fabs(c) <= 1e-4f) return {pitch, float(std::atan2(double(up.x), double(right.x))), 0};
+        return {pitch, float(std::atan2(double(front.x/c), double(front.z/c))),
+                       float(std::atan2(double(right.y/c), double(up.y/c)))};
+    }
+};
+void guessStick(History& history, const Sample& now, float seconds) {
+    const Turn before = history.pose.turn();
+    const Angles turned = (cpu().cw & 0x300) == 0 ? SampleFrame<float>::change(before, now)
+                                                  : SampleFrame<double>::change(before, now);
+    const PlaneClass* cls = history.plane->cls.get();
     const auto share = [seconds](float angle, float most) { return std::clamp(angle / seconds / most, -1.0f, 1.0f); };
-    h->speed = length(h->pose.place.v - now.place) / seconds;
-    const std::pair<Follower*, float> wanted[] = {{&h->yaw, share(turned.heading, cls->yawRate)}, {&h->pitch, share(turned.pitch, cls->pitchRate)},
-                                                  {&h->roll, share(turned.roll, cls->rollRate)}, {&h->power, std::clamp(h->speed / cls->topSpeed, 0.1f, 1.0f)}};
+    const Vec3 delta = history.pose.place.v - now.place;
+    if ((cpu().cw & 0x300) == 0) history.measureSpeed<float>(delta.x, delta.y, delta.z, seconds);
+    else history.measureSpeed<double>(delta.x, delta.y, delta.z, seconds);
+    const std::pair<Follower*, float> wanted[] = {{&history.yaw, share(turned.heading, cls->yawRate)}, {&history.pitch, share(turned.pitch, cls->pitchRate)},
+                                                  {&history.roll, share(turned.roll, cls->rollRate)}, {&history.power, std::clamp(history.speed / cls->topSpeed, 0.1f, 1.0f)}};
     for (const auto& [follower, value] : wanted) {
-        if (h->isNew) follower->value = value;
+        if (history.isNew) follower->value = value;
         else follower->step(value, seconds);
     }
-    h->isNew = 0;
+    history.isNew = 0;
 }
 void addSample(PoseHistory* h, const Sample& now) {
-    if (h->time > 0.0f && now.time < h->time) { h->time = -1.0f; h->isNew = 1; }                     // the clock was set back
-    const float before = h->time;
-    h->time = now.time;
-    if (before < 0.0f) startHistory(h);
-    else if (now.time > before) guessStick(h, now, now.time - before);
-    const Turn turn = squareToFront({h->pose.right.v, now.up, now.front});
-    h->pose.right.v = turn.right;
-    h->pose.up.v = turn.up;
-    h->pose.front.v = turn.front;
-    h->pose.place.v = now.place;
+    History& history = historyOf(h);
+    const float before = history.advanceTime(now.time);
+    if (before < 0.0f) startHistory(history);
+    else if (now.time > before) guessStick(history, now, now.time - before);
+    const Turn input{history.pose.right.v, now.up, now.front};
+    const Turn turn = (cpu().cw & 0x300) == 0 ? SampleFrame<float>::frame(input) : SampleFrame<double>::frame(input);
+    history.pose.right.v = turn.right;
+    history.pose.up.v = turn.up;
+    history.pose.front.v = turn.front;
+    history.pose.place.v = now.place;
 }
 void addSampleEntry(PoseHistory* h, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float time) { addSample(h, {{x, y, z}, {fx, fy, fz}, {ux, uy, uz}, time}); }
 void placeFromElsewhere(Plane* p, float x, float y, float z, float fx, float fy, float fz, float ux, float uy, float uz, float time) {
@@ -135,12 +308,13 @@ void placeFromElsewhere(Plane* p, float x, float y, float z, float fx, float fy,
 }
 void stepFollower(Follower* f, float wanted, float seconds) { f->step(wanted, seconds); }
 
+
 // ---- after a push from outside the plane keeps a direction; the more it has to turn, the shorter
 void holdDirection(Plane* p, const Vec3* direction, float seconds) {
     const float size = lengthAsExe(*direction);
     Vec3 way = *direction * (size > 0.0f ? 1.0f / size : 0.0f);
     if (std::fabs(way.x) + std::fabs(way.z) > 0.1f) {
-        const float gap = std::fabs(wrapAngle(std::atan2(way.x, way.z) - callVirtualFloat(p, 20)));
+        const float gap = std::fabs(turnBetween(float(std::atan2(double(way.x), double(way.z))), callVirtualFloat(p, 20)));
         seconds *= interpolateClamped(0.2617994f, 1.0f, 1.0471976f, 0.4f, gap);
     }
     call(::game::exe::fn::planes::holdDirection, &p->flight, {&way, seconds});
@@ -151,13 +325,13 @@ float headingRaw(const Plane* p) { const Vec3 nose = worldPose(p).front.v; retur
 // as 7C18B0. Lengths as the exe takes them: a square sum of 1e-10 or less counts as length 0 (no root taken)
 float lengthFromSquares(float squares) { return squares > 1e-10 ? std::sqrt(squares) : 0.0f; }
 float climbOf(Vec3 way) { return std::atan2(way.y, lengthFromSquares(way.x * way.x + way.z * way.z)); }
-float turnBetween(float to, float from) { return callFloat(::game::exe::fn::math::turnBetween, 0, {to, from}); }   // to - from, -pi .. pi (438B10)
 void updateAngles(Plane* p, float seconds) {
+    auto& angles = airframeOf(p).attitude;
     constexpr float kQuarterTurn = 1.57079637f, kLevelEnough = 0.001f, kWasPutElsewhere = 0.5f;
-    const float heading = p->heading, pitch = p->pitch, roll = p->roll;
+    const float heading = angles.heading, pitch = angles.pitch, roll = angles.roll;
     const Matrix& world = worldPose(p);
     const Vec3 front = world.front.v;
-    p->pitch = climbOf(front);
+    angles.pitch = climbOf(front);
     // heading and roll: the pose turned about the side axis until the nose is level, then turned back about up by the heading;
     // nose straight up or down (no side axis): the last heading and roll stay
     const Vec3 side = cross(front, global<Vec3>(::game::exe::var::data::data_F8758C));   // the world's up, (0, 1, 0) from start-up
@@ -166,39 +340,50 @@ void updateAngles(Plane* p, float seconds) {
         const float sideLength = std::sqrt(squares);
         if (sideLength > kLevelEnough) {
             Matrix level;
-            callRegisters(::game::exe::fn::other::BSP_Matrix_RotateByAngularVelocity, &level, &world, {side.x / sideLength, side.y / sideLength, side.z / sideLength, p->pitch});
+            callRegisters(::game::exe::fn::other::BSP_Matrix_RotateByAngularVelocity, &level, &world, {side.x / sideLength, side.y / sideLength, side.z / sideLength, angles.pitch});
             float compass = std::atan2(level.front.v.z, level.front.v.x);
             Matrix backAboutUp;
             callRegisters(::game::exe::fn::matrix::buildRotationY, &backAboutUp, &compass);
             const Matrix unturned = level.times(backAboutUp);
-            p->roll = std::atan2(unturned.up.v.z, unturned.up.v.y);
-            p->heading = turnBetween(kQuarterTurn, compass);
+            angles.roll = std::atan2(unturned.up.v.z, unturned.up.v.y);
+            angles.heading = turnBetween(kQuarterTurn, compass);
             if (seconds > 0.0f) {
-                const float turned = turnBetween(p->heading, heading);
-                if (kWasPutElsewhere > std::fabs(turned)) p->headingRate = turned / seconds;   // more: it was put somewhere else
+                const float turned = turnBetween(angles.heading, heading);
+                if (kWasPutElsewhere > std::fabs(turned)) angles.headingRate = turned / seconds;   // more: it was put somewhere else
             }
         }
     }
     if (seconds > 0.0f) {
-        p->pitchRate = turnBetween(p->pitch, pitch) / seconds;
-        p->rollRate = turnBetween(p->roll, roll) / seconds;
+        angles.pitchRate = turnBetween(angles.pitch, pitch) / seconds;
+        angles.rollRate = turnBetween(angles.roll, roll) / seconds;
     }
-    const float climb = p->climb, climbBefore = p->climbBefore;
+    const float climb = angles.climb, climbBefore = angles.climbBefore;
     const Vec3 way = p->flight.velocity, wayBefore = p->flight.velocityBefore;
     if (lengthFromSquares(way.y * way.y + way.x * way.x + way.z * way.z) > 0.1) {   // 7C1C0B: (y*y + x*x) + z*z in this order   // the exe compares with the double 0.1
-        p->climb = climbOf(way);
-        p->climbBefore = climbOf(wayBefore);
+        angles.climb = climbOf(way);
+        angles.climbBefore = climbOf(wayBefore);
     }
     if (seconds > 0.0f) {
-        p->climbRate = turnBetween(p->climb, climb) / seconds;
-        p->climbBeforeRate = turnBetween(p->climbBefore, climbBefore) / seconds;
+        angles.climbRate = turnBetween(angles.climb, climb) / seconds;
+        angles.climbBeforeRate = turnBetween(angles.climbBefore, climbBefore) / seconds;
     }
+    // Other units read the published angles.
+    p->pitch = angles.pitch;
+    p->roll = angles.roll;
+    p->heading = angles.heading;
+    p->headingRate = angles.headingRate;
+    p->pitchRate = angles.pitchRate;
+    p->rollRate = angles.rollRate;
+    p->climb = angles.climb;
+    p->climbRate = angles.climbRate;
+    p->climbBefore = angles.climbBefore;
+    p->climbBeforeRate = angles.climbBeforeRate;
 }
 float speedOf(const Plane* p) { return p->flight.speed; }
 float forwardSpeedOf(const Plane* p) { return p->flight.forwardBefore; }
 bool isFasterThanLevelFlight(const u32* mode) {                              // asked through the second base of the plane
     const auto* p = reinterpret_cast<const Plane*>(reinterpret_cast<uintptr_t>(mode) - offsetof(Plane, controlMode));
-    return callVirtualFloat(p, 14) > p->cls->speedInLevelFlight;
+    return unitSpeed(p) > p->cls->speedInLevelFlight;
 }
 
 // ---- heights below
@@ -256,7 +441,8 @@ struct Peer { u32 unknown00[3]; Ref<SentState> sent; };
 SentState* sentTo(Peer* peer) {
     if (!peer) return nullptr;
     if (!peer->sent) {
-        auto* state = static_cast<SentState*>(std::memset(allocate(sizeof(SentState)), 0, sizeof(SentState)));
+        auto* state = planeStorage<SentState>();
+        std::memset(state, 0, sizeof *state);
         state->unknown0C = 1.0f;
         resetSent(state);
         setRef(peer->sent, state);
@@ -266,7 +452,10 @@ SentState* sentTo(Peer* peer) {
 struct Record64 { u8 bytes[64]; };
 void reserveRecords(Array<Record64>* records, s32 count) { records->reserve(count); }
 
+extern "C" const x32::Fn k3a_007BAF90 = GAME_MEMBER(beginHistory);
+extern "C" void k3_007BAF90(x32::Cpu& c) { k3a_007BAF90(c); }
 x32::Rep rows[] = {
+    {EXE_ROW(fn::planes::BSP_PlaneUnitInstance_InitControlBlock), "planes_control", "beginHistory", k3a_007BAF90},
     {0x7B8140, "planes_control", "setEngineShare", GAME_MEMBER(setEngineShare)},
     {0x7B8A90, "planes_control", "endTurbo", GAME_MEMBER(endTurbo)},
     {0x7B8AE0, "planes_control", "setSkill", GAME_MEMBER(setSkill)},

@@ -311,12 +311,11 @@ at5CBAE8:
     c.esp = entry + 8; return;
 }
 
-// 5CC700
-VehicleCameraArray* VehicleCameraArray_Construct(VehicleCameraArray* self) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    exe::VehicleCameraLimits_Initialize(&self->field_48);
-    return self;
+VehicleCameraArray* VehicleCameraArray_Construct(VehicleCameraArray* row) {
+    row->field_0 = 0;
+    row->field_4 = 0;
+    exe::VehicleCameraLimits_Initialize(&row->field_48);
+    return row;
 }
 
 // 5CDF30

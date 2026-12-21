@@ -11,7 +11,6 @@ inline Ref<Object_15>& g_1090AB0 = global<Ref<Object_15>>(game::exe::var::timer)
 namespace exe {
 inline s32 NetworkConsoleChannel_RequestDisconnect(Word self, Word a1) { return callVia<s32>(k3_00A3ADF0, game::exe::fn::network::BSP_NetworkConsoleChannel_RequestDisconnect, self, {a1}); }
 inline float NetworkConsoleChannel_EstimateLatency(Word self, Word a1) { return callFloatVia(k3_00A3AEF0, game::exe::fn::network::BSP_NetworkConsoleChannel_EstimateLatency, self, {a1}); }
-inline float NetworkConsoleChannel_GetAverageLatency(Word self, Word a1) { return callFloatVia(k3_00A3B0F0, game::exe::fn::network::BSP_NetworkConsoleChannel_GetAverageLatency, self, {a1}); }
 inline s32 NetworkConsoleChannel_ReturnQueuesAndReset(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A3B150, game::exe::fn::network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset, self, {a1, a2}); }
 inline bool NetworkConsoleChannel_QueuePacket(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_00A3B210, game::exe::fn::network::BSP_NetworkConsoleChannel_QueuePacket, self, {a1, a2, a3}); }
 inline s32 NetworkConsoleSend_FindChannelByIpv4(Word self, Word a1) { return callVia<s32>(k3_00A3BB30, game::exe::fn::network::BSP_NetworkConsoleSend_FindChannelByIpv4, self, {a1}); }

@@ -462,19 +462,6 @@ ShipAiSubAttack* ShipAiSubAttack_Construct(ShipAiSubAttack* self, s32 arg1) {
     return self;
 }
 
-// 9F6A20
-WeaponDirector* WeaponDirector_AutoTargetConstruct(WeaponDirector* self, Object_30* object) {
-    self->subKind2Value.address = addressOf(object);
-    self->table = kTable_WeaponDirectorAutoTarget;
-    self->field_8 = object->field_24C;
-    exe::AutoTarget_SearchStateInit(&self->targetChangeGate, object->field_24C);
-    self->field_34 = 1.0f;
-    self->field_38 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
-    self->fireTarget.address = addressOf(object);
-    self->firesFreely = 3.4028235e+38f;
-    return self;
-}
-
 // A32930
 void function_A32930(Object_23* self, s32 i, Object_24* object, u32, u32, u32) {
     for (; i != 0; --i) {
@@ -509,7 +496,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::physics::fn_931610), "lanec_shared", "function_931610", GAME_MEMBER(function_931610)},
     {EXE_ROW(fn::other::BSP_DynShapeDescVector_ResizeWithDefault), "lanec_shared", "DynShapeDescVector_ResizeWithDefault", GAME_MEMBER(DynShapeDescVector_ResizeWithDefault)},
     {EXE_ROW(fn::ships::BSP_ShipAiSubAttack_Construct), "lanec_shared", "ShipAiSubAttack_Construct", GAME_MEMBER(ShipAiSubAttack_Construct)},
-    {EXE_ROW(fn::director::constructAutoTarget), "lanec_shared", "WeaponDirector_AutoTargetConstruct", GAME_MEMBER(WeaponDirector_AutoTargetConstruct)},
     {EXE_ROW(fn::AI::fn_A32930), "lanec_shared", "function_A32930", GAME_REGISTERS(function_A32930)},
 };
 extern "C" const x32::Fn k3a_00502170 = GAME_MEMBER(STL_NativeStringIntNode1c_Construct); extern "C" void k3_00502170(x32::Cpu& c) { k3a_00502170(c); }   // K3 direct target

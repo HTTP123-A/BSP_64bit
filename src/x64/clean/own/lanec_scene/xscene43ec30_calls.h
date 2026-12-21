@@ -12,9 +12,6 @@ constexpr u32 kFunction_luaB_ipairs = game::exe::fn::script::luaB_ipairs;
 constexpr u32 kFunction_luaB_newproxy = game::exe::fn::script::luaB_newproxy;
 constexpr u32 kFunction_luaB_pairs = game::exe::fn::script::luaB_pairs;
 constexpr u32 kFunction_panic = game::exe::fn::other::panic;
-constexpr u32 kTable_EntityWarning = game::exe::vtable::Observer;   // table of functions
-constexpr u32 kTable_GunBot = game::exe::var::rdata::rdata_CFDFA0;   // table of functions
-constexpr u32 kTable_GunBot_ = game::exe::var::rdata::rdata_CFDF88;   // table of functions
 constexpr u32 kText_G = game::exe::var::rdata::rdata_CF82F4;   // "_G"
 constexpr u32 kText_Lua_5_1 = game::exe::var::text::Lua_5_1;   // "Lua 5.1"
 constexpr u32 kText_VERSION = game::exe::var::text::VERSION;   // "_VERSION"
@@ -23,9 +20,6 @@ constexpr u32 kText_kv = game::exe::var::text::kv;   // "kv"
 constexpr u32 kText_mode = game::exe::var::text::mode_D57FA8;   // "__mode"
 constexpr u32 kText_newproxy = game::exe::var::text::newproxy;   // "newproxy"
 constexpr u32 kText_pairs = game::exe::var::text::pairs;   // "pairs"
-inline float& g_F87574 = global<float>(game::exe::var::nowhere);
-inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
-inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 function_A67390(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67390, game::exe::fn::other::fn_A67390, self, edx_); }
 inline s32 function_A67570(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67570, game::exe::fn::other::fn_A67570, self, edx_); }

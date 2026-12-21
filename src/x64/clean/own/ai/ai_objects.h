@@ -41,9 +41,7 @@ using Members = List<Ref<Unit>>;
 using Groups = List<Ref<Group>>;
 struct Group {
     u32 table;
-    u32 unknown0004;
-    s32 observers;                                                           // ? how many watch it
-    u32 unknown000C;
+    u32 unknown0004[3];                                                      // the links array of the watched end: dead, the links are host objects (observers.h)
     Observer observer;                                                       // this part watches the members
     ScoreList scores;
     u32 unknown5628[3];

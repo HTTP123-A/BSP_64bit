@@ -54,7 +54,7 @@ s32* function_77C6B0(Object_4* self, s32 arg1) {
 
 // 798C30
 bool function_798C30(s32 value, s32 arg1) {
-    return exe::MovieCameraTrack_HasActiveKeyForEntity(value + 1044, arg1);
+    return exe::MovieCameraTrack_HasActiveKeyForEntity(u32(value) + 1044u, arg1);
 }
 
 // 7B58D0
@@ -103,186 +103,6 @@ void PlaneClass_ActivateResources(PlaneClassBase* self, s32 arg1) {
     const s32 value_21C = self->field_21C;
     if (value_21C != 0) exe::WreckClass_GetOrCreateActivated(value_21C + 4);
     exe::ScopedByteOverride_F8D394_Destruct(&scopedByteOverride);
-}
-
-// 7C2880
-// to polish: block left with break
-s32 Plane_SendControlStateMessage(Plane* self, Ref<Object_16>* to, s32 arg2) {
-    s32 value{};
-    do {
-        const u32 value_900 = self->field_900;
-        if (value_900 == 7u || value_900 == 6u || value_900 == 4u || value_900 == 5u) {
-            auto* to2 = (*to).get();
-            const s32 leadingParty = self->leadingParty;
-            const s32 value2 = to2 ? to2->field_20 : 8;
-            if (leadingParty == value2) {
-                value = 1;
-                break;
-            }
-        }
-        value = 0;
-    } while (false);
-    auto* planeFlightController = &self->field_AB0;
-    const s32 value3 = exe::function_7D7A80(planeFlightController);
-    const u32 value_9002 = self->field_900;
-    auto* orCreate = exe::PlaneStateRecord_GetOrCreate(to);
-    if (arg2 == 0 && u8(value) != u8(arg2) && orCreate->field_30 == arg2 && orCreate->field_2C == arg2 && value_9002 == 7u && u8(value3) == u8(arg2)) {
-        return exe::NetEntityHolder_StampSyncTick(to);
-    }
-    const s32 value4 = (value_9002 & 0xFFFFFF00u) | self->field_904;
-    const s32 value_C8 = (*to)->field_C8;
-    const s32 result = exe::function_7D7A80(planeFlightController);
-    const u32 value_9003 = self->field_900;
-    Object_17 local{};
-    exe::PlaneFlightController_WriteStateRecord(planeFlightController, &local);
-    void* p = &self->field_9E4;
-    void* p2 = &self->field_674;
-    auto* orCreate2 = exe::PlaneStateRecord_GetOrCreate(to);
-    const s32 value_0 = local.field_0;
-    const s32 value_4 = local.field_4;
-    const s32 value_8 = local.field_8;
-    const s32 value_C = local.field_C;
-    const s32 value_10 = local.field_10;
-    const s32 value_14 = local.field_14;
-    const s32 value_18 = local.field_18;
-    const s32 value_1C = local.field_1C;
-    const s32 value_20 = local.field_20;
-    const s32 value_24 = local.field_24;
-    const s32 value_28 = local.field_28;
-    const s32 value_2C = local.field_2C;
-    const s32 value_30 = local.field_30;
-    const s32 value_34 = local.field_34;
-    const s32 value_38 = local.field_38;
-    SessionMessage sessionMessage{};
-    const s32 construct = exe::SessionMessage_PLANE_SYNC_Construct(&sessionMessage, self, orCreate2, arg2, value_C8, p2, p, value_0, value_4, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_9003, value, value4, result);
-    exe::Entity_SendMessageToPeer(self, *to, construct);
-    sessionMessage.vtable = kTable_SessionMessageRoot;
-    return exe::NetEntityHolder_StampSyncTick(to);
-}
-
-// 7C3CB0
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
-void enter_7C3CB0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
-    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
-    const Fpu fpu{c};
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
-    u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
-    u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
-    u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
-    word5C = esi;
-    esi = ecx;
-    fpu.push(memory<float>(esi + 0x964));
-    word60 = edi;
-    ecx = esi + 0xAB0;
-    memory<double>(entry - 0x58) = fpu.pop();
-    enter(c, entry - 0x60, game::exe::fn::planes::forwardSpeed, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1C);  // PlaneFlight_ForwardSpeed
-    part<float>(word64, 0) = float(fpu.pop());
-    fpu.push(1.0);
-    part<float>(word68, 0) = float(fpu.pop());
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE89CC));
-    part<float>(word6C, 0) = float(fpu.pop());
-    fpu.push(0.0);
-    part<float>(word70, 0) = float(fpu.pop());
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
-    part<float>(word74, 0) = float(fpu.pop());
-    enter(c, entry - 0x74, game::exe::fn::math::rampThroughTwo, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x47);  // Math_InterpolateClamped
-    fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
-    fpu[0] = fpu.sub(memory<double>(entry - 0x58), fpu[0]);
-    part<float>(arg1, 0) = float(fpu.pop());
-    fpu.push(part<float>(arg1, 0));
-    memory<float>(esi + 0x964) = float(fpu.pop());
-    eax = memory<u32>(game::exe::var::theGame);
-    eax = memory<u32>(eax + 0x1ED4);
-    if (eax == 0) goto at7C3E96;
-    x0 = {};
-    if (!(x0.f[0] > part<float>(arg1, 0))) goto at7C3E96;
-    edi = 6;
-    if (memory<u32>(esi + 0x900) == edi) goto at7C3D83;
-    edx = memory<u32>(esi + 0x72C);
-    eax = memory<u32>(edx + 0x38);
-    ecx = esi + 0x72C;
-    enter(c, entry - 0x60, eax, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x9C);
-    if (u8(eax) == 0) goto at7C3E96;
-    if (memory<u8>(esi + 0xBF8) == 0) goto at7C3D6A;
-    if (memory<u32>(esi + 0xBF4) != 0) goto at7C3E96;
-at7C3D6A:
-    ecx = esi;
-    enter(c, entry - 0x60, game::exe::fn::entity::worldPosition, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0xC1);  // EntityPose_GetWorldPositionRefreshed
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3918); x0 = {}; x0.u[0] = bits; }
-    if (!(x0.f[0] > memory<float>(eax + 4))) goto at7C3E96;
-at7C3D83:
-    ecx = memory<u32>(game::exe::var::theGame);
-    ecx = memory<u32>(ecx + 0x1ED4);
-    edx = memory<u32>(ecx);
-    edx = memory<u32>(edx + 0x114);
-    eax = entry - 0x40;
-    word64 = eax;
-    enter(c, entry - 0x64, edx, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0xEE);
-    { const u32 left = memory<u32>(esi + 0x900), right = edi, result = u32(left - right); zero = result == 0; }
-    { const u32 bits = memory<u32>(eax + 0x30); x0 = {}; x0.u[0] = bits; }
-    word58 = x0.u[0];
-    { const u32 bits = memory<u32>(eax + 0x34); x1 = {}; x1.u[0] = bits; }
-    word54 = x1.u[0];
-    { const u32 bits = memory<u32>(eax + 0x38); x1 = {}; x1.u[0] = bits; }
-    word4C = x0.u[0];
-    x0 = {};
-    word54 = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3930); x0 = {}; x0.u[0] = bits; }
-    word50 = x1.u[0];
-    word44 = x1.u[0];
-    word48 = x0.u[0];
-    if (zero) goto at7C3E0D;
-    edx = memory<u32>(game::exe::var::theGame);
-    eax = entry - 0x58;
-    word64 = eax;
-    ecx = entry - 0x4C;
-    word68 = ecx;
-    ecx = memory<u32>(edx + 0x19CC);
-    enter(c, entry - 0x68, game::exe::fn::planes::groundBetween, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x155);  // World_SegmentBlockedByGround
-    if (u8(eax) != 0) goto at7C3E96;
-at7C3E0D:
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE8198));
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
-    part<float>(word64, 0) = float(fpu.pop());
-    ecx = 0;
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CED070));
-    word54 = x0.u[0];
-    part<float>(word68, 0) = float(fpu.pop());
-    enter(c, entry - 0x68, game::exe::fn::random::between, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x188);  // Random_UniformFloatRange
-    word64 = 0;
-    memory<float>(esi + 0x964) = float(fpu.pop());
-    ecx = memory<u32>(game::exe::var::theGame);
-    edi = memory<u32>(ecx + 0x19EC);
-    esi = memory<u32>(esi + 0x538);
-    word68 = 0;
-    eax = entry - 0x58;
-    word6C = eax;
-    word70 = ecx;
-    arg1 = (entry - 0x70);
-    ecx = (entry - 0x70);
-    memory<u32>(ecx) = 0;
-    eax = memory<u32>(esi + 0x218);
-    if (eax == 0) goto at7C3E7C;
-    memory<u32>(ecx) = eax;
-    eax += 4;
-    word74 = eax;
-    enter(c, entry - 0x74, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1CC);
-at7C3E7C:
-    edx = edi;
-    ecx = entry + 4;
-    enter(c, entry - 0x70, game::exe::fn::effect::startAtPlace, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1D7);  // PointEffect_CreateFromPosition
-    esi = memory<u32>(eax);
-    ecx = entry + 4;
-    enter(c, entry - 0x60, game::exe::fn::planes::releaseEffect, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1E2);  // RefPtrSlot_Release
-    memory<u8>(esi + 9) = u8(1);
-at7C3E96:
-    edi = word60;
-    esi = word5C;
-    c.esp = entry + 8; return;
 }
 
 // 7C93B0
@@ -353,8 +173,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::pilotControl::altLoadoutActive), "auto_planes", "PilotControl_AltLoadoutActive", GAME_MEMBER(PilotControl_AltLoadoutActive)},
     {EXE_ROW(fn::planes::BSP_PlaneStateRecord_Copy), "auto_planes", "PlaneStateRecord_Copy", GAME_MEMBER(PlaneStateRecord_Copy)},
     {EXE_ROW(fn::planes::PlaneClass_ActivateResources), "auto_planes", "PlaneClass_ActivateResources", GAME_MEMBER(PlaneClass_ActivateResources)},
-    {EXE_ROW(fn::planes::Plane_SendControlStateMessage), "auto_planes", "Plane_SendControlStateMessage", GAME_MEMBER(Plane_SendControlStateMessage)},
-    {EXE_ROW(fn::planes::BSP_Plane_StepCountdown964), "auto_planes", "Plane_StepCountdown964", enter_7C3CB0},
     {EXE_ROW(fn::planes::fn_7C93B0), "auto_planes", "function_7C93B0", GAME_CDECL(function_7C93B0)},
     {EXE_ROW(fn::planes::paintNoseArt), "auto_planes", "Plane_SEntityInitPassCHelper", GAME_MEMBER(Plane_SEntityInitPassCHelper)},
     {EXE_ROW(fn::planes::BSP_Plane_SendSyncAckBatch), "auto_planes", "Plane_SendSyncAckBatch", GAME_STDCALL(Plane_SendSyncAckBatch)},

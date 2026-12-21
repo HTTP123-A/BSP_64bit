@@ -1,5 +1,8 @@
 // group.cpp - members of a group: the strongest one leads; groups of the same kind join, mixed ones split.
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
 #include "../shared/owners.h"
+#include "../shared/observers.h"
+#include "../guest_field.h"
 #include "commands.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
@@ -12,7 +15,11 @@ const Vec3& leaderPoint(const Group* group) {
     return leader ? positionOf(leader) : nowhere();
 }
 static const Vec3* leaderPointOf(const Group* group) { return &leaderPoint(group); }
-static Unit* leaderOf(const Group* group) { return group->leader(); }
+static Unit* leaderOf(const Group* group) {
+    // This lookup follows the first link even when the cached count is zero.
+    for (Ref<Unit> unit : group->members) return unit.get();
+    return nullptr;
+}
 
 // ---- coming and going
 void addMember(Group* group, Unit* unit) {
@@ -70,7 +77,7 @@ float totalWeight(const Group* group) {
 }
 float totalCost(const Group* group) {
     float sum = 0.0f;
-    for (Ref<Unit> unit : group->members) sum += unit->cost;
+    for (Ref<Unit> unit : group->members) sum += ::units::roleOf(unit.get()).cost;
     return sum;
 }
 static float knownShare(const Group* group) {                                // how much of it the enemy knows
@@ -80,7 +87,11 @@ static float knownShare(const Group* group) {                                // 
     return static_cast<float>(known) / static_cast<float>(group->members.count);
 }
 static void countClasses(const Group* group, void* countOfClass) {
-    for (Ref<Unit> unit : group->members) *counterOf(countOfClass, callVirtual<s32>(&unit->typeTable, 0)) += unitCount(unit.get());
+    for (const Ref<Unit>& unit : group->members) {
+        const Ref<u32> type{hot::guestField(unit, offsetof(Unit, typeTable))};
+        auto* counter = counterOf(countOfClass, callVirtual<s32>(type.get(), 0));
+        *counter += unitCount(unit.get());
+    }
 }
 
 // ---- joining and splitting
@@ -131,7 +142,7 @@ Group* splitOffAircraft(Group* group) { return splitOff(group, isAircraft); }
 static void destroyGroup(Group* group) {
     group->table = ::game::exe::vtable::AiGroup;
     group->observer.table = ::game::exe::vtable::GroupObserver;
-    if (group->observers > 0) tellObservers(group);
+    if (::game::observers::count(group) > 0) tellObservers(group);
     if (group->party >= 0) removeFrom(groupsOfParty(group->party), group);
     removeFrom(groupsOfSide(group->side), group);
     removeFrom(allGroups(), group);

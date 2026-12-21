@@ -352,85 +352,6 @@ AirFieldLockSingleton* AirFieldLockSingleton_Construct(AirFieldLockSingleton* se
     return self;
 }
 
-// 7BCFA0
-// to polish: 7 places without a name, block left with break
-float WeaponController_TorpedoRunValue(WeaponController* self) {
-    const s32 value_994 = self->field_994;
-    s32 value{};
-    float x_E4{};
-    if (value_994 < 4) {
-        value = 0;
-        x_E4 = 3.4028235e+38f;
-    }
-    else {
-        s32 value2 = (u32(value_994 - 4) >> 2) + 1;
-        auto* object = &self->field_978;
-        value = value2 * 4;
-        x_E4 = 3.4028235e+38f;
-        Object_38* object2{};
-        float x_E42{};
-        Object_41* child_342{};
-        float x_E43{};
-        Object_37* child_34{};
-        float x_E44{};
-        Object_44* child_343{};
-        for (;;) {
-            do {
-                object2 = pointer<Object_38>(at<s32>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(object, -4)), 1016)), 52));
-                if (object2->field_8 == 10) {
-                    x_E43 = object2->field_E4;
-                    if (!(x_E43 > x_E4)) break;
-                }
-                x_E43 = x_E4;
-            } while (false);
-            do {
-                child_342 = object->field_0->field_3F8->field_34.get();
-                if (child_342->field_8 == 10) {
-                    x_E42 = child_342->field_E4;
-                    if (!(x_E42 > x_E43)) break;
-                }
-                x_E42 = x_E43;
-            } while (false);
-            do {
-                child_343 = object->field_4->field_3F8->field_34.get();
-                if (child_343->field_8 == 10) {
-                    x_E44 = child_343->field_E4;
-                    if (!(x_E44 > x_E42)) break;
-                }
-                x_E44 = x_E42;
-            } while (false);
-            do {
-                child_34 = object->field_8->field_3F8->field_34.get();
-                if (child_34->field_8 == 10) {
-                    x_E4 = child_34->field_E4;
-                    if (!(x_E4 > x_E44)) break;
-                }
-                x_E4 = x_E44;
-            } while (false);
-            object = advance(object, 16);
-            const s32 value3 = value2 - 1;
-            if (value2 == 1) break;
-            value2 = value3;
-        }
-    }
-    if (value < value_994) {
-        auto* object3 = as<Object_34>(advance(self, value * 4 + 2420));
-        s32 value4 = value_994 - value;
-        for (;;) {
-            auto* child_344 = object3->field_0->field_3F8->field_34.get();
-            if (child_344->field_8 == 10) {
-                const float x_E45 = child_344->field_E4;
-                if (!(x_E45 > x_E4)) x_E4 = x_E45;
-            }
-            object3 = advance(object3, 4);
-            const s32 value5 = value4 - 1;
-            if (value4 == 1) break;
-            value4 = value5;
-        }
-    }
-    return x_E4;
-}
-
 // 7CD370
 // to polish: 3 places without a name
 void STL_UninitFillN(Object_18* self, s32 extra, Object_19* object, u32, u32, u32) {
@@ -647,7 +568,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::function_6377B0), "lanec_script", "function_6377B0", GAME_MEMBER(function_6377B0)},
     {EXE_ROW(fn::script::STL_StringVectorGroupRange_TransferToEmpty), "lanec_script", "STL_StringVectorGroupRange_TransferToEmpty", GAME_REGISTERS(STL_StringVectorGroupRange_TransferToEmpty)},
     {EXE_ROW(fn::script::AirFieldLockSingleton_Construct), "lanec_script", "AirFieldLockSingleton_Construct", GAME_MEMBER(AirFieldLockSingleton_Construct)},
-    {EXE_ROW(fn::weapons::BSP_WeaponController_TorpedoRunValue), "lanec_script", "WeaponController_TorpedoRunValue", GAME_MEMBER(WeaponController_TorpedoRunValue)},
     {EXE_ROW(fn::app::STL_UninitFillN_007cd370), "lanec_script", "STL_UninitFillN", GAME_REGISTERS(STL_UninitFillN)},
     {EXE_ROW(fn::other::STL_CopyBackwardRefPtr_00829BC0), "lanec_script", "STL_CopyBackwardRefPtr", GAME_CDECL(STL_CopyBackwardRefPtr)},
     {EXE_ROW(fn::other::STL_FillRefPtr_0082A3F0), "lanec_script", "STL_FillRefPtr", GAME_CDECL(STL_FillRefPtr)},

@@ -1,0 +1,14 @@
+type	BotStates
+shell	BotStatesShell	14
+native	BotStates
+field	0	4	-	-	ignore(virtual table)
+field	4	10	entries	entries	Vector->list
+row	411170	BotStateRegistry_ReadCurrent	use
+row	411350	BotStateRegistry_IndexOf	use
+row	4113C0	BotStateRegistry_FindName	use
+row	411430	BotStateRegistry_NameOrUndefined	use
+row	411450	BotStateRegistry_WriteCurrent	use
+row	4116D0	BotStateRegistry_Destroy	end
+row	411810	BotStateRegistry_ScalarDelete	end
+row	411E20	BotStateRegistry_Construct	make
+row	411E70	BotStateRegistry_Add	use

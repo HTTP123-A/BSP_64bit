@@ -1,5 +1,6 @@
 // xscript6b8040e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/script/lua_handles.h"
 #include "xscript6b8040e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -16,8 +17,8 @@ s32 LuaStack_ToString(LuaStack* self, s32 arg1) {
 }
 
 // 6B80A0
-s32 LuaStack_ToUserdata(LuaStack* self, s32 arg1) {
-    return exe::function_A67910(self->field_4, arg1);
+void* LuaStack_ToUserdata(LuaStack* self, s32 arg1) {
+    return script::objectAt(pointer<lua_cpp::LuaState>(self->field_4), arg1);      // scripts hold handles
 }
 
 x32::Rep rows[] = {

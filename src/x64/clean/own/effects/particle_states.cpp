@@ -102,8 +102,7 @@ namespace {
 u32 moveObject(ObjectKind* kind, Particle* p, float share, u32, const Matrix* space, float) {                                   // answers 0: no corners in a buffer
     constexpr int kSetPlace = 11, kSetLocal = 14;
     if (!p->object) return 0;
-    // AF85B0, in its order: the area times pi/180 (a double constant), times the turn share, times the life in percent, plus the start angle
-    const float perDegree = static_cast<float>(static_cast<double>(kind->turning->areaTo(share)) * 0.017453292519943295);
+    const float perDegree = kind->turning->areaTo(share) * kDegree;
     const float angle = perDegree * p->turnShare * (p->life / 100.0f) + p->angle;
     fly(*kind, *p, share, space->up.v);
     Matrix turned;

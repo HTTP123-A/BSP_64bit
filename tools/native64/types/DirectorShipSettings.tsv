@@ -1,0 +1,32 @@
+type	DirectorShipSettings
+shell	Director	0x250
+native	ShipSettings
+field	0x0	240	-	-	ignore(the base director, the watched target and the ship stay in the shell)
+field	0x240	1	oldAvoidsTorpedoes	avoidsTorpedoes	copy
+field	0x241	1	oldAvoidsShips	avoidsShips	copy
+field	0x242	1	oldAvoidsLand	avoidsLand	copy
+field	0x243	1	oldCruiseIsHeading	cruiseIsHeading	copy
+field	0x244	4	oldCruiseSteerOrHeading	cruiseSteerOrHeading	copy
+field	0x248	4	oldCruiseThrust	cruiseThrust	copy
+field	0x24C	4	-	-	ignore(the base director, the watched target and the ship stay in the shell)
+row	8366D0	constructOfShip	make
+row	835F10	destruct	end
+row	720E40	avoidsLand	use
+row	720E50	setAvoidance	use
+row	7214C0	tell	use	arg(1)
+row	7219C0	hearOfShip	use	arg(1)
+row	835640	applySettingOfShip	use
+row	835AC0	latchCruise	use
+row	8356B0	cruiseSteerOrHeading	use
+row	8356C0	cruiseIsHeading	use
+row	8356D0	cruiseSteerOrHeading2	use
+row	8356E0	cruiseSteerOrHeading3	use
+row	8356F0	cruiseThrust	use
+row	8362A0	showSettingsOfShip	use
+row	8367F0	visitSettingsOfShip	use
+row	9DA1D0	mayAvoidTorpedoes	use	through(shipAi)
+row	9DA6E0	refreshAvoidZoneSearchers	use	through(shipAi)
+row	9EC770	obstacleSideAccepted	use	through(shipAi)
+row	9EF350	neighbourPassSideWindow	use	through(shipAi)
+row	9EF910	refreshTurnClearance	use	through(shipAi)
+row	9F0EA0	ageObstacles	use	through(shipAi)

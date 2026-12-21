@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // steering.h - damage direction, steering from the HUD
 #pragma once
 #include "../gui_common.h"
@@ -42,7 +45,11 @@ inline void __fastcall registerDamageDirection(QuadFade* self, int /*edx*/, cons
 
     const auto absolute = [](float v) { return v < 0.0f ? -v : v; };
     const float lit = 1.5f;
+#ifdef X64_PORT
+    const float halfView = optics::camera(theGame()->cameraNode.operator->()).angle * 0.5f;
+#else
     const float halfView = theGame()->cameraNode->fieldOfView * 0.5f;
+#endif
     if (absolute(pitch) > absolute(yaw)) {
         if (pitch > halfView) self->level[0] = lit;
         else if (-halfView > pitch) self->level[1] = lit;

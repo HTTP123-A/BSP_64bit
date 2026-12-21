@@ -4,6 +4,7 @@
 #include <cmath>
 #include <utility>
 #include <vector>
+#include "../world_list.h"
 #include "guns_calls.h"
 #include "../object_kinds.h"
 
@@ -142,6 +143,7 @@ struct Entity {
     u8 inverseIsFresh, unknown10D[3];
     Matrix inverse;
     bool isKindOf(s32 kind) const { return callVirtual<bool>(this, 23, {kind}); }
+    u32 collisionNode() const { return callVirtual(this, 44); }          // its node in the hit tests, or 0
 };
 FIELD_AT(Entity, firstChild, 0x48); FIELD_AT(Entity, isActive, 0x5C); FIELD_AT(Entity, world, 0xCC); FIELD_AT(Entity, inverse, 0x110);
 constexpr s32 kGunKind = kinds::kGun, kTurretKind = kinds::kTurningGun;
@@ -212,12 +214,13 @@ struct UnitClass {
     float armour;
     u8 unknown50[0x94 - 0x50];
     Array<Counted<Mount>> mounts;
-    u8 unknownA0[0xD8 - 0xA0];
+    float length;
+    u8 unknownA4[0xD8 - 0xA4];
     Vector<Vector<s32>> fireGroups;                                       // each = numbers of mounts
 };
-FIELD_AT(UnitClass, mounts, 0x94); FIELD_AT(UnitClass, fireGroups, 0xD8);
-struct GunNode { Ref<GunNode> previous, next; Ref<Gun> gun; };
-struct GunList { s32 count; Ref<GunNode> first, last; void clear(); void append(Gun* gun); };
+FIELD_AT(UnitClass, mounts, 0x94); FIELD_AT(UnitClass, length, 0xA0); FIELD_AT(UnitClass, fireGroups, 0xD8);
+using GunNode = ListNode<Gun>;
+struct GunList : ItemList<Gun> { void clear(); void append(Gun* gun); };
 struct Unit : Entity {
     u8 unknown150[0x370 - 0x150];
     float health;
@@ -252,8 +255,13 @@ template <class F> void forParts(const Entity* whole, s32 kind, F f) {    // the
     }
 }
 template <class F> void forGuns(const Unit* unit, u32 categories, F f) {  // the working guns of a list of categories
-    for (const s32* category = &global<s32>(categories); *category < kNoCategory; ++category)
-        for (const GunNode* node = unit->guns[*category].first.get(); node; node = node->next.get()) f(*node->gun.get());
+    for (const s32* category = &global<s32>(categories); *category < kNoCategory; ++category) {
+        const GunList& list = unit->guns[*category];
+        if (list.count == 0) continue;                                    // 952080, 9520E0: the count says whether a list is walked ...
+        const GunNode* node = list.first.get();
+        if (!node) return;                                                // ... and a walk without a node is over
+        for (; node; node = node->next.get()) f(*node->item.get());
+    }
 }
 void rebuildGunLists(Unit* unit);
 }  // namespace weapons::guns

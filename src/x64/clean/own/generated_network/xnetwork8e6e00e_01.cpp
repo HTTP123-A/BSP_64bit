@@ -4,7 +4,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork8e6e00e {
+namespace game::xlayout8e6e00e {
 namespace {
 // 8E6E00
 SessionMessage67* SessionMessage67_ConstructFromClass(SessionMessage67* self, s32 playerSlot, Object_3* item, s32 op, Object_4* unit1, Object_5* unit2) {
@@ -348,50 +348,6 @@ at906D2F:
 }
 
 
-// 90BF50
-s32 MissionProgress_SumMultiScores(MissionProgress* self) {
-    auto* child_0 = self->sumOnline.field_4->field_0.get();
-    auto* object = &self->sumOnline;
-    Object_21 local{};
-    local.field_4.address = addressOf(child_0);
-    local.field_0.address = addressOf(object);
-    s32 value = 0;
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        if (child_0 == child_4) return value;
-        value += child_0->field_14;
-        exe::STL_NativeStringIntTree_IncrementIterator(&local);
-        child_0 = local.field_4.get();
-    }
-}
-
-// 927850
-bool UnitHasRoleSlotValue(BSP* self, s32 value) {
-    auto* object = &self->field_1AC;
-    s32 value2 = 0;
-    for (;;) {
-        if (object->field_0 == value) return true;
-        ++value2;
-        object = advance(object, 4);
-        if (value2 >= 9) return false;
-    }
-}
-
-// 9278A0
-void UnitSetRole(Landscape* self, s32 arg1) {
-    self->field_180 = arg1;
-    callVirtual(self, 82 /* SetRoleAvailability */, {511, arg1});
-}
-
-// 92D700
-Vec3* MotionProxyAngularVelocity(BSP* self, Vec3* to) {
-    u32 local[3]{};
-    auto* result = exe::function_C31F20(self->field_2C, local);
-    to->x = result->x;
-    to->y = result->y;
-    to->z = result->z;
-    return to;
-}
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::mission::messagePowerup), "auto_network", "SessionMessage67_ConstructFromClass", GAME_MEMBER(SessionMessage67_ConstructFromClass)},
@@ -401,16 +357,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage21_Write), "auto_network", "SessionMessage21_Write", GAME_MEMBER(SessionMessage21_Write)},
     {EXE_ROW(fn::network::SessionMessage22_Write), "auto_network", "SessionMessage22_Write", GAME_MEMBER(SessionMessage22_Write)},
     {EXE_ROW(fn::network::SessionMessage22_Read), "auto_network", "SessionMessage22_Read", enter_906C20},
-    {EXE_ROW(fn::script::BSP_MissionProgress_SumMultiScores), "auto_network", "MissionProgress_SumMultiScores", GAME_MEMBER(MissionProgress_SumMultiScores)},
-    {EXE_ROW(fn::other::BSP_UnitHasRoleSlotValue), "auto_network", "UnitHasRoleSlotValue", GAME_MEMBER(UnitHasRoleSlotValue)},
-    {EXE_ROW(fn::other::BSP_UnitSetRole), "auto_network", "UnitSetRole", GAME_MEMBER(UnitSetRole)},
-    {EXE_ROW(fn::other::BSP_MotionProxyAngularVelocity), "auto_network", "MotionProxyAngularVelocity", GAME_MEMBER(MotionProxyAngularVelocity)},
 };
 extern "C" const x32::Fn k3a_008E6E00 = GAME_MEMBER(SessionMessage67_ConstructFromClass); extern "C" void k3_008E6E00(x32::Cpu& c) { k3a_008E6E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E6ED0 = GAME_MEMBER(SessionMessage67_ConstructFromName); extern "C" void k3_008E6ED0(x32::Cpu& c) { k3a_008E6ED0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0090BF50 = GAME_MEMBER(MissionProgress_SumMultiScores); extern "C" void k3_0090BF50(x32::Cpu& c) { k3a_0090BF50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009278A0 = GAME_MEMBER(UnitSetRole); extern "C" void k3_009278A0(x32::Cpu& c) { k3a_009278A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0092D700 = GAME_MEMBER(MotionProxyAngularVelocity); extern "C" void k3_0092D700(x32::Cpu& c) { k3a_0092D700(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

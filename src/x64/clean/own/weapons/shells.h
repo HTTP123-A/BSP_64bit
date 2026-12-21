@@ -12,7 +12,6 @@ inline void testStep(bool decides, bool shows, Shot* shot, Entity* at) {
 // ---- shells
 inline Shell* shellOf(uint32_t* tickPart) { return reinterpret_cast<Shell*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Shell, tickPart)); }
 inline void __fastcall fall(Shell* shell, Edx, float dt) { if (shell->shot.cls->weightless == 0) shell->shot.velocity.y -= kGravity * dt; }
-inline void __fastcall slowDown(Shell* shell, Edx, float dt) { shell->shot.velocity = shell->shot.velocity - shell->shot.velocity * dt; }
 inline void __fastcall shellStep(uint32_t* tickPart, Edx, float seconds) {
     Shell* const shell = shellOf(tickPart);
     Shot& shot = shell->shot;

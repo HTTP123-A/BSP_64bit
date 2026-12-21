@@ -1,5 +1,7 @@
 // racks.cpp - what hangs below a plane or lies on the rails of a ship: how many rounds, when the next one comes, who lets it fall.
 // A rack for several rounds holds up to 40 as objects; the rest of its ammunition is only a number.
+#include "own/shared/attack_trace.h"
+#include "../own_functions.h"
 #include "racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../missiles/missile_flight.h"
@@ -34,6 +36,7 @@ void setReloadTime(Gun* rack, float seconds) { stateOf(rack).reloadTime = stateO
 float reloadLeft(Gun* rack) { return stateOf(rack).reloadLeft; }
 bool dropsNow(Gun* rack) { return stateOf(rack).drops; }
 void drop(Gun* rack, float delay) { stateOf(rack).drops = 1; stateOf(rack).untilNextDrop += delay; }
+}  // namespace
 const Vec3* aimAt(Gun* rack, const Vec3* target, const Vec3* target2) {
     RackState& s = stateOf(rack);
     s.hasTarget = 1;
@@ -41,7 +44,13 @@ const Vec3* aimAt(Gun* rack, const Vec3* target, const Vec3* target2) {
     s.target2 = *target2;
     return target2;
 }
-bool canFire(Gun* rack, u32 barrel) { return call<bool>(exe::fn::gun::baseCanFire, rack, {barrel}) && hasOrdnance(rack); }
+namespace {
+bool canFire(Gun* rack, u32 barrel) {
+    if (!call<bool>(exe::fn::gun::baseCanFire, rack, {barrel})) return false;
+    const bool loaded = hasOrdnance(rack);
+    if (attack_trace::listener && !loaded) attack_trace::listener->event(rack->unit.address, "event=rack result=ordnance");
+    return loaded;
+}
 const Shot* loadedClass(const Gun* rack) {
     const Ammunition* ammunition = rack->ammunition.get();
     const Shot* shot = ammunition ? ammunition->shot.get() : nullptr;
@@ -58,12 +67,12 @@ void rearm(Gun* rack) {
 
 // the loadout that was chosen for a plane says how many rounds of which class hang there
 struct LoadoutItem { u32 unknown00; s32 gunClass, rounds; float reloadSeconds; };
-struct LoadoutNode { u32 unknown00; Ref<LoadoutNode> next; Ref<LoadoutItem> item; };
-struct Loadout { u32 unknown00; Ref<LoadoutNode> first; };
+using LoadoutNode = ListNode<LoadoutItem>;
+using Loadout = ItemList<LoadoutItem>;
 struct ArmedPlane : Unit { s32 loadout() const { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(this) + 0xC54); } };
 void init(Gun* rack) {
     constexpr s32 kPlaneKind = kinds::kPlane;
-    call(exe::fn::gun::init, rack);
+    guns::initGun(rack);
     const auto* plane = static_cast<const ArmedPlane*>(rack->unit.get());
     if (plane && plane->isKindOf(kPlaneKind) && plane->loadout() > 0) {
         const Loadout* loadout = call<const Loadout*>(exe::fn::rack::loadoutOf, plane->cls.get(), {plane->loadout()});
@@ -150,7 +159,7 @@ void announceDroppedMissile(Gun* rack, game::u16 handle) {
     s32 targetNumber = networkIdOf(target);
     // the player's jet: an AAM goes at the target of its lock (missiles/aam_lock.h), without a lock at nothing (aam::kNoLock: it flies straight)
     if (missile::aam::isAirToAir(vehicleIdOf(flight->cls.get())))
-        missile::aam::playerLaunchTarget(rack->unit.address, global<float>(exe::var::gameTime), targetNumber);
+        missile::aam::playerLaunchTarget(rack->unit.address, gameTime(), targetNumber);
     weapons::missile::launched(addressOf(flight), networkIdOf(owner), targetNumber);
 }
 bool fireIfReady(Gun* rack) {
@@ -189,7 +198,7 @@ s32 rackCountOfKind(Gun* rack, s32 kind) {
     const s32 loose = countOfKind(rack, kind), hanging = stateOf(rack).hanging;
     return hanging > 0 && (loose > 0 || callVirtual<bool>(rack, 132, {kind, 0})) ? loose + hanging : loose;
 }
-const ShotClass* classOfRound(const Entity* round) { return callRegisters<const ShotClass*>(exe::fn::rack::bombClass, global<u32>(addressOf(round) + 0x188), 0); }
+const ShotClass* classOfRound(const Entity* round) { return reinterpret_cast<const ShotClass*>(static_cast<uintptr_t>(static_cast<u32>(own::idOfClass(global<Ref<void>>(addressOf(round) + 0x188).get())))); }
 u8 rackHasRound(Gun* rack, s32 kind, u32 which) {
     if (call<bool>(exe::fn::rack::hasRound, rack, {kind, which})) return true;
     const s32 i = firstRound(stateOf(rack));
@@ -265,6 +274,7 @@ void stepRack(void* step, float seconds) {
     else if (s.untilOrder < kNoOrder) {
         s.untilOrder -= seconds;
         if (s.untilOrder < 0.0f) {
+            (void)countOfKind(rack, kAnyOrdnance);                        // the exe counts and drops the number (6E5980)
             const s32 i = firstRound(s);
             if (i >= 0) orderRound(rack, i, kEverybody);
             else { s.hanging = 0; s.untilOrder = kNothingHangs; }
@@ -313,8 +323,8 @@ void setUpRack(Gun* rack) {                                               // dep
 }
 
 // ---- the lists of the world in which bombs stand
-struct BombNode { u32 unknown00; Ref<BombNode> next; Ref<Entity> bomb; };
-struct BombList { u32 unknown00; Ref<BombNode> first; };
+using BombNode = ListNode<Entity>;
+using BombList = ItemList<Entity>;
 BombList& listOfWorld(const Entity* bomb, u32 offset) { return global<BombList>(addressOf(bomb->descriptor.get()) + offset); }
 void enterWorld(Entity* bomb) {
     call(exe::fn::entity::enterWorld, bomb);
@@ -324,7 +334,7 @@ void leaveWorld(Entity* bomb) {
     call(exe::fn::entity::leaveWorld, bomb);
     for (u32 offset : {0x30u, 0x210u}) {
         BombList& list = listOfWorld(bomb, offset);
-        for (BombNode* node = list.first.get(); node; node = node->next.get()) if (node->bomb.get() == bomb) { call(exe::fn::list::erase, &list, {node}); break; }
+        for (BombNode* node = list.first.get(); node; node = node->next.get()) if (node->item.get() == bomb) { call(exe::fn::list::erase, &list, {node}); break; }
     }
 }
 

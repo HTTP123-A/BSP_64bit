@@ -1,5 +1,6 @@
 // xai9be150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/planes/squadron_record.h"
 #include "xai9be150e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -297,6 +298,7 @@ void BotStateFollow_Enter_Provisional(BotStateFollow* self) {
     auto* issue = self->planeSquadron_4->issue.get();
     if (issue) {
         issue->field_3E4 = 1;
+        game::planes::recordOf(as<game::planes::Squadron>(issue)).roster.setWord(5, 1);   // the formation lives in the owner: the next export keeps it
         exe::PlaneSquadron_AssignFormationIndices(issue);
         auto* carrier = self->planeSquadron_4->issue->carrier.get();
         auto* target = as<EntityPose>(self->field_18.target.get());

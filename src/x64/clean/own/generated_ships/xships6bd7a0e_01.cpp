@@ -175,13 +175,17 @@ void enter_6D07B0(Cpu& c) {
 // 6D0850
 void MotherShipSite_WriteState(MotherShipSite* self, SaveWriter* saveWriter) {
     exe::AirOpsSite_WriteState(self, saveWriter);
-    FollowObserverMember followObserverMember{};
-    followObserverMember.field_14 = bitsOf(self->field_9C);
-    callVirtual(saveWriter, 3, {0, kText_loadDelay, 2, followObserverMember.field_14});
-    exe::FollowObserverMember_CopyConstruct(&followObserverMember, &self->field_A0);
-    exe::SaveWriter_WriteObserverRef(saveWriter, 0, kText_justLiftedUpID, kTable_MotherShipSite_, followObserverMember.field_4, followObserverMember.field_8, followObserverMember.field_C, followObserverMember.field_10, followObserverMember.field_14);
-    exe::ArchiveWriterRef_Open(saveWriter, &followObserverMember.field_C, 0, kText_elevator);
-    exe::ElevatorPlatform_WriteState(&self->field_44, followObserverMember.field_C, followObserverMember.field_10, followObserverMember.field_14);
+    callVirtual(saveWriter, 3, {0, kText_loadDelay, 2, bitsOf(self->field_9C)});
+    {
+        // The plane it watches points back at the copy, so the copy must not move; who gets it also ends it (as in AirOpsSite_WriteState).
+        OnGameStack<FollowObserverMember, sizeof(FollowObserverMember)> copy;
+        exe::FollowObserverMember_CopyConstruct(copy.get(), &self->field_A0);
+        copy.get()->table = kTable_MotherShipSite_;
+        exe::SaveWriter_WriteObserverRef_placed(saveWriter, 0, kText_justLiftedUpID, copy.get());
+    }
+    s32 elevator[3]{};
+    exe::ArchiveWriterRef_Open(saveWriter, elevator, 0, kText_elevator);
+    exe::ElevatorPlatform_WriteState(&self->field_44, elevator[0], elevator[1], elevator[2]);
 }
 
 x32::Rep rows[] = {

@@ -11,7 +11,7 @@
 #include <share.h>
 namespace x32 {
 void boot_report(const char*);
-static std::string g_want; static double g_play = 60; static int g_end = 1; static u32 g_dump = 0; static bool g_fixed; static float g_speed = 1;
+static std::string g_want; static double g_play = 60; static int g_end = 1; static u32 g_dump = 0; static bool g_fixed; static float g_speed = 1; static bool g_resume;
 static bool ok(u32 p) { return p >= 0x10000 && p < 0xE0000000; }
 static std::string str(u32 s) { const s32 n = (s32)m32(s); const u32 p = m32(s + 4); return n > 0 && n < 400 && ok(p) ? std::string(gp<char>(p), strnlen(gp<char>(p), n)) : std::string(); }
 static u32 tree() { const u32 m = m32(0xE198AC); return ok(m) && ok(m32(m + 0x58)) && ok(m32(m + 0x5C)) && m32(m32(m + 0x5C) + 0x1C) > m32(m32(m + 0x5C) + 0x18) ? m32(m + 0x5C) : 0; }
@@ -21,7 +21,12 @@ static bool start(Cpu& c, const std::string& want) {
     for (u32 g = m32(s + 0x18), gi = 0; g < m32(s + 0x1C); g += 0x34, ++gi) for (u32 r = m32(g + 0x28), ri = 0; r < m32(g + 0x2C); r += 0x434, ++ri) {
         const std::string id = str(r); all += id + " "; if (_stricmp(id.c_str(), want.c_str())) continue;
         m32(0xE194D8) = gi; m32(0xE194DC) = ri; glog("MISSION start %s (%u:%u) %s", id.c_str(), gi, ri, str(r + 0x20).c_str());
-        gcall(c, 0x58BDF0, {}, m32(m32(0xE198AC) + 0x58)); return true;
+        const u32 menu = m32(m32(0xE198AC) + 0x58), game = m32(0xE188A8);
+        // probe (savetrip, 20/12): does the profile list a checkpoint for this mission (0x7F8D60 = the test 58BDF0 makes before it clears one)? MainMenu+5Ch is the flag the menu's
+        // "checkpoint available: continue?" prompt sets to 1 on Yes (MainMenu_OnPlayMissionPromptResult 0x592640); 58BDF0 clears the checkpoint only while it is 0.
+        if (ok(menu) && ok(game)) glog("MISSION checkpoint probe %s: profile has a checkpoint %u, menu flag 5Ch %u, resume=%d", id.c_str(), gcall(c, 0x7F8D60, {r}, game + 0x650) & 0xFF, m8(menu + 0x5C), (int)g_resume);
+        if (g_resume && ok(menu)) { m8(menu + 0x5C) = 1; glog("MISSION resume: menu flag 5Ch set to 1, as the prompt's Yes does (the checkpoint stays, the script loads it)"); }
+        gcall(c, 0x58BDF0, {}, menu); return true;
     }
     glog("MISSION %s is not in the mission tree: %s", want.c_str(), all.c_str()); return false;
 }
@@ -99,11 +104,24 @@ static void tick(Cpu& c) {   // one mission after the other: start, "any key", p
     if (!over && t - t0 >= g_play) { const u32 pu = m32(0xE188D8); glog("MISSION RESULT %s: %.0f s game time in %.0f s real, %u frames, frame time mean %.1f ms, worst 10 s %.1f ms, longest frame %.0f ms, entities now %u, most %u, player unit alive in %.0f %% of the frames, prompt open in %.0f %%, mission ended in %.0f %%, kinds %llX, now %s kind %X hp %.0f", str(g + 0x2198).c_str(), t - t0, (now - w0) / 1000.0, frames, sum / (cnt + !cnt), worst, peak, ents, emax, 100.0 * upd / frames, 100.0 * prm / frames, 100.0 * eom / frames, kinds, ok(pu) ? "yes" : "none", ok(pu) ? m32(pu + 0xC4) : 0, ok(pu) ? *gp<float>(pu + 0x370) : 0.0f); over = true; glog("MISSION %.0f s played", g_play); boot_report("played"); if (g_end) { ended = true; glog("MISSION quit, as the pause menu does (0x4D7970 EndScene(1))"); gcall(c, 0x4D7970, {1}, g); } }
 }
 // fixed=1: every mission frame lasts 0.05 s of game time (the game's own upper limit, 0x4C6E30), however fast the PC is = the same steps in every run
-static void dt_(Cpu& c) { const u32 p = m32(c.esp + 4), g = m32(0xE188A8); if (g_fixed && ok(p) && ok(g) && m32(g + 0x5D4) == 0x0D) *gp<float>(p) = 1.0f; core_fn(0x4C6E30)(c); if (g_speed != 1 && ok(g) && m32(g + 0x5D4) == 0x0D) *gp<float>(g + 0x21F0) *= g_speed; }   // speed=2: the result times 2, as the game's own key times 10 / 30 does
+// 21/12: wrapped round what runs at 0x4C6E30 after replace_install (the C++ port Game_ScaleFrameDelta in b1106 builds, else the translation), no longer set_fn + core_fn:
+// set_fn took the address from the port (boot.exe: "set_fn 004C6E30 by Game_ScaleFrameDelta refused: belongs to frame time", REFUSED in every speed / fixed flight) and ran the old code.
+Fn wrap_fn(u32 va, Fn f); void (**after_replace_slot())();
+static Fn g_dt_body; static void (*g_after_prev)();
+static unsigned g_dt_n, g_dt_clamp; static double g_dt_sum, g_dt_max; static DWORD g_dt_t0;
+static void dt_stats(float raw) {   // real frame time in battle (state 0Dh): every 60 s of wall time one line; clamped = frames over 0.05 s, where the game cuts the step (the speed factor then no longer holds)
+    ++g_dt_n; g_dt_sum += raw; if (raw > g_dt_max) g_dt_max = raw; if (raw > 0.05f) ++g_dt_clamp;
+    const DWORD now = GetTickCount(); if (!g_dt_t0) g_dt_t0 = now;
+    if (now - g_dt_t0 >= 60000) { glog("FRAMES speed %.2f: %u frames in battle, mean %.1f ms (%.1f fps), max %.1f ms, clamped (>50 ms) %u", g_speed, g_dt_n, 1000 * g_dt_sum / g_dt_n, g_dt_n / g_dt_sum, 1000 * g_dt_max, g_dt_clamp); g_dt_n = g_dt_clamp = 0; g_dt_sum = g_dt_max = 0; g_dt_t0 = now; }
+}
+static void dt_(Cpu& c) { const u32 p = m32(c.esp + 4), g = m32(0xE188A8); const bool battle = ok(g) && m32(g + 0x5D4) == 0x0D; if (battle && ok(p)) dt_stats(*gp<float>(p)); if (g_fixed && ok(p) && battle) *gp<float>(p) = 1.0f; g_dt_body(c); if (g_speed != 1 && battle) *gp<float>(g + 0x21F0) *= g_speed; }   // speed=2: the result times 2, as the game's own key times 10 / 30 does
+static void dt_install() { if (g_after_prev) g_after_prev(); g_dt_body = wrap_fn(0x4C6E30, dt_); glog("autostart: frame time wrapped at 004C6E30 (speed %.2f, fixed %d): %s", g_speed, (int)g_fixed, g_dt_body ? "ok" : "FAILED, no function there"); }
 static void frame(Cpu& c) { core_fn(0x737A50)(c); const Cpu k = c; c.esp -= 256; tick(c); const u16 cw = c.cw; c = k; c.cw = cw; }
-void autostart(const std::string& mission, const std::string& play, const std::string& end, const std::string& dump, const std::string& fixed, const std::string& speed) {
+void autostart(const std::string& mission, const std::string& play, const std::string& end, const std::string& dump, const std::string& fixed, const std::string& speed, const std::string& resume) {
+    if (!speed.empty()) g_speed = (float)atof(speed.c_str()); g_fixed = fixed == "1";
+    if (g_fixed || !speed.empty()) { void (**slot)() = after_replace_slot(); g_after_prev = *slot; *slot = dt_install; }   // also in menu-driven flights (mission NONE: Duel, Siege): the battle clock runs N times faster; speed=1 only logs FRAMES
     if (mission.empty()) return;   // class 45: without mission= (the owner's own game) nothing of the test driver is installed; before 15/12 it left every mission after play= (60 s) of game time
     g_want = mission; if (!play.empty()) g_play = atof(play.c_str()); if (!end.empty()) g_end = atoi(end.c_str()); if (!dump.empty()) g_dump = (u32)atoi(dump.c_str());
-    set_fn(0x737A50, frame, "autostart"); set_fn(0x535EE0, key_, "autostart: Enter"); g_fixed = fixed == "1"; if (!speed.empty()) g_speed = (float)atof(speed.c_str()); if (g_fixed || g_speed != 1) set_fn(0x4C6E30, dt_, "frame time"); 
+    set_fn(0x737A50, frame, "autostart"); set_fn(0x535EE0, key_, "autostart: Enter"); g_resume = resume == "1"; 
 }
 }

@@ -1,0 +1,86 @@
+type	DirectorOrders
+shell	BaseDirector	0x224
+native	Orders
+field	0x0	54	-	-	ignore(progress, links, switches and base parts are not orders)
+field	0x54	1C	oldSlots[0]	slots[0]	copy
+field	0x70	1C	oldSlots[1]	slots[1]	copy
+field	0x8C	1C	oldSlots[2]	slots[2]	copy
+field	0xA8	1C	oldSlots[3]	slots[3]	copy
+field	0xC4	1C	oldSlots[4]	slots[4]	copy
+field	0xE0	1C	oldSlots[5]	slots[5]	copy
+field	0xFC	1C	oldSlots[6]	slots[6]	copy
+field	0x118	1C	oldSlots[7]	slots[7]	copy
+field	0x134	1C	oldSlots[8]	slots[8]	copy
+field	0x150	1C	oldSlots[9]	slots[9]	copy
+field	0x16C	1C	oldSlots[10]	slots[10]	copy
+field	0x188	1C	oldOverride	override	copy
+field	0x1A4	4	oldPaths[0]	paths[0]	copy
+field	0x1A8	4	oldPaths[1]	paths[1]	copy
+field	0x1AC	4	oldPaths[2]	paths[2]	copy
+field	0x1B0	4	oldPaths[3]	paths[3]	copy
+field	0x1B4	4	oldPaths[4]	paths[4]	copy
+field	0x1B8	4	oldPaths[5]	paths[5]	copy
+field	0x1BC	4	oldPaths[6]	paths[6]	copy
+field	0x1C0	4	oldPaths[7]	paths[7]	copy
+field	0x1C4	4	oldPaths[8]	paths[8]	copy
+field	0x1C8	4	oldPaths[9]	paths[9]	copy
+field	0x1CC	58	-	-	ignore(settings and readings are not orders)
+row	720180	constructBase	make
+row	84D810	constructOfSquadron	make
+row	8363E0	constructWithGuns	make
+row	8366D0	constructOfShip	make
+row	71D480	destructBase	end
+row	71BDE0	userPathOfSlot	use
+row	71BE40	currentOrder	use
+row	71BE60	filled	use
+row	71BFC0	pathOfSlot	use
+row	71BFF0	cursorOfSlot	use
+row	71C0B0	setPathPoint	use
+row	71C0C0	hasFreeSlot	use
+row	71C1B0	setFollowMode	use
+row	71D780	ordersWithPoints	use
+row	71DC80	needsNewPath	use
+row	71DEE0	hasWork	use
+row	71DF70	acceptsNewTarget	use
+row	71E2E0	endOverride	use
+row	71E430	endOrder	use
+row	71E4C0	placeOfCurrent	use
+row	71E550	makeRoomForAttack	use
+row	71E610	clearOverride	use
+row	71E6C0	pushOrder	use
+row	71E7F0	setOverride	use
+row	71EB60	activeTarget	use
+row	71EBF0	newestAttackTarget	use
+row	71EDA0	activeTargetEntity	use
+row	71F150	fireTargetOfAny	use
+row	71F290	stepBase	use
+row	71F5D0	clearPathPoints	use
+row	71F600	startOrderOfAny	use
+row	720450	copyOrders	use
+row	7207C0	addPathPoint	use
+row	720850	clearQueued	use
+row	720CA0	clearQueue	use
+row	720CD0	followOnly	use
+row	835B40	giveNewTarget	use
+row	835C70	startOrder	use
+row	835E90	acceptsNewOrder	use
+row	836920	step	use
+row	84DA60	giveNewTargetOfSquadron	use
+row	84DAE0	hasWorkOfSquadron	use
+row	84DB50	restartOfSquadron	use
+row	84DB90	acceptsOrderOfSquadron	use
+row	84DC50	makeRoomOfSquadron	use
+row	84DDA0	startOfSquadron	use
+row	84E010	stepOfSquadron	use
+row	721280	tellBase	use	arg(1)
+row	9F5DA0	autoTargetTick	use	through(autoTarget)
+row	9F8470	lookAround	use	through(link)
+row	9F6C80	filterFor	use	through(link)
+row	9F7C90	endOrders	use	through(link)
+row	9F8160	checkOrder	use	through(link)
+row	9F5610	looksForTargets	use	through(autoTarget)
+row	9EF910	refreshTurnClearance	use	through(shipAi)
+row	9E5770	stepGoTo	use	through(attack)
+row	9E59C0	stepPath	use	through(attack)
+row	9F1420	prePass	use	through(captain)
+row	71FDE0	addPoint	use	through(link)

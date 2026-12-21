@@ -1,0 +1,38 @@
+address	name	module	body	ever_judged	fields
+7F9540	Profile::write	mission_profile_archive	own	unknown	player.tsv through Score
+7FDF00	Profile::read	mission_profile_archive	own	unknown	PlayerProfile including Unlocks and SeenUnlocks
+7FA670	onFirstFileOpen	mission_profile_archive	own	unknown	quick and player dispatch
+7FA120	onProfileOpen	mission_profile_archive	own	unknown	player dispatch
+7FF100	Profile::requestRead	mission_profile_archive	own	unknown	slot name and callback
+7FA710	Profile::requestWrite	mission_profile_archive	own	unknown	slot name and callback
+7FA1B0	Profile::requestWriteAgain	mission_profile_archive	own	unknown	slot and checkpoint flag
+90CB40	MissionProgress::write	mission_progress	own	unknown	Score maps, missionScores, sum, count
+920000	MissionProgress::read	mission_progress	own	unknown	Score maps, missionScores, sum, count
+908A30	ScoreRecord::write	mission_score_archive	own	unknown	player.tsv sum through ChackPointData
+916A00	ScoreRecord::read	mission_score_archive	own	yes (known intentional diff)	sum, totals, maps, trace, objective, usage
+8D6170	Settings_WriteOptionsText	auto_menu	translated	unknown	options.txt.tsv
+8D8190	Settings::load	mission_settings_load	own	yes (open_baseline diff)	options.txt plus HiResShadow and NoLOD
+8D64A0	Settings::write	mission_settings	own	unknown	quick.tsv
+8D6DC0	Settings::read	mission_settings	own	unknown	quick.tsv
+6A51C0	InputSettings_WriteKeyboardArchive	auto_menu	translated	yes (open_baseline diff)	inputSettings and sensitivitySettings
+6ABA50	InputSettings_ReadKeyboardArchive	auto_camera_and_input	translated	unknown	inputSettings and sensitivitySettings
+438020	Checkpoints::save	mission_checkpoint	own	unknown	game.tsv
+4374F0	Checkpoints::refresh	mission_checkpoint	own	unknown	game.tsv
+435F40	Checkpoints::writeAll	mission_checkpoint	own	unknown	checkpoint slot dispatch
+437250	Checkpoints::writeOthers	mission_checkpoint	own	unknown	checkpoint slot dispatch
+6AEDC0	MissionSave_EncodeEntityRefByIntKey	auto_save	translated	unknown	script unit reference text
+BD34C0	Storage::openBlock	mission_storage	own	unknown	block buffer and state
+BD49B0	appendText	mission_storage	own	unknown	text and blockUsed
+BD48F0	Storage::packBlock	mission_storage	own	yes (open_baseline diff)	compressed buffer and size
+BD4A70	Storage::finishFile	mission_storage	own	unknown	length, mask and payload
+BD3EC0	Storage::loadFile	mission_storage	own	unknown	length, mask and payload
+BEABA0	readFile	mission_storage_files	own	unknown	slot file bytes
+BEACB0	writeFile	mission_storage_files	own	unknown	slot file bytes
+BEAF00	Storage::clearValid	mission_storage_files	own	unknown	marker existence
+BEAF70	Storage::setValid	mission_storage_files	own	unknown	marker timestamp
+BEB1C0	isPlayer	mission_storage_files	own	unknown	marker existence
+BEB630	newestPlayer	mission_storage_files	own	yes (open_baseline diff)	marker timestamp
+BD4270	LuaStateOwner_Destruct	auto_script	translated	unknown	packed vector storage release
+BD47B0	LuaStateOwner_ConstructBase	auto_script	translated	unknown	packed vector initialization
+BD37B0	Storage::writeFile	mission_storage_files	own	unknown	buffer, used bytes and write state
+BD3500	Storage::dropBlock	mission_storage	own	unknown	buffer and write state

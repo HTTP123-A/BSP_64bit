@@ -1281,8 +1281,8 @@ inline void list_clear_nodes(E& e, u32 headp, u32 sizep) {
 // 0x9273A0 EntityEventQueues_FlushPending (no args), ret 0. While the activation list (F899A8: head F899AC, size
 // F899B0) or the removal list (F899B4: head F899B8, size F899BC) is not empty: copy both (0x926FA0), clear the globals,
 // activation copy -> entity->vt[74h](); removal copy -> controlled entity ([E188DC] == vt[18h]()) publishes
-// 0x4BCA80(ECX 0); not yet dead (+5Eh) -> flags +5Dh/+5Eh/+5Fh = 1, +5Ch = 0, observers (+8 non-zero, read under the
-// observer lock) notified 0x696330, vt[80h](); then the copies are freed.
+// 0x4BCA80(ECX 0); not yet dead (+5Eh) -> flags +5Dh/+5Eh/+5Fh = 1, +5Ch = 0, observers (the registry has links: 0x925C40)
+// notified 0x696330, vt[80h](); then the copies are freed.
 template <class E>
 void entity_event_flush_9273a0(E& e) {
     while (e.r32(::game::exe::var::data::data_F899B0) || e.r32(::game::exe::var::data::data_F899BC)) {
@@ -1324,11 +1324,10 @@ void entity_event_flush_9273a0(E& e) {
             e.w8(o + 0x5E, 1);
             e.w8(o + 0x5F, 1);
             e.w8(o + 0x5C, 0);
-            const u32 L = e.r32(call_i(e, ::game::exe::fn::shared::lockOfLinks, 0, {}) + 4);
-            obs_lock(e, L);
-            const bool any = e.r32(o + 8) != 0;
-            obs_unlock(e, L);
-            if (any) call_v(e, ::game::exe::fn::observerEndpoint::notifySlot04, o, {});
+            // the exe read the links count of the endpoint (+8) under the lock and told 696330; the links are host objects since
+            // H1 B2b (own/shared/observers.cpp) and +8 stays 0, so ask the registry (925C40: the same test and the same telling).
+            // B20.31: a removed entity told nobody, a watcher kept its pointer (HUD submarine camera -> call of "targ").
+            call_v(e, ::game::exe::fn::other::BSP_ObserverEndpoint_NotifySlot04IfAny, o, {});
             call_v(e, vfn(e, o, 0x80), o, {});
         }
         list_clear_nodes(e, B + 4, B + 8);

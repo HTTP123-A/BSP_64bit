@@ -6,7 +6,6 @@
 
 namespace game::xmenu580820e {
 constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlockedDecrement;   // import
-constexpr u32 kText_FE_main_multiplayer_title = game::exe::var::text::FE_main_multiplayer_title;   // "FE.main_multiplayer_title"
 constexpr u32 kText_FE_multi_cablelost_live = game::exe::var::text::FE_multi_cablelost_live;   // "FE.multi_cablelost_live"
 constexpr u32 kText_GUITestSpeech = game::exe::var::text::GUITestSpeech;   // "GUITestSpeech"
 constexpr u32 kText_Normal = game::exe::var::text::Normal;   // "Normal"
@@ -17,7 +16,6 @@ constexpr u32 kText_globals_select = game::exe::var::text::globals_select;   // 
 constexpr u32 kText_movies_FE_bg_0 = game::exe::var::text::movies_FE_bg_0;   // "movies\FE_bg_0"
 constexpr u32 kText_movies_midwaytheme_bik = game::exe::var::text::movies_midwaytheme_bik;   // "movies/midwaytheme.bik"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
-inline s32* const table_E08820 = &global<s32>(game::exe::var::data::data_E08820);
 inline Ref<u8>& g_E08874 = global<Ref<u8>>(game::exe::var::menu::menuState);
 inline s32& g_E08878 = global<s32>(game::exe::var::data::shownSession);
 inline Ref<MoviePlayer>& g_E18D48 = global<Ref<MoviePlayer>>(game::exe::var::moviePlayer);

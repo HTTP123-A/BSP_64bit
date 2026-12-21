@@ -1,0 +1,22 @@
+type	BotAim
+shell	BotAimShell	64
+native	BotAim
+field	0	28	-	-	ignore(observer and world position)
+field	28	4	offsetX	offsetX	copy
+field	2C	4	offsetY	offsetY	copy
+field	30	4	offsetZ	offsetZ	copy
+field	34	4	errorX	errorX	copy
+field	38	4	errorY	errorY	copy
+field	3C	4	errorZ	errorZ	copy
+field	40	20	-	-	ignore(target flags and ballistics)
+field	60	4	elapsed	elapsed	copy
+row	9FA260	BotApproachTargetRef_PickBodyFrameAimOffset	use
+row	9FA350	BotApproachTargetRef_ResetAimOffset	use
+row	9FA380	BotApproachTargetRef_SetAimError	use
+row	9FACC0	BotApproachTargetRef_Save	use
+row	9FADA0	BotApproachTargetRef_Update	use
+row	9FB190	BotApproachTargetRef_BindTarget	use
+row	9FB200	BotApproachTargetRef_Construct	make
+row	9FB3E0	BotApproachTargetRef_ConstructFromStream	make
+row	9FB5E0	BotApproachTargetRef_SetTarget	use
+row	9FB3C0	deleteObject	end

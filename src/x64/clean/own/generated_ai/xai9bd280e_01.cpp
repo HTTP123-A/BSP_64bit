@@ -1,17 +1,20 @@
 // xai9bd280e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9bd280e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9bd280e {
 namespace {
+bool followsPath(const void* director) { return ::weapons::director::ordersOf(director).slots[0].order.address == game::exe::var::ai::followPath; }
+
 // 9BD280
 s32 BotTaskMoveOnPath_IsStillValid(BotTaskMoveOnPath* self) {
     auto* entityPose_C = self->field_3F8.entityPose_C.get();
     if (!entityPose_C) return 2;
     auto* result = callVirtual<WeaponDirector*>(entityPose_C, 69);
     if (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::followPath) {
-        const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        const s32 resolveObject = ::weapons::director::activeTarget(result).found().address;
         if (exe::BotApproachMoveOnPath_PathEntity(&self->field_3F8) == resolveObject) return 1;
     }
     return 0;
@@ -46,15 +49,15 @@ void BotApproachMoveOnPath_Update(BotApproachMoveOnPath* self, PathCursor* resul
     Object_11 local{};
     if (entityPose_C) {
         result = callVirtual<PathCursor*>(entityPose_C, 69);
-        if (result->field_54 == game::exe::var::ai::followPath) {
+        if (followsPath(result)) {
             result = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->entityPose_C.get(), 69), 0);
             if (result) {
                 PathCursor* commandPathCursor{};
                 do {
                     auto* entityPose_C2 = self->entityPose_C.get();
                     if (entityPose_C2) {
-                        auto* result2 = callVirtual<Object_12*>(entityPose_C2, 69);
-                        if (result2->field_54 == game::exe::var::ai::followPath) {
+                        auto* result2 = callVirtual<WeaponDirector*>(entityPose_C2, 69);
+                        if (followsPath(result2)) {
                             commandPathCursor = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->entityPose_C.get(), 69), 0);
                             break;
                         }

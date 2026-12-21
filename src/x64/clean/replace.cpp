@@ -23,6 +23,9 @@ void missile_map_none() {}
 void aam_lock_install();                                                  // own/weapons/missiles/aam_lock.cpp: wraps the HUD of the plane (AAM lock), with missile_flight
 void aam_lock_none() {}
 #pragma comment(linker, "/alternatename:?aam_lock_install@x32@@YAXXZ=?aam_lock_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void lua_scan_install();                                                  // own/script/lua_scan.cpp: a test instrument (modules.json "instrument"), not in a release
+void lua_scan_none() {}
+#pragma comment(linker, "/alternatename:?lua_scan_install@x32@@YAXXZ=?lua_scan_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void k3_check();                                                         // own/shared/k3_direct.cpp (k3/k3gen.py): K3_BYPASS lines for direct C++ -> C++ calls
 void k3_none() {}
 #pragma comment(linker, "/alternatename:?k3_check@x32@@YAXXZ=?k3_none@x32@@YAXXZ")   // a clean.lib without the module still links
@@ -97,6 +100,7 @@ void replace_install() {
     ship_wake_install();
     missile_map_install();
     aam_lock_install();
+    lua_scan_install();
     glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
 }
 }

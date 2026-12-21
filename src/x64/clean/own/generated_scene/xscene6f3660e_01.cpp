@@ -1,5 +1,6 @@
 // xscene6f3660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the last hit of a unit lives in the owner of the role owner layer
 #include "own/auto/checked_iterators.h"
 #include "xscene6f3660e_calls.h"
 #include "../auto/plain_support.h"
@@ -499,14 +500,8 @@ void CommandBuilding_HandleMessageD3(CommandBuilding* self, GameSingleton* gameS
                     if (value_7B4 <= 7u) {
                         auto* recon_7B0 = self->recon_7B0.get();
                         if (at<s32>(pointer<u8>(at<s32>(g_E188A8, s32(value_7B4) * 4 + 6348)), 40) == s32(addressOf(recon_7B0)) && recon_7B0 == recon2) {
-                            auto* spawnSpec = &self->field_2B0;
-                            self->field_2B0.field_28 = -1;
-                            auto* observer_14 = spawnSpec->observer_14.get();
-                            if (observer_14) {
-                                exe::Observer_UnregisterPair(observer_14, spawnSpec);
-                                spawnSpec->observer_14.address = 0;
-                            }
-                            spawnSpec->field_18 = 0;
+                            ::units::roleOf(self).lastHit.player = 0xFFFFFFFFu;   // +2D8 of the unit (the generator saw a SpawnSpec at +2B0)
+                            ::units::forgetAttacker(self);    // the watcher at +2B0 lets go of the attacker, its id 0 (DESIGN H1 12 B3)
                             value2 = 1;
                             break;
                         }

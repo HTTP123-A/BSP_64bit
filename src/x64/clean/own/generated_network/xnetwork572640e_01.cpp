@@ -4,7 +4,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
-namespace game::xnetwork572640e {
+namespace game::xlayout572640e {
 namespace {
 // 572640
 void function_572640(SessionRecord* sessionRecord, SessionRecord* sessionRecord2, s32 arg3) {
@@ -193,64 +193,6 @@ Object_4* SessionRecordVector_Erase(SessionRecordVector* self, Object_4* object,
     return object;
 }
 
-// 5732C0
-void* function_5732C0(Object_5* self, s32* to) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_15 == 0) {
-        const s32 to2 = *to;
-        do {
-            if (child_42->field_C >= to2) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_15 == 0);
-    }
-    struct { Object_6 part; u8 rest[4]; } local_{};
-    Object_6& local = local_.part;
-    if (child_4 == self->field_4.get() || *to < child_4->field_C) {
-        local.field_0 = *to;
-        local.field_4 = 0;
-        auto* result = exe::function_572B00(self, &local.field_8, self, child_4, &local);
-        self = result->field_0.get();
-        child_4 = result->field_4.get();
-    }
-    return &child_4->field_10;
-}
-
-// 573410
-void* function_573410(Object_9* self, s32* to) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_15 == 0) {
-        const s32 to2 = *to;
-        do {
-            if (child_42->field_C >= to2) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_15 == 0);
-    }
-    struct { Object_10 part; u8 rest[4]; } local_{};
-    Object_10& local = local_.part;
-    if (child_4 == self->field_4.get() || *to < child_4->field_C) {
-        local.field_0 = *to;
-        local.field_4 = 0;
-        auto* result = exe::function_572D00(self, &local.field_8, self, child_4, &local);
-        self = result->field_0.get();
-        child_4 = result->field_4.get();
-    }
-    return &child_4->field_10;
-}
-
 // 573490
 Object_4* function_573490(SessionRecordVector* self, Object_4* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg3 != arg5) {
@@ -263,6 +205,7 @@ Object_4* function_573490(SessionRecordVector* self, Object_4* object, s32 arg2,
     return object;
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_572640), "auto_network", "function_572640", GAME_CDECL(function_572640)},
     {EXE_ROW(fn::network::TMPL_SessionRecord_CopyRet_00572670), "auto_network", "TMPL_SessionRecord_CopyRet", GAME_CDECL(TMPL_SessionRecord_CopyRet)},
@@ -273,8 +216,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::TMPL_SessionRecord_Median_00573030), "auto_network", "TMPL_SessionRecord_Median", GAME_REGISTERS(TMPL_SessionRecord_Median)},
     {EXE_ROW(fn::network::TMPL_SessionRecordHeap_MakeHeap_005730e0), "auto_network", "TMPL_SessionRecordHeap_MakeHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_MakeHeap)},
     {EXE_ROW(fn::network::BSP_SessionRecordVector_Erase), "auto_network", "SessionRecordVector_Erase", GAME_MEMBER(SessionRecordVector_Erase)},
-    {EXE_ROW(fn::network::fn_5732C0), "auto_network", "function_5732C0", GAME_MEMBER(function_5732C0)},
-    {EXE_ROW(fn::network::fn_573410), "auto_network", "function_573410", GAME_MEMBER(function_573410)},
     {EXE_ROW(fn::network::fn_573490), "auto_network", "function_573490", GAME_MEMBER(function_573490)},
 };
 extern "C" const x32::Fn k3a_00573220 = GAME_MEMBER(SessionRecordVector_Erase); extern "C" void k3_00573220(x32::Cpu& c) { k3a_00573220(c); }   // K3 direct target
@@ -283,8 +224,6 @@ extern "C" const x32::Fn k3a_00572670 = GAME_CDECL(TMPL_SessionRecord_CopyRet); 
 extern "C" const x32::Fn k3a_00572790 = GAME_REGISTERS(TMPL_SessionRecord_Med3); extern "C" void k3_00572790(x32::Cpu& c) { k3a_00572790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00573030 = GAME_REGISTERS(TMPL_SessionRecord_Median); extern "C" void k3_00573030(x32::Cpu& c) { k3a_00573030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005730E0 = GAME_REGISTERS(TMPL_SessionRecordHeap_MakeHeap); extern "C" void k3_005730E0(x32::Cpu& c) { k3a_005730E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005732C0 = GAME_MEMBER(function_5732C0); extern "C" void k3_005732C0(x32::Cpu& c) { k3a_005732C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00573410 = GAME_MEMBER(function_573410); extern "C" void k3_00573410(x32::Cpu& c) { k3a_00573410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00573490 = GAME_MEMBER(function_573490); extern "C" void k3_00573490(x32::Cpu& c) { k3a_00573490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

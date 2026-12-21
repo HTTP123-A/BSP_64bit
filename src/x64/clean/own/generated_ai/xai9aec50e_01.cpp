@@ -1,6 +1,7 @@
 // xai9aec50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9aec50e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9aec50e {
@@ -199,7 +200,7 @@ s32 BotTaskKamikaze_CommandStillValid(BotTaskKamikaze* self) {
     if (!precisionMul24) return 2;
     auto* result = callVirtual<WeaponDirector*>(precisionMul24, 69);
     if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::withValue2 || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        auto* resolveObject = as<Object_12>(::weapons::director::activeTarget(result).resolve());
         auto* child_80 = self->field_3F8.field_80.get();
         if (!child_80 || resolveObject == child_80) return 1;
     }

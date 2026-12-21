@@ -44,11 +44,7 @@ struct ShipAi {
     s32 field_364;
     u8 unknown_368[0xC];
     u8 field_374;
-    u8 unknown_375[0x2F];
-    float field_3A4;
-    u8 unknown_3A8[0x5];
-    u8 field_3AD;
-    u8 unknown_3AE[0x4E];
+    u8 unknown_375[0x87];
     Ref<Object_11> field_3FC;
     u8 unknown_400[0x6A8];
     Ref<UnitInstance> ship;
@@ -149,7 +145,7 @@ struct UnitHeadingCommand {
 static_assert(sizeof(UnitHeadingCommand) == 0x50);
 struct UnitInstance {
     u8 unknown_0[0x284];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x454];
     Ref<UnitGunneryAi> unitGunneryAi_6DC;
 };

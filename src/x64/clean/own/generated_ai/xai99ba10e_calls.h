@@ -25,9 +25,7 @@ inline s32 PilotBot_OpportunisticRocketConstruct(Word self, Word a1) { return ca
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
-inline Vec3* TargetDescriptor_ResolvePosition(Word self, Word a1) { return callVia<Vec3*>(k3_006F7DD0, game::exe::fn::orderTarget::position, self, {a1}); }
 inline Object_19* WeaponDirector_CurrentCommand(Word self) { return callVia<Object_19*>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
-inline TargetDescriptor* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<TargetDescriptor*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline s32 PilotPlan_ResetCommandTimer(Word self) { return callVia<s32>(k3_007D7A40, game::exe::fn::planes::BSP_PilotPlan_ResetCommandTimer, self); }
 }
 }

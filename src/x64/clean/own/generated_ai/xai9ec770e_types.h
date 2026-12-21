@@ -124,10 +124,7 @@ struct ShipAi {
     u8 unknown_1B4[0x8];
     s32 field_1BC;
     s32 field_1C0;
-    s32 field_1C4;
-    u8 unknown_1C8[0x14];
-    Vector2f field_1DC;
-    u8 unknown_1E4[0x110];
+    u8 unknown_1C4[0x130];
     Ref<ShipAiPathPlan> shipAiPathPlan_2F4;
     Ref<ShipAiPathPlan> shipAiPathPlan_2F8;
     u8 field_2FC;
@@ -164,8 +161,7 @@ struct ShipAi {
     s32 field_604;
     Object_4 field_608;
     u8 unknown_610[0x408];
-    s32 field_A18;
-    u8 unknown_A1C[0x8C];
+    u8 shellSectors[0x90];
     s32 ship;
     Ref<Object_37> type;
     s32 skill;
@@ -173,16 +169,7 @@ struct ShipAi {
     Ref<EntityCommand> director;
     u8 unknown_ABC[0x8];
     Ref<ShipAi> shipAi_AC4;
-    u8 knowsTubes;
-    u8 unknown_AC9[0x7];
-    s32 field_AD0;
-    s32 field_AD4;
-    s32 field_AD8;
-    u8 unknown_ADC[0x4];
-    s32 field_AE0;
-    s32 field_AE4;
-    s32 field_AE8;
-    u8 unknown_AEC[0x4];
+    u8 shellTubes[0x28];
     float mostThrottle;
     s32 field_AF4;
     s32 field_AF8;
@@ -249,7 +236,7 @@ struct UnitInstance {
     u8 unknown_100[0x4];
     s32 field_104;
     u8 unknown_108[0x17C];
-    Ref<ShipGroup> shipGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x108];
     s32 field_390;
     u8 unknown_394[0x1A4];

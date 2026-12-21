@@ -3,6 +3,7 @@
 // Found a new field? Name it here and split the gap. "?" behind a name = guessed from its use.
 #pragma once
 #include "../gui/gui_types.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 
 #define AT(TYPE, FIELD, OFFSET) static_assert(offsetof(TYPE, FIELD) == OFFSET)
 
@@ -92,11 +93,12 @@ struct Unit {                                                                // 
     Ptr32<const char> thinkFunction;                                         // script function called again and again
     uint8_t unknown1DC[0xC];
     ReconDetection detectedBy[3];                                            // per side
-    Ptr32<FormationGroup> formation;
+    uint8_t movedGroup[4];                                                   // +284: the unit group lives in units::RoleState::group (own/ships/role_state.h): formationOf()
     bool isActive() const { return inWorld != 0 && dead == 0 && dying == 0 && removed == 0; }
 };
 AT(Unit, parts, 0x48); AT(Unit, side, 0x54); AT(Unit, inWorld, 0x5C); AT(Unit, poseIsFresh, 0xC8); AT(Unit, axisX, 0xCC); AT(Unit, nose, 0xEC); AT(Unit, worldPosition, 0xFC); AT(Unit, scriptName, 0x178); AT(Unit, controllingPlayer, 0x1AC);
-AT(Unit, scoredUntil, 0x1D0); AT(Unit, thinkFunction, 0x1D8); AT(Unit, detectedBy, 0x1E8); AT(Unit, formation, 0x284);
+AT(Unit, scoredUntil, 0x1D0); AT(Unit, thinkFunction, 0x1D8); AT(Unit, detectedBy, 0x1E8); AT(Unit, movedGroup, 0x284);
+inline FormationGroup* formationOf(const Unit* unit) { return reinterpret_cast<FormationGroup*>(static_cast<uintptr_t>(::units::roleOf(unit).group)); }   // its unit group, 0 = none
 
 struct Ship : Unit { uint8_t unknown288[0x738]; float maxSpeed; };
 AT(Ship, maxSpeed, 0x9C0);

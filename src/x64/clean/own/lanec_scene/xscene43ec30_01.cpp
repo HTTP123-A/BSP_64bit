@@ -153,37 +153,6 @@ void STL_UninitFillN8(Object_35* self, s32 i, Object_36* object, u32, u32, u32) 
     }
 }
 
-// 72BBD0
-GunBot* GunBot_ConstructBase(GunBot* self, s32 robots) {
-    self->field_4 = 0;
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    self->field_14 = 0;
-    self->field_18 = 2;
-    self->field_11 = 1;
-    self->field_1C = kTable_EntityWarning;
-    self->field_20 = 0;
-    self->field_24 = 0;
-    self->field_28 = 0;
-    self->field_2C = 0;
-    self->field_0 = kTable_GunBot;
-    self->field_1C = kTable_GunBot_;
-    self->field_34 = 1;
-    self->field_30 = robots;
-    self->field_40 = g_F87574;
-    self->field_44 = g_F87578;
-    self->field_48 = g_F8757C;
-    self->field_38 = 0;
-    self->field_4C = 0.0f;
-    self->field_3C = 0;
-    part<u8>(self->field_38, 0) = 0;
-    self->field_3A = 0;
-    self->field_50 = 0;
-    self->field_54 = 999.0f;
-    return self;
-}
-
 // 7400C0
 // to polish: 3 places without a name
 bool PointerArray_EraseValue(PointerArray* self, s32* value) {
@@ -400,7 +369,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_54A430), "lanec_scene", "function_54A430", GAME_REGISTERS(function_54A430)},
     {EXE_ROW(fn::menu::fn_54A810), "lanec_scene", "function_54A810", GAME_CDECL(function_54A810)},
     {EXE_ROW(fn::scene::STL_UninitFillN8), "lanec_scene", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
-    {EXE_ROW(fn::weapons::BSP_GunBot_ConstructBase), "lanec_scene", "GunBot_ConstructBase", GAME_MEMBER(GunBot_ConstructBase)},
     {EXE_ROW(fn::scene::PointerArray_EraseValue), "lanec_scene", "PointerArray_EraseValue", GAME_MEMBER(PointerArray_EraseValue)},
     {EXE_ROW(fn::role::toBeShown), "lanec_scene", "STL_UnsignedByteMap_Subscript", GAME_MEMBER(STL_UnsignedByteMap_Subscript)},
     {EXE_ROW(fn::scene::function_923040), "lanec_scene", "function_923040", GAME_STDCALL(function_923040)},

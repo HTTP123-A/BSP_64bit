@@ -1,5 +1,7 @@
 // xai9e4a00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/driver_state.h"
+#include "own/ai/tube_cache.h"
 #include "xai9e4a00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -47,59 +49,6 @@ void ShipAiPlanner_Destruct(ShipAiPlanner* self) {
     exe::STL_List_Destroy(&self->field_10);
     self->field_8 = kTable_Vt00D056D0;
     self->field_0 = kTable_Vt00D056D0;
-}
-
-// 9E52E0
-// to polish: 13 places without a name
-ShipAi* ShipAi_ObstacleNodeConstruct(ShipAi* self, Observer* observer, s32 arg2, float x3) {
-    self->field_4.field_0 = 0;
-    at<s32>(&self->field_4, 4) = 0;
-    at<s32>(&self->field_4, 8) = 0;
-    at<s32>(&self->field_4, 16) = 0;
-    at<u8>(&self->field_4, 12) = 1;
-    self->turnBudget08 = kTable_LandStateObserverVector;
-    at<s32>(&self->field_4, 20) = 0;
-    if (observer) {
-        at<s32>(&self->field_4, 16) = addressOf(observer);
-        exe::Observer_RegisterPair(observer, self);
-    }
-    at<s32>(&self->field_4, 24) = arg2;
-    if (!observer) x3 = -1.0f;
-    at<float>(&self->field_4.field_28.field_4C, 0) = x3;
-    at<u8>(&self->field_4.field_28, 61) = 0;
-    self->field_88 = 0;
-    at<u8>(&self->field_4.field_28, 73) = 0;
-    self->valueA18 = 0;
-    at<u8>(&self->field_4.field_28, 72) = 0;
-    at<u8>(&self->field_4.field_28, 60) = 1;
-    self->field_7C = 0.0f;
-    self->field_84 = -1e+03f;
-    self->field_80 = -1e+03f;
-    at<float>(&self->field_4.field_28, 68) = 0.0f;
-    return self;
-}
-
-// 9E5460
-void ShipAi_DestructBase(ShipAi* self) {
-    self->turnBudget08 = kTable_ShipAi;
-    const s32 value_AC4 = self->field_AC4;
-    if (value_AC4 != 0) {
-        exe::free(value_AC4);
-        self->field_AC4 = 0;
-    }
-    exe::CriticalSection_DestroyOwned(&self->field_4);
-    exe::ObserverMember9348_Destruct(&self->field_AF8);
-    const s32 value_AE0 = self->field_AE0;
-    if (value_AE0 != 0) exe::free(value_AE0);
-    self->field_AE0 = 0;
-    self->field_AE4 = 0;
-    self->field_AE8 = 0;
-    const s32 value_AD0 = self->field_AD0;
-    if (value_AD0 != 0) exe::free(value_AD0);
-    self->field_AD0 = 0;
-    self->field_AD4 = 0;
-    self->field_AD8 = 0;
-    exe::Unknown_Dtor(advance(&self->field_4, 4));
 }
 
 // 9E5530
@@ -224,14 +173,38 @@ ShipAi* function_9E8420(ShipAi* self, u32 arg1) {
     return self;
 }
 
+// Hand-written lifetime rows for the captain and its embedded records.
+void destroyBrain(ShipAi* self) {
+    game::ai::endWarnings(self);
+    game::ai::endTubes(self);
+    self->turnBudget08 = kTable_ShipAi;
+    const s32 submarineLink = self->field_AC4;
+    if (submarineLink != 0) {
+        exe::free(submarineLink);
+        self->field_AC4 = 0;
+    }
+    exe::CriticalSection_DestroyOwned(&self->field_4);
+    exe::ObserverMember9348_Destruct(&self->field_AF8);
+    // The two tube lists of the shell: without a block in the game, the owner has the tubes.
+    for (auto* list : {self->shellSternTubes, self->shellBowTubes}) {
+        if (list[0] != 0) exe::free(list[0]);
+        std::fill_n(list, 3, 0);
+    }
+    exe::Unknown_Dtor(advance(&self->field_4, 4));
+}
+
+x32::Rep lifetimeRows[] = {
+    {EXE_ROW(fn::ships::BSP_ShipAi_DestructBase), "ai_ships", "destroyBrain", GAME_MEMBER(destroyBrain)},
+};
+extern "C" const x32::Fn k3a_009E5460 = GAME_MEMBER(destroyBrain); extern "C" void k3_009E5460(x32::Cpu& c) { k3a_009E5460(c); }   // K3 direct target
+const bool lifetimeInstalled = install(lifetimeRows);
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::function_9E4A00), "auto_ai", "function_9E4A00", GAME_MEMBER(function_9E4A00)},
     {EXE_ROW(fn::ai::function_9E4DF0), "auto_ai", "function_9E4DF0", GAME_MEMBER(function_9E4DF0)},
     {EXE_ROW(fn::ai::function_9E50E0), "auto_ai", "function_9E50E0", GAME_MEMBER(function_9E50E0)},
     {EXE_ROW(fn::ai::ShipAiListOwner_Destruct), "auto_ai", "ShipAiListOwner_Destruct", GAME_MEMBER(ShipAiListOwner_Destruct)},
     {EXE_ROW(fn::ships::BSP_ShipAiPlanner_Destruct), "auto_ai", "ShipAiPlanner_Destruct", GAME_MEMBER(ShipAiPlanner_Destruct)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeConstruct), "auto_ai", "ShipAi_ObstacleNodeConstruct", GAME_MEMBER(ShipAi_ObstacleNodeConstruct)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_DestructBase), "auto_ai", "ShipAi_DestructBase", GAME_MEMBER(ShipAi_DestructBase)},
     {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveRingConstruct), "auto_ai", "ShipAi_AttackMoveRingConstruct", GAME_MEMBER(ShipAi_AttackMoveRingConstruct)},
     {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveApproachConstruct), "auto_ai", "ShipAi_AttackMoveApproachConstruct", GAME_MEMBER(ShipAi_AttackMoveApproachConstruct)},
     {EXE_ROW(fn::ai::ShipAi_ApproachRateSlotBearing), "auto_ai", "ShipAi_ApproachRateSlotBearing", GAME_MEMBER(ShipAi_ApproachRateSlotBearing)},
@@ -240,8 +213,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_009E5530 = GAME_MEMBER(ShipAi_AttackMoveRingConstruct); extern "C" void k3_009E5530(x32::Cpu& c) { k3a_009E5530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E5130 = GAME_MEMBER(ShipAiPlanner_Destruct); extern "C" void k3_009E5130(x32::Cpu& c) { k3a_009E5130(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009E52E0 = GAME_MEMBER(ShipAi_ObstacleNodeConstruct); extern "C" void k3_009E52E0(x32::Cpu& c) { k3a_009E52E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009E5460 = GAME_MEMBER(ShipAi_DestructBase); extern "C" void k3_009E5460(x32::Cpu& c) { k3a_009E5460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E5CA0 = GAME_MEMBER(ShipAi_AttackMoveApproachConstruct); extern "C" void k3_009E5CA0(x32::Cpu& c) { k3a_009E5CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E8360 = GAME_MEMBER(ShipAi_TrafficRecord_Construct); extern "C" void k3_009E8360(x32::Cpu& c) { k3a_009E8360(c); }   // K3 direct target
 const bool installed = install(rows);

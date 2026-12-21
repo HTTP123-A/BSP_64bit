@@ -87,7 +87,7 @@ struct Unit : Entity {
 AT(Unit, player, 0x180); AT(Unit, roleOwners, 0x188); AT(Unit, isFighting, 0x520); AT(Unit, type, 0x538);
 
 struct Player { u8 unknown00[0x28]; s32 side; };
-struct World { u8 unknown000[0x4AC]; u8 isRunning; };                     // ?
+struct World { u8 unknown000[0x4AC]; u8 movedActive; };                     // ?
 struct Game {
     u8 unknown0000[0x18C8];
     s32 localSlot;

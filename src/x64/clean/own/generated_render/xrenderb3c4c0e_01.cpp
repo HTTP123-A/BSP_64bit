@@ -1,5 +1,6 @@
 // xrenderb3c4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "own/auto/checked_iterators.h"
 #include "xrenderb3c4c0e_calls.h"
 #include "../auto/plain_support.h"
@@ -120,12 +121,12 @@ atB3C88F:
     ecx = eax;
     enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xBA);  // SizedStoragePool_ReturnBlock
 atB3C8BA:
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A2F0));
+    fpu.push(optics::cockpitDetailNear);
     word34 = ecx;
     ecx = memory<u32>(esi + 0xC);
     part<float>(word34, 0) = float(fpu.pop());
     enter(c, entry - 0x34, game::exe::fn::camera::setValue1D4, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xCC);  // Camera_SetNearPlane
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
+    fpu.push(optics::cockpitDetailFar);
     word34 = ecx;
     ecx = memory<u32>(esi + 0xC);
     part<float>(word34, 0) = float(fpu.pop());
@@ -181,8 +182,8 @@ void CockpitHelper_BeginFrame(CockpitHelper* self, Camera* camera, u32) {
         if (sceneNode_8->field_44 == 0) {
             const s32 size = exe::Viewport_GetSize(exe::Camera_GetViewport(camera));
             exe::Viewport_SetDimensions(exe::Camera_GetViewport(self->camera_C), size);
-            exe::Camera_SetFieldOfView(self->camera_C, camera->field_1C4);
-            exe::Camera_SetSystemFogOwner(self->camera_C, camera->field_184);
+            exe::Camera_SetFieldOfView(self->camera_C, optics::camera(camera).angle);
+            exe::Camera_SetSystemFogOwner(self->camera_C, optics::fogAddress(camera));
             exe::Camera_SetAspectRatio(self->camera_C, camera->field_1C8);
             auto* sceneNode_82 = self->sceneNode_8.get();
             if (!(sceneNode_82->field_5C & 2)) exe::Transform_RefreshWorldMatrix(sceneNode_82);

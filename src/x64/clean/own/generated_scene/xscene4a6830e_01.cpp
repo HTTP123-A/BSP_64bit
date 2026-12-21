@@ -1,5 +1,6 @@
 // xscene4a6830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene4a6830e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -131,9 +132,9 @@ SoldierRegistryNode* SoldierRegistryNode_Allocate(s32 arg1, s32 arg2, s32 arg3, 
 
 // 4B4850
 Vec3* Game_GetMapBoxCenter(Game* self, Vec3* to) {
-    const float x = self->field_712C + self->field_7120;
-    const float x2 = self->field_7130 + self->field_7124;
-    to->x = (self->field_7128 + self->box) * 0.5f;
+    const float x = ::map::edgeOf(self).high + ::map::edgeOf(self).low;
+    const float x2 = ::map::edgeOf(self).south + ::map::edgeOf(self).north;
+    to->x = (::map::edgeOf(self).east + ::map::edgeOf(self).west) * 0.5f;
     to->y = x * 0.5f;
     to->z = 0.5f * x2;
     return to;
@@ -141,23 +142,23 @@ Vec3* Game_GetMapBoxCenter(Game* self, Vec3* to) {
 
 // 4B6C40
 float Game_GetMapBoxSpan(Game* self, s32 axis) {
-    if (axis != 0 && axis != 2) return self->field_7124 - self->field_7130;
-    return self->field_7128 - self->box;
+    if (axis != 0 && axis != 2) return ::map::edgeOf(self).north - ::map::edgeOf(self).south;
+    return ::map::edgeOf(self).east - ::map::edgeOf(self).west;
 }
 
 // 4BC120
 void World_FirstBoxEdgeCrossing(World* self, Math* math, Vec3* to, Vec3* to2, Vec3* to3, Vec3* to4, u8* to5) {
-    const float x_7120 = self->field_7120;
-    const float x_712C = self->field_712C;
-    const float x_711C = self->field_711C;
-    const float x_7124 = self->field_7124;
-    const float x_7128 = self->field_7128;
+    const float x_7120 = ::map::edgeOf(self).low;
+    const float x_712C = ::map::edgeOf(self).high;
+    const float x_711C = ::map::edgeOf(self).west;
+    const float x_7124 = ::map::edgeOf(self).north;
+    const float x_7128 = ::map::edgeOf(self).east;
     Object_15 local{};
     local.field_28.y = x_7120;
     local.field_40.y = x_7120;
     const float x_0 = math->field_0;
     local.field_34.y = x_712C;
-    const float x_7130 = self->field_7130;
+    const float x_7130 = ::map::edgeOf(self).south;
     local.field_18.field_0 = x_0;
     local.field_18.field_4 = math->field_8;
     local.field_8.field_8 = to->x;

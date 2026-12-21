@@ -11662,25 +11662,7 @@ L_00686807: X32_TICK(0x00686807u);
     esp -= 4; m32(esp) = ecx;                                    // 0068681E push ecx
     mf(esp) = (float)ST(0); FPOP();                              // 0068681F fstp dword ptr [esp]
     CALLD(0x00686827u, 0x0057BEC0u, 4, 0);                       // 00686822 call 0x57bec0 BSP_LoadingScreen_ReportProgress
-    esp -= 4; m32(esp) = 0x16cu;                                 // 00686827 push 0x16c
-    CALLD(0x00686831u, 0x00BF681Bu, 0, 0);                       // 0068682C call 0xbf681b 
-    esp = esp + 0x4u;                                            // 00686831 add esp, 4
-    m32(esp + 0x10u) = (u32)(eax);                               // 00686834 mov dword ptr [esp + 0x10], eax
-    { u32 a_ = (u32)(eax), b_ = (u32)(edi); zf = a_ == b_; }     // 00686838 cmp eax, edi
-    m8(esp + 0x68u) = (u8)(0xfu);                                // 0068683A mov byte ptr [esp + 0x68], 0xf
-    if (zf) goto L_0068684A;                                     // 0068683F je 0x68684a
-    ecx = eax;                                                   // 00686841 mov ecx, eax
-    CALLD(0x00686848u, 0x00563370u, 0, 0);                       // 00686843 call 0x563370 BSP_LeaderboardsScreen_Construct
-    goto L_0068684C;                                             // 00686848 jmp 0x68684c
-L_0068684A: X32_TICK(0x0068684Au);
-    eax = 0;                                                     // 0068684A xor eax, eax
-L_0068684C: X32_TICK(0x0068684Cu);
-    m32(esi + 0x6cu) = (u32)(eax);                               // 0068684C mov dword ptr [esi + 0x6c], eax
-    edx = m32(eax);                                              // 0068684F mov edx, dword ptr [eax]
-    ecx = eax;                                                   // 00686851 mov ecx, eax
-    eax = m32(edx + 0x10u);                                      // 00686853 mov eax, dword ptr [edx + 0x10]
-    m8(esp + 0x68u) = (u8)(0x2u);                                // 00686856 mov byte ptr [esp + 0x68], 2
-    CALLI(0x0068685Du, eax, 0, 0);                               // 0068685B call eax
+    m32(esi + 0x6cu) = 0;
     FPUSH((double)mf(0xcf776cu));                                // 0068685D fld dword ptr [0xcf776c]
     esp -= 4; m32(esp) = ecx;                                    // 00686863 push ecx
     mf(esp) = (float)ST(0); FPOP();                              // 00686864 fstp dword ptr [esp]
@@ -11785,12 +11767,6 @@ void f_00686C90(Cpu& c) {
     ecx = esp + 0x30u;                                           // 00686D1D lea ecx, [esp + 0x30]
     m32(esp + 0x18u) = (u32)(eax);                               // 00686D21 mov dword ptr [esp + 0x18], eax
     CALLD(0x00686D2Au, 0x00686C20u, 4, 0);                       // 00686D25 call 0x686c20 
-    edx = m32(ebp + 0x6cu);                                      // 00686D2A mov edx, dword ptr [ebp + 0x6c]
-    eax = esp + 0x14u;                                           // 00686D2D lea eax, [esp + 0x14]
-    esp -= 4; m32(esp) = eax;                                    // 00686D31 push eax
-    ecx = esp + 0x30u;                                           // 00686D32 lea ecx, [esp + 0x30]
-    m32(esp + 0x18u) = (u32)(edx);                               // 00686D36 mov dword ptr [esp + 0x18], edx
-    CALLD(0x00686D3Fu, 0x00686C20u, 4, 0);                       // 00686D3A call 0x686c20 
     ecx = m32(ebp + 0x70u);                                      // 00686D3F mov ecx, dword ptr [ebp + 0x70]
     edx = esp + 0x14u;                                           // 00686D42 lea edx, [esp + 0x14]
     m32(esp + 0x14u) = (u32)(ecx);                               // 00686D46 mov dword ptr [esp + 0x14], ecx
@@ -12325,6 +12301,7 @@ L_006873E7: X32_TICK(0x006873E7u);
 // 00688E40 BSP_MultiMenu_OnSceneExit
 void f_00688E40(Cpu& c) {
     REGS_
+    if (m32(ecx + 0x44u)) { RET(0); }
     esp -= 4; m32(esp) = 0xffffffffu;                            // 00688E40 push -1
     esp -= 4; m32(esp) = 0xc7db3cu;                              // 00688E42 push 0xc7db3c
     eax = m32(X32_FS);                                           // 00688E47 mov eax, dword ptr fs:[0]
@@ -12371,25 +12348,7 @@ L_00688E96: X32_TICK(0x00688E96u);
     ecx = eax;                                                   // 00688ECD mov ecx, eax
     CALLD(0x00688ED4u, 0x00BD1510u, 12, 0);                      // 00688ECF call 0xbd1510 BSP_SizedStoragePool_ReturnBlock
 L_00688ED4: X32_TICK(0x00688ED4u);
-    esp -= 4; m32(esp) = 0xf8u;                                  // 00688ED4 push 0xf8
-    CALLD(0x00688EDEu, 0x00BF681Bu, 0, 0);                       // 00688ED9 call 0xbf681b 
-    esp = esp + 0x4u;                                            // 00688EDE add esp, 4
-    m32(esp + 0x8u) = (u32)(eax);                                // 00688EE1 mov dword ptr [esp + 8], eax
-    { u32 r_ = (u32)(eax); zf = r_ == 0; }                       // 00688EE5 test eax, eax
-    m8(esp + 0x38u) = (u8)(0x3u);                                // 00688EE7 mov byte ptr [esp + 0x38], 3
-    if (zf) goto L_00688EF7;                                     // 00688EEC je 0x688ef7
-    ecx = eax;                                                   // 00688EEE mov ecx, eax
-    CALLD(0x00688EF5u, 0x005E6D90u, 0, 0);                       // 00688EF0 call 0x5e6d90 BSP_MultiMainMenuScreen_Construct
-    goto L_00688EF9;                                             // 00688EF5 jmp 0x688ef9
-L_00688EF7: X32_TICK(0x00688EF7u);
-    eax = 0;                                                     // 00688EF7 xor eax, eax
-L_00688EF9: X32_TICK(0x00688EF9u);
-    m32(esi + 0x40u) = (u32)(eax);                               // 00688EF9 mov dword ptr [esi + 0x40], eax
-    edx = m32(eax);                                              // 00688EFC mov edx, dword ptr [eax]
-    ecx = eax;                                                   // 00688EFE mov ecx, eax
-    eax = m32(edx + 0x10u);                                      // 00688F00 mov eax, dword ptr [edx + 0x10]
-    m8(esp + 0x38u) = (u8)((u8)ebx);                             // 00688F03 mov byte ptr [esp + 0x38], bl
-    CALLI(0x00688F09u, eax, 0, 0);                               // 00688F07 call eax
+    m32(esi + 0x40u) = 0;
     esp -= 4; m32(esp) = 0x100u;                                 // 00688F09 push 0x100
     CALLD(0x00688F13u, 0x00BF681Bu, 0, 0);                       // 00688F0E call 0xbf681b 
     esp = esp + 0x4u;                                            // 00688F13 add esp, 4
@@ -12428,25 +12387,7 @@ L_00688F63: X32_TICK(0x00688F63u);
     eax = m32(edx + 0x10u);                                      // 00688F6A mov eax, dword ptr [edx + 0x10]
     m8(esp + 0x38u) = (u8)((u8)ebx);                             // 00688F6D mov byte ptr [esp + 0x38], bl
     CALLI(0x00688F73u, eax, 0, 0);                               // 00688F71 call eax
-    esp -= 4; m32(esp) = 0x2d0u;                                 // 00688F73 push 0x2d0
-    CALLD(0x00688F7Du, 0x00BF681Bu, 0, 0);                       // 00688F78 call 0xbf681b 
-    esp = esp + 0x4u;                                            // 00688F7D add esp, 4
-    m32(esp + 0x8u) = (u32)(eax);                                // 00688F80 mov dword ptr [esp + 8], eax
-    { u32 r_ = (u32)(eax); zf = r_ == 0; }                       // 00688F84 test eax, eax
-    m8(esp + 0x38u) = (u8)(0x6u);                                // 00688F86 mov byte ptr [esp + 0x38], 6
-    if (zf) goto L_00688F96;                                     // 00688F8B je 0x688f96
-    ecx = eax;                                                   // 00688F8D mov ecx, eax
-    CALLD(0x00688F94u, 0x00574240u, 0, 0);                       // 00688F8F call 0x574240 BSP_MultiSessionBrowserScreen_Construct
-    goto L_00688F98;                                             // 00688F94 jmp 0x688f98
-L_00688F96: X32_TICK(0x00688F96u);
-    eax = 0;                                                     // 00688F96 xor eax, eax
-L_00688F98: X32_TICK(0x00688F98u);
-    m32(esi + 0x4cu) = (u32)(eax);                               // 00688F98 mov dword ptr [esi + 0x4c], eax
-    edx = m32(eax);                                              // 00688F9B mov edx, dword ptr [eax]
-    ecx = eax;                                                   // 00688F9D mov ecx, eax
-    eax = m32(edx + 0x10u);                                      // 00688F9F mov eax, dword ptr [edx + 0x10]
-    m8(esp + 0x38u) = (u8)((u8)ebx);                             // 00688FA2 mov byte ptr [esp + 0x38], bl
-    CALLI(0x00688FA8u, eax, 0, 0);                               // 00688FA6 call eax
+    m32(esi + 0x4cu) = 0;
     eax = m32(esi + 0x20u);                                      // 00688FA8 mov eax, dword ptr [esi + 0x20]
     { u32 a_ = (u32)(eax), b_ = (u32)(0x1bu); zf = a_ == b_; }   // 00688FAB cmp eax, 0x1b
     ebx = m32(esp); esp += 4;                                    // 00688FAE pop ebx

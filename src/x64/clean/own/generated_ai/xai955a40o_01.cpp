@@ -1,68 +1,12 @@
 // xai955a40o_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/ranges.h"
 #include "xai955a40o_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai955a40o {
 namespace {
-// 955A40
-// to be polished: plain form, because: plain form asked for
-void enter_955A40(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx;
-    const Fpu fpu{c};
-    bool carry = false, less = false;
-    const u32 entry = c.esp;
-    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
-    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
-    word4 = ecx;
-    fpu.push(part<float>(arg1, 0));
-    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3938));
-    fpu[1] = fpu.sub(fpu[1], fpu[0]);
-    std::swap(fpu[0], fpu[1]);
-    part<float>(arg1, 0) = float(fpu.pop());
-    fpu.push(part<float>(arg1, 0));
-    fpu.push(0.0);
-    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); }
-    if (carry) goto at955A69;
-    fpu[2] = fpu[0]; fpu.drop();
-     fpu.drop();
-     fpu.drop();
-    fpu.push(memory<float>(ecx));
-    ecx = word4;
-    c.esp = entry + 8; return;
-at955A69:
-    std::swap(fpu[0], fpu[1]);
-    fpu[2] = fpu.div(fpu[0], fpu[2]); fpu.drop();
-    std::swap(fpu[0], fpu[1]);
-    part<float>(arg1, 0) = float(fpu.pop());
-    eax = truncated(part<float>(arg1, 0));
-    { const u32 left = eax, right = 0x3Bu, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
-    word4 = eax;
-    if (less) goto at955A8D;
-     fpu.drop();
-    fpu.push(memory<float>(ecx + 0xEC));
-    ecx = word4;
-    c.esp = entry + 8; return;
-at955A8D:
-    fpu.push(part<float>(arg1, 0));
-    fpu[0] = fpu.sub(fpu[0], part<s32>(word4, 0));
-    part<float>(arg1, 0) = float(fpu.pop());
-    fpu.push(part<float>(arg1, 0));
-    part<float>(word8, 0) = float(fpu.pop());
-    fpu.push(memory<float>(ecx + eax * 4 + 4));
-    part<float>(wordC, 0) = float(fpu.pop());
-    fpu.push(1.0);
-    part<float>(word10, 0) = float(fpu.pop());
-    fpu.push(memory<float>(ecx + eax * 4));
-    part<float>(word14, 0) = float(fpu.pop());
-    part<float>(word18, 0) = float(fpu.pop());
-    enter(c, entry - 0x18, game::exe::fn::math::rampThroughTwo, game::exe::fn::shipAi::rangeCurveSample + 0x81);  // Math_InterpolateClamped
-    ecx = word4;
-    c.esp = entry + 8; return;
-}
-
 // 97B8C0
 // to be polished: plain form, because: plain form asked for
 void enter_97B8C0(Cpu& c) {
@@ -129,7 +73,6 @@ at97B947:
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::shipAi::rangeCurveSample), "auto_ai", "ShipAi_RangeCurveSample", enter_955A40},
     {s32(game::exe::fn::script::BSP_WarningChannel_Evaluate), "auto_ai", "WarningChannel_Evaluate", enter_97B8C0},
 };
 const bool installed = install(rows);

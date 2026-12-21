@@ -1,0 +1,21 @@
+type	Neighbours
+shell	NeighboursShell	808
+native	Neighbours
+field	0	604	-	-	ignore(parent fields before this record)
+field	604	204	table	list	Table->list
+row	9E4330	constructNavigation	make
+row	9DA690	neighbourOf	use
+row	9F0100	agreeOnSides	use
+row	9F0D20	addNeighbour	use
+row	9F0EA0	ageObstacles	use
+row	9EF350	choosePassing	use
+row	9EF910	refreshTurnClearance	use
+row	9EB660	scanSector	use	arg(1)
+row	9EF230	refreshSectors	use
+row	9ED6B0	controlsStep	use
+row	9F3F80	drive	use
+row	9DDCC0	draw	use
+row	9F4D10	publishOrder	use
+row	9F3E30	onPassSideMessage	use	through(bot)
+row	9E0130	destroyNavigation	end
+row	9DE5B0	headingFinalPass	use

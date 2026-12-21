@@ -31,7 +31,7 @@ const uint32_t kSeh[] = {0x479FE0, 0x834E90, 0x8255B0, 0x6BC690, 0x6EBFF0, 0x747
                          0x92A040, 0x925780, 0x9583C0, 0x958A30, 0x959230, 0x8196B0, 0x81EC00, 0x81C550, 0x818EA0,
                          0x851850, 0x965480, 0x816E30, 0x81ED40, 0x81F3A0, 0x824B60, 0x808F90, 0x6C7E20, 0x6C0B50,
                          0x6CA410, 0x6C47F0, 0x6C83B0, 0x6C3F80, 0x74DFC0, 0x742C10, 0x4F0DB0, 0x4F2700, 0x6E6C20,
-                         0x6E8430, 0x6FD210, 0x7AC2C0, 0x6ED690, 0x77B0C0, 0x720180, 0x4581E0, 0x6CADD0};   // SEH-frame prologue: C++ builds none (seh=1)
+                         0x6E8430, 0x6FD210, 0x7AC2C0, 0x6ED690, 0x77B0C0, 0x4581E0, 0x6CADD0};   // SEH-frame prologue: C++ builds none (seh=1)
 const uint32_t kNoHook[] = {0};   // sync_gate: allow 0x834E90 (propellers, gated by props=1 below)   // 0x834E90 propellers is gated by props=1 below, not here   // not verifiable by hookcheck
 bool In(const uint32_t* a, size_t n, uint32_t v) { for (size_t i = 0; i < n; i++) if (a[i] == v) return true; return false; }
 volatile LONG g_ok;

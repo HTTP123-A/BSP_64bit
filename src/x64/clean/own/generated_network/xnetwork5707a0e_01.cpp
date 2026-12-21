@@ -3,7 +3,7 @@
 #include "xnetwork5707a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork5707a0e {
+namespace game::xlayout5707a0e {
 namespace {
 // 5707A0
 // to polish: 8 places without a name
@@ -69,21 +69,6 @@ SessionRecord* SessionRecord_CopyConstruct(SessionRecord* self, SessionRecord* s
     self->field_98 = sessionRecord->field_98;
     self->field_9C = sessionRecord->field_9C;
     return self;
-}
-
-// 570B10
-void function_570B10() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
 }
 
 // 571A20
@@ -315,10 +300,10 @@ void SessionRecord_Swap(SessionRecord* self, SessionRecord* sessionRecord) {
     if (u32(sessionRecord2.field_8.field_18) >= 8u) exe::free(sessionRecord2.field_8.field_4);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionRecord_Reset), "auto_network", "SessionRecord_Reset", GAME_MEMBER(SessionRecord_Reset)},
     {EXE_ROW(fn::network::BSP_SessionRecord_CopyConstruct), "auto_network", "SessionRecord_CopyConstruct", GAME_MEMBER(SessionRecord_CopyConstruct)},
-    {EXE_ROW(fn::network::fn_570B10), "auto_network", "function_570B10", GAME_STDCALL(function_570B10)},
     {EXE_ROW(fn::network::BSP_SessionRecord_Assign), "auto_network", "SessionRecord_Assign", GAME_MEMBER(SessionRecord_Assign)},
     {EXE_ROW(fn::network::BSP_SessionRecord_DestroyRange), "auto_network", "SessionRecord_DestroyRange", GAME_REGISTERS(SessionRecord_DestroyRange)},
     {EXE_ROW(fn::network::TMPL_SessionRecord_Copy_00571b70), "auto_network", "TMPL_SessionRecord_Copy", GAME_CDECL(TMPL_SessionRecord_Copy)},
@@ -332,7 +317,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00570A30 = GAME_MEMBER(SessionRecord_CopyConstruct); extern "C" void k3_00570A30(x32::Cpu& c) { k3a_00570A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00571EA0 = GAME_STDCALL(SessionBrowserRow_Create); extern "C" void k3_00571EA0(x32::Cpu& c) { k3a_00571EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005707A0 = GAME_MEMBER(SessionRecord_Reset); extern "C" void k3_005707A0(x32::Cpu& c) { k3a_005707A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00570B10 = GAME_STDCALL(function_570B10); extern "C" void k3_00570B10(x32::Cpu& c) { k3a_00570B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00571A20 = GAME_MEMBER(SessionRecord_Assign); extern "C" void k3_00571A20(x32::Cpu& c) { k3a_00571A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00571AF0 = GAME_REGISTERS(SessionRecord_DestroyRange); extern "C" void k3_00571AF0(x32::Cpu& c) { k3a_00571AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00571B70 = GAME_CDECL(TMPL_SessionRecord_Copy); extern "C" void k3_00571B70(x32::Cpu& c) { k3a_00571B70(c); }   // K3 direct target

@@ -1,0 +1,16 @@
+type	SquadronOrders
+shell	SquadronOrderShell	40
+native	SquadronOrders
+field	0	28	-	-	ignore(director and filters)
+field	28	1	hadRockets	hadRockets	copy
+field	29	13	-	-	ignore(padding and picker)
+field	3C	1	endsWhenFree	endsWhenFree	copy
+field	3D	1	endsWhenArrived	endsWhenArrived	copy
+field	3E	1	isTargetLost	isTargetLost	copy
+field	3F	1	-	-	ignore(padding)
+row	9F6DD0	forgetOrders	use
+row	9F7590	sq_autotarget_ctor_9f7590	make
+row	9F7620	function_9F7620	end
+row	9F7C90	endOrders	use
+row	9F8160	checkOrder	use
+row	9F8470	lookAround	use

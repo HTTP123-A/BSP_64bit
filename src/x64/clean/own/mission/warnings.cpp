@@ -89,17 +89,17 @@ UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
     table = exe::vtable::ExitWarning;
     about.table = exe::vtable::ExitLink;
     type.assign(std::string_view(x32::gp<char>(exe::var::text::exitzone), 8));
-    const auto append = [this](u32 text) {
-        const OwnedString suffix(x32::gp<char>(text));
+    const auto append = [this](const char* text) {
+        const OwnedString suffix(text);
         type.append(suffix.view());
     };
     if ((isInside & 0xFF) == 0) {
-        append(exe::var::text::enter);
+        append(x32::gp<char>(exe::var::text::enter));
         if (unit) {
             const Unit* whole = unit->isA(kKind0F) ? reinterpret_cast<const Ref<Unit>*>(reinterpret_cast<const u8*>(unit) + 0x9D4)->get() : unit;                      // the squadron of a plane
             if (addressOf(whole) == owners::playerObject<u32>()) {
-                append(exe::var::text::player);
-                if (unit->isA(kShip)) append(exe::var::text::ship);
+                append(x32::gp<char>(exe::var::text::player));
+                if (unit->isA(kShip)) append("ship");
             }
         }
     }

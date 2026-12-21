@@ -247,13 +247,9 @@ struct Recon {
 };
 static_assert(sizeof(Recon) == 0x4);
 struct WeaponDirector {
-    u8 unknown_0[0x68];
-    Object_13 field_68;
-    u8 unknown_C4[0xC8];
-    u8 guard[2];
-    u8 unknown_18E[0x2];
+    u8 unknown_0[0x4];
 };
-static_assert(sizeof(WeaponDirector) == 0x190);
+static_assert(sizeof(WeaponDirector) == 0x4);
 struct Object_23 {
     u8 unknown_0[0x4];
 };

@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // slod_scene.h - scene graph / frustum / particle LOD part of the scene/LOD/visibility port (11/12/2026). CHUA THU.
 // Read off bsp_vanilla.exe with capstone (tools/fdis.py -> work/dis/*.asm); the hybrid exe has the same bytes for every
 // function here (fdis "hybrid exe differs: 0 bytes"). Each function cites the exe instruction it mirrors.
@@ -168,7 +171,11 @@ float particle_lod_fade_af4130_t(E& e, u32 ps, u32 cx, u32 cy, u32 cz, u32 cam, 
     e.w32(sph, r0); e.w32(sph + 4, r1); e.w32(sph + 8, r2); e.w32(sph + 12, r3); // AF419D..AF41C6
     const float t1 = (float)e.call(kTanX87, 0, std::initializer_list<u32>{0x3EB2B8C0u}.begin(), 1, RET_ST0).st0;   // AF41CC tan([0xD5D954] = 0.349065781f)
     const float invt = st<R>((R)1.0f / (R)t1);                                   // AF41D1 fdivrp, AF41D9 fstp
+#ifdef X64_PORT
+    const float fov = fbits(x87copy(std::bit_cast<u32>(optics::atAddress(cam).angle)));                         // AF41DD / AF41E3
+#else
     const float fov = fbits(x87copy(e.r32(cam + 0x1C4)));                         // AF41DD / AF41E3
+#endif
     const float len = vec3_length_419440<R>(e, sph);                             // AF41E7
     const double d1 = (double)((R)len * (R)invt);                                // AF41EC fmul, AF41F1 fstp qword
     const float half = st<R>((R)fov * (R)0.5);                                   // AF41F9 fmul qword 0.5, fstp

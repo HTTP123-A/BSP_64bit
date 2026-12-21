@@ -144,7 +144,7 @@ float stepTowards(float from, float to, float step) {
 }
 float wrapAngle(float angle) {
     const float rest = std::fmod(angle, kFullTurn);
-    return rest < -kPi ? rest + kFullTurn : rest > kPi ? rest - kFullTurn : rest;
+    return rest <= -kPi ? rest + kFullTurn : rest > kPi ? rest - kFullTurn : rest;
 }
 
 // ---- as the game calls them

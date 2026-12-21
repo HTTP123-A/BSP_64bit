@@ -31,7 +31,6 @@ inline s32 SessionTransport_EnqueueNormal(Word self, Word a1, Word a2, Word a3, 
 inline s32 NetworkConsoleSend_RecvFromLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C080, game::exe::fn::network::BSP_NetworkConsoleSend_RecvFromLocked, self, {a1, a2, a3, a4}); }
 inline s32 NetworkConsoleSend_SendToLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C140, game::exe::fn::network::BSP_NetworkConsoleSend_SendToLocked, self, {a1, a2, a3, a4}); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D3F2, game::exe::fn::network::fn_A4D3F2, 0, {a1, a2, a3}); }
 inline s32 function_A4D422(Word a1) { return callVia<s32>(k3_00A4D422, game::exe::fn::network::fn_A4D422, 0, {a1}); }
 inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D42E, game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
 inline s32 function_A4D488(Word a1) { return callVia<s32>(k3_00A4D488, game::exe::fn::network::fn_A4D488, 0, {a1}); }

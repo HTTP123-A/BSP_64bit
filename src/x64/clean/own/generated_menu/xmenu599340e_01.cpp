@@ -28,6 +28,7 @@ void MainMenuScreen_ReturnToSelectedMissionList(MainMenuScreen* self) {
 // 5993A0
 // to polish: 32 places without a name, block left with break, long
 Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* object) {
+    if (g_E08874.address == 3) return exe::MainMenu_BuildTopLevelPage(advance(self, -64), 1);
     callVirtual(object, 19, {1.0f});
     if (callVirtual<s32>(object, 23) != 3) {
         auto* object_5 = g_E08874.get();
@@ -111,7 +112,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
         case 0: {
             return exe::MainMenu_ActivateTopLevelItem(advance(self, -64), object);
         }
-        case 1: case 2: case 10: {
+        case 1: case 10: {
             auto* guiListbox_1782 = self->guiListbox_178.get();
             s32* p = pointer<s32>(at<s32>(self, -56) + 4);
             const s32 inst2 = exe::STL_inst_425E50(guiListbox_1782);
@@ -299,7 +300,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
         }
         auto* object6 = advance(g_E08874.get(), -2);
         switch (s32(addressOf(object6))) {
-        case 0: case 1: case 9: {
+        case 0: case 9: {
             return exe::MainMenu_BuildTopLevelPage(advance(self, -64), 0);
         }
         case 2: case 3: case 4: case 5: case 6: {
@@ -322,6 +323,7 @@ Object_5* MainMenuWidgetListener_Current04(MainMenuScreen* self, Object_7* objec
 // 599DB0
 // to polish: 14 places without a name, block left with break, long
 void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
+    if (g_E08874.address == 3) exe::MainMenu_BuildTopLevelPage(self, 1);
     if (self->field_10 != 0) exe::TextOwner_DispatchQueuedEvents(&self->textVtable, x1);
     struct { String part; u8 rest[4]; } string_{};
     String& string = string_.part;
@@ -485,7 +487,7 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
         if (object_5 == pointer<Object_5>(0xB)) {
             if (exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 75)) exe::MainMenu_BuildTopLevelPage(self, 0);
         }
-        else if (object_5 != pointer<Object_5>(0x2) && object_5 != pointer<Object_5>(0x3)) {
+        else if (object_5 != pointer<Object_5>(0x2)) {
             if (object_5 == pointer<Object_5>(0x9)) {
                 self->field_110 = self->field_314.field_0;
                 Object_32* object3{};

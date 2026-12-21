@@ -1,0 +1,40 @@
+type	CameraZoom
+shell	ModeShell	3AC
+native	MoverPose
+field	0	1C0	-	-	ignore(scene)
+field	1C0	4	base.shake	shake	copy
+field	1C4	4	base.maximum	maximum	copy
+field	1C8	4	base.minimum	minimum	copy
+field	1CC	EC	-	-	ignore(effects)
+field	2B8	40	base.aim	aim	copy
+field	2F8	8C	-	-	ignore(view)
+field	384	1C	-	-	ignore(angles)
+field	3A0	4	slide	slide	copy
+field	3A4	4	distance	distance	copy
+field	3A8	4	offset	offset	copy
+row	42AA00	Camera_SetAngles	use
+row	42AAF0	PlaneChaseCamera_SetTarget	use
+row	42C610	CameraMover_ApplyZoom	use
+row	42C940	CameraMover_OrbitTargetFromYaw	use
+row	42CC30	PlaneChaseCamera_Reset	use
+row	42CD50	copyChase	use
+row	42F5C0	ShipCamera_Reset	use
+row	42F760	PlaneCockpitCamera_Reset	use
+row	42F800	PlaneChaseCamera_UpdateOffsets	use
+row	42FEE0	TorpedoViewCamera_SetTarget	use
+row	430020	TorpedoViewCamera_Step	use
+row	4307F0	BombViewCamera_SetTarget	use
+row	430DA0	BombViewCamera_Step	use
+row	431480	PlaneChaseCamera_UpdateChase	use
+row	432CB0	ShipCamera_StepBase	use
+row	432E60	CameraMover_SetTargetAndMode	use
+row	432ED0	ShipCaptainCamera_Update	use
+row	433800	SubmarineCamera_PlaceSurfaced	use
+row	433CB0	SubmarineCamera_PlaceSubmerged	use
+row	434140	SubmarineCamera_Step	use
+row	434810	PlaneCockpitCamera_Step	use
+row	434E50	PlaneChaseCamera_Step	use
+row	42DC20	copyShip	use
+row	6065D0	constructCockpit	use
+row	79D020	constructMovie	use
+row	79A3B0	movieUpdate	use

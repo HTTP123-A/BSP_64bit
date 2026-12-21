@@ -63,7 +63,10 @@ inline cam64::Mat4 WorldOf(u32 obj) {
     const cam64::Mat4 p = WorldOf(parent);
     return cam64::Mul(m, p);
 }
-inline void ReadObject(cam64::Object& o, u32 obj) { o.id = obj; o.world = obj ? WorldOf(obj) : cam64::Identity(); }
+inline void ReadObject(cam64::Object& o, u32 obj) {
+    if (obj && !M<u8>(obj + 0xC8)) This<void>(int(::game::exe::fn::entity::refreshWorld), obj);   // as the exe: the pose stays known for the next one who asks
+    o.id = obj; o.world = obj ? WorldOf(obj) : cam64::Identity();
+}
 // game = [E188A8]; focus = what vt+130 of the camera answers
 inline void ReadMoment(cam64::StepIn& in, u32 cam, float dt) {
     const u32 game = M<u32>(int(::game::exe::var::theGame));

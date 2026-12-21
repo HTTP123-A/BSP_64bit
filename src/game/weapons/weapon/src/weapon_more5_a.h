@@ -1102,8 +1102,6 @@ enum : u32 {
     A_OPTIONS_MENU_CTOR = ::game::exe::fn::hud::BSP_OptionsMenu_Construct, A_MAIN_MENU_CTOR = ::game::exe::fn::hud::BSP_MainMenu_Construct, A_MULTI_MENU_CTOR = ::game::exe::fn::hud::BSP_MultiMenu_Construct,   // thiscall(m) -> eax
     A_LUA_RUN_STRING = ::game::exe::fn::script::BSP_LuaMachine_RunString,          // thiscall(lm, const char*, 0, 0, 2), ret 10h
     A_MAINMENU_START_MUSIC = ::game::exe::fn::mainMenu::startTitleMusic,    // thiscall(x)
-    A_GAME_ACCEPT_INVITE = ::game::exe::fn::other::BSP_Game_AcceptPendingInvite,      // () -> al
-    A_GAME_RAISE_MP_MENU = ::game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu,      // thiscall(game)
     A_TREE_FIND_4C8B80 = ::game::exe::fn::shared::fn_4C8B80,        // thiscall(tree, it* out, key*), ret 8 -> eax = it*
     A_SAVE_MIDWAY_PREEXISTED = ::game::exe::fn::other::BSP_LegacySave_MidwayFolderPreexisted,  // thiscall(save) -> al
     A_AWARD_ACHIEVEMENT_ID = ::game::exe::fn::other::BSP_AwardRegistry_GetAchievementId,    // thiscall(reg, str*), ret 4 -> eax
@@ -1177,7 +1175,7 @@ template <class E> inline void game_enter_frontend_shell_4e4000(E& e, u32 g) {
     }
     call_v(e, A_MAINMENU_START_MUSIC, e.r32(e.r32(A_G_E198AC) + 0x58), {});
     e.w32(g + 0x5D4, 5);
-    if ((call_i(e, A_GAME_ACCEPT_INVITE, 0, {}) & 0xFF) != 0) call_v(e, A_GAME_RAISE_MP_MENU, g, {});
+    e.w32(::game::exe::var::data::acceptedInvite, 0);
     call_v(e, A_NSTR_ASSIGN, s54, {::game::exe::var::text::GA_HM});
     bool bl;
     {

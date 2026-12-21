@@ -380,7 +380,6 @@ inline void __fastcall beginLoadingScreen(int32_t kind) {
 
 // ---------------------------------------------------------------- pages of the main menu
 
-inline void scrollBy(const GuiListbox* list, int32_t rows) { game::guiListboxScrollBy(list, rows); }
 inline void selectIndex(const GuiListbox* list, int32_t index) { game::guiListboxSelectIndex(list, index); }
 inline void enableSelection(const GuiListbox* list) { vcall<void, 0x80>(list, 1); }                      // guess
 
@@ -432,7 +431,19 @@ inline void placeList(MainMenuScreen* self) {
     game::guiWidgetSetListenerFields(self->list, &self->pageListener, 0);
 }
 
-// fromStart = selects the first row, otherwise the one selected before
+// Rows carry logical keys. The listbox selects by position.
+constexpr int32_t topKeys[] = {0, 2, 3, 6};
+constexpr int32_t libraryKeys[] = {0, 1, 2, 3, 4, 6};
+
+template <size_t N>
+inline int32_t visibleIndex(const int32_t (&keys)[N], int32_t& saved) {
+    for (int32_t i = 0; i < static_cast<int32_t>(N); ++i) {
+        if (keys[i] == saved) return i;
+    }
+    saved = keys[0];
+    return 0;
+}
+
 inline void __fastcall buildTopLevelPage(MainMenuScreen* self, int /*edx*/, uint8_t fromStart) {
     const uint8_t* const rowUsable = ptr<const uint8_t>(game::kRowUsable);
     const Ptr32<const char>* const rowTexts = ptr<const Ptr32<const char>>(game::kRowTexts);                   // "FE.main_singleplayer" ...
@@ -444,7 +455,7 @@ inline void __fastcall buildTopLevelPage(MainMenuScreen* self, int /*edx*/, uint
     setListener(self->list, nullptr);
     clearRows(self->list);
     setActive(self->list, 1);
-    for (int32_t k = 0; k < 7; ++k) {
+    for (int32_t k : topKeys) {
         GuiWidget* const row = cloneWidget(self->rowTemplate);
         insertRow(self->list, row);
         setVisible(row, 1);
@@ -452,9 +463,9 @@ inline void __fastcall buildTopLevelPage(MainMenuScreen* self, int /*edx*/, uint
         setText(row, rowTexts[k]);
         row->valueD8 = static_cast<uint32_t>(k);
     }
-    scrollBy(self->list, 2);
-    scrollBy(self->list, 3);
-    selectIndex(self->list, fromStart != 0 ? 0 : global<int32_t>(game::kLastTopRow));
+    int32_t& saved = global<int32_t>(game::kLastTopRow);
+    if (fromStart) saved = topKeys[0];
+    selectIndex(self->list, visibleIndex(topKeys, saved));
     setListener(self->list, &self->listListener);
     enableSelection(self->list);
     showCommands("", kNoGlyph, 1);
@@ -519,13 +530,13 @@ inline void __fastcall buildTacticalLibraryPage(MainMenuScreen* self) {
     setVisible(self->widget41C, 0);
     clearRows(self->list);
     game::mainMenuStartTitleMusic(self);
-    for (int32_t k = 0; k < 7; ++k) {
+    for (int32_t k : libraryKeys) {
         GuiWidget* const row = cloneWidget(self->rowTemplate);
         insertRow(self->list, row);
         setText(row, rowTexts[k]);
         row->valueD8 = static_cast<uint32_t>(k);
     }
-    selectIndex(self->list, global<int32_t>(game::kRowOfPage3));
+    selectIndex(self->list, visibleIndex(libraryKeys, global<int32_t>(game::kRowOfPage3)));
     setVisible(self->list, 1);
     setActive(self->list, 1);
     enableSelection(self->list);

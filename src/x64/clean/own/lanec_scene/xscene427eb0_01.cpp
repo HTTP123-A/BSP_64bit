@@ -350,45 +350,6 @@ s32 RenderCommandQueue_GetCurrentContext(RenderCommandQueue* self) {
     return self->field_30;
 }
 
-// B21820
-void D3D9Renderer_SetVertexShaderConstantsF(D3D9Renderer* self, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg3 != 0) {
-        s32 value{};
-        if (g_108D6DC != 0) value = exe::Renderer_EnterOptionalGuard(self);
-        callInterface(self->field_1A10.get(), 94, {arg1, arg2, arg3});
-        ++self->field_1BD8;
-        self->field_1BE0 += arg3 * 16;
-        if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(self, value);
-    }
-}
-
-// B218C0
-void D3D9Renderer_SetPixelShaderConstantsF(D3D9Renderer* self, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg3 != 0) {
-        s32 value{};
-        if (g_108D6DC != 0) value = exe::Renderer_EnterOptionalGuard(self);
-        callInterface(self->field_1A10.get(), 109, {arg1, arg2, arg3});
-        ++self->field_1BDC;
-        self->field_1BE4 += arg3 * 16;
-        if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(self, value);
-    }
-}
-
-// B24460
-// to polish: 4 places without a name
-void D3D9Renderer_SetRenderStateCached(D3D9Renderer* self, s32 arg1, s32 arg2) {
-    s32 value{};
-    if (g_108D6DC != 0) value = exe::Renderer_EnterOptionalGuard(self);
-    if (at<u8>(self, arg1 + 64) == 0 || at<s32>(self, arg1 * 4 + 276) != arg2) {
-        at<u8>(self, arg1 + 64) = 1;
-        at<s32>(self, arg1 * 4 + 276) = arg2;
-        auto* child_1A10 = self->field_1A10.get();
-        callVirtual(child_1A10, 57, {child_1A10, arg1, arg2});
-        ++self->field_1BA0;
-    }
-    if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(self, value);
-}
-
 // B48DE0
 s32 LogicalIndexStream_GetBaseIndex(LogicalIndexStream* self) {
     return self->baseIndex;
@@ -511,9 +472,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::fn_A6FD10), "lanec_scene", "function_A6FD10", GAME_REGISTERS(function_A6FD10)},
     {EXE_ROW(fn::scene::ParticleTemporary_Destroy), "lanec_scene", "ParticleTemporary_Destroy", GAME_STDCALL(ParticleTemporary_Destroy)},
     {EXE_ROW(fn::scene::RenderCommandQueue_GetCurrentContext), "lanec_scene", "RenderCommandQueue_GetCurrentContext", GAME_MEMBER(RenderCommandQueue_GetCurrentContext)},
-    {EXE_ROW(fn::render::BSP_D3D9Renderer_SetVertexShaderConstantsF), "lanec_scene", "D3D9Renderer_SetVertexShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetVertexShaderConstantsF)},
-    {EXE_ROW(fn::render::BSP_D3D9Renderer_SetPixelShaderConstantsF), "lanec_scene", "D3D9Renderer_SetPixelShaderConstantsF", GAME_MEMBER(D3D9Renderer_SetPixelShaderConstantsF)},
-    {EXE_ROW(fn::d3D9Renderer::setRenderStateCached), "lanec_scene", "D3D9Renderer_SetRenderStateCached", GAME_MEMBER(D3D9Renderer_SetRenderStateCached)},
     {EXE_ROW(fn::scene::LogicalIndexStream_GetBaseIndex), "lanec_scene", "LogicalIndexStream_GetBaseIndex", GAME_MEMBER(LogicalIndexStream_GetBaseIndex)},
     {EXE_ROW(fn::planes::BSP_Plane_Transform), "lanec_scene", "Plane_Transform", GAME_MEMBER(Plane_Transform)},
     {EXE_ROW(fn::scene::forgetWorldPlace), "lanec_scene", "Transform_InvalidateValidDescendants", GAME_MEMBER(Transform_InvalidateValidDescendants)},

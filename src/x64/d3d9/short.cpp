@@ -2,7 +2,7 @@
 // the 32-bit mod, unchanged) works out the same device calls directly and leaves the renderer's own notes as the long way leaves them. This file is its other half: it carries the calls out, under one lock.
 // [d3d9] short_path=1 short way, 2 = the long way draws and every call is compared with what the short way would have made (lines "short_path" in the log); short_groups = 1 shadow + 2 reflection + 4 drsh + 8 scene (15)
 // short_ab=N: N frames short, N frames long, in turn. Anything it does not know (skins, instances, new classes) goes the long way by itself.
-#include "../clean/gen_src/modules/render_core/short_path.cpp"
+#include "clean/gen_src/modules/render_core/short_path.cpp"
 #include "short.h"
 #include "../clean/asmx64.h"
 #include "direct.h"

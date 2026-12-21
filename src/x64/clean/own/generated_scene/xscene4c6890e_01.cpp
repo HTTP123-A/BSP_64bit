@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xscene4c6890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -195,15 +196,16 @@ void SceneRecordPlayerSlot_Destroy(SceneRecordPlayerSlot* self) {
 
 // 4CB030
 World* World_Construct(World* self) {
-    part<s32>(self->dt, 0) = kTable_World;
-    part<s32>(self->dt, 12) = 0;
-    part<s32>(self->dt, 16) = 0;
-    part<s32>(self->dt, 20) = 0;
-    exe::function_BF7CD1(&self->biasFrac, 12, 97, kFunction_ParentList_InitializeRawHeaderStorage, kFunction_ParentList_DestroyRawHeaderCallback);
+    self->table = kTable_World;
+    self->size = 0;
+    self->last = 0;
+    self->first = 0;
+    exe::function_BF7CD1(&self->headers, 12, 97, kFunction_ParentList_InitializeRawHeaderStorage, kFunction_ParentList_DestroyRawHeaderCallback);
+    auto& state = ::world::start(self);
     auto* object = &self->field_4B0;
     object->field_4 = exe::World_CreateMatrixVectorSentinel();
     object->field_8 = 0;
-    self->isRunning = 1;
+    state.active = 1;
     return self;
 }
 

@@ -91,7 +91,7 @@ void pilotRetreat(Call& call) {
 }
 void pilotStopCloseToShip(Call& call) {
     Unit* const unit = call.object(0);
-    if (unit != nullptr && weapons(unit)->command.get() == commandOf(Order::CloseToShip)) stopAttack(unit);
+    if (unit != nullptr && firstCommand(weapons(unit)) == commandOf(Order::CloseToShip)) stopAttack(unit);
 }
 // PilotBomb(squadron, target): the way of bombing that its planes are made for
 void pilotBomb(Call& call) {
@@ -197,10 +197,9 @@ Unit* markAt(const Vec3& place) {
 // SetFireTarget(unit, unit, place or nil)
 void setFireTargetOf(Call& call) {
     const Unit* const unit = call.object(0);
-    WeaponDirector* const director = unit != nullptr ? weapons(unit) : nullptr;
-    if (director == nullptr) return;
-    const bool none = call.read(1, [](const LuaObject* o) { return lua_cpp::isNil(o); });
-    setFireTarget(director, none ? nullptr : call.isUnit(1) ? call.object(1) : markAt(call.vector(1)));
+    if (unit == nullptr) return;
+    Unit* const target = call.isNil(1) ? nullptr : call.isUnit(1) ? call.object(1) : markAt(call.vector(1));
+    if (WeaponDirector* const director = weapons(unit)) setFireTarget(director, target);
 }
 void getFireTarget(Call& call) {
     const Unit* const unit = call.object(0);
@@ -226,7 +225,7 @@ void unitGetAttackTarget(Call& call) {
         target = fireTarget(director);
     } else if (const Command* const command = director != nullptr ? activeCommand(director) : nullptr) {
         const int32_t kind = targetKind(command);
-        if (kind == kAtUnit || kind == kAtUnitToo) target = unitOf(*activeTarget(director));
+        if (kind == kAtUnit || kind == kAtUnitToo) target = orderedUnit(director);
     }
     call.pushUnit(target != nullptr && target->isDead == 0 ? target : nullptr);
 }

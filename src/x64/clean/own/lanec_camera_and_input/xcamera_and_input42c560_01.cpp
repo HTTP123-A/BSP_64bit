@@ -1,12 +1,13 @@
 // xcamera_and_input42c560_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "xcamera_and_input42c560_calls.h"
 
 namespace game::xcamera_and_input42c560 {
 namespace {
 // 42C560
 s32 CameraMover_GetChaseMatrix(CameraMover* self, s32 arg1) {
-    std::memcpy(pointer<void>(arg1), &self->field_2B8, 64u);
+    std::memcpy(pointer<void>(arg1), ::camera_input::mover(self).aim.data(), 64u);
     return arg1;
 }
 
@@ -128,7 +129,8 @@ void TorpedoViewCamera_SetTarget(TorpedoViewCamera* self, Observer* target) {
     auto* camera = g_E188A8->camera.get();
     if (!(camera->flags & 2)) exe::Transform_RefreshWorldMatrix(camera);
     auto* copy4x4X87 = exe::Matrix_Copy4x4X87(&self->field_74, &camera->world);
-    self->field_3A8 = self->field_A4;
+    ::camera_input::mode(self).offset = self->field_A4;
+    ::camera_input::publish(self);
     auto* observer_142 = self->field_384.observer_14.get();
     self->field_3AC = self->field_A8;
     self->field_3B0 = self->field_AC;
@@ -140,14 +142,16 @@ void TorpedoViewCamera_SetTarget(TorpedoViewCamera* self, Observer* target) {
     self->field_3C8 = self->field_8C;
     if (!observer_142) {
         self->field_39C = self->field_A4;
-        self->field_3A0 = self->field_A8;
-        self->field_3A4 = self->field_AC;
+        ::camera_input::mode(self).slide = self->field_A8;
+        ::camera_input::mode(self).distance = self->field_AC;
+        ::camera_input::publish(self);
         return;
     }
     if (observer_142->field_C8 == 0) exe::EntityPose_RefreshWorld(observer_142, copy4x4X87);
     self->field_39C = observer_142->field_FC;
-    self->field_3A0 = observer_142->field_100;
-    self->field_3A4 = observer_142->field_104;
+    ::camera_input::mode(self).slide = observer_142->field_100;
+    ::camera_input::mode(self).distance = observer_142->field_104;
+    ::camera_input::publish(self);
 }
 
 // 4313D0

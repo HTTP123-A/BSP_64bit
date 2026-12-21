@@ -33,14 +33,16 @@ for d in roots:
                 try: files[p] = open(p, encoding='latin1').read()
                 except OSError: pass
 structs = collections.defaultdict(list); asserts = {}
-import bisect
+import bisect, functools
 def closing(s, br, k):          # position after the brace that closes the one before k (br: positions of all braces)
     i = bisect.bisect_left(br, k); d = 1
     while d and i < len(br): d += 1 if s[br[i]] == '{' else -1; i += 1
     return br[i - 1] + 1 if not d else len(s)
 for p, s in files.items():
-    br = [m.start() for m in re.finditer(r'[{}]', s)] if 'struct' in s or 'class' in s else []
-    for m in re.finditer(r'\b(?:struct|class)\s+(?:alignas\(\d+\)\s*)?(\w+)\s*(?:final\s*)?(?::[^{;]*)?\{', s):
+    br = None
+    definitions = re.finditer(r'\b(?:struct|class)\s+(?:alignas\(\d+\)\s*)?(\w+)\s*(?:final\s*)?(?::[^{;]*)?\{', s) if 'struct' in s or 'class' in s else ()
+    for m in definitions:
+        if br is None: br = [b.start() for b in re.finditer(r'[{}]', s)]
         k = closing(s, br, m.end())
         packs = re.findall(r'#\s*pragma\s+pack\s*\(\s*(push\s*,\s*(\d+)|pop|(\d+))', s[:m.start()]); pk = []
         for x in packs:
@@ -49,6 +51,7 @@ for p, s in files.items():
             else: pk.append(int(x[2]))
         structs[m[1]].append((p, s.count('\n', 0, m.start()) + 1, s[m.end():k - 1], pk[-1] if pk else 8))
     for m in re.finditer(r'static_assert\s*\(\s*sizeof\s*\(\s*([\w:]+)\s*\)\s*==\s*(0x[0-9A-Fa-f]+|\d+)', s): asserts[m[1].split('::')[-1]] = int(m[2], 0)
+@functools.lru_cache(maxsize=4096)
 def members(body):
     b = re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S)
     b = re.sub(r'\{[^{}]*\}', ';', b); b = re.sub(r'\{[^{}]*\}', ';', b)            # bodies of member functions / initialisers
@@ -115,17 +118,31 @@ if os.path.exists(ET):
 hls = TOP + '/src/x64/tests/gunbot/host_layout_scan.py'
 if os.path.exists(hls):
     r = subprocess.run([sys.executable, '-B', hls, *[x for x in roots if 'clean/own' not in x]], capture_output=True, text=True, errors='replace')
+    if r.returncode: sys.exit('host_layout_scan failed: ' + r.stderr)
     for l in r.stdout.splitlines():
         q = l.split('\t')
         if len(q) >= 4 and q[0] == 'WIDE' and q[3].lstrip().startswith('struct'): hostrows.append(('WIDE', 'CERTAIN', q[2], q[1], 'unnamed %s, its address goes to exe code: %s' % (q[3][:60], q[4][:80] if len(q) > 4 else '')))
         if len(q) >= 4 and q[0] in ('WIDE', 'CERTAIN'):
             t_ = re.sub(r'^(const\s+|static\s+)*', '', q[3]).split('::')[-1].strip(' *&')
             cross[t_].add('host object handed to exe code (%s)' % q[1]); hosthit[t_] = q[1]
+def ancestors(path):
+    while True:
+        yield path
+        parent = os.path.dirname(path)
+        if parent == path: break
+        path = parent
+
 rows = list(hostrows)
 for t, why in sorted(cross.items()):
     if t not in structs: continue
-    near = lambda q: max(len(os.path.commonpath([os.path.abspath(q), os.path.abspath(u)])) for u in uses[t]) if uses[t] else 0
-    cand = sorted(structs[t], key=lambda d: -near(d[0]))
+    cand = structs[t]
+    if len(cand) > 1 and uses[t]:
+        # Index common paths once, instead of comparing every definition with every use.
+        locations = {os.path.abspath(u) for u in uses[t]}
+        prefixes = {os.path.normcase(p) for u in locations for p in ancestors(u)}
+        def near(d):
+            return next((len(p) for p in ancestors(os.path.abspath(d[0])) if os.path.normcase(p) in prefixes), 0)
+        cand = sorted(cand, key=near, reverse=True)
     if uses[t] and all(not w.startswith(('Legacy32', 'exe.tsv', 'host')) for w in why) and len(structs[t]) > 1 and os.path.dirname(os.path.abspath(cand[0][0])) not in {os.path.dirname(os.path.abspath(u)) for u in uses[t]}: continue   # name only: another struct of that name
     structs[t] = cand + []; memo.clear()
     p, ln, _, _ = structs[t][0]; where = '%s:%d' % (os.path.relpath(p, TOP), ln); sev = 'CERTAIN' if any(not w.startswith('guest view') for w in why) else 'LIKELY'
@@ -134,6 +151,7 @@ for t, why in sorted(cross.items()):
     if t in asserts and r64 and r64[2] and r32 and asserts[t] in (r32[0], r64[0]) and r32[0] != r64[0]: rows.append(('SIZE', sev, t, where, 'static_assert %d; 32-bit layout %d, x64 layout %d (%s)' % (asserts[t], r32[0], r64[0], 'does not compile in x64: latent, breaks when ported' if asserts[t] == r32[0] else 'the exe reads 32-bit offsets')))
 # BYVAL: rows of our C++ and exe.tsv signatures
 for p, s in files.items():          # rows: the functions a Rep table or REPLACE() of the SAME file names
+    if 'REPLACE' not in s and ('"' not in s or ('0x' not in s and 'EXE_ROW(' not in s)): continue
     rowfn = {m[1].split('::')[-1] for m in re.finditer(r'\{\s*(?:0x[0-9A-Fa-f]+|EXE_ROW\(\s*[\w:]+\s*\))\s*,\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*(?:&)?([\w:]+)\s*\}', s)} | set(re.findall(r'\bREPLACE\s*\(\s*0x[0-9A-Fa-f]+\s*,\s*\w+\s*,\s*(\w+)\s*\)', s))
     if not rowfn: continue
     for m in re.finditer(r'\b(\w+)\s*\(([^()]*)\)\s*(?:const\s*)?\{', s):

@@ -30,6 +30,7 @@ struct Tex : Obj {
 };
 struct Buf : Obj {
     u32 bytes; DWORD usage, fvf = 0; D3DFORMAT fmt; D3DPOOL pool; u32 mem = 0, lastLock = 0; u8* hi = nullptr; struct Open { u32 tid, depth; std::vector<std::pair<u32, u32>> r; }; std::vector<Open> open;   // ranges locked for writing, per thread
+    std::vector<std::pair<u32, u32>> spareRanges;   // Keep one empty range list between locks.
     Buf(Dev* d, Kind k, u32 n, DWORD u, D3DFORMAT f, D3DPOOL p); ~Buf() override;
 };
 struct Decl : Obj { std::vector<D3DVERTEXELEMENT9> el; Decl(Dev* d) : Obj(K_DECL, d) {} };

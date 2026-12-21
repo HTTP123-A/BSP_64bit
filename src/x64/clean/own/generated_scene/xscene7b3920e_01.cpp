@@ -1,5 +1,6 @@
 // xscene7b3920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene7b3920e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -79,35 +80,21 @@ void Model_CollectNumberedNoteNodes(Model* self, s32 extra, Object_8* object) {
     if (local.field_1C >= 16u) exe::free(local.field_8.field_0);
 }
 
-// 7ED380
-void EntityGroup_KillMembersArray(EntityGroup* self, s32 arg1) {
-    const s32 value_3CC = self->field_3CC;
-    s32 value = value_3CC - 1;
-    if (value_3CC - 1 >= 0) {
-        auto* object = &self->items_3D0[value];
-        do {
-            exe::MissionEntity_Kill(object->missionEntity_0, arg1);
-            --value;
-            --object;
-        } while (value >= 0);
-    }
-}
-
 // 7EF8F0
 Vec3* World_ClampPointToMapBounds(World* self, Vec3* to, Vec3* to2) {
     to->x = to2->x;
     to->y = to2->y;
     to->z = to2->z;
-    const float x = self->field_7128 - 1.0f;
-    const float x2 = self->field_711C + 1.0f;
+    const float x = ::map::edgeOf(self).east - 1.0f;
+    const float x2 = ::map::edgeOf(self).west + 1.0f;
     float x3 = to->x;
     if (x2 > x3) {
         x3 = x2;
     }
     else if (x3 > x) x3 = x;
     to->x = x3;
-    const float x4 = self->field_7124 - 1.0f;
-    const float x5 = 1.0f + self->field_7130;
+    const float x4 = ::map::edgeOf(self).north - 1.0f;
+    const float x5 = 1.0f + ::map::edgeOf(self).south;
     const float z = to->z;
     if (x5 > z) {
         to->z = x5;
@@ -208,7 +195,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::EntityPath_ActivateLoadPoints), "auto_scene", "EntityPath_ActivateLoadPoints", GAME_MEMBER(EntityPath_ActivateLoadPoints)},
     {EXE_ROW(fn::other::BSP_Node_AppendChildrenByNamePrefix), "auto_scene", "Node_AppendChildrenByNamePrefix", GAME_REGISTERS(Node_AppendChildrenByNamePrefix)},
     {EXE_ROW(fn::models::BSP_Model_CollectNumberedNoteNodes), "auto_scene", "Model_CollectNumberedNoteNodes", GAME_REGISTERS(Model_CollectNumberedNoteNodes)},
-    {EXE_ROW(fn::entityGroup::killMembersArray), "auto_scene", "EntityGroup_KillMembersArray", GAME_MEMBER(EntityGroup_KillMembersArray)},
     {EXE_ROW(fn::other::BSP_World_ClampPointToMapBounds), "auto_scene", "World_ClampPointToMapBounds", GAME_MEMBER(World_ClampPointToMapBounds)},
     {EXE_ROW(fn::other::BSP_PlayerRecord_SetSceneCheckResult), "auto_scene", "PlayerRecord_SetSceneCheckResult", GAME_MEMBER(PlayerRecord_SetSceneCheckResult)},
     {EXE_ROW(fn::other::BSP_PlayerRecord_IsSceneCheckSet), "auto_scene", "PlayerRecord_IsSceneCheckSet", GAME_MEMBER(PlayerRecord_IsSceneCheckSet)},

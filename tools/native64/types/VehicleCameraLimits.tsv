@@ -1,0 +1,8 @@
+type	VehicleCameraLimits
+shell	LimitShell	10
+native	VehicleCameraLimits
+field	0	4	leftmost	leftmost	copy
+field	4	4	rightmost	rightmost	copy
+field	8	4	lowest	lowest	copy
+field	C	4	highest	highest	copy
+row	78E230	initLimits	make

@@ -44,12 +44,15 @@ Vec3* startFromSphere(SphereKind* kind, const FlyingEmitter* from, Vec3* place, 
     return velocity;
 }
 Vec3* startFromArea(AreaKind* kind, const FlyingEmitter* from, Vec3* place, Vec3* velocity) {
-    const float share = from->share(), part = randomFraction(), around = randomFraction() * kFullTurn;
-    const float away = kind->angleOverRadius->at(part * 100.0f) * kDegree;
+    const float share = from->share(), radius = kind->radius->at(share);
+    const float part = randomFraction(), around = randomFraction() * kFullTurn;
+    const float turns = kind->angleOverRadius->at(part * 100.0f) / 360.0f;
+    const float away = turns * kFullTurn;
     const Vec3 outwards{std::cos(around), 0.0f, std::sin(around)};
     const Vec3 way = turned(*from, {std::sin(away) * outwards.x, std::cos(away), std::sin(away) * outwards.z});
-    *place = from->place + outwards * (std::sqrt(part) * kind->radius->at(share));
-    *velocity = way * (kind->speedOverRadius->at(part * 100.0f) * kind->newSpeed->at(share));
+    *place = from->place + outwards * radius * std::sqrt(part);
+    const float speedShare = kind->speedOverRadius->at(part * 100.0f);
+    *velocity = way * kind->newSpeed->at(share) * speedShare;
     return velocity;
 }
 

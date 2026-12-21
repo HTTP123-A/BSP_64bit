@@ -1,0 +1,35 @@
+type	LeakCurve
+shell	Leaks	0x40
+native	LeakCurve
+field	0x0	4	-	-	ignore(class table stays in the shared shell)
+field	0x4	4	oldSpacing	spacing	copy
+field	0x8	4	mostPerSecond	mostPerSecond	copy
+field	0xC	4	displacement	displacement	copy
+field	0x10	4	ship	ship	ptr->ptr
+field	0x14	4	count	count	copy
+field	0x18	4	leak	leak	ptr->ptr
+field	0x1C	4	water	water	ptr->ptr
+field	0x20	4	places	places	ptr->ptr(12)
+field	0x24	1	hasWater	hasWater	copy
+field	0x25	3	-	-	ignore(padding)
+field	0x28	4	waterSum	waterSum	copy
+field	0x2C	4	leakSum	leakSum	copy
+field	0x30	4	oldSlope	slope	copy
+field	0x34	4	oldScale	scale	copy
+field	0x38	4	oldDamage	damage	copy
+field	0x3C	4	oldSeconds	seconds	copy
+row	74E7B0	constructLeaks	make
+row	74E7F0	destructLeaks	end
+row	74F090	addLeak	use
+row	74F490	initLeaks	use
+row	74E830	clearLeaks	use
+row	74E860	setLeaks	use
+row	74E8F0	sumWater	use
+row	74E9C0	sumOfZones	use
+row	74EC50	resetForWreck	use
+row	74EDC0	readLeaks	use
+row	74EF20	writeLeaks	use
+row	74F2E0	torqueOfWater	use
+row	74F440	addLeakAt	use
+row	74F930	stepLeaks	use
+row	74FA80	floodedShare	use

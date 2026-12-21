@@ -118,11 +118,30 @@ void removeRing(WaveField* self, Ring* ring) {
         if (self->rings[i].get() == ring) { self->rings.removeUnordered(i); break; }
     release(ring);
 }
-void writeRing(const Ring& ring, RingPoint* points) {
-    const float far = ring.radius / 0.5f, side = std::sqrt(far * far - ring.radius * ring.radius);       // a triangle with equal sides around the circle
-    const Vec3 corners[3] = {{0, 0, far}, {side, 0, -ring.radius}, {-side, 0, -ring.radius}};
-    const float strength = ring.left / ring.life * ring.strength;
-    for (int i = 0; i < 3; ++i) points[i] = {ring.place + corners[i], ring.place, ring.radius, ring.bornAt, strength, ring.speed};
+void writeRings(const Array<Ref<Ring>>& rings, RingPoint* points) {
+    for (s32 i = 0; i < rings.count; i += 4) {
+        const s32 n = std::min(4, rings.count - i);
+        const Ring* batch[4];
+        for (s32 j = 0; j < 4; ++j) batch[j] = rings[i + (j < n ? j : 0)].get();
+        const auto load = [&](float Ring::*field) {
+            return _mm_set_ps(batch[3]->*field, batch[2]->*field, batch[1]->*field, batch[0]->*field);
+        };
+        const __m128 radius = load(&Ring::radius), far = _mm_add_ps(radius, radius);
+        float sides[4], strengths[4];
+        _mm_storeu_ps(sides, _mm_sqrt_ps(_mm_sub_ps(_mm_mul_ps(far, far), _mm_mul_ps(radius, radius))));
+        _mm_storeu_ps(strengths, _mm_mul_ps(_mm_div_ps(load(&Ring::left), load(&Ring::life)), load(&Ring::strength)));
+        for (s32 j = 0; j < n; ++j) {
+            const Ring& ring = *batch[j];
+            const Vec3 centre = ring.place;
+            const float back = centre.z + -ring.radius;                        // as place + corner in the exe: the same bits for -0 and NaN
+            const auto emit = [&](float x, float z) {
+                *points++ = {{x, centre.y + 0.0f, z}, centre, ring.radius, ring.bornAt, strengths[j], ring.speed};
+            };
+            emit(centre.x + 0.0f, centre.z + ring.radius * 2);
+            emit(centre.x + sides[j], back);
+            emit(centre.x + -sides[j], back);
+        }
+    }
 }
 
 // ---- where a line meets the waves (a shell or a depth charge that falls in): the line is halved until its piece is at most 1 m long.
@@ -191,10 +210,7 @@ void updateRings(WaveField* self) {
     show(model, true);
     VertexStream* stream = model->geometry->streams[0].get();
     auto* points = static_cast<RingPoint*>(stream->lock(3 * count, 0, 0));
-    for (const Ref<Ring>& ring : self->rings) {
-        writeRing(*ring.get(), points);
-        points += 3;
-    }
+    writeRings(self->rings, points);
     stream->unlock();
     Section* section = sectionOf(model);
     section->primitiveCount = count;

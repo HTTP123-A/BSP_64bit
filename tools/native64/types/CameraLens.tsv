@@ -1,0 +1,25 @@
+type	CameraLens
+shell	CameraLensShell	440
+native	CameraLens
+field	0	178	-	-	ignore(node)
+field	178	4	-	-	ignore(the draw distance stays in the camera: the renderer's exe code reads it there (B1DFF0), the ocean and the world write it there)
+field	17C	8	-	-	ignore(viewport)
+field	184	4	fog	fog	ptr->ptr
+field	188	3C	-	-	ignore(pose)
+field	1C4	4	angle	angle	copy
+field	1C8	C	-	-	ignore(aspect)
+field	1D4	4	nearest	nearest	copy
+field	1D8	4	farthest	farthest	copy
+field	1DC	260	-	-	ignore(matrices)
+field	43C	4	depth	depth	ptr->ptr
+row	B6FBB0	setFieldOfView	use
+row	B6FBF0	setNearest	use
+row	B6FC10	setFarthest	use
+row	B6FC30	angleAcross	use
+row	B6FCF0	projectionOf	use
+row	B6FEB0	depthScaleOf	use
+row	B6FEC0	setDepthScale	use
+row	B70DE0	animateCamera	use
+row	B71940	setFog	use
+row	B71A80	constructCamera	make
+row	B71F10	destroyCamera	end

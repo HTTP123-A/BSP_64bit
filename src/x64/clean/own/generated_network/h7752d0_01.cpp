@@ -1,4 +1,5 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h7752d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -20,6 +21,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
     else {
         auto* child_C = sessionTransport_188->field_C.get();
         char* p = pointer<char>(at<s32>(child_C, 0));
+        checked::checkIterator(p != child_C);
         object = pointer<Object_4>(at<s32>(p, 8));
     }
     String string{};
@@ -297,7 +299,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
         char* characters3 = pointer<char>(at<s32>(sessionTransport_1882->field_C.get(), 0));
         auto* child_C2 = sessionTransport_1882->field_C.get();
         string2.characters.address = addressOf(characters3);
-        if (characters3 == child_C2) characters3 = string2.characters.get();
+        checked::checkIterator(characters3 != child_C2);
         object4 = pointer<Object_4>(at<s32>(characters3, 8));
     }
     if (object4 != peer) self->field_12B = u8(self->field_12B + 255);
@@ -388,6 +390,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
     else {
         auto* child_C3 = sessionTransport_1883->field_C.get();
         char* p16 = pointer<char>(at<s32>(child_C3, 0));
+        checked::checkIterator(p16 != child_C3);
         object7 = pointer<Object_4>(at<s32>(p16, 8));
     }
     if (object7 == peer && (self->field_F4 != 1 || self->field_168 == 0)) {

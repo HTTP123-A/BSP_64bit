@@ -49,16 +49,14 @@ struct UnitOwnerEntity {
     s32 field_1E4;
     u32 field_1E8;
     u8 unknown_1EC[0xA0];
-    s32 field_28C;
-    u8 unknown_290[0x4];
-    s32 field_294;
+    u8 unknown_28C[0xC];
     u32 field_298;
     u8 unknown_29C[0x8];
     List field_2A4;
     u8 unknown_2AC[0x4];
     ObserverMember9348 field_2B0;
     u8 unknown_2B4[0x50];
-    float field_304;
+    u8 movedCost[4];   // +304: units::RoleState::cost
 };
 static_assert(sizeof(UnitOwnerEntity) == 0x308);
 struct Object_4 {

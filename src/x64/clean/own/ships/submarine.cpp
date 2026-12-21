@@ -1,5 +1,7 @@
 // submarine.cpp - depth levels of a submarine, what it can do at which depth, and its place in saved games.
+#include "own/ships/unit_state.h"
 #include "ship_calls.h"
+#include "../hot_node.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
@@ -58,9 +60,16 @@ float heightAfter(Submarine* s, float seconds) {
     if (s->needsAir || catapultNeedsSurface(s)) goal = 0.0f;
     const float speed = bodyVelocity(s->body.get()).y;
     const auto move = [&](float target) {
-        const float phase = std::min(seconds, std::fabs(target - speed) / kind.diveAcceleration);
-        const float reached = speed + std::copysign(kind.diveAcceleration * phase, target > speed ? 1.0f : -1.0f);
-        height += 0.5f * (reached + speed) * phase + (seconds - phase) * target;
+        const bool single = (game::cpu().cw & 0x300) == 0;
+        const auto rounded = [single](double v) { return single ? hot::roundTo24Bits(v) : v; };
+        const float duration = std::fabs(target - speed) / kind.diveAcceleration;
+        const float phase = duration > seconds ? seconds : duration;
+        const double change = rounded(double(kind.diveAcceleration) * phase);
+        const float reached = float(rounded(target > speed ? speed + change : speed - change));
+        // Store the height at the end of acceleration before adding the steady motion.
+        const double average = 0.5 * rounded(double(reached) + speed);
+        height = float(rounded(height + rounded(average * phase)));
+        height = float(rounded(height + rounded(double(seconds - phase) * target)));
     };
     if (height < goal - kNear) {
         move(kind.riseSpeed - s->diveForce);
@@ -80,13 +89,13 @@ s32 readyCatapults(const Unit* ship) {
 }
 void launch(Submarine* s, u32 a, u32 b) {                                    // on the surface: at once. Near it: the catapult gets ready
     if (heightOf(s) > surfaceLimit(s) && s->hasCatapult) return launchPlane(s, a, b);
-    if (heightOf(s) >= s->depths[kPeriscopeDepth] + 2.0f || s->isLaunching) return;
+    if (heightOf(s) >= s->depths[kPeriscopeDepth] + 2.0f || ::units::stateOf(s).launch.launching) return;
     Watcher* const place = std::find_if(std::begin(s->launched), std::end(s->launched), [](const Watcher& w) { return !w.target || w.target->isDead; });
     if (place == std::end(s->launched)) return;
     watch(place, nullptr);
     for (Unit* part = s->firstPart.get(); part; part = part->nextPart.get())
         if (part->is(kCatapult) && deviceIsReady(part)) {
-            s->isLaunching = 1;
+            ::units::stateOf(s).launch.launching = 1;
             stepOneself(part, 0.0f);
             return;
         }

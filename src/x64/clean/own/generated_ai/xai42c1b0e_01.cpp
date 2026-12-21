@@ -1,5 +1,6 @@
 // xai42c1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "own/auto/checked_iterators.h"
 #include "xai42c1b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -34,19 +35,10 @@ void RandomWander_Retarget(RandomWander* self) {
 
 // 42C3D0
 void Target_AccumulateClampedShake(Target* self, float contribution) {
-    self->field_1C0 = contribution + self->field_1C0;
-    const float x_1C0 = self->field_1C0;
-    const float x_1C8 = self->field_1C8;
-    if (x_1C8 > x_1C0) {
-        self->field_1C0 = x_1C8;
-        return;
-    }
-    const float x_1C4 = self->field_1C4;
-    if (!(x_1C0 > x_1C4)) {
-        self->field_1C0 = x_1C0;
-        return;
-    }
-    self->field_1C0 = x_1C4;
+    auto& pose = ::camera_input::mover(self);
+    pose.shake = contribution + pose.shake;
+    pose.clamp(pose.minimum);
+    ::camera_input::publish(self);
 }
 
 // 42EDD0

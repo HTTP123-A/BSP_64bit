@@ -1,0 +1,28 @@
+type	EnginePower
+shell	Engines	0x104
+native	EnginePower
+field	0	18	-	-	ignore(component_and_sound_state)
+field	18	4	throttle	throttle	copy
+field	1C	4	throttleRate	throttleRate	copy
+field	20	4	target	target	copy
+field	24	4	changeDelay	changeDelay	copy
+field	28	C	-	-	ignore(flight_and_loudness)
+field	34	4	speed	speed	copy
+field	38	4	speedWanted	speedWanted	copy
+field	3C	4	speedRate	speedRate	copy
+field	40	18	-	-	ignore(timers_and_engine_sound)
+field	58	4	engine.handle	engineSound	ptr->ptr
+field	5C	28	-	-	ignore(engine_and_siren_parameters)
+field	84	4	siren.handle	sirenSound	ptr->ptr
+field	88	28	-	-	ignore(siren_and_wind_parameters)
+field	B0	4	wind.handle	windSound	ptr->ptr
+field	B4	28	-	-	ignore(wind_and_roar_parameters)
+field	DC	4	roar.handle	roarSound	ptr->ptr
+field	E0	24	-	-	ignore(roar_parameters_and_loops)
+row	7CD520	beginEngines	make
+row	7EB270	onFlightState	use
+row	7EB380	step	use
+row	7EC490	endEngines	use
+row	7EC5A0	loadEngineClass	use
+row	7E0B80	loadEngineState	use
+row	7E0D20	saveEngineState	use

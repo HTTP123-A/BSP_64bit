@@ -1,6 +1,7 @@
 // xai410e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ai/bot_states.h"
 #include "xai410e00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -40,44 +41,24 @@ void BotStatePairs_ShiftBackward(Object_6* object, Object_6* object2, s32 arg3) 
     }
 }
 
+const bool registryTwins = native64::registerTwin<ai::BotStatesShell, ai::BotStates, native64::BotStatesMarshal, ai::Registries::owners>();
+
 // 411350
 s32 BotStateRegistry_IndexOf(BotStateRegistry* self, s32 arg1) {
-    auto* object = &self->field_4;
-    auto* child_4 = object->field_4.get();
-    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
-    for (;;) {
-        auto* child_8 = object->field_8.get();
-        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_4 == child_8) return -1;
-        checked::checkIterator(addressOf(child_4) < object->field_8.address);
-        if (child_4->field_4 == arg1) {
-            checked::checkIteratorRange(object->field_4.address, object->field_8.address);
-            checked::checkIterator(addressOf(object) == addressOf(object));
-        }
-        checked::checkIterator(addressOf(child_4) < object->field_8.address);
-        child_4 = advance(child_4, 8);
+    // The original scans through a match and still writes the missing index.
+    const auto& names = ai::statesOf(self);
+    for (const auto& entry : names.items) {
+        if (native64::shellAddress(entry.state) == u32(arg1)) checked::checkIterator(names.items.size() <= names.capacity);
     }
+    return -1;
 }
 
 // 4113C0
 s32 BotStateRegistry_FindName(BotStateRegistry* self, s32 arg1) {
-    auto* object = &self->field_4;
-    auto* child_4 = object->field_4.get();
-    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
-    for (;;) {
-        auto* child_8 = object->field_8.get();
-        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
-        checked::checkIterator(addressOf(object) == addressOf(object));
-        if (child_4 == child_8) return 0;
-        checked::checkIterator(addressOf(child_4) < object->field_8.address);
-        if (child_4->field_4 == arg1) {
-            checked::checkIterator(addressOf(child_4) < object->field_8.address);
-            return child_4->field_0;
-        }
-        checked::checkIterator(addressOf(child_4) < object->field_8.address);
-        child_4 = advance(child_4, 8);
-    }
+    const auto& names = ai::statesOf(self);
+    for (const auto& entry : names.items)
+        if (native64::shellAddress(entry.state) == u32(arg1)) return s32(native64::shellAddress(entry.name));
+    return 0;
 }
 
 // 411430
@@ -113,21 +94,16 @@ Logic_error_std* function_411560(Logic_error_std* self, u32 arg1) {
 // 4116D0
 void BotStateRegistry_Destroy(BotStateRegistry* self) {
     self->profileWord00 = kTable_BotStateRegistry;
-    auto* child_4 = self->field_4.field_4.get();
-    if (child_4) exe::free(child_4);
-    self->field_4.field_4.address = 0;
-    self->field_4.field_8.address = 0;
-    self->field_10 = 0;
+    auto* block = ai::statesOf(self).block;
+    ai::Registries::owners().drop(ai::Registries::key(self));
+    auto& vector = ai::stateVectorOf(self);
+    vector.first = vector.last = vector.limit = 0;
+    if (block) exe::free(block);
 }
 
 // 411810
 BotStateRegistry* BotStateRegistry_ScalarDelete(BotStateRegistry* self, u32 arg1) {
-    self->profileWord00 = kTable_BotStateRegistry;
-    auto* child_4 = self->field_4.field_4.get();
-    if (child_4) exe::free(child_4);
-    self->field_4.field_4.address = 0;
-    self->field_4.field_8.address = 0;
-    self->field_10 = 0;
+    BotStateRegistry_Destroy(self);
     if (arg1 & 1) exe::free(self);
     return self;
 }

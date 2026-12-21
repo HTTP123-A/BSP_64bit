@@ -1,6 +1,7 @@
 // xai9b33a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9b33a0e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -124,7 +125,7 @@ void BotApproachLand_Update(BotApproachLand* self, s32 arg1, float x2) {
         if (child_C) {
             validateSite = callVirtual<Object_5*>(child_C, 69);
             if (validateSite) {
-                auto* resolveObject = exe::CommandTarget_ResolveObject(callVirtual<s32>(self->field_C.get(), 69) + 88);
+                auto* resolveObject = as<Object_5>(::weapons::director::ordersOf(callVirtual<WeaponDirector*>(self->field_C.get(), 69)).slots[0].target.resolve());
                 if (!resolveObject) {
                     validateSite = resolveObject;
                 }

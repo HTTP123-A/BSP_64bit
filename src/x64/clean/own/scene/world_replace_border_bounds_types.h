@@ -18,8 +18,7 @@ struct ZoneList {
 };
 struct World {
     u8 unknown_0[0x711C];
-    Vec3 borderFirst;                                                     // x smallest, z largest
-    Vec3 borderSecond;
+    u8 movedMapEdge[0x18];                                                // map::edgeOf
     ZoneList borderZones[4];
 };
 #pragma pack(pop)

@@ -1,5 +1,6 @@
 // xscene428d30_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xscene428d30_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../weapons/parts/weapon_groups.h"   // HUD-DOTS: weapon_groups::isMissileLauncher
@@ -254,7 +255,7 @@ void HudWeaponGroup_LayoutSightsForKind(HudWeaponGroup* self, s32 kind) {
                 auto* entityPose_403 = self->entityPose_40.get();
                 if (entityPose_403->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_403, refreshWorld);
                 exe::Direction_ToPitchYaw(advance(&entityPose_403->world, 32), &local.field_18, &local.field_14);
-                local.field_8 = g_E188A8->field_19FC->field_1C4;
+                local.field_8 = optics::camera(g_E188A8->field_19FC.get()).angle;
                 local.field_8 = float(local.field_8 * 0.5);
                 exe::Math_TangentX87Float(local.field_8);
                 self->field_E0 = 0;

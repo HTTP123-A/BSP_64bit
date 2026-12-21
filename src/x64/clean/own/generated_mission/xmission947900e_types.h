@@ -240,8 +240,7 @@ struct PlaneSquadronTickableEntity {
     u8 unknown_C4[0x90];
     Ref<SizedStoragePool> sizedStoragePool_154;
     s32 field_158;
-    u8 unknown_15C[0x130];
-    s32 field_28C;
+    u8 unknown_15C[0x134];
 };
 static_assert(sizeof(PlaneSquadronTickableEntity) == 0x290);
 struct SceneUnit {

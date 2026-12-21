@@ -112,7 +112,6 @@ inline float stepped(float value, float target, float most) { thiscall<void, ::g
 inline float yawRate(const void* shipClass, float rudder, float speed) { return thiscall<float, ::game::exe::fn::helm::yawRate>(shipClass, rudder, speed, 1.0f); }
 inline float yawRateNow(const Unit* ship, float rudder) { return thiscall<float, ::game::exe::fn::ship::yawRateNow>(ship, rudder); }
 inline float turnBetween(float a, float b) { return stdcall_<float, ::game::exe::fn::math::turnBetween>(a, b); }                    // a - b, -pi .. pi
-inline void approach(SmoothedValue& value, float target, float seconds) { thiscall<void, ::game::exe::fn::math::approach>(&value, target, seconds); }
 inline void directionOf(float heading, float out[2]) { thiscall<void, ::game::exe::fn::math::directionOf>(out, heading); }
 inline void fillInOrder(Helm& helm, float throttle, float rudder, u8 isEmergency, s32 steps) { thiscall<void, ::game::exe::fn::helm::fillInOrder>(&helm, throttle, rudder, static_cast<u32>(isEmergency), steps); }
 inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out{}; /* 815440 leaves +8 and +1D..1F unset: zeroed so no reader sees old stack */ thiscall<void, ::game::exe::fn::helm::clampOrder>(&out, throttle, rudder, isEmergency); return out; }
@@ -152,6 +151,10 @@ inline bool isFarOutside(const Vec3& place, float margin) { return thiscall<bool
 inline bool leavesOnItsOwn(const Unit* ship) { return thiscall<bool, ::game::exe::fn::border::leavesOnItsOwn>(ship, 1); }      // ? no order keeps it here
 struct BorderExit { u32 unknown00, number; };
 inline const BorderExit* exitAt(const Vec3& place) { return thiscall<const BorderExit*, ::game::exe::fn::border::exitAt>(owners::game<Ref<Game>>().get(), &place); }
+
+inline void* shipStorage(u32 count, u32 stride) {
+    return allocate(count > UINT32_MAX / stride ? UINT32_MAX : count * stride);
+}
 
 // ---- failures
 inline bool unitHasFailure(const Unit* unit, const String* name, u32 value, u8* answer) { return thiscall<bool, ::game::exe::fn::failure::unitHasFailure>(unit, name, value, answer); }

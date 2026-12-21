@@ -2,6 +2,7 @@
 // Names marked (guess) come from use only.
 #pragma once
 #include "gui_types.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 
 namespace gui {
 
@@ -145,11 +146,10 @@ struct Unit : Entity {
     int32_t partySlot;                   // +1B4: 8 = nobody
     uint8_t unknown1B8[0x30];
     UnitRecon recon[3];                  // +1E8: by side
-    Ptr32<UnitGroup> group;              // +284
+    uint8_t movedGroup[4];               // +284: the unit group lives in units::RoleState::group: groupOf()
     uint8_t unknown288[0x4];
-    uint32_t value28C;                   // +28C
-    uint8_t unknown290[0x64];
-    float visibility;                    // +2F4: 0 = hidden, 1 = seen
+    uint8_t unknown28C[0x68];            // +28C: the spawn request lives in units::RoleState
+    uint8_t movedVisibility[4];          // +2F4: 0 = hidden, 1 = seen: lives in units::RoleState::visibility
     uint8_t unknown2F8[0x50];
     Ptr32<void> squadronOrders;          // +348
     uint8_t unknown34C[0x20];
@@ -206,9 +206,10 @@ struct Unit : Entity {
     Unit* leader() const { return planes[0]; }
     Unit* plane(int32_t i) const { return static_cast<uint32_t>(i) <= 4 ? static_cast<Unit*>(planes[i]) : nullptr; }
 };
+inline UnitGroup* groupOf(const Unit* unit) { return reinterpret_cast<UnitGroup*>(static_cast<uintptr_t>(::units::roleOf(unit).group)); }   // its unit group (formation), 0 = none
 static_assert(offsetof(Unit, classObject) == 0x170 && offsetof(Unit, id) == 0x174 && offsetof(Unit, ownerSlot) == 0x188);
 static_assert(offsetof(Unit, helmSlot) == 0x1AC && offsetof(Unit, partySlot) == 0x1B4 && offsetof(Unit, recon) == 0x1E8);
-static_assert(offsetof(Unit, group) == 0x284 && offsetof(Unit, value28C) == 0x28C && offsetof(Unit, visibility) == 0x2F4);
+static_assert(offsetof(Unit, movedGroup) == 0x284 && offsetof(Unit, movedVisibility) == 0x2F4);
 static_assert(offsetof(Unit, squadronOrders) == 0x348 && offsetof(Unit, fullHealth) == 0x36C && offsetof(Unit, health) == 0x370);
 static_assert(offsetof(Unit, flag379) == 0x379 && offsetof(Unit, members) == 0x394 && offsetof(Unit, planeCount) == 0x3CC);
 static_assert(offsetof(Unit, planes) == 0x3D0 && offsetof(Unit, shellSpeed) == 0x498 && offsetof(Unit, rangeSquared) == 0x49C);
@@ -356,8 +357,6 @@ struct Game {
     float stepTime;                      // +21F0: length of this step of the game
     uint8_t unknown21F4[0xE8];
     uint8_t presenceDirty;               // +22DC
-    uint8_t unknown22DD[0x4D7B];
-    uint32_t request;                    // +7058: not 0: one is running (guess)
 };
 static_assert(offsetof(Game, inputConfiguration) == 0x3C && offsetof(Game, state) == 0x5D4 && offsetof(Game, mission) == 0x5FC);
 static_assert(offsetof(Game, gameMode) == 0x614 && offsetof(Game, oneSlotAlways) == 0x61C && offsetof(Game, hudOff) == 0x61F);
@@ -369,7 +368,6 @@ static_assert(offsetof(Game, cameraNode) == 0x19FC && offsetof(Game, scriptHost)
 static_assert(offsetof(Game, viewer) == 0x1ED4 && offsetof(Game, session) == 0x1EF0 && offsetof(Game, paused) == 0x218C);
 static_assert(offsetof(Game, objectives) == 0x21A4 && offsetof(Game, dialogue) == 0x21E4 && offsetof(Game, subtitles) == 0x21E8);
 static_assert(offsetof(Game, frameTime) == 0x21EC && offsetof(Game, stepTime) == 0x21F0 && offsetof(Game, presenceDirty) == 0x22DC);
-static_assert(offsetof(Game, request) == 0x7058);
 inline Game* theGame() { return global<Ptr32<Game>>(game::kGame); }
 inline Unit* controlledUnit() { return global<Ptr32<Unit>>(game::kControlledUnit); }
 inline int32_t localSide() { return theGame()->players[theGame()->localPlayer]->side; }

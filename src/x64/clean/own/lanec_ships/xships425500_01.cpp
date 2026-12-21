@@ -466,46 +466,6 @@ Object_15* SessionDeferred_AllocateMessageNode(s32 arg1, s32 arg2, s32* to) {
     return allocate2;
 }
 
-// 8356D0
-float function_8356D0(Object_4* self) {
-    return self->field_244;
-}
-
-// 8356E0
-float function_8356E0(Object_5* self) {
-    return self->field_244;
-}
-
-// 835AC0
-void WeaponDirector_LatchCruiseFields(WeaponDirector* self, float x1, float x2, float x3) {
-    const float x = !(x1 > 0.0f) ? -0.0f - x1 : x1;
-    const bool yes = 0.01f > x;
-    self->field_243 = yes;
-    if (!yes) {
-        self->field_244 = x1;
-        self->field_248 = x3;
-        return;
-    }
-    self->field_244 = x2;
-    self->field_248 = x3;
-}
-
-// 9DFFB0
-void ShipAi_SetDesiredSteering(ShipAi* self, float x1) {
-    ShipAi* shipAi = pointer<ShipAi>(self->turnBudget08 + 8);
-    if (shipAi->field_1C4 != 0) {
-        shipAi->field_368 = 0.0f;
-        shipAi->field_360 = 0.0f;
-        shipAi->field_1C4 = 0;
-    }
-    exe::ShipAi_ClearPathPlan(shipAi);
-    if (-1.0f > x1) {
-        x1 = -1.0f;
-    }
-    else if (x1 > 1.0f) x1 = 1.0f;
-    shipAi->field_1D4 = x1;
-}
-
 // A6FED0
 Object_14* luaF_newCclosure(s32 value, s32 extra, s32 arg1) {
     auto* result = exe::luaM_realloc(value, 0, extra * 16 + 24);
@@ -659,10 +619,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_4F8960), "lanec_ships", "function_4F8960", GAME_MEMBER(function_4F8960)},
     {EXE_ROW(fn::network::BSP_MultiGameLobby_SetSettingForRow1), "lanec_ships", "MultiGameLobby_SetSettingForRow1", GAME_MEMBER(MultiGameLobby_SetSettingForRow1)},
     {EXE_ROW(fn::network::BSP_SessionDeferred_AllocateMessageNode), "lanec_ships", "SessionDeferred_AllocateMessageNode", GAME_STDCALL(SessionDeferred_AllocateMessageNode)},
-    {EXE_ROW(fn::ai::theCall2), "lanec_ships", "function_8356D0", GAME_MEMBER(function_8356D0)},
-    {EXE_ROW(fn::ai::stepCruiseCall2), "lanec_ships", "function_8356E0", GAME_MEMBER(function_8356E0)},
-    {EXE_ROW(fn::director::latchCruise), "lanec_ships", "WeaponDirector_LatchCruiseFields", GAME_MEMBER(WeaponDirector_LatchCruiseFields)},
-    {EXE_ROW(fn::shipAi::setDesiredSteering), "lanec_ships", "ShipAi_SetDesiredSteering", GAME_MEMBER(ShipAi_SetDesiredSteering)},
     {EXE_ROW(fn::ships::luaF_newCclosure), "lanec_ships", "luaF_newCclosure", GAME_REGISTERS(luaF_newCclosure)},
     {EXE_ROW(fn::hud::BSP_GuiListbox_SelectFirstItem), "lanec_ships", "GuiListbox_SelectFirstItem", GAME_MEMBER(GuiListbox_SelectFirstItem)},
     {EXE_ROW(fn::planes::BSP_PlaneSet_Append), "lanec_ships", "PlaneSet_Append", GAME_MEMBER(PlaneSet_Append)},

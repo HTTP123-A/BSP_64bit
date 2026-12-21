@@ -1,0 +1,26 @@
+# kept_effects_borrows.tsv - class table fields from before F7 (22/12) that only load an effect for a feature (owner 12/12: no borrowing).
+# kept_effects.py fails on a borrow not listed here; --fix TABLES applies the last column (drop = take the line out, a number = that effect instead).
+# table	row	field	number	fix	why
+classtables/arcade/bulletclasses.lua	ArcadeTable[197]	ExplDeepUnderWaterArmorEfx	63	drop	only loaded BigBubbles; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[197]	ExplUnderWaterArmorEfx	46	drop	only loaded ImpactBigBombWater; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[197]	ExplAirEfx	339	drop	only loaded rocketpowerbooster; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[197]	TimeOutEfx	709	drop	only loaded MuzzleMissileLaunch; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[197]	WaterTravelEfx	64	drop	only loaded SurfaceBubbles; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[82]	ExplUnderWaterArmorEfx	724	drop	only loaded Turbo_Jet_Flame; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[1008]	ExplGroundEfx	714	13	AamCockpitTick as the ground blast of an AAM: Impact5InchGround (13) instead, a warhead of 10-60 kg
+classtables/arcade/bulletclasses.lua	ArcadeTable[1008]	ExplUnderWaterArmorEfx	716	drop	only loaded AamLockTone; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[1009]	ExplGroundEfx	714	13	AamCockpitTick as the ground blast of an AAM: Impact5InchGround (13) instead, a warhead of 10-60 kg
+classtables/arcade/bulletclasses.lua	ArcadeTable[1009]	ExplUnderWaterArmorEfx	716	drop	only loaded AamLockTone; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[176]	TimeOutEfx	457	drop	only loaded Smokescreen_300m; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[176]	WaterSplashEfx	456	drop	only loaded SmokescreenShipSmoke; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[194]	ExplGroundEfx	714	13	AamCockpitTick as the ground blast of an AAM: Impact5InchGround (13) instead, a warhead of 10-60 kg
+classtables/arcade/bulletclasses.lua	ArcadeTable[194]	ExplUnderWaterArmorEfx	716	drop	only loaded AamLockTone; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[203]	ExplGroundEfx	714	13	AamCockpitTick as the ground blast of an AAM: Impact5InchGround (13) instead, a warhead of 10-60 kg
+classtables/arcade/bulletclasses.lua	ArcadeTable[203]	ExplUnderWaterArmorEfx	716	drop	only loaded AamLockTone; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[184]	TimeOutEfx	457	drop	only loaded Smokescreen_300m; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[184]	WaterSplashEfx	456	drop	only loaded SmokescreenShipSmoke; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[186]	TimeOutEfx	457	drop	only loaded Smokescreen_300m; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[186]	WaterSplashEfx	456	drop	only loaded SmokescreenShipSmoke; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[188]	TimeOutEfx	457	drop	only loaded Smokescreen_300m; kept_effects.h loads it now
+classtables/arcade/bulletclasses.lua	ArcadeTable[188]	WaterSplashEfx	456	drop	only loaded SmokescreenShipSmoke; kept_effects.h loads it now
+classtables/realistic/bulletclasses.lua	RealisticTable[82]	ExplUnderWaterArmorEfx	724	drop	only loaded Turbo_Jet_Flame; kept_effects.h loads it now

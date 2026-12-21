@@ -7,11 +7,6 @@
 
 namespace game::xscene696340e {
 namespace {
-// 696340
-s32 ObserverEndpoint_NotifySlot08(ObserverEndpoint* self) {
-    return exe::ObserverEdges_DispatchSchedule(self, kFunction_ObserverEndpoint_InvokeCallbackSlot08);
-}
-
 // 6AC260
 Vec3* Entity_ForwardXZNormalized(Entity* self, EntityPose* entityPose, Vec3* to) {
     if (self->worldIsFresh == 0) exe::EntityPose_RefreshWorld(self, entityPose);
@@ -331,7 +326,6 @@ ScenePosition* ScenePosition_FromNamedEntity(ScenePosition* self, ScenePropertyB
 void enter_6AC260(Cpu& c) { enterPrivate(c, 1, [&] { return Entity_ForwardXZNormalized(incoming<Entity*>(c.ecx), incoming<EntityPose*>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_ObserverEndpoint_NotifySlot08), "auto_scene", "ObserverEndpoint_NotifySlot08", GAME_MEMBER(ObserverEndpoint_NotifySlot08)},
     {s32(game::exe::fn::other::BSP_Entity_ForwardXZNormalized), "auto_scene", "Entity_ForwardXZNormalized", enter_6AC260},
     {EXE_ROW(fn::buildingPad::setOccupant), "auto_scene", "BuildingPad_SetOccupant", GAME_MEMBER(BuildingPad_SetOccupant)},
     {EXE_ROW(fn::other::BSP_EntryList_RegisterWithManager21D0), "auto_scene", "EntryList_RegisterWithManager21D0", GAME_MEMBER(EntryList_RegisterWithManager21D0)},
@@ -344,7 +338,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Entity_NthPartOfType0C), "auto_scene", "Entity_NthPartOfType0C", GAME_MEMBER(Entity_NthPartOfType0C)},
     {EXE_ROW(fn::other::BSP_ScenePosition_FromNamedEntity), "auto_scene", "ScenePosition_FromNamedEntity", GAME_REGISTERS(ScenePosition_FromNamedEntity)},
 };
-extern "C" const x32::Fn k3a_00696340 = GAME_MEMBER(ObserverEndpoint_NotifySlot08); extern "C" void k3_00696340(x32::Cpu& c) { k3a_00696340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC490 = GAME_MEMBER(BuildingPad_SetOccupant); extern "C" void k3_006AC490(x32::Cpu& c) { k3a_006AC490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC4D0 = GAME_MEMBER(EntryList_RegisterWithManager21D0); extern "C" void k3_006AC4D0(x32::Cpu& c) { k3a_006AC4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AF3D0 = GAME_STDCALL(EntityNetworkId_FromNameStub); extern "C" void k3_006AF3D0(x32::Cpu& c) { k3a_006AF3D0(c); }   // K3 direct target

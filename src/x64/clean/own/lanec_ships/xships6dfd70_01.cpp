@@ -1,3 +1,4 @@
+#include "own/planes/squadron_record.h"
 // xships6dfd70_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships6dfd70_calls.h"
@@ -81,6 +82,7 @@ void ObserverMember938C_OnNotify(WarningManager* self, Object_13* object) {
     auto* result = callVirtual<Observer*>(object, 1);
     if (result == self->observer_14.get()) {
         self->observer_14.address = 0;
+        game::planes::homeEnded(self);
         exe::Observer_UnregisterPair(result, self);
     }
 }

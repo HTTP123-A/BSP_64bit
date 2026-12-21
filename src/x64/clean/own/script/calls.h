@@ -3,6 +3,7 @@
 #include "../shared/owners.h"
 #include "types.h"
 #include "../exe/addresses.h"
+#include "own/weapons/director/state/orders.h"
 
 namespace script { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace script {
@@ -42,6 +43,23 @@ struct Message {
 };
 static_assert(sizeof(Message) == 0x1C);
 inline void send(const Unit* unit, const Message& message, MessageWay way) { thiscall<void, ::game::exe::fn::message::sendToHost>(unit, &message, static_cast<uint32_t>(way), 0); }
+
+// another machine puts or turns a unit (PutTo, EntityTurnToEntity, EntityTurnToPosition)
+struct PlaceMessage : Message {
+    uint8_t reserved[4];
+    uint8_t hasHeading, hasPlace;
+    float heading;
+    int32_t shape;                                                           // of a formation; 0 = none
+    Vec3 place;
+    PlaceMessage(const Vec3& p, int32_t formation, bool turn, float angle)
+        : Message(151, game::exe::var::planes::turnMessage), hasHeading(turn), hasPlace(1),
+          shape(formation), place(p) {
+        reserved[0] = 0;
+        if (turn) heading = angle;
+    }
+    explicit PlaceMessage(float angle) : Message(151, game::exe::var::planes::turnMessage), hasHeading(1), hasPlace(0), heading(angle), shape(0) { reserved[0] = 0; }                      // 7EDEB0: only turned
+};
+static_assert(offsetof(PlaceMessage, place) == 0x2C);
 
 // a text for the end screen on another machine
 struct EndTextMessage : Message {
@@ -153,7 +171,8 @@ inline void give(const Unit* unit, Order order, const CommandTarget& target) { g
 inline const Command* commandByName(const char* name) { return thiscall<const Command*, ::game::exe::fn::commandRegistry::findByName>(name); }
 inline Unit* unitOf(const CommandTarget& target) { return thiscall<Unit*, ::game::exe::fn::crew::orderedTarget>(&target); }
 enum TargetKind : int32_t { kAtUnit = 1, kAtUnitToo = 2 };
-inline const CommandTarget* activeTarget(const WeaponDirector* director) { return thiscall<const CommandTarget*, ::game::exe::fn::planes::orderedTarget>(director); }
+inline const Command* firstCommand(const WeaponDirector* director) { return reinterpret_cast<const Command*>(::weapons::director::ordersOf(director).current()); }      // of the queue
+inline Unit* orderedUnit(const WeaponDirector* director) { return reinterpret_cast<Unit*>(::weapons::director::activeTarget(director).resolve()); }
 inline const Command* activeCommand(const WeaponDirector* director) { return thiscall<const Command*, ::game::exe::fn::director::currentOrder>(director); }
 inline int32_t targetKind(const Command* command) { return vcall<int32_t, 0xC>(command); }
 inline bool hasTarget(const WeaponDirector* director) { return vcall<bool, 0x48>(director, 2); }          // ? 2

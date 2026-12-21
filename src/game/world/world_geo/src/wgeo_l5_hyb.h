@@ -5,6 +5,7 @@
 // l3/l4: rnd3() = one x87 rounding at the caller's precision, st() = FSTP dword, x87copy = FLD/FSTP dword.
 #pragma once
 #include "wgeo_l4.h"
+#include <emmintrin.h>
 namespace wgeo {
 
 // SSE `subss` with the constant [D7A208] = -0.0: -0 - x (not a negation: -0 - (-0) = +0, sNaN -> qNaN)
@@ -109,11 +110,14 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
         e.w32(kTrVb, 0);
     }
     // ---- body (vanilla AF2771..AF30FE), writes at `out`
-    u32 cur = e.r32(t + 0x18C);
+    // The locked vertex buffer is separate from the trail records.
+    const u32 start = e.r32(t + 0x18C);
+    u32 cur = start;
     u32 rec = e.r32(t + 0x188);
     u32 desc = e.r32(t + 0x184);
     const float A = r3((double)e.rf(desc + 0x24) / (double)e.rf(desc + 0x2C));
-    const u32 nx = (u32)((i32)(cur + 1u) % (i32)e.r32(desc + 0x20));
+    const i32 capacity = (i32)e.r32(desc + 0x20);
+    const u32 nx = (u32)((i32)(cur + 1u) % capacity);
     float dir[3];
     for (int k = 0; k < 3; ++k) dir[k] = r3((double)e.rf(rec + 20 * nx + 4 * k) - (double)e.rf(rec + 20 * cur + 4 * k));
     const u32 count = e.r32(t + 0x190);
@@ -129,38 +133,42 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
     if ((i32)count > 0) {
         i32 kk = -lim;                                               // [esp+1C] = 6 - count, +1 per point
         for (u32 i = 0;;) {
-            desc = e.r32(t + 0x184);
-            const u32 nxt = (u32)((i32)(cur + 1u) % (i32)e.r32(desc + 0x20));
+            const u32 nxt = (u32)((i32)(cur + 1u) % capacity);
             const float tt = r3(rnd3((double)(i32)i * D) - 1.0);
             float w = r3(1.0 - rnd3((double)tt * tt));
             if ((i32)i > lim) w = r3(rnd3(1.0 - rnd3((double)kk * C)) * w);
             const double al = rnd3(rnd3(rnd3((double)e.rf(desc + 0x28) - (double)e.rf(rec + 20 * cur + 0x10)) * B) * w);
             colour = (colour & 0x00FFFFFFu) | ((u32)(ftol2(al) & 0xFF) << 24);   // fistp (trunc) low byte -> colour.a
-            const float U = r3((double)(i32)(e.r32(t + 0x18C) + i) * A);
+            const float U = r3((double)(i32)(start + i) * A);
             const u32 p = rec + 20 * cur;
-            for (int k = 0; k < 3; ++k) e.w32(v + 4 * k, x87copy(e.r32(p + 4 * k)));
+            // Quiet signalling NaNs in all four copied words, preserving payloads.
+            const __m128i raw = _mm_set_epi32(e.r32(p + 12), e.r32(p + 8), e.r32(p + 4), e.r32(p));
+            const __m128i mag = _mm_and_si128(raw, _mm_set1_epi32(0x7fffffff));
+            const __m128i nan = _mm_cmpgt_epi32(mag, _mm_set1_epi32(0x7f800000));
+            u32 pos[4];
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(pos), _mm_or_si128(raw, _mm_and_si128(nan, _mm_set1_epi32(0x400000))));
+            for (int k = 0; k < 3; ++k) e.w32(v + 4 * k, pos[k]);
             for (int k = 0; k < 3; ++k) e.wf(v + 0xC + 4 * k, dir[k]);
             e.w32(v + 0x18, colour);
             e.w32(v + 0x1C, m0a);
             e.wf(v + 0x20, U);
             e.w32(v + 0x24, m1a);
             e.wf(v + 0x28, U);
-            e.w32(v + 0x2C, x87copy(e.r32(e.r32(t + 0x188) + 20 * cur + 0xC)));
-            for (int k = 0; k < 3; ++k) e.w32(v + 0x30 + 4 * k, x87copy(e.r32(p + 4 * k)));
+            e.w32(v + 0x2C, pos[3]);
+            for (int k = 0; k < 3; ++k) e.w32(v + 0x30 + 4 * k, pos[k]);
             for (int k = 0; k < 3; ++k) e.wf(v + 0x3C + 4 * k, dir[k]);
             e.w32(v + 0x48, colour);
             e.w32(v + 0x4C, m0b);
             e.wf(v + 0x50, U);
             e.w32(v + 0x54, m1b);
             e.wf(v + 0x58, U);
-            e.wf(v + 0x5C, neg_sub(e.rf(e.r32(t + 0x188) + 20 * cur + 0xC)));
-            rec = e.r32(t + 0x188);
+            e.wf(v + 0x5C, neg_sub(fbits(pos[3])));
             ++kk;
             ++i;
             v += 0x60;
+            if (i == count) break;
             for (int k = 0; k < 3; ++k) dir[k] = r3((double)e.rf(rec + 20 * nxt + 4 * k) - (double)e.rf(rec + 20 * cur + 4 * k));
             cur = nxt;
-            if (!((i32)i < (i32)e.r32(t + 0x190))) break;
         }
     }
     desc = e.r32(t + 0x184);

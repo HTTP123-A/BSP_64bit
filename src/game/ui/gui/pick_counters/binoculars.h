@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // binoculars.h - binoculars
 #pragma once
 #include "../gui_common.h"
@@ -77,8 +80,16 @@ inline void __fastcall toggleBinoculars(HudBinoculars* self, int /*edx*/) {
         self->justRaised = 1;
         self->zoom = 1.0f;
         if (CameraNode* const camera = cameraOf(self)) {
+#ifdef X64_PORT
+            nearPlaneBefore = optics::camera(camera).nearest;
+#else
             nearPlaneBefore = camera->nearPlane;
+#endif
+#ifdef X64_PORT
+            setNearPlane(camera, optics::binocularNear);
+#else
             setNearPlane(camera, 1.5f);
+#endif
         }
     }
     if (isKind(controlledUnit(), 6)) {

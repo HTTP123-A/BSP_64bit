@@ -1,3 +1,4 @@
+#include "own/ships/lever_rates.h"
 // xships64d8d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships64d8d0e_calls.h"
@@ -175,8 +176,8 @@ void HudShipView_BindUnitCamera(HudShipView* self, s32 arg1) {
         if (!exe::Observer_IsPairRegistered(value_1C5, p2)) exe::Observer_RegisterPair(self->field_1C, p2);
     }
     const s32 value_1C6 = self->field_1C;
-    self->field_24 = pointer<UnitInstance>(value_1C6)->field_980;
-    self->field_28 = pointer<UnitInstance>(value_1C6)->field_984;
+    self->field_24 = ::ships::controlsOf(u32(value_1C6)).throttle;
+    self->field_28 = ::ships::controlsOf(u32(value_1C6)).rudder;
     auto* singleton3 = exe::InputManager_GetSingleton(0);
     self->field_34 = singleton3->field_4->field_1BB4;
     self->field_30 = 1;

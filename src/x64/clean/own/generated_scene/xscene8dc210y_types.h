@@ -12,7 +12,6 @@ struct Object_4;
 struct Object_5;
 struct Object_6;
 struct Object_7;
-struct CommandTarget;
 struct GunBot;
 struct Math;
 struct Object_11;
@@ -69,15 +68,10 @@ struct Object_7 {
     u32 field_4;
 };
 static_assert(sizeof(Object_7) == 0x8);
-struct CommandTarget {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(CommandTarget) == 0x4);
 struct GunBot {
     u8 unknown_0[0x34];
     s32 field_34;
-    CommandTarget field_38;
-    u8 unknown_3C[0x14];
+    u8 unknown_38[0x18];
     Ref<EntityPose> entityPose_50;
     u8 unknown_54[0x4];
     Ref<Object_14> field_58;

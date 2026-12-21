@@ -314,7 +314,7 @@ long atol(const char* s) { return strtol(s, nullptr, 10); }
 int atoi(const char* s) { return static_cast<int>(atol(s)); }
 char* itoa(int v, char* buf, int radix) {
     char* p = buf;
-    unsigned long val = static_cast<uint32_t>(v);
+    uint32_t val = static_cast<uint32_t>(v);                               // 32 bits on Linux too: a long has 64 there, and -1 came out as -18446744069414584321
     if (radix == 10 && v < 0) { *p++ = '-'; val = 0u - val; }
     char* first = p;
     do {

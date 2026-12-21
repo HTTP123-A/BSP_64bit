@@ -22,16 +22,6 @@ Object_2* two_vectors_clear(Object_2* self) {
     return self;
 }
 
-// 939F70
-float function_939F70(Object_3* self) {
-    return self->field_38;
-}
-
-// 939F80
-float function_939F80(Object_4* self) {
-    return self->field_34;
-}
-
 // 946970
 float SpawnManager_SumRequestValue(SpawnManager* self, s32 arg1) {
     auto* child_0 = self->field_4->field_0.get();
@@ -106,8 +96,6 @@ TStack_PAVZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet* f
 x32::Rep rows[] = {
     {EXE_ROW(fn::unitLife::hasBreakPointsA), "auto_mixed", "function_92BEA0", GAME_MEMBER(function_92BEA0)},
     {EXE_ROW(fn::other::two_vectors_clear_009318d0), "auto_mixed", "two_vectors_clear", GAME_MEMBER(two_vectors_clear)},
-    {EXE_ROW(fn::shared::fn_939F70), "auto_mixed", "function_939F70", GAME_MEMBER(function_939F70)},
-    {EXE_ROW(fn::shared::fn_939F80), "auto_mixed", "function_939F80", GAME_MEMBER(function_939F80)},
     {EXE_ROW(fn::spawnManager::sumRequestValue), "auto_mixed", "SpawnManager_SumRequestValue", GAME_MEMBER(SpawnManager_SumRequestValue)},
     {EXE_ROW(fn::mixed::function_94CB00), "auto_mixed", "function_94CB00", GAME_MEMBER(function_94CB00)},
     {EXE_ROW(fn::mixed::function_94CB20), "auto_mixed", "function_94CB20", GAME_MEMBER(function_94CB20)},
@@ -121,8 +109,6 @@ extern "C" const x32::Fn k3a_00946970 = GAME_MEMBER(SpawnManager_SumRequestValue
 extern "C" const x32::Fn k3a_0094CB50 = GAME_MEMBER(function_94CB50); extern "C" void k3_0094CB50(x32::Cpu& c) { k3a_0094CB50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094CC50 = GAME_MEMBER(function_94CC50); extern "C" void k3_0094CC50(x32::Cpu& c) { k3a_0094CC50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094CE00 = GAME_MEMBER(function_94CE00); extern "C" void k3_0094CE00(x32::Cpu& c) { k3a_0094CE00(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00939F70 = GAME_MEMBER(function_939F70); extern "C" void k3_00939F70(x32::Cpu& c) { k3a_00939F70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00939F80 = GAME_MEMBER(function_939F80); extern "C" void k3_00939F80(x32::Cpu& c) { k3a_00939F80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

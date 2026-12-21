@@ -1,0 +1,97 @@
+type	Projectile
+shell	Flight	0xD4
+native	Projectile
+field	0x0	4	-	-	ignore(table for virtual calls)
+field	0x4	4	-	-	ignore(class used by factories and flight)
+field	0x8	C	-	-	ignore(velocity used by motion and saves)
+field	0x14	4	-	-	ignore(shooter kind saved by the archive)
+field	0x18	4	-	-	ignore(side saved by the archive)
+field	0x1C	4	-	-	ignore(player saved by the archive)
+field	0x20	1	-	-	ignore(hit flag saved by the archive)
+field	0x21	1	oldFlag21	flag21	copy
+field	0x22	2	-	-	ignore(padding)
+field	0x24	4	-	-	ignore(water trail used by effects)
+field	0x28	4	-	-	ignore(air trail used by effects)
+field	0x2C	C	-	-	ignore(trail position used by effect updates)
+field	0x38	C	-	-	ignore(acceleration used by launch and the archive)
+field	0x44	1	-	-	ignore(water mode used by generated motion)
+field	0x45	1	-	-	ignore(impact display set by the rack)
+field	0x46	2	-	-	ignore(padding)
+field	0x48	C	-	-	ignore(carrier velocity added by gun fire)
+field	0x54	4	-	-	ignore(time used by ticks and saves)
+field	0x58	4	-	-	ignore(penetration passed to collision)
+field	0x5C	1	-	-	ignore(trail flag used by spawn)
+field	0x5D	3	-	-	ignore(padding)
+field	0x60	C	-	-	ignore(settled position used by pose updates)
+field	0x6C	C	-	-	ignore(previous position used by collision)
+field	0x78	4	oldAim[0]	aim[0]	copy
+field	0x7C	4	oldAim[1]	aim[1]	copy
+field	0x80	4	oldAim[2]	aim[2]	copy
+field	0x84	4	oldAim[3]	aim[3]	copy
+field	0x88	4	oldAim[4]	aim[4]	copy
+field	0x8C	4	oldAim[5]	aim[5]	copy
+field	0x90	1	oldAimSet	aimSet	copy
+field	0x91	3	-	-	ignore(padding)
+field	0x94	4	-	-	ignore(owner grace used by binding and saves)
+field	0x98	4	-	-	ignore(launcher observer table)
+field	0x9C	C	-	-	ignore(launcher list links)
+field	0xA8	1	-	-	ignore(launcher observer active byte)
+field	0xA9	3	-	-	ignore(padding)
+field	0xAC	4	-	-	ignore(launcher watched by the entity)
+field	0xB0	2	-	-	ignore(launcher id saved by the archive)
+field	0xB2	2	-	-	ignore(padding)
+field	0xB4	4	-	-	ignore(owner observer table)
+field	0xB8	C	-	-	ignore(owner list links)
+field	0xC4	1	-	-	ignore(owner observer active byte)
+field	0xC5	3	-	-	ignore(padding)
+field	0xC8	4	-	-	ignore(owner watched by collision)
+field	0xCC	4	-	-	ignore(enclosing entity used by pose and collision)
+field	0xD0	4	-	-	ignore(damage multiplier used by saves and bullet queries)
+row	6E22D0	newShotPart	make
+row	6E2670	newBomb	make
+row	6FC960	newDepthCharge	make
+row	856050	newTorpedo	make
+row	6FF3F0	newDummy	make
+row	6FE950	newDummyKamikaze	make
+row	6E7B00	newBullet	make
+row	70CAE0	newFlakShell	make
+row	7CFD20	newPlane	make
+row	6E25A0	endShotPart	end
+row	6E2490	flightSpeed	use
+row	6E2540	damageFactor	use
+row	6E2550	setDamageFactor	use
+row	6E6900	ageOwner	use
+row	6E65F0	slowDown	use	through(bullet)
+row	6E7CD0	bulletSpeed	use	through(bullet)
+row	6E2890	bombSpeed	use	through(bomb)
+row	6E2850	bombFactor	use	through(bomb)
+row	6E1300	bombStep	use	through(step)
+row	6E2A20	endBomb	use	through(bomb)
+row	6E7DE0	endBullet	use	through(bullet)
+row	7D03A0	endPlane	use	through(plane)
+row	8598B0	recentShot	use	arg(1)
+row	72BF10	createShot	make
+row	6E2980	adjustedBombSpeed	use
+row	6E2970	adjustedBombFactor	use
+row	6E7DB0	adjustedBulletSpeed	use
+row	6FFA40	submarineStep	use	through(step)
+row	701460	targetStep	use	through(step)
+row	7AB8C0	newParatrooper	make
+row	74E0F0	newReconPlane	make
+row	6FF800	newDummySubmarine	make
+row	700A20	newDummyTarget	make
+row	85E9C0	newWaterMine	make
+row	80AB40	newRocket	make
+row	74E2D0	newLargeReconPlane	make
+row	84C920	newSmallReconPlane	make
+row	7D7720	newLevelBomber	make
+row	7DD9B0	newFighter	make
+row	951B60	newDiveBomber	make
+row	951C40	newTorpedoBomber	make
+row	951D20	newKamikaze	make
+row	80ACF0	endRocket	use	through(bomb)
+row	6FE8B0	endDummy	use	through(bomb)
+row	8562A0	endTorpedo	use	through(bomb)
+row	6FF920	endDummySubmarine	use	through(bomb)
+row	6FF550	deleteDummy	use	through(bomb)
+row	6FF540	deleteDummyFromShot	end

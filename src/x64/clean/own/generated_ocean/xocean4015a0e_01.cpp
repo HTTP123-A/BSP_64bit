@@ -1,5 +1,6 @@
 // xocean4015a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xocean4015a0e_calls.h"
 #include "own/ocean/shadow_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -94,7 +95,7 @@ Vector2f* Vector2f_ComponentMaximum(Vector2f* self, Object_8* object, Object_9* 
 // B9F0A0
 // to polish: long
 void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transform* transform) {
-    double value_1D4 = transform->field_1D4;
+    double value_1D4 = optics::camera(transform).nearest;
     if (1.5 > value_1D4) value_1D4 = 1.5;
     const ::game::ocean::ShadowParts shadow = ::game::ocean::shadowPartsOf(self);   // by hand 20.12: +498, +49C and +60C belong to the 64-bit owner of the sea
     auto* sceneNode_11C = self->sceneNode_11C.get();
@@ -116,30 +117,30 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         self->field_CC = 1;
         exe::Camera_SetRenderModeAndMask(transform, 3);
         transform->field_174 = 0;
-        auto* systemFogOwner_184 = self->camera_D0->systemFogOwner_184.get();
-        exe::SystemFogOwner_SetColor08(systemFogOwner_184, exe::AmbientLight_GetColor(transform->ambientLight_184));
+        auto* systemFogOwner_184 = static_cast<SystemFogOwner*>(optics::camera(self->camera_D0.get()).fog);
+        exe::SystemFogOwner_SetColor08(systemFogOwner_184, exe::AmbientLight_GetColor(optics::fogAddress(transform)));
         s32 value = 0;
         do {
-            auto* systemFogOwner_1842 = self->camera_D0->systemFogOwner_184.get();
-            exe::SystemFogOwner_SetDirectionalColor28(systemFogOwner_1842, exe::FogOwner_GetDirectionalColor(transform->ambientLight_184, value), value);
+            auto* systemFogOwner_1842 = static_cast<SystemFogOwner*>(optics::camera(self->camera_D0.get()).fog);
+            exe::SystemFogOwner_SetDirectionalColor28(systemFogOwner_1842, exe::FogOwner_GetDirectionalColor(optics::fogAddress(transform), value), value);
             ++value;
         } while (value < 4);
-        exe::SystemFogOwner_SetScalar68(self->camera_D0->systemFogOwner_184, 0.5f);
-        exe::SystemFogOwner_SetScalar78(self->camera_D0->systemFogOwner_184, 0);
-        exe::SystemFogOwner_SetScalar6C(self->camera_D0->systemFogOwner_184, 0);
-        exe::SystemFogOwner_SetScalar70(self->camera_D0->systemFogOwner_184, 2e+03f);
+        exe::SystemFogOwner_SetScalar68(optics::fogAddress(self->camera_D0.get()), optics::reflectionFogDensity);
+        exe::SystemFogOwner_SetScalar78(optics::fogAddress(self->camera_D0.get()), 0);
+        exe::SystemFogOwner_SetScalar6C(optics::fogAddress(self->camera_D0.get()), 0);
+        exe::SystemFogOwner_SetScalar70(optics::fogAddress(self->camera_D0.get()), optics::reflectionFogEnd);
         Object_16 local2{};
         exe::Camera_GetField190(transform, &local2);
         auto* camera_D0 = self->camera_D0.get();
         part<u8>(local2.field_0, 3) = 0;
         exe::Camera_SetClearColorWord(camera_D0, local2.field_0);
-        local.field_0 = bitsOf(transform->field_1C4);
+        local.field_0 = bitsOf(optics::camera(transform).angle);
         exe::Camera_SetFieldOfView(self->camera_D0, local.field_0);
         auto* camera_D02 = self->camera_D0.get();
         local.field_0 = bitsOf(transform->field_1C8);
         exe::Camera_SetAspectRatio(camera_D02, local.field_0);
         exe::Camera_SetNearPlane(self->camera_C8, value_1D4);
-        local.field_0 = bitsOf(transform->field_1D8);
+        local.field_0 = bitsOf(optics::camera(transform).farthest);
         exe::Camera_SetFarPlane(self->camera_C8, local.field_0);
         exe::Camera_SetRenderModeAndMask(self->camera_D0, 4);
         exe::Camera_SetClearFlags(self->camera_C8, 7);
@@ -176,12 +177,12 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         transform->field_174 = 1;
         self->camera_C8->screenScale = float(1.0);
         exe::Camera_SetNearPlane(self->camera_C8, value_1D4);
-        local.field_0 = bitsOf(transform->field_1D8);
+        local.field_0 = bitsOf(optics::camera(transform).farthest);
         auto* camera_C8 = self->camera_C8.get();
         local.field_0 = bitsOf(float(floatOf(local.field_0) * 0.5));
         exe::Camera_SetFarPlane(camera_C8, local.field_0);
         auto* camera_C82 = self->camera_C8.get();
-        local.field_0 = bitsOf(transform->field_1C4);
+        local.field_0 = bitsOf(optics::camera(transform).angle);
         exe::Camera_SetFieldOfView(camera_C82, local.field_0);
         auto* camera_C83 = self->camera_C8.get();
         local.field_0 = bitsOf(transform->field_1C8);
@@ -243,7 +244,7 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         void* projectionMatrix = pointer<void>(exe::Camera_GetProjectionMatrix(transform));
         exe::Camera_SetProjectionMatrix(self->camera_D0, projectionMatrix);
     }
-    exe::Camera_SetSystemFogOwner(shadow.camera, transform->ambientLight_184);
+    exe::Camera_SetSystemFogOwner(shadow.camera, optics::fogAddress(transform));
     exe::Material_SetTextureSlot(self->material_12C, 1, shadow.picture);
     const s32 result5 = exe::function_B0D0F0(g_F8D39C);
     exe::Material_SetTextureSlot(self->material_12C, 6, result5);

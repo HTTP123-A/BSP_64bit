@@ -84,6 +84,13 @@ inline constexpr KeptEffect kKeptEffects[] = {
     {"Thunder Hang", "engine: storm, number 402"},
     {"SonarPing", "engine: sonar"},
 };
+// ---- effects that belong to one feature of ours (owner 12/12: a feature owns its effect, never borrows a slot of a weapon, ship or class).
+// A new feature's Effects row takes a number in kFeatureEffectFirst .. kFeatureEffectLast and a line in kKeptEffects (that loads it, not a class).
+// The older feature rows keep their numbers (C++ and the exe patch name them). No class table field may name any of them, and no class field is
+// a preload in disguise: tools/checks/kept_effects.py (borrows; the ones left from before are in tools/checks/kept_effects_borrows.tsv, --fix takes
+// them out of the tables). Sounds of features play through these effects (their Sample parts), so this one list covers sounds too.
+inline constexpr int kFeatureEffectFirst = 950, kFeatureEffectLast = 999;
+inline constexpr int kOlderFeatureEffects[] = {714, 716, 724, 900, 901, 902, 903};   // AamCockpitTick, AamLockTone, Turbo_Jet_Flame, EFX_JetFlame_S..XL
 // asked for by stock scripts, but effects.lua never had them (checked too): nothing to load, the script gets no effect
 inline constexpr const char* kNoSuchEffects[] = {"MachinegunHitWater", "MachinegunHitGround", "LargeBombExplosionGround"};
 }  // namespace effects

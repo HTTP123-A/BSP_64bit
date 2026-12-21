@@ -1,5 +1,6 @@
 // xeffectsb84f70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xeffectsb84f70e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -9,6 +10,7 @@ namespace {
 // B84F70
 SystemFogOwner* SystemFogOwner_ScalarDeletingDestructor(SystemFogOwner* self, u32 arg1) {
     self->nativeVtable00 = kTable_SystemFogOwner;
+    optics::endFog(self);
     exe::RefCounted_DestroyBase(self);
     if (arg1 & 1) exe::free(self);
     return self;

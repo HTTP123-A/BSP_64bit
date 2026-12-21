@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // xplanes7beee0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes7beee0_calls.h"
@@ -32,7 +33,7 @@ s32 PlaneTickElement_CommitStepPose(ReconPlaneUnitInstance* self, Object_6* obje
         multiply4x4 = exe::Matrix_Multiply4x4(matrix, local, &entityPose2->world);
     }
     exe::Matrix_Copy4x4X87(&self->field_614, multiply4x4);
-    if (self->field_1C8 != 0) return exe::Matrix_Copy4x4X87(matrix, &self->field_1D0);
+    // the pose without a jump of another machine (+1C8, +1D0) is the pose itself since N1: the game has no multiplayer
     return exe::Matrix_Copy4x4X87(matrix, advance(self, -668));
 }
 
@@ -69,17 +70,11 @@ s32* function_7C3670(s32* self) {
 
 // 7C3F60
 s32 WeaponController_FirstSlotOrdnance(WeaponController* self) {
-    if (self->field_994 <= 0) return 0;
-    auto* object = &self->field_974;
-    s32 value = 0;
+    auto& bay = game::planes::bayOf(self);
     Object_15* result{};
-    for (;;) {
-        result = callVirtual<Object_15*>(object->field_0.get(), 136, {0});
-        if (result) break;
-        ++value;
-        object = advance(object, 4);
-        if (value >= self->field_994) return 0;
-    }
+    for (s32 i = 0; i < bay.count && !result; ++i)
+        result = callVirtual<Object_15*>(bay.devices.items[i], 136, {0});
+    if (!result) return 0;
     const s32 value_14 = result->field_14;
     if (value_14 != 0) return value_14;
     return s32(game::exe::var::data::data_F872D5);
@@ -241,137 +236,6 @@ Object_26* Plane_SetGunFireEffects(Plane* self, Object_23* object) {
     return setGunFireEffect;
 }
 
-// 7CAF10
-// to polish: block left with break
-u8 Plane_LimitAndResetControls(Plane* self, float x1) {
-    const s32 dead = self->dead;
-    if (u8(dead) != 0 || self->removed != u8(dead)) self->lostDragTimer = x1 + self->lostDragTimer;
-    struct { String part; u8 rest[8]; } string_{};
-    String& string = string_.part;
-    char* characters{};
-    if (g_E188A8->field_1FE4 != 2) {
-        do {
-            if (!exe::function_7D7A80(&self->field_AB0)) {
-                const float x_C14 = self->field_C14;
-                if (x_C14 >= 0.0f) {
-                    const float lostDragTimer = self->lostDragTimer;
-                    if (lostDragTimer + lostDragTimer > x_C14) exe::PlaneEngineList_StopAll(&self->field_C98);
-                    if (self->field_538->field_140 > 0) {
-                        string.length = bitsOf(self->lostDragTimer);
-                        const float x_C142 = self->field_C14;
-                        const float length2 = floatOf(string.length);
-                        if (!(length2 > x_C142)) {
-                            const float x_C10 = self->field_C10;
-                            if (!(x_C10 > 0.0f) || !(length2 - x_C10 > -x_C142 * 0.6f)) break;
-                        }
-                        auto* planeEngineList = &self->field_C98;
-                        self->field_C14 = -1.0f;
-                        if (!exe::PlaneEngineList_AnyBurning(planeEngineList)) {
-                            exe::NativeString_Assign(advance(&string, 8), kText_enginefire);
-                            callVirtual(self, 101, {advance(&string, 8), 0});
-                            exe::NativeString_DestroyStorage(advance(&string, 8));
-                        }
-                        exe::PlaneEngineList_StopAll(planeEngineList);
-                    }
-                }
-            }
-        } while (false);
-        const float x_C102 = self->field_C10;
-        if (x_C102 > 0.0f && self->lostDragTimer > x_C102 && g_E1873C >= float(g_E186E8)) {
-            self->field_C10 = -1.0f;
-            exe::NativeString_Assign(&string, kText_explosion);
-            callVirtual(self, 101, {&string, 0});
-            characters = string.characters.get();
-            if (!characters) return u8(addressOf(characters));
-            SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(string.length + 1);
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-            return u8(exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1));
-        }
-    }
-    float x_974 = floatOf(self->items_974[28].address);
-    if (-1.0f > x_974) {
-        x_974 = -1.0f;
-    }
-    else if (x_974 > 1.0f) x_974 = 1.0f;
-    self->items_974[28].address = bitsOf(x_974);
-    float x_9742 = floatOf(self->items_974[29].address);
-    if (-1.0f > x_9742) {
-        x_9742 = -1.0f;
-    }
-    else if (x_9742 > 1.0f) x_9742 = 1.0f;
-    self->items_974[29].address = bitsOf(x_9742);
-    float x_9743 = floatOf(self->items_974[30].address);
-    if (-1.0f > x_9743) {
-        x_9743 = -1.0f;
-    }
-    else if (x_9743 > 1.0f) x_9743 = 1.0f;
-    self->items_974[30].address = bitsOf(x_9743);
-    float x_9744 = floatOf(self->items_974[31].address);
-    if (0.0f > x_9744) {
-        x_9744 = 0.0f;
-    }
-    else if (x_9744 > 1.0f) x_9744 = 1.0f;
-    self->items_974[31].address = bitsOf(x_9744);
-    float x_9745 = floatOf(self->items_974[32].address);
-    if (0.0f > x_9745) {
-        x_9745 = 0.0f;
-    }
-    else if (x_9745 > 1.0f) x_9745 = 1.0f;
-    self->items_974[32].address = bitsOf(x_9745);
-    characters = exe::Plane_LatchControlInput(self);
-    float x_BB8 = self->field_BB8;
-    if (!(x_BB8 > 0.0f)) x_BB8 = -0.0f - x_BB8;
-    float x = x_BB8 - self->field_BCC;
-    if (0.0f > x) {
-        x = 0.0f;
-    }
-    else if (x > 1.0f) x = 1.0f;
-    self->field_BE8 = x;
-    float x_BB4 = self->field_BB4;
-    if (!(x_BB4 > 0.0f)) x_BB4 = -0.0f - x_BB4;
-    float x2 = x_BB4 - self->field_BD0;
-    if (0.0f > x2) {
-        x2 = 0.0f;
-    }
-    else if (x2 > 1.0f) x2 = 1.0f;
-    self->field_BEC = x2;
-    float x3 = self->field_BBC - self->field_BD4;
-    if (0.0f > x3) {
-        x3 = 0.0f;
-    }
-    else if (x3 > 1.0f) x3 = 1.0f;
-    self->field_BF0 = x3;
-    if (self->field_C39 == 0 && self->field_C36 == 0) return u8(addressOf(characters));
-    const s32 result = call<s32>(u32(self->wheels->field_38), &self->wheels);
-    if (u8(result) != 0) {
-        if (self->field_C39 != 0) {
-            self->items_974[31].address = bitsOf(0.0f);
-            self->field_BBC = 0.0f;
-        }
-        self->items_974[32].address = bitsOf(0.0f);
-        self->field_BC0 = 0.0f;
-        return u8(result);
-    }
-    if (g_E188A8->field_1FE4 != 2) {
-        const s32 value_900 = self->field_900;
-        if ((value_900 == 4 || value_900 == 5) && 1.388889f > callVirtualFloat(self, 14)) self->field_C01 = 2;
-    }
-    characters = pointer<char>(self->field_C39);
-    const float x4 = u8(addressOf(characters)) == 0 ? (self->field_C37 == 0 ? -0.8f : 0.8f) : 0.2f;
-    self->items_974[28].address = bitsOf(x4);
-    self->field_BB0 = x4;
-    self->items_974[29].address = bitsOf(0.0f);
-    self->field_BB4 = 0.0f;
-    self->items_974[30].address = bitsOf(0.0f);
-    self->field_BB8 = 0.0f;
-    const float x5 = u8(addressOf(characters)) == 0 ? 0.3f : 0.01f;
-    self->items_974[31].address = bitsOf(x5);
-    self->field_BBC = x5;
-    self->items_974[32].address = bitsOf(0.2f);
-    self->field_BC0 = 0.2f;
-    return u8(addressOf(characters));
-}
-
 // 7CDF20
 // to polish: block left with break
 s32 Plane_AttachLuaAndReadType(Plane* self, s32 plane) {
@@ -388,7 +252,7 @@ s32 Plane_AttachLuaAndReadType(Plane* self, s32 plane) {
                 auto* find2 = exe::ScenePropertyBag_Find(self->scene->scenePropertyBag_8, kText_Equipment);
                 auto* vehicleClass_C2 = find2->vehicleClass_C.get();
                 const s32 orCreate = exe::VehicleClass_GetOrCreate(vehicleClass_C, 1, plane);
-                self->ordnance.address = addressOf(vehicleClass_C2);
+                game::planes::setLoadout(self, addressOf(vehicleClass_C2));
                 if (s32(addressOf(vehicleClass_C2)) > 0) {
                     record = exe::class_loadout_record(orCreate, vehicleClass_C2);
                     if (record != 0) {
@@ -402,7 +266,7 @@ s32 Plane_AttachLuaAndReadType(Plane* self, s32 plane) {
         }
         else if (value == 1) {
             auto* scenePropertyBag_8 = scene->scenePropertyBag_8.get();
-            self->ordnance.address = scenePropertyBag_8->vehicleClass_124.address;
+            game::planes::setLoadout(self, scenePropertyBag_8->vehicleClass_124.address);
             EntityHandleTable* child_110 = pointer<EntityHandleTable>(scenePropertyBag_8->field_110);
             if (u16(addressOf(child_110)) != 0) {
                 auto* resolve = exe::EntityHandleTable_Resolve(child_110);
@@ -421,9 +285,7 @@ s32 Plane_AttachLuaAndReadType(Plane* self, s32 plane) {
     for (;;) {
         s32 result = callVirtual<s32>(parts, 23, {37});
         if (u8(result) != 0) {
-            result = self->items_974[8].address;
-            self->items_974[result].address = addressOf(parts);
-            self->items_974[8].address = addressOf(advance(self->items_974[8].get(), 1));
+            result = game::planes::addRack(self, parts);
         }
         parts = parts->field_44.get();
         if (!parts) return result;
@@ -670,7 +532,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_WeaponController_FirstSlotOrdnance), "lanec_planes", "WeaponController_FirstSlotOrdnance", GAME_MEMBER(WeaponController_FirstSlotOrdnance)},
     {EXE_ROW(fn::planes::PlaneTickElement_AdvancePose), "lanec_planes", "PlaneTickElement_AdvancePose", GAME_MEMBER(PlaneTickElement_AdvancePose)},
     {EXE_ROW(fn::planes::Plane_SetGunFireEffects), "lanec_planes", "Plane_SetGunFireEffects", GAME_MEMBER(Plane_SetGunFireEffects)},
-    {EXE_ROW(fn::planes::Plane_LimitAndResetControls), "lanec_planes", "Plane_LimitAndResetControls", GAME_MEMBER(Plane_LimitAndResetControls)},
     {s32(game::exe::fn::planes::BSP_Plane_AttachLuaAndReadType), "lanec_planes", "Plane_AttachLuaAndReadType", enter_7CDF20},
     {EXE_ROW(fn::planes::PlaneClass_Slot1C_Return0F), "lanec_planes", "PlaneClass_Slot1C_Return0F", GAME_STDCALL(PlaneClass_Slot1C_Return0F)},
     {EXE_ROW(fn::planes::function_7D0360), "lanec_planes", "function_7D0360", GAME_MEMBER(function_7D0360)},

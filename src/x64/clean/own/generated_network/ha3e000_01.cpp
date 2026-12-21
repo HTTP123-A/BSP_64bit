@@ -11,7 +11,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
     local.address = addressOf(sessionTarget);
     do {
         if (object) {
-            const s32 value = addressOf(&object->field_D74);
+            const s32 value = addressOf(object) + offsetof(Object_3, field_D74);   // a 32-bit sum, as the exe's
             if (callVirtual<s32>(self, 1, {value}) != 0) {
                 if (arg2 == 0) break;
                 if (arg2 == 7) callVirtual(self, 3, {value});
@@ -21,7 +21,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
         }
         if (arg2 != 0) return;
     } while (false);
-    if (self->field_804 == 0 || (object && callVirtual<s32>(self, 1, {&object->field_D74}) != 0)) return;
+    if (self->field_804 == 0 || (object && callVirtual<s32>(self, 1, {addressOf(object) + offsetof(Object_3, field_D74)}) != 0)) return;
     auto* local2 = local.get();
     s32 result = callVirtual<s32>(self, 9 /* GetUnderwaterArmourDefault */, {arg3, local2});
     struct { WideString part; u8 rest[32]; } wideString_{};
@@ -63,7 +63,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
     }
     else {
         if (exe::function_A4D49A(object->field_D78, &wideString.field_2C, 0) != 0) {
-            exe::NetworkConsoleSend_RequestDisconnectByIpv4(g_F8ABDC, &object->field_D74, 2.0f);
+            exe::NetworkConsoleSend_RequestDisconnectByIpv4(g_F8ABDC, addressOf(object) + offsetof(Object_3, field_D74), 2.0f);
             if (!allocate2) {
                 exe::WideString_Destruct(&wideString);
                 return;

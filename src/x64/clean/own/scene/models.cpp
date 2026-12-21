@@ -2,6 +2,7 @@
 #include "nodes.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
+#include "../shared/exe_frame.h"
 
 namespace game {
 namespace {
@@ -93,6 +94,7 @@ GroupNode* copyGroup(GroupNode* self, u32 how, SceneNode* parent) {
     return node;
 }
 ResourceItem* readRatioItem(void*, NodeFile* file) {                      // the group's own part of a model file
+    ExeFrame frame(20); // B8EB50: saved exception record, ECX and ESI precede the nested stream read
     constexpr u32 kBytes = 12;
     constexpr int kRead = 8;
     auto* item = static_cast<ResourceItem*>(allocate(kBytes));

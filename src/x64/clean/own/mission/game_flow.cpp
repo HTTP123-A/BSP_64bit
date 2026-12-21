@@ -3,6 +3,7 @@
 #include "mission_game.h"
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/mission/view_kind.h"
 
 namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
@@ -55,7 +56,7 @@ struct Flow {
     u8 unknown19D0[0x19FC - 0x19D0];
     Ref<void> camera;
     u32 unknown1A00;
-    s32 viewKind;
+    u8 movedViewKind[4];                                                     // view::kindOf
     u8 unknown1A08[0x1EE1 - 0x1A08];
     u8 unknown1EE1, unknown1EE2, hasOthers, unknown1EE4, unknown1EE5, unknown1EE6[10];
     u8 session[0x2180 - 0x1EF0];
@@ -76,7 +77,7 @@ struct Flow {
     s32 campaign() const;
 };
 AT(Flow, next, 0x5D8); AT(Flow, lobby, 0x5FC); AT(Flow, mode, 0x614); AT(Flow, isModeForced, 0x61C); AT(Flow, isPaused, 0x634); AT(Flow, participants, 0x1030); AT(Flow, unitLists, 0x1964); AT(Flow, world, 0x19CC);
-AT(Flow, camera, 0x19FC); AT(Flow, viewKind, 0x1A04); AT(Flow, hasOthers, 0x1EE3); AT(Flow, session, 0x1EF0); AT(Flow, mayPauseOnline, 0x218C); AT(Flow, unknown21F0, 0x21F0); AT(Flow, result, 0x7188);
+AT(Flow, camera, 0x19FC); AT(Flow, hasOthers, 0x1EE3); AT(Flow, session, 0x1EF0); AT(Flow, mayPauseOnline, 0x218C); AT(Flow, unknown21F0, 0x21F0); AT(Flow, result, 0x7188);
 Flow& flow() { return *reinterpret_cast<Flow*>(&(*owners::game<Ref<Game>>().get())); }
 
 template <class T> T& field(void* of, u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(of) + at); }
@@ -235,7 +236,7 @@ void* createUnit(Flow* game, u32 a, u32 b, u32 c, float d) {
     return unit;
 }
 void Flow::setView(float angle, s32 kind) {
-    viewKind = kind;
+    ::view::kindOf(this) = kind;
     const Flow& now = flow();
     if (now.isPaused) {                                                   // ? a tutorial stops the mission but lets the player look around
         enum { kTutorialMode = 8, kMode9 = 9 };

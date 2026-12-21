@@ -1,6 +1,8 @@
 // xai902920y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/unit_state.h"   // the launches and locked guns of a unit live in its owner
 #include "xai902920y_calls.h"
+#include "own/weapons/crews/state/target.h"
 
 namespace game::xai902920y {
 namespace {
@@ -9,10 +11,9 @@ namespace {
 void GunBot_LeadAimTick(GunBot* self, u32 arg1) {
     Object_5 local3{};
     local3.field_0 = floatOf(arg1);
-    CommandTarget* commandTarget{};
+    const ::weapons::OrderTarget& ordered = ::weapons::crewTargetOf(self);
     do {
-        commandTarget = &self->field_38;
-        auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+        auto* resolveObject = as<Unit>(ordered.resolve());
         auto* child_50 = self->field_50.get();
         if (resolveObject) {
             s32 value{};
@@ -110,9 +111,9 @@ void GunBot_LeadAimTick(GunBot* self, u32 arg1) {
         }
         const double uniformFloatRange2 = exe::Random_UniformFloatRange(1, 0, object->field_14);
         local = float(uniformFloatRange2 * 3.1415927410125732 / 180.0 + local);
-        if (exe::CommandTarget_ResolveObject(commandTarget) && callVirtual<bool>(exe::CommandTarget_ResolveObject(commandTarget), 23, {6})) {
+        if (ordered.resolve() && callVirtual<bool>(as<Unit>(ordered.resolve()), 23, {6})) {
             double value4{};
-            if (!exe::Unit_RoleIsAiHeld(exe::CommandTarget_ResolveObject(commandTarget), 0)) {
+            if (!exe::Unit_RoleIsAiHeld(as<Unit>(ordered.resolve()), 0)) {
                 auto* singleton = exe::GameSettings_GetSingleton(0);
                 value4 = double(local) / singleton->field_754;
             }
@@ -199,7 +200,7 @@ void GunBot_LeadAimTick(GunBot* self, u32 arg1) {
                 if (0.0872664675116539 > double(local2.field_0) + local) {
                     EntityPose* entityPose = pointer<EntityPose>(at<s32>(pointer<u8>(self->field_5C), 1008));
                     part<u8>(local3.field_0, 0) = 1;
-                    if (!entityPose || !(entityPose->field_634 & 1)) break;
+                    if (!entityPose || !(::units::stateOf(entityPose).lockedWeapons & 1)) break;
                 }
             }
             part<u8>(local3.field_0, 0) = 0;
@@ -216,7 +217,7 @@ void GunBot_BallisticAimAndFireTick(GunBot* self, u32 arg1) {
     Object_4 local{};
     local.field_0 = floatOf(arg1);
     do {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(&self->field_38);
+        auto* resolveObject = as<Unit>(::weapons::crewTargetOf(self).resolve());
         auto* child_50 = self->field_50.get();
         if (resolveObject) {
             s32 value{};
@@ -296,7 +297,7 @@ void GunBot_BallisticAimAndFireTick(GunBot* self, u32 arg1) {
                 if (0.017453292f > local.field_0) {
                     EntityPose* entityPose = pointer<EntityPose>(at<s32>(pointer<u8>(bitsOf(self->field_64.field_4)), 1008));
                     part<u8>(local.field_0, 0) = 1;
-                    if (!entityPose || !(entityPose->field_634 & 1)) break;
+                    if (!entityPose || !(::units::stateOf(entityPose).lockedWeapons & 1)) break;
                 }
             }
         }

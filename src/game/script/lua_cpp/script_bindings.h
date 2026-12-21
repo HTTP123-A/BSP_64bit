@@ -3,6 +3,7 @@
 #pragma once
 #include "lua_types.h"
 
+extern "C" void x64_script_got_effect(const void* effect);                   // own/script/lua_values.cpp: a save must not take it for a unit
 extern "C" void x64_effect_missing(const char* name, void* state);          // own/effects/effect_library.cpp: one line in the log
 
 namespace lua_cpp::script_bindings {
@@ -75,6 +76,7 @@ inline int32_t __fastcall effect(LuaState* L, Edx) {
         for (float seconds = call.number(3); seconds > 0.0f; seconds -= kStep) updateEffect(started, seconds > kStep ? kStep : seconds, game()->camera);
     }
     LuaTable(call).set("Pointer", started);
+    x64_script_got_effect(started);
     return call.results();
 }
 // StopEffect(effect pointer): no new particles, the old ones fade
@@ -86,10 +88,12 @@ inline int32_t __fastcall stopEffect(LuaState* L, Edx) {
     effect->keptByScript = 1;
     return call.results();
 }
-// DestroyEffect([effect pointer]): gone at once; without argument all effects
+// DestroyEffect([effect pointer]): gone at once; without argument all effects. The pointer of an effect that has ended already: nothing to do
 inline int32_t __fastcall destroyEffect(LuaState* L, Edx) {
     BindingCall call(L);
-    destroyEffects(call.count() != 0 ? call.pointer(0) : nullptr);
+    const void* const effect = call.count() != 0 ? call.pointer(0) : nullptr;
+    const bool hasEnded = effect == nullptr && call.count() != 0 && call.read(0, [](const LuaObject* o) { return isPointer(o); });
+    if (!hasEnded) destroyEffects(effect);
     return call.results();
 }
 
@@ -228,7 +232,7 @@ inline int32_t __fastcall pilotSetTarget(LuaState* L, Edx) {
 inline int32_t __fastcall setFormationShape(LuaState* L, Edx) {
     BindingCall call(L);
     const Unit* const unit = call.unit(0);
-    FormationGroup* const formation = unit != nullptr ? unit->formation : nullptr;
+    FormationGroup* const formation = unit != nullptr ? formationOf(unit) : nullptr;
     if (formation == nullptr) return call.results();
     lua_cpp::setFormationShape(formation, call.integer(1));
     struct Message : FormationMessage {

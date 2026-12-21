@@ -1,0 +1,36 @@
+type	History
+shell	PoseHistory	0xB0
+native	History
+field	0	40	pose	pose	copy
+field	40	1	isNew	isNew	copy
+field	41	3	-	-	ignore(padding)
+field	44	4	speed	speed	copy
+field	48	18	yaw	yaw	copy
+field	60	18	pitch	pitch	copy
+field	78	18	roll	roll	copy
+field	90	18	power	power	copy
+field	A8	4	time	time	copy
+field	AC	4	plane	plane	ptr->ptr
+row	7BAF90	beginHistory	make
+row	7BE9B0	addSample	use
+row	7C0C60	placeFromElsewhere	use	through(plane)
+row	7D03A0	endHistory	use	through(plane)
+row	7CFD20	newPlane	make
+row	74E0F0	newRecon	make
+row	74E2D0	newLargeRecon	make
+row	7D7720	newBomber	make
+row	7DD9B0	newFighter	make
+row	84C920	newSmallRecon	make
+row	951B60	newDiveBomber	make
+row	951C40	newTorpedoBomber	make
+row	951D20	newKamikaze	make
+row	7D1C90	createPlane	make
+row	7D1D10	deletePlane	use	through(plane)
+row	74E4C0	deleteRecon	use	through(plane)
+row	74E520	deleteLargeRecon	use	through(plane)
+row	7D7830	deleteBomber	use	through(plane)
+row	7DDAC0	deleteFighter	use	through(plane)
+row	84CA30	deleteSmallRecon	use	through(plane)
+row	9534E0	deleteKamikaze	use	through(plane)
+row	953570	deleteDiveBomber	use	through(plane)
+row	953600	deleteTorpedoBomber	use	through(plane)

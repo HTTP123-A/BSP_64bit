@@ -1,6 +1,8 @@
 // xai999ee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai999ee0e_calls.h"
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/crews/state/target.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai999ee0e {
@@ -88,7 +90,7 @@ void Bot_InstallCommandTask(Bot* self) {
     auto* result = callVirtual<WeaponDirector*>(unit_9D4, 69);
     s32 currentCommand = exe::WeaponDirector_CurrentCommand(result);
     if (currentCommand == 0) return;
-    auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+    auto* resolveObject = as<Entity>(::weapons::director::activeTarget(result).resolve());
     if (currentCommand == game::exe::var::ship::moveCommand && !resolveObject) currentCommand = game::exe::var::returnToBaseOrder;
     s32 local[7]{};
     if (currentCommand == game::exe::var::attackMoveOrder) {
@@ -100,10 +102,12 @@ void Bot_InstallCommandTask(Bot* self) {
     }
     Object_4* moveToForAttackMove{};
     if (currentCommand == 0) {
-        moveToForAttackMove = exe::BotTask_MakeMoveToForAttackMove(self, exe::EntityCommand_ActiveTargetDescriptor(result));
+        auto target = ::weapons::director::activeTarget(result);                  // a copy: the maker only reads it
+        moveToForAttackMove = exe::BotTask_MakeMoveToForAttackMove(self, &target);
     }
     else if (currentCommand == game::exe::var::ai::moveOrder) {
-        moveToForAttackMove = exe::BotTask_MakeMoveTo(self, exe::EntityCommand_ActiveTargetDescriptor(result));
+        auto target = ::weapons::director::activeTarget(result);
+        moveToForAttackMove = exe::BotTask_MakeMoveTo(self, &target);
     }
     else if (currentCommand == game::exe::var::ai::followPath) {
         moveToForAttackMove = exe::BotTaskMoveOnPath_Create(self);
@@ -300,6 +304,7 @@ void PilotBot_DestroyOwnedTaskStorage(PilotBot* self) {
     if (child_582) exe::free(child_582);
     exe::CallbackOwner_Destroy(callbackOwner);
     exe::TickSubnode_BaseCleanup(self);
+    ::weapons::endCrewTarget(self);                                       // a pilot is a gun crew: its target ends with it
 }
 
 // 99A800

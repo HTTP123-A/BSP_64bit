@@ -5,6 +5,7 @@
 #include "game_types.h"
 #include "../exe/addresses.h"
 #include "../shared/limits.h"
+#include "own/weapons/crews/state/target.h"
 
 namespace weapon_cpp {
 using namespace gui;                                                         // thiscall, fastcall, vcall ...
@@ -42,8 +43,7 @@ inline SideKnowledge* knowledgeOf(int32_t side) { return thiscall<SideKnowledge*
 // a random point of the object's hull; box = part of its size that counts, lean = more towards which end ?
 inline Vec3 pointOnHull(const Entity* e, const Vec3* box, const Vec3* middle, const float (&lean)[4]) {
     alignas(16) Vec3 point;
-    vcall<const Vec3*, exe::slot::entity::pointOnHull>(e, &point, box, middle, lean[0], lean[1], lean[2], lean[3]);
-    return point;
+    return *vcall<const Vec3*, exe::slot::entity::pointOnHull>(e, &point, box, middle, lean[0], lean[1], lean[2], lean[3]);
 }
 inline bool isComputerPlayer(int32_t player) { return player == kNobody || stdcall_<bool, exe::fn::entity::isComputerPlayer>(player); }
 // seats of a unit: 0 captain, 1 pilot, 2 .. 7 weapon groups
@@ -119,7 +119,7 @@ inline GunClass* loadedClass(GunClass* cls) { return fastcall<GunClass*, exe::fn
 // ---- crews
 inline Actor* targetOf(const Crew* crew) { return vcall<Actor*, exe::slot::crew::targetOf>(crew); }
 inline void forgetTarget(Crew* crew) { vcall<void, exe::slot::crew::forgetTarget>(crew, nullptr); }
-inline Actor* orderedTarget(Crew* crew) { return thiscall<Actor*, exe::fn::crew::orderedTarget>(&crew->ordered); }
+inline Actor* orderedTarget(Crew* crew) { return reinterpret_cast<Actor*>(::weapons::crewTargetOf(crew).resolve()); }   // the target lives in its owner
 inline bool acceptsTarget(const Crew* crew, const Entity* target) { return vcall<bool, exe::slot::crew::acceptsTarget>(crew, target); }
 inline float scatterFactorOf(const void* crewOrPilot) { return vcall<float, exe::slot::crew::scatterFactorOf>(crewOrPilot); }
 inline void rest(Crew* crew, float seconds, Gun* gun) { thiscall<void, exe::fn::crew::rest>(crew, seconds, gun); }     // pauses between bursts ?

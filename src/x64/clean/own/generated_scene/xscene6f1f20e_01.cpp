@@ -1,5 +1,6 @@
 // xscene6f1f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the last hit of a unit lives in the owner of the role owner layer
 #include "xscene6f1f20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -178,7 +179,7 @@ void enter_6F3270(Cpu& c) {
     eax = memory<u32>(ecx + 0x54);
     if (eax == 2) goto at6F32A0;
     memory<u32>(ecx + 0x7B0) = eax;
-    eax = memory<u32>(ecx + 0x2D8);
+    eax = ::units::roleOf(ecx).lastHit.player;
     memory<u32>(ecx + 0x7B4) = eax;
     { leaveTo(c, entry, game::exe::fn::other::BSP_CommandBuilding_SendNeutralize); return; }  // CommandBuilding_SendNeutralize
 at6F329B:

@@ -15,10 +15,26 @@ static const char* textOf(const String& s) { return s.characters ? s.characters.
 // BEB0E7 / BEAB66: the exe formats the path with sprintf %s from the text pointer (+534, empty "" when 0), never from the length: text(), not view()
 std::string Storage::pathOf(const String& name, const char* file) const { return std::string(folder.text()) + "\\" + name.text() + "\\" + file; }
 void Storage::findFolder() {
-    std::string path = files::documents();
-    for (const char* part : {"\\Battlestations-Pacific", "\\save"}) files::makeFolder(path += part);
+    const std::string documents = files::documents();
+    OwnedString path;
+    {
+        const OwnedString gameFolder("\\Battlestations-Pacific");
+        const OwnedString base(documents);
+        path.assign(base);
+        path.append(gameFolder.view());
+    }
+    files::makeFolder(path.text());
+    {
+        const OwnedString saves("\\save");
+        path.append(saves.view());
+    }
+    files::makeFolder(path.text());
     folder.assign(path);
-    pattern.assign(path + "\\*");
+    const OwnedString wildcard("\\*");
+    OwnedString search;
+    search.assign(folder);
+    search.append(wildcard.view());
+    pattern.assign(search);
 }
 bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)) && profileIsSound(name); }
 bool Storage::hasStoredFile(const String& name, s32 kind) const { return callVirtual<bool>(this, kIsPlayerSlot, {&name}) && files::exists(pathOf(name, kFileNames[kind])); }   // BEB1EE: through the table, as the three below
@@ -52,7 +68,7 @@ void Storage::clearValid(const String& name) {
     files::erase(pathOf(name, kValid));
     if (callVirtual<bool>(this, kIsPlayerSlot, {&name})) hasFailed = 1;
 }
-void Storage::makeFolder(const String& name) const { files::makeFolder(std::string(folder.text()) + "\\" + name.text()); }
+void Storage::makeFolder(const String& name) const { files::makeFolder(OwnedString(std::string(folder.text()) + "\\" + name.text()).text()); }
 void Storage::erasePlayer(const String& name) {
     files::erase(pathOf(name, kValid));
     for (const char* file : kFileNames) files::erase(pathOf(name, file));

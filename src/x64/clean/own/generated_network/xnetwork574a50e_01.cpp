@@ -3,7 +3,7 @@
 #include "xnetwork574a50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork574a50e {
+namespace game::xlayout574a50e {
 namespace {
 // 574A50
 void TMPL_SessionRecord_IntroSortLoop(s32 value, s32 extra, s32 arg1, s32 arg2) {
@@ -80,160 +80,6 @@ String* function_574BA0(SessionRecordVector* self, String* string, s32 arg2, s32
     string->characters.address = value;
     string->length = addressOf(self);
     return string;
-}
-
-// 575940
-void function_575940(s32 value, Object_4* object) {
-    u32 local[2]{};
-    if (object->field_10.field_C.field_1 == 0) {
-        for (;;) {
-            exe::function_575940(value, object->field_8);
-            auto* child_4 = object->field_10.field_4.get();
-            auto* child_0 = object->field_0.get();
-            auto* object2 = &object->field_10;
-            exe::function_572270(object2, local, object2, child_4->field_0, object2, child_4);
-            exe::free(object2->field_4);
-            object2->field_4.address = 0;
-            object2->field_8 = 0;
-            exe::free(object);
-            if (child_0->field_10.field_C.field_1 != 0) break;
-            object = child_0;
-        }
-    }
-}
-
-// 5759B0
-void function_5759B0(s32 value, Object_8* object) {
-    u32 local[2]{};
-    if (object->field_10.field_C.field_1 == 0) {
-        for (;;) {
-            exe::function_5759B0(value, object->field_8);
-            auto* child_4 = object->field_10.field_4.get();
-            auto* child_0 = object->field_0.get();
-            auto* object2 = &object->field_10;
-            exe::function_572400(object2, local, object2, child_4->field_0, object2, child_4);
-            exe::free(object2->field_4);
-            object2->field_4.address = 0;
-            object2->field_8 = 0;
-            exe::free(object);
-            if (child_0->field_10.field_C.field_1 != 0) break;
-            object = child_0;
-        }
-    }
-}
-
-// 575A20
-s32 function_575A20(Object_12* self) {
-    auto* child_4 = self->field_10.field_4.get();
-    auto* object = &self->field_10;
-    u32 local[2]{};
-    exe::function_4F02E0(object, local, object, *child_4, object, child_4);
-    exe::free(object->field_4);
-    object->field_4.address = 0;
-    object->field_8 = 0;
-    return 0;
-}
-
-// 575E80
-// to polish: 5 places without a name
-Object_5* function_575E80(Object_14* self, String* key) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_10.field_C.field_1 == 0) {
-        const s32 length2 = key->length;
-        do {
-            if (child_42->field_C >= length2) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_10.field_C.field_1 == 0);
-    }
-    u32 local[2]{};
-    u32 local2[2]{};
-    Object_5 local3{};
-    if (child_4 == self->field_4.get() || key->length < child_4->field_C) {
-        auto* result = exe::function_56A2F0();
-        local3.field_4.address = addressOf(result);
-        result->field_15 = 1;
-        auto* child_43 = local3.field_4.get();
-        child_43->field_4.address = addressOf(child_43);
-        auto* child_44 = local3.field_4.get();
-        child_44->field_0.address = addressOf(child_44);
-        auto* child_45 = local3.field_4.get();
-        child_45->field_8.address = addressOf(child_45);
-        local3.field_8 = 0;
-        at<s32>(&local3.field_C, 0) = key->length;
-        exe::function_573340(advance(&local3, 16), &local3);
-        auto* result2 = exe::function_575A60(self, local, self, child_4, &local3.field_C);
-        self = result2->field_0.get();
-        child_4 = result2->field_4.get();
-        auto* child_14 = local3.field_14.get();
-        exe::function_572270(advance(&local3, 16), local2, advance(&local3, 16), child_14->field_0, advance(&local3, 16), child_14);
-        exe::free(local3.field_14);
-        auto* child_46 = local3.field_4.get();
-        local3.field_14.address = 0;
-        local3.field_18 = 0;
-        exe::function_572270(&local3, local2, &local3, child_46->field_0, &local3, child_46);
-        exe::free(local3.field_4);
-        local3.field_4.address = 0;
-        local3.field_8 = 0;
-    }
-    return &child_4->field_10;
-}
-
-// 575FD0
-// to polish: 5 places without a name
-Object_19* function_575FD0(Object_17* self, String* string) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_1D == 0) {
-        const s32 length2 = string->length;
-        do {
-            if (child_42->field_C >= length2) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_1D == 0);
-    }
-    u32 local[2]{};
-    u32 local2[2]{};
-    Object_9 local3{};
-    if (child_4 == self->field_4.get() || string->length < child_4->field_C) {
-        auto* result = exe::function_56A5A0();
-        local3.field_4.address = addressOf(result);
-        result->field_15 = 1;
-        auto* child_43 = local3.field_4.get();
-        child_43->field_4.address = addressOf(child_43);
-        auto* child_44 = local3.field_4.get();
-        child_44->field_0.address = addressOf(child_44);
-        auto* child_45 = local3.field_4.get();
-        child_45->field_8.address = addressOf(child_45);
-        local3.field_8 = 0;
-        at<s32>(&local3.field_C, 0) = string->length;
-        exe::function_5735B0(advance(&local3, 16), &local3);
-        auto* result2 = exe::function_575C20(self, local, self, child_4, &local3.field_C);
-        self = result2->field_0.get();
-        child_4 = result2->field_4.get();
-        auto* child_14 = local3.field_14.get();
-        exe::function_572400(advance(&local3, 16), local2, advance(&local3, 16), child_14->field_0, advance(&local3, 16), child_14);
-        exe::free(local3.field_14);
-        auto* child_46 = local3.field_4.get();
-        local3.field_14.address = 0;
-        local3.field_18 = 0;
-        exe::function_572400(&local3, local2, &local3, child_46->field_0, &local3, child_46);
-        exe::free(local3.field_4);
-        local3.field_4.address = 0;
-        local3.field_8 = 0;
-    }
-    return &child_4->field_10;
 }
 
 // 5769E0
@@ -950,17 +796,11 @@ void SessionBrowserRow_SetConnectionIcons(SessionBrowserRow* self, s32 value) {
     }
 }
 
-// ---- functions whose arguments come in registers
 void enter_577650(Cpu& c) { enterPrivate(c, 0, [&] { return MultiSessionBrowserScreen_RefreshRowDetails(incoming<char*>(c.ecx), incoming<SessionRecord*>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::TMPL_SessionRecord_IntroSortLoop_00574a50), "auto_network", "TMPL_SessionRecord_IntroSortLoop", GAME_REGISTERS(TMPL_SessionRecord_IntroSortLoop)},
     {EXE_ROW(fn::network::fn_574BA0), "auto_network", "function_574BA0", GAME_MEMBER(function_574BA0)},
-    {EXE_ROW(fn::network::fn_575940), "auto_network", "function_575940", GAME_MEMBER(function_575940)},
-    {EXE_ROW(fn::network::fn_5759B0), "auto_network", "function_5759B0", GAME_MEMBER(function_5759B0)},
-    {EXE_ROW(fn::network::function_575A20), "auto_network", "function_575A20", GAME_MEMBER(function_575A20)},
-    {EXE_ROW(fn::network::fn_575E80), "auto_network", "function_575E80", GAME_MEMBER(function_575E80)},
-    {EXE_ROW(fn::network::fn_575FD0), "auto_network", "function_575FD0", GAME_MEMBER(function_575FD0)},
     {EXE_ROW(fn::network::MultiLobbyOptionRegistry_Construct), "auto_network", "MultiLobbyOptionRegistry_Construct", GAME_MEMBER(MultiLobbyOptionRegistry_Construct)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_RecordPassesFilter), "auto_network", "MultiSessionBrowserScreen_RecordPassesFilters", GAME_MEMBER(MultiSessionBrowserScreen_RecordPassesFilters)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_UpdateSelectedRow), "auto_network", "MultiSessionBrowserScreen_UpdateSelectedRow", GAME_MEMBER(MultiSessionBrowserScreen_UpdateSelectedRow)},
@@ -971,12 +811,8 @@ extern "C" const x32::Fn k3a_00574A50 = GAME_REGISTERS(TMPL_SessionRecord_IntroS
 extern "C" const x32::Fn k3a_00576BE0 = GAME_MEMBER(MultiSessionBrowserScreen_RecordPassesFilters); extern "C" void k3_00576BE0(x32::Cpu& c) { k3a_00576BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00576D20 = GAME_MEMBER(MultiSessionBrowserScreen_UpdateSelectedRow); extern "C" void k3_00576D20(x32::Cpu& c) { k3a_00576D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00574BA0 = GAME_MEMBER(function_574BA0); extern "C" void k3_00574BA0(x32::Cpu& c) { k3a_00574BA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00575940 = GAME_MEMBER(function_575940); extern "C" void k3_00575940(x32::Cpu& c) { k3a_00575940(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005759B0 = GAME_MEMBER(function_5759B0); extern "C" void k3_005759B0(x32::Cpu& c) { k3a_005759B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00575E80 = GAME_MEMBER(function_575E80); extern "C" void k3_00575E80(x32::Cpu& c) { k3a_00575E80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00575FD0 = GAME_MEMBER(function_575FD0); extern "C" void k3_00575FD0(x32::Cpu& c) { k3a_00575FD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00578320 = GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons); extern "C" void k3_00578320(x32::Cpu& c) { k3a_00578320(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00577650 = &::game::xnetwork574a50e::enter_577650; extern "C" void k3_00577650(x32::Cpu& c) { k3a_00577650(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00577650 = &::game::xlayout574a50e::enter_577650; extern "C" void k3_00577650(x32::Cpu& c) { k3a_00577650(c); }   // K3 direct target (batch 6: adapter of this module)

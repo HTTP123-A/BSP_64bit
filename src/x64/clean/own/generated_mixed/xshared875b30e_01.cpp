@@ -1,6 +1,7 @@
 // xshared875b30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the player command of a unit lives in the owner of the role owner layer
 #include "xshared875b30e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -124,7 +125,7 @@ void variant_destruct(MissionLua* self) {
 
 // 888FB0
 void owner_clear_byte_290(BSP* self) {
-    self->field_290 = 0;
+    ::units::roleOf(self).playerCommand = 0;
 }
 
 x32::Rep rows[] = {

@@ -16,7 +16,6 @@ struct Object_8;
 struct PathCursor;
 struct Vector2f;
 struct Object_11;
-struct Object_12;
 struct BotPathLegManager;
 struct Object_14;
 struct BotStateMoveTo;
@@ -83,10 +82,9 @@ struct Object_8 {
 };
 static_assert(sizeof(Object_8) == 0x4);
 struct PathCursor {
-    u8 unknown_0[0x54];
-    s32 field_54;
+    u8 unknown_0[0x4];
 };
-static_assert(sizeof(PathCursor) == 0x58);
+static_assert(sizeof(PathCursor) == 0x4);
 struct Vector2f {
     float field_0;
     float field_4;
@@ -103,11 +101,6 @@ struct Object_11 {
     u8 unknown_19[0x3];
 };
 static_assert(sizeof(Object_11) == 0x1C);
-struct Object_12 {
-    u8 unknown_0[0x54];
-    s32 field_54;
-};
-static_assert(sizeof(Object_12) == 0x58);
 struct BotPathLegManager {
     u8 unknown_0[0x4];
 };

@@ -1,5 +1,6 @@
 // xscene77d580e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the sell time lives in the owner of the role owner layer
 #include "own/auto/checked_iterators.h"
 #include "xscene77d580e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -82,7 +83,7 @@ void Entity_IssueCommand(Entity* self, Object_4* object, Object_5* object2, s32 
     if (object->field_4 == g_E08F7C) exe::CommandTarget_ResolveObject(&commandTarget);
     auto* aiGroup_16C = self->aiGroup_16C.get();
     if (aiGroup_16C) {
-        auto* formation = self->formation.get();
+        auto* formation = pointer<Object_14>(::units::roleOf(self).group);
         if (!formation || formation->entity_14.get() == self) exe::AiGroup_ForwardCommand(aiGroup_16C, object, object2);
     }
     struct { EntityOrderMessage part; u8 rest[56]; } entityOrderMessage_{};
@@ -106,7 +107,7 @@ void Unit_ApplyDelayedEntityMessage(Unit* self, Object_16* object) {
         auto* singleton2 = exe::GlobalConfig_GetSingleton(game2);
         x_104 = singleton2->field_100;
     }
-    self->sellState = x_104 + global_F876A4 + x;
+    ::units::roleOf(self).sellTime = x_104 + global_F876A4 + x;
     exe::UnitInstance_SendRoleTransfer(self, 511, 0);
     callVirtual(self, 82, {511, 8});
     if (g_E188D8.get() == self) {

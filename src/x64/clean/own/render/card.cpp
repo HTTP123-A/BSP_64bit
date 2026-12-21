@@ -87,11 +87,12 @@ CountedObject* layoutFor(Device* self, const String* name) {              // the
 // ---- equal lists of states are shared: each answer has one user more
 template <u32 IS_SAME, auto LIST, u32 COUNTER> CountedObject* share(Device* self, CountedObject* states) {
     auto& all = self->*LIST;
-    for (const Ref<CountedObject>& known : all) {
-        if ((call(IS_SAME, known, {states}) & 0xFF) == 0) continue;
+    for (s32 i = 0; i < all.count; ++i) {
+        if ((call(IS_SAME, all[i], {states}) & 0xFF) == 0) continue;
         if (states && --states->users == 0) callVirtual(states, 0);
-        ++known->users;
-        return known.get();
+        // Releasing the old state can move the array.
+        ++all[i]->users;
+        return all[i].get();
     }
     all.append({addressOf(states)});
     if (COUNTER != 0) ++self->counter(COUNTER);

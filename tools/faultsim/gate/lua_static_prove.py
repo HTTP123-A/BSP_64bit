@@ -280,10 +280,12 @@ def build(name):
                     if m.isfile() and m.name in back: m.name = 'gs/src/' + back[m.name]; o.addfile(m, a.extractfile(m))
         elif subprocess.run(['git', '-C', root, 'archive', '--format=tar', '--prefix=' + pre + '/', '-o', p, tree]).returncode: raise SystemExit('git archive %s failed' % tree)
     bj = os.path.join(T, 'bj_%s.sh' % name); open(bj, 'wb').write(subprocess.run(['git', '-C', root, 'show', rev + ':tools/faultsim/judge/build_judge.sh'], capture_output=True).stdout)
+    import disk_space
+    if not disk_space.check(ssh): raise SystemExit('disk of big full')       # 21.12
     up = subprocess.run(['scp', '-q'] + tars + [bj, _big() + ':' + R.replace('~/', '') + '/builds/']);
     if up.returncode: raise SystemExit('scp failed')
-    cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar xf $x -C %s && rm $x; done && echo all=1 > %s/sw.ini && bash bj_%s.sh %s 8 > /dev/null 2>&1; bash cov_build.sh %s 8 > %s/cov.log 2>&1; bash bj_%s.sh %s 8 2>&1 | tail -3; rm -f bj_%s.sh; cat %s/judge.cmd'
-           % (R, name, name, name, name, name, name, name, name, name, name, name, name, name))
+    cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar xf $x -C %s && rm $x; done && echo %s > %s/COMMIT.txt && echo all=1 > %s/sw.ini && bash bj_%s.sh %s 8 > /dev/null 2>&1; bash cov_build.sh %s 8 > %s/cov.log 2>&1; bash bj_%s.sh %s 8 2>&1 | tail -3; rm -f bj_%s.sh; cat %s/judge.cmd'
+           % (R, name, name, name, name, rev, name, name, name, name, name, name, name, name, name, name))
     r = ssh(cmd, timeout=3600); print(r.stdout.strip()); ok = 'link exit 0' in r.stdout and 'o4fs33' in r.stdout
     print('build %s: %s' % (name, 'OK (o4fs33 judge)' if ok else 'FAILED (no "link exit 0" / not o4fs33: the tree must have judge/eps/patch_preset.py and build_judge.sh o4fs33)')); return ok
 
@@ -362,13 +364,15 @@ def wostatic_rows(exe=None):
         pr = analyze(exe, int(l.split('\t')[0], 16), cs); out.append((l.split('\t')[0], pr.G or 0, pr.M or 0, pr.ok))
     return out
 
-def sweep(name, n, hosts, tag=None):
+def sweep(name, n, hosts, tag=None, run=None):
     """U3w of the gate: the known.tsv 'wostatic' waivers hide a row from U3 completely (any diff of the row is waived). Here every such row is judged ONCE MORE with the guard bits of all of them set
     and the pool singleton present (one ORA_PRESET for all rows: a row only reads its own guard word): each must be equal. A wrapper that really differs (planted: a changed result) fails here.
     Returns (ok, text)."""
     rows = wostatic_rows(); bad = [r[0] for r in rows if not r[3]]
     if bad: return False, 'the exe analysis does not prove %d known.tsv wostatic rows: %s' % (len(bad), ' '.join(bad[:8]))
-    preset = ','.join(['%X|=%X' % (g, m) for _, g, m, _ in rows] + [POOL_PRESET]); res, heap, tag = run_judge(name, [r[0] for r in rows], n, hosts, preset, tag)
+    preset = ','.join(['%X|=%X' % (g, m) for _, g, m, _ in rows] + [POOL_PRESET]); run = run or run_judge; res, heap, tag = run(name, [r[0] for r in rows], n, hosts, preset, tag)
+    lost = [r[0] for r in rows if r[0] not in res]                 # a host that dies loses its rows: they run once more, and a row that is empty again is red
+    if lost: more, heap2, _ = run(name, lost, n, hosts, preset, tag + '_again'); res.update(more); heap += heap2
     miss = [r[0] for r in rows if r[0] not in res]; neq = [(v, f[3], first_diff(f[5])[:80]) for v, f in res.items() if f[3] != 'equal' and f[3] != 'nocase']; noc = [v for v, f in res.items() if f[3] == 'nocase']
     ok = not miss and not neq and not heap
     return ok, '%d wostatic rows judged with the guard bits set (N %d, %s): %d equal, %d nocase (not proven, not failing: %s), %d NOT equal %s, %d without result, heap findings only in C++ %s' % (
@@ -391,7 +395,14 @@ def selftest():
               ('an extra store to global data in the path', 0x88C1DF, '89ac243c050000', '892d007af80090', 'NOT PROVEN')]
     for what, at, old, new, want in plants:
         q = analyze(patched(at, old, new), 0x88C160, cs); assert not q.ok and want in repr(q), 'planted %s must fail with "%s": %r' % (what, want, q)
-    print('selftest ok: 3 rows pass, %d planted exe edits fail as they must' % len(plants)); return 0
+    rows_ = [r[0] for r in wostatic_rows()]; line = lambda v: [v, '', '', 'equal', '', '']
+    def fake(*rounds):      # the judge answers each round without the rows named in it
+        left = list(rounds); asked = []
+        def run(name, vas, n, hosts, preset, tag): gone = left.pop(0); asked.append(list(vas)); return {v: line(v) for v in vas if v not in gone}, 0, tag or 'plant'
+        return run, asked
+    f_, asked = fake(rows_[:2], []); ok_, text = sweep('plant', 1, '-', run=f_); assert ok_ and asked == [rows_, rows_[:2]], 'two rows without a result run once more, alone: ' + text
+    f_, asked = fake(rows_[:2], rows_[:1]); ok_, text = sweep('plant', 1, '-', run=f_); assert not ok_ and '1 without result' in text and len(asked) == 2, 'a row empty twice is red: ' + text
+    print('selftest ok: 3 rows pass, rows without a result run once more and are red when empty again, %d planted exe edits fail as they must' % len(plants)); return 0
 
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0

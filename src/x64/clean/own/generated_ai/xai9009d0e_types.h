@@ -14,7 +14,6 @@ struct Object_6;
 struct CharacterString;
 struct Logic_error_std;
 struct Object_9;
-struct CommandTarget;
 struct GunBot;
 struct SlotCounter;
 struct MissionScoreRecord;
@@ -82,14 +81,8 @@ struct Object_9 {
     Ref<Object_1> field_8;
 };
 static_assert(sizeof(Object_9) == 0xC);
-struct CommandTarget {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(CommandTarget) == 0x4);
 struct GunBot {
-    u8 unknown_0[0x38];
-    CommandTarget field_38;
-    u8 unknown_3C[0x30];
+    u8 unknown_0[0x6C];
     u8 field_6C;
     u8 unknown_6D[0x3];
 };

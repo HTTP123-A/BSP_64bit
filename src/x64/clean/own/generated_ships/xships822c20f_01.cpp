@@ -1,5 +1,7 @@
+#include "own/scene/world_state.h"
 // xships822c20f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xships822c20f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -475,7 +477,7 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
             auto* child_738 = self->field_738.get();
             local.field_1C.field_44 = u8(result2);
             const s32 result3 = callVirtual<s32>(child_738, 10, {value_C3});
-            const double value_980 = self->field_980;
+            const double value_980 = ::ships::controlsOf(self).throttle;
             local.field_1C.field_45 = u8(result3);
             at<u8>(&local.field_1C, 128) = at<u8>(&string, 20);
             at<u8>(&local.field_1C, 129) = at<u8>(&string, 21);
@@ -498,7 +500,7 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
         }
     }
     auto* child_30 = self->field_30.get();
-    if (child_30->field_4A4 == 0) {
+    if (::world::stateOf(child_30).chainMode == 0) {
         exe::function_834690(child_30);
     }
     else {

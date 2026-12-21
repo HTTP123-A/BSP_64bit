@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xai533830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -95,7 +96,7 @@ bool Vec2f_Equal(Vec2f* self, Object_6* b) {
 // to polish: 3 places without a name
 FrontEnd* HudFormationScreen_RefreshIfEnabled(HudFormationScreen* self, u32) {
     auto* frontEnd = g_E188A8.get();
-    if (frontEnd->field_19CC->field_4AC == 0 || !self->field_D4) return frontEnd;
+    if (::world::stateOf(frontEnd->field_19CC.get()).active == 0 || !self->field_D4) return frontEnd;
     auto* object = as<Object_9>(advance(self, -100));
     call(u32(at<s32>(pointer<u8>(at<s32>(self, -100)), 28)), object);
     auto* result = callVirtual<FrontEnd*>(object, 6);

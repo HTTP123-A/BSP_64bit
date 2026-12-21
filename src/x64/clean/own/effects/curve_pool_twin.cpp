@@ -107,7 +107,7 @@ struct PoolTwin {
     inline static bool imported = false;
     static int importShell(std::uint32_t given, bool givesSelf, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {
         native64::Check check;
-        check.known = known;
+        check.known = known; native64::rememberKnown(known);
         imported = false;
         Binding::forget();
         if (check.pointer(Binding::shell(), sizeof(Shell), "the pool") && importFrom(*reinterpret_cast<const Shell*>(static_cast<std::uintptr_t>(Binding::shell())), Binding::pool(), check)

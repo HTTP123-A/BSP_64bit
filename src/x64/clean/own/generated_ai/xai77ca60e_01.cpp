@@ -1,5 +1,7 @@
 // xai77ca60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include <vector>
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai77ca60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,11 +9,11 @@ namespace game::xai77ca60e {
 namespace {
 // 77CA60
 void UnitGroup_SnapshotMembers(UnitGroup* self) {
-    auto* unitGroup_284 = self->unitGroup_284.get();
+    auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(self).group);
     if (!unitGroup_284) return;
     const s32 memberCount = unitGroup_284->memberCount;
     auto* new_ = exe::operator_new((highProductUnsigned(u32(memberCount), 4u) != 0u ? -1 : 0) | memberCount * 4);
-    auto* session_14 = self->unitGroup_284->session_14.get();
+    auto* session_14 = pointer<UnitGroup>(::units::roleOf(self).group)->session_14.get();
     s32 value{};
     if (memberCount <= 0) {
         value = 0;
@@ -20,7 +22,7 @@ void UnitGroup_SnapshotMembers(UnitGroup* self) {
         s32 value2 = 0;
         value = 0;
         do {
-            auto* memberAt = exe::UnitGroup_MemberAt(self->unitGroup_284, value2);
+            auto* memberAt = exe::UnitGroup_MemberAt(pointer<UnitGroup>(::units::roleOf(self).group), value2);
             if (memberAt && memberAt != session_14) {
                 new_[value].address = addressOf(memberAt);
                 ++value;
@@ -33,7 +35,7 @@ void UnitGroup_SnapshotMembers(UnitGroup* self) {
     SessionMessage sessionMessage{};
     for (s32 i = 0; i < value3; ++i) {
         auto* new_2 = new_[i].get();
-        if (new_2->field_284 != 0) {
+        if (::units::roleOf(new_2).group != 0) {
             const u32 value_1AC = new_2->field_1AC;
             if (value_1AC <= 7u) exe::SlotCounter_Increment(g_E188A8->slotCounter_21A0, value_1AC);
             exe::SessionMessage_ConstructBase(&sessionMessage, 119);
@@ -52,10 +54,9 @@ void UnitGroup_SnapshotMembers(UnitGroup* self) {
 
 // 77F940
 void UnitGroup_JoinOrMerge(UnitGroup* self, UnitGroup* other) {
-    Ref<UnitGroup> local[24]{};
     if (self->field_5D == 0 && other->field_5D == 0) {
-        auto* unitGroup_284 = other->unitGroup_284.get();
-        auto* unitGroup_2842 = self->unitGroup_284.get();
+        auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(other).group);
+        auto* unitGroup_2842 = pointer<UnitGroup>(::units::roleOf(self).group);
         if (!unitGroup_2842 || unitGroup_2842 != unitGroup_284) {
             s32 value{};
             UnitGroup* unitGroup{};
@@ -76,32 +77,22 @@ void UnitGroup_JoinOrMerge(UnitGroup* self, UnitGroup* other) {
                 else {
                     other = as<UnitGroup>(unitGroup_284->session_14.get());
                 }
-                (*local).address = addressOf(self);
+                std::vector<UnitGroup*> local;
+                local.push_back(self);
                 if (value <= 1) {
-                    auto* unitGroup_2843 = self->unitGroup_284.get();
+                    auto* unitGroup_2843 = pointer<UnitGroup>(::units::roleOf(self).group);
                     if (unitGroup_2843) exe::UnitGroup_HandOverLeadership(self, unitGroup_2843->session_14);
                 }
                 else {
-                    const s32 memberCount = self->unitGroup_284->memberCount;
-                    s32 value3{};
-                    if (memberCount <= 0) {
-                        value3 = 1;
+                    const s32 memberCount = pointer<UnitGroup>(::units::roleOf(self).group)->memberCount;
+                    for (s32 i = 0; i < memberCount; ++i) {
+                        auto* member = exe::UnitGroup_MemberAt(pointer<UnitGroup>(::units::roleOf(self).group), i);
+                        if (member && addressOf(member) != addressOf(self)) local.push_back(as<UnitGroup>(member));
                     }
-                    else {
-                        s32 value4 = 0;
-                        value3 = 1;
-                        do {
-                            auto* memberAt = exe::UnitGroup_MemberAt(self->unitGroup_284, value4);
-                            if (memberAt && addressOf(memberAt) != addressOf(self)) {
-                                local[value3].address = addressOf(memberAt);
-                                ++value3;
-                            }
-                            ++value4;
-                        } while (value4 < memberCount);
-                    }
-                    for (s32 i = value3 - 1; i > 0; --i) exe::UnitGroup_HandOverLeadership(local[i], self);
-                    exe::UnitGroup_HandOverLeadership(*local, 0);
+                    for (size_t i = local.size(); i > 1; --i) exe::UnitGroup_HandOverLeadership(local[i - 1], self);
+                    exe::UnitGroup_HandOverLeadership(local.front(), 0);
                 }
+                if (value > 0 && local.size() < size_t(value)) local.resize(value);
                 for (s32 j = 0; j < value; ++j) {
                     exe::UnitGroup_AddMember(unitGroup_284, local[j]);
                     if (callVirtual<s32>(self, 69) != 0) callVirtual(callVirtual<Object_6*>(self, 69), 22, {other});

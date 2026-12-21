@@ -3,7 +3,7 @@
 #include "xnetwork785f90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork785f90e {
+namespace game::xlayout785f90e {
 namespace {
 // 785F90
 void GamePeerRows_EnableProbes(GamePeerRows* self) {
@@ -116,28 +116,6 @@ void GamePeerRow_SendConnTestProbes(GamePeerRow* self, float x1) {
             }
         }
     }
-}
-
-// 7862C0
-void SmoothedRemainderTriplet_Update(SmoothedRemainderTriplet* self, float first, float second) {
-    if (0.0f > first) {
-        first = 0.0f;
-    }
-    else if (first > 1.0f) first = 1.0f;
-    if (0.0f > second) {
-        second = 0.0f;
-    }
-    else if (second > 1.0f) second = 1.0f;
-    self->field_0 = first;
-    self->field_4 = second;
-    float x = 1.0f - (second + first);
-    if (0.0f > x) x = 0.0f;
-    const float x_8 = self->field_8;
-    if (!(x >= x_8)) {
-        self->field_8 = x_8 * 0.92f + x * 0.08f;
-        return;
-    }
-    self->field_8 = x_8 * 0.96f + x * 0.04f;
 }
 
 // 786390
@@ -453,13 +431,13 @@ GamePeerRows* GamePeerRows_Construct(GamePeerRows* self) {
     return self;
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_GamePeerRows_EnableProbes), "auto_network", "GamePeerRows_EnableProbes", GAME_MEMBER(GamePeerRows_EnableProbes)},
     {EXE_ROW(fn::network::BSP_GamePeerRows_DisableProbes), "auto_network", "GamePeerRows_DisableProbes", GAME_MEMBER(GamePeerRows_DisableProbes)},
     {EXE_ROW(fn::network::BSP_GamePeerRows_GetRowQuality), "auto_network", "GamePeerRows_GetRowQuality", GAME_MEMBER(GamePeerRows_GetRowQuality)},
     {EXE_ROW(fn::network::BSP_Session_AveragePeerQuality), "auto_network", "Session_AveragePeerQuality", GAME_MEMBER(Session_AveragePeerQuality)},
     {EXE_ROW(fn::network::BSP_GamePeerRow_SendConnTestProbes), "auto_network", "GamePeerRow_SendConnTestProbes", GAME_MEMBER(GamePeerRow_SendConnTestProbes)},
-    {EXE_ROW(fn::other::BSP_SmoothedRemainderTriplet_Update), "auto_network", "SmoothedRemainderTriplet_Update", GAME_MEMBER(SmoothedRemainderTriplet_Update)},
     {EXE_ROW(fn::network::BSP_SessionMessage_CONNSTATE_ConstructFromRows), "auto_network", "SessionMessage_CONNSTATE_ConstructFromRows", GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows)},
     {EXE_ROW(fn::network::BSP_GamePeerRows_AddPeer), "auto_network", "GamePeerRows_AddPeer", GAME_MEMBER(GamePeerRows_AddPeer)},
     {EXE_ROW(fn::network::BSP_GamePeerRow_UpdateQuality), "auto_network", "GamePeerRow_UpdateQuality", GAME_MEMBER(GamePeerRow_UpdateQuality)},
@@ -477,7 +455,6 @@ extern "C" const x32::Fn k3a_00786A80 = GAME_MEMBER(GamePeerRows_Construct); ext
 extern "C" const x32::Fn k3a_00785F90 = GAME_MEMBER(GamePeerRows_EnableProbes); extern "C" void k3_00785F90(x32::Cpu& c) { k3a_00785F90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786010 = GAME_MEMBER(GamePeerRows_GetRowQuality); extern "C" void k3_00786010(x32::Cpu& c) { k3a_00786010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786030 = GAME_MEMBER(Session_AveragePeerQuality); extern "C" void k3_00786030(x32::Cpu& c) { k3a_00786030(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007862C0 = GAME_MEMBER(SmoothedRemainderTriplet_Update); extern "C" void k3_007862C0(x32::Cpu& c) { k3a_007862C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007868C0 = GAME_MEMBER(GamePeerRows_Reset); extern "C" void k3_007868C0(x32::Cpu& c) { k3a_007868C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

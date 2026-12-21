@@ -723,36 +723,6 @@ s32 UnitInstance_WeaponDirector(SubmarineUnit* self) {
     return self->field_738;
 }
 
-// 810900
-void UnitHelmEstimator_RateLimitTowards(UnitHelmEstimator* self, float x1, float x2) {
-    if (0.0f >= x2) return;
-    const float x = !(0.2f > x2) ? x2 : 0.2f;
-    float x3 = (x1 - self->field_0) / x;
-    const float x_C = self->field_C;
-    const float x4 = self->field_14 * x2;
-    if (x3 >= x_C) {
-        const float x5 = x_C + x4;
-        if (x3 > x5) x3 = x5;
-    }
-    else {
-        const float x6 = x_C - x4;
-        if (x6 > x3) x3 = x6;
-    }
-    self->field_C = x3;
-    const float x7 = -self->field_10;
-    float x_C2 = self->field_C;
-    if (x7 > x_C2) {
-        x_C2 = x7;
-    }
-    else {
-        const float x_10 = self->field_10;
-        if (x_C2 > x_10) x_C2 = x_10;
-    }
-    self->field_C = x_C2;
-    self->field_0 = x2 * self->field_C + self->field_0;
-    exe::Math_ClampInPlace(self, &self->field_4, &self->field_8);
-}
-
 // 810F60
 Object_20* Unit_InitializeDirectorAndHullDimensions(SubmarineUnit* self) {
     exe::MissionEntity_AttachLuaSelfWithResourceUsage(self);
@@ -887,7 +857,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::UnitInstance_ReturnSix), "lanec_ai", "UnitInstance_ReturnSix", GAME_STDCALL(UnitInstance_ReturnSix)},
     {EXE_ROW(fn::ai::Unit_ObserverNoop), "lanec_ai", "Unit_ObserverNoop", GAME_STDCALL(Unit_ObserverNoop)},
     {EXE_ROW(fn::ai::UnitInstance_WeaponDirector), "lanec_ai", "UnitInstance_WeaponDirector", GAME_MEMBER(UnitInstance_WeaponDirector)},
-    {EXE_ROW(fn::math::approach), "lanec_ai", "UnitHelmEstimator_RateLimitTowards", GAME_MEMBER(UnitHelmEstimator_RateLimitTowards)},
     {EXE_ROW(fn::ai::Unit_InitializeDirectorAndHullDimensions), "lanec_ai", "Unit_InitializeDirectorAndHullDimensions", GAME_MEMBER(Unit_InitializeDirectorAndHullDimensions)},
     {EXE_ROW(fn::ai::UnitStateMessage_Deserialize), "lanec_ai", "UnitStateMessage_Deserialize", GAME_MEMBER(UnitStateMessage_Deserialize)},
     {EXE_ROW(fn::ai::SessionMessage_SHIP_GUNS_SYNC_Write), "lanec_ai", "SessionMessage_SHIP_GUNS_SYNC_Write", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Write)},

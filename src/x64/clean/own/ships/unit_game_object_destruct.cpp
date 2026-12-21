@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "unit_game_object_destruct_calls.h"
+#include "unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ships_unit_game_object_destruct {
@@ -51,6 +52,7 @@ void UnitGameObject_Destruct(UnitGameObject* self) {
     exe::GunCategoryList_Clear(&self->guns);
     exe::function_BF7C6E(self->gunsOfCategory, 12, 12, game::exe::fn::weapons::thunk_BSP_GunCategoryList_Clear);
     exe::UnitTickableEntity_Destruct(self);
+    ::units::endState(self);
 }
 
 x32::Rep rows[] = {

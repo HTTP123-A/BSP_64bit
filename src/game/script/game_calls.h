@@ -65,6 +65,7 @@ inline float toFloat(const LuaObject* object) { return thiscall<float, int(::gam
 inline int32_t toInteger(const LuaObject* object) { return thiscall<int32_t, int(::game::exe::fn::scriptArgs::toInteger)>(object); }
 inline const char* toText(const LuaObject* object) { return thiscall<const char*, int(::game::exe::fn::lua::text)>(object); }
 inline void* toPointer(const LuaObject* object) { return thiscall<void*, int(::game::exe::fn::mission::asUserdata)>(object); }
+inline bool isPointer(const LuaObject* object) { return thiscall<bool, int(::game::exe::fn::render::BSP_LuaObject_IsLightUserdata)>(object); }
 inline bool isUnit(const LuaObject* object) { return thiscall<bool, int(::game::exe::fn::script::BSP_LuaValue_IsEntityHandle)>(object); }
 inline Unit* toUnit(const LuaObject* object) { return thiscall<Unit*, int(::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable)>(object); }          // nullptr when the unit is gone
 inline void* toPointerField(const LuaObject* object) { return thiscall<void*, int(::game::exe::fn::script::BSP_LuaTable_GetPtrField)>(object); }  // field Ptr of a table: a torpedo, a gun
@@ -203,14 +204,14 @@ inline void publishToScript(ScoreRecord* record) { thiscall<void, int(::game::ex
 inline void insertUnit(Map* set, MapInserted* out, const Ptr32<Unit>* unit) { thiscall<void*, 0x63F1E0>(set, out, unit); }
 
 // ---- std::map and std::set: the functions the game's compiler made for each kind
-struct MapCalls { uint32_t eraseRange, eraseSubtree, next, eraseOne, newEndNode, endFlag, copy, insert; };          // endFlag = byte offset in the end node
-inline constexpr MapCalls kScalars = {.eraseRange = ::game::exe::fn::script::STL_MissionScalarTree_EraseRange_0058ad40, .eraseSubtree = ::game::exe::fn::script::STL_MissionScalarTree_EraseSubtree_00582c80, .next = ::game::exe::fn::other::fn_57F5F0, .eraseOne = ::game::exe::fn::other::fn_58A3A0, .newEndNode = ::game::exe::fn::other::fn_5827F0, .endFlag = 0x15};
+struct MapCalls { uint32_t eraseRange, eraseSubtree, next, eraseOne, newEndNode, endFlag, copy, insert, copyConstruct; };          // endFlag = byte offset in the end node
+inline constexpr MapCalls kScalars = {.eraseRange = ::game::exe::fn::script::STL_MissionScalarTree_EraseRange_0058ad40, .eraseSubtree = ::game::exe::fn::script::STL_MissionScalarTree_EraseSubtree_00582c80, .next = ::game::exe::fn::other::fn_57F5F0, .eraseOne = ::game::exe::fn::other::fn_58A3A0, .newEndNode = ::game::exe::fn::other::fn_5827F0, .endFlag = 0x15, .copyConstruct = ::game::exe::fn::other::fn_58D4B0};
 inline constexpr MapCalls kDamageCounters = {.eraseSubtree = ::game::exe::fn::script::STL_MissionDamageCounterTree_EraseSubtree, .next = ::game::exe::fn::other::fn_57F350, .eraseOne = 0x592740};
 inline constexpr MapCalls kKillCounters = {.eraseSubtree = ::game::exe::fn::script::STL_MissionKillCounterTree_EraseSubtree, .next = ::game::exe::fn::other::fn_57F3C0, .eraseOne = 0x592BC0};
 inline constexpr MapCalls kObjectives = {.eraseRange = ::game::exe::fn::script::STL_MissionObjectiveTree_EraseRange, .copy = int(::game::exe::fn::other::fn_58F1D0)};
 inline constexpr MapCalls kNestedA = {.eraseRange = int(::game::exe::fn::script::STL_MissionNestedCounterTree_EraseRange_00591a30)}, kNestedB = {.eraseRange = int(::game::exe::fn::script::STL_MissionNestedCounterTree_EraseRange_00591c00)}, kEntityNames = {.eraseRange = int(::game::exe::fn::stl::nativeStringIntTreeEraseRange)}, kFunctionNames = {.eraseRange = int(::game::exe::fn::other::fn_5FEDC0)};
 inline constexpr MapCalls kVariants = {.newEndNode = ::game::exe::fn::script::BSP_MissionLuaVariant_AllocateLinkRecord, .endFlag = 0x31};
-inline constexpr MapCalls kShortKeyScalars = {.eraseRange = ::game::exe::fn::other::fn_664450, .newEndNode = ::game::exe::fn::other::fn_659DF0, .endFlag = 0x15};
+inline constexpr MapCalls kShortKeyScalars = {.eraseRange = ::game::exe::fn::other::fn_664450, .newEndNode = ::game::exe::fn::other::fn_659DF0, .endFlag = 0x15, .copyConstruct = ::game::exe::fn::other::fn_665340};
 inline constexpr MapCalls kMinimapIcons = {.insert = int(::game::exe::fn::menu::function_5C01D0)}, kShortKeyNumbers = {.insert = int(::game::exe::fn::scene::function_6658D0)}, kMapsByNumber = {.insert = 0x62B9A0}, kMapsByShortKey = {.insert = int(::game::exe::fn::scene::function_66D650)};
 inline constexpr MapCalls kEntityList = {.eraseRange = ::game::exe::fn::other::fn_971840, .newEndNode = ::game::exe::fn::other::fn_96BA00, .endFlag = 0x0F}, kNumberList = {.eraseRange = ::game::exe::fn::other::fn_971910, .newEndNode = ::game::exe::fn::other::fn_96BA50, .endFlag = 0x11};
 inline constexpr MapCalls kTextList = {.eraseRange = ::game::exe::fn::rawStringTree::eraseRange, .newEndNode = ::game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, .endFlag = 0x15}, kWidgetList = {.eraseRange = int(::game::exe::fn::other::fn_9719E0)}, kFlagList = {.newEndNode = ::game::exe::fn::other::fn_96BAA0, .endFlag = 0x0E};

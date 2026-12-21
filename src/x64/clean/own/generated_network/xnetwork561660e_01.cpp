@@ -4,7 +4,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork561660e {
+namespace game::xlayout561660e {
 namespace {
 // 561660
 void LeaderboardsScreen_ShowSelectedBoardName(LeaderboardsScreen* self, s32 extra) {
@@ -371,35 +371,6 @@ void LeaderboardsScreen_Enter(LeaderboardsScreen* self) {
     }
 }
 
-// 562BA0
-void function_562BA0() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
-}
-
-// 562C10
-s32 function_562C10(Object_12* object, Object_12* object2, s32 arg3) {
-    const s32 value = (s32(addressOf(object2) - addressOf(object)) >> 6) * 64 + arg3;
-    const s32 value2 = arg3 - s32(addressOf(object));
-    for (; object != object2; ++object) exe::LeaderboardRow_Assign(advance(object, value2), object);
-    return value;
-}
-
-// 562C50
-void function_562C50(LeaderboardRow* leaderboardRow, LeaderboardRow* leaderboardRow2, Object_12* object) {
-    for (; leaderboardRow != leaderboardRow2; ++leaderboardRow) exe::LeaderboardRow_Assign(leaderboardRow, object);
-}
-
-// ---- functions whose arguments come in registers
 void enter_561660(Cpu& c) { enterPrivate(c, 0, [&] { return LeaderboardsScreen_ShowSelectedBoardName(incoming<LeaderboardsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
@@ -412,9 +383,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LeaderboardRow_CopyConstruct), "auto_network", "LeaderboardRow_CopyConstruct", GAME_MEMBER(LeaderboardRow_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_LeaderboardRow_Assign), "auto_network", "LeaderboardRow_Assign", enter_5625A0},
     {EXE_ROW(fn::network::LeaderboardsScreen_Enter), "auto_network", "LeaderboardsScreen_Enter", GAME_MEMBER(LeaderboardsScreen_Enter)},
-    {EXE_ROW(fn::network::fn_562BA0), "auto_network", "function_562BA0", GAME_STDCALL(function_562BA0)},
-    {EXE_ROW(fn::network::fn_562C10), "auto_network", "function_562C10", GAME_CDECL(function_562C10)},
-    {EXE_ROW(fn::network::fn_562C50), "auto_network", "function_562C50", GAME_CDECL(function_562C50)},
 };
 extern "C" const x32::Fn k3a_005617C0 = GAME_MEMBER(LeaderboardRow_Destroy); extern "C" void k3_005617C0(x32::Cpu& c) { k3a_005617C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00561860 = GAME_MEMBER(LeaderboardsScreen_MoveSelection); extern "C" void k3_00561860(x32::Cpu& c) { k3a_00561860(c); }   // K3 direct target
@@ -422,10 +390,7 @@ extern "C" const x32::Fn k3a_00561AD0 = GAME_MEMBER(LeaderboardsScreen_SyncSelec
 extern "C" const x32::Fn k3a_00561BE0 = GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel); extern "C" void k3_00561BE0(x32::Cpu& c) { k3a_00561BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00562490 = GAME_MEMBER(LeaderboardRow_CopyConstruct); extern "C" void k3_00562490(x32::Cpu& c) { k3a_00562490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005625A0 = enter_5625A0; extern "C" void k3_005625A0(x32::Cpu& c) { k3a_005625A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00562BA0 = GAME_STDCALL(function_562BA0); extern "C" void k3_00562BA0(x32::Cpu& c) { k3a_00562BA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00562C10 = GAME_CDECL(function_562C10); extern "C" void k3_00562C10(x32::Cpu& c) { k3a_00562C10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00562C50 = GAME_CDECL(function_562C50); extern "C" void k3_00562C50(x32::Cpu& c) { k3a_00562C50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00561660 = &::game::xnetwork561660e::enter_561660; extern "C" void k3_00561660(x32::Cpu& c) { k3a_00561660(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00561660 = &::game::xlayout561660e::enter_561660; extern "C" void k3_00561660(x32::Cpu& c) { k3a_00561660(c); }   // K3 direct target (batch 6: adapter of this module)

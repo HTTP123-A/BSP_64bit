@@ -44,7 +44,7 @@ struct InstanceKind { u8 unknown00[8]; s32 number; };
 struct Surface {
     u8 unknown00[0x18];
     u32 triangles;
-    u8 unknown1C[4];
+    u32 copies;
     Ref<Material> material;
     u8 unknown24[0x10];
     float depthShift;

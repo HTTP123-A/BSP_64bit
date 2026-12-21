@@ -1,6 +1,7 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h5a9db0_calls.h"
 #include "own/auto/checked_iterators.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a9db0 {
@@ -240,9 +241,9 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
                 filledSlotCount = 0;
             }
             else {
-                auto* commandTarget = as<CommandTarget>(result5->guard);
-                if (s32(result5->guard[0]) != 0) {
-                    const s32 resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+                const auto& direct = ::weapons::director::ordersOf(result5).override.target;
+                if (direct.isEntity) {
+                    const s32 resolveObject = s32(direct.found().address);
                     if (!callVirtual<bool>(pointer<void>(resolveObject), 23, {2})) {
                         local.field_0 = 0;
                     }
@@ -259,42 +260,24 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
             callVirtual(unit_0, 49, {&local2});
             local.field_8 = 0;
             if (filledSlotCount > 0) {
-                local.field_0 = addressOf(&result5->field_68);
+                const auto& slots = ::weapons::director::ordersOf(result5).slots;
                 s32 relationIfIdentified{};
-                double value_05{};
                 double z{};
                 s32 acquireArrowWidget3{};
-                s32 value18{};
-                double value_42{};
                 s32 result10{};
                 s32 value19{};
                 s32 resolveObject2{};
                 float* p3{};
                 float* result11{};
-                s32 value_04{};
                 s32 result12{};
                 Object_23* slotHasMoveOnPathPath{};
-                s32 value20{};
                 Vec3* result13{};
                 s32 result14{};
-                s32 value21{};
                 Vec3* result9{};
                 do {
                     do {
                         if (callVirtual<bool>(result5, 8, {local.field_8})) {
-                            value_04 = local.field_0;
-                            value20 = at<u16>(pointer<Object_13>(value_04), -16);
-                            value21 = at<u16>(pointer<Object_13>(value_04), -14);
-                            local2.field_34 = at<float>(pointer<Object_13>(value_04), -8);
-                            local2.field_38 = at<float>(pointer<Object_13>(value_04), -4);
-                            value_05 = pointer<Object_13>(value_04)->field_0;
-                            part<u16>(local2.items_2C, 0) = u16(value20);
-                            value18 = at<s32>(pointer<Object_13>(value_04), -12);
-                            local2.field_3C = float(value_05);
-                            value_42 = pointer<Object_13>(value_04)->field_4;
-                            local2.field_2E = u16(value21);
-                            local2.field_30 = value18;
-                            local2.field_40 = float(value_42);
+                            *as<::weapons::OrderTarget>(local2.items_2C) = slots[local.field_8].target;
                             if (s32(local2.items_2C[0]) == 0) {
                                 if (s32(local2.items_2C[1]) == 0) {
                                     slotHasMoveOnPathPath = exe::WeaponDirector_SlotHasMoveOnPathPath(result5, local.field_8);
@@ -342,7 +325,6 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
                             local2.field_8 = float(z);
                         }
                     } while (false);
-                    local.field_0 += 28;
                     value19 = local.field_8 + 1;
                     local.field_8 = value19;
                 } while (value19 < filledSlotCount);

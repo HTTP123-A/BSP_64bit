@@ -1,0 +1,13 @@
+type	NativeInputBindingVector
+shell	BindingShell	C
+native	NativeInputBindingVector
+field	0	4	items	items	ptr->ptr
+field	4	4	count	count	copy
+field	8	4	capacity	capacity	copy
+row	A93220	reserve	use
+row	A93500	resize	use
+row	A93440	append	use
+row	A934B0	swapRemove	use
+row	A937E0	assign	use
+row	A93900	copyConstruct	make
+row	A938E0	destroy	end

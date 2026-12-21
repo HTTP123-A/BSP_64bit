@@ -21,7 +21,6 @@ inline s32 EntityPose_GetWorldMatrix(Word self) { return callVia<s32>(k3_0042D7E
 inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438AA0, game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
 inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
 inline bool Unit_RoleIsAiHeld(Word self, Word a1) { return callVia<bool>(k3_00521E70, game::exe::fn::entity::computerHolds, self, {a1}); }
-inline Unit* CommandTarget_ResolveObject(Word self) { return callVia<Unit*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 Party_RelativeTo(Word self, Word edx_) { return callRegistersVia<s32>(k3_00803510, game::exe::fn::entity::areHostile, self, edx_); }
 inline u8 TurningGun_SetTargetAngles(Word self, Word a1, Word a2) { return callVia<u8>(k3_0085ABA0, game::exe::fn::turningGun::orderAngles, self, {a1, a2}); }
 inline s32 GunBot_IdleRestTimer(Word self, Word a1, Word a2) { return callVia<s32>(k3_008FBCE0, game::exe::fn::crew::rest, self, {a1, a2}); }

@@ -1,5 +1,6 @@
 // xplanes605b20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "xplanes605b20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -85,8 +86,9 @@ PlaneCockpitCamera* PlaneCockpitCamera_Construct(PlaneCockpitCamera* self) {
     self->field_170 = kTable_PlaneCockpitCamera___;
     self->field_390 = 1.0f;
     self->field_394 = 1.0f;
-    self->field_3A4 = 1.0f;
-    self->field_3A8 = 1.0f;
+    auto& pose = ::camera_input::mode(self);
+    pose.distance = pose.offset = 1.0f;
+    ::camera_input::publish(self);
     self->field_3B8 = 1.0f;
     self->field_3BC = 1.0f;
     self->field_3C0.address = 0;

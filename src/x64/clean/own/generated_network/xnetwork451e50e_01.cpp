@@ -3,7 +3,7 @@
 #include "xnetwork451e50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork451e50e {
+namespace game::xlayout451e50e {
 namespace {
 // 451E50
 void SessionMessage_StartDialog_Apply(SessionMessage* self, Object_2* object) {
@@ -78,12 +78,6 @@ bool XenonSystemManager_IsSignedIntoLive(XenonSystemManager* self) {
     return false;
 }
 
-// 4B4E60
-s32 function_4B4E60(Object_13* self, s32 index) {
-    const s32 value_4 = self->field_4;
-    return index * 1076 + self->field_4;
-}
-
 // 4B5C00
 SessionMessage83* SessionMessage83_ConstructValue(SessionMessage83* self, s32 arg1) {
     exe::SessionMessage_ConstructBase(self, 83);
@@ -109,6 +103,7 @@ void SessionMessage83_Write(SessionMessage83* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->field_20, 5);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage_StartDialog_Apply), "auto_network", "SessionMessage_StartDialog_Apply", GAME_MEMBER(SessionMessage_StartDialog_Apply)},
     {EXE_ROW(fn::network::SessionMessage46_IsKindOf), "auto_network", "SessionMessage46_IsKindOf", GAME_STDCALL(SessionMessage46_IsKindOf)},
@@ -118,7 +113,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage7B_Construct), "auto_network", "SessionMessage7B_Construct", GAME_MEMBER(SessionMessage7B_Construct)},
     {EXE_ROW(fn::network::SessionMessage7B_IsKindOf), "auto_network", "SessionMessage7B_IsKindOf", GAME_STDCALL(SessionMessage7B_IsKindOf)},
     {EXE_ROW(fn::other::BSP_XenonSystemManager_IsSignedIntoLive), "auto_network", "XenonSystemManager_IsSignedIntoLive", GAME_MEMBER(XenonSystemManager_IsSignedIntoLive)},
-    {EXE_ROW(fn::network::fn_4B4E60), "auto_network", "function_4B4E60", GAME_MEMBER(function_4B4E60)},
     {EXE_ROW(fn::network::SessionMessage83_ConstructValue), "auto_network", "SessionMessage83_ConstructValue", GAME_MEMBER(SessionMessage83_ConstructValue)},
     {EXE_ROW(fn::network::SessionMessage83_MatchesType), "auto_network", "SessionMessage83_MatchesType", GAME_STDCALL(SessionMessage83_MatchesType)},
     {EXE_ROW(fn::network::SessionMessage83_Write), "auto_network", "SessionMessage83_Write", GAME_MEMBER(SessionMessage83_Write)},
@@ -126,7 +120,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00451E50 = GAME_MEMBER(SessionMessage_StartDialog_Apply); extern "C" void k3_00451E50(x32::Cpu& c) { k3a_00451E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00464710 = GAME_MEMBER(SessionMessage7B_Construct); extern "C" void k3_00464710(x32::Cpu& c) { k3a_00464710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B44F0 = GAME_MEMBER(XenonSystemManager_IsSignedIntoLive); extern "C" void k3_004B44F0(x32::Cpu& c) { k3a_004B44F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004B4E60 = GAME_MEMBER(function_4B4E60); extern "C" void k3_004B4E60(x32::Cpu& c) { k3a_004B4E60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

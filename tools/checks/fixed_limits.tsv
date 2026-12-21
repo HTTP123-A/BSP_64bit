@@ -1,0 +1,79 @@
+# file	row	array	file SHA256 (LF)	review
+exe	864FE0	80x8	675af6590901959251a99f02b8717e1bd9ff69c93ae2e5b8888b96af95469266	The reference stack pair vector overwrites its neighbour. GunneryCandidates now grows both lists.
+guestfn.h	-	reg	c2a0985d40b695d8a252cb26eb233dd1c05f61b642bd6f8271aa60c11f5267e9	register count and stack words come from the function signature
+guestfn.h	-	st	c2a0985d40b695d8a252cb26eb233dd1c05f61b642bd6f8271aa60c11f5267e9	register count and stack words come from the function signature
+own/ai/bot_path_leg_manager_altitude.cpp	9FC260	others	44e4d3722870c2565ef32e2c4f8874db2f2f9f3849350cecdf1d6d54c36a618e	one height per entry in an allocation of count floats
+own/ai/ports/planner_ports.cpp	-	a	3095f34c012943cab0498baa0669a55191b087f60fca72dba37dbe08218c9f52	argument slots come from static AIH rows, independent of mission size
+own/crt.cpp	-	v	5e8b94821f96e7689b3d3311d9cbd963718be5e4827847a9d3876cadc92896b4	Args::put checks n before each store
+own/crt/crt2008_fmt.cpp	-	num	829562894fc8f3c5858d5247b162a3bc7dc920fbfdfdbc5409b46c8b79fcb126	Sink::put checks cap and the numeric scanner checks room before appending
+own/crt/crt2008_fmt.cpp	-	p	829562894fc8f3c5858d5247b162a3bc7dc920fbfdfdbc5409b46c8b79fcb126	Sink::put checks cap and the numeric scanner checks room before appending
+own/crt/crt2008_num.c	-	man	406ff4c1e7462a17ebb531666f306210535dde5a3938e0eddc2c4e5929d5662f	the digit loop checks nd before adding a digit
+own/crt/crt2008_shim.cpp	-	histk	e80903c6d791e3e9a374371b515b47d4c7c7c0c7c8a715242a7d8b0a6e1d092c	the larger side goes on the stack and the smaller one is sorted next: at most one entry per halving, 32 for a 4 GB array, room for 62
+own/crt/vm64_num.c	-	man	a95ce6265931f9b4228923d9df1b69b21eaf05ddfa03a7714c5dda005edd70e6	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/crt/vm64_num.c	-	o	a95ce6265931f9b4228923d9df1b69b21eaf05ddfa03a7714c5dda005edd70e6	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/crt/vm64_num.c	-	out	a95ce6265931f9b4228923d9df1b69b21eaf05ddfa03a7714c5dda005edd70e6	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/effects/curve_pool.cpp	-	freeStack	2e53c5afcb77c9cd5e8940e0359f49d5182ce9522acbc384ea944b1f920a9d7e	return of one allocated curve slot to its own slab
+own/effects/curves.cpp	-	keys	a7325a63bc837b11c352e988818810db61df4c0281b0d2d632acf665e0c0a798	insert and copyKeys reserve when count reaches capacity
+own/effects/particle_text.cpp	-	buffer	3052e6dec7e594016241b37036e588c59b4c6522b89b26e0a7cd9dde56ac6401	kLongest leaves a byte for the terminator
+own/fx/water_rounds.cpp	-	items	2b7d1c9b41d1b85cb75ce29081655ea860a7051bcbbb956961bab4fbc403356f	cuts checks std::size before append and spawnBubbles copies that count under lock
+own/fx/water_rounds.cpp	-	todo	2b7d1c9b41d1b85cb75ce29081655ea860a7051bcbbb956961bab4fbc403356f	cuts checks std::size before append and spawnBubbles copies that count under lock
+own/generated_ai/xai77ca60e_01.cpp	77CA60	new_	7a141411faceafa2677d7222746ff0e756fab84c6ce11c4470ae7a07a1cc8e43	snapshot allocates one slot per member and skips the leader before appending it
+own/generated_mixed/hc58eb0_01.cpp	C58EB0	items	cf4d52e5198409be369400bf88536760ac8e4f1181e9bdb0815ad30cd9798726	the triangle callback returns false upon contact eight
+own/generated_mixed/xsharedb8e560e_01.cpp	BB9F40	items_0	9e62eed440b01e36042db71cf4b231f0b31a709b5aa8eff9b72e098af20ad4fe	CRC table construction returns after entry 256
+own/generated_network/h5638f0_01.cpp	5638F0	columns	cc1e70c62bb9f14bafd9e78c2422ca85e3dc5d88f17c1bd30d6ae7dd446d41ad	readRow stops at eight before reading the next Lua column
+own/generated_network/h56f320_01.cpp	56F320	shown	107b3b0117811d5c722bdce65847e5c64be1298a02fce063e978f4f7f00e4083	registration stops at the size of wanted, equal to shown
+own/generated_network/xnetworka3baa0e_01.cpp	A3C1A0	items_4B68	46f4fbd0e914cd744a1d9b450e2fee97cbedc111e6b75fcba7ef95212b5b3041	xnetworka3b870m_01.cpp initializes 1000 packets. Each index takes a free packet until the drain returns them and resets the count
+own/generated_network/xnetworka47b80e_01.cpp	A488D0	items_4C	5f51370e2a7019036e5388d79221e56cef60c90f622c34ce457e518f4a4709ed	the copy loop stops at 14
+own/generated_ocean/hb9ae00_01.cpp	B9AE00	items	ae1f89c77ba2298ea81c4fc556fa3b54266e2717e03605d7dcfcc96cfb7e7bcb	room for 32: 12 edges times two planes and eight corners
+own/generated_shared_units/xunits733b10e_01.cpp	743450	items_0	7b6e7fe577d159831cf1242ab4a7730e0721dd2d9258d7c7fc940770552e44ec	both fills use the same grid dimensions as operator_new
+own/generated_sound/xsound7026f0e_01.cpp	778620	p	bae9a12db8ebc04080c018272fa2f8cc647741cb2d62d216a974a26588b340f9	mute table clear returns at eight
+own/generated_sound/xsound778690e_01.cpp	778690	p	89e630ea1c6f5bc83ceb32d108531704b300f52194b7883015c3285c3d1c4d62	mute removal loops over eight channels
+own/lanec_ai/xai401170_01.cpp	99B790	local	ad2d33226f9702fd21db044f30deae585e2ec8562560f65bd761b55ff4f62975	at most one index per band; the count of bands is set to 0 by the constructors and raised only here, below 24 (exe writers of +C4: 99BDD5, 99B900, 99B926, and the reset in 9A17D0)
+own/lanec_ai/xaia0a280_lc1g_01.cpp	A0A280	local2	fceeffc233f8207df402a5b12cc4cedfe04a503a3eae41ef437e494706c90a51	token positions stay within the input length plus its terminator
+own/lanec_ai/xaia0b420_lc1g_01.cpp	A0B420	local3	6d33dd51eec566f3ffc02f44ef24f590aa060c10304abefad55cea221e340892	token positions stay within the input length plus its terminator
+own/lua64.cpp	-	v	944fcae7b1c8fa64d4b2b087dd5befc93f0b896f785fa815c939efa24ce24f4d	Args stops the game as soon as the 64th argument is stored, before another one can be read
+own/lua64/llex.c	-	buffer	cf4cdb99776f9ac20ad09002299daf533efa4d12d9ca4ed052a247fbf5d3f453	save grows the Lua buffer before adding a byte
+own/lua64/lparser.c	-	locvars	7c089d19bc1c2e2131e281a96c16ae6d4cff4b97c76c6b529c86f271e0c5fcd6	Lua grows the prototype vectors and initializes only through their allocated sizes
+own/lua64/lparser.c	-	p	7c089d19bc1c2e2131e281a96c16ae6d4cff4b97c76c6b529c86f271e0c5fcd6	Lua grows the prototype vectors and initializes only through their allocated sizes
+own/lua64/lparser.c	-	upvalues	7c089d19bc1c2e2131e281a96c16ae6d4cff4b97c76c6b529c86f271e0c5fcd6	Lua grows the prototype vectors and initializes only through their allocated sizes
+own/lua64/vm64_num.c	-	man	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/lua64/vm64_num.c	-	o	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/lua64/vm64_num.c	-	out	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
+own/menu/hud/markers.cpp	-	markers	aa6316ec9954e86dac030e5a41a790bfcffe915fdbdecb7f218595b4c88a18c7	nextMarker grows the vector when used reaches size
+own/native64/twin.cpp	-	exporters	c316ac811e7740e5abf8e6b013f3340d743bfd6af64b01f99c28129d5d459974	both registration paths call ownerStop when all 256 places are taken
+own/native64/twin.cpp	-	meetings	c316ac811e7740e5abf8e6b013f3340d743bfd6af64b01f99c28129d5d459974	both registration paths call ownerStop when all 256 places are taken
+own/net/session_send_game_setup_message.cpp	-	bytes	a47417d723fd791624f175ffe4f220b96e84278322a0cb5dc190a006b62a779d	addFlags and addNumbers clamp to remaining bytes. sendTexts skips a string without room for its terminator
+own/physics/convex.cpp	-	corners	10c6b8294c724e32f3fad93c86661725a6eb34babb7affce34f4da7bf2edd9c1	simplex reductions retain at most four vertices and reduce the tetrahedron before another support point
+own/physics/convex.cpp	-	parts	10c6b8294c724e32f3fad93c86661725a6eb34babb7affce34f4da7bf2edd9c1	simplex reductions retain at most four vertices and reduce the tetrahedron before another support point
+own/physics/touch_ball.cpp	-	points	0498bfc53c7829b86f7ab806d32675248a514fc54963cac9d973e79147def4c5	each ball intersection writes a single contact
+own/physics/touch_brick.cpp	-	points	9333e2358b96b1c934169187ea2e04097ee7007ac186f1a22efa19af5f3e502a	Polygon::add stores only below eight; a touch side copies at most that polygon into Touches::points[8]
+own/physics/touch_convex.cpp	-	ways	55af7cb709468ad28b36432f1d9cd2c7059175c18a0b24f1cb92d797148bdd6e	zero direction fails the positive dot test. Fallback only runs at zero count
+own/physics/touch_terrain.cpp	-	points	58ad11ddddebbc136c10b3991ff641faf67a8b9c6915685957061164b32d948e	hull loop stops at kMostPoints
+own/planes/airfield.cpp	-	targets	f86e4104d5b9b5d8296a571aa124caefc509dbd3ae30714c6e3051ff48ebbf24	targetCount is compared with kMostTargets (6) before each hangar, as 6D2980 does
+own/planes/plane_body.cpp	-	items	cf313f550adeaf6e0037fd3353739c104b9d90768f593e343638a5c2ba7c72b9	the count of lines is compared with 8 before each store
+own/planes/squadron_world.cpp	-	items	c8337ebe198195ce7ef67e31d1a653c2ca4ea7d0262d5e2d17e7314c324c0d11	appendMember calls ownerStop when the roster holds its capacity of 7 (the two loops of the roster moved to roster.cpp, they run to that capacity)
+own/render/directional_shadow_fit_cascade.cpp	A8BD20	corners	e63b56b987d77f48df05759caee6f9ea54d13dc1af1df46b6482985160c9f81d	two distances and four corners at each, room for eight
+own/render/material_pass_copy_state_and_append_bindings.cpp	B455C0	bindings	be564049a36e7b4070bd646b598ec5d0bb1aa846974af119b7e878af8f55f59e	both source index and destination count checked before allocation
+own/render/slabs.cpp	-	free	95986ec83af4a888d5d4119afe1b4989c208c6a3f22ecb6625c88eae80408b54	one free index returned per released slot
+own/render/streams.cpp	-	all	e49fb6fcd4736a7dfa6fd3fe61e841d7d25c4a1ab090c4fbb4e76369aaefa6ac	createFrom checks remaining slots and createIfMissing refuses over four. Parts check kMostParts
+own/render/streams.cpp	-	parts	e49fb6fcd4736a7dfa6fd3fe61e841d7d25c4a1ab090c4fbb4e76369aaefa6ac	createFrom checks remaining slots and createIfMissing refuses over four. Parts check kMostParts
+own/scene/landscape_init_attach_terrain.cpp	883BB0	matrices	6024159f36a03ed330eb5694156f461315e127c8938ad5c1c18d7c35db64638b	Landscape_InitAttachTerrain only attaches while the matrix count is below ten
+own/scene/pools.h	-	freePlaces	d94178e94d05ef8918f8ee1f57f4e2ff60e84752e642c6ae7670be51bdbf7131	one free place per released block item
+own/scene/resources.cpp	-	freePlaces	b973f4046bac23a3e6818faa980b70c1789e552b35981e354ca1c924f00ac235	one free place per released resource slot
+own/scene/scene_walk.cpp	-	entries	43485b7e2de29cbfe86609ce3d710da7dbdb1ef2fe426acae94391eed37ed1e9	append calls the reserve function of the game when the count has reached the capacity, with at least twice the capacity
+own/scene/string_map_clear.cpp	73C240	freeNodes	0b3e4a52bc7c181b9bcd1009fa138f9746d6acaca45eeb374a881a7410161b46	each free node belongs to a block of 1024 nodes
+own/scene/textures.h	-	all	5f0dec70c01460ea6a4dc4672ebfe1867d08ab9b424d0e1616d4004607a98d48	device arguments are source initializer lists including a reserved object slot
+own/script/lua_slot_patches.cpp	122F4A0	trackers	723b0625ad4b73a286c9a8b0b464673af962a19ee53876cdcdcd3e404929c61e	record count checked before tracker append
+own/shared/library_arrays.h	-	items	8360c68d1fa481dc4d24fc3daeafdf70c0def7996dd88a59fed2ec1055e08206	grow or RESERVE called at capacity
+own/shared/retired_watch.cpp	-	slot	a141437c0afb74113dfca05e86e890976bfd0cfb2d3d64570aecd7f82f0e395e	used checked against kDebugSlots
+own/ships/leaks.cpp	-	rates	5fb5303a252ab8b4f4a70150460b25dc3a0cfa792c9343f5e7cc31840a9f7e3d	ownerStop when a ship has more zones than the 50 places of the flood message; every ship has 6
+own/text/utf8_widen.h	-	to	53849b30e0b3789e9e832c889a961ebf1e6d3a2f5df1509a0c3070ed99b0cac8	widenText counts with null output before the caller allocates
+own/weapons/missiles/aam_lock.cpp	-	out	f5e07b50f91ed7a63f87de3d3a46ad7c67e28fdf16572f8efd164503adbcc0b2	the loop of contactsOf ends at max; its only caller passes an array of that size
+own/weapons/missiles/missile_flight.cpp	-	asks	944e597a1bc5f0d3657e79b2751d95501e8f273afe3bc79e73bd474e0d81b547	one request per room slot in the same sized pool
+own/weapons/missiles/vls_lid_nodes.h	-	lids	d096204f61a2427d999e7b8214f8726719c3edcb55fb02e85dd3724200060511	the loop runs while i < kMostLidsPerShip (128), the size of ShipLids::lids, and count grows once per round
+own/weapons/missiles/missile_map.h	-	widgets	9a879b5e73ca2f071581f994defebaea848c155179229b7b4c94eb28e0345190	drawn is capped and allocation occurs only at drawn equal to allocated
+own/weapons/missiles/shot_inbox.h	-	launches_	52fda06adb495dfe104eb9446d4c41fb25b4421b422df1d1453efd48c21b4ac4	both queues refuse at capacity
+own/weapons/missiles/shot_inbox.h	-	steps_	52fda06adb495dfe104eb9446d4c41fb25b4421b422df1d1453efd48c21b4ac4	both queues refuse at capacity
+own/weapons/parts/weapon_groups.h	-	line	b3a3ca1bd3b62076e0c74be580a668400164a5d6560a33aafbfce10662585ebf	first text stops at 60, two spaces then name stops at 94
+time_calls.cpp	-	g_timed	da9c534a9ce4bf301cd5967f22c5fbe716ffd0d58905cfc87afc380ac79db982	g_count checked before each file entry
+own/script/lua_slot_patches.cpp	122F4A0	records	723b0625ad4b73a286c9a8b0b464673af962a19ee53876cdcdcd3e404929c61e	The block has 340 records and receives the 50 inline slots

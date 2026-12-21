@@ -1,4 +1,5 @@
 // icons_texts.cpp - icons, progress bars, texts and films: the short functions.
+#include "../../hot_node.h"
 #include "text_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -102,7 +103,11 @@ void iconFileLoaded(u32 a, u32 b) { callVia<u32>(k3_00AB51B0, ::game::exe::fn::g
 // ---- progress bar
 struct ProgressBar : Icon { float value, defaultValue; };
 void barSetValue(ProgressBar* w, float value) {
-    const float share = w->size.x * value / w->size.x;                    // not a number when the bar has no width, as in the game
+    // Keep the wide exponent until the final store, even at single precision.
+    const bool bits24 = (game::cpu().cw & 0x300) == 0;
+    const auto rounded = [bits24](double x) { return bits24 ? hot::roundTo24Bits(x) : x; };
+    const double width = w->size.x;
+    const float share = static_cast<float>(rounded(rounded(width * value) / width));
     if (w->value == share) return;
     w->value = share;
     redraw(w);

@@ -1,6 +1,8 @@
 // xscene8dc210y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/unit_state.h"   // the launches and locked guns of a unit live in its owner
 #include "xscene8dc210y_calls.h"
+#include "own/weapons/crews/state/target.h"
 
 namespace game::xscene8dc210y {
 namespace {
@@ -8,7 +10,7 @@ namespace {
 // to polish: block left with break
 void GunBot_DepthChargeTick(GunBot* self, float x1) {
     do {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(&self->field_38);
+        auto* resolveObject = as<Object_11>(::weapons::crewTargetOf(self).resolve());
         auto* entityPose_50 = self->entityPose_50.get();
         if (resolveObject) {
             s32 value{};
@@ -100,7 +102,7 @@ void GunBot_DepthChargeTick(GunBot* self, float x1) {
                         part<u8>(math.field_0, 0) = 1;
                         if (!(x_602 > 0.0f)) {
                             auto* child_3F0 = self->field_58->field_3F0.get();
-                            if (!child_3F0 || !((u8(child_3F0->field_634) >> 3) & 1)) {
+                            if (!child_3F0 || !((u8(::units::stateOf(child_3F0).lockedWeapons) >> 3) & 1)) {
                                 value3 = 1;
                                 break;
                             }

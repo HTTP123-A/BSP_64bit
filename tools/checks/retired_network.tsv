@@ -1,0 +1,20 @@
+address	name	step	reason
+00579980	MultiSessionBrowserScreen_AppendRecordRows	6a	C - no surviving caller or table slot
+005EA810	MultiSessionBrowser_ReleaseQos	6a	C - no surviving caller or table slot
+006058A0	Unknown_Owner168_ComputeWeightedScore	6a	C - no surviving caller or table slot
+0076B320	MNetwork_LockIncomingPeers	6a	C - no surviving caller or table slot
+0076B350	MNetwork_LockRemovalQueue	6a	C - no surviving caller or table slot
+00A39D90	cNetworkClient_Close	6a	C - no surviving caller or table slot
+00A3AEA0	NetworkConsoleTimer_IsDue	6a	C - no surviving caller or table slot
+00A3B0F0	NetworkConsoleChannel_GetAverageLatency	6a	B - no surviving caller or table slot
+00A3B780	NetworkConsoleSend_TickLatencyEstimates	6a	C - no surviving caller or table slot
+00A3BD20	NetworkConsoleSend_GetAverageLatencyByIpv4	6a	C - no surviving caller or table slot
+00A3D280	cNetworkServer_CloseSystemLink	6a	C - no surviving caller or table slot
+00A3D740	cNetworkServer_SetKey	6a	C - no surviving caller or table slot
+00A428D0	XLiveSystem_HasPlayersDispatch_Unreferenced	6a	C - no surviving caller or table slot
+00A42F90	XLiveStatsBlock_EnsureLoaded	6a	C - no surviving caller or table slot
+00A43520	XLiveSystem_RestartVoiceEngine_Unreferenced	6a	C - no surviving caller or table slot
+00A45C20	XLiveSystem_AddFriend	6a	C - no surviving caller or table slot
+00A4A3A0	XLiveHostQos_ReleaseLookup	6a	C - no surviving caller or table slot
+00A4BDE0	XLiveIpc_Destroy	6a	B - no surviving caller or table slot
+00A4C280	XLiveIpc_CloseHandle	6a	C - no surviving caller or table slot

@@ -29,19 +29,68 @@ Text folderOf(Text path) {                                                // wit
     return path.substr(0, end);
 }
 bool isAtlasFile(Text path) { return path.size() >= kFileTypeLength && same(path.substr(path.size() - kFileTypeLength), ".ats"); }
-bool samePath(Text a, Text b) {                                           // the folders may be written with either slash
-    if (a.size() != b.size()) return false;
-    for (size_t i = 0; i < a.size(); ++i) if (!(isSlash(a[i]) && isSlash(b[i])) && !same(a.substr(i, 1), b.substr(i, 1))) return false;
-    return true;
+// 469840 builds the substring in a temporary, then copies it into the result.
+struct PathPart : OwnedString {
+    explicit PathPart(Text part) {
+        const OwnedString copy(part);
+        assign(copy);
+    }
+};
+void replaceSlashes(OwnedString& path) {
+    const OwnedString slash("/"), backslash("\\");
+    for (size_t at = 0; (at = path.view().find(backslash.view(), at)) != Text::npos; ++at) {
+        const PathPart tail(path.view().substr(at + 1)), head(path.view().substr(0, at));
+        OwnedString prefix(head.view());
+        prefix.append(slash.view());
+        OwnedString whole(prefix.view());
+        whole.append(tail.view());
+        path.assign(whole);
+    }
 }
-// is the file one of the parts of the atlas that is asked for? menu.ats has the parts menu.ats, menu_1.ats, menu_2.ats ...
-bool belongsTo(Text asked, Text file) {
-    if (samePath(asked, file)) return true;
-    if (file.size() < asked.size() || !samePath(folderOf(asked), folderOf(file)) || !isAtlasFile(asked) || !isAtlasFile(file)) return false;
-    const size_t stem = asked.size() - kFileTypeLength;
-    return samePath(file.substr(0, stem), asked.substr(0, stem)) && file[stem] == '_';
+void lowerPath(OwnedString& path) {
+    for (s32 i = 0; i < path.length; ++i) path.characters[i] = small(path.characters[i]);
 }
-bool isPartOf(const String* asked, const String* file) { return belongsTo(asked->view(), file->view()); }
+size_t lastSlash(Text path) {
+    const OwnedString slash("/");
+    const size_t at = path.rfind(slash.view());
+    return at == 0 ? Text::npos : at;                                    // 467D14 skips position zero
+}
+bool hasAtlasType(Text path) {
+    const OwnedString extension(".ats");
+    const PathPart suffix(path.substr(path.size() < kFileTypeLength ? 0 : path.size() - kFileTypeLength));
+    return !differentNames(suffix, extension);
+}
+// menu.ats has the parts menu.ats, menu_1.ats, menu_2.ats ...
+bool isPartOf(const String* asked, const String* file) {
+    OwnedString atlas;
+    atlas.assign(*asked);
+    lowerPath(atlas);
+    replaceSlashes(atlas);
+    OwnedString part;
+    part.assign(*file);
+    lowerPath(part);
+    replaceSlashes(part);
+    if (sameName(part, atlas)) return true;
+    if (part.length < atlas.length) return false;
+    const size_t folder = lastSlash(atlas.view());
+    if (lastSlash(part.view()) != folder) return false;
+    if (folder != Text::npos) {
+        {
+            const PathPart actual(part.view().substr(0, folder)), wanted(atlas.view().substr(0, folder));
+            if (differentNames(wanted, actual)) return false;
+        }
+        atlas.assign(PathPart(atlas.view().substr(folder + 1)));
+        part.assign(PathPart(part.view().substr(folder + 1)));
+    }
+    if (!hasAtlasType(atlas.view()) || !hasAtlasType(part.view())) return false;
+    const OwnedString separator("_");
+    const size_t stem = atlas.view().size() - kFileTypeLength;
+    const PathPart base(atlas.view().substr(0, stem));
+    OwnedString prefix(base.view());
+    prefix.append(separator.view());
+    const PathPart candidate(part.view().substr(0, stem + 1));
+    return sameName(candidate, prefix);
+}
 
 // ---- reading
 class Lines {                                                             // of a file, without blanks at the start
@@ -74,10 +123,6 @@ float numberOf(Text word) {
 }
 s16 packed(double share) { return static_cast<s16>(static_cast<s32>(share * 65535.0)); }
 
-Text withoutType(Text name) {                                             // a point at the very start does not begin a file type
-    const size_t point = name.rfind('.');
-    return point == Text::npos || point == 0 ? name : name.substr(0, point);
-}
 AtlasItem* constructItem(AtlasItem* self, const String* name, Texture* texture, const String* atlas) {
     self->atlas.construct();
     self->name.construct();
@@ -213,16 +258,25 @@ bool hasName(const AtlasItem& item, Text name) {
 bool itemHasName(const AtlasItem* self, const String* name) { return hasName(*self, name->view()); }
 AtlasItem* findItem(Atlases* self, const char* asked) {                   // called for every picture of the menus
     if (!asked || !*asked) return nullptr;
-    char copy[512];
-    Text name = withoutType(Text(asked).substr(0, sizeof copy));
-    for (size_t i = 0; i < name.size(); ++i) copy[i] = name[i] == '\\' ? '/' : small(name[i]);
-    name = {copy, name.size()};
-    while (!name.empty() && name.front() == '/') name.remove_prefix(1);
-    for (const Ref<AtlasItem>& item : self->items) if (hasName(*item.get(), name)) return item.get();
-    const Text file = name.substr(folderOf(name).size());                 // then without the folders
-    if (file.size() == name.size()) return nullptr;
-    for (const Ref<AtlasItem>& item : self->items) if (hasName(*item.get(), file)) return item.get();
-    return nullptr;
+    OwnedString name(Text(asked).substr(0, 512));
+    {
+        const OwnedString point(".");
+        const size_t dot = name.view().rfind(point.view());
+        if (dot != Text::npos && dot != 0) name.resize(static_cast<s32>(dot), true);
+    }
+    replaceSlashes(name);
+    while (!name.isEmpty() && name.text()[0] == '/') name.assign(PathPart(name.view().substr(1)));
+    lowerPath(name);
+    const auto lookup = [&]() -> AtlasItem* {
+        for (s32 i = 0; i < self->items.count; ++i)
+            if (itemHasName(self->items[i].get(), &name)) return self->items[i].get();
+        return nullptr;
+    };
+    if (AtlasItem* found = lookup()) return found;
+    const size_t folder = lastSlash(name.view());
+    if (folder == Text::npos) return nullptr;
+    name.assign(PathPart(name.view().substr(folder + 1)));
+    return lookup();
 }
 Texture* findTexture(Atlases* self, const String* part) {                 // a picture with this text in its name. The exe answered nonsense when there is none
     for (const Ref<Texture>& t : self->textures)                          // AEE177: strstr on the texts, the lengths are not asked

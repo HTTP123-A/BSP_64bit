@@ -1561,25 +1561,6 @@ void MultiMainMenuScreen_UpdateSessionList(MultiMainMenuScreen* self) {
     exe::AwardRecord_DestroyActualStorage(&local.field_14);
 }
 
-// 5EA810
-void MultiSessionBrowser_ReleaseQos(MultiSessionBrowser* self) {
-    auto* guiListbox = g_F8A2FC.get();
-    if (guiListbox && callVirtual<bool>(guiListbox, 102)) {
-        const s32 value_10 = self->field_10;
-        auto* p = &self->field_10;
-        if (value_10 != 0) {
-            exe::function_A4D45E(value_10);
-            *p = 0;
-        }
-        if (exe::function_A4D458(0, 0, p) == 0) {
-            struct { Object_44 part; u8 rest[4]; } local_{};
-            Object_44& local = local_.part;
-            local.field_0 = 8;
-            exe::function_A4D452(6, &local.field_4, &local);
-        }
-    }
-}
-
 // ---- functions whose arguments come in registers
 void enter_5E4490(Cpu& c) { enterPrivate(c, 1, [&] { return MultiGameLobbyScreen_HandleGuiEvent(incoming<MultiGameLobbyScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<GuiListbox*>(c, 0)); }); }
 void enter_5E50D0(Cpu& c) { enterPrivate(c, 0, [&] { return MultiGameLobby_CheckSettingsChanged(incoming<MultiGameLobby*>(c.ecx), incoming<s32>(c.ebx)); }); }
@@ -1596,7 +1577,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_MultiGameLobby_CheckSettingsChanged), "auto_network", "MultiGameLobby_CheckSettingsChanged", enter_5E50D0},
     {EXE_ROW(fn::network::BSP_MultiGameLobby_OnSceneIndexReceived), "auto_network", "MultiGameLobby_OnSceneIndexReceived", GAME_MEMBER(MultiGameLobby_OnSceneIndexReceived)},
     {EXE_ROW(fn::hud::BSP_MultiMainMenuScreen_UpdateSessionList), "auto_network", "MultiMainMenuScreen_UpdateSessionList", GAME_MEMBER(MultiMainMenuScreen_UpdateSessionList)},
-    {EXE_ROW(fn::network::MultiSessionBrowser_ReleaseQos), "auto_network", "MultiSessionBrowser_ReleaseQos", GAME_MEMBER(MultiSessionBrowser_ReleaseQos)},
 };
 extern "C" const x32::Fn k3a_005E1CF0 = GAME_MEMBER(MultiGameLobby_StepSetting); extern "C" void k3_005E1CF0(x32::Cpu& c) { k3a_005E1CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005E2F00 = GAME_STDCALL(Game_SyncLobbySettingsFromLua); extern "C" void k3_005E2F00(x32::Cpu& c) { k3a_005E2F00(c); }   // K3 direct target

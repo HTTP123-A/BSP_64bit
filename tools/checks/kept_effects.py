@@ -6,10 +6,18 @@
 #   python -B tools/checks/kept_effects.py [game dir]      exit 0 = all kept, 1 = a hole (listed with its callers), 2 = INFRA (no game data here: build farm)
 #   python -B tools/checks/kept_effects.py --selftest      the real tree passes and six planted holes fail (used by player.py)
 #   python -B tools/checks/kept_effects.py --list          every effect and who asks for it
+#   python -B tools/checks/kept_effects.py --fix TABLES    take the borrows of kept_effects_borrows.tsv out of TABLES (assets/tables: classtables/...)
+# Borrows (owner 12/12, F7 of docs/proposals/NEW_FEATURES_1222.md): a class table field that names an effect of a feature (kFeatureEffectFirst ..
+# Last, kOlderFeatureEffects of kept_effects.h) or says it is only there to load an effect (a "preload" comment) is a borrow. The ones from before
+# are listed in kept_effects_borrows.tsv with their fix; a new one fails. A feature's Effects row in the feature range must be kept.
 import collections, os, re, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEPT = 'src/x64/clean/own/effects/kept_effects.h'
 PRELOAD = 'src/x64/clean/own/effects/scene_record_preload_effects.cpp'
+BORROWS = 'tools/checks/kept_effects_borrows.tsv'
+MARK = re.compile(r'preload|\bloads\b|never used by|not used by a released|^--\s*same,', re.I)
+FIELD = re.compile(r'(?m)^[ \t]*\["(\w*Efx)"\][ \t]*=[ \t]*(\d+)[ \t]*,?[ \t]*(--[^\r\n]*)?(?=\r?$)')
+ROW = re.compile(r'(?m)^(\w+Table\[\d+\])\s*=')
 def read(p): return open(p, encoding='latin-1').read()
 
 def game_dir(given=None):
@@ -104,7 +112,35 @@ def load(game):
     st = read(os.path.join(R, 'src/x64/patches/image/stubs.cpp')); d['stubs'] = cpp_code(st)
     d['texts'] = dict(re.findall(r'constexpr uint32_t (\w+) = 0x[0-9A-F]+;\s*//.*?text "([^"]*)"', read(os.path.join(R, 'src/x64/clean/own/exe/addresses.h'))))
     d['kept'] = read(os.path.join(R, KEPT)); d['preload'] = cpp_code(read(os.path.join(R, PRELOAD)))
+    tables = game + '/scripts/datatables'
+    d['tables'] = {p[len(tables) + 1:]: read(p) for p in files(tables + '/classtables', ('.lua',))}
+    d['borrows known'] = known_borrows()
     return d
+
+def known_borrows():
+    """{(table, row, field): (number, fix)} of kept_effects_borrows.tsv"""
+    out = {}
+    for l in read(os.path.join(R, BORROWS)).splitlines():
+        if l.strip() and not l.startswith('#'):
+            f = l.split('\t'); out[(f[0], f[1], f[2])] = (int(f[3]), f[4])
+    return out
+
+def feature_ids(kept):
+    m = re.search(r'kFeatureEffectFirst = (\d+), kFeatureEffectLast = (\d+)', kept); o = re.search(r'kOlderFeatureEffects\[\] = \{([^}]*)\}', kept)
+    first, last = (int(m[1]), int(m[2])) if m else (0, -1)
+    return first, last, set(range(first, last + 1)) | {int(x) for x in re.findall(r'\d+', o[1])} if o else set()
+
+def borrows(tables, ids):
+    """[(table, row, field, number, line text)]: class fields that name a feature's effect or carry a preload comment"""
+    out = []
+    for p, t in sorted(tables.items()):
+        rows = [(m.start(), m[1]) for m in ROW.finditer(t)]
+        for m in FIELD.finditer(t):
+            n = int(m[2])
+            if n in ids or (m[3] and MARK.search(m[3])):
+                row = ([r for s, r in rows if s < m.start()] or ['?'])[-1]
+                out.append((p.replace('\\', '/'), row, m[1], n, m[0].strip()))
+    return out
 
 def judge(d):
     """(list of holes, {effect: callers})"""
@@ -140,7 +176,33 @@ def judge(d):
         bad += ['kept "%s": file %s is missing' % (k, f) for f in ['particles/' + x for x in pes] + snd if not there(f)]
     if len(low) != len(kept): bad.append('an effect is in the list twice')
     if not re.search(r'for \(const effects::KeptEffect& \w+ : effects::kKeptEffects\)', d['preload']): bad.append('%s does not load kKeptEffects' % PRELOAD)
+    first, last, ids = feature_ids(d['kept'])
+    if not ids: bad.append('%s has no kFeatureEffectFirst / kOlderFeatureEffects' % KEPT)
+    for n, (name, _, _) in sorted(defs.items()):
+        if first <= n <= last and (not name or name.lower() not in low): bad.append('Effects[%d] "%s" is in the feature range but not kept: add it to %s' % (n, name, KEPT))
+    known = d['borrows known']; found = borrows(d['tables'], ids); d['borrows'] = found
+    for p, row, field, n, line in found:
+        if (p, row, field) not in known or known[(p, row, field)][0] != n:
+            bad.append('borrow: %s %s %s = %d ("%s"): a feature owns its effect (kept_effects.h, numbers %d..%d), no class field loads it' % (p, row, field, n, line[:90], first, last))
     return bad, asked
+
+def fix(root):
+    """apply kept_effects_borrows.tsv to the class tables under root: 'drop' takes the line out, a number puts that effect in its place"""
+    known = known_borrows(); done = 0
+    for p in sorted({k[0] for k in known}):
+        path = os.path.join(root, p)
+        if not os.path.isfile(path): print('fix: no %s' % path); continue
+        t = open(path, encoding='latin-1', newline='').read(); rows = [(m.start(), m[1]) for m in ROW.finditer(t)]; cut = []   # line ends kept
+        for m in FIELD.finditer(t):
+            row = ([r for s, r in rows if s < m.start()] or ['?'])[-1]; k = known.get((p, row, m[1]))
+            if k and k[0] == int(m[2]): cut.append((m, k[1]))
+        for m, how in reversed(cut):
+            a, b = m.span()
+            if how == 'drop': t = t[:a] + t[b + len(re.match(r'\r?\n?', t[b:])[0]):]
+            else: t = t[:a] + re.sub(r'= \d+.*$', '= %d,' % int(how), m[0]) + t[b:]
+            done += 1
+        open(path, 'w', encoding='latin-1', newline='').write(t)
+    print('fix: %d borrowed fields of %d listed taken out under %s; then empty %s (header line only)' % (done, len(known), root, BORROWS)); return 0
 
 def selftest(d):
     plants = [
@@ -149,7 +211,10 @@ def selftest(d):
         ('a script asks for an existing effect that is not listed', {'more lua': {'plant.lua': 'Effect("SubEmergeWater", p)\n'}}, '"SubEmergeWater" (392) is asked for but not kept'),
         ('C++ asks for one that is not listed', {'more cpp': {'plant.cpp': 'h.Effect("SubEmergeWater", p);\n'}}, '"SubEmergeWater" (392) is asked for but not kept'),
         ('a particle file is gone', {'have': d['have'] - {'particles/prop_bubbles.pes'}}, 'kept "BigBubbles": file particles/prop_bubbles.pes is missing'),
-        ('the preload does not use the list', {'preload': ''}, 'does not load kKeptEffects')]
+        ('the preload does not use the list', {'preload': ''}, 'does not load kKeptEffects'),
+        ('a class field names a feature effect (716)', {'tables': dict(d['tables'], **{'plant.lua': 'PlantTable[1] =\n{\n\t["ExplWaterEfx"] = 716,\n}\n'})}, 'borrow: plant.lua PlantTable[1] ExplWaterEfx = 716'),
+        ('a class field is a preload in disguise', {'tables': dict(d['tables'], **{'plant.lua': 'PlantTable[2] =\n{\n\t["TimeOutEfx"] = 63,\t-- preloads BigBubbles\n}\n'})}, 'borrow: plant.lua PlantTable[2] TimeOutEfx = 63'),
+        ('a feature row 960 that is not kept', {'defs': {**d['defs'], 960: ('PlantFeatureFx', [], [])}}, 'Effects[960] "PlantFeatureFx" is in the feature range but not kept')]
     ok = True
     for what, change, expect in plants:
         hit = any(expect in b for b in judge(dict(d, **change))[0]); ok &= hit
@@ -158,6 +223,7 @@ def selftest(d):
 
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    if '--fix' in sys.argv: return fix(a[0]) if a else print('--fix TABLES: the folder with classtables/ (assets/tables)') or 2
     game = game_dir(a[0] if a else None)
     if not game: print('INFRA: no game data (effects.lua, smartweapons.lua) here: nothing compared'); return 2
     d = load(game); bad, asked = judge(d)
@@ -165,6 +231,8 @@ def main():
         for k in sorted(asked): print('%-34s %3d places: %s' % (k, len(asked[k]), '; '.join(sorted(set(asked[k]))[:4])))
     for b in bad: print('kept_effects:', b)
     if not bad and '--selftest' in sys.argv and not selftest(d): bad = ['selftest']
+    left = d.get('borrows', []); gone = len(d['borrows known']) - sum((p, r_, f) in d['borrows known'] for p, r_, f, _, _ in left)
+    print('kept_effects: %d borrowed class fields from before still in the tables (%s --fix), %d of the list already gone' % (len(left), BORROWS, gone))
     print('kept_effects: %d effects asked for in %d scripts and %d C++ files, %s' % (len(asked), len(d['lua']), len(d['cpp']), 'FAIL (%d)' % len(bad) if bad else 'all kept, defined and with their files'))
     return 1 if bad else 0
 

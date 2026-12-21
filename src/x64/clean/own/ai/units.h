@@ -3,6 +3,7 @@
 #include "../shared/containers.h"
 #include "../shared/limits.h"
 #include "../exe/addresses.h"
+#include "own/ships/role_state.h"
 
 namespace game::ai {
 using s8 = int8_t;
@@ -45,13 +46,15 @@ struct Unit {
     u8 unknown184, unknown185[0x2B];
     s32 leadingParty;                                                        // ? whose player steers it
     u8 unknown1B4[0x20], isProtected, unknown1D5[0xAF];                       // ? isProtected: of a base
-    Ref<Formation> formation;
+    u8 movedGroup[4];                                                        // +284 lives in units::RoleState::group (ships/role_state.h): formationOf()
     u8 unknown288[0x7C];
-    float cost, sellState;                                                   // ? 0 = may be sold
+    u8 movedCost[4];                                                         // +304 lives in units::RoleState::cost (ships/role_state.h)
+    u8 movedSellTime[4];                                                     // +308 lives in units::RoleState::sellTime (ships/role_state.h)
     bool isActive() const { return inWorld != 0 && dead == 0 && dying == 0 && removed == 0; }
 };
 AT(Unit, nextPart, 0x44); AT(Unit, leadingParty, 0x1B0); AT(Unit, isProtected, 0x1D4); AT(Unit, side, 0x54); AT(Unit, inWorld, 0x5C); AT(Unit, dying, 0x60); AT(Unit, wantedHeight, 0xA8); AT(Unit, classId, 0xC4); AT(Unit, poseIsFresh, 0xC8); AT(Unit, axes, 0xCC); AT(Unit, nose, 0xEC); AT(Unit, place, 0xFC);
-AT(Unit, group, 0x16C); AT(Unit, typeTable, 0x170); AT(Unit, party, 0x180); AT(Unit, formation, 0x284); AT(Unit, cost, 0x304);
+AT(Unit, group, 0x16C); AT(Unit, typeTable, 0x170); AT(Unit, party, 0x180); AT(Unit, movedGroup, 0x284);
+inline Formation* formationOf(const Unit* unit) { return x32::gp<Formation>(::units::roleOf(unit).group); }   // the unit group (formation) of a unit, 0 = none
 
 // a class of units. The fields up to ordnance stand in one place for all, the speeds only in planes and ships
 struct VehicleClass {
@@ -84,15 +87,15 @@ struct Squadron : Unit {
 };
 AT(Squadron, type, 0x35C); AT(Squadron, isLeaving, 0x361); AT(Squadron, hasDropped, 0x369); AT(Squadron, unknown370, 0x370); AT(Squadron, isLanding, 0x3B0); AT(Squadron, planeCount, 0x3CC); AT(Squadron, planes, 0x3D0);
 
-struct ShipClass { u32 table; u8 unknown004[0x9C]; float length; u8 unknown0A4[0x45C]; float topSpeed; u8 unknown504[0x20]; float turnAngle; u8 unknown528[0x2DC]; float repairGoods; };          // ? the last one
-AT(ShipClass, length, 0xA0); AT(ShipClass, topSpeed, 0x500); AT(ShipClass, turnAngle, 0x524); AT(ShipClass, repairGoods, 0x804);
+struct ShipClass { u32 table; u8 unknown004[0x9C]; float length; u8 unknown0A4[0x45C]; float topSpeed; u8 unknown504[4]; float braking; u8 unknown50C[0x18]; float turnAngle; u8 unknown528[0x2DC]; float repairGoods; };          // ? the last one
+AT(ShipClass, length, 0xA0); AT(ShipClass, topSpeed, 0x500); AT(ShipClass, braking, 0x508); AT(ShipClass, turnAngle, 0x524); AT(ShipClass, repairGoods, 0x804);
 struct SpeedOrder { u8 unknown00[0x24]; float speed, isSet; };                // ? isSet: below 0 = no order
 struct Bridge { u8 unknown0000[0x50]; Ref<Unit> unit; u8 unknown0054[0x2210]; Ref<void> bot; };        // ? who steers; bot = the computer, may be null
 // the helm: what the captain wants, one order per step, in a ring (own/ships/ship_types.h has all of it)
 constexpr s32 kHelmOrders = ::game::limits::kHelmOrders;
 struct HelmOrder { float throttle, rudder; u8 unknown08[0x18]; };
 static_assert(sizeof(HelmOrder) == 0x20);
-struct Ship : Unit { u8 unknown30C[0x22C]; Ref<ShipClass> type; u8 unknown53C[0x1FC]; Ref<void> weaponSwitches; Ref<struct SpeedOrder> speedOrder; Ref<struct Bridge> bridge; u8 unknown744[0xF4]; HelmOrder helm[kHelmOrders]; s32 helmNow, helmNewest; float throttleLever; float unknown984; u8 unknown988[0xC]; float throttle, rudder; u8 unknown99C[0x2C]; float halfLength; float unknown9CC; u8 unknown9D0[0x648]; Ref<void> controller; };
+struct Ship : Unit { u8 unknown30C[0x22C]; Ref<ShipClass> type; u8 unknown53C[0x1FC]; Ref<void> weaponSwitches; Ref<struct SpeedOrder> speedOrder; Ref<struct Bridge> bridge; u8 unknown744[0xF4]; HelmOrder helm[kHelmOrders]; s32 helmNow, helmNewest; float throttleLever; float unknown984; u8 unknown988[0xC]; float throttle, rudder; u8 unknown99C[0x2C]; float halfLength; float beam; u8 unknown9D0[0x648]; Ref<void> controller; };
 AT(Ship, type, 0x538); AT(Ship, weaponSwitches, 0x738); AT(Ship, bridge, 0x740); AT(Ship, helm, 0x838); AT(Ship, helmNewest, 0x97C); AT(Ship, throttleLever, 0x980); AT(Ship, unknown984, 0x984); AT(Ship, throttle, 0x994); AT(Ship, halfLength, 0x9C8); AT(Ship, controller, 0x1018); AT(Bridge, bot, 0x2264);
 enum Periscope : s32 { kScopeDown = 0, kScopeUp = 1, kScopeLocked = 2 };                                                // ? the last one: leave it alone
 struct Submarine : Ship {
@@ -141,7 +144,6 @@ enum ChainKind : s32 { kAllUnits = 2, kCombatants = 5, kShips = 6, kSquadrons = 
 struct World { u32 table; u8 unknown004[0x14]; UnitChain chains[0x61]; };
 AT(World, chains, 0x18);
 struct Player { u8 unknown00[0x28]; s32 side, difficulty; };                 // difficulty 3 .. 5, less for a human ?
-struct WorldBox { float west, unknown04, north, east, unknown10, south; };     // where ships may go, metres
 struct Game {
     u8 unknown0000[0x18CC];
     Ref<Player> players[8];
@@ -152,8 +154,6 @@ struct Game {
     s32 sessionMode;                                                         // 0 = alone, 1 = host, 2 = guest
     u8 unknown1FE8[0x1BC];
     Ref<void> sightings[8];                                                  // ? marked targets, per party
-    u8 unknown21C4[0x4F58];
-    WorldBox box;
 };
-AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, world, 0x19CC); AT(Game, sessionMode, 0x1FE4); AT(Game, sightings, 0x21A4); AT(Game, box, 0x711C);
+AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, world, 0x19CC); AT(Game, sessionMode, 0x1FE4); AT(Game, sightings, 0x21A4);
 }  // namespace game::ai

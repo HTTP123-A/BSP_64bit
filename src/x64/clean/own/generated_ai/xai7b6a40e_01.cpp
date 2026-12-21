@@ -1,6 +1,7 @@
 // xai7b6a40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai7b6a40e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai7b6a40e {
@@ -64,7 +65,7 @@ s32 BotTaskRocket_IsStillValid(BotTaskRocket* self) {
     if (!child_404) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_404, 69);
     if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::withValue3 || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
-        const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        const s32 resolveObject = ::weapons::director::activeTarget(result).found().address;
         const s32 value_468 = self->field_468;
         if (value_468 == 0 || resolveObject == value_468) return 1;
     }

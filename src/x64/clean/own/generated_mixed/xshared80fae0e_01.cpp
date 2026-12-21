@@ -193,12 +193,6 @@ ShipClass* function_82E100(ShipClass* self, u32 arg1) {
     return self;
 }
 
-// 8355F0
-s32 director_if_enabled(WeaponDirectorBase* self) {
-    if (self->field_23D != 0) return callVirtual<s32>(self, 6 /* DetectedTarget */);
-    return 0;
-}
-
 // 842A80
 s32 function_842A80(Object_14* self) {
     return self->field_7A0;
@@ -215,7 +209,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::TMPL_RefPtrArray_Destroy), "auto_mixed", "TMPL_RefPtrArray_Destroy", GAME_MEMBER(TMPL_RefPtrArray_Destroy)},
     {EXE_ROW(fn::shared::fn_82CAD0), "auto_mixed", "function_82CAD0", GAME_MEMBER(function_82CAD0)},
     {EXE_ROW(fn::mixed::function_82E100), "auto_mixed", "function_82E100", GAME_MEMBER(function_82E100)},
-    {EXE_ROW(fn::mixed::director_if_enabled), "auto_mixed", "director_if_enabled", GAME_MEMBER(director_if_enabled)},
     {EXE_ROW(fn::mixed::function_842A80), "auto_mixed", "function_842A80", GAME_MEMBER(function_842A80)},
 };
 extern "C" const x32::Fn k3a_008153E0 = GAME_MEMBER(FloatArray_Reserve); extern "C" void k3_008153E0(x32::Cpu& c) { k3a_008153E0(c); }   // K3 direct target

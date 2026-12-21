@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
+#include "own/ai/bot_states.h"
 #include "h411170_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -9,8 +10,9 @@ namespace {
 void BotStateRegistry_ReadCurrent(BotStateRegistry* self, Object_2* slot, Object_3* archive) {
     s32 index{};
     callVirtual(archive, 4, {0, kText_stateIndex, 1, &index});
-    checked::checkIndexShift<3>(advance(self, 4), index);
-    slot->field_4 = advance(self->states, s32(u32(index) << 3))->state;
+    const auto& names = ai::statesOf(self);
+    checked::checkIterator(u32(index) < names.items.size());
+    slot->field_4.address = native64::shellAddress(names.items[u32(index)].state);
     callVirtual(slot->field_4.get(), 1);
 }
 

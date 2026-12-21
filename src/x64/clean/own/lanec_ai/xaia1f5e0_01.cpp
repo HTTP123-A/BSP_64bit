@@ -4,6 +4,7 @@
 #include "xaia1f5e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "own/weapons/director/state/orders.h"
 
 namespace game::xaia1f5e0 {
 namespace {
@@ -416,10 +417,10 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
             if (u8(addressOf(isFormationFollower)) == 0) {
                 isFormationFollower = callVirtual<AiGroup*>(place3, 69);
                 if (isFormationFollower) {
-                    isFormationFollower = exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(place3, 69));
-                    if (part<u8>(isFormationFollower->vtable, 1) != 0 || part<u8>(isFormationFollower->vtable, 0) != 0) {
+                    const auto& target = ::weapons::director::activeTarget(callVirtual<EntityCommand*>(place3, 69));
+                    if (target.isPlace != 0 || target.isEntity != 0) {
                         if (place3->worldValid == 0) exe::EntityPose_RefreshWorld(place3, isFormationFollower);
-                        isFormationFollower = exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(place3, 69)), &local);
+                        ::weapons::director::activeTarget(callVirtual<EntityCommand*>(place3, 69)).position();   // nothing draws the line to it any more
                         if (!(g_F8AABC & 1)) {
                             global<u32>(game::exe::var::data::data_F8AABC) |= 1;
                             g_F8AAAC = 0.0f;

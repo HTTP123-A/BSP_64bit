@@ -1,5 +1,6 @@
 // xnetwork783150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/shared/containers.h"
 #include "xnetwork783150e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -63,8 +64,8 @@ void SessionTransport_FlushTargetBuffers(SessionTransport* self, Object_9* peer)
     s32 value = 0;
     do {
         auto* child_0 = object->field_0.get();
-        const s32 value2 = addressOf(child_0->field_8.get() + ((child_0->field_C & 7) != 0) - s32(child_0->field_0.address));
-        if (value2 != 0) {
+        const bool partialByte = (child_0->field_C & 7) != 0;
+        if (elementAt(child_0->field_8, partialByte) != child_0->field_0.get()) {
             callVirtual(self, 8, {peer, child_0, value});
             auto* child_02 = child_0->field_0.get();
             child_0->field_8.address = addressOf(child_02);

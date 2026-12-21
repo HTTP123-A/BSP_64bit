@@ -3,7 +3,7 @@
 #include "xnetwork5da000e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork5da000e {
+namespace game::xlayout5da000e {
 namespace {
 // 5DA000
 // to polish: 8 places without a name
@@ -129,60 +129,6 @@ void MultiGameLobby_ConfirmLeave(MultiGameLobby* self) {
     exe::FrontEndPrompt_FocusLastNavigation(exe::MenuPromptScreen_GetSingleton(0));
 }
 
-// 5DA4C0
-void function_5DA4C0() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
-}
-
-// 5DA670
-void function_5DA670(RenderAliasList* self) {
-    if (self->field_8 >= 2u) {
-        auto* child_4 = self->field_4.get();
-        auto* child_0 = child_4->field_0.get();
-        Object_23 local{};
-        local.field_4.address = addressOf(child_0);
-        auto* child_02 = child_0->field_0.get();
-        auto* renderAliasList_0 = self;
-        for (;;) {
-            auto* child_42 = self->field_4.get();
-            if (child_02 == child_42) break;
-            const s32 value_8 = child_0->field_8;
-            const s32 value_82 = child_02->field_8;
-            if (value_8 == value_82) {
-                s32 stricmp{};
-                if (value_8 == 0) {
-                    stricmp = value_82 != 0 ? -1 : 0;
-                }
-                else if (value_82 == 0) {
-                    stricmp = 1;
-                }
-                else {
-                    stricmp = exe::stricmp(child_0->field_C, child_02->field_C);
-                }
-                if (stricmp == 0) {
-                    auto* eraseNode = exe::RenderAliasList_EraseNode(self, &local, renderAliasList_0, child_02);
-                    renderAliasList_0 = eraseNode->renderAliasList_0.get();
-                    child_02 = eraseNode->field_4.get();
-                    continue;
-                }
-            }
-            auto* child_03 = child_02->field_0.get();
-            child_0 = child_02;
-            child_02 = child_03;
-        }
-    }
-}
-
 // 5DACA0
 void LobbyMapEntry_Destruct(LobbyMapEntry* self) {
     const s32 value_4 = self->field_14.field_4;
@@ -203,22 +149,6 @@ void LobbyMapEntry_Destruct(LobbyMapEntry* self) {
     object2->field_4 = 0;
     object2->field_8 = 0;
     object2->field_C = 0;
-}
-
-// 5DADB0
-Object_30* function_5DADB0(Length_error_std* self, u32, Object_30* object, Length_error_std* length_error_std, u32, Object_30* object2, u32, Object_30* object3, s32 arg8, u32) {
-    if (self != length_error_std) {
-        exe::NativeAliasList_GrowCount(self, arg8);
-        length_error_std->field_8 -= arg8;
-    }
-    (*object2->field_4.get()).address = addressOf(object3);
-    (*object3->field_4.get()).address = addressOf(object);
-    (*object->field_4.get()).address = addressOf(object2);
-    auto* child_4 = object->field_4.get();
-    object->field_4.address = object3->field_4.address;
-    object3->field_4.address = object2->field_4.address;
-    object2->field_4.address = addressOf(child_4);
-    return object2;
 }
 
 // 5DAF10
@@ -263,48 +193,6 @@ void MultiGameLobby_RefreshMapIfChanged(MultiGameLobby* self) {
     }
 }
 
-// 5DEE40
-void function_5DEE40(Length_error_std* self, Length_error_std* length_error_std) {
-    if (length_error_std != self) {
-        auto* child_4 = self->field_4.get();
-        auto* child_0 = child_4->field_0.get();
-        auto* child_42 = length_error_std->field_4.get();
-        auto* child_02 = child_42->field_0.get();
-        while (child_0 != child_4 && child_02 != child_42) {
-            s32 stricmp{};
-            if (child_02->field_8 == 0) {
-                stricmp = child_0->field_8 != 0 ? -1 : 0;
-            }
-            else {
-                if (child_0->field_8 == 0) {
-                    child_0 = child_0->field_0.get();
-                    continue;
-                }
-                stricmp = exe::stricmp(child_02->field_C, child_0->field_C);
-            }
-            if (stricmp >= 0) {
-                child_0 = child_0->field_0.get();
-            }
-            else {
-                auto* child_03 = child_02->field_0.get();
-                exe::NativeAliasList_GrowCount(self, 1);
-                --length_error_std->field_8;
-                (*child_02->field_4.get()).address = addressOf(child_03);
-                (*child_03->field_4.get()).address = addressOf(child_0);
-                (*child_0->field_4.get()).address = addressOf(child_02);
-                auto* child_43 = child_0->field_4.get();
-                child_0->field_4.address = child_03->field_4.address;
-                child_03->field_4.address = child_02->field_4.address;
-                child_02->field_4.address = addressOf(child_43);
-                child_02 = child_03;
-            }
-        }
-        if (child_02 != child_42) {
-            exe::function_5DADB0(self, self, child_4, length_error_std, length_error_std, child_02, length_error_std, child_42, length_error_std->field_8, 0);
-        }
-    }
-}
-
 // 5DEF80
 void function_5DEF80(Object_35* object, Object_35* object2, s32* to) {
     const s32 value = addressOf(to + 1);
@@ -330,28 +218,19 @@ Object_37* function_5DF0F0(Object_36* self, Object_36* object, Object_37* object
     }
 }
 
-// ---- functions whose arguments come in registers
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::MultiGameLobbyScreen_OnListSelect), "auto_network", "MultiGameLobbyScreen_OnListSelect", GAME_MEMBER(MultiGameLobbyScreen_OnListSelect)},
     {EXE_ROW(fn::network::BSP_MultiGameLobby_ConfirmLeave), "auto_network", "MultiGameLobby_ConfirmLeave", GAME_MEMBER(MultiGameLobby_ConfirmLeave)},
-    {EXE_ROW(fn::network::fn_5DA4C0), "auto_network", "function_5DA4C0", GAME_STDCALL(function_5DA4C0)},
-    {EXE_ROW(fn::network::fn_5DA670), "auto_network", "function_5DA670", GAME_MEMBER(function_5DA670)},
     {EXE_ROW(fn::network::BSP_LobbyMapEntry_Destruct), "auto_network", "LobbyMapEntry_Destruct", GAME_MEMBER(LobbyMapEntry_Destruct)},
-    {EXE_ROW(fn::network::fn_5DADB0), "auto_network", "function_5DADB0", GAME_MEMBER(function_5DADB0)},
     {EXE_ROW(fn::network::BSP_LobbyMapEntry_CopyConstruct), "auto_network", "LobbyMapEntry_CopyConstruct", GAME_MEMBER(LobbyMapEntry_CopyConstruct)},
     {EXE_ROW(fn::network::BSP_MultiGameLobby_RefreshMapIfChanged), "auto_network", "MultiGameLobby_RefreshMapIfChanged", GAME_MEMBER(MultiGameLobby_RefreshMapIfChanged)},
-    {EXE_ROW(fn::network::fn_5DEE40), "auto_network", "function_5DEE40", GAME_MEMBER(function_5DEE40)},
     {EXE_ROW(fn::network::fn_5DEF80), "auto_network", "function_5DEF80", GAME_CDECL(function_5DEF80)},
     {EXE_ROW(fn::network::fn_5DF0F0), "auto_network", "function_5DF0F0", GAME_REGISTERS(function_5DF0F0)},
 };
 extern "C" const x32::Fn k3a_005DAF10 = GAME_MEMBER(LobbyMapEntry_CopyConstruct); extern "C" void k3_005DAF10(x32::Cpu& c) { k3a_005DAF10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DECA0 = GAME_MEMBER(MultiGameLobby_RefreshMapIfChanged); extern "C" void k3_005DECA0(x32::Cpu& c) { k3a_005DECA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005DA4C0 = GAME_STDCALL(function_5DA4C0); extern "C" void k3_005DA4C0(x32::Cpu& c) { k3a_005DA4C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005DA670 = GAME_MEMBER(function_5DA670); extern "C" void k3_005DA670(x32::Cpu& c) { k3a_005DA670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DACA0 = GAME_MEMBER(LobbyMapEntry_Destruct); extern "C" void k3_005DACA0(x32::Cpu& c) { k3a_005DACA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005DADB0 = GAME_MEMBER(function_5DADB0); extern "C" void k3_005DADB0(x32::Cpu& c) { k3a_005DADB0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005DEE40 = GAME_MEMBER(function_5DEE40); extern "C" void k3_005DEE40(x32::Cpu& c) { k3a_005DEE40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DEF80 = GAME_CDECL(function_5DEF80); extern "C" void k3_005DEF80(x32::Cpu& c) { k3a_005DEF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DF0F0 = GAME_REGISTERS(function_5DF0F0); extern "C" void k3_005DF0F0(x32::Cpu& c) { k3a_005DF0F0(c); }   // K3 direct target
 const bool installed = install(rows);

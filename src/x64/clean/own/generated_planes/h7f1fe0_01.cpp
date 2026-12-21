@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h7f1fe0_calls.h"
+#include "own/planes/squadron_record.h"
 
 namespace game::h7f1fe0 {
 namespace {
@@ -25,15 +26,16 @@ void PlaneSquadron_BeginOrderSpeed(PlaneSquadron* self) {
     if (scene2->field_4 == 1) {
         exe::PlaneSquadron_SelectAvoidZoneLayers(self, self->field_35C->field_1EC, 1);
         skill = exe::PropertyBag_GetSkill(self);
-        auto* planes = &self->carrier;
-        for (s32 i = 0; i < self->field_3CC; ++i) {
-            advance(planes, 4 * i)->field_0->field_58 = self->id;
-            advance(planes, 4 * i)->field_0->field_54 = self->side;
-            std::memcpy(&advance(planes, 4 * i)->field_0->field_188, &self->field_188, 36u);
+        const auto& members = planes::rosterOf(reinterpret_cast<planes::Squadron*>(self));
+        for (auto* member : members) {
+            auto* plane = reinterpret_cast<Object_8*>(member);
+            plane->field_58 = self->id;
+            plane->field_54 = self->side;
+            std::memcpy(&plane->field_188, &self->field_188, 36u);
         }
-        auto* child_0 = self->carrier.field_0.get();
+        auto* leader = reinterpret_cast<Object_8*>(members.items[0]);
         const s32 result = callVirtual<s32>(self, 4 /* NamePointerOrFallback */);
-        exe::Unit_BindLuaClass(self, child_0->field_538->field_70, result);
+        exe::Unit_BindLuaClass(self, leader->field_538->field_70, result);
         exe::CommandControllerStateMessage_Build(&commandControllerStateMessage, self->field_348);
         auto* scene3 = self->scene.get();
         commandControllerStateMessage.field_0 = kTable_SessionMessage;

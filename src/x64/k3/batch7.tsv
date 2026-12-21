@@ -41,7 +41,7 @@ own/generated_ai/h9a5f50_calls.h	12	00414DB0	&::refreshWorldRow	TU	own/hot_pose.
 own/generated_ai/h9a5f50_calls.h	19	007B5350	&::entry<38>	TU	own/ai/ports/planner_ports.cpp
 own/generated_ai/h9a67c0_calls.h	8	009A4680	&::game::xai9a3c60e::enter_9A4680	TU	own/generated_ai/xai9a3c60e_01.cpp
 own/generated_ai/h9a71e0_calls.h	12	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
-own/generated_ai/h9a71e0_calls.h	16	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/h9a71e0_calls.h	16	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/h9a80e0_calls.h	8	009A7A50	&::game::xai9a76e0e::enter_9A7A50	TU	own/generated_ai/xai9a76e0e_01.cpp
 own/generated_ai/h9a8b20_calls.h	10	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/generated_ai/h9aac70_calls.h	9	009FADA0	&::game::xai9fa350e::enter_9FADA0	TU	own/generated_ai/xai9fa350e_01.cpp
@@ -58,7 +58,7 @@ own/generated_ai/h9af0a0_calls.h	8	009FADA0	&::game::xai9fa350e::enter_9FADA0	TU
 own/generated_ai/h9af0a0_calls.h	9	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/generated_ai/h9af610_calls.h	8	009ACE50	&::game::xai9ac7c0e::enter_9ACE50	TU	own/generated_ai/xai9ac7c0e_01.cpp
 own/generated_ai/h9b0300_calls.h	12	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
-own/generated_ai/h9b0300_calls.h	18	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/h9b0300_calls.h	18	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/h9b0fe0_calls.h	14	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/generated_ai/h9b1420_calls.h	11	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/generated_ai/h9b1ed0_calls.h	11	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
@@ -72,7 +72,7 @@ own/generated_ai/h9c5180_calls.h	10	00414DB0	&::refreshWorldRow	TU	own/hot_pose.
 own/generated_ai/h9ca4a0_calls.h	13	007C2610	&::game::xai7b80a0e::enter_7C2610	TU	own/generated_ai/xai7b80a0e_01.cpp
 own/generated_ai/h9cadb0_calls.h	10	009CAD00	&::game::xai9ca310e::enter_9CAD00	TU	own/generated_ai/xai9ca310e_01.cpp
 own/generated_ai/h9cadb0_calls.h	13	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
-own/generated_ai/h9cadb0_calls.h	17	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/h9cadb0_calls.h	17	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/h9cb780_calls.h	9	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/generated_ai/h9cbb30_calls.h	12	009CAD00	&::game::xai9ca310e::enter_9CAD00	TU	own/generated_ai/xai9ca310e_01.cpp
 own/generated_ai/h9cbe90_calls.h	9	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
@@ -168,11 +168,11 @@ own/generated_ai/xai99a830e_calls.h	31	009CFF40	&x32::FnT<decltype(&::f9CFF40)>:
 own/generated_ai/xai99a830e_calls.h	36	006DEEC0	&::game::xai6deec0b::enter_6DEEC0	TU	own/generated_ai/xai6deec0b_01.cpp
 own/generated_ai/xai99ba10e_calls.h	28	006F7DD0	&::game::xai6e2800e::enter_6F7DD0	TU	own/generated_ai/xai6e2800e_01.cpp
 own/generated_ai/xai99c8b0e_calls.h	24	0099D0A0	&::game::xai99c8b0e::enter_99D0A0	TU	own/generated_ai/xai99c8b0e_01.cpp
-own/generated_ai/xai9a31a0e_calls.h	34	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/xai9a31a0e_calls.h	34	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/xai9a3c60e_calls.h	35	009FD570	&::game::xscene990970o::enter_9FD570	TU	own/generated_scene/xscene990970o_01.cpp
 own/generated_ai/xai9a3c60e_calls.h	47	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
 own/generated_ai/xai9a3c60e_calls.h	50	007B65E0	&::game::xai7b5780e::enter_7B65E0	TU	own/generated_ai/xai7b5780e_01.cpp
-own/generated_ai/xai9a3c60e_calls.h	54	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/xai9a3c60e_calls.h	54	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/xai9a65f0e_calls.h	54	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
 own/generated_ai/xai9a76e0e_calls.h	16	004142E0	&::transformPoint	TU	own/hot_math.cpp
 own/generated_ai/xai9a76e0e_calls.h	19	00414E10	&::game::xsave408200e::enter_414E10	TU	own/generated_save/xsave408200e_01.cpp
@@ -194,7 +194,7 @@ own/generated_ai/xai9b09a0e_calls.h	23	009AFAF0	&::game::xai9af720e::enter_9AFAF
 own/generated_ai/xai9b33a0e_calls.h	19	009AFAF0	&::game::xai9af720e::enter_9AFAF0	TU	own/generated_ai/xai9af720e_01.cpp
 own/generated_ai/xai9b3c60e_calls.h	45	004B8490	&::game::xshared494850o::enter_4B8490	TU	own/generated_mixed/xshared494850o_01.cpp
 own/generated_ai/xai9b5760y_calls.h	13	009FD570	&::game::xscene990970o::enter_9FD570	TU	own/generated_scene/xscene990970o_01.cpp
-own/generated_ai/xai9b5760y_calls.h	17	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/xai9b5760y_calls.h	17	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/xai9b59f0e_calls.h	26	009C1FD0	&x32::FnT<decltype(&::ultra::aiclean::follow)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::follow>	WRAP	wrap/ai_clean_flight
 own/generated_ai/xai9b59f0e_calls.h	43	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
 own/generated_ai/xai9b59f0e_calls.h	46	007B65E0	&::game::xai7b5780e::enter_7B65E0	TU	own/generated_ai/xai7b5780e_01.cpp
@@ -207,7 +207,7 @@ own/generated_ai/xai9c26d0e_calls.h	28	009BECD0	&x32::FnT<decltype(&::ultra::aic
 own/generated_ai/xai9c26d0e_calls.h	30	009C1DC0	&::game::xai9b8b50b::enter_9C1DC0	TU	own/generated_ai/xai9b8b50b_01.cpp
 own/generated_ai/xai9c31b0e_calls.h	27	009C3000	&::entry<71>	TU	own/ai/ports/planner_ports.cpp
 own/generated_ai/xai9c31b0e_calls.h	40	006F7DD0	&::game::xai6e2800e::enter_6F7DD0	TU	own/generated_ai/xai6e2800e_01.cpp
-own/generated_ai/xai9c3f3fe_calls.h	29	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/xai9c3f3fe_calls.h	29	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/xai9c8200e_calls.h	26	009C8D40	&::game::xai9c8200e::enter_9C8D40	TU	own/generated_ai/xai9c8200e_01.cpp
 own/generated_ai/xai9c8200e_calls.h	27	009C8F40	&::game::xai9c8200e::enter_9C8F40	TU	own/generated_ai/xai9c8200e_01.cpp
 own/generated_ai/xai9c8200e_calls.h	34	004134F0	&::copyMatrix	TU	own/hot_math.cpp
@@ -224,7 +224,7 @@ own/generated_ai/xai9d0c10e_calls.h	19	009D1360	&::game::xai9d0c10e::enter_9D136
 own/generated_ai/xai9d0c10e_calls.h	25	009FD570	&::game::xscene990970o::enter_9FD570	TU	own/generated_scene/xscene990970o_01.cpp
 own/generated_ai/xai9d0c10e_calls.h	38	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
 own/generated_ai/xai9d0c10e_calls.h	42	007B65E0	&::game::xai7b5780e::enter_7B65E0	TU	own/generated_ai/xai7b5780e_01.cpp
-own/generated_ai/xai9d0c10e_calls.h	48	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/generated_ai/xai9d0c10e_calls.h	48	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/generated_ai/xai9d31b0e_calls.h	30	009D2390	&::game::xai9d0c10e::enter_9D2390	TU	own/generated_ai/xai9d0c10e_01.cpp
 own/generated_ai/xai9d31b0e_calls.h	36	004B8490	&::game::xshared494850o::enter_4B8490	TU	own/generated_mixed/xshared494850o_01.cpp
 own/generated_ai/xai9d4e30e_calls.h	44	00695870	&::game::xshared695760o::enter_695870	TU	own/generated_mixed/xshared695760o_01.cpp
@@ -1030,7 +1030,6 @@ own/generated_menu/xmenu67cb40e_calls.h	100	0041DD40	&::game::xshared419ca0o::en
 own/generated_menu/xmenu67cb40e_calls.h	104	004261A0	&::game::xshared419ca0o::enter_4261A0	TU	own/generated_mixed/xshared419ca0o_01.cpp
 own/generated_menu/xmenu67cb40e_calls.h	105	004263B0	&::game::xshared4263b0o::enter_4263B0	TU	own/generated_mixed/xshared4263b0o_01.cpp
 own/generated_menu/xmenu67cb40e_calls.h	110	00469840	&::game::xshared469840o::enter_469840	TU	own/generated_mixed/xshared469840o_01.cpp
-own/generated_menu/xmenu67cb40e_calls.h	136	0067CF50	&::game::xmenu67cb40e::enter_67CF50	TU	own/generated_menu/xmenu67cb40e_01.cpp
 own/generated_menu/xmenu67cb40e_calls.h	152	0085DC80	&::game::xshared85dc80o::enter_85DC80	TU	own/generated_mixed/xshared85dc80o_01.cpp
 own/generated_menu/xmenu683380e_calls.h	28	00AA6740	&x32::FnT<decltype(&::menu::sizeOf)>::adapt<x32::CC_THISCALL, &::menu::sizeOf>	TU	own/menu/widgets/widget_basics.cpp
 own/generated_menu/xmenu683380e_calls.h	38	0041DD40	&::game::xshared419ca0o::enter_41DD40	TU	own/generated_mixed/xshared419ca0o_01.cpp
@@ -2732,7 +2731,7 @@ own/lanec_ai/xai479bc0_calls.h	38	00875490	&::game::xshared875490b::enter_875490
 own/lanec_ai/xai7b3dd0_calls.h	49	004134F0	&::copyMatrix	TU	own/hot_math.cpp
 own/lanec_ai/xai7b3dd0_calls.h	50	00413920	&::multiply	TU	own/hot_math.cpp
 own/lanec_ai/xai7b3dd0_calls.h	57	00467050	&::game::xshared43bdf0o::enter_467050	TU	own/generated_mixed/xshared43bdf0o_01.cpp
-own/lanec_ai/xai7b3dd0_calls.h	64	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/lanec_ai/xai7b3dd0_calls.h	64	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/lanec_ai/xai80b310_calls.h	29	004290B0	&::game::xphysics407ed0b::enter_4290B0	TU	own/generated_physics/xphysics407ed0b_01.cpp
 own/lanec_ai/xai80b310_calls.h	37	0077E830	&::game::xscript77d270e::enter_77E830	TU	own/generated_script/xscript77d270e_01.cpp
 own/lanec_ai/xai8fdac0_calls.h	28	00BF7FBF	&::stricmp_<12550079>	TU	own/crt.cpp
@@ -2742,7 +2741,7 @@ own/lanec_ai/xai8fdac0_calls.h	33	004261A0	&::game::xshared419ca0o::enter_4261A0
 own/lanec_ai/xai8fdac0_calls.h	34	004263B0	&::game::xshared4263b0o::enter_4263B0	TU	own/generated_mixed/xshared4263b0o_01.cpp
 own/lanec_ai/xai9bb6b0_calls.h	19	007B65E0	&::game::xai7b5780e::enter_7B65E0	TU	own/generated_ai/xai7b5780e_01.cpp
 own/lanec_ai/xai9cdd00_calls.h	15	009D1360	&::game::xai9d0c10e::enter_9D1360	TU	own/generated_ai/xai9d0c10e_01.cpp
-own/lanec_ai/xai9cdd00_calls.h	29	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/lanec_ai/xai9cdd00_calls.h	29	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/lanec_ai/xai9df760_calls.h	12	009F52F0	&x32::FnT<decltype(&::ultra::gunbot::BetterHook)>::adapt<x32::CC_STDCALL, &::ultra::gunbot::BetterHook>	WRAP	wrap/gunbot
 own/lanec_ai/xai9df760_calls.h	26	007788B0	&::entry<7>	TU	own/ai/ports/planner_ports.cpp
 own/lanec_ai/xaia03b20_calls.h	61	00A08460	&::entry<94>	TU	own/ai/ports/planner_ports.cpp
@@ -3058,7 +3057,7 @@ own/lanec_shared/xshared9b33d0_calls.h	25	009C18C0	&::entry<38>	TU	own/ai/ports/
 own/lanec_shared/xshared9b33d0_calls.h	36	004134F0	&::copyMatrix	TU	own/hot_math.cpp
 own/lanec_shared/xshared9b33d0_calls.h	37	00413920	&::multiply	TU	own/hot_math.cpp
 own/lanec_shared/xshared9b33d0_calls.h	43	006F7DD0	&::game::xai6e2800e::enter_6F7DD0	TU	own/generated_ai/xai6e2800e_01.cpp
-own/lanec_shared/xshared9b33d0_calls.h	49	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/lanec_shared/xshared9b33d0_calls.h	49	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/lanec_shared/xshared9f70e0_calls.h	21	007B80C0	&::entry<47>	TU	own/ai/ports/planner_ports.cpp
 own/lanec_shared/xshareda61970_lc3_calls.h	12	00BFEB10	&::ci_pow<12577552>	TU	own/crt.cpp
 own/lanec_shared/xshareda626b0_calls.h	53	00A67AF0	&::lua64::pushf	TU	own/lua64.cpp
@@ -3159,7 +3158,7 @@ own/lanec_weapons/xweapons815340_calls.h	23	00BF9440	&::strstr_<12555328>	TU	own
 own/lanec_weapons/xweapons815340_calls.h	27	0041DD40	&::game::xshared419ca0o::enter_41DD40	TU	own/generated_mixed/xshared419ca0o_01.cpp
 own/lanec_weapons/xweapons9c40a0_calls.h	45	00B63D50	&::game::xsharedb63d50o::enter_B63D50	TU	own/generated_mixed/xsharedb63d50o_01.cpp
 own/lanec_weapons/xweapons9c40a0_calls.h	47	004142E0	&::transformPoint	TU	own/hot_math.cpp
-own/lanec_weapons/xweapons9c40a0_calls.h	56	007F0280	&x32::FnT<decltype(&::ultra::aiclean::keepApart)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::keepApart>	WRAP	wrap/ai_clean_flight
+own/lanec_weapons/xweapons9c40a0_calls.h	56	007F0280	keepApartFromShell	FN	own/planes/squadron_world.cpp
 own/menu/hud/marker_types.h	23	00414DB0	&::refreshWorldRow	TU	own/hot_pose.cpp
 own/menu/screens/hud_screens.cpp	22	00565D80	&::game::xmenu55c5a0e::enter_565D80	TU	own/generated_menu/xmenu55c5a0e_01.cpp
 own/menu/screens/hud_screens.cpp	103	005464E0	&::game::xmenu543bb0e::enter_5464E0	TU	own/generated_menu/xmenu543bb0e_01.cpp

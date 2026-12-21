@@ -8,3 +8,24 @@ effects/curve_pool.cpp	S4 PlacePool for curves and weak handles, with separate g
 effects/curve_pool.h	S4 pool 1: the native pool of the curves and the effects owner that holds it
 shared/place_pool.h	S4 shared native pool book and owner
 shared/weak_pool.h	S4 weak handle pool and game heap bridge declarations
+ships/ship_memory.h	SH1 native controller and ship pointers for heel and turn loss history
+weapons/projectile	Projectile owner and flight methods
+weapons/gun_owner	Native gun timers and lifetime declarations
+input/device_owner	Device history and mouse travel
+input/action_owner	Binding edits, code ranges and listener timing
+camera_input/camera_owner	Vehicle turn limits and camera zoom pose
+ships/leak_curve.h	Leak spacing, flow curve and water zones
+ships/unit_state.h	Times of a unit: shots, spread of the salvo, border
+ships/wake.h	Wake samples, lock, index and displacement
+ships/repair_orders.h	Crew, damage timers, failure and effect buffers and section points
+ships/estimate.h	Movement history and lever smoothing
+ships/lever_rates.h	Lever speeds, control state and order ring
+planes/history.h	Native plane sample history
+planes/airframe.h	Native landing and bay state
+planes/engine_power.h	Native engine power
+planes/flight_motion.h	Native controller motion
+planes/squadron_record.h	Native squadron timers and return flag
+script/handle_table.h	step 2b: the table of script handles
+script/lua_handles.h	step 2b: the one table of the game and its access
+shared/string_bytes.h	Borrowed byte searches and fixed length edits
+shared/string_value.h	Native string construction and replacement

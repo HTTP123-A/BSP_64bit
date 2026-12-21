@@ -1,5 +1,7 @@
+#include "own/ships/repair_orders.h"
 // xships519340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "xships519340e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -92,7 +94,7 @@ void HudShipScreen_CloseOrderMenu(HudShipScreen* self) {
     exe::HudWeaponGroupScreen_Suspend(g_E198C4->hudWeaponGroupScreen_50);
     auto* object_8 = g_E188D8.get();
     const s32 value_14C = self->field_14C;
-    object_8->field_A44 = value_14C;
+    object_8->field_A44 = ::ships::vehicleRepair(object_8).first = value_14C;   // the crew reads the owner
     exe::WarningManager_DispatchRepairChannel(g_F8A0C4, object_8->field_A20, value_14C);
     exe::InGameInterface_CollapseOverlays(g_E198C4, 0, 0);
     exe::InGameInterface_LeaveUnitRequestLevel(g_E198C4);
@@ -103,7 +105,7 @@ void HudShipScreen_CloseOrderMenu(HudShipScreen* self) {
 void HudShipScreen45_UpdateThrottleIndicator(HudShipScreen45* self, float value) {
     float global_E08CAC{};
     do {
-        const float x_980 = self->field_184->field_980;
+        const float x_980 = ::ships::controlsOf(self->field_184.get()).throttle;
         if (-0.5f > x_980) {
             global_E08CAC = -1.1780972f;
         }

@@ -130,16 +130,6 @@ void MCatapult_PoseLaunchingPlane(MCatapult* self) {
     }
 }
 
-// 7B91C0
-bool WeaponController_HasOrdnanceOfKind(WeaponController* self, s32 arg1, s32 arg2) {
-    auto* p = &self->field_974;
-    for (s32 i = 0; i < self->field_994; ++i) {
-        auto* result = callVirtual<Object_31*>(p[i].get(), 136, {arg2});
-        if (result && callVirtual<bool>(result, 2, {arg1})) return true;
-    }
-    return false;
-}
-
 // 862CD0
 // to polish: block left with break
 void GunneryTargetRecord_Update(GunneryTargetRecord* self) {
@@ -443,7 +433,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Color_StaticWhite_0059adc0), "lanec_script", "Color_StaticWhite", GAME_STDCALL(Color_StaticWhite)},
     {EXE_ROW(fn::AI::fn_63BCD0), "lanec_script", "function_63BCD0", GAME_MEMBER(function_63BCD0)},
     {EXE_ROW(fn::script::MCatapult_PoseLaunchingPlane), "lanec_script", "MCatapult_PoseLaunchingPlane", GAME_MEMBER(MCatapult_PoseLaunchingPlane)},
-    {EXE_ROW(fn::armedPlane::hasOrdnance), "lanec_script", "WeaponController_HasOrdnanceOfKind", GAME_MEMBER(WeaponController_HasOrdnanceOfKind)},
     {EXE_ROW(fn::weapons::BSP_GunneryTargetRecord_Update), "lanec_script", "GunneryTargetRecord_Update", GAME_MEMBER(GunneryTargetRecord_Update)},
     {EXE_ROW(fn::network::fn_A4D422), "lanec_script", "function_A4D422", GAME_STDCALL(function_A4D422)},
     {EXE_ROW(fn::other::XUserGetSigninInfo), "lanec_script", "XUserGetSigninInfo", GAME_STDCALL(XUserGetSigninInfo)},

@@ -1,7 +1,9 @@
 // xeffects801db0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the visibility of a unit lives in the owner of the role owner layer
 #include "xeffects801db0e_calls.h"
+#include "own/ships/unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects801db0e {
@@ -111,8 +113,8 @@ UnitMessage* UnitMessage_HullImpactEffect_Construct(UnitMessage* self, s32 arg1,
 // 815AA0
 void UnitInstance_PublishEffectIntensity(UnitInstance* self, float x1) {
     float x_2F4{};
-    if (g_F87152 == 0 && self->field_2F0 == 0) {
-        x_2F4 = self->field_2F4;
+    if (g_F87152 == 0 && ::units::roleOf(self).forcedVisible == 0) {
+        x_2F4 = ::units::roleOf(self).visibility;
     }
     else {
         x_2F4 = 1.0f;
@@ -159,12 +161,6 @@ void UnitInstance_PublishEffectIntensity(UnitInstance* self, float x1) {
             value = value2;
         }
     }
-}
-
-// 818100
-void UnitPoseHistoryRing_Destruct(UnitPoseHistoryRing* self) {
-    self->vptr = kTable_UnitPoseHistoryRing;
-    exe::CriticalSection_DestroyOwned(&self->criticalSection);
 }
 
 // 818110
@@ -503,10 +499,11 @@ void ShipSectionFailure_FireEffectAndEvent(ShipExplosionFailureTask* self, u32) 
 void UnitInstance_ApplyControlledEffectScalar(SubmarineUnit* self, Object_36* object, EffectGroup* effectGroup) {
     Ref<EffectGroup> local{};
     local.address = addressOf(effectGroup);
-    self->field_700 = g_F876A4;
+    auto& fire = ::units::stateOf(self).fire;
+    fire.firedAt = g_F876A4;
     if (object) {
         const s32 value_80 = object->field_354->field_80;
-        if (value_80 == 2 || value_80 == 3 || value_80 == 4 || value_80 == 6) self->field_708 = self->field_700;
+        if (value_80 == 2 || value_80 == 3 || value_80 == 4 || value_80 == 6) fire.artilleryAt = fire.firedAt;
         auto* local2 = local.get();
         if (local2) {
             const s32 value_802 = object->field_3F4->field_80;
@@ -544,7 +541,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_RainModel_Construct), "auto_effects", "RainModel_Construct", GAME_MEMBER(RainModel_Construct)},
     {EXE_ROW(fn::unitMessage::hullImpactEffectConstruct), "auto_effects", "UnitMessage_HullImpactEffect_Construct", GAME_MEMBER(UnitMessage_HullImpactEffect_Construct)},
     {EXE_ROW(fn::effects::UnitInstance_PublishEffectIntensity), "auto_effects", "UnitInstance_PublishEffectIntensity", GAME_MEMBER(UnitInstance_PublishEffectIntensity)},
-    {EXE_ROW(fn::effects::UnitPoseHistoryRing_Destruct), "auto_effects", "UnitPoseHistoryRing_Destruct", GAME_MEMBER(UnitPoseHistoryRing_Destruct)},
     {EXE_ROW(fn::failure::startExplosionTask), "auto_effects", "ShipExplosionFailureTask_Construct", GAME_MEMBER(ShipExplosionFailureTask_Construct)},
     {EXE_ROW(fn::effects::ShipExplosionFailureTask_Destruct), "auto_effects", "ShipExplosionFailureTask_Destruct", GAME_MEMBER(ShipExplosionFailureTask_Destruct)},
     {EXE_ROW(fn::ships::BSP_ShipUnit_StopWreckEffects), "auto_effects", "ShipUnit_StopWreckEffects", GAME_MEMBER(ShipUnit_StopWreckEffects)},

@@ -41,7 +41,6 @@
 {::game::exe::fn::network::BSP_MultiSessionBrowserScreen_UpdateSelectedRow, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_UpdateSelectedRow
 {::game::exe::fn::network::BSP_MultiSessionBrowserScreen_RefreshRowDetails, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_RefreshRowDetails
 {::game::exe::fn::network::BSP_MultiSessionBrowserScreen_BuildRows, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_BuildRows
-{::game::exe::fn::network::MultiSessionBrowserScreen_AppendRecordRows, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_AppendRecordRows
 {::game::exe::fn::network::MultiSessionBrowserScreen_Enter, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_Enter
 {::game::exe::fn::network::BSP_MultiSessionBrowserScreen_JoinSession, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_JoinSession
 {::game::exe::fn::network::BSP_MultiSessionBrowserScreen_FinishJoin, "net_lift", 4}, // BSP_MultiSessionBrowserScreen_FinishJoin
@@ -183,7 +182,6 @@
 {::game::exe::fn::network::BSP_NetworkConsoleChannel_ProcessAcks, "net_lift", 4}, // BSP_NetworkConsoleChannel_ProcessAcks
 {::game::exe::fn::network::BSP_NetworkConsoleSend_RegisterSocket, "net_lift", 4}, // BSP_NetworkConsoleSend_RegisterSocket
 {::game::exe::fn::network::BSP_NetworkConsoleSend_ActivateFirstFreeChannel, "net_lift", 4}, // BSP_NetworkConsoleSend_ActivateFirstFreeChannel
-{::game::exe::fn::network::NetworkConsoleSend_GetAverageLatencyByIpv4, "net_lift", 4}, // BSP_NetworkConsoleSend_GetAverageLatencyByIpv4
 {::game::exe::fn::network::BSP_NetworkConsoleSend_SecondsSinceChannelTimeBy, "net_lift", 4}, // BSP_NetworkConsoleSend_SecondsSinceChannelTimeByIpv4
 {::game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, "net_lift", 4}, // BSP_NetworkConsoleSend_EnqueuePacket
 {::game::exe::fn::network::BSP_NetworkConsoleSendBase_Destroy, "net_lift", 4}, // BSP_NetworkConsoleSendBase_Destroy

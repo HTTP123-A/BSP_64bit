@@ -1,5 +1,6 @@
 // xships42eb90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "xships42eb90e_calls.h"
 
 namespace game::xships42eb90e {
@@ -21,10 +22,12 @@ void SubmarineCamera_AdoptFrom(SubmarineCamera* self, Object_2* result) {
 void ShipCamera_Reset(ShipCamera* self) {
     exe::Entity_InheritRaceAndActivate(self);
     if (self->field_3E8 == 0) {
-        self->field_3A4 = 1e+02f;
-        self->field_3A8 = 0.0f;
-        self->field_3A0 = 0;
-        exe::Matrix_Copy4x4X87(&self->field_2B8, &self->field_74);
+        auto& pose = ::camera_input::mode(self);
+        pose.distance = 100.0f;
+        pose.offset = 0.0f;
+        pose.setRaised(false);
+        std::memcpy(pose.aim.data(), &self->field_74, sizeof(pose.aim));
+        ::camera_input::publish(self);
     }
     auto* observer_14 = self->field_3B0.observer_14.get();
     auto* object = &self->field_3B0;

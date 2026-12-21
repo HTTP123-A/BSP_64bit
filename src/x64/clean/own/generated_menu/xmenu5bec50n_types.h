@@ -63,12 +63,7 @@ struct Game {
     u8 unknown_600[0x13FC];
     Ref<Transform> camera;
     u8 unknown_1A00[0x571C];
-    float box;
-    u8 unknown_7120[0x4];
-    float field_7124;
-    float field_7128;
-    u8 unknown_712C[0x4];
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Game) == 0x7134);
 struct Transform {

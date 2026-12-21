@@ -13,6 +13,7 @@
 # boot.exe (gen_src/dll/features/subai.cpp) has the same length and every later byte keeps its place.
 _OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import base64, concurrent.futures as F, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, threading, time
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.')); import nowin   # no console windows (tools/build/nowin.py)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'   # kept literal (19/12 MOD consolidate): out/player/tree is padded to this length, the old path stays valid through the MOD\agents junction
 TREE = REPO + '/' + os.environ.get('G2_TREE', 'src/x64')                                            # the tree that is built
@@ -21,7 +22,9 @@ def ref_pdb():
     """the PDB path written into the reference boot.exe (B10.11/13: trains\\X\\freeze, B10.15: trains\\G24\\freeze); kept so the debug directory matches"""
     try: return re.search(rb'[A-Za-z]:\\[ -~]{1,240}?\\boot\.pdb(?=\0)', open(REF_FREEZE + '\\boot.exe', 'rb').read()).group().decode()
     except (OSError, AttributeError): return 'boot.pdb'
-OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
+WATCH = '--word-watch' in sys.argv[1:]                                     # test build that finds every reader of a word that moved into a 64-bit owner (own/shared/word_watch.h); all its output lies apart
+sys.path.insert(0, REPO + '/tools/native64'); import word_watch
+OUT = REPO + ('/out/pwatch' if WATCH else '/out/player'); T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
 FREEZE = OUT + '/freeze'
 # 17/12 lane B: -h/--help prints usage and exits; unknown flags or steps stop here (agents ran "player.py --help" and got a real full build)
 ALL_STEPS = ('gen', 'names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare')
@@ -30,14 +33,14 @@ COMPILE_STEPS = ('core', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link
 def _check_args(av):
     if any(x in ('-h', '--help', '/?', 'help') for x in av):
         print(''.join(l[2:] if l.startswith('# ') else '' for l in open(__file__, encoding='utf-8').read().split('\n# Inputs')[0].splitlines(True)[:4]).strip())
-        print('flags: --jobs N, --only REGEX, --experiment, --max-wait MINUTES (give up waiting for the owner to stop playing); steps: ' + ' '.join(ALL_STEPS) + ' (no step = all)'); sys.exit(0)
+        print('flags: --jobs N, --check-jobs N, --fresh, --no-checks (release builds: only the build guards run, see BUILD_GUARDS), --changed BASE (only the checks whose inputs changed since BASE; bookkeeping checks warn; e.g. player.py names abi --changed origin/main), --only REGEX, --experiment, --word-watch (a test build into out/pwatch: tools/native64/word_watch.py), --max-wait MINUTES (give up waiting for the owner to stop playing); steps: ' + ' '.join(ALL_STEPS) + ' (no step = all)'); sys.exit(0)
     i = 0
     while i < len(av):
         x = av[i]
-        if x in ('--jobs', '--only', '--max-wait'):
+        if x in ('--jobs', '--check-jobs', '--only', '--max-wait', '--changed'):
             if i + 1 >= len(av): sys.exit('player.py: %s needs a value (try --help)' % x)
             i += 2; continue
-        if x == '--experiment' or x == OVERRIDE_FLAG: i += 1; continue
+        if x in ('--experiment', '--fresh', '--word-watch', '--selftest-freeze', '--no-checks') or x == OVERRIDE_FLAG: i += 1; continue
         if x.startswith('-'): sys.exit('player.py: unknown flag %s (try --help); nothing was built' % x)
         if x not in ALL_STEPS: sys.exit('player.py: unknown step %s (try --help); nothing was built' % x)
         i += 1
@@ -46,7 +49,7 @@ args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args
 # --only REGEX: build only the module units whose name matches (re.search), for an agent checking its own modules: steps names, stage, overlay, modules;
 #   no lib/link (the other objects may be stale); no heavy-build lock. Without --only every build that compiles modules/core takes the heavy-build lock.
 ONLY = re.compile(args[args.index('--only') + 1]) if '--only' in args else None
-_opt = {args[args.index(o) + 1] for o in ('--jobs', '--only', '--max-wait') if o in args}   # --experiment: see heavy_lock()
+_opt = {args[args.index(o) + 1] for o in ('--jobs', '--check-jobs', '--only', '--max-wait', '--changed') if o in args}   # --experiment: see heavy_lock()
 STEPS = [a for a in args if not a.startswith('--') and a not in _opt] or (['gen', 'names', 'stage', 'overlay', 'modules'] if ONLY else ['gen', 'names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare'])
 if ONLY and any(s in STEPS for s in ('lib', 'link')): sys.exit('--only builds some modules: lib/link would use stale objects of the others')
 HIDDEN, IDLE, LOW = 0x08000000, 0x40, 0x4000
@@ -142,9 +145,16 @@ def log(*a):
 def robocopy(a, b, *more):
     r = subprocess.run(['robocopy', a.replace('/', '\\'), b.replace('/', '\\'), '/MIR', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1', *more], capture_output=True)
     if r.returncode >= 8: sys.exit('robocopy %s: %s' % (a, r.stdout.decode('mbcs', 'replace')[-800:]))
+KEEP_DIRS, KEEP_FILES = ('obj', 'clean/obj', 'clean/gen_src', 'clean/wrap', 'game_core'), ('clean/clean.lib', 'proto/env64.txt')
+def mirror_keep(src, dst, dirs=KEEP_DIRS, files=KEEP_FILES):
+    """robocopy /MIR src -> dst that leaves dst's build outputs (dirs, files) alone. 22/12 fastbuild: a full path in /XD only matches the side it
+    names; the old call named dst only, so when src had the same folder (an ignored src/x64/obj or clean/obj left by checks run in the source tree)
+    robocopy mirrored it and purged every kept object: all 3,231 module units, 50 runtime units and the renderer compiled again on every build
+    ('why recompiled: 3231 new'). Both sides are named now: src's copy is not mirrored, dst's is not purged (tools/build/test_stage_keep.py)."""
+    both = lambda rels: [(r + '/' + x).replace('/', '\\') for x in rels for r in (src, dst)]
+    robocopy(src, dst, '/XD', *both(dirs), '/XF', *both(files))
 def stage():
-    keep = [T + '/' + d for d in ('obj', 'clean/obj', 'clean/gen_src', 'clean/wrap', 'game_core', 'clean/clean.lib', 'proto/env64.txt')]
-    robocopy(TREE, T, '/XD', *[k.replace('/', '\\') for k in keep[:-2]], '/XF', *[k.replace('/', '\\') for k in keep[-2:]])
+    mirror_keep(TREE, T)
     sys.path.insert(0, REPO + '/tools/build'); import stage_bsp_src; stage_bsp_src.stage(OUT + '/bsp_src')   # one tree: src/game through src/game/vendor_map.tsv (vendor/bsp_src retired 18/12)
     robocopy(REPO + '/vendor/src32/src', OUT + '/src32/src')
     sys.path.insert(0, REPO + '/tools/build'); import core_c
@@ -193,13 +203,13 @@ def kept_step(name, inputs, extra, outputs=()):
 def save_step(name, inputs, extra, outputs=()):
     open(OUT + '/stamp_' + name + '.txt', 'w').write(stamp(inputs, extra + '|' + '|'.join(o + '=' + stat_sha(o) for o in outputs)))
 
-CORE_IN = lambda: [REPO + '/tools/lifter', REPO + '/src/x64/k2', REPO + '/src/runtime/x32lift.h', REPO + '/docs/proposals/step10/unreachable_lifted.txt', REPO + '/out/bsp_guest.exe',
+CORE_IN = lambda: [REPO + '/tools/checks/retired_network.tsv', REPO + '/tools/lifter', REPO + '/src/x64/k2', REPO + '/src/runtime/x32lift.h', REPO + '/docs/proposals/step10/unreachable_lifted.txt', REPO + '/out/bsp_guest.exe',
                    REPO + '/out/prebuilt', REPO + '/tools/build/core_c.py', REPO + '/tools/build/core_d16f.py']
 def core():
     """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged.
     buildfarm 17/12: the whole step is skipped when its inputs (CORE_IN, the X32/K2/NP variables) and game_core.lib are as after its last good run"""
     sys.path.insert(0, REPO + '/tools/build'); import core_c as _cc
-    extra = repr(J) + repr(sorted((k, v) for k, v in os.environ.items() if k.startswith(('X32', 'K2_', 'NP', 'GUEST64', 'REF_K2'))))
+    extra = repr(J) + repr(sorted((k, v) for k, v in os.environ.items() if k.startswith(('X32', 'K2_', 'NP', 'GUEST64', 'REF_K2', 'BSP_WORD_WATCH'))))
     skip, _ = kept_step('core', CORE_IN(), extra, [_cc.LIB])
     if skip: log('core kept: inputs and game_core.lib unchanged since its last run'); return
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'k2', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
@@ -282,11 +292,18 @@ def why(o, old, key, cmd_src, note, yc):
     with _count:
         WHY['units'][os.path.basename(o)] = r
         for f in r: WHY['headers'][f] = WHY['headers'].get(f, 0) + 1
+def no_notes(command, src):
+    """the key of a unit without a /sourceDependencies note: 'no-notes' only for an assembler unit that includes nothing (its command and text are
+    its whole input); a cl unit whose note is missing never counts as kept (21/12: an object kept without its headers could hide a broken unit)"""
+    if command[0].lower().endswith('ml64.exe') and not re.search(rb'^\s*include\b', open(src, 'rb').read(), re.M | re.I): return 'no-notes'
+    return 'no note: compile again'
 STATS = {'cached': 0, 'ran': 0}                                        # compile_cmd: cl runs saved / done
 TIMES = []                                                             # (seconds, source) of every cl run: the slowest are logged after the modules
 class Result:
     def __init__(s, code, out=b'', err=b''): s.returncode, s.stdout, s.stderr = code, out, err
 def compile_cmd(command, cwd, env):
+    batch.checkpoint()
+    if WATCH and command[0].lower().endswith('cl.exe'): command = command[:1] + word_watch.flags(next(c for c in command[1:] if c.lower().endswith('.cpp') and c[0] != '/')) + command[1:]
     if HELPERS and any(c[:3] == '/Yc' for c in command): [h.pch_async(command, cwd) for h in list(HELPERS)]   # every helper makes its own .pch (same command); units go there when it is done
     text_only = '/E' in command
     obj = next((c[3:] for c in command if c[:3] == '/Fo'), None)
@@ -301,7 +318,7 @@ def compile_cmd(command, cwd, env):
         # .key = command + source text, then the headers the last compile read (a header-only change, e.g. K3's *_calls.h, must recompile)
         cmd_src = (hashlib.sha1('\0'.join(command).encode()).hexdigest(), hashlib.sha1(open(src, 'rb').read()).hexdigest())
         old = open(o + '.key').read().split('\n') if os.path.exists(o) and os.path.exists(o + '.key') else ['']
-        if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'): STATS['cached'] += 1; return Result(0)
+        if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or no_notes(command, src)): STATS['cached'] += 1; return Result(0)
         why(o, old, key, cmd_src, os.path.join(OUT, 'notes', key + '.json'), yc)
     pre = None                                                           # 16/12: the /E text of a module (port.py entries) is kept too: same command + source + headers = no cl run
     if text_only and command[0].lower().endswith('cl.exe'):
@@ -512,7 +529,7 @@ def modules(port):
             n += 1
             if error: bad[name] = error; log('FAILED', name, error[:400])
             if n % 200 == 0: log('modules %d / %d, %.0f s' % (n, len(names), time.time() - t))
-    json.dump({'bad': bad, 'pch': [p[1] for p in heads.values() if p]}, open(OUT + '/modules.json', 'w'), indent=1)
+    json.dump({'bad': bad, 'instruments': port.INSTRUMENTS, 'pch': [p[1] for p in heads.values() if p]}, open(OUT + '/modules.json', 'w'), indent=1)
     log('modules', len(port.MOD), 'units', len(names), 'failed', len(bad), 'pch', len(heads), 'cl runs', STATS['ran'], 'kept', STATS['cached'], '%.0f s' % (time.time() - t))
     log('slowest cl runs:' + ''.join('\n  %5.0f s  %s' % (s, os.path.basename(f)) for s, f in sorted(TIMES, reverse=True)[:12]))
     json.dump(WHY, open(OUT + '/why.json', 'w'), indent=0)
@@ -538,7 +555,10 @@ def runtime():
     def one(u):
         src, obj, _ = u
         c = [s['tool']('ml64.exe'), '/nologo', '/c', '/Fo' + obj, src] if src.endswith('.asm') else [s['tool']('cl.exe'), '/nologo', '/c', src, '/Fo' + obj] + s['HOST']
-        r = compile_cmd(c, T, s['env']); return src, '' if not r.returncode else (r.stdout + r.stderr).decode('mbcs', 'replace')[-800:]
+        r = compile_cmd(c, T, s['env'])
+        if not r.returncode: return src, ''
+        text = (r.stdout + r.stderr).decode('mbcs', 'replace'); errors = [l for l in text.splitlines() if ': error ' in l or ': fatal error ' in l]
+        return src, '\n'.join(errors)[:800] if errors else text[-800:]   # 21/12 ww_fix: the errors first; the tail of the warnings hid "C2039 draw" behind C4163
     with F.ThreadPoolExecutor(J) as p: bad = {a: b for a, b in p.map(one, s['rt']) if b}
     for a, b in bad.items(): log('FAILED', a, b[:400])
     log('runtime units', len(s['rt']), 'failed', len(bad))
@@ -558,34 +578,57 @@ def lib(port):
     log('clean.lib', len(O), 'objects, left out:', ' '.join(NO) or 'none', r.stdout.decode('mbcs', 'replace')[-400:]); r.returncode and sys.exit('lib failed')
     save_step('lib', [C + '/obj/lib.rsp'] + O, '', [C + '/clean.lib'])
 
+def watch_library(s):
+    d = T + '/obj/watch'; os.makedirs(d, exist_ok=True); o = d + '/word_watch.obj'
+    r = compile_cmd([s['tool']('cl.exe'), '/nologo', '/c', word_watch.STAGED, '/Fo' + o] + s['HOST'], T, s['env'])
+    if not r.returncode: r = subprocess.run([s['tool']('lib.exe'), '/nologo', '/OUT:' + d + '/' + word_watch.LIBRARY, o], env=s['env'], capture_output=True, creationflags=HIDDEN | LOW)
+    if r.returncode: sys.exit('word watch: ' + (r.stdout + r.stderr).decode('mbcs', 'replace')[-800:])
+    return word_watch.link_flags(d)
+def void_freeze(freeze, why):
+    """21.12 (H1A1b): a failed run left the build.json of an earlier good link in the freeze, and pack_player.py packed that old freeze as the new build.
+    The freeze is packable only after a run that linked and ended well: a run that is about to write into the freeze (renderer, films, link) moves build.json
+    aside (build_prev.json) when it starts and says why in void.txt; finish() writes it back only when that run ended well. A run without those steps leaves
+    the freeze (and its build.json) as the last good link made it."""
+    if os.path.exists(freeze + '/build.json'): os.replace(freeze + '/build.json', freeze + '/build_prev.json')
+    if os.path.isdir(freeze): open(freeze + '/void.txt', 'w').write('%s %s\n' % (time.strftime('%d.%m %H:%M'), why))
+def freeze_problems(void=None):
+    """the plant of void_freeze: a failed run must leave no build.json, and pack_player.py must refuse that freeze"""
+    import tempfile
+    void = void or void_freeze; bad = []
+    with tempfile.TemporaryDirectory() as d:
+        json.dump({'failed': [], 'instruments': [], 'units': 1, 'linked': 'earlier'}, open(d + '/build.json', 'w'))
+        void(d, 'selftest: a run with link started (and then failed: finish() writes nothing)')
+        if os.path.exists(d + '/build.json'): bad.append('a failed run left build.json of an earlier link')
+        r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/pack_player.py', 'selftest_freeze', '--freeze', d, '--out', d + '/out'], capture_output=True, text=True, creationflags=HIDDEN)
+        if r.returncode == 0 or 'no package' not in (r.stdout + r.stderr): bad.append('pack_player.py packed a freeze whose run failed: ' + (r.stdout + r.stderr)[-200:])
+    return bad
 def link():
     os.chdir(T); s = build_space(); os.makedirs(FREEZE, exist_ok=True); mj = json.load(open(OUT + '/modules.json')); pch = mj['pch']
-    if os.path.exists(FREEZE + '/build.json'): os.replace(FREEZE + '/build.json', FREEZE + '/build_prev.json')
+    void_freeze(FREEZE, 'link started')
     if mj['bad']: sys.exit('link: the last modules step had FAILED units: %s' % ' '.join(sorted(mj['bad'])))
     F_ = FREEZE.replace('\\', '/')
     line = [re.sub(r'^/(OUT|PDB|MAP):.*', lambda m: '/%s:%s/boot.%s' % (m[1], F_, {'OUT': 'exe', 'PDB': 'pdb', 'MAP': 'map'}[m[1]]), x) for x in s['L'][2:]] + pch + ['/PDBALTPATH:' + ref_pdb()]
+    if WATCH: line += watch_library(s)
     open(OUT + '/link.rsp', 'w').write('\n'.join('"%s"' % x for x in line)); t = time.time()
     r = subprocess.run([s['L'][0], '/nologo', '@' + OUT + '/link.rsp'], cwd=T, env=s['env'], capture_output=True, creationflags=HIDDEN | LOW)
     text = '\n'.join(l for l in (r.stdout + r.stderr).decode('mbcs', 'replace').split('\n') if 'LNK4281' not in l and 'LNK4254' not in l)
     log('link %d s, code %d' % (time.time() - t, r.returncode), text[-1500:]); r.returncode and sys.exit('link failed')
+    if WATCH: word_watch.fits(FREEZE + '/boot.exe')
     shutil.copy2(T + '/obj/bsp_guest.exe', FREEZE + '/bsp_guest.exe')
-    json.dump({'failed': [], 'units': len(json.load(open(T + '/clean/modules.json'))), 'linked': time.strftime('%d.%m %H:%M')}, open(FREEZE + '/build.json', 'w'))   # pack_player.py packs only with this
+    LINKED.append({'checks': 'skipped: --no-checks (owner decision 22.12)' if NO_CHECKS else 'run', 'failed': [], 'instruments': mj.get('instruments', []) + ['word watch'] * WATCH, 'units': len(json.load(open(T + '/clean/modules.json'))), 'linked': time.strftime('%d.%m %H:%M'),
+                   'commit': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip(),
+                   'modules_mtime': os.path.getmtime(OUT + '/modules.json')})   # build.json: written when the whole run ended well (finish)
+LINKED = []
+def finish():
+    """at the end of every run (atexit): build.json (pack_player.py packs only with it) only when this run linked and nothing after it failed; else the freeze is void"""
+    if FINISHED and LINKED: json.dump(LINKED[-1], open(FREEZE + '/build.json', 'w'))
+    elif LINKED: void_freeze(FREEZE, 'linked, but the run of %s did not end well' % ' '.join(STEPS))
 
 def renderer():
     os.chdir(T); r = subprocess.run([sys.executable, '-B', 'renderer/build.py'], cwd=T, env=dict(os.environ, BSP_SRC32=OUT + '/src32'), capture_output=True, creationflags=HIDDEN | IDLE)
     log('renderer code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-600:])
     if r.returncode: sys.exit('renderer failed')
     os.makedirs(FREEZE, exist_ok=True); shutil.copy2(T + '/renderer/bsp_r4.dll', FREEZE + '/bsp_r4.dll')
-
-def abi():
-    """fault sim B (tools/faultsim/abi): abi_check.py, strict by default (FS_ABI_STRICT=0 = report only): a CERTAIN layout row not in baseline.tsv stops the build"""
-    strict = os.environ.get('FS_ABI_STRICT', '1') != '0'
-    ins = [REPO + '/src/game', REPO + '/src/shared', REPO + '/src/x64/clean/own', 'C:/BSP/BSP_Source/out/wrap', REPO + '/tools/faultsim/abi', REPO + '/src/x64/tests/gunbot/host_layout_scan.py']
-    skip, _ = kept_step('abi', ins, repr(strict))                       # buildfarm 17/12: same inputs as the last passing check = same verdict
-    if skip: log('abi kept: inputs unchanged since its last passing run'); return
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/faultsim/abi/abi_check.py', '--out', REPO + '/out/abi_check.tsv'] + (['--strict'] if strict else []), cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('abi code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('abi_check.py --strict failed: see out/abi_check.tsv')
-    if strict: save_step('abi', ins, repr(strict))
 
 def gen():
     """tools/build/gen.py: the generators in their fixed order (names -> K3 batches of k3/batches.txt -> exe headers); what they change is committed here
@@ -601,82 +644,90 @@ def gen():
         c = subprocess.run(['git', 'commit', '-q', '-m', 'gen: tools/build/gen.py output (names, K3 batches, exe headers): %d files' % len(files), '--'] + files, cwd=REPO, capture_output=True, text=True)
         log('gen commit', c.returncode, (c.stdout + c.stderr).strip()[-300:]); c.returncode and sys.exit('gen: commit failed')
 
-def names():
-    """tools/build/exe_names.py check (lane E): headers made from exe.tsv are current, no new raw game addresses in src/game or src/x64/clean/own"""
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/tree_drift.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('tree_drift', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 18/12 one path: src/game = the files of vendor_map.tsv + src/game/exe (data); an unmapped, unretired file fails
-    if r.returncode: sys.exit('tree_drift.py failed: a file of src/game is not in vendor_map.tsv (git mv it to src/_retired/ or map it)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/exe_names.py', 'check'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('names code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])
-    if r.returncode: sys.exit('exe_names.py check failed')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/guest_field_addr.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('guest_field_addr', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-6:])   # 18/12: known-hit baseline (tools/checks/guest_field_addr_known.txt); a NEW hit fails the build: use guestField(ref, offsetof(T, f)) or list it as known with a reason
-    if r.returncode: sys.exit('guest_field_addr.py: new guest-field address formed in 64 bits (see log); fix with guestField() or list it as known with a reason')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/msl_rule_drift.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('msl_rule_drift', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-500:])   # 18/12: C++ missile rules (src/shared/msl_*.h) = shipped smartweapons.lua; 2 = no Lua here (build farm), not fatal
-    if r.returncode == 1: sys.exit('msl_rule_drift.py failed: the shipped smartweapons.lua lacks a rule the C++ has (or the reverse); fix the Lua, then tools/msl_groups/msl_step_gate.sh')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/hud_group_dots.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('hud_group_dots selftest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 20/12: the planted breaks (exclusion removed, a launcher counted) must fail
-    if r.returncode: sys.exit('hud_group_dots.py --selftest failed: the check no longer catches its planted breaks')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/hud_group_dots.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('hud_group_dots', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 20/12: 0x547A20 (both C++ bodies) skips the missile launchers of groups 6 / 7; 2 = no game data here (build farm): the source part ran, the data part did not
-    if r.returncode == 1: sys.exit('hud_group_dots.py failed: a missile launcher would get an icon in a stock weapon group (see the log line), or a C++ body of 0x547A20 lost the exclusion')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/grade_retarget.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('grade_retarget selftest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 19/12: the RETARGET log line (missile_host.h) and its grader stay in step; planted breaks must fail
-    if r.returncode: sys.exit('grade_retarget.py --selftest failed: the RETARGET log format of missile_host.h and the grader differ')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/host_locals.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('host_locals', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # 18/12: a C++ local whose address goes to a game call must be at the exe's frame place or listed with a reason (host_locals_known.txt)
-    if r.returncode: sys.exit('host_locals.py failed: a new host-local hit (see the log line; fix it with ExeFrame + frameWord or list it with a reason)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/native64_ratchet.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('native64_ratchet', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 19/12 Step 2a S0: 32-bit dependency counts per own/ folder (Ref<>, at<>, raw reads, exe calls, exe::var ...) may only go down (native64_baseline.tsv); a folder in native64_done.tsv stays 0
-    if r.returncode: sys.exit('native64_ratchet.py failed: a 32-bit dependency count rose above tools/checks/native64_baseline.tsv or a native64_done.tsv folder is not 0 (see the log line); port the code to native objects, do not raise the baseline')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/test_utf8_widen.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('utf8_widen test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:])   # 18/12: mod text is decoded as UTF-8 where the game widens it (own/text/utf8_widen.h); a broken decode or a changed single-byte case fails the build
-    if r.returncode: sys.exit('test_utf8_widen.py failed: own/text/utf8_widen.h does not decode as the test says')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/kept_effects.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('kept_effects', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 20/12: effects that scripts and C++ ask for = own/effects/kept_effects.h = effects.lua; 2 = no game data here (build farm), not fatal
-    if r.returncode not in (0, 2): sys.exit('kept_effects.py failed: an effect is asked for during a mission but not loaded with it (see the log line; add it to own/effects/kept_effects.h)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/src/x64/clean/tests/limits/run.py', 'effect_null_kind'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('effect_null_kind test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:])   # 20/12: both effect starters answer "no effect" for an effect that is not loaded (crash USN05, read at 0Ch)
-    if r.returncode: sys.exit('effect_null_kind test failed: an effect starter of own/effects/live_effects.cpp does not take a missing effect')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/guard_proofs.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('guard_proofs', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-1500:])   # 20/12 GUARDS1220: every safe/fix row of changes/*.tsv names the code of its guard; the judge cannot see a guard that a rewrite took out
-    if r.returncode: sys.exit('guard_proofs.py failed: a recorded guard is gone from the code, or a row has no proof (see the log line; how to write or retire one: head of tools/checks/guard_proofs.py)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/src/x64/clean/tests/limits/run.py', 'effect_list_guards', 'curve_guards'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('guards test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # the restored guards do what their rows say: list of running parts, curves, long lines
-    if r.returncode: sys.exit('effect_list_guards / curve_guards test failed: a guard of own/effects is gone')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/adapter_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('adapter_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 19/12: the renderer picks its GPU adapter and logs it; D3D11CreateDevice(nullptr, ...) fails the build
-    if r.returncode: sys.exit('adapter_check.py failed: the live renderer creates its device on an unspecified adapter or does not log which one')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/owner_high.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('owner_high', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-4:])   # Step 2a S2 19/12: native owner memory (own/shared/handles.h) is always >= 4 GB; unit test + its plants + the grader of the "native64: owner heap at" log line
-    if r.returncode: sys.exit('owner_high.py --selftest failed: owner memory below 4 GB, the owner heap log line, or a plant was not caught (see the log line)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/retired_ranges.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('retired_ranges', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-6:])   # Step 2a S4 20/12: the exe's fixed data that moved into an owner (tools/checks/retired_ranges.tsv) has no user left in the machine code, and its closed page stops a leftover taker and names it; the plants must be caught
-    if r.returncode: sys.exit('retired_ranges.py failed: code of the exe still holds an address of a retired range, a leftover taker was not stopped, or a plant was not caught (see the log line)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/native64_unit.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('native64_unit', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # Step 2a S3a 20/12: marshal rules + the life of the native objects without the game, and their plants
-    if os.path.isdir('C:/BSP/BSP_Source/out/game/scripts/missions'):   # the installed scripts are not part of the build: a warning here, fatal in install_missions.sh
-        r3 = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/mission_counts.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-        log('%smission scripts code %d %s' % ('' if r3.returncode == 0 else 'WARN ', r3.returncode, (r3.stdout + r3.stderr).decode('utf-8', 'replace').strip().replace('\n', ' | ')[-500:]))
-    r2 = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/owned_fields.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('owned_fields code %d %s' % (r2.returncode, (r2.stdout + r2.stderr).decode('utf-8', 'replace').strip().replace('\n', ' | ')[-600:]))
-    if r2.returncode: sys.exit('owned_fields.py failed: code of the exe still uses a word that moved into a 64-bit owner (see the log line)')
-    if r.returncode: sys.exit('native64_unit.py --selftest failed: a marshal rule, the life of a native object, or a plant that was not caught (see the log line)')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/ocean_ps_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('ocean_ps_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # oceanopt 19/12: sea PS per pixel, no discard in the early-Z variants
-    if r.returncode: sys.exit('ocean_ps_check.py failed: a sea pixel shader shades per MSAA sample or an early-Z variant has a discard')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/inputs_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('inputs code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # IC_ numbers once each, ours match Inputs.lua
-    if r.returncode: sys.exit('inputs_check.py failed')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/k3_names_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('k3 names', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('k3_names_check.py failed')
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/lua64_natives_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('lua64 natives', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('lua64_natives_check.py failed')
-    # privacy (16/12, one path 19/12): tools/checks/privacy_check.py is the only implementation (build gate, publish, and the pre-commit hook tools/hooks)
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/privacy_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('privacy', r.returncode, (r.stdout + r.stderr).decode('utf-8', 'replace').strip()[-900:])
-    if r.returncode: sys.exit('privacy check failed (see above); fix the lines, docs/git_scan.md is the only allowed place')
+# --no-checks (22.12, owner: "Bo bai kiem" - check only what must be checked): a release build skips the source checks of the pool (agents run them
+# before they commit: player.py names / tools/checks/*). Kept: the guards that keep wrong output out of the build itself - privacy (nothing private
+# in the package), and inside the build the byte-for-byte spot checks of helper objects, the freeze guard (build.json only after a good run), FAILED units.
+NO_CHECKS = '--no-checks' in sys.argv[1:]
+BUILD_GUARDS = ('privacy',)
+# --changed BASE (22.12, owner: start the checks only for new code, and check around it): a check runs only when a file changed since BASE (committed,
+# staged or not) lies under one of its SCOPE prefixes or is its own script; unlisted checks use DEFAULT_SCOPE (any code or table change). The bookkeeping
+# checks (BOOKKEEPING: counts, baselines, ratchets, tables up to date) only WARN in this mode: they never found a crash or a behaviour change.
+CHANGED = args[args.index('--changed') + 1] if '--changed' in args else None
+DEFAULT_SCOPE = ('src/', 'vendor/', 'assets/ref/', 'tools/checks/', 'tools/native64/', 'tools/lifter/', 'tools/faultsim/abi/')
+SCOPE = {'privacy': ('',), 'ocean_ps_check': ('src/x64/renderer/', 'vendor/src32/', 'src/x64/clean/own/ocean'),
+         'attack_dive_gate': ('tools/attack/',), 'attack_ctl_table': ('tools/attack_ctl/', 'src/x64/clean/own/attack'),
+         'mission_scripts': ('tools/checks/mission_counts.py', 'src/game/script'), 'hud_group_dots': ('src/x64/clean/own/hud',), 'hud_group_dots_selftest': ('src/x64/clean/own/hud',),
+         'unit_key': ('tools/build/',), 'pch_key': ('tools/build/',), 'inputs': ('tools/build/', 'src/x64/clean/modules.json'), 'k3_names': ('tools/build/', 'src/x64/k3/'),
+         'table_cache': ('tools/checks/table_cache/', 'src/x64/clean/own/exe/', 'src/game/exe/'), 'grade_retarget': ('tools/checks/grade_retarget.py',),
+         'names': ('src/game/exe/', 'src/x64/clean/own/exe/', 'tools/build/exe_names.py', 'tools/lifter/names/')}
+BOOKKEEPING = {'native64_ratchet', 'names', 'tree_drift', 'inputs', 'k3_names', 'table_cache', 'mission_scripts', 'msl_rule_drift', 'guest_field_addr', 'host_locals', 'retired_ranges'}
+def changed_files(base):
+    """repo paths changed since base: commits base..HEAD, staged and unstaged edits, untracked files"""
+    run = lambda *a: subprocess.run(['git', *a], cwd=REPO, capture_output=True, text=True)
+    r = run('diff', '--name-only', base + '...HEAD')
+    if r.returncode: sys.exit('--changed %s: git diff failed: %s' % (base, r.stderr.strip()[:300]))
+    out = set(r.stdout.split('\n')) | set(run('diff', '--name-only', 'HEAD').stdout.split('\n')) | set(run('ls-files', '--others', '--exclude-standard').stdout.split('\n'))
+    return sorted(f for f in out if f)
+def scoped(jobs, files):
+    """(jobs to run, names skipped): a check runs when a changed file lies under its scope or is one of the files of its command line"""
+    run, skip = [], []
+    for name, cmd in jobs:
+        own = [os.path.relpath(c, REPO).replace('\\', '/') for c in cmd if isinstance(c, str) and c.startswith(REPO) and c.endswith('.py')]
+        hit = any(f.startswith(p) for f in files for p in SCOPE.get(name, DEFAULT_SCOPE)) or any(f in own for f in files)
+        (run if hit else skip).append((name, cmd) if hit else name)
+    return run, skip
+def checks(steps, missions, strict):
+    jobs = []
+    if 'names' in steps:
+        jobs.append(('tree_drift', [REPO + '/tools/build/tree_drift.py']))
+        jobs.append(('names', [REPO + '/tools/build/exe_names.py', 'check']))
+        jobs.append(('guest_field_addr', [REPO + '/tools/checks/guest_field_addr.py']))
+        jobs.append(('msl_rule_drift', [REPO + '/tools/checks/msl_rule_drift.py']))
+        jobs.append(('hud_group_dots_selftest', [REPO + '/tools/checks/hud_group_dots.py', '--selftest']))
+        jobs.append(('hud_group_dots', [REPO + '/tools/checks/hud_group_dots.py']))
+        jobs.append(('grade_retarget', [REPO + '/tools/checks/grade_retarget.py', '--selftest']))
+        jobs.append(('host_locals', [REPO + '/tools/checks/host_locals.py']))
+        jobs.append(('retired_network', [REPO + '/tools/checks/retired_network.py', '--selftest']))
+        jobs.append(('native64_ratchet', [REPO + '/tools/checks/native64_ratchet.py']))
+        jobs.append(('twin_rows', [REPO + '/tools/checks/twin_rows.py']))
+        jobs.append(('late_writes', [REPO + '/tools/checks/late_writes.py', '--selftest']))
+        jobs.append(('fixed_limits', [REPO + '/tools/checks/fixed_limits.py']))
+        jobs.append(('utf8_widen', [REPO + '/tools/checks/test_utf8_widen.py']))
+        jobs.append(('kept_effects', [REPO + '/tools/checks/kept_effects.py', '--selftest']))
+        jobs.append(('sea_motion', [REPO + '/src/x64/clean/tests/ships/sea_motion.py']))   # [heel] sea=1: hull, heading and sea bands of the war; plant: every hull the bare slope
+        jobs.append(('effect_null_kind', [REPO + '/src/x64/clean/tests/limits/run.py', 'effect_null_kind']))
+        jobs.append(('guard_proofs', [REPO + '/tools/checks/guard_proofs.py', '--selftest']))
+        jobs.append(('guards', [REPO + '/src/x64/clean/tests/limits/run.py', 'effect_list_guards', 'curve_guards', 'gunnery_candidates', 'network_limits']))
+        jobs.append(('local_queue', [REPO + '/src/x64/clean/tests/local_queue/run.py']))   # N1 step 5: the one queue of the local session (nested sends, outcomes, early drop, purge); 6 plants
+        jobs.append(('observers', [REPO + '/src/x64/clean/tests/observers/run.py']))   # H1 B2 observer registry offline (B20.3 crash: find() read a null list for a one-sided pair); 3 plants
+        jobs.append(('adapter_check', [REPO + '/tools/checks/adapter_check.py']))
+        jobs.append(('direct_targets', [REPO + '/tools/checks/direct_targets.py', '--selftest']))
+        jobs.append(('exe_receivers', [REPO + '/tools/checks/exe_receivers.py', '--selftest']))   # a model-holder exe function (71AD50) never gets a scene node (B20.0 Gun_Fire C000000D)
+        jobs.append(('guest_off', [REPO + '/tools/checks/guest_off.py', '--selftest']))   # G1: the translated bodies cut from game_core.lib belong to rows that always run
+        jobs.append(('owner_high', [REPO + '/tools/checks/owner_high.py', '--selftest']))
+        jobs.append(('retired_ranges', [REPO + '/tools/checks/retired_ranges.py', '--selftest']))
+        jobs.append(('native64_unit', [REPO + '/tools/checks/native64_unit.py', '--selftest']))
+        jobs.append(('lua_handles', [REPO + '/tools/checks/lua_handles.py', '--selftest']))
+        jobs.append(('attack_dive_gate', [REPO + '/tools/attack/dive_gate.py', '--selftest']))   # dive release gate replayed on the recorded attack flights; plant: ship moved
+        jobs.append(('attack_ctl_table', [REPO + '/tools/attack_ctl/table_check.py', '--selftest']))   # attack_ctl table: in its historical box, flies better than the exe in sim, sim still reproduces ATK_REF2; plants: box, hand edit, empty window
+        if missions:
+            jobs.append(('mission_scripts', [REPO + '/tools/checks/mission_counts.py', '--selftest']))
+        jobs.append(('word_watch', [REPO + '/tools/checks/word_watch_check.py']))
+        jobs.append(('owned_fields', [REPO + '/tools/checks/owned_fields.py', '--selftest']))
+        jobs.append(('owned_trace', [REPO + '/tools/checks/owned_trace.py', '--selftest']))
+        jobs.append(('hit_types', [REPO + '/tools/native64/hit_types.py', '--check']))
+        jobs.append(('port_copies', [REPO + '/tools/checks/port_copies.py', '--selftest']))
+        jobs.append(('ocean_ps_check', [REPO + '/tools/checks/ocean_ps_check.py']))
+        jobs.append(('inputs', [REPO + '/tools/build/inputs_check.py']))
+        jobs.append(('unit_key', [REPO + '/tools/build/test_unit_key.py']))
+        jobs.append(('pch_key', [REPO + '/tools/build/test_pch_key.py']))
+        jobs.append(('k3_names', [REPO + '/tools/build/k3_names_check.py']))
+        jobs.append(('table_cache', [REPO + '/tools/checks/table_cache/run.py']))
+        jobs.append(('lua64_natives', [REPO + '/tools/build/lua64_natives_check.py']))
+        jobs.append(('privacy', [REPO + '/tools/checks/privacy_check.py']))
+    if 'abi' in steps:
+        jobs.append(('abi', [REPO + '/tools/faultsim/abi/abi_check.py', '--out', REPO + '/out/abi_check.tsv'] + (['--strict'] if strict else [])))
+    return jobs
 
 def films():
     """bink64.dll (LGPL, the film decoder) from imports/films/bink64 (ffmpeg files + glue): build_bink64.py in the staged tree -> freeze"""
@@ -728,22 +779,53 @@ def compare():
             lines.append('   %s +%X..%X  ours %r  ref %r' % (sec, s0, s1, x[max(0, s0 - 8):s1 + 9][:90], y[max(0, s0 - 8):s1 + 9][:90]))
     open(OUT + '/compare.txt', 'w').write('\n'.join(lines) + '\n'); [log(l) for l in lines]
 
+FINISHED = []
+if __name__ == '__main__' and '--selftest-freeze' in sys.argv:
+    bad = freeze_problems(); bad += [] if freeze_problems(lambda d, why: None) else ['plant not caught: a void_freeze that leaves build.json']
+    print('\n'.join(bad) or 'player.py freeze selftest: ok (a failed run leaves no build.json, pack_player refuses it; 1 plant caught)'); sys.exit(1 if bad else 0)
 if __name__ == '__main__':
+    import atexit; atexit.register(finish)
+    if any(s in STEPS for s in ('renderer', 'films', 'link')): void_freeze(FREEZE, 'a run that writes into the freeze started: %s' % ' '.join(STEPS))
+    if WATCH: os.environ['BSP_WORD_WATCH'] = '1'                            # core_c.py: the translated code is checked, too, in a folder of its own
     wait_owner_stops(STEPS, float(args[args.index('--max-wait') + 1]) if '--max-wait' in args else None, OVERRIDE_FLAG in args)
     os.makedirs(OUT, exist_ok=True); log('steps', STEPS, 'jobs', J, 'only', ONLY.pattern if ONLY else '-')
+    from check_pool import Batch, default_width
+    width = int(args[args.index('--check-jobs') + 1]) if '--check-jobs' in args else default_width(J if any(x in STEPS for x in COMPILE_STEPS) else 0)
+    if not 1 <= width <= 4: sys.exit('--check-jobs must be 1 to 4')
     if 'gen' in STEPS: gen()
-    if 'names' in STEPS: names()
     held = heavy_lock() if not ONLY and any(s in STEPS for s in ('core', 'modules', 'renderer', 'link')) else None
-    if 'abi' in STEPS: abi()
-    if 'guest' in STEPS: guest()
-    if 'core' in STEPS: core()
-    if 'stage' in STEPS: stage()
-    port = port_module() if any(s in STEPS for s in ('overlay', 'modules', 'lib')) else None
-    if 'overlay' in STEPS: port.overlay()
-    if 'modules' in STEPS: modules(port)
-    if 'runtime' in STEPS: runtime()
-    if 'lib' in STEPS: lib(port)
-    if 'renderer' in STEPS: renderer()     # before the link: boot.exe links renderer/bsp_r4static.lib (G6.3)
-    if 'films' in STEPS: films()
+    if 'names' in STEPS:
+        import toolchain
+        toolchain.env()  # Create the shared compiler environment before any readers start.
+    jobs = checks(STEPS, os.path.isdir('C:/BSP/BSP_Source/out/game/scripts/missions'), os.environ.get('FS_ABI_STRICT', '1') != '0')
+    if NO_CHECKS:
+        skipped = [n for n, _ in jobs if n not in BUILD_GUARDS]; jobs = [j for j in jobs if j[0] in BUILD_GUARDS]
+        log('--no-checks (owner 22.12 "Bo bai kiem"): %d source checks skipped, build guards kept: %s' % (len(skipped), ' '.join(n for n, _ in jobs) or '-'))
+    if CHANGED and jobs:
+        files = changed_files(CHANGED); jobs, skipped = scoped(jobs, files)
+        import check_pool; check_pool.WARN_ONLY.update(BOOKKEEPING)
+        log('--changed %s: %d files changed, %d checks run, %d skipped (%s); bookkeeping checks only warn' % (CHANGED, len(files), len(jobs), len(skipped), ' '.join(skipped) or '-'))
+    if jobs: log('checks', len(jobs), 'workers', width)
+    priority = IDLE if KIND == 'experiment' or OVERRIDE_FLAG in args else LOW
+    with Batch(jobs, width, REPO, OUT, log, HIDDEN | priority, '--fresh' in args) as batch:
+        try:
+            for step, run in [('guest', guest), ('core', core), ('stage', stage)]:
+                if step in STEPS:
+                    batch.checkpoint()
+                    run()
+            batch.checkpoint()
+            port = port_module() if any(s in STEPS for s in ('overlay', 'modules', 'lib')) else None
+            for step in ('overlay', 'modules', 'runtime', 'lib', 'renderer', 'films'):
+                if step not in STEPS: continue
+                batch.checkpoint()
+                if step == 'overlay': port.overlay()
+                elif step == 'modules': modules(port)
+                elif step == 'runtime': runtime()
+                elif step == 'lib': lib(port)
+                elif step == 'renderer': renderer()
+                elif step == 'films': films()
+        finally:
+            if HELPERS: drop_helpers('build stopped')
     if 'link' in STEPS: link()
     if 'compare' in STEPS: compare()
+    FINISHED.append(True)

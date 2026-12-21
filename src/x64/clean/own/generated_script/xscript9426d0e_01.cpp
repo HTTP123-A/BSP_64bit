@@ -1,5 +1,6 @@
 // xscript9426d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xscript9426d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -68,7 +69,7 @@ LuaSpawn* LuaSpawn_LineSearch(LuaSpawn* self, s32 extra, LuaSpawn* luaSpawn, Vec
     for (;;) {
         const double value_102 = local.field_10;
         const double value_182 = local.field_18;
-        if (!(world->field_711C > value_102) && !(value_102 > world->field_7128) && !(value_182 > world->field_7124) && !(world->field_7130 > value_182)) {
+        if (!(::map::edgeOf(world).west > value_102) && !(value_102 > ::map::edgeOf(world).east) && !(value_182 > ::map::edgeOf(world).north) && !(::map::edgeOf(world).south > value_182)) {
             if (10.0 > luaSpawn->field_4) {
                 at<double>(&local2, 56) = value_82;
                 if (value_82 > 0.0) {
@@ -325,9 +326,9 @@ LuaSpawn* LuaSpawn_PlaceDirectly(LuaSpawn* self, SpawnRequest* spawnRequest, Vec
                 do {
                     x_04 = luaSpawn.field_0;
                     world2 = g_E188A8.get();
-                    if (!(world2->field_711C > x_04) && !(x_04 > world2->field_7128)) {
+                    if (!(::map::edgeOf(world2).west > x_04) && !(x_04 > ::map::edgeOf(world2).east)) {
                         x_83 = luaSpawn.field_8;
-                        if (!(x_83 > world2->field_7124) && !(world2->field_7130 > x_83)) {
+                        if (!(x_83 > ::map::edgeOf(world2).north) && !(::map::edgeOf(world2).south > x_83)) {
                             x_0 = floatOf(local2.items_0[0]);
                             x_02 = floatOf(local2.items_0[1]);
                             x_03 = floatOf(local2.items_0[2]);
@@ -355,12 +356,12 @@ LuaSpawn* LuaSpawn_PlaceDirectly(LuaSpawn* self, SpawnRequest* spawnRequest, Vec
                 do {
                     exe::World_FirstBoxEdgeCrossing(world2, &luaSpawn, &local5.field_1C, &local4, &local5.field_7C, &local5.field_70, as<Object_12>(local.items_3));
                     world = g_E188A8.get();
-                    x_7128 = world->field_7128;
+                    x_7128 = ::map::edgeOf(world).east;
                     if (s32(local.items_3[0]) == 0) {
                         x14 = to->x;
-                        if (!(world->field_711C > x14) && !(x14 > world->field_7128)) {
+                        if (!(::map::edgeOf(world).west > x14) && !(x14 > ::map::edgeOf(world).east)) {
                             z = to->z;
-                            if (!(z > world->field_7124) && !(world->field_7130 > z)) break;
+                            if (!(z > ::map::edgeOf(world).north) && !(::map::edgeOf(world).south > z)) break;
                         }
                         if (exe::Game_PointOutsideMapBounds(world, &luaSpawn)) {
                             part<float>(local.items_3, 1) = x_7128 - 1.0f;

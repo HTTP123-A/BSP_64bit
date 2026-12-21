@@ -1,5 +1,6 @@
 // xscene93de10y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene93de10y_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -141,9 +142,9 @@ GeneratedModel* MapScene_BuildQuad(MapScene* self, s32 arg1, s32 arg2, s32 arg3,
     void* p2 = &construct2->field_4;
     if (call<s32>(u32(global_CE2220), p2, {p2}) == 0) callVirtual(construct2, 0);
     auto* object_14 = g_E188A8.get();
-    const float x = object_14->field_711C + object_14->field_7128;
-    local.field_1C = object_14->field_712C + object_14->field_7120;
-    local.field_20 = object_14->field_7130 + object_14->field_7124;
+    const float x = ::map::edgeOf(object_14).west + ::map::edgeOf(object_14).east;
+    local.field_1C = ::map::edgeOf(object_14).high + ::map::edgeOf(object_14).low;
+    local.field_20 = ::map::edgeOf(object_14).south + ::map::edgeOf(object_14).north;
     local.field_1C *= 0.5f;
     local.field_20 = 0.5f * local.field_20;
     local.field_1C += local.field_18;

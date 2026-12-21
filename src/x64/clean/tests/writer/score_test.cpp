@@ -1,6 +1,7 @@
 // score_test.cpp - own/mission/score_*.cpp, scoring.cpp and mission_progress.cpp against the game. An archive in memory stands in for the file.
 #include "score_world.h"
 #include "../../own/mission/scoring.h"
+#include "../../own/ships/role_state.h"
 
 namespace test {
 namespace {
@@ -113,8 +114,19 @@ Hit* newFight(World& world, Random& r) {
         u.exists = r.chance(90); u.unknown60 = r.chance(5); u.isPlaceFresh = r.chance(50);
         u.place = {r.number(0, 900), r.number(0, 300), r.number(0, 900)};
         u.unknown188 = r.below(4); u.commander = r.below(4); u.lastPlayer = r.below(4); u.player = r.below(5) * 2;
-        u.lastHit = {{addressOf(r.chance(80) ? world.unit(r) : nullptr)}, 0, r.below(19), r.below(3), kWeapons[r.below(8)], static_cast<u32>(r.below(4)), static_cast<u32>(r.below(4)), static_cast<u16>(r.below(60)), 0, 0, static_cast<u32>(r.below(2))};
-        if (r.chance(10)) u.lastHit.player = 9;
+        const u32 attacker = addressOf(r.chance(80) ? world.unit(r) : nullptr);   // the exe reads the shell (+2C4), our body the owner (DESIGN H1 12 B3)
+        x32::m32(addressOf(&u) + 0x2C4) = attacker;
+        units::LastHit& last = units::roleOf(&u).lastHit;                 // the rest of the last hit lives in the owner; the exe reads the shell, so both get it
+        const s32 category = r.below(19), side = r.below(3), weapon = kWeapons[r.below(8)];
+        const u32 player = static_cast<u32>(r.below(4)), owner = static_cast<u32>(r.below(4));
+        const u16 number = static_cast<u16>(r.below(60));
+        last = {category, side, weapon, player, owner, number, 0.0f, r.below(2)};
+        last.attacker = attacker;
+        if (r.chance(10)) last.player = 9;
+        const u32 at = addressOf(&u);
+        x32::m32(at + 0x2C8) = 0; x32::m32(at + 0x2CC) = static_cast<u32>(last.attackerCategory); x32::m32(at + 0x2D0) = static_cast<u32>(last.attackerSide);
+        x32::m32(at + 0x2D4) = static_cast<u32>(last.weapon); x32::m32(at + 0x2D8) = last.player; x32::m32(at + 0x2DC) = last.owner; x32::m32(at + 0x2E0) = last.attackerNumber;
+        x32::m32(at + 0x2E4) = 0; x32::m32(at + 0x2E8) = static_cast<u32>(last.credit);
         u.health = r.number(0, 500);
         setRef(u.unitClass, fresh<Unit::Class>());
         u.unitClass->health = 700;
@@ -130,7 +142,7 @@ Hit* newFight(World& world, Random& r) {
         struct StoryOrder { bool operator()(const HitStory& a, const HitStory& b) const { return a.units < b.units; } };
         for (int i = 0; i < 4; ++i) {
             const Unit *victim = world.unit(r), *attacker = world.unit(r);
-            record.hitStories.insert({HitStory::key(victim->number, r.chance(50) ? attacker->number : victim->lastHit.attackerNumber), r.number(20, 123), 4, 50, 300, 1, 2, 3, 1, 2, r.below(3)}, StoryOrder());
+            record.hitStories.insert({HitStory::key(victim->number, r.chance(50) ? attacker->number : units::roleOf(victim).lastHit.attackerNumber), r.number(20, 123), 4, 50, 300, 1, 2, 3, 1, 2, r.below(3)}, StoryOrder());
         }
         if (r.chance(30)) valueOf(record.awards, r.chance(50) ? "RUA_KU" : "RUA_LBU") = 1;
         valueOf(record.awards, "Counter_RUA_DU") = r.below(3) * 20 - 1 + r.below(2); valueOf(record.awards, "Counter_RUA_DBU") = r.below(3) * 20 - 1 + r.below(2);

@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "h53a8e0_calls.h"
 
 namespace game::h53a8e0 {
@@ -26,7 +27,7 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
         }
         auto* object_17 = g_E188D8.get();
         if (object_17) {
-            auto* unitGroup_284 = object_17->unitGroup_284.get();
+            auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(object_17).group);
             Object_5 local{};
             local.unitGroup_8.address = addressOf(unitGroup_284);
             Object_6 local2{};

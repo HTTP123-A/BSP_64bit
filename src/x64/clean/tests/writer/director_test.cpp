@@ -1,6 +1,7 @@
 // director_test.cpp - own/weapons/director against the exe on a small made-up world: one director with its ship, three other entities, ten paths.
 // Everything the director calls is replaced by a note taker for both sides: it writes down who was called with what and answers something made from that.
 #include "harness.h"
+#include "own/native64/marshal.h"
 #include "../../own/weapons/director/director_types.h"
 using namespace test;
 using namespace weapons;
@@ -25,6 +26,7 @@ struct World {
     FollowMode mode;
     u32 message[16];
     Director from;
+    StepOwner owner;
 };
 World* world = nullptr;
 std::string notes, lastNote;
@@ -49,20 +51,34 @@ void leaveStub(Cpu& c, int words, u32 eax) {
     c.eax = eax;
     c.ecx = c.edx = 0xDEAD0000;
 }
+// An order can be lent to a callback or returned in the shared result buffer.
+std::string targetValue(u32 address) {
+    std::string text = "target";
+    for (size_t i = 0; i < sizeof(OrderTarget); i += 4) text += say(" %X", x32::m32(address + i));
+    return text;
+}
 std::string noteArguments(const char* name, const Cpu& c, int words, u32 bytes) {        // bit i of bytes: only the lowest byte of argument i counts
     std::string note = say("%s(%s", name, nameOf(c.ecx).c_str());
-    for (int i = 1; i <= words; ++i) note += " " + (bytes >> i & 1 ? say("%X", argument(c, i) & 0xFF) : nameOf(argument(c, i)));
+    for (int i = 1; i <= words; ++i) {
+        const auto value = argument(c, i);
+        if (i == 1 && !std::strcmp(name, "d28")) note += " " + targetValue(value);
+        else note += " " + (bytes >> i & 1 ? say("%X", value & 0xFF) : nameOf(value));
+    }
     return note + ")";
 }
 
 // ---- note takers: in the place of game functions, and in the tables of the made-up objects
-enum Result { kAny, kYesNo, kNumber, kAnEntity, kPoints };
+enum Result { kAny, kYesNo, kNumber, kAnEntity, kOccupant, kOwner, kPathPoints, kPoints };
 struct Stub { const char* name; int words; Result result; u32 bytes; };
 template <const Stub* STUB> void note(Cpu& c) {
     const u32 hash = answer(noteArguments(STUB->name, c, STUB->words, STUB->bytes));
     u32 eax = hash;
     if (STUB->result == kYesNo) eax = (hash & 0xFFFFFF00) | (hash >> 8 & 1);
     if (STUB->result == kAnEntity) eax = hash % 4 == 3 ? 0 : addressOf(&world->others[hash % 4]);
+    // The caller immediately invokes a method on the occupant.
+    if (STUB->result == kOccupant) eax = addressOf(&world->others[hash % 3]);
+    if (STUB->result == kOwner) eax = addressOf(&world->owner);
+    if (STUB->result == kPathPoints) eax = addressOf(&world->points[hash % 11]);
     if (STUB->result == kPoints) eax = hash % 5 == 0 ? 0 : addressOf(&world->points[hash % 11]);
     if (STUB->result == kNumber) { c.top = (c.top - 1) & 7; c.st[c.top] = static_cast<float>(hash % 4000) * 0.25f; }
     leaveStub(c, STUB->words, eax);
@@ -70,16 +86,21 @@ template <const Stub* STUB> void note(Cpu& c) {
 #define STUB(NAME, WORDS, RESULT, BYTES) static constexpr Stub s_##NAME{#NAME, WORDS, RESULT, BYTES}
 STUB(reportTarget, 2, kAny, 0); STUB(startPath, 4, kAny, 0); STUB(addPoint, 3, kAny, 1 << 2); STUB(clearPoints, 0, kAny, 0);
 STUB(lastPoint, 1, kAny, 0); STUB(forward, 2, kAny, 0); STUB(turnRadius, 0, kNumber, 0); STUB(resetNavigator, 1, kAny, 1 << 1); STUB(pathOf, 0, kPoints, 0);
-STUB(computer, 1, kYesNo, 0); STUB(clearQueued, 1, kAny, 0); STUB(stillValid, 2, kYesNo, 1 << 2); STUB(constructBase, 1, kAny, 0); STUB(destructBase, 0, kAny, 0);
-STUB(copyBase, 1, kAny, 0); STUB(autoTarget, 1, kAny, 0); STUB(destructWatcher, 0, kAny, 0); STUB(aliveAndVisible, 0, kYesNo, 0); STUB(hostile, 1, kYesNo, 0);
+STUB(computer, 1, kYesNo, 0); STUB(clearQueued, 1, kAny, 0); STUB(stillValid, 2, kYesNo, 1 << 2); STUB(move, 1, kAny, 0); STUB(observerEnd, 0, kAny, 0);
+STUB(cleanup, 0, kAny, 0); STUB(copyPath, 1, kAny, 0); STUB(autoTarget, 1, kAny, 0); STUB(destructWatcher, 0, kAny, 0); STUB(aliveAndVisible, 0, kYesNo, 0); STUB(hostile, 1, kYesNo, 0);
 STUB(occupantOwner, 0, kYesNo, 0); STUB(follows, 6, kYesNo, 1 << 3 | 1 << 6); STUB(releaseSource, 0, kAny, 0);
 STUB(slot0, 1, kAny, 0);
-STUB(speed, 0, kNumber, 0); STUB(isKindOf, 1, kYesNo, 0); STUB(gameUnit, 0, kAnEntity, 0); STUB(occupant, 0, kAnEntity, 0); STUB(compare, 1, kYesNo, 0); STUB(leaderUnit, 0, kAnEntity, 0);
+STUB(speed, 0, kNumber, 0); STUB(isKindOf, 1, kYesNo, 0); STUB(gameUnit, 0, kOwner, 0); STUB(occupant, 0, kOccupant, 0); STUB(compare, 1, kYesNo, 0); STUB(leaderUnit, 0, kAnEntity, 0);
 STUB(subKind, 0, kAny, 0);
 STUB(d5, 2, kYesNo, 0); STUB(d9, 1, kYesNo, 0); STUB(d10, 1, kYesNo, 0); STUB(d11, 0, kAnEntity, 0); STUB(d12, 2, kYesNo, 0); STUB(d13, 1, kYesNo, 0); STUB(d16, 1, kAny, 2); STUB(d17, 1, kAny, 2);
 STUB(d18, 1, kYesNo, 0); STUB(d24, 2, kYesNo, 0); STUB(d25, 1, kAny, 2); STUB(d26, 1, kAny, 2); STUB(d27, 1, kAny, 2); STUB(d28, 2, kYesNo, 4); STUB(d29, 2, kYesNo, 0);
-STUB(isUserMade, 0, kYesNo, 0); STUB(pathPoints, 0, kPoints, 0); STUB(isClosed, 0, kYesNo, 0); STUB(isBlocked, 1, kYesNo, 0); STUB(visitEnd, 0, kAny, 0);
+STUB(isUserMade, 0, kYesNo, 0); STUB(pathPoints, 0, kPathPoints, 0); STUB(isClosed, 0, kYesNo, 0); STUB(isBlocked, 1, kYesNo, 0); STUB(visitEnd, 0, kAny, 0);
 
+void noteObserverEnd(Cpu& c) {
+    // Capture released paths before the destructor drops the order owner.
+    game::native64::exportEverything();
+    note<&s_observerEnd>(c);
+}
 void noteWatch(Cpu& c) { answer(say("watch %X by %X", c.ecx, c.edx)); leaveStub(c, 0, 1); }
 void noteStopWatching(Cpu& c) { answer(say("unwatch %X by %X", c.ecx, c.edx)); leaveStub(c, 0, 1); }
 void noteKind(Cpu& c) { leaveStub(c, 0, answer(say("kindOrFaked %X %d", c.ecx, c.edx)) & 0x101); }
@@ -105,7 +126,11 @@ void noteMessage(Cpu& c) {                                                // wha
 void noteVisitBegin(Cpu& c) { answer(say("visit all of %d %s", argument(c, 1), x32::gp<char>(argument(c, 2)))); leaveStub(c, 2, 0); }
 void noteVisit(Cpu& c) {                                                  // a reader: gives every value something
     const u32 type = argument(c, 3), at = argument(c, 4);
-    const u32 hash = answer(say("visit %s %d %s", x32::gp<char>(argument(c, 2)), type, nameOf(at).c_str()));
+    const char* name = x32::gp<char>(argument(c, 2));
+    // The fire target outputs are uninitialized until the reader writes them.
+    const bool output = !std::strcmp(name, "fireTargetID") || !std::strcmp(name, "fireTargetIsPrimary");
+    const u32 hash = answer(output ? say("visit %s %d output", name, type)
+                                  : say("visit %s %d %X", name, type, type == 3 ? x32::m8(at) : x32::m32(at)));
     if (type == 3) x32::m8(at) = hash & 1;
     if (type == 2) x32::m32(at) = hash;
     if (type == 4) x32::m32(at) = hash % 4 == 3 ? 0 : addressOf(&world->others[hash % 4]);
@@ -133,7 +158,6 @@ u32 addressFor(x32::Fn f) {
 struct Tables { u32 entity[128], director[40], path[8], cursor[4], finder[24], visitor[8], sub[2]; };
 Tables* tables = nullptr;
 void makeTables() {
-    tables = fresh<Tables>();
     const u32 other = addressFor(note<&s_slot0>);
     for (u32* t = tables->entity; t < tables->entity + sizeof(Tables) / 4; ++t) *t = other;
     tables->entity[19] = addressFor(note<&s_compare>); tables->entity[20] = addressFor(note<&s_speed>); tables->entity[23] = addressFor(note<&s_isKindOf>);
@@ -153,7 +177,8 @@ void makeTables() {
         {::game::exe::fn::missionScript::reportTarget, note<&s_reportTarget>}, {::game::exe::fn::path::start, note<&s_startPath>}, {::game::exe::fn::path::addPoint, note<&s_addPoint>}, {::game::exe::fn::path::clearPoints, note<&s_clearPoints>},
         {::game::exe::fn::path::lastPoint, note<&s_lastPoint>}, {::game::exe::fn::group::forwardOrder, note<&s_forward>}, {::game::exe::fn::ship::turnRadius, note<&s_turnRadius>},
         {::game::exe::fn::ship::resetNavigator, note<&s_resetNavigator>}, {::game::exe::fn::entity::pathOf, note<&s_pathOf>}, {::game::exe::fn::entity::computerHolds, note<&s_computer>}, {::game::exe::fn::director::clearQueued, note<&s_clearQueued>},
-        {::game::exe::fn::director::stillValid, note<&s_stillValid>}, {::game::exe::fn::director::constructBase, note<&s_constructBase>}, {::game::exe::fn::director::destructBase, note<&s_destructBase>}, {::game::exe::fn::director::copyBase, note<&s_copyBase>},
+        {::game::exe::fn::director::stillValid, note<&s_stillValid>}, {::game::exe::fn::step::move, note<&s_move>}, {::game::exe::fn::observer::end, noteObserverEnd},
+        {::game::exe::fn::other::BSP_TickSubnode_BaseCleanup, note<&s_cleanup>}, {::game::exe::fn::scene::DirectorPathObject_CopyFrom, note<&s_copyPath>},
         {::game::exe::fn::director::constructAutoTarget, note<&s_autoTarget>}, {::game::exe::fn::director::destructTargetWatcher, note<&s_destructWatcher>}, {::game::exe::fn::entity::isAliveAndVisible, note<&s_aliveAndVisible>},
         {::game::exe::fn::entity::isHostileTo, note<&s_hostile>}, {::game::exe::fn::entity::isOccupantOwner, note<&s_occupantOwner>}, {::game::exe::fn::path::releaseSource, note<&s_releaseSource>}};
     for (const auto& [address, f] : calls) x32::set_fn(address, f, "note");
@@ -170,7 +195,7 @@ void makeEntity(Entity& e, Random& r, u16 id) {
     e.id = id;
     x32::m32(addressOf(&e) + 0x170) = addressOf(tables->sub);
     e.isSteeredByHand = r.chance(30);
-    if (r.chance(60)) setRef(e.formation, &world->formations[r.below(2)]);
+    test::setGroup(&e, r.chance(60) ? &world->formations[r.below(2)] : nullptr);
     setRef(e.navigator, &world->navigator);
     setRef(e.pathFinder, reinterpret_cast<void*>(&world->finder));
     setRef(e.unitClass, reinterpret_cast<void*>(&world->finder));
@@ -190,18 +215,19 @@ OrderObject* anyOrder(Random& r) {
 }
 void makeDirector(Director& d, Random& r) {
     d.table = addressOf(tables->director);
-    d.active = r.below(3);
+    director::endDirector(&d);                                            // the exe reads the shell written here; our owners take it at their first use
+    d.oldActive = r.below(3);
     setRef(d.unit, &world->ship);
     setRef(d.ship, &world->ship);
-    d.mayFire = r.chance(50); d.mayMove = r.chance(50);
-    d.overrideLock = static_cast<float>(r.below(3) - 1);
-    d.queueStage = r.below(3); d.overrideStage = r.below(3);
+    d.oldMayFire = r.chance(50); d.oldMayMove = r.chance(50);
+    d.oldOverrideLock = static_cast<float>(r.below(3) - 1);
+    d.oldQueueStage = r.below(3); d.oldDirectStage = r.below(3);
     const int n = r.chance(10) ? 10 : r.below(5);
-    for (int i = 0; i < n; ++i) { setRef(d.slots[i].order, anyOrder(r)); d.slots[i].target = anyTarget(r); }
-    for (int i = 0; i < 10; ++i) if (i == 0 || r.chance(90)) setRef(d.paths[i], &world->paths[i]);
-    if (r.chance(60)) { setRef(d.override.order, anyOrder(r)); d.override.target = anyTarget(r); }
+    for (int i = 0; i < n; ++i) { setRef(d.oldSlots[i].order, anyOrder(r)); d.oldSlots[i].target = anyTarget(r); }
+    for (int i = 0; i < 10; ++i) if (i == 0 || r.chance(90)) setRef(d.oldPaths[i], &world->paths[i]);
+    if (r.chance(60)) { setRef(d.oldOverride.order, anyOrder(r)); d.oldOverride.target = anyTarget(r); }
     setRef(d.fireTarget.entity, anyEntity(r));
-    d.fireTargetIsPrimary = r.chance(50);
+    d.oldIsPrimary = r.chance(50);
 }
 void makeOrders() {                                                       // what the exe's start-up code does
     static const u32 table[] = {0xCFB3A4, 0xCFB3B8, 0xCFB3CC, 0xCFB3E0, 0xCFB400, 0xCFB41C, 0xCFB43C, 0xCFB45C, 0xCFB480, 0xCFB4BC, 0xCFB4A0, 0xCFB4D8, 0xCFB4F8,
@@ -209,14 +235,17 @@ void makeOrders() {                                                       // wha
     for (int i = 0; i < 26; ++i) orderOf(static_cast<Order>(i))->table = table[i];
 }
 void makeWorld(Random& r) {
-    if (!world) { world = fresh<World>(); makeTables(); }
-    std::memset(static_cast<void*>(world), 0, sizeof(World));
+    world = fresh<World>();
+    tables = fresh<Tables>();
+    static const Tables saved = [] { makeTables(); return *tables; }();
+    *tables = saved;
     makeOrders();
     notes.clear();
     lastNote.clear();
     seed = r.next();
     World& w = *world;
     makeEntity(w.ship, r, 7);
+    setRef(w.owner.entity, &w.ship);
     for (int i = 0; i < 3; ++i) makeEntity(w.others[i], r, static_cast<u16>(20 + i));
     for (Formation& f : w.formations) setRef(f.leader, r.chance(60) ? &w.ship : &w.others[0]);
     w.navigator.stopTime = r.chance(50) ? -1.0f : r.number(0, 90);
@@ -234,13 +263,13 @@ void makeWorld(Random& r) {
     w.game[0x1FE4 / 4] = static_cast<u32>(r.below(3));
     w.game[0x5D4 / 4] = r.chance(80) ? 12 : 11;
     w.game[0x19CC / 4] = addressOf(w.party);
-    for (int i = 0; i < 3; ++i) { setRef(w.partyUnits[i].unit, &w.others[i]); if (i < 2) setRef(w.partyUnits[i].next, &w.partyUnits[i + 1]); }
+    for (int i = 0; i < 3; ++i) { setRef(w.partyUnits[i].item, &w.others[i]); if (i < 2) setRef(w.partyUnits[i].next, &w.partyUnits[i + 1]); }
     if (r.chance(80)) w.party[0x16C / 4] = addressOf(w.partyUnits);
     global<u32>(::game::exe::var::missionEvents) = 0x1234560;
     makeDirector(w.director, r);
     makeDirector(w.from, r);
-    if (!w.director.override.order && r.chance(30)) global<u32>(::game::exe::var::missionEvents) = 0;                                   // the game does not check it for overrides
-    w.target = r.chance(30) ? w.director.slots[0].target : anyTarget(r);
+    if (!w.director.oldOverride.order && r.chance(30)) global<u32>(::game::exe::var::missionEvents) = 0;                                   // the game does not check it for overrides
+    w.target = r.chance(30) ? w.director.oldSlots[0].target : anyTarget(r);
     w.place = {r.number(-3000, 3000), 0, r.number(-3000, 3000)};
     w.mode = {r.below(4), r.below(9)};
     for (u32& m : w.message) m = r.next();
@@ -266,7 +295,7 @@ const Function functions[] = {
     {"applySettingOfShip", 0x835640, "s", 'd', '-'}, {"setFireTarget", 0x835860, "eq", 'd', '-'}, {"putOrder", 0x8358D0, "ot", 'd', 'b'}, {"giveNewTarget", 0x835B40, "tq", 'd', 'b'},
     {"restartOfShip", 0x835BF0, "q", 'd', '-'}, {"startOrder", 0x835C70, "q", 'd', 'b'}, {"acceptsNewOrder", 0x835E90, "o", 'd', 'b'}, {"destruct", 0x835F10, "", 'd', '-'},
     {"dropInvalidFireTarget", 0x835F60, "", 'd', '-'}, {"cancelSelfTarget", 0x836040, "ot", 'd', 'b'}, {"storeMayFire", 0x836210, "q", 'd', '-'}, {"storeFireTarget", 0x836240, "eq", 'd', '-'},
-    {"constructBase", 0x8363E0, "Eq", 'd', 'x'}, {"isCopiedCategory", 0x8364B0, "i", 'd', 'b'}, {"fireTarget", 0x8364E0, "", 'd', 'x'}, {"visitSettings", 0x836510, "v", 'd', '-'},
+    {"constructBase", 0x8363E0, "Oq", 'd', 'x'}, {"isCopiedCategory", 0x8364B0, "i", 'd', 'b'}, {"fireTarget", 0x8364E0, "", 'd', 'x'}, {"visitSettings", 0x836510, "v", 'd', '-'},
     {"copyFrom", 0x836680, "c", 'd', '-'}, {"construct", 0x8366D0, "E", 'd', 'x'}, {"isCopiedCategoryOfShip", 0x836790, "i", 'd', 'b'}, {"visitSettingsOfShip", 0x8367F0, "v", 'd', '-'},
     {"step", 0x836920, "", 'd', '-'}, {"copyTarget", 0x71DB50, "t", 't', 'x'}, {"applySettingToo", 0x835610, "s", 'd', '-'}, {"makeFireTargetMessage", 0x835740, "eq", 'm', 'x'}};
 Word makeArgument(char kind, Random& r) {
@@ -278,6 +307,7 @@ Word makeArgument(char kind, Random& r) {
     case 'i': return r.chance(80) ? r.below(5) : r.below(10);
     case 'e': return anyEntity(r);
     case 'E': return &w.ship;
+    case 'O': return &w.owner;
     case 'p': return &w.place;
     case 'r': return w.out;
     case 'm': return &w.mode;
@@ -292,21 +322,26 @@ std::string oneCase(const Function& f, Run& run, Random& r) {
     Word arguments[2] = {0, 0};
     const size_t count = std::strlen(f.arguments);
     for (size_t i = 0; i < count; ++i) arguments[i] = makeArgument(f.arguments[i], r);
-    const Word self = f.self == 'w' ? Word(&w.director.watcher) : f.self == 't' || f.self == '0' ? Word(&w.director.slots[0].target) : f.self == 'p' ? Word(&w.place) : f.self == 'm' ? Word(w.message) : Word(&w.director);
+    const Word self = f.self == 'w' ? Word(&w.director.watcher) : f.self == 't' || f.self == '0' ? Word(&w.director.oldSlots[0].target) : f.self == 'p' ? Word(&w.place) : f.self == 'm' ? Word(w.message) : Word(&w.director);
+
     if (f.address == 0x836920) global<u32>(::game::exe::var::missionEvents) = 0x1234560;
-    if (f.address == 0x71F5D0 && !w.director.lastPath()) return "the game clears a path that is not there";
-    if (f.address == 0x7207C0 && w.director.filled() == 10) return "the game adds to a path that is not there";
+    // A path edit needs an existing order or space for a new one.
+    if (f.address == 0x71F5D0 || f.address == 0x71C1B0) {
+        if (!w.director.oldSlots[0].order) setRef(w.director.oldSlots[0].order, orderOf(Order::moveOnPath));
+        for (int i = 0; i < 10; ++i) if (w.director.oldSlots[i].order) setRef(w.director.oldPaths[i], &w.paths[i]);
+    }
+    if (f.address == 0x7207C0 && w.director.oldSlots[9].order) w.director.oldSlots[9].order.address = 0;
     const std::initializer_list<Word> none{}, one{arguments[0]}, two{arguments[0], arguments[1]};
     const u32 eax = run(f.address, self, count == 0 ? none : count == 1 ? one : two);
     u32 sum = 0;
     std::string changed;
     const auto* words = reinterpret_cast<const u32*>(world);
     for (size_t i = 0; i < sizeof(World) / 4; ++i) sum = (sum ^ words[i]) * 0x01000193;
-    for (int i = 0; i < 11; ++i) changed += say("%X:%X ", w.director.slots[i].order.address & 0xFFF, w.director.slots[i].target.entity.address & 0xFFFF);
+    for (int i = 0; i < 11; ++i) changed += say("%X:%X ", w.director.oldSlots[i].order.address & 0xFFF, w.director.oldSlots[i].target.entity.address & 0xFFFF);
     std::string text = f.result == 'b' ? say("= %d ", eax & 0xFF) : f.result == 'x' ? say("= %X ", eax) : "";
-    if (f.result == 'n') text = eax >= addressOf(world) && eax < addressOf(world + 1) ? say("= %X ", eax) : say("= empty %d %X ", x32::m16(eax), x32::m32(eax + 4));
-    return text + notes + say("| %08X active %d stages %d%d runs %d%d override %X fire %X | ", sum, w.director.active, w.director.queueStage, w.director.overrideStage, w.director.queueRuns,
-                              w.director.overrideRuns, w.director.override.order.address, w.director.fireTarget.entity.address) + changed;
+    if (f.result == 'n') text = "= " + targetValue(eax) + " ";
+    return text + notes + say("| %08X active %d stages %d%d runs %d%d override %X fire %X | ", sum, w.director.oldActive, w.director.oldQueueStage, w.director.oldDirectStage, w.director.oldQueueRuns,
+                              w.director.oldDirectRuns, w.director.oldOverride.order.address, w.director.fireTarget.entity.address) + changed;
 }
 void run() {
     for (const Function& f : functions) compare(f.name, f.address, 3000, [&f](Run& go, Random& r) { return oneCase(f, go, r); });

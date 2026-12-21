@@ -1,5 +1,6 @@
 // xscene4f0eb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include <string>
 #include "own/auto/checked_iterators.h"
 #include "xscene4f0eb0e_calls.h"
 #include "../auto/plain_support.h"
@@ -293,11 +294,6 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
     local.field_1C = 0;
     ::game::checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
     local.field_14.address = addressOf(child_4);
-    bool leave{};
-    s32 value{};
-    s32 value2{};
-    bool leave2{};
-    s32 value_0{};
     Object_23* object3{};
     for (;;) {
         ::game::checked::checkIteratorRange(local.field_4.address, addressOf(child_8));
@@ -305,55 +301,14 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
         if (child_4 == child_8) break;
         ::game::checked::checkIterator(addressOf(child_4) < addressOf(child_8));
         auto* object2 = child_4->field_18 < 16u ? as<Object_24>(child_4->items_4) : pointer<Object_24>(part<s32>(child_4->items_4, 0));
-        auto* object4 = as<Object_22>(local.items_34);
-        do {
-            value_0 = object2->field_0;
-            object4->field_0 = u8(value_0);
-            object2 = advance(object2, 1);
-            object4 = advance(object4, 1);
-        } while (u8(value_0) != 0);
-        do {
-            value = s32(std::strlen(as<char>(as<Object_22>(local.items_34)))) - 1;
-            leave = false;
-            if (value < 0) {
-                value2 = value;
-            }
-            else {
-                leave2 = false;
-                for (;;) {
-                    if (s32(local.items_34[value]) != 34) {
-                        leave2 = true;
-                        break;
-                    }
-                    value2 = value - 1;
-                    at<u8>(&local, value2 + 53) = 0;
-                    if (value - 1 < 0) break;
-                    value = value2;
-                }
-                if (!leave2) {
-                    if (value2 > 0) break;
-                    leave = true;
-                    break;
-                }
-                value2 = value;
-            }
-            if (value2 <= 0) leave = true;
-        } while (false);
-        s32 value3{};
-        if (!leave) {
-            value3 = 0;
-            while (s32(local.items_34[value3]) == 34) {
-                ++value3;
-                if (value3 >= value2) break;
-            }
-        }
-        else {
-            value3 = 0;
-        }
-        void* p = as<void>(&local.items_34[value3]);
+        std::string token(as<char>(object2));
+        while (!token.empty() && token.back() == '"') token.pop_back();
+        size_t start = 0;
+        while (start + 1 < token.size() && token[start] == '"') ++start;
+        const char* p = token.c_str() + start;
         string.length = 0;
         string.characters.address = 0;
-        exe::NativeString_Resize(&string, s32(std::strlen(as<char>(p))), 1);
+        exe::NativeString_Resize(&string, s32(token.size() - start), 1);
         auto* characters = string.characters.get();
         const s32 length2 = string.length;
         if (characters) std::memcpy(characters, p, u32(length2 + 1));

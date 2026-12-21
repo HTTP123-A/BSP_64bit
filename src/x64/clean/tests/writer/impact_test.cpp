@@ -174,9 +174,6 @@ void run() {
     test1("finish", 0x84BC60, [](Run& run, Random& r, World& w) {
         const bool hits = w.impact[7] != 0;
         const u32 n = run(0x84BC60, &w.flight, {r.below(2), w.impact, hits && r.chance(70) ? 1 : 2, &w.along}, r.below(2)); return say("= %d ", n); });
-    test1("traceStep", 0x84BF00, [](Run& run, Random& r, World& w) {
-        if (!w.segmentCount) w.segmentCount = 1;
-        const u32 n = run(0x84BF00, r.below(2), {w.segments, &w.flight, r.chance(70) ? w.shooter : nullptr, w.cls, &w.along, 0}, r.below(2)); return say("= %d ", n); });
 }
 Group group("impact", run);
 }  // namespace

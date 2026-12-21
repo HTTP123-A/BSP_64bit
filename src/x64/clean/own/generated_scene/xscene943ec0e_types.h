@@ -38,8 +38,7 @@ struct SpawnManager {
 };
 static_assert(sizeof(SpawnManager) == 0x8);
 struct Object_2 {
-    u8 unknown_0[0x28C];
-    s32 field_28C;
+    u8 unknown_0[0x290];
 };
 static_assert(sizeof(Object_2) == 0x290);
 struct Object_3 {

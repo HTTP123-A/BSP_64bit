@@ -1,6 +1,12 @@
 // squadron_orders.cpp - a squadron and the world around it: which orders it takes, leaving the map, its ship or airfield, the way out of the hangar.
 #include "../shared/owners.h"
+#include "own/shared/exe_frame.h"
+#include "airframe.h"
+#include <cstdio>
+#include <string>
 #include "air_base.h"
+#include "squadron_record.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -13,7 +19,7 @@ bool hasTorpedoes(const Squadron* s) { return call<bool>(::game::exe::fn::planes
 bool knowsOrder(const Squadron* s, const char* name) {                       // without a look at the target
     if (s->isLanding) return false;
     for (const char* order : {"clearorders", "returntobase", "settarget", "moveto", "strafe", "dogfight", "land"}) if (isOrder(name, order)) return true;
-    if (isOrder(name, "cleartarget")) return call(::game::exe::fn::crew::orderedTarget, call<void*>(::game::exe::fn::planes::orderedTarget, s->director.get())) != 0;
+    if (isOrder(name, "cleartarget")) return ::weapons::director::activeTarget(s->director.get()).resolve() != nullptr;
     if (isOrder(name, "bomb")) return hasBombs(s);
     return isOrder(name, "torpedo") && hasTorpedoes(s);
 }
@@ -23,6 +29,9 @@ bool mayLandOn(const Squadron* s, const Unit* target) {
     if (!callRegisters(::game::exe::fn::planes::airBaseFor, target, 1) || !isFriend(s, target)) return false;
     return at<u8>(type, 0x160) != 0 || isKind(target, ai::kCoastGun);        // ? only small planes land on a carrier, the others need an airfield (kind 0x45)
 }
+u32 attackOrder(const Squadron* s, const Unit* target) {
+    return call(::game::exe::fn::planes::chooseAttack, s, {target, 1, 1});
+}
 bool acceptsOrder(const Squadron* s, const char* name, const Unit* target) {
     constexpr s32 kFighterKind = 0x10, kGroup = 0x1A;                        // ? the first: cannot turn with fighters
     if (s->isLanding) return false;
@@ -30,7 +39,7 @@ bool acceptsOrder(const Squadron* s, const char* name, const Unit* target) {
     if (!callVirtual<bool>(s, 90, {name})) return false;
     if (!target) return isOrder(name, "moveto") || isOrder(name, "cleartarget");
     if (isOrder(name, "land")) return mayLandOn(s, target);
-    if (isOrder(name, "settarget")) return call(::game::exe::fn::planes::chooseAttack, s, {target, 1, 1}) != 0;
+    if (isOrder(name, "settarget")) return attackOrder(s, target) != 0;
     const bool onSurface = call<bool>(::game::exe::fn::planes::isSurfaceTarget, target);
     if (isOrder(name, "moveto")) {
         if (onSurface && isFriend(s, target)) return true;
@@ -46,13 +55,13 @@ bool acceptsOrder(const Squadron* s, const char* name, const Unit* target) {
     return isOrder(name, "strafe") || isOrder(name, "dogfight");
 }
 bool targetIsHome(const Squadron* s) {
-    return s->director && s->home && call<Unit*>(::game::exe::fn::crew::orderedTarget, &at<ai::Target>(s->director.get(), 0x58)) == s->home.get();
+    return s->director && recordOf(s).home && static_cast<const void*>(::weapons::director::ordersOf(s->director.get()).slots[0].target.resolve()) == static_cast<const void*>(recordOf(s).home);
 }
 void attackAtOnce(const Squadron* s, Unit* target) {
     if (target && isKind(target, kPlane)) target = static_cast<Plane*>(target)->squadron.get();
-    u32 order = call(::game::exe::fn::planes::chooseAttack, s, {target, 1, 1});
+    u32 order = attackOrder(s, target);
     if (order == 0) order = ::game::exe::var::ai::moveOrder;
-    ai::Target aim{static_cast<u8>(target != nullptr), 0, static_cast<u16>(target ? at<u16>(target, 0x174) : 0), {}, kNoVector, 0.0f};
+    ai::Target aim{static_cast<u8>(target != nullptr), 0, static_cast<u16>(target ? target->id : 0), {}, kNoVector, 0.0f};
     setRef(aim.unit, target);
     call(::game::exe::fn::planes::issueOrder, s->director.get(), {order, &aim});
 }
@@ -65,7 +74,8 @@ bool leavesOnPurpose(const Squadron* s, bool orHuman) {                      // 
     const u32 order = callVirtual(s, 93);
     if (order == ::game::exe::var::ai::returnToMap) return true;
     if (order == ::game::exe::var::attackMoveOrder || order == ::game::exe::var::ai::moveOrder) {
-        ai::Target room;
+        ExeFrame frame(sizeof(ai::Target));
+        auto& room = frameWord<ai::Target>(cpu().esp, 0);
         const auto* target = callVirtual<const ai::Target*>(s, 94, {&room});
         if (target->isPlace && isOutsideMap(target->place)) return true;
     }
@@ -85,16 +95,16 @@ void tellLeaving(const Squadron* s, const Plane* plane, const Zone* zone) {
 }
 void leaveMap(Squadron* s) {
     s->isLeaving = 1;
-    for (s32 i = s->planes.count - 1; i >= 0; --i) {
+    for (s32 i = rosterOf(s).count - 1; i >= 0; --i) {
         Message m(0x50, ::game::exe::vtable::LeaveMapMessage);
         m.words[0] = static_cast<u32>(s->side);
-        route(s->planes.items[i].get(), m, isGuest() ? kHost : kEverybody);
+        route(rosterOf(s).items[i], m, isGuest() ? kHost : kEverybody);
     }
 }
 void askForLeader(const Squadron* s, const Plane* plane) {
-    if (s->planes.count <= 1 || s->planes.items[0].get() == plane || isGuest()) return;                                                         // 7EEE7E: the leader itself asks for nothing
-    for (s32 i = s->planes.count - 1; i > 0; --i) {
-        if (s->planes.items[i].get() != plane) continue;
+    if (rosterOf(s).count <= 1 || rosterOf(s).items[0] == plane || isGuest()) return;                                                         // 7EEE7E: the leader itself asks for nothing
+    for (s32 i = rosterOf(s).count - 1; i > 0; --i) {
+        if (rosterOf(s).items[i] != plane) continue;
         Message m(0xBE, ::game::exe::var::planes::leaderMessage);
         *reinterpret_cast<s32*>(&m.unknown1C) = i;                           // this message begins one word earlier
         route(s, m, kOthers);
@@ -103,16 +113,17 @@ void askForLeader(const Squadron* s, const Plane* plane) {
 }
 void endLanding(Squadron* s) {                                               // the first plane that still flies leads
     s->isLanding = 0;
-    s->unknown3B8 = 0;
-    if (s->planes.count > 1 && s->leader()->isLanding && s->leader()->state == kBraking) call(::game::exe::fn::planes::askForLeader, s, {s->planes.items[1].get()});
+    recordOf(s).leaderReturned = 0;
+    if (rosterOf(s).count > 1 && statusOf(s->leader()).isLanding && statusOf(s->leader()).state == kBraking) call(::game::exe::fn::planes::askForLeader, s, {rosterOf(s).items[1]});
 }
 
 // ---- its ship or airfield
 AirBase* airOpsOf(const Unit* base) { return call<AirBase*>(::game::exe::fn::planes::airBaseOf, base); }
 void watchHome(Squadron* s, Unit* home) {
     const void* watcher = &at<u32>(s, 0x3F0);
-    if (s->home.get() == home) return;
-    if (s->home) unwatch(s->home.get(), watcher);
+    if (recordOf(s).home == home) return;
+    if (recordOf(s).home) unwatch(recordOf(s).home, watcher);
+    recordOf(s).home = home;
     setRef(s->home, home);
     if (home) watch(home, watcher);
 }
@@ -131,15 +142,15 @@ void setHome(Squadron* s, Unit* home, u32 stowed) {
     call(::game::exe::fn::planes::stowAll, s);
 }
 void returnPlane(Squadron* s, Unit* home, Plane* plane) {                    // it is in the hangar again
-    s->unknown3B8 = plane == s->leader();
+    recordOf(s).leaderReturned = plane == s->leader();
     callVirtual(s, 4);
     watchHome(s, home);
     AirBase* base = airOpsOf(home);
     call(::game::exe::fn::planes::addStock, base, {plane->cls.get(), 1});
-    if (s->planes.count == 1) {                                              // the last one
+    if (rosterOf(s).count == 1) {                                              // the last one
         call(::game::exe::fn::planes::disableNode, s, {0});
         at<u8>(owners::game<Ref<ai::Game>>().get(), 0x193C) = 0;                                       // ?
-        callRegisters(::game::exe::fn::entity::runsOut, s, 1, {s->home});
+        callRegisters(::game::exe::fn::entity::runsOut, s, 1, {recordOf(s).home});
         if (!isGuest()) call(::game::exe::fn::planes::returnSlots, base, {s});
     }
     constexpr s32 kBackInHangar = 5;
@@ -157,11 +168,10 @@ void freeSlots(const Squadron* s) {                                          // 
     freeSlotsIn(world->chains[kAirfieldKind], kAirfieldKind, kAirBaseInAirfield, s);
 }
 bool sendNextFromHangar(const Squadron* s) {                                 // true: all are out
-    for (Ref<Plane> item : s->planes) {
-        Plane* plane = item.get();
-        if (plane->inWorld || plane->state != kStowed) continue;
+    for (Plane* plane : rosterOf(s)) {
+        if (plane->inWorld || statusOf(plane).state != kStowed) continue;
         callVirtual(plane, 4);
-        AirBase* base = airOpsOf(s->home.get());
+        AirBase* base = airOpsOf(recordOf(s).home);
         if (!base->owner || base->owner->dead) kill(plane, 1);
         else call(::game::exe::fn::planes::readyPlane, base->deck.get(), {plane});
         return false;
@@ -184,7 +194,7 @@ void stepLaunch(LaunchTask* task, float seconds) {
         constexpr int kMayBringPlane = 6;
         task->seconds -= seconds;
         if (task->seconds > 0.0f || !callVirtual<bool>(base->deck.get(), kMayBringPlane)) return;
-        task->seconds = at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), 0x190);
+        task->seconds = at<float>(flightSettings(), 0x190);
         if (!call<bool>(::game::exe::fn::planes::sendNext, task->squadron.get())) return;
         unwatch(task->squadron.get(), task->watcher);
         task->squadron.address = 0;
@@ -215,12 +225,51 @@ void pushProperty(const Squadron* s, void* to, const String* name) {
     if (is("ammoType")) number(call<s32>(::game::exe::fn::planes::ammunition, s));
     else if (is("TargetIsHome")) call(::game::exe::fn::planes::pushYesNo, to, {call(::game::exe::fn::planes::targetIsHome, s)});
     else if (is("state")) {                                                  // 0 = on the ground, 1 = some fly, 2 = all fly
-        const auto flying = std::count_if(s->planes.begin(), s->planes.end(), [](Ref<Plane> p) { return p->isFlying(); });
-        number(flying == s->planes.count ? 2 : flying != 0);
+        const auto flying = std::count_if(rosterOf(s).begin(), rosterOf(s).end(), [](Plane* p) { return p->isFlying(); });
+        number(flying == rosterOf(s).count ? 2 : flying != 0);
     }
 }
 
+const char* unitLabel(const Unit* unit) { return callVirtual<const char*>(unit, 4); }
+template<class Real> float debugDistance(Vec3 v) {
+    const float square = static_cast<float>(Real(v.x) * v.x + Real(v.y) * v.y + Real(v.z) * v.z);
+    return square > 0.0f ? std::sqrt(square) : 0.0f;
+}
+void buildDebugText(const Squadron* s, u32, const ai::Target* target) {
+    std::string description = unitLabel(s);
+    description += " #" + std::to_string(s->id);
+    description += " (" + std::to_string(rosterOf(s).count) + " x ";
+    description += at<Ref<char>>(s->leader()->cls.get(), 0x54).get();
+    description += ")";
+    if (const Unit* home = recordOf(s).home) {
+        description += " from ";
+        description += unitLabel(home);
+    }
+    std::string destination;
+    if (target->isUnit) {
+        const Unit* unit = targetUnit(target);
+        const u16 id = unit->id;
+        destination = " unit ";
+        destination += unitLabel(unit);
+        destination += " #" + std::to_string(id);
+    }
+    char text[160];
+    if (target->isPlace) {
+        const auto& v = target->place;
+        std::snprintf(text, sizeof text, " pos x%.0f y%.0f z%.0f", v.x, v.y, v.z);
+        destination += text;
+    }
+    worldPose(s);
+    ExeFrame frame(sizeof(Vec3));
+    auto& room = frameWord<Vec3>(cpu().esp, 0);
+    const Vec3 difference = *call<const Vec3*>(::game::exe::fn::orderTarget::position, target, {&room}) - s->place;
+    const float distance = (cpu().cw & 0x300) == 0 ? debugDistance<float>(difference) : debugDistance<double>(difference);
+    std::snprintf(text, sizeof text, "dist %.2f", distance);
+    // The game discards the three strings here.
+}
+
 x32::Rep rows[] = {
+    {EXE_ROW(fn::planes::PlaneSquadron_BuildDebugText), "planes_orders", "buildDebugText", GAME_MEMBER(buildDebugText)},
     {0x7EE2E0, "planes_orders", "leavesOnPurpose", GAME_MEMBER(leavesOnPurpose)},
     {0x7EE410, "planes_orders", "tellLeaving", GAME_MEMBER(tellLeaving)},
     {0x7EE4E0, "planes_orders", "leaveMap", GAME_MEMBER(leaveMap)},

@@ -1,0 +1,26 @@
+type	InputActionListener
+shell	Listener	24
+native	InputActionListener
+field	0	4	-	-	ignore(dispatch)
+field	4	4	-	-	ignore(shared reference count)
+field	8	1	-	-	ignore(pressedQuickly is read by action queries)
+field	9	1	-	-	ignore(pressedOnce is read by action queries)
+field	A	1	-	-	ignore(pressedTwice is read by action queries)
+field	B	1	-	-	ignore(releasedQuickly is read by action queries)
+field	C	1	-	-	ignore(releasedOnce is read by action queries)
+field	D	1	-	-	ignore(releasedTwice is read by action queries)
+field	E	1	-	-	ignore(repeats is read by action queries)
+field	F	1	-	-	ignore(heldLong is read by action queries)
+field	10	1	-	-	ignore(heldLongNow is read by action queries)
+field	11	1	armedPress	armedPress	copy
+field	12	1	armedRelease	armedRelease	copy
+field	13	1	waitsForHold	waitsForHold	copy
+field	14	4	sinceRelease	sinceRelease	copy
+field	18	4	sincePress	sincePress	copy
+field	1C	4	heldFor	heldFor	copy
+field	20	4	repeatClock	repeatClock	copy
+row	A91A50	listen	use
+row	A92150	deleteListener	end
+row	A92D40	activate	use	through(action)
+row	A92B70	replaceListener	use	through(action)
+row	A91E20	resetAction	use	through(action)

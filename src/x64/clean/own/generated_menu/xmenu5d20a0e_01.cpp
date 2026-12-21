@@ -50,13 +50,8 @@ s32 MultiErrorScreen_Update(MultiErrorScreen* self, s32 arg1) {
         exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
     }
     if (self->field_50 == 1 && exe::FrontEnd_ActionEdgeOrRepeat(g_E188A8, 74)) {
-        if (self->field_54 == 4 && g_E08898 == 4) {
-            exe::function_A4D446(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 0, 0, -1);
-        }
-        else {
-            exe::MultiErrorScreen_Dismiss();
-            exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
-        }
+        exe::MultiErrorScreen_Dismiss();
+        exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
     }
     callVirtual(self->guiWidget_20.get(), 16 /* Update */, {arg1});
     callVirtual(self->guiWidget_24.get(), 16 /* Update */, {arg1});
@@ -71,10 +66,6 @@ GuiWidget* MultiErrorScreen_OnActivate(MultiErrorScreen* self, Object_6* object)
     auto* guiWidget_F0 = object->guiWidget_F0.get();
     if (!guiWidget_F0) guiWidget_F0 = pointer<GuiWidget>(game::exe::var::data::data_E19538);
     if (guiWidget_F0->vtable == 162) {
-        if (self->field_48 == 4 && g_E08898 == 4) {
-            auto* result2 = exe::function_A4D446(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 0, 0, -1);
-            return result2;
-        }
         exe::MultiErrorScreen_Dismiss();
         return exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
     }
@@ -87,12 +78,7 @@ GuiWidget* MultiErrorScreen_OnActivate(MultiErrorScreen* self, Object_6* object)
 
 // 5D23E0
 GuiWidget* MultiErrorScreen_OnButton(MultiErrorScreen* self, GuiWidget* guiWidget, u32) {
-    if (guiWidget == self->buttonB.get()) {
-        if (self->field_4C == 4 && g_E08898 == 4) {
-            return exe::function_A4D446(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0, 0, 0, -1);
-        }
-        return pointer<GuiWidget>(0x4);
-    }
+    if (guiWidget == self->buttonB.get()) return pointer<GuiWidget>(0x4);
     if (guiWidget != self->guiWidget_1C.get() && guiWidget != self->guiWidget_20.get()) return guiWidget;
     exe::MultiErrorScreen_Dismiss();
     auto* setMode = exe::Session_SetMode(&g_E188A8->field_1EF0, 0);
@@ -303,31 +289,11 @@ void MultiErrorScreen_Enter(MultiErrorScreen* self) {
         exe::GuiListbox_SetListener(self->guiWidget_1C, 0);
         callVirtual(self->guiWidget_1C.get(), 24 /* SetActive */, {0});
         exe::GuiListbox_ClearItems(self->guiWidget_1C);
-        GuiWidget* guiWidget_243{};
-        if (self->field_54 == 4 && g_E08898 == 4) {
-            const s32 value4 = (self->field_50 + 3) * 16;
-            auto* object4 = as<Object_2>(&self->base[value4]);
-            checked::checkIterator(at<u32>(object4, 4) && u32(3) < u32(s32(at<u32>(object4, 8) - at<u32>(object4, 4)) >> 3));
-            exe::GuiText_SetLocalisedSource(self->guiWidget_20, 0, object4->field_4 + 24, 1);
-            const s32 value5 = (self->field_50 + 3) * 16;
-            auto* object5 = as<Object_2>(&self->base[value5]);
-            checked::checkIterator(at<u32>(object5, 4) && u32(4) < u32(s32(at<u32>(object5, 8) - at<u32>(object5, 4)) >> 3));
-            exe::GuiText_SetLocalisedSource(self->guiWidget_24, 0, object5->field_4 + 32, 1);
-            callVirtual(self->guiWidget_20.get(), 13 /* SetVisible */, {1});
-            callVirtual(self->guiWidget_24.get(), 13 /* SetVisible */, {1});
-            callVirtual(self->guiWidget_28.get(), 13 /* SetVisible */, {0});
-            if (self->field_50 != 0) break;
-            exe::GuiListbox_InsertRow(self->guiWidget_1C, self->guiWidget_20, 0, 0);
-            guiWidget_243 = self->guiWidget_24.get();
-        }
-        else {
-            callVirtual(self->guiWidget_20.get(), 13 /* SetVisible */, {0});
-            callVirtual(self->guiWidget_24.get(), 13 /* SetVisible */, {0});
-            callVirtual(self->guiWidget_28.get(), 13 /* SetVisible */, {1});
-            if (self->field_50 != 0) break;
-            guiWidget_243 = self->guiWidget_28.get();
-        }
-        exe::GuiListbox_InsertRow(self->guiWidget_1C, guiWidget_243, 0, 0);
+        callVirtual(self->guiWidget_20.get(), 13 /* SetVisible */, {0});
+        callVirtual(self->guiWidget_24.get(), 13 /* SetVisible */, {0});
+        callVirtual(self->guiWidget_28.get(), 13 /* SetVisible */, {1});
+        if (self->field_50 != 0) break;
+        exe::GuiListbox_InsertRow(self->guiWidget_1C, self->guiWidget_28, 0, 0);
         if (self->field_50 == 0) {
             callVirtual(self->guiWidget_1C.get(), 24 /* SetActive */, {1});
             exe::GuiListbox_SelectIndex(self->guiWidget_1C, 0);
@@ -398,22 +364,6 @@ MultiErrorScreen* MultiErrorScreen_Construct(MultiErrorScreen* self) {
         auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, value3, 1);
     }
-    string.construct(pointer<char>(kText_globals_marketplace_pc));
-    auto* characters4 = string.characters.get();
-    exe::STL_CheckedNativeStringVector_Append(p, &string);
-    if (characters4) {
-        const s32 value4 = string.length + 1;
-        auto* singleton4 = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, characters4, value4, 1);
-    }
-    string.construct(pointer<char>(kText_globals_back));
-    auto* characters5 = string.characters.get();
-    exe::STL_CheckedNativeStringVector_Append(p, &string);
-    if (characters5) {
-        const s32 value5 = string.length + 1;
-        auto* singleton5 = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton5, singleton5, characters5, value5, 1);
-    }
     string.construct(pointer<char>(kText_globals_dialog_yes));
     auto* characters6 = string.characters.get();
     void* p2 = &self->field_40;
@@ -438,22 +388,6 @@ MultiErrorScreen* MultiErrorScreen_Construct(MultiErrorScreen* self) {
         const s32 value8 = string.length + 1;
         auto* singleton8 = exe::SizedStoragePool_GetSingleton(0);
         exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, characters8, value8, 1);
-    }
-    string.construct(pointer<char>(kText_globals_dialog_marketplace_pc));
-    auto* characters9 = string.characters.get();
-    exe::STL_CheckedNativeStringVector_Append(p2, &string);
-    if (characters9) {
-        const s32 value9 = string.length + 1;
-        auto* singleton9 = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton9, singleton9, characters9, value9, 1);
-    }
-    string.construct(pointer<char>(kText_globals_dialog_back));
-    auto* characters10 = string.characters.get();
-    exe::STL_CheckedNativeStringVector_Append(p2, &string);
-    if (characters10) {
-        const s32 value10 = string.length + 1;
-        auto* singleton10 = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton10, singleton10, characters10, value10, 1);
     }
     return self;
 }

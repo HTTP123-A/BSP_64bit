@@ -1,4 +1,5 @@
-// impact.cpp - what a shot meets on the way of one fixed step: a unit, the water, the ground, soldiers on a beach. And what happens there.
+// impact.cpp - what happens where a shot ends: at a unit, the water, the ground, soldiers on a beach. The step itself (84BF00) is generated_weapons/xweapons84bf00y_01.cpp.
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "shots_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -13,7 +14,7 @@ enum SessionMode : s32 { kAlone = 0, kHost = 1, kGuest = 2 };
 constexpr u32 kSessionModeAt = 0x1FE4;                                   // in the game object
 s32 sessionMode() { const u32 game = owners::game<u32>(); return game ? global<s32>(game + kSessionModeAt) : kAlone; }
 // functions of an entity's class table
-enum EntitySlot { kNotHitBy = 44, kTakesNews = 62 };
+enum EntitySlot { kTakesNews = 62 };
 
 struct Hit {                                                              // starts with nothing in it; the sweep may give it a list, which exe::fn::hit::letGo frees
     Ref<Entity> entity, shot;
@@ -70,7 +71,7 @@ void fell(Landing& landing, Soldier& soldier) {
     soldier.state = kFallen;
     soldier.stateSeconds = kLiesFor;
     call(exe::fn::soldier::stops, entity);
-    if (const s32 deaths = cls->deaths.size()) call(exe::fn::soldier::plays, entity, {&cls->deaths[static_cast<s32>(call(exe::fn::random::bits, 0) % static_cast<u32>(deaths))], 0, 0});
+    if (const s32 deaths = cls->deaths.exactSize()) call(exe::fn::soldier::plays, entity, {game::elementAt(cls->deaths.first, static_cast<s32>(call(exe::fn::random::bits, 0) % static_cast<u32>(deaths))), 0, 0});
     if (!cls->isAlone) call(exe::fn::soldier::tellGroup, &landing, {cls->fear});
 }
 void hitSoldiers(const Segments* way, float) {                            // the damage is not looked at
@@ -89,7 +90,7 @@ void hitSoldiers(const Segments* way, float) {                            // the
         for (List<Soldier>& row : landing.rows) for (Soldier& soldier : row) {
             if (!isKind(soldier.entity.get(), kSoldierKind) || soldier.state == kFallen) continue;
             const Vec3 place = positionOf(soldier.entity.get());
-            for (s32 i = 0; i < way->count; ++i) if (passesNear(&place, &way->items[i].from, kRadius, &way->items[i].to)) { fell(landing, soldier); return; }
+            for (u32 i = 0; i < static_cast<u32>(way->count); ++i) if (passesNear(&place, &way->items[i].from, kRadius, &way->items[i].to)) { fell(landing, soldier); return; }
         }
     }
 }
@@ -151,76 +152,6 @@ s32 finish(Flight*, bool damages, bool ends, Impact* impact, s32 surface, const 
     return surface;
 }
 
-// ---- one step. A kamikaze is a plane and a shot at once: it must not hit its own squadron
-bool isOwnGroup(const Plane* plane, const Entity* hit, const ShotClass* cls) {
-    return isKind(hit, kPlaneKind) && cls->kind == kCrashingPlaneShot && static_cast<const Plane*>(hit)->squadron.address == plane->squadron.address;
-}
-// shortly after the start the plane passes through the ship it comes from ?
-bool isItsTarget(Plane* plane, const Entity* hit) {
-    constexpr float kEarlySeconds = 2.0f;
-    constexpr s32 kPatienceAfterPass = 5;
-    const PlaneTask* task = plane->task.get();
-    if (!(plane->taskSeconds < kEarlySeconds) || !task || plane->patience <= 0) return false;
-    if (task->order->target.address != addressOf(hit)) return false;
-    plane->patience = kPatienceAfterPass;
-    return true;
-}
-bool hitsUnit(const Segments* way, Entity* shooter, Plane* plane, Impact& impact) {
-    constexpr int kSteeringSlot = 14;                                     // ? of its steering part: true while it steers
-    const u32 ignored = shooter ? callVirtual(shooter, kNotHitBy) : 0;
-    bool hit = call<bool>(exe::fn::hit::meetsObject, call(exe::fn::hit::space, 0), {way, ignored, &impact.hit});
-    if (!plane) return hit;
-    const Entity* entity = impact.hit.entity.get();
-    if (plane->squadron && hit && entity) return !isOwnGroup(plane, entity, impact.cls.get()) & !isItsTarget(plane, entity);
-    if (plane->patience > 0 && callVirtual<bool>(&plane->steering, kSteeringSlot)) --plane->patience;
-    return hit;
-}
-struct WaterCrossing { Vec3 place; u8 found, unknown0D[3]; };
-WaterCrossing crossingOf(const Segments* way, bool comesOut) {
-    WaterCrossing room;
-    return *callRegisters<const WaterCrossing*>(comesOut ? exe::fn::hit::meetSeaFloor : exe::fn::hit::meetSea, &room, way);
-}
-struct HitNews { s32 kind; Ref<Entity> shot; u32 unknown08; };
-
-s32 traceStep(bool damages, u32 ends, const Segments* way, Flight* flight, Entity* shooter, const ShotClass* cls, const Vec3* along, u32) {
-    Entity* shot = flight ? flight->entity.get() : nullptr;
-    Plane* plane = isKind(shot, kPlaneKind) ? static_cast<Plane*>(shot) : nullptr;
-    const Vec3 path = way->items[0].to - way->items[0].from;
-    if (!flight || dot(path, path) <= 1e-7f) return kNothing;             // the game read the flight part without asking
-
-    Impact impact{};
-    impact.flight.address = addressOf(flight);
-    impact.shooter.address = addressOf(shooter);
-    impact.cls.address = addressOf(cls);
-    impact.direction = path * (1.0f / std::sqrt(dot(path, path)));
-    call(exe::fn::hit::setShot, &impact.hit, {shot});
-
-    const WaterCrossing water = crossingOf(way, flight->swims() && !cls->burst.staysInWater);
-    hitSoldiers(way, callFloat(exe::fn::random::between, 1, {cls->damageMin, cls->damageMax}));   // the game draws this number even where nobody is hit:
-                                                                          // leaving the draw out shifts the random stream (other ships then steer differently)
-    const bool hit = hitsUnit(way, shooter, plane, impact);
-    const bool hostDecides = sessionMode() == kGuest && bombOf(shot);     // a guest waits for the message
-    const bool ending = (ends & 0xFF) != 0;                               // a bool of the game: only its low byte counts
-
-    s32 result = kNothing;
-    if (hit && !hostDecides) {
-        if (damages && impact.hit.entity) {
-            const HitNews news{1, {addressOf(shot)}, 0};
-            tellOwners(impact.hit.entity.get(), &news);
-        }
-        result = finish(flight, damages, ending, &impact, kUnitHit, along);
-    } else if (water.found) {
-        if (plane && (plane->isDying || plane->isDead)) call(exe::fn::hit::planeHitsWater, plane);
-        if (!flight->swims() && callVirtual<bool>(flight, Flight::kEndsAtWater)) {
-            impact.hit.place = water.place;
-            if (plane) result = hostDecides ? kNothing : kWater;
-            else if (!hostDecides) result = finish(flight, damages, ending, &impact, kWater, along);
-        } else callVirtual(flight, flight->swims() ? Flight::kComesOut : Flight::kDivesIn, {1});
-    }
-    call(exe::fn::hit::letGo, &impact.hit);
-    return result;
-}
-
 x32::Rep rows[] = {
     {0x428090, "weapon_impact", "passesNear", GAME_REGISTERS(passesNear)},
     {0x428420, "weapon_impact", "hitSoldiers", GAME_MEMBER(hitSoldiers)},
@@ -228,7 +159,6 @@ x32::Rep rows[] = {
     {0x84B650, "weapon_impact", "bombOf", GAME_MEMBER(bombOf)},
     {0x84B8C0, "weapon_impact", "showImpact", GAME_REGISTERS(showImpact)},
     {0x84BC60, "weapon_impact", "finish", GAME_REGISTERS(finish)},
-    {0x84BF00, "weapon_impact", "traceStep", GAME_REGISTERS(traceStep)},
 };
 extern "C" const x32::Fn k3a_00428420 = GAME_MEMBER(hitSoldiers); extern "C" void k3_00428420(x32::Cpu& c) { k3a_00428420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0084AFD0 = GAME_MEMBER(tellOwners); extern "C" void k3_0084AFD0(x32::Cpu& c) { k3a_0084AFD0(c); }   // K3 direct target
@@ -236,3 +166,6 @@ extern "C" const x32::Fn k3a_0084BC60 = GAME_REGISTERS(finish); extern "C" void 
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots
+namespace weapons::own {
+void showImpact(s32 surface, const void* shotClass, s32 moves, const Vec3* place, const Vec3* along) { shots::showImpact(surface, static_cast<const shots::ShotClass*>(shotClass), moves, place, along); }
+}  // namespace weapons::own

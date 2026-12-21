@@ -1,0 +1,18 @@
+type	ZoneSearch
+shell	ZoneSearchShell	20
+native	ZoneSearch
+field	0	1	isOn	isOn	copy
+field	1	3	-	-	ignore(padding)
+field	4	10	box	box	copy
+field	14	4	depth	depth	copy
+field	18	8	lines	lines	copy
+row	9D57E0	crossesZone	use
+row	9D7050	refreshZones	use
+row	9DC2E0	freeBearing	use
+row	9DA6E0	switchSearches	use	through(navigation)
+row	9DDCC0	draw	use	through(navigation)
+row	9DE5B0	finishHeading	use	through(navigation)
+row	9EB660	scanSector	use	through(navigation)	arg(1)
+row	9EF910	refreshTurnClearance	use	through(navigation)
+row	9E0130	destroyNavigation	use	through(navigation)
+row	9E4330	constructNavigation	use	through(navigation)

@@ -47,7 +47,8 @@ PowerupClass* PowerupClass::construct() {
 }
 void PowerupClass::destruct() {
     drop(picture);
-    for (Party& party : parties) party.destroy();
+    parties[1].destroy();
+    parties[0].destroy();
     name.destroy();
 }
 PowerupClass* PowerupClass::copyFrom(const PowerupClass& from) {

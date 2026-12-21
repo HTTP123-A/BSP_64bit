@@ -51,7 +51,6 @@ inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return callV
 inline Object_38* TacticalLibraryScreen_Construct(Word self) { return callVia<Object_38*>(k3_005098B0, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct, self); }
 inline Object_32* BriefingScreen_Construct(Word self) { return callVia<Object_32*>(k3_0051E4D0, game::exe::fn::other::BSP_BriefingScreen_Construct, self); }
 inline Object_34* CreditsScreen_Construct(Word self) { return callVia<Object_34*>(k3_0052FCE0, game::exe::fn::other::BSP_CreditsScreen_Construct, self); }
-inline Object_36* LeaderboardsScreen_Construct(Word self) { return callVia<Object_36*>(k3_00563370, game::exe::fn::other::BSP_LeaderboardsScreen_Construct, self); }
 inline s32 LoadingScreen_ReportProgress(Word a1) { return callVia<s32>(k3_0057BEC0, game::exe::fn::other::BSP_LoadingScreen_ReportProgress, 0, {a1}); }
 inline Object_26* MainMenuScreen_Construct(Word self) { return callVia<Object_26*>(k3_005902E0, game::exe::fn::hud::BSP_MainMenuScreen_Construct, self); }
 inline Object_28* MissionTreeScreen_Construct(Word self) { return callVia<Object_28*>(k3_005CA880, game::exe::fn::script::BSP_MissionTreeScreen_Construct, self); }

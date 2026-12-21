@@ -71,7 +71,7 @@ struct Unit : Actor {
     uint8_t unknown450[0xE8];
     Ptr32<UnitClass> cls;
     uint8_t unknown53C[0xF8];
-    uint32_t lockedWeapons;                                                   // the captain forbids these: LockedWeapons
+    uint32_t lockedWeaponsMoved;                                              // (units::UnitState::lockedWeapons)
     uint8_t unknown638[0x4];
     float shellScatter;                                                       // factor for naval guns
     uint8_t unknown640[0x74];
@@ -79,14 +79,13 @@ struct Unit : Actor {
     uint8_t unknown6B5[0x1F];
     float torpedoAhead;                                                       // ships: torpedoes are aimed this far ahead of the target's middle
     uint8_t unknown6D8[0x20];
-    float artilleryPause;                                                     // seconds until the next gun may fire
-    float torpedoPause;
+    float pauses[2];                                                          // (units::Fire)
     uint8_t unknown700[0x20];
     uint8_t outOfAction;                                                      // ?
     uint8_t unknown721[0x3];
 };
-AT(Unit, torpedoRange, 0x44C); AT(Unit, cls, 0x538); AT(Unit, lockedWeapons, 0x634); AT(Unit, shellScatter, 0x63C); AT(Unit, silentGuns, 0x6B4);
-AT(Unit, torpedoAhead, 0x6D4); AT(Unit, artilleryPause, 0x6F8); AT(Unit, torpedoPause, 0x6FC); AT(Unit, outOfAction, 0x720);
+AT(Unit, torpedoRange, 0x44C); AT(Unit, cls, 0x538); AT(Unit, shellScatter, 0x63C); AT(Unit, silentGuns, 0x6B4);
+AT(Unit, torpedoAhead, 0x6D4); AT(Unit, outOfAction, 0x720);
 struct Ship : Unit {
     uint8_t unknown724[0x14];
     Ptr32<void> director;                                                     // chooses the targets of the weapons
@@ -281,7 +280,7 @@ struct Gun : Actor {
     Ptr32<float> reloadLeft;                                                  // seconds, one per barrel
     Ptr32<float> reloadTime;
     Ptr32<ShotOrder> shotOrder;
-    int32_t shotOrderSteps;                                                   // steps until the order is thrown away
+    uint8_t unknown420[4];
     PendingTimers pending;
     uint8_t unknown438[0x4];
     int32_t shotsInOne;                                                       // ? one shot that counts for so many
@@ -296,7 +295,7 @@ struct Gun : Actor {
     uint8_t steadyFeelOn;
     uint8_t unknown471[0x3];
     float lastShotTime;
-    float triggerPause;
+    uint8_t unknown478[4];
     Ptr32<Effect> steadyFire;
     Angles now;
     Angles settled;                                                           // at the end of the last fixed step
@@ -318,9 +317,9 @@ AT(Gun, flakCrew, 0x394); AT(Gun, shellCrew, 0x398); AT(Gun, torpedoCrew, 0x39C)
 AT(Gun, magazine, 0x3B4); AT(Gun, destroyed, 0x3B8); AT(Gun, yawNode, 0x3BC); AT(Gun, mesh, 0x3C0); AT(Gun, pitchNode, 0x3C8); AT(Gun, muzzleNode, 0x3CC);
 AT(Gun, barrels, 0x3D0); AT(Gun, loadedEffects, 0x3E0); AT(Gun, unit, 0x3F0); AT(Gun, cls, 0x3F4); AT(Gun, ammunition, 0x3F8);
 AT(Gun, ammunitionIndex, 0x3FC); AT(Gun, scatterTurn, 0x400); AT(Gun, scatterOut, 0x404); AT(Gun, shotPlace, 0x408); AT(Gun, reloadLeft, 0x414);
-AT(Gun, reloadTime, 0x418); AT(Gun, shotOrder, 0x41C); AT(Gun, shotOrderSteps, 0x420); AT(Gun, pending, 0x424); AT(Gun, shotsInOne, 0x43C);
+AT(Gun, reloadTime, 0x418); AT(Gun, shotOrder, 0x41C); AT(Gun, pending, 0x424); AT(Gun, shotsInOne, 0x43C);
 AT(Gun, tracerPattern, 0x440); AT(Gun, patternPlace, 0x444); AT(Gun, barrelCount, 0x448); AT(Gun, barrel, 0x44C); AT(Gun, barrelPause, 0x450);
-AT(Gun, triggerHeld, 0x454); AT(Gun, target, 0x458); AT(Gun, steadyFeelOn, 0x470); AT(Gun, lastShotTime, 0x474); AT(Gun, triggerPause, 0x478);
+AT(Gun, triggerHeld, 0x454); AT(Gun, target, 0x458); AT(Gun, steadyFeelOn, 0x470); AT(Gun, lastShotTime, 0x474);
 AT(Gun, steadyFire, 0x47C); AT(Gun, now, 0x480); AT(Gun, settled, 0x488); AT(Gun, blocked, 0x490); AT(Gun, wanted, 0x494); AT(Gun, value49C, 0x49C);
 AT(Gun, value4A0, 0x4A0); AT(Gun, snapshotPart, 0x4BC); AT(Gun, barrelFromHost, 0x4D0); AT(Gun, salvo, 0x4D4); AT(Gun, betweenBarrels, 0x4D8);
 
@@ -428,16 +427,14 @@ AT(Torpedo, depthGain, 0x480); AT(Torpedo, waveGain, 0x484); AT(Torpedo, swimTim
 AT(Torpedo, untilSearch, 0x518);
 
 // ---- gun crews of the computer
-struct OrderedTarget { uint8_t isUnit, isPlace; uint16_t unitId; Ptr32<Actor> unit; Vec3 place; float radius; };
-static_assert(sizeof(OrderedTarget) == 0x18);
 struct Crew {
     uint32_t vtable;
     uint8_t unknown004[0x30];
     int32_t level;                                                            // 0 = the worst
-    OrderedTarget ordered;
+    uint8_t unknown038[0x18];                                                 // the target it was told to shoot at: in its owner (orderedTarget)
     Ptr32<Unit> unit;
 };
-AT(Crew, vtable, 0x0); AT(Crew, level, 0x34); AT(Crew, ordered, 0x38); AT(Crew, unit, 0x50);
+AT(Crew, vtable, 0x0); AT(Crew, level, 0x34); AT(Crew, unit, 0x50);
 struct AimError { float left, yaw, pitch, yawRate, pitchRate; };             // seconds until the next one; radians; per second
 struct BulletCrew : Crew {
     uint8_t unknown054[0x8];

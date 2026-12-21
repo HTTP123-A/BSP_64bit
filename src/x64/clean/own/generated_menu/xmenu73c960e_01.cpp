@@ -1,6 +1,7 @@
 // xmenu73c960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the visibility of a unit lives in the owner of the role owner layer
 #include "xmenu73c960e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -56,26 +57,27 @@ void LocaleTableManager_Destroy(LocaleTableManager* self) {
 
 // 779C60
 void Unit_UpdateOwnerHudState(Unit* self, float x1) {
+    ::units::RoleState& role = ::units::roleOf(self);                        // the unit's visibility lives in the owner of the role owner layer
     if (exe::EntityAncestor(self, 1) && callVirtual<bool>(exe::EntityAncestor(self, 1), 23, {2})) {
-        auto* entityAncestor = exe::EntityAncestor(self, 1);
+        const ::units::RoleState& carrier = ::units::roleOf(exe::EntityAncestor(self, 1));   // the unit it is part of (a role owner too): it is seen as that one is
         float x_2F4{};
-        if (g_F87152 == 0 && entityAncestor->field_2F0 == 0) {
-            x_2F4 = entityAncestor->field_2F4;
+        if (g_F87152 == 0 && carrier.forcedVisible == 0) {
+            x_2F4 = carrier.visibility;
         }
         else {
             x_2F4 = 1.0f;
         }
-        self->visibility = x_2F4;
-        if (g_F87152 == 0 && entityAncestor->field_2F0 == 0) {
-            self->field_2F8 = entityAncestor->field_2F8;
+        role.visibility = x_2F4;
+        if (g_F87152 == 0 && carrier.forcedVisible == 0) {
+            role.visibilityTarget = carrier.visibilityTarget;
             return;
         }
         x1 = 1.0f;
     }
     else {
-        self->visibility = x1;
+        role.visibility = x1;
     }
-    self->field_2F8 = x1;
+    role.visibilityTarget = x1;
 }
 
 // 77D3F0

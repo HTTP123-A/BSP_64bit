@@ -1,0 +1,25 @@
+# fly_any.sh [--on win4060|lg] NAME PACKAGE_DIR [MISSION] [PLAY_S] [STEPS] [LIMIT_S]   - the same arguments as w4060_run.sh; takes the machine that is free first.
+#   Order of looking: win4060, then lg. A machine counts as free when its lock is free and nobody waits in its queue (out/<machine>_waiters); then the flight starts there
+#   (w4060_run.sh with W4060_MACHINE=<machine>, its own lock, so two agents can never fly on the same machine). Nothing free: look again every 10 s for FLY_ANY_WAIT s (default 3600), then exit 3.
+#   Result: out/w4060/NAME as with w4060_run.sh; the verdict line has the machine's name:  PASS [lg] NAME : ...   Exit codes as w4060_run.sh.
+#   --probe "x,y@clock" (repeatable): pixel probe, see w4060_run.sh W4060_PROBE.
+#   --on win4060|lg: only that machine (flights that compare frame times or pictures pixel by pixel: keep them all on ONE machine, the Arc and the other GPU differ).
+#   win4060 is flown STRICTLY hidden (the owner works there); the LG too today (same driver), battery / RAM guard on the LG (machines/lg.env M_GUARD=1).
+set -o pipefail; HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}
+main() {   # the whole script is one function, called on the last line: bash reads it completely before it runs, so a file saved while a flight runs cannot break it
+ON=""; while :; do case "$1" in --on) ON=$2; shift 2;; --probe) W4060_PROBE="${W4060_PROBE:+$W4060_PROBE|}$2"; export W4060_PROBE; shift 2;; *) break;; esac; done
+NAME=${1:?name}; PK=${2:?package dir}; shift 2
+if [ -n "$ON" ]; then W4060_MACHINE=$ON exec bash $HERE/w4060_run.sh "$NAME" "$PK" "$@"; fi
+T0=$(date +%s); WAIT=${FLY_ANY_WAIT:-3600}
+while :; do
+  for m in win4060 lg; do
+    st=$(W4060_MACHINE=$m python -B "$HERE/win4060_lock.py" status 2>/dev/null | head -1)
+    case "$st" in FREE*) ;; *) continue;; esac
+    wd=$(W4060_MACHINE=$m python -B -c "import sys;sys.path.insert(0,'$HERE');import win4060_lock as w,os;print(len([f for f in os.listdir(w.L.WAITERS) if f.endswith('.txt')]) if os.path.isdir(w.L.WAITERS) else 0)" 2>/dev/null)
+    [ "${wd:-0}" = 0 ] || continue
+    W4060_MACHINE=$m W4060_LOCK_WAIT=30 bash $HERE/w4060_run.sh "$NAME" "$PK" "$@"; rc=$?; [ $rc = 3 ] && continue; exit $rc
+  done
+  [ $(( $(date +%s) - T0 )) -gt $WAIT ] && { echo "fly_any: no machine free after $WAIT s"; exit 3; }; sleep 10
+done
+}
+main "$@"

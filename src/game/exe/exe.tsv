@@ -10558,10 +10558,12 @@ fn	0x925050	other::BSP_HitRecord_Assign	-	-	? auto: bsp_names
 fn	0x925180	other::BSP_EntityRegistryFindByName	-	-	? auto: bsp_names
 fn	0x9251F0	other::BSP_SceneNode_FindByQualifiedName	-	-	? auto: bsp_names
 fn	0x9253A0	other::BSP_ThinkRecordPlacementCopy	-	-	? auto: bsp_names
+fn	0x9255F0	other::BSP_ObserverEndpoint_HasWatchers	-	-	thiscall, al = the endpoint has links (read under the lock of the links); never called
 fn	0x9256D0	other::CG_scalar_deleting_dtor_009256d0	-	-	? auto: bsp_names
 fn	0x9258F0	other::BSP_SceneNode_AttachToParents	-	-	? auto: bsp_names
 fn	0x925A90	other::BSP_EntityRegistry_FindEntityByName	-	-	? auto: bsp_names
 fn	0x925BD0	other::BSP_HitRecordListClear	-	-	? auto: bsp_names
+fn	0x925C40	other::BSP_ObserverEndpoint_NotifySlot04IfAny	-	-	thiscall: slot 1 of each watcher (696330) when the endpoint has links
 fn	0x925C90	other::BSP_ObserverEndpoint_NotifySlot08IfAny	-	-	? auto: bsp_names
 fn	0x925CE0	other::BSP_SceneNode_Construct	-	-	? auto: bsp_names
 fn	0x926670	other::STL_list_BuyNodeHitRecord_00926670	-	-	? auto: bsp_names
@@ -12010,7 +12012,6 @@ fn	0xA3AC80	network::BSP_NetworkConsoleSend_SetOption150	-	-	? auto: bsp_names
 fn	0xA3AD10	network::BSP_NetworkConsoleChannel_Reset	-	-	? auto: bsp_names
 fn	0xA3ADF0	network::BSP_NetworkConsoleChannel_RequestDisconnect	-	-	? auto: bsp_names
 fn	0xA3AEF0	network::BSP_NetworkConsoleChannel_EstimateLatency	-	-	? auto: bsp_names
-fn	0xA3B0F0	network::BSP_NetworkConsoleChannel_GetAverageLatency	-	-	? auto: bsp_names
 fn	0xA3B150	network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset	-	-	? auto: bsp_names
 fn	0xA3B210	network::BSP_NetworkConsoleChannel_QueuePacket	-	-	? auto: bsp_names
 fn	0xA3B420	network::BSP_NetworkConsoleChannel_ProcessAcks	-	-	? auto: bsp_names
@@ -12223,7 +12224,6 @@ fn	0xA4BB00	network::BSP_XLiveSessionInfo_FillFromGameSetup	-	-	? auto: bsp_name
 fn	0xA4BC80	network::BSP_XLiveIpc_LastError	-	-	? auto: bsp_names
 fn	0xA4BD40	network::BSP_XLiveIpc_EncodeProbe	-	-	? auto: bsp_names
 fn	0xA4BD80	network::BSP_XLiveIpc_DecodeProbe	-	-	? auto: bsp_names
-fn	0xA4BDE0	network::BSP_XLiveIpc_Destroy	-	-	? auto: bsp_names
 fn	0xA4BE50	network::BSP_XLiveIpc_RunLoop	-	-	? auto: bsp_names
 fn	0xA4C000	network::BSP_XLiveIpc_ThreadEntry	-	-	? auto: bsp_names
 fn	0xA4C030	network::BSP_XLiveIpc_Create	-	-	? auto: bsp_names
@@ -23494,6 +23494,7 @@ var	0xD5B838	text::Right_D5B838	-	-	? auto: text "/Right"
 var	0xD5B840	text::Down_D5B840	-	-	? auto: text "/Down"
 var	0xD5B848	text::Up_D5B848	-	-	? auto: text "/Up"
 var	0xD5B8A4	text::Mouse	-	-	? auto: text "Mouse"
+vtable	0xD5B850	MouseDevice	-	-	Mouse base dispatch
 var	0xD5B8B0	rdata::rdata_D5B8B0	-	-	? auto: no name
 var	0xD5B904	rdata::rdata_D5B904	-	-	? auto: no name
 var	0xD5BB48	rdata::rdata_D5BB48	-	-	? auto: no name
@@ -28381,7 +28382,6 @@ fn	0x5748F0	network::STL_Tree_Buynode_TreeValue	-	-	? auto: row name
 fn	0x575A20	network::function_575A20	-	-	? auto: row name
 fn	0x5769E0	network::MultiLobbyOptionRegistry_Construct	-	-	? auto: row name
 fn	0x5787E0	network::MultiSessionBrowserScreen_OnListboxSelectionChan	-	-	? auto: row name
-fn	0x579980	network::MultiSessionBrowserScreen_AppendRecordRows	-	-	? auto: row name
 fn	0x57A680	network::MultiSessionBrowserScreen_Enter	-	-	? auto: row name
 fn	0x57AEF0	network::MultiSessionBrowserScreen_OnListboxActivate	-	-	? auto: row name
 fn	0x57B600	network::MultiSessionBrowserScreen_Update	-	-	? auto: row name
@@ -28536,7 +28536,6 @@ fn	0x5E73A0	menu::MultiMainMenuScreen_OnListboxSelectionChanged	-	-	? auto: row 
 fn	0x5E74B0	menu::MainMenu_CheckLiveConnection	-	-	? auto: row name
 fn	0x5E76D0	menu::MainMenu_CheckLiveSignIn	-	-	? auto: row name
 fn	0x5E7B10	menu::MultiMainMenuScreen_BindLayout	-	-	? auto: row name
-fn	0x5EA810	network::MultiSessionBrowser_ReleaseQos	-	-	? auto: row name
 fn	0x5EA990	menu::MultiModeSelectorWidgetListener_Current0C	-	-	? auto: row name
 fn	0x5EAAC0	menu::MultiModeSelectorWidgetListener_Current18	-	-	? auto: row name
 fn	0x5EADC0	menu::MultiModeSelectorScreen_BindLayout	-	-	? auto: row name
@@ -28607,7 +28606,6 @@ fn	0x6052E0	menu::SessionMessage196_Write	-	-	? auto: row name
 fn	0x605300	menu::SessionMessage196_Read	-	-	? auto: row name
 fn	0x605320	network::SessionMessage196_ScalarDelete	-	-	? auto: row name
 fn	0x6054C0	menu::update_phase_widgets	-	-	? auto: row name
-fn	0x6058A0	network::Unknown_Owner168_ComputeWeightedScore	-	-	? auto: row name
 fn	0x605CC0	effects::HudPlaneEffectsScreen_Exit	-	-	? auto: row name
 fn	0x606220	effects::HudPlaneEffectsScreen_GetScreenId	-	-	? auto: row name
 fn	0x606230	network::HudPlaneEffectsScreen_CollectChildrenNoOp	-	-	? auto: row name
@@ -30602,8 +30600,6 @@ fn	0x76A710	network::decrement_session_byte12b	-	-	? auto: row name
 fn	0x76A760	mission::GameEmbedded_DisableOwners	-	-	? auto: row name
 fn	0x76B200	mixed::OptionalBuffer_Destruct	-	-	? auto: row name
 fn	0x76B220	network::function_76B220	-	-	? auto: row name
-fn	0x76B320	network::MNetwork_LockIncomingPeers	-	-	? auto: row name
-fn	0x76B350	network::MNetwork_LockRemovalQueue	-	-	? auto: row name
 fn	0x76B630	network::function_76B630	-	-	? auto: row name
 fn	0x76BB60	network::SessionMessage23_ConstructFromSettings	-	-	? auto: row name
 fn	0x76BC40	network::SessionMessage11_ConstructWithValue	-	-	? auto: row name
@@ -32914,14 +32910,8 @@ fn	0xA38A50	script::LuaBinding_AICreateGroup	-	-	? auto: row name
 fn	0xA39050	network::function_A39050	-	-	? auto: row name
 fn	0xA39110	network::cNetworkConsole_IsEthernetLinkUp	-	-	? auto: row name
 fn	0xA39B10	network::cNetworkClient_ResolvePacketSource	-	-	? auto: row name
-fn	0xA39D90	network::cNetworkClient_Close	-	-	? auto: row name
 fn	0xA3A320	network::cNetworkClient_HandlePacket_Thunk	-	-	? auto: row name
-fn	0xA3AEA0	network::NetworkConsoleTimer_IsDue	-	-	? auto: row name
-fn	0xA3B780	network::NetworkConsoleSend_TickLatencyEstimates	-	-	? auto: row name
-fn	0xA3BD20	network::NetworkConsoleSend_GetAverageLatencyByIpv4	-	-	? auto: row name
 fn	0xA3D1A0	network::NetworkConsoleSend_Destroy	-	-	? auto: row name
-fn	0xA3D280	network::cNetworkServer_CloseSystemLink	-	-	? auto: row name
-fn	0xA3D740	network::cNetworkServer_SetKey	-	-	? auto: row name
 fn	0xA3DB10	network::cNetworkServer_ResolvePacketSource	-	-	? auto: row name
 fn	0xA3E3A0	network::cNetworkServer_HandlePacket_Thunk	-	-	? auto: row name
 fn	0xA3E5D0	network::XenonSystemManager_GetOnlineXuid	-	-	? auto: row name
@@ -32976,7 +32966,6 @@ fn	0xA42860	shared::XLiveSystem_ReturnFalse_SlotC0	-	-	? auto: row name
 fn	0xA42870	network::XLiveSystem_GetSlotFlag1C02	-	-	? auto: row name
 fn	0xA428A0	network::XLiveSystem_GetBlock1F1C	-	-	? auto: row name
 fn	0xA428B0	network::XLiveSystem_GetVoiceMaskRecord	-	-	? auto: row name
-fn	0xA428D0	network::XLiveSystem_HasPlayersDispatch_Unreferenced	-	-	? auto: row name
 fn	0xA428F0	network::XLiveSystem_GetFlag2060	-	-	? auto: row name
 fn	0xA42900	network::XLiveSystem_GetFlag205C	-	-	? auto: row name
 fn	0xA42910	network::XLiveSystem_ClearFlag2060	-	-	? auto: row name
@@ -32992,7 +32981,6 @@ fn	0xA429E0	network::XLiveSystem_SetSessionUserProperties	-	-	? auto: row name
 fn	0xA42A30	network::XLiveSystem_ShutdownVoice	-	-	? auto: row name
 fn	0xA42A50	network::XLiveSystem_StepCountdown	-	-	? auto: row name
 fn	0xA42AA0	network::XLiveSystem_ReturnTrue_Slot30	-	-	? auto: row name
-fn	0xA42F90	network::XLiveStatsBlock_EnsureLoaded	-	-	? auto: row name
 fn	0xA43040	network::function_A43040	-	-	? auto: row name
 fn	0xA43130	network::XLiveSystem_RefreshMuteForPlayer	-	-	? auto: row name
 fn	0xA43180	network::function_A43180	-	-	? auto: row name
@@ -33003,7 +32991,6 @@ fn	0xA43310	network::XLiveSystem_ClearLastError	-	-	? auto: row name
 fn	0xA433F0	network::XLiveSystem_HostRefreshSessionInfo	-	-	? auto: row name
 fn	0xA43460	network::XLiveSystem_HostRefreshSessionInfo_Copy	-	-	? auto: row name
 fn	0xA434D0	network::XLiveSystem_HostFlagSession	-	-	? auto: row name
-fn	0xA43520	network::XLiveSystem_RestartVoiceEngine_Unreferenced	-	-	? auto: row name
 fn	0xA435B0	network::XLiveSystem_RestartVoiceEngine	-	-	? auto: row name
 fn	0xA435E0	network::XLiveSystem_OnCountdownExpired	-	-	? auto: row name
 fn	0xA43650	network::XLiveSystem_ArmCountdown	-	-	? auto: row name
@@ -33018,7 +33005,6 @@ fn	0xA44820	network::XLiveSystem_IgnoreString_Slot9C	-	-	? auto: row name
 fn	0xA44840	network::function_A44840	-	-	? auto: row name
 fn	0xA45010	network::XLiveSystem_SetVoiceMaskByName	-	-	? auto: row name
 fn	0xA454F0	network::XLiveSystem_SetStringAndRefresh_Slot1C	-	-	? auto: row name
-fn	0xA45C20	network::XLiveSystem_AddFriend	-	-	? auto: row name
 fn	0xA45D90	network::XLiveSystem_ClearList168	-	-	? auto: row name
 fn	0xA46240	network::XLiveSystem_StopVoice	-	-	? auto: row name
 fn	0xA46270	network::XLiveSystem_RemovePlayer	-	-	? auto: row name
@@ -33066,8 +33052,6 @@ fn	0xA488D0	network::XLiveSystem_Update	-	-	? auto: row name
 fn	0xA48E90	network::XLiveSystem_ClearByte4AndContinue_Slot1B4	-	-	? auto: row name
 fn	0xA48EA0	network::XLiveSystem_ReturnFalse_Slot1B0	-	-	? auto: row name
 fn	0xA48ED0	network::function_A48ED0	-	-	? auto: row name
-fn	0xA4A3A0	network::XLiveHostQos_ReleaseLookup	-	-	? auto: row name
-fn	0xA4C280	network::XLiveIpc_CloseHandle	-	-	? auto: row name
 fn	0xA4C29C	network::function_A4C29C	-	-	? auto: row name
 fn	0xA4C2AE	script::function_A4C2AE	-	-	? auto: row name
 fn	0xA4C5A0	menu::function_A4C5A0	-	-	? auto: row name
@@ -41305,3 +41289,5 @@ var	0x1230000	ultra::luaSlotBlockStats	-	-	LUASLOT_C: lock, blocks taken, failur
 var	0x12530AC	ultra::unitUnreadable	-	-	safepos: set when a unit was not readable
 var	0x12530B0	ultra::readableSeen	-	-	safepos: 64 x (page, tick) of pages found readable this tick
 var	0xCE2070	import::kernel32_VirtualQuery	-	-	import table
+fn	0xA9A600	input_devices::destroyPad	-	-	? auto: row name
+fn	0x9BCF70	ai::BotApproachMoveOnPath_CommandPathCursor	-	-	? auto: row name

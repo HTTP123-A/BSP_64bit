@@ -1,5 +1,6 @@
 // xai4224c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ai/ranges.h"
 #include "own/auto/checked_iterators.h"
 #include "xai4224c0e_calls.h"
 #include "../auto/plain_support.h"
@@ -180,12 +181,12 @@ void AvoidZoneRegistry_ResetLayers(AvoidZoneRegistry* self) {
         if (child_0 == child_4) return;
         checked::checkIterator(child_0 != self->field_4.field_4.get());
         auto* child_8 = child_0->field_8.get();
-        child_8->field_4 = 1.2e+04f;
+        child_8->field_4 = game::ai::ranges::halfMapMetres;
         auto* object = &child_8->field_18;
-        child_8->field_C = 2.4e+03f;
-        child_8->field_8 = 10;
+        child_8->field_C = game::ai::ranges::emptyCellMetres;
+        child_8->field_8 = game::ai::ranges::emptyLayerSide;
         child_8->field_10 = 2.0f;
-        exe::STL_ByteVector_ResizeFill(object, 100, 0);
+        exe::STL_ByteVector_ResizeFill(object, game::ai::ranges::emptyLayerSide * game::ai::ranges::emptyLayerSide, 0);
         const s32 value_8 = object->field_8;
         checked::checkIteratorRange(object->field_4, value_8);
         const s32 value_4 = object->field_4;

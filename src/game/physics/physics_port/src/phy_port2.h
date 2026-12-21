@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // phy_port2.h - luot 2 cua port_physics_1211 (11/12/2026): ham nong con lai (tau idle actors, may phong, lan dat
 // may bay, gioi han dieu khien, HUD tau). Dich tu ma may bsp_vanilla.exe (capstone). Kiem theo NGUONG. CHUA THU trong game.
 #pragma once
@@ -68,7 +71,11 @@ template <class E> void ship_idle_actors_update(E& e, u32 s) {
         float dx = (float)((double)wx - e.rf(cam + 0xFC)), dy = (float)((double)wy - e.rf(cam + 0x100)),
               dz = (float)((double)wz - e.rf(cam + 0x104));
         u32 gg = e.r32(gGame);
+#ifdef X64_PORT
+        float t = (float)(300.0 / optics::atAddress(e.r32(gg + 0x19FC)).angle);
+#else
         float t = (float)(300.0 / e.rf(e.r32(gg + 0x19FC) + 0x1C4));
+#endif
         float d2 = (float)((double)dy * dy + (double)dx * dx + (double)dz * dz);
         float t2 = (float)((double)t * t);
         if (t2 > d2) {

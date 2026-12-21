@@ -1,7 +1,10 @@
+#include "own/planes/airframe.h"
 // xshared7c32c3l_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared7c32c3l_calls.h"
 #include "../auto/plain_support.h"
+
+namespace game::planes { struct Plane; void readPlaneArchive(Plane*, void*); }
 
 namespace game::xshared7c32c3l {
 namespace {
@@ -42,7 +45,7 @@ void enter_7D5D20(Cpu& c) {
     eax = memory<u32>(esi + 0x538);
     word760 = edi;
     edi = 0;
-    memory<u32>(esi + 0xC08) = edi;
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).gearMode = memory<u32>(esi + 0xC08) = edi;
     memory<u8>(esi + 0xC0C) = u8(0);
     { const u32 bits = memory<u32>(eax + 0x5FC); x1 = {}; x1.u[0] = bits; }
     if (!(x1.f[0] > x0.f[0])) goto at7D5D6E;
@@ -273,6 +276,7 @@ at7D611F:
     memory<u32>(esi + 0x804) = eax;
     eax = memory<u32>(esi + 0x538);
     memory<u32>(esi + 0xAA0) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).launchDelay = memory<float>(esi + 0xAA0);
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
     ecx = esi + 0xAB0;
     memory<u32>(esi + 0xABC) = eax;
@@ -329,13 +333,13 @@ at7D6225:
     part<float>(word764, 0) = float(fpu.pop());
     ecx = 1;
     fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
-    memory<u8>(esi + 0xDF0) = u8(0);
+    game::planes::bayOf(pointer<void>(esi)).queue.selected = memory<u8>(esi + 0xDF0) = u8(0);
     part<float>(word768, 0) = float(fpu.pop());
     enter(c, entry - 0x768, game::exe::fn::random::between, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x52C);  // Random_UniformFloatRange
     x0 = {};
     memory<float>(esi + 0xC44) = float(fpu.pop());
     eax = memory<u32>(esi + 0x538);
-    memory<u32>(esi + 0xC20) = ebx;
+    game::planes::bayOf(pointer<void>(esi)).queue.pending = memory<u32>(esi + 0xC20) = ebx;
     memory<u32>(esi + 0xBF4) = ebx;
     memory<u8>(esi + 0xBF8) = u8(0);
     memory<u8>(esi + 0xC02) = u8(0);
@@ -398,6 +402,7 @@ at7D6367:
     edx = memory<u32>(esi);
     edx = memory<u32>(edx + 0x40);
     memory<u32>(esi + 0xAA0) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).launchDelay = memory<float>(esi + 0xAA0);
     { const u32 bits = memory<u32>(ebp + 0x114); x0 = {}; x0.u[0] = bits; }
     word698 = x0.u[0];
     { const u32 bits = memory<u32>(ebp + 0x118); x0 = {}; x0.u[0] = bits; }
@@ -421,16 +426,18 @@ at7D6367:
     eax = memory<u8>(ebp + 0x129);
     { const u32 left = eax, right = 7, result = u32(left - right); zero = result == 0; }
     x0 = {};
-    memory<u32>(esi + 0x900) = eax;
-    memory<u8>(esi + 0x904) = u8(0);
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).state = memory<u32>(esi + 0x900) = eax;
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).isLanding = memory<u8>(esi + 0x904) = u8(0);
     memory<u8>(esi + 0x910) = u8(0);
     memory<u32>(esi + 0x90C) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).waterFill = memory<float>(esi + 0x90C);
     if (!zero) goto at7D6410;
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFDEB0); x0 = {}; x0.u[0] = bits; }
 at7D6410:
     word764 = 1;
     ecx = esi;
     memory<u32>(esi + 0x908) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).stateSeconds = memory<float>(esi + 0x908);
     enter(c, entry - 0x764, game::exe::fn::planes::stateChanged, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x701);  // Plane_NotifyFlightState
     ebp = memory<u32>(ebp + 0x12C);
     if (s32(ebp) < 0) goto at7D6639;
@@ -453,6 +460,7 @@ at7D6464:
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x0 = {}; x0.u[0] = bits; }
 at7D646C:
     memory<u32>(esi + 0xAA0) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).launchDelay = memory<float>(esi + 0xAA0);
 at7D6474:
     ecx = memory<u32>(esi + 0xC0);
     ecx = memory<u32>(ecx + 8);
@@ -547,24 +555,27 @@ at7D65A0:
     eax = memory<u32>(eax + 0xC);
     { const u32 left = eax, right = 7, result = u32(left - right); zero = result == 0; }
     x0 = {};
-    memory<u32>(esi + 0x900) = eax;
-    memory<u8>(esi + 0x904) = u8(0);
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).state = memory<u32>(esi + 0x900) = eax;
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).isLanding = memory<u8>(esi + 0x904) = u8(0);
     memory<u8>(esi + 0x910) = u8(0);
     memory<u32>(esi + 0x90C) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).waterFill = memory<float>(esi + 0x90C);
     if (!zero) goto at7D6628;
     goto at7D6620;
 at7D65FD:
     x0 = {};
-    memory<u32>(esi + 0x900) = 7;
-    memory<u8>(esi + 0x904) = u8(0);
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).state = memory<u32>(esi + 0x900) = 7;
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).isLanding = memory<u8>(esi + 0x904) = u8(0);
     memory<u8>(esi + 0x910) = u8(0);
     memory<u32>(esi + 0x90C) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).waterFill = memory<float>(esi + 0x90C);
 at7D6620:
     { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFDEB0); x0 = {}; x0.u[0] = bits; }
 at7D6628:
     word764 = 1;
     ecx = esi;
     memory<u32>(esi + 0x908) = x0.u[0];
+    game::planes::statusOf(pointer<game::planes::Plane>(esi)).stateSeconds = memory<float>(esi + 0x908);
     enter(c, entry - 0x764, game::exe::fn::planes::stateChanged, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x919);  // Plane_NotifyFlightState
 at7D6639:
     eax = memory<u32>(esi + 0xC0);
@@ -666,640 +677,8 @@ at7D676E:
     enter(c, entry - 0x778, game::exe::fn::saved::data, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xA88);  // SEntity_GetSavedEntityLuaData
     ecx = entry - 0x748;
     enter(c, entry - 0x774, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xA91);  // LuaReader_Construct
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
     part<u8>(word4, 0) = u8(5);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::plane;  // "_plane"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xAB8);  // LuaReader_EnterKey
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 1;
-    edx = esi + 0xC54;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::originalEquipmentIndex;  // "originalEquipmentIndex"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xAEF);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 1;
-    ecx = esi + 0xC58;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::forcedDrop;  // "forcedDrop"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xB26);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::bulletBase;  // "_bulletBase"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xB45);  // LuaReader_EnterKey
-    edx = entry - 0x748;
-    word764 = edx;
-    ecx = esi + 0x72C;
-    enter(c, entry - 0x764, game::exe::fn::weapons::BSP_BulletBase_ReadState, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xB55);  // BulletBase_ReadState
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xB5E);  // LuaReader_LeaveKeyThunk
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::squadron;  // "squadron"
-    enter(c, entry - 0x768, game::exe::fn::script::BSP_LuaReader_HasKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xB7D);  // LuaReader_HasKey
-    if (u8(eax) == 0) goto at7D694B;
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    edx = game::exe::var::text::squadron;  // "squadron"
-    ecx = 0;
-    ebp = entry - 0x750;
-    word76C = edx;
-    memory<u32>(eax) = 4;
-    memory<u32>(eax + 4) = ebp;
-    eax = word748;
-    edx = memory<u32>(eax + 0x10);
-    word770 = ecx;
-    ecx = entry - 0x748;
-    enter(c, entry - 0x770, edx, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xBB1);
-    eax = word750;
-    memory<u32>(esi + 0x9D4) = eax;
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 1;
-    ecx = esi + 0x9D0;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::formationIndex;  // "formationIndex"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xBF2);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 1;
-    edx = esi + 0x9D8;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::squadronIndex;  // "squadronIndex"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xC29);  // LuaReader_ReadField
-    goto at7D6955;
-at7D694B:
-    memory<u32>(esi + 0x9D4) = 0;
-at7D6955:
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::control;  // "control"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xC54);  // LuaReader_EnterKey
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0x9F0;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pwrInput;  // "pwrInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xC8B);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0x9E4;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::yawInput;  // "yawInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xCC2);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0x9EC;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::rollInput;  // "rollInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xCF9);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0x9E8;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pitchInput;  // "pitchInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xD30);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0x9F4;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::airBrakeInput;  // "airBrakeInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xD67);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    edx = esi + 0x9FA;
-    memory<u32>(eax) = 3;
-    memory<u32>(eax + 4) = edx;
-    word750 = (entry - 0x770);
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::gunFire;  // "gunFire"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xD9E);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    ecx = esi + 0x9F9;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::turboInput;  // "turboInput"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xDD5);  // LuaReader_ReadField
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xDDE);  // LuaReader_LeaveKeyThunk
-    edx = word748;
-    ecx = game::exe::var::text::dynamics;  // "dynamics"
-    eax = 0;
-    word764 = ecx;
-    word768 = eax;
-    eax = memory<u32>(edx + 4);
-    ecx = entry - 0x748;
-    enter(c, entry - 0x768, eax, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xDF4);
-    ecx = entry - 0x748;
-    word764 = ecx;
-    ecx = esi + 0xAB0;
-    enter(c, entry - 0x764, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xE04);  // PlaneFlightController_LoadFromArchive
-    edx = word748;
-    eax = memory<u32>(edx + 8);
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, eax, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xE11);
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::ctrlParams;  // "ctrlParams"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xE30);  // LuaReader_EnterKey
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBB8;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::rollF;  // "rollF"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xE67);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0xBB0;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::yawF;  // "yawF"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xE9E);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBC0;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::airBrakeF;  // "airBrakeF"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xED5);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0xBBC;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pwrF;  // "pwrF"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xF0C);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBB4;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pitchF;  // "pitchF"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xF43);  // LuaReader_ReadField
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xF4C);  // LuaReader_LeaveKeyThunk
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::controlFactors;  // "controlFactors"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xF6B);  // LuaReader_EnterKey
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    memory<u32>(eax + 4) = edi;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::rollFactor;  // "rollFactor"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xF9C);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0xBD0;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pitchFactor;  // "pitchFactor"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0xFD3);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBD4;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pwrFactor;  // "pwrFactor"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x100A);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    edx = esi + 0xBD8;
-    memory<u32>(eax) = 2;
-    memory<u32>(eax + 4) = edx;
-    word750 = (entry - 0x770);
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::engFactor0;  // "engFactor0"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1041);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBDC;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::engFactor1;  // "engFactor1"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1078);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0xBE0;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::engFactor2;  // "engFactor2"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x10AF);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBE4;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::engFactor3;  // "engFactor3"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x10E6);  // LuaReader_ReadField
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x10EF);  // LuaReader_LeaveKeyThunk
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::controlShake;  // "controlShake"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x110E);  // LuaReader_EnterKey
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    memory<u32>(eax + 4) = ebx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::rollShake;  // "rollShake"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x113F);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    edx = esi + 0xBEC;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pitchShake;  // "pitchShake"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1176);  // LuaReader_ReadField
-    word750 = (entry - 0x768);
-    eax = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xBF0;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::pwrShake;  // "pwrShake"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x11AD);  // LuaReader_ReadField
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x11B6);  // LuaReader_LeaveKeyThunk
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
-    word764 = ecx;
-    ecx = esi;
-    part<float>(word764, 0) = float(fpu.pop());
-    enter(c, entry - 0x764, game::exe::fn::planes::lookForSite, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x11C7);  // Plane_LandingSiteProbe
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    edx = esi + 0xC25;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::bombing;  // "bombing"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x11FE);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    ecx = esi + 0xC28;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::bombDelay;  // "bombDelay"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1235);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    ecx = esi + 0xC0C;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::playerControllable;  // "playerControllable"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x126C);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 1;
-    ecx = esi + 0xC20;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::numBombsTriggered;  // "numBombsTriggered"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x12A3);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    edx = esi + 0xC35;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::lastGunState;  // "lastGunState"
-    ecx = entry - 0x748;
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x12DA);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    ecx = entry - 0x72D;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::shootingListIn;  // "shootingListIn"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x130F);  // LuaReader_ReadField
-    if (part<u8>(word730, 3) == 0) goto at7D703D;
-    ecx = esi;
-    enter(c, entry - 0x760, game::exe::fn::planes::beginFire, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x131D);  // Plane_RegisterFiringGuns
-at7D703D:
-    eax = (entry - 0x768);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::failures;  // "failures"
-    enter(c, entry - 0x768, game::exe::fn::saved::enterKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x133C);  // LuaReader_EnterKey
-    edi = 0;
-    edi = edi;
-at7D7060:
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    edx = edi + esi + 0xC36;
-    memory<u32>(eax + 4) = edx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 1;
-    memory<u32>(eax + 4) = edi;
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1374);  // LuaReader_ReadField
-    edi += 1;
-    if (s32(edi) < 4) goto at7D7060;
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1385);  // LuaReader_LeaveKeyThunk
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    ecx = esi + 0xC3A;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::someFailure;  // "someFailure"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x13BC);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    edx = game::exe::var::text::planestate;  // "planestate"
-    ecx = 0;
-    memory<u32>(eax) = 1;
-    edi = entry - 0x750;
-    memory<u32>(eax + 4) = edi;
-    word76C = edx;
-    edx = word748;
-    eax = memory<u32>(edx + 0x10);
-    word770 = ecx;
-    ecx = entry - 0x748;
-    enter(c, entry - 0x770, eax, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x13E4);
-    eax = word750;
-    { const u32 left = eax, right = 7, result = u32(left - right); zero = result == 0; }
-    x0 = {};
-    edi = esi + 0x904;
-    ebp = esi + 0x90C;
-    memory<u32>(esi + 0x900) = eax;
-    memory<u8>(edi) = u8(0);
-    memory<u8>(esi + 0x910) = u8(0);
-    memory<u32>(ebp) = x0.u[0];
-    ebx = esi + 0x908;
-    if (!zero) goto at7D713F;
-    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFDEB0); x0 = {}; x0.u[0] = bits; }
-at7D713F:
-    word764 = 1;
-    ecx = esi;
-    memory<u32>(ebx) = x0.u[0];
-    enter(c, entry - 0x764, game::exe::fn::planes::stateChanged, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x142C);  // Plane_NotifyFlightState
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    memory<u32>(eax + 4) = ebx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::planeflown;  // "planeflown"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x145D);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    memory<u32>(eax + 4) = edi;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::planelanded;  // "planelanded"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x148E);  // LuaReader_ReadField
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 2;
-    memory<u32>(eax + 4) = ebp;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::planewaterfill;  // "planewaterfill"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x14BF);  // LuaReader_ReadField
-    word764 = 0xBCu;
-    enter(c, entry - 0x764, game::exe::fn::crt::newMemory, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x14C9);  // operator_new_00bf681b
-    word750 = eax;
-    { const u32 result = u32(eax); zero = result == 0; }
-    part<u8>(word4, 0) = u8(6);
-    if (zero) goto at7D7205;
-    ecx = eax;
-    enter(c, entry - 0x760, game::exe::fn::planes::BSP_PilotBot_Construct, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x14E3);  // PilotBot_Construct
-    goto at7D7207;
-at7D7205:
-    eax = 0;
-at7D7207:
-    memory<u32>(esi + 0xDF4) = eax;
-    edx = memory<u32>(eax);
-    ecx = esi + 0x310;
-    word764 = ecx;
-    ecx = eax;
-    eax = memory<u32>(edx + 4);
-    part<u8>(word4, 0) = u8(5);
-    enter(c, entry - 0x764, eax, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1505);
-    fpu.push(0.0);
-    word764 = ecx;
-    part<float>(word764, 0) = float(fpu.pop());
-    ecx = esi;
-    enter(c, entry - 0x764, game::exe::fn::planes::updateAngles, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1512);  // Plane_UpdatePoseDerivedState
-    eax = (entry - 0x768);
-    edx = game::exe::var::text::gearsState;  // "gearsState"
-    ecx = 0;
-    memory<u32>(eax) = 1;
-    edi = entry - 0x750;
-    memory<u32>(eax + 4) = edi;
-    word76C = edx;
-    edx = word748;
-    eax = memory<u32>(edx + 0x10);
-    word770 = ecx;
-    ecx = entry - 0x748;
-    enter(c, entry - 0x770, eax, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x153A);
-    ecx = word750;
-    word750 = (entry - 0x76C);
-    edx = (entry - 0x76C);
-    memory<u32>(esi + 0xC08) = ecx;
-    eax = (entry - 0x774);
-    word750 = (entry - 0x774);
-    word778 = edx;
-    ecx = entry - 0x748;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::partAnims;  // "partAnims"
-    enter(c, entry - 0x778, game::exe::fn::files::BSP_ArchiveReaderRef_Open, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x156D);  // ArchiveReaderRef_Open
-    ecx = memory<u32>(esi + 0xDEC);
-    enter(c, entry - 0x76C, game::exe::fn::models::BSP_ActuatorBlock_LoadFromArchive, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1578);  // ActuatorBlock_LoadFromArchive
-    eax = (entry - 0x768);
-    edx = game::exe::var::text::aiBayDoorState;  // "aiBayDoorState"
-    ecx = 0;
-    edi = entry - 0x750;
-    word76C = edx;
-    memory<u32>(eax) = 1;
-    memory<u32>(eax + 4) = edi;
-    eax = word748;
-    edx = memory<u32>(eax + 0x10);
-    word770 = ecx;
-    ecx = entry - 0x748;
-    enter(c, entry - 0x770, edx, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x15A0);
-    eax = word750;
-    memory<u32>(esi + 0xDF8) = eax;
-    eax = (entry - 0x768);
-    word750 = (entry - 0x768);
-    memory<u32>(eax) = 3;
-    ecx = esi + 0xDF0;
-    memory<u32>(eax + 4) = ecx;
-    eax = (entry - 0x770);
-    ecx = entry - 0x748;
-    word750 = (entry - 0x770);
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::bayDoorTrgState;  // "bayDoorTrgState"
-    enter(c, entry - 0x770, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x15E1);  // LuaReader_ReadField
-    ecx = (entry - 0x76C);
-    word750 = (entry - 0x76C);
-    eax = (entry - 0x774);
-    word750 = (entry - 0x774);
-    word778 = ecx;
-    ecx = entry - 0x748;
-    memory<u32>(eax) = 0;
-    memory<u32>(eax + 4) = game::exe::var::text::rotorManager;  // "rotorManager"
-    enter(c, entry - 0x778, game::exe::fn::files::BSP_ArchiveReaderRef_Open, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x160A);  // ArchiveReaderRef_Open
-    ecx = esi + 0xC98;
-    enter(c, entry - 0x76C, game::exe::fn::planes::BSP_PlaneStateBlock_LoadFromArchive, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x1615);  // PlaneStateBlock_LoadFromArchive
-    ecx = entry - 0x748;
-    enter(c, entry - 0x760, game::exe::fn::saved::leaveKey, game::exe::fn::planes::BSP_Plane_ReadPropertyBag + 0x161E);  // LuaReader_LeaveKeyThunk
+    game::planes::readPlaneArchive(pointer<game::planes::Plane>(esi), &word748);
     word748 = game::exe::vtable::LuaReader;
     eax = word740;
     { const u32 result = u32(eax); zero = result == 0; }

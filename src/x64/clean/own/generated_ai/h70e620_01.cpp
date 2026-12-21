@@ -1,4 +1,5 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "h70e620_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -125,7 +126,7 @@ at70E700:
     memory<u32>(ebx) = ecx;
     if (zero) goto at70E782;
     edx = ebp;
-    memory<u32>(ecx + 0x284) = ebp;
+    ::units::roleOf(ecx).group = ebp;                         // the member joins the group read from the scene
     enter(c, esp, game::exe::fn::entity::watch, game::exe::fn::other::BSP_UnitGroup_ReadSceneFields + 0x162);  // Observer_RegisterPair
 at70E782:
     esp -= 8;

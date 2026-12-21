@@ -80,7 +80,7 @@ inline bool __cdecl requestSessionStates() {
 
 // back from the inner list to the list of modes; without a connection the menu is left
 inline void __fastcall refreshOnlineState(MultiMainMenuScreen* self) {
-    const bool online = vcall<bool, 0x198>(onlineService());
+    const bool online = self && vcall<bool, 0x198>(onlineService());
     if (!online || self->innerList->flag85 == 0) {
         vcall<void, 0x1A0>(onlineService(), 2);
         vcall<void, 0xDC>(onlineService());
@@ -90,7 +90,7 @@ inline void __fastcall refreshOnlineState(MultiMainMenuScreen* self) {
         }
         requestState(9);
         requestState(4);
-        self->valueF4 = -1;
+        if (self) self->valueF4 = -1;
         return;
     }
     if (self->innerList->flag77 != 0) {

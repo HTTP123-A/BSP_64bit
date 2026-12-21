@@ -1,6 +1,10 @@
 // xplanes84dc50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the power-up player of a flight lives in the owner of the role owner layer
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/director/state/progress.h"
+#include "own/weapons/director/state/squadron.h"
 #include "xplanes84dc50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,7 +19,8 @@ bool PlaneSquadronCommandBlock_MakeRoomForCommand(PlaneSquadronCommandBlock* sel
         const s32 filledSlotCount = exe::WeaponDirector_FilledSlotCount(self);
         if (filledSlotCount > 0) {
             const s32 value = filledSlotCount - 1;
-            Object_3* object2 = pointer<Object_3>(at<s32>(self, (value + 3) * 28));
+            const auto& last = ::weapons::director::ordersOf(self).slots[value];
+            Object_3* object2 = pointer<Object_3>(last.order.address);
             const s32 result2 = callVirtual<s32>(object2, 3);
             if (result2 == 1 || result2 == 2) {
                 const s32 result3 = callVirtual<s32>(object, 3);
@@ -24,7 +29,7 @@ bool PlaneSquadronCommandBlock_MakeRoomForCommand(PlaneSquadronCommandBlock* sel
                     return true;
                 }
             }
-            if (object2 == pointer<Object_3>(game::exe::var::ai::moveOrder) && exe::CommandTarget_ResolveObject(advance(self, value * 28 + 88))) {
+            if (object2 == pointer<Object_3>(game::exe::var::ai::moveOrder) && last.target.resolve()) {
                 exe::WeaponDirector_SendClearCommandSlot(self, value);
                 return true;
             }
@@ -58,21 +63,23 @@ bool PlaneSquadronCommandBlock_FilterSelfTargetCommand(PlaneSquadronCommandBlock
 // 84DDA0
 // to polish: block left with break
 u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 arg1) {
-    auto* object = u8(arg1) == 0 ? self->field_188.get() : self->field_54.get();
+    auto& orders = ::weapons::director::ordersOf(self);
+    auto* object = pointer<Object_3>((u8(arg1) == 0 ? orders.override : orders.slots[0]).order.address);
     const bool beginCommandBase = exe::WeaponDirector_BeginCommandBase(self, arg1);
     if (!beginCommandBase) return beginCommandBase;
+    auto& progress = ::weapons::director::progressOf(self).queue;
     struct { Object_5 part; u8 rest[4]; } local_{};
     Object_5& local = local_.part;
     do {
         if (object == pointer<Object_3>(game::exe::var::ai::moveOrder)) {
-            auto* commandTarget = &self->field_58;
-            auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+            auto& target = orders.slots[0].target;
+            auto* resolveObject = reinterpret_cast<Object_4*>(target.resolve());
             if (resolveObject) {
                 auto* child_224 = self->field_224.get();
                 if (resolveObject == child_224) {
                     auto* entityPose_3D0 = child_224->entityPose_3D0.get();
                     if (entityPose_3D0 && entityPose_3D0->field_184 != 0) {
-                        self->field_48 = 1;
+                        progress.stage = ::weapons::kWaitsForNext;
                     }
                     else {
                         if (child_224 && child_224->field_3CC <= 1 && entityPose_3D0 && entityPose_3D0->field_900 == 6) {
@@ -80,16 +87,9 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
                             local.field_0 = callVirtualFloat(entityPose_3D0, 14);
                             const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(planeClass_35C);
                             if (levelFlightSpeed * 0.5 > local.field_0) {
-                                self->field_54.address = addressOf(pointer<Object_3>(game::exe::var::ai::patrol));
-                                commandTarget->place = g_F87574;
-                                commandTarget->field_C = g_F87578;
-                                commandTarget->field_10 = g_F8757C;
-                                at<u16>(commandTarget, 0) = 0;
-                                commandTarget->unit = 0;
-                                commandTarget->isUnit = 0;
-                                commandTarget->unitId = 0;
-                                commandTarget->radius = float(0.0);
-                                self->field_48 = 1;
+                                orders.slots[0].order.address = game::exe::var::ai::patrol;
+                                target = ::weapons::OrderTarget::none();
+                                progress.stage = ::weapons::kWaitsForNext;
                                 break;
                             }
                         }
@@ -98,19 +98,20 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
                         auto* singleton = exe::GameTuning_GetSingleton(0);
                         const double uniformFloatRange = exe::Random_UniformFloatRange(1, 0, 1e+02f);
                         part<float>(local.field_0, 4) = float(uniformFloatRange + singleton->field_53C);
-                        exe::ScenePropertyValue_ConstructVector3(commandTarget, &local, 0);
-                        self->field_48 = 1;
+                        exe::ScenePropertyValue_ConstructVector3(::weapons::LentTarget(target).get(), &local, 0);
+                        progress.stage = ::weapons::kWaitsForNext;
                     }
                 }
             }
         }
     } while (false);
     if (g_E188A8->field_1FE4 == 2 || (object != pointer<Object_3>(game::exe::var::ship::moveCommand) && object != pointer<Object_3>(game::exe::var::ai::returnToMap))) return 1;
-    if (self->field_228 != 0) {
+    auto& squadron = ::weapons::director::squadronOf(self);
+    if (squadron.sentHome != 0) {
         auto* entityPose_3D02 = self->field_224->entityPose_3D0.get();
         if (entityPose_3D02 && entityPose_3D02->field_184 != 0) {
             callVirtual(self, 16 /* SendSubKind0Message */, {0});
-            self->field_228 = 0;
+            squadron.sentHome = 0;
             return 1;
         }
     }
@@ -125,7 +126,7 @@ u8 PlaneSquadronCommandBlock_BeginCommand(PlaneSquadronCommandBlock* self, s32 a
     exe::Session_RouteMessage(self->field_224->entityPose_3D0, &sessionMessage, 0, 0);
     sessionMessage.vtable = kTable_SessionMessageRoot;
     callVirtual(self, 16 /* SendSubKind0Message */, {0});
-    self->field_228 = 0;
+    squadron.sentHome = 0;
     return 1;
 }
 
@@ -401,7 +402,7 @@ void PowerUpManager_OnAirSupportFlightSpawned(PowerUpManager* self, Observer* ob
     auto* powerUpManager = g_F88C30.get();
     local.address = local2->field_0.address;
     exe::Observer_RegisterPair(observer, powerUpManager);
-    observer->powerUpManager_30C.address = addressOf(self);
+    ::units::roleOf(observer).powerUpPlayer = s32(addressOf(self));      // `self` is the player (ecx), as the generator typed it
     exe::STL_Map_Subscript(advance(powerUpManager, s32(addressOf(self)) * 12 + 332), &local)->observer_4.address = addressOf(observer);
     exe::free(local2);
 }
@@ -438,7 +439,7 @@ void PowerUpManager_BindPendingFlights(PowerUpManager* self) {
                 PowerUpManager* powerUpManager = pointer<PowerUpManager>(at<s32>(child_1402, value));
                 local = at<s32>(child_1402, value + 4);
                 exe::Observer_RegisterPair(observer, self);
-                observer->powerUpManager_30C.address = addressOf(powerUpManager);
+                ::units::roleOf(observer).powerUpPlayer = s32(addressOf(powerUpManager));   // the pending row's player (+0), as the generator typed it
                 exe::STL_Map_Subscript(advance(self, s32(addressOf(powerUpManager)) * 12 + 332), &local)->observer_4.address = addressOf(observer);
                 s32 value5 = value;
                 for (i = value2; i < self->field_144 - 1; ++i) {

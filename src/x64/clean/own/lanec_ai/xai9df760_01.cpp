@@ -65,21 +65,6 @@ NamedObject* CG_scalar_deleting_dtor(NamedObject* self, u32 arg1) {
     return self;
 }
 
-// 9DFF40
-void ShipAi_SetHeadingAndDropPath(ShipAi* self, float x1) {
-    auto* shipAi = advance(self, 8);
-    if (shipAi->field_1C4 != 1) {
-        shipAi->field_368 = 0.0f;
-        shipAi->field_360 = 0.0f;
-        shipAi->field_1C4 = 1;
-    }
-    exe::ShipAi_ClearPathPlan(shipAi);
-    auto* math = &shipAi->field_1D8;
-    math->field_0 = x1;
-    exe::Math_WrapAngleInPlace_Provisional(math);
-    shipAi->field_1CC = 0;
-}
-
 // 9E2D10
 void ObserverRef_OnObservedReleased_9E2D10(ShipAi* self, Object_7* object) {
     auto* result = callVirtual<Observer*>(object, 1);
@@ -143,54 +128,6 @@ at9F3F18:
     c.esp = entry + 8; return;
 }
 
-// 9F5DA0
-void WeaponDirector_AutoTargetTick(WeaponDirectorAutoTarget* self, float x1) {
-    const float x_38 = self->field_38;
-    if (!(x1 >= x_38)) {
-        self->field_38 = x_38 - x1;
-        return;
-    }
-    self->field_38 = x_38 + self->state - x1;
-    if (exe::Unit_IsFormationFollower(self->unit_8)) {
-        const s32 order = self->weaponDirector_C->order;
-        if (order != 0 && order != game::exe::var::data::data_E08F60) exe::UnitGroup_ReleaseMember(self->unit_8, 0);
-        return;
-    }
-    if (self->unit_8->cannotLaunch != 0) return;
-    const bool autoTargetEnabled = exe::WeaponDirector_AutoTargetEnabled(self);
-    auto* weaponDirector_C = self->weaponDirector_C.get();
-    if (!autoTargetEnabled) {
-        if (weaponDirector_C->stance == 2) exe::WeaponDirector_RaiseOverrideStage(weaponDirector_C, 2);
-        return;
-    }
-    const s32 result = callVirtual<s32>(weaponDirector_C, 11 /* GetFireTarget */);
-    struct { CommandTarget part; u8 rest[20]; } commandTarget_{};
-    CommandTarget& commandTarget = commandTarget_.part;
-    s32 value_28{};
-    if (result != 0 && self->weaponDirector_C->field_23C != 0 && exe::WeaponDirector_CommandAcceptsTarget(game::exe::var::attackMoveOrder, exe::CommandTarget_FromEntity(&commandTarget, result, 0))) {
-        value_28 = result;
-    }
-    else {
-        if (self->weaponDirector_C->stance != 2) self->field_3C = 3.4028235e+38f;
-        exe::AutoTarget_ScanPartyList(&self->field_10);
-        value_28 = self->field_28;
-        if (value_28 == 0) return;
-        const float x_2C = self->field_2C;
-        if (!exe::AutoTarget_SwitchAllowed(x_2C, self->field_3C)) return;
-        self->field_3C = x_2C;
-    }
-    if (value_28 != exe::CommandTarget_ResolveObject(&self->weaponDirector_C->guard) && exe::WeaponDirector_AcceptsNewTarget(self->weaponDirector_C)) {
-        if (self->field_30 != 0) {
-            const s32 fromEntity = exe::CommandTarget_FromEntity(&commandTarget, value_28, 0);
-            exe::WeaponDirector_SendOverrideCommand(self->weaponDirector_C, game::exe::var::attackMoveOrder, fromEntity);
-        }
-        if ((result == value_28 || callVirtual<s32>(self->weaponDirector_C.get(), 11 /* GetFireTarget */) != 0) && self->weaponDirector_C->field_23C != 0) {
-            return;
-        }
-        exe::WeaponDirector_SetFireTarget(self->weaponDirector_C, value_28, 0);
-    }
-}
-
 // 9F7080
 float function_9F7080(u32) {
     return 0.0f;
@@ -205,7 +142,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::function_9DFC30), "lanec_ai", "function_9DFC30", GAME_STDCALL(function_9DFC30)},
     {EXE_ROW(fn::ai::function_9DFC40), "lanec_ai", "function_9DFC40", GAME_MEMBER(function_9DFC40)},
     {EXE_ROW(fn::ai::CG_scalar_deleting_dtor_9DFC70), "lanec_ai", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
-    {EXE_ROW(fn::shipAi::setHeadingAndDropPath), "lanec_ai", "ShipAi_SetHeadingAndDropPath", GAME_MEMBER(ShipAi_SetHeadingAndDropPath)},
     {EXE_ROW(fn::ai::ObserverRef_OnObservedReleased_9E2D10), "lanec_ai", "ObserverRef_OnObservedReleased_9E2D10", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2D10)},
     {EXE_ROW(fn::ai::ObserverRef_OnObservedReleased_9E2DC0), "lanec_ai", "ObserverRef_OnObservedReleased_9E2DC0", GAME_MEMBER(ObserverRef_OnObservedReleased_9E2DC0)},
     {EXE_ROW(fn::ai::function_9E4910), "lanec_ai", "function_9E4910", GAME_STDCALL(function_9E4910)},
@@ -213,7 +149,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::STL_List_BuyNode), "lanec_ai", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
     {EXE_ROW(fn::ai::ShipAi_AttackMoveCommandObject), "lanec_ai", "ShipAi_AttackMoveCommandObject", GAME_STDCALL(ShipAi_AttackMoveCommandObject)},
     {s32(game::exe::fn::shared::fn_9F3F00), "lanec_ai", "sub_9F3F00", enter_9F3F00},
-    {EXE_ROW(fn::ai::WeaponDirector_AutoTargetTick), "lanec_ai", "WeaponDirector_AutoTargetTick", GAME_MEMBER(WeaponDirector_AutoTargetTick)},
     {EXE_ROW(fn::ai::function_9F7080), "lanec_ai", "function_9F7080", GAME_STDCALL(function_9F7080)},
 };
 const bool installed = install(rows);

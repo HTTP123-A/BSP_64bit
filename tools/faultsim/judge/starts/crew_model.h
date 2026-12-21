@@ -2,17 +2,8 @@
 // (own/weapons/gunners.h, aiming.h, game_types.h): enough that the crew step 00902920 (bulletCrewStep) and 009030C0 (shellCrewStep) run their aim code on the exe and on the C++ side the same.
 // All pointers are made by the judge's arena (object()); the entities are "fresh" (world matrix and its inverse valid, identity axes), so the exe's refresh / inverse code does not run.
 #pragma once
-#include "setup.h"
+#include "weapon_bodies.h"
 namespace ori {
-inline float crew_f(float lim) { return lim * ((int)random(2001) - 1000) / 1000.0f; }
-inline void crew_matrix(u32 m, float x, float y, float z) { for (u32 i = 0; i < 16; ++i) set(m + 4 * i, 0.0f); set(m, 1.0f); set(m + 0x14, 1.0f); set(m + 0x28, 1.0f); set(m + 0x30, x); set(m + 0x34, y); set(m + 0x38, z); set(m + 0x3C, 1.0f); }
-// an Entity (game_types.h): vtable, parent +3C, side +54, in the world +5C, dead +5D, dying +60, world fresh +C8 with matrix +CC, inverse fresh +10C with matrix +110
-inline u32 crew_entity(u32 bytes, int side, float x, float y, float z) {
-    const u32 e = object(bytes);
-    set(e, VTAB); set(e + 0x3C, 0u); set(e + 0x54, side); setByte(e + 0x5C, 1); setByte(e + 0x5D, 0); setByte(e + 0x60, 0);
-    setByte(e + 0xC8, 1); crew_matrix(e + 0xCC, x, y, z); setByte(e + 0x10C, 1); crew_matrix(e + 0x110, -x, -y, -z);
-    return e;
-}
 struct CrewWorld { u32 unit, gun, target, node, shot; };
 // the world around a crew: unit (own side 0, controlling player kNobody = the computer, a parent that lives), a gun on it, a target of the other side (nowhere near the unit), the timing singleton
 inline CrewWorld crew_world(u32 crew, u32 gunAt, bool shell) {
@@ -23,10 +14,10 @@ inline CrewWorld crew_world(u32 crew, u32 gunAt, bool shell) {
     if (random(8) == 0) setByte(w.target + 0x5D, 1);                                   // a dead target: the crew forgets it
     if (random(10) == 0) set(w.target + 0x54, 0);                                      // a friend: the crew forgets it
     const bool spin = random(3) == 0; for (u32 i = 0; i < 3; ++i) set(w.target + 0xAF8 + 4 * i, spin ? crew_f(1.0f) : 0.0f);   // plane: turning
-    const float vmul = random(4) == 0 ? 0.0f : 30.0f; for (u32 i = 0; i < 3; ++i) fill(slot(0x34), 1, 4 * i, fb(crew_f(vmul)));   // velocityOf(target / unit), vtable slot +34
+    const float vmul = random(4) == 0 ? 0.0f : 30.0f; crew_moves(w.unit, vmul); crew_moves(w.target, vmul);
     for (u32 i = 0; i < 3; ++i) fill(slot(0x100), 1, 4 * i, fb(crew_f(10.0f)));                           // pointOnHull(target, &point ...), vtable slot +100: a point near the target's middle (a made-up callee leaves the out vector unwritten: stack garbage on each side)
     // gun
-    w.gun = crew_entity(0x500, 0, crew_f(20.0f), crew_f(10.0f), crew_f(20.0f)); set(w.gun + 0x3F0, w.unit);
+    w.gun = crew_entity(0x500, 0, crew_f(20.0f), crew_f(10.0f), crew_f(20.0f)); gunIdentity(w.gun, 2 + random(4)); set(w.gun + 0x3F0, w.unit);   // a turning gun of any class
     const u32 cls = object(0x100), ammo = object(0x48); w.shot = object(0x100);
     setByte(cls + 0x95, random(3) == 0); set(cls + 0x74, ammo); set(cls + 0x88, 0.5f); set(cls + 0x8C, 0.5f);
     set(w.gun + 0x3F4, cls); set(w.gun + 0x3F8, ammo); set(ammo + 0x34, w.shot);

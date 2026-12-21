@@ -36,12 +36,10 @@ inline Object_6* operator_new(Word a1) { return call<Object_6*>(game::exe::fn::m
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
-inline Entity* CommandTarget_ResolveObject(Word self) { return callVia<Entity*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline AirOps* AirOps_GetBlock(Word self, Word edx_) { return callRegistersVia<AirOps*>(k3_006BCD20, game::exe::fn::planes::airBaseOf, self, edx_); }
 inline bool AirOps_SquadronNotExcluded(Word self, Word a1) { return callVia<bool>(k3_006C4790, game::exe::fn::planes::notRefused, self, {a1}); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
-inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline Object_4* BotTask_MakeRocket(Word self, Word edx_) { return callRegistersVia<Object_4*>(k3_007B7FD0, game::exe::fn::weapons::BSP_BotTask_MakeRocket, self, edx_); }
 inline s32 Unit_ChooseAttackCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007EEC50, game::exe::fn::planes::chooseAttack, self, {a1, a2, a3}); }
 inline s32 Plane_ResolveReturnToBase(Word self, Word a1) { return callVia<s32>(k3_007F16D0, game::exe::fn::planes::findWayHome, self, {a1}); }

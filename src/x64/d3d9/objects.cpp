@@ -132,11 +132,11 @@ void unlock_level(Obj* o, u32 face, u32 level, Level* l) {         // texture le
 }
 static HRESULT buf_lock(Buf* b, u32 off, u32 n, u32* out, DWORD fl) {
     if (!out) return D3DERR_INVALIDCALL; buf_mem(b); if (off > b->bytes) off = b->bytes; *out = b->mem + off;
-    const u32 me = GetCurrentThreadId(); Buf::Open* o = nullptr; for (auto& x : b->open) if (x.tid == me) o = &x; if (!o) { b->open.push_back({me, 0, {}}); o = &b->open.back(); } ++o->depth;
+    const u32 me = GetCurrentThreadId(); Buf::Open* o = nullptr; for (auto& x : b->open) if (x.tid == me) o = &x; if (!o) { b->open.push_back({me, 0, {}}); o = &b->open.back(); o->r.swap(b->spareRanges); } ++o->depth;
     if (!(fl & D3DLOCK_READONLY) && off < b->bytes) o->r.push_back({off, n && n <= b->bytes - off ? n : b->bytes - off}); return D3D_OK;
 }
 static HRESULT buf_unlock(Buf* b) {
-    const u32 me = GetCurrentThreadId(); for (size_t i = 0; i < b->open.size(); ++i) { auto& o = b->open[i]; if (o.tid != me) continue; if (--o.depth) return D3D_OK; if (ring::on) for (auto& r : o.r) ring::upload_buf(b->id, r.first, gp<u8>(b->mem) + r.first, r.second); b->open.erase(b->open.begin() + i); return D3D_OK; }
+    const u32 me = GetCurrentThreadId(); for (size_t i = 0; i < b->open.size(); ++i) { auto& o = b->open[i]; if (o.tid != me) continue; if (--o.depth) return D3D_OK; if (ring::on) for (auto& r : o.r) ring::upload_buf(b->id, r.first, gp<u8>(b->mem) + r.first, r.second); o.r.clear(); o.r.swap(b->spareRanges); b->open.erase(b->open.begin() + i); return D3D_OK; }
     return D3D_OK;
 }
 // ---- methods every object has

@@ -1,6 +1,8 @@
 // ring.cpp - producer side of the records. Mode 1: same names, events and order as r4shadow.cpp of the 32-bit DLL, so today's bsp_r4host.exe reads the ring unchanged.
 // Mode 2: the renderer runs in this process, on its own thread (render_thread=1; default 0 until it has run two missions): records are collected in plain memory and handed over at the end of a frame (or when 8 MB are waiting).
 // The game goes on with the next frame meanwhile, render_lead=1 frames ahead at most. render_thread=0, the default now: the thread that owns the window calls the renderer and waits for it.
+#include "frame_audit.h"
+#include "screen_pass.h"
 #include "ring.h"
 #include "../runtime/quit.h"
 #ifndef NOMINMAX
@@ -111,16 +113,29 @@ static bool room(u32 need) {
     }
     return true;
 }
-static u8* ring_room(u32 need) {                                   // only finished records are published: everything before this one is complete
+static u8* ring_room(u32 need, bool state) {                                   // only finished records are published: everything before this one is complete
     if (g_w - g_pub > (1u << 18)) publish(); if (need > g_size / 4) { glog("ring: a record of %u bytes is too large", need); return nullptr; }
     u32 at = g_w & g_mask; if (g_size - at < need) { const u32 tail = g_size - at; if (!room(tail)) return nullptr; *(Rec*)(g_data + at) = {OP_WRAP, 0, tail}; g_w += tail; at = 0; }
-    if (!room(need)) return nullptr; g_w += need; return g_data + at;
+    // Reserve only bytes already free, up to the end of the ring.
+    static u32 available;
+    if (!state) available = 0;
+    if (available < need) {
+        u32 freeBytes = g_size - (g_w - H->readPos);
+        if (freeBytes < need) {
+            if (!room(need)) return nullptr;
+            freeBytes = g_size - (g_w - H->readPos);
+        }
+        available = state ? std::min(g_size - at, freeBytes) : need;
+    }
+    available -= need;
+    g_w += need;
+    return g_data + at;
 }
 static Rec* g_last;                                                // trace=file: a record is written when the next one begins (then it is complete)
 static void trace() { if (g_last) fwrite(g_last, 1, g_last->size, g_trace); g_last = nullptr; }
 u8* begin(u16 op, u32 bytes, u16 flags) {
     if (hooks.pending && *hooks.pending) hooks.record();
-    if (!on) return nullptr; if (g_trace) trace(); const u32 need = AlignUp((u32)sizeof(Rec) + bytes); Rec* r = (Rec*)(g_mode == 2 ? lib_room(need) : ring_room(need)); if (!r) return nullptr;
+    if (!on) return nullptr; if (g_trace) trace(); const u32 need = AlignUp((u32)sizeof(Rec) + bytes); Rec* r = (Rec*)(g_mode == 2 ? lib_room(need) : ring_room(need, (op >= OP_SET_RS && op <= OP_SCISSOR) || (op >= OP_SET_VSC && op <= OP_SET_INDICES))); if (!r) return nullptr;
     *r = {op, flags, need}; if (need > 8 + bytes) memset((u8*)r + need - 8, 0, 8); if (g_trace) g_last = r; return (u8*)(r + 1);
 }
 void upload_tex(u32 res, u32 face, u32 level, u32 slice, u32 l, u32 t, u32 r, u32 b, u32 block, u32 bpb, const u8* src, u32 pitch) {
@@ -141,20 +156,78 @@ float mission_clock() {
 }
 static void shots() {                                              // shots=300,600 and shot_dir=<folder>: these frames as PNG (renderer=2), taken from the finished back buffer, window or not
     static const std::string list = "," + cfg_text("shots") + ",", dir = out_path(cfg_text("shot_dir")); static const u32 each = (u32)cfg("shot_every", 0);
-    static const float every = (float)cfg("shot_clock", 0); static float next = 0; const float t = every > 0 ? mission_clock() : -1; const bool due = t >= next && t >= 0; if (due) next = t + every; else if (t < 0) next = 0;   // shot_clock=5: every 5 s of game time in a mission
+    static const float every = (float)cfg("shot_clock", 0); static float next = 0; static const float bfrom = (float)cfg("burst_clock", -1), bsecs = (float)cfg("burst_secs", 15); static const u32 bevery = (u32)std::max(1, cfg("burst_every", 6)); const float t = every > 0 || bfrom >= 0 ? mission_clock() : -1; bool due = every > 0 && t >= next && t >= 0; if (due) next = t + every; else if (t < 0) next = 0;   // shot_clock=5: every 5 s of game time in a mission
+    if (bfrom >= 0 && t >= bfrom && t < bfrom + bsecs && g_frame % bevery == 0) due = true;   // burst_clock=60 burst_secs=15 burst_every=6: a short film (every 6th frame, ~10 a second) around an event the test script puts at that mission second; tools/win4060/flights/burst.py makes sheet + gif and deletes the raw
     if (!due && !(each && g_frame && g_frame % each == 0) && (list.size() < 3 || list.find("," + std::to_string(g_frame) + ",") == std::string::npos) || g_mode != 2 || !r4_savepng || GetCurrentThreadId() != g_owner) return;
     if (g_trace) trace(); const std::string f = dir + "\\frame_" + std::to_string(g_frame) + (due ? "_clock" + std::to_string((int)(t * 10)) : "") + ".png"; if (g_worker) { if (g_len) { g_bytes += g_len; hand_over(false, f); } return; }   // on the renderer's thread: the game does not wait
     submit(); glog("ring: %s: %s", f.c_str(), r4_savepng(f.c_str()) ? "saved" : "NOT saved");
 }
 // for measurements: record=<file> record_clock=20 record_frames=300: the renderer writes so many frames from this second of the mission on (renderer/replay plays them); gpu_file=<csv> gpu_clock=15: GPU time per pass from then on
 static void note(const std::string& t) { if (u8* p = begin(OP_NOTE, (u32)t.size() + 1)) memcpy(p, t.c_str(), t.size() + 1); }
+static void auditView(unsigned view,float fog) {
+    note("view "+std::to_string(view)+" "+std::to_string(fog));
+}
+static FILE* repeatedSections;
+static void auditStart() {
+    screenpass::mark = [](bool begin) { note(begin ? "screen begin" : "screen end"); };
+    if (!on) return;
+    char path[MAX_PATH]{};
+    const auto length=GetEnvironmentVariableA("G64_D3D9_INI",path,MAX_PATH);
+    const std::string ini=length && length<MAX_PATH ? path : out_path("..\\boot.ini");
+    if (!GetPrivateProfileIntA("diag","frame_audit",0,ini.c_str())) return;
+    if (!repeatedSections) {
+        fopen_s(&repeatedSections,out_path("..\\logs\\frame_repeats.csv").c_str(),"wb");
+        if (repeatedSections) fputs("frame,view,mesh,material,section,count\n",repeatedSections);
+        else glog("frame audit: cannot open frame_repeats.csv");
+    }
+    frameaudit::mark=auditView;
+    frameaudit::enabled=true;
+    note("audit "+out_path("..\\logs\\frame"));
+}
+static void auditFrame() {
+    using namespace frameaudit;
+    auto& data=scene();
+    Sample sample;
+    for (int i=0;i<4;++i) sample.cpu[i]=elapsed[i].exchange(0)*1e-6;
+    for (int i=0;i<Views;++i) sample.rows[i]=data.rows[i];
+    sample.costs=static_cast<unsigned>(data.meshes.size());
+    if (auto* p=begin(OP_NOTE,sizeof sample+sample.costs*sizeof(MeshCost))) {
+        memcpy(p,&sample,sizeof sample);
+        p+=sizeof sample;
+        for (auto& [id,cost]:data.meshes) {
+            MeshCost item{id,cost.count,cost.tris};
+            memcpy(p,&item,sizeof item);
+            p+=sizeof item;
+        }
+    }
+    if (repeatedSections) {
+        for (const auto& [key,count]:data.groups) if (count>1) {
+            const auto& [view,mesh,material,section]=key;
+            fprintf(repeatedSections,"%u,%s,%llu,%llu,%llu,%u\n",g_frame,names[view],mesh,material,section,count);
+        }
+        fflush(repeatedSections);
+    }
+    data={};
+}
 static void measure() {
     static const std::string rec = cfg_text("record"), gpu = cfg_text("gpu_file"); static int state, g; if (rec.empty() && gpu.empty() || g_mode != 2) return; const float c = mission_clock();
     if (!rec.empty()) { if (!state && c >= cfg("record_clock", 20)) { state = 1; note("trace start"); glog("ring: recording from clock %.1f", c); } }
     if (!gpu.empty() && !g && c >= cfg("gpu_clock", 15)) { g = 1; note("gpuprof " + out_path(gpu)); } else if (g == 1 && c >= cfg("gpu_until", 100000)) { g = 2; note("gpuprof end"); }
 }
+// probe=x,y@clock|x,y@clock (d3d9.ini; flight tool --probe "x,y@654"): at that mission clock (seconds) the renderer dumps the next frame (every target as PNG, one log line per draw with shaders, blend, sRGB write, textures)
+// and logs, after every draw that changes it, each probe pixel of that clock (FP16 / FP32 targets as floats) with the draw that wrote it. Triggered here, never by a key.
+static void probes() {
+    static const std::string spec = cfg_text("probe"); if (spec.empty() || g_mode != 2) return;
+    struct P { int x, y; float clock; bool done; }; static std::vector<P> v; static bool parsed;
+    if (!parsed) { parsed = true; size_t at = 0; while (at < spec.size()) { size_t e = spec.find('|', at); if (e == std::string::npos) e = spec.size(); P q{}; if (sscanf_s(spec.substr(at, e - at).c_str(), "%d,%d@%f", &q.x, &q.y, &q.clock) == 3) v.push_back(q); at = e + 1; } glog("ring: probe: %zu pixel(s) asked", v.size()); }
+    const float c = mission_clock(); if (c < 0) return;
+    for (auto& a : v) { if (a.done || c < a.clock) continue; std::string list = "probe"; for (auto& b : v) if (!b.done && b.clock == a.clock) { list += " " + std::to_string(b.x) + "," + std::to_string(b.y); b.done = true; }
+        note(list); glog("ring: probe at clock %.1f: %s, frame dump asked (frame %u)", c, list.c_str(), g_frame); return; }
+}
 void frame_end(u32 draws) {
-    if (hooks.end) hooks.end(); if (!on) return; measure(); times(draws); shots(); put(OP_FRAME_END, {g_frame, drop ? 1u : 0u}); ++g_frame; g_draws = draws; if (g_trace) trace();
+    if (hooks.end) hooks.end(); if (!on) return; measure(); probes(); times(draws); shots();
+    if (frameaudit::enabled) auditFrame();
+    put(OP_FRAME_END, {g_frame, drop ? 1u : 0u}); ++g_frame; g_draws = draws; if (g_trace) trace();
     if (g_mode == 2) {                                             // a Present from another thread leaves the records for the next one of the owner
         const size_t kb = g_len >> 10; if (g_worker || GetCurrentThreadId() == g_owner) submit(true); else { static int n; if (!n++) glog("ring: Present comes from thread %lu, not from the owner of the window", GetCurrentThreadId()); }
         if (g_frame % 1800 == 1) glog("ring: frame %u, %u draws, %zu KB of records", g_frame, draws, kb); return;
@@ -223,12 +296,12 @@ static bool start_host(u32 window) {                               // boot\d3d9.
     H->producerState = 1; glog("ring: renderer %u attached, 64 MB, %u frames ahead at most", (u32)H->hostPid, g_lead); return true;
 }
 bool start(u32 window, int mode) {
-    g_mode = mode; on = mode == 2 ? start_lib(window) : start_host(window); if (const std::string t = cfg_text("trace"); on && !t.empty()) g_trace = _fsopen(out_path(t).c_str(), "wb", 0x20); if (const std::string f = cfg_text("record"); on && mode == 2 && !f.empty()) note("trace on " + std::to_string(cfg("record_frames", 300)) + " " + out_path(f)); return on;
+    g_mode = mode; on = mode == 2 ? start_lib(window) : start_host(window); auditStart(); if (const std::string t = cfg_text("trace"); on && !t.empty()) g_trace = _fsopen(out_path(t).c_str(), "wb", 0x20); if (const std::string f = cfg_text("record"); on && mode == 2 && !f.empty()) note("trace on " + std::to_string(cfg("record_frames", 300)) + " " + out_path(f)); return on;
 }
 bool restart(u32 window) {                                         // the game's thread, inside Reset
     static u32 times; if (g_mode != 2 || times >= 9) return false;
     if (g_worker) { if (WaitForSingleObject(g_evClosed, 5000)) { glog("ring: the old renderer does not end"); return false; } } else if (r4_close) { r4_close(); r4_close = nullptr; }
-    for (Batch& b : g_queue) free(b.p); g_queue.clear(); g_waitingBytes = 0; g_len = 0; g_idle = true; g_framesDone = g_frame; g_worker = false; g_gone = false; on = start_lib(window, ++times); if (!on) g_gone = true; glog("ring: new renderer %u: %s", times, on ? "works" : "did NOT start"); return on;
+    for (Batch& b : g_queue) free(b.p); g_queue.clear(); g_waitingBytes = 0; g_len = 0; g_idle = true; g_framesDone = g_frame; g_worker = false; g_gone = false; on = start_lib(window, ++times); auditStart(); if (!on) g_gone = true; glog("ring: new renderer %u: %s", times, on ? "works" : "did NOT start"); return on;
 }
 // ---- the way out. From any thread (the game's own one too), several times too; true = closed, false = not within ms
 bool close(u32 ms) {

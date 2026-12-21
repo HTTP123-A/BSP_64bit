@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // ci_round3.h - camera/input cluster, round 3 (port_camera_input_1211 luot 3, claude3, 11/12/2026). CHUA THU trong game.
 // Translated from the exe listing (capstone, agents\claude3\port_camera_input_1211\tools\cidis.py / c.py), not guessed.
 // Same conventions as ci_modes.h: x87 register values kept in double (PC53 view), every fstp to a float slot rounds to float.
@@ -71,7 +74,11 @@ template <class E> void CameraHistoryUpdate_B0DB00(E& e, u32 h, float time, u32 
     u32 n = e.r32(h + 4);
     const u32 ent = h + 8 + n * 0x48;
     for (u32 o = 0; o < 0x40; o += 4) e.w32(ent + o, FldCopy(e.r32(node + 0xF0 + o)));
+#ifdef X64_PORT
+    e.w32(h + (e.r32(h + 4) + 1) * 0x48, FldCopy(bf(optics::atAddress(node).angle)));
+#else
     e.w32(h + (e.r32(h + 4) + 1) * 0x48, FldCopy(e.r32(node + 0x1C4)));
+#endif
     e.wf(h + e.r32(h + 4) * 0x48 + 0x4C, time);
     const float target = float(double(time) - e.rf(h));
     n = e.r32(h + 4);
@@ -111,7 +118,11 @@ template <class E> void CameraHistoryUpdate_B0DB00(E& e, u32 h, float time, u32 
     const u32 M = e.local(64), P = e.local(64), I = e.local(64), VP = e.local(64);
     const float m[16] = {Rr.x, Yn.x, D.x, 0.0f, Rr.y, Yn.y, D.y, 0.0f, Rr.z, Yn.z, D.z, 0.0f, pos.x, pos.y, pos.z, 1.0f};
     e.wm(M, m);
+#ifdef X64_PORT
+    const u32 pm = MatPerspective_B642F0(e, P, fov, e.rf(node + 0x1C8), optics::atAddress(node).nearest, optics::atAddress(node).farthest);
+#else
     const u32 pm = MatPerspective_B642F0(e, P, fov, e.rf(node + 0x1C8), e.rf(node + 0x1D4), e.rf(node + 0x1D8));
+#endif
     const u32 im = e.d().raw(kInvertOrthoScaled, I, M, nullptr, 0, R_EAX).eax;   // fastcall(out, in), no stack args
     const u32 vp = MatMul_413920(e, im, VP, pm);
     for (u32 o = 0; o < 0x40; o += 4) e.w32(h + 0x248 + o, FldCopy(e.r32(vp + o)));

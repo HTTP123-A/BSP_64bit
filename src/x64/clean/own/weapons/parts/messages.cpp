@@ -1,4 +1,5 @@
 // messages.cpp - messages of weapons (built, read, carried out) and what weapons write into a saved game.
+#include "../own_functions.h"
 #include "../racks/saved_table.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
@@ -57,7 +58,7 @@ void orderTorpedoPermission(const Director* director, u32 allowed) {
     message->flag = 0;
     message->value = kTorpedoes;
     message->isOn = static_cast<u8>(allowed);
-    route(director->unit.get(), addressOf(message), kOwnerAndHost);
+    route(director->unit.get(), message, kOwnerAndHost);
 }
 
 // reading them: from a stream of bits
@@ -79,21 +80,21 @@ bool bombHandles(const Entity* bomb, const ImpactMessage* message) {
     constexpr u8 kImpact = 186;
     if (message->head.kind != kImpact) return false;
     const Vec3 place = message->place, direction = message->direction;
-    callRegisters(exe::fn::shot::impactEffect, message->material, at<Ref<ShotClass>>(bomb, 0x314), {message->strength, &place, &direction});
+    own::showImpact(message->material, at<Ref<ShotClass>>(bomb, 0x314).get(), message->strength, &place, &direction);
     return true;
 }
 struct BombFallsMessage { Head head; u32 unknown1C; u16 bomb; };
 void bombFalls(Gun* rack, const BombFallsMessage* message) {
     callVirtual(rack, 118, {0, 0.0f, 0.0f});
     auto* bomb = callRegisters<Entity*>(exe::fn::entity::ofHandle, message->bomb, 0);
-    if (bomb) call(exe::fn::bomb::launch, bomb, {message});
+    if (bomb) own::launchBomb(bomb, message);
 }
 struct LaunchMessage { u8 unknown00[0xC]; s32 step; u8 unknown10[0x10]; u16 squadron, unknown22; float yaw; };
 FIELD_AT(LaunchMessage, squadron, 0x20);
 void catapultLaunches(Gun* catapult, const LaunchMessage* message) {
     watch(&catapultOf(catapult).squadron, callRegisters<Entity*>(exe::fn::entity::ofHandle, message->squadron, 0));
     catapultOf(catapult).orderedYaw = message->yaw;
-    call(exe::fn::catapult::beginLaunch, catapult, {message->step});
+    own::beginLaunch(catapult, message->step);
 }
 u32 catapultHandles(Gun* catapult, const Head* message) {
     constexpr u8 kPlaneStarts = 180;
@@ -143,7 +144,7 @@ void readReal(void* archive, const char* key, float& value) { callVirtual(archiv
 
 void writeWatched(void* archive, u32 keyType, u32 key, WatcherWithTable& watcher) {                                                  // the watcher came by value
     callVirtual(archive, 3, {keyType, key, kLink, watcher.target});
-    call(exe::fn::director::destructTargetWatcher, &watcher);
+    endWatcher(&watcher);
 }
 void writeDepthCharge(Entity* charge, void* archive) {
     call(exe::fn::saved::writeBomb, charge, {archive});
@@ -235,3 +236,9 @@ extern "C" const x32::Fn k3a_006E09F0 = &x32::FnT<decltype(&::weapons::parts::bo
 extern "C" const x32::Fn k3a_006E6670 = &x32::FnT<decltype(&::weapons::parts::copyOwnerWatcher)>::adapt<x32::CC_THISCALL, &::weapons::parts::copyOwnerWatcher>; extern "C" void k3_006E6670(x32::Cpu& c) { k3a_006E6670(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_006E71B0 = &x32::FnT<decltype(&::weapons::parts::writeBullet)>::adapt<x32::CC_THISCALL, &::weapons::parts::writeBullet>; extern "C" void k3_006E71B0(x32::Cpu& c) { k3a_006E71B0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_007311B0 = &x32::FnT<decltype(&::weapons::parts::newTorpedoOrder)>::adapt<x32::CC_THISCALL, &::weapons::parts::newTorpedoOrder>; extern "C" void k3_007311B0(x32::Cpu& c) { k3a_007311B0(c); }   // K3 direct target (batch 6: adapter of this module)
+namespace weapons::own {
+void* fireMessage(void* room, u32 number) { return parts::newFireMessage(static_cast<parts::FireMessage*>(room), number); }
+void* kamikazeMessage(void* room, const void* target, const Vec3* towards) {
+    return parts::newKamikazeMessage(static_cast<parts::KamikazeMessage*>(room), static_cast<const parts::Entity*>(target), towards);
+}
+}  // namespace weapons::own

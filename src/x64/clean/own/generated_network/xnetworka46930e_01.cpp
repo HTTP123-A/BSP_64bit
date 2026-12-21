@@ -76,12 +76,6 @@ void XLiveSystem_JoinPlayer(XLiveSystem* self, Object_12* object, s32 arg2) {
         }
     }
     else if (!yes) exe::XLiveSession_JoinRemotePlayer(&xLiveSystem_0->field_2098, &local, arg2);
-    auto* xenonSystemManager = g_F8ABE8.get();
-    if (exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) && exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 2) {
-        const u64 activeXuid2 = exe::XenonSystemManager_GetActiveXuid(g_F8ABE8);
-        if (activeXuid2 != at<u64>(&local, 0)) return;
-        exe::XLiveSystem_RequestDownloadStorage(g_F8ABE8);
-    }
 }
 
 // A46B80

@@ -45,7 +45,7 @@ static void sendPlaces(Unit* leader, const Formation* formation) {
 }
 static Formation* shipFormation(const Group* group) {                        // null when no ship leads or nobody has joined it yet
     // as A11070 / A11690: front() of the list, the leader read twice; guard: an empty group has none
-    return frontMember(group) && isShip(frontMember(group)) ? frontMember(group)->formation.get() : nullptr;
+    return frontMember(group) && isShip(frontMember(group)) ? formationOf(frontMember(group)) : nullptr;
 }
 template <class NextPlace> static void placeShips(const Group* group, Formation* formation, NextPlace next) {         // next() = right and ahead of the leader, metres
     setFormationShape(formation, 0);
@@ -79,26 +79,28 @@ void standInBlock(Command* command) {
 
 // ---- directions
 static s32 enemyOf(const Group* group) { return group->side == 0 ? 1 : 0; }
-template <class Danger> static Vec3 mostDangerousWay(const Group* group, Danger danger) {                              // of twelve, 750 m long
-    constexpr s32 ways = 12;
-    constexpr float reach = 750.0f;
-    const Vec3 from = leaderPoint(group);
-    Vec3 best{};
+template <class Danger> static Vec3* mostDangerousWay(const Command* command, Vec3* best, Danger danger) {
+    constexpr float reach = 750.0f, step = kPi / 6.0f;
+    const s32 enemy = enemyOf(command->group.get());
     float most = -1e10f;
-    for (s32 i = 0; i < ways; ++i) {
-        const float angle = 2.0f * kPi * static_cast<float>(i) / ways;
-        const Vec3 way{std::sin(angle) * reach, 0.0f, std::cos(angle) * reach};
-        const float found = danger(Vec3{from.x + way.x, from.y, from.z + way.z}, enemyOf(group));
+    // Each step rounds to float, leaving one last sample just short of a full turn.
+    for (float angle = 0.0f; angle < 2.0f * kPi; angle += step) {
+        const Vec3 way{static_cast<float>(std::sin(double{angle})) * reach, 0.0f, static_cast<float>(std::cos(double{angle})) * reach};
+        const Vec3& from = leaderPoint(command->group.get());
+        const float found = danger(Vec3{from.x + way.x, from.y, from.z + way.z}, enemy);
         if (found > most) {
+            *best = way;
             most = found;
-            best = way;
         }
     }
     return best;
 }
-Vec3 wayToStrongerEnemy(const Group* group) { return mostDangerousWay(group, netDangerAt); }
-static Vec3* writeWayToDanger(const Command* command, Vec3* out) { return &(*out = mostDangerousWay(command->group.get(), dangerAt)); }
-static Vec3* writeWayToStrongerEnemy(const Command* command, Vec3* out) { return &(*out = wayToStrongerEnemy(command->group.get())); }
+static Vec3* writeWayToDanger(const Command* command, Vec3* out) { return mostDangerousWay(command, out, dangerAt); }
+static Vec3* writeWayToStrongerEnemy(const Command* command, Vec3* out) { return mostDangerousWay(command, out, netDangerAt); }
+Vec3 wayToStrongerEnemy(const Command* command) {
+    Vec3 way{};
+    return *writeWayToStrongerEnemy(command, &way);
+}
 
 // ---- the wedge
 static Point unitOf(const Point& way) {
@@ -131,7 +133,8 @@ void standInWedge(Command* command) {
     Formation* formation = shipFormation(group);
     if (!formation) return;
     // The game takes east and HEIGHT of the way to the danger, not east and north. So only its east part counts; kept, because the battles are tuned with it.
-    const Point way{mostDangerousWay(group, dangerAt).x, 0.0f};
+    Vec3 direction{};
+    const Point way{writeWayToDanger(command, &direction)->x, 0.0f};
     const Vec3 nose = noseOf(frontMember(group));
     const float heading = std::atan2(nose.x, nose.z), step = tuning().formationDistance;
     Point ahead = unitOf(turned(way, -heading)), aside = unitOf(turned(way, -heading + kPi / 2.0f));

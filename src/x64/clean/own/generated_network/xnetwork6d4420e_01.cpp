@@ -3,7 +3,7 @@
 #include "xnetwork6d4420e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork6d4420e {
+namespace game::xlayout6d4420e {
 namespace {
 // 6D4420
 void SessionMessage_AIRFIELD_CREATE_Destruct(SessionMessage* self) {
@@ -118,33 +118,6 @@ void SessionMessage_AIRFIELD_CREATE_Read(SessionMessage* self, s32 arg1) {
     }
 }
 
-// 6DB2F0
-void MarkerClasses_Clear() {
-    auto* child_0 = g_E19978->field_0.get();
-    Object_9 local{};
-    local.field_4.address = addressOf(child_0);
-    local.field_0 = game::exe::var::data::data_E19974;
-    for (;;) {
-        auto* object_10 = g_E19978.get();
-        if (child_0 == object_10) break;
-        auto* child_14 = child_0->field_14.get();
-        if (child_14) {
-            callVirtual(child_14, 0, {1});
-            child_0->field_14.address = 0;
-        }
-        exe::function_6D7C10(&local);
-        child_0 = local.field_4.get();
-    }
-    exe::MarkerClassRegistry_FullRootKeyDestruction(game::exe::var::data::data_E19974, g_E19978->field_4);
-    auto* object_102 = g_E19978.get();
-    object_102->field_4.address = addressOf(object_102);
-    auto* object_103 = g_E19978.get();
-    g_E1997C = 0;
-    object_103->field_0.address = addressOf(object_103);
-    auto* object_104 = g_E19978.get();
-    object_104->field_8.address = addressOf(object_104);
-}
-
 // 6E0660
 s32 SessionMessage_BOMB_CREATE_IsType(s32 arg1) {
     if (arg1 != 182 && arg1 != 71 && arg1 != 70) return 0;
@@ -185,6 +158,7 @@ SessionMessage* SessionMessage_BOMB_CREATE_Construct(SessionMessage* self, s32 a
     return self;
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Destruct), "auto_network", "SessionMessage_AIRFIELD_CREATE_Destruct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Destruct)},
     {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_StockSnapshot), "auto_network", "SessionMessage_AIRFIELD_CREATE_StockSnapshot", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_StockSnapshot)},
@@ -193,7 +167,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_Write), "auto_network", "SessionMessage_AIRFIELD_CREATE_Write", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Write)},
     {EXE_ROW(fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Construct), "auto_network", "SessionMessage_AIRFIELD_CREATE_Construct", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Construct)},
     {EXE_ROW(fn::network::SessionMessage_AIRFIELD_CREATE_Read), "auto_network", "SessionMessage_AIRFIELD_CREATE_Read", GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Read)},
-    {EXE_ROW(fn::other::BSP_MarkerClasses_Clear), "auto_network", "MarkerClasses_Clear", GAME_STDCALL(MarkerClasses_Clear)},
     {EXE_ROW(fn::network::SessionMessage_BOMB_CREATE_IsType), "auto_network", "SessionMessage_BOMB_CREATE_IsType", GAME_STDCALL(SessionMessage_BOMB_CREATE_IsType)},
     {EXE_ROW(fn::weapons::BSP_SessionMessage_BOMB_CREATE_Write), "auto_network", "SessionMessage_BOMB_CREATE_Write", GAME_MEMBER(SessionMessage_BOMB_CREATE_Write)},
     {EXE_ROW(fn::message::readBombCreate), "auto_network", "SessionMessage_BOMB_CREATE_Read", GAME_MEMBER(SessionMessage_BOMB_CREATE_Read)},
@@ -201,7 +174,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_006D4420 = GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Destruct); extern "C" void k3_006D4420(x32::Cpu& c) { k3a_006D4420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D4C70 = GAME_MEMBER(SessionMessage_AIRFIELD_CREATE_Construct); extern "C" void k3_006D4C70(x32::Cpu& c) { k3a_006D4C70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_006DB2F0 = GAME_STDCALL(MarkerClasses_Clear); extern "C" void k3_006DB2F0(x32::Cpu& c) { k3a_006DB2F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E0690 = GAME_MEMBER(SessionMessage_BOMB_CREATE_Write); extern "C" void k3_006E0690(x32::Cpu& c) { k3a_006E0690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E06F0 = GAME_MEMBER(SessionMessage_BOMB_CREATE_Read); extern "C" void k3_006E06F0(x32::Cpu& c) { k3a_006E06F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E0D20 = GAME_MEMBER(SessionMessage_BOMB_CREATE_Construct); extern "C" void k3_006E0D20(x32::Cpu& c) { k3a_006E0D20(c); }   // K3 direct target

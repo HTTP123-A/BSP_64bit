@@ -1,5 +1,6 @@
 // xcamera_and_input432750e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "own/auto/checked_iterators.h"
 #include "xcamera_and_input432750e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -16,48 +17,19 @@ CameraMover* CameraMover_ConstructBase(CameraMover* self) {
     self->field_10 = kTable_CameraMover_;
     self->field_24 = kTable_CameraMover__;
     tickRegistration->field_0 = kTable_CameraMover___;
-    Object_4 local{};
-    local.field_0 = 1.0f;
-    local.field_4 = 0.0f;
-    local.field_8 = 0.0f;
-    local.field_C = 0.0f;
-    local.field_10 = 0.0f;
-    local.field_14 = 1.0f;
-    local.field_18 = 0.0f;
-    local.field_1C = 0.0f;
-    local.field_20 = 0.0f;
-    local.field_24 = 0.0f;
-    local.field_28 = 1.0f;
-    local.field_2C = 0.0f;
-    local.field_30 = 0.0f;
-    local.field_34 = 0.0f;
-    local.field_38 = 0.0f;
-    local.field_3C = 1.0f;
-    exe::Matrix_Copy4x4X87(&self->field_2B8, &local);
-    local.field_0 = 1.0f;
-    local.field_4 = 0.0f;
-    local.field_8 = 0.0f;
-    local.field_C = 0.0f;
-    local.field_10 = 0.0f;
-    local.field_14 = 1.0f;
-    local.field_18 = 0.0f;
-    local.field_1C = 0.0f;
-    local.field_20 = 0.0f;
-    local.field_24 = 0.0f;
-    local.field_28 = 1.0f;
-    local.field_2C = 0.0f;
-    local.field_30 = 0.0f;
-    local.field_34 = 0.0f;
-    local.field_38 = 0.0f;
-    local.field_3C = 1.0f;
-    exe::Matrix_Copy4x4X87(&self->field_2F8, &local);
+    ::camera_input::beginMover(self);
+    auto& pose = ::camera_input::mover(self);
+    pose.aim = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
+    ::camera_input::publish(self);
+    std::memcpy(&self->field_2F8, pose.aim.data(), sizeof(pose.aim));
     self->field_184 = 4;
     self->field_C4 = 76;
     self->camera = 0;
-    self->field_1C0 = 0.0f;
-    self->field_1C8 = 0.0f;
+    pose.shake = pose.minimum = 0.0f;
+    ::camera_input::publish(self);
     auto* singleton = exe::GlobalConfig_GetSingleton(0);
-    self->field_1C4 = singleton->field_78;
+    pose.maximum = singleton->field_78;
+    ::camera_input::publish(self);
     auto* singleton2 = exe::GlobalConfig_GetSingleton(0);
     self->field_1CC = singleton2->field_7C;
     self->field_1D0 = 0.0f;
@@ -88,7 +60,8 @@ void CameraMover_SetTargetAndMode(CameraMover* self, s32 arg1, s32 arg2) {
         auto* child_538 = child_3AC->field_538.get();
         if (self->field_3E8 == 0) {
             auto* singleton = exe::GameSettings_GetSingleton(0);
-            self->field_3A4 = singleton->field_450 * child_538->field_A0;
+            ::camera_input::mode(self).distance = singleton->field_450 * child_538->field_A0;
+            ::camera_input::publish(self);
         }
     }
     if (self->field_3E8 == 0) {

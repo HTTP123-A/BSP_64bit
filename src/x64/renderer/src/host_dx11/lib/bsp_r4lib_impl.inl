@@ -36,6 +36,7 @@ bool Init(const InitDesc& d) {
 
 size_t Submit(const void* data, size_t bytes) {
     if (!s_on || !data) return 0;
+    if (audit::frames) audit::began=gpuQpc();
     const uint8_t* p = (const uint8_t*)data; size_t o = 0;
     while (o + sizeof(Rec) <= bytes) {
         const Rec* r = (const Rec*)(p + o);
@@ -46,6 +47,7 @@ size_t Submit(const void* data, size_t bytes) {
         if (r->op != OP_WRAP) routeRec(r);
         s_recs++; o += r->size;
     }
+    if (audit::frames) audit::replay+=gpuQpcMs(audit::began,gpuQpc());
     return o;
 }
 

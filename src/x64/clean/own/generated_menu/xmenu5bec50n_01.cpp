@@ -1,5 +1,6 @@
 // xmenu5bec50n_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xmenu5bec50n_calls.h"
 
 namespace game::xmenu5bec50n {
@@ -187,13 +188,13 @@ void HudMinimapScreen_Register(HudMinimapScreen* self) {
     exe::Material_SetTextureSlot(material_20, 1, result2);
     if (result2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&result2->field_4}) == 0) callVirtual(result2, 0);
     auto* game2 = g_E188A8.get();
-    const float x_7124 = game2->field_7124;
-    self->field_2C = game2->box;
+    const float x_7124 = ::map::edgeOf(game2).north;
+    self->field_2C = ::map::edgeOf(game2).west;
     self->field_30 = x_7124;
     auto* game3 = g_E188A8.get();
-    const float x_7130 = game3->field_7130;
+    const float x_7130 = ::map::edgeOf(game3).south;
     auto* p2 = &self->field_2C;
-    self->field_34 = game3->field_7128;
+    self->field_34 = ::map::edgeOf(game3).east;
     self->field_38 = x_7130;
     advance(&string, 16)->construct(pointer<char>(kText_cWorldBorderNWSE));
     exe::Material_RegisterFloat4ArrayParameter(material_20, advance(&string, 16), p2, 1);

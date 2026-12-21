@@ -1,0 +1,13 @@
+type	Threat
+shell	Threat	124
+native	ThreatTrack
+field	0	14	-	-	ignore(observer links)
+field	14	4	unit	unit	ptr->ptr
+field	18	F0	curve	curve	copy
+field	108	4	untilUpdate	untilUpdate	copy
+field	10C	C	way	way	copy
+field	118	4	heading	heading	copy
+field	11C	4	distance	distance	copy
+field	120	4	strength	strength	copy
+row	9E6170	isNear	use
+row	9E6240	update	use

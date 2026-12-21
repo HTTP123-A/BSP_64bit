@@ -1,5 +1,6 @@
 // xmenu5efba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/shared/containers.h"
 #include "xmenu5efba0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -9,7 +10,7 @@ namespace {
 // 5EFBA0
 s32 NativeStringVector_FindCaseInsensitive(Object_1* self, Object_2* actualKey) {
     auto* child_0 = self->field_0.get();
-    const u32 value = addressOf(child_0 + self->field_4);
+    const u32 value = addressOf(elementAt(self->field_0, self->field_4));
     for (; addressOf(child_0) < value; ++child_0) {
         const s32 value_0 = child_0->field_0;
         const s32 value_02 = actualKey->field_0;

@@ -72,11 +72,12 @@ void setInvincible(const Airfield* a, float share) {
     call(::game::exe::fn::planes::setInvincible, a, {share});
     for (const Hangar& h : a->hangars) callVirtual(h.building.get(), 61, {share});
 }
+void refreshTargets(const Airfield* a) { call(::game::exe::fn::planes::findTargets, a); }
 void restore(Airfield* a) {
     call(::game::exe::fn::planes::restoreHealth, a);
     for (const Hangar& h : a->hangars) callVirtual(h.building.get(), 110);
     a->isClosed = a->isBlocked = 0;
-    call(::game::exe::fn::planes::findTargets, a);
+    refreshTargets(a);
 }
 void step(u8* part, float seconds) {                                         // part = the second base of the object
     auto* a = reinterpret_cast<Airfield*>(part - 0x310);
@@ -98,7 +99,7 @@ void checkLosses(Airfield* a) {
         if (a->canBeCaptured) { const OwnedString reason("InferiorFailure"); callVirtual(a, 101, {&reason, 0}); }
         else callVirtual(a, 28, {0});
     }
-    call(::game::exe::fn::planes::findTargets, a);
+    refreshTargets(a);
 }
 
 // ---- hangars
@@ -113,13 +114,13 @@ void findTargets(Airfield* a) {
 }
 Vec3* anyTarget(const Airfield* a, Vec3* out, u32, u32, u32, u32, u32, u32) {
     if (a->targetCount == 0) { *out = {0.0f, 0.0f, 0.0f}; return out; }
-    const float pick = a->targetCount > 1 ? callFloat(::game::exe::fn::random::between, 1, {0.0f, static_cast<float>(a->targetCount - 1)}) : 0.0f;
+    const float pick = a->targetCount > 1 ? randomBetween(1, 0.0f, static_cast<float>(a->targetCount - 1)) : 0.0f;
     *out = a->targets[static_cast<s32>(pick)];
     return out;
 }
 bool isNearTarget(Airfield* a, float x, float, float z) {
     const Guard guard(at<Ref<void>>(call<void*>(::game::exe::fn::planes::targetLock, 0), 4).get());
-    call(::game::exe::fn::planes::findTargets, a);
+    refreshTargets(a);
     for (s32 i = 0; i < a->targetCount; ++i) {
         const float dx = a->targets[i].x - x, dz = a->targets[i].z - z;
         if (dx * dx + dz * dz < 15.0f * 15.0f) return true;
@@ -139,8 +140,8 @@ void* pathOut(const Airfield* a) {                                           // 
     return best;
 }
 Unit* usableHangar(const Airfield* a) {
-    for (const Hangar& h : a->hangars) if (h.building->isActive()) return h.building.get();
-    return nullptr;
+    const Hangar* found = a->hangars.findWalking([](const Hangar& h) { return h.building->isActive(); });
+    return found ? found->building.get() : nullptr;
 }
 void listHangars(const Airfield* a, void* list) {
     for (const Hangar& h : a->hangars) if (stands(h)) { const Ref<Unit> one = h.building; call(::game::exe::fn::planes::appendUnit, list, {&one}); }
@@ -170,7 +171,7 @@ struct RunwayBody {
     float halfWidth, halfLength;
 };
 RunwayBody* makeRunway(RunwayBody* b, Airfield* field, float width, float length, u32 node) {
-    const Vec3 zero = global<Vec3>(::game::exe::var::nowhere);
+    const Vec3 zero = kNoVector;
     *b = {::game::exe::vtable::PlanesRunway, zero, zero, node, {addressOf(field)}, width * 0.5f, length * 0.5f};
     const Vec3 half{b->halfWidth, -0.5f, b->halfLength}, behind{0.0f, 0.0f, 1.0f};
     const Vec3 high = half + behind, low = Vec3{-half.x, -0.5f, -half.z} + behind;

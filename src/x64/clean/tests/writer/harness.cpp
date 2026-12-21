@@ -1,9 +1,14 @@
 // harness.cpp - start of the test program: maps the exe as the oracle does, then runs the groups named on the command line (none = all).
+#include "../../own/native64/marshal.h"
 #include "harness.h"
+#include "own/shared/k3_direct.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdarg>
 #include <thread>
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 
 namespace x32 {
 extern Rep* g_rep;
@@ -19,6 +24,7 @@ extern std::string g_note;
 }
 namespace ori { x32::Fn* slot_of(x32::u32 va); }                           // where the function that stands there now is written down
 namespace test {
+bool (*hasStandIn)(u32) = nullptr;
 extern bool quickReset, resetGlobals, quiet, calleesAreMadeUp;
 void (*putNotes)() = nullptr;
 namespace {
@@ -53,7 +59,8 @@ void putOurs(bool isOurs) {
         }
     }
     for (const Row& w : rows)
-        if (*w.slot == (isOurs ? w.original : w.rep->fn)) x32::set_fn(w.rep->va, isOurs ? w.rep->fn : w.original, w.rep->name);   // else a note taker stands there: it stays
+        if ((!hasStandIn || !hasStandIn(w.rep->va)) && *w.slot == (isOurs ? w.original : w.rep->fn))
+            x32::set_fn(w.rep->va, isOurs ? w.rep->fn : w.original, w.rep->name);
     if (isOurs && putNotes) putNotes();
 }
 }  // namespace
@@ -70,6 +77,8 @@ u32 Run::operator()(u32 function, Word self, std::initializer_list<Word> argumen
     x32::Fn body = own ? bodyOf(function) : x32::core_fn(function);
     if (!body) { status = -1; return 0; }
     if (!own && countingCopy) if (const x32::Fn counted = countingCopy(function)) body = counted;
+    // Fixtures can initialize owners directly. The reference reads their shells.
+    if (!own) game::native64::exportEverything();
     putOurs(own);
     Cpu& c = cpu();                                                       // the whole case runs inside one stay in the guest
     const Cpu before = c;
@@ -85,6 +94,7 @@ u32 Run::operator()(u32 function, Word self, std::initializer_list<Word> argumen
     if (c.ebx != ebx || c.esi != esi || c.edi != edi || c.ebp != 0x44444444) status = 100;
     if (isCounted) popped = popped * 31 + c.esp - entry;
     number = ((c.top - before.top) & 7) ? c.st[c.top & 7] : 0.0;
+    if (own) game::native64::exportEverything();                          // a test reads the shells; what our rows keep in 64-bit owners is written back first (U4 of B10.105: every ship stood still)
     result = c.eax;                                                       // the side stays until the stay ends (check() puts the exe back): all runs
     c.esp = before.esp; c.ebx = before.ebx; c.esi = before.esi; c.edi = before.edi; c.ebp = before.ebp; c.top = before.top;
     return result;
@@ -152,6 +162,7 @@ void compare(const char* name, u32 function, int rounds, const Case& make) {
             status = 0;
             popped = 0;
             freshHeap();
+            bsp_owners_reset();                                           // made-up objects lie at the same addresses in every case
             current = &make; currentRun = &run; currentRandom = &random; currentAnswer = &answer[side];
             Cpu c;
             std::memset(static_cast<void*>(&c), 0, sizeof c);
@@ -191,6 +202,8 @@ static int work(int count, char** names) {
     std::string error;
     const char* exe = std::getenv("ORA_EXE");
     if (!ori::load(exe ? exe : "C:/BSP/BSP_Source/out/ref/bsp_hybrid.exe", error)) { std::printf("exe not mapped: %s\n", error.c_str()); return 2; }
+    // Direct calls must see the same test callbacks as the translated code.
+    x32::k3_hook = [](x32::Fn, x32::u32 va, x32::Cpu& c) { x32::call(c, va); };
     if (count > 2) test::filter = names[2];
     for (test::Group* g = test::groups; g; g = g->next)
         if (count < 2 || !std::strcmp(names[1], g->name) || !std::strcmp(names[1], "all")) g->run();
@@ -199,6 +212,7 @@ static int work(int count, char** names) {
 }
 int main(int count, char** names) {
 #if defined(_WIN32)
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     if (!std::getenv("ORA_CHILD")) return ori::relaunch();
 #endif
     int result = 0;

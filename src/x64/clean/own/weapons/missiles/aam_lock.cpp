@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // aam_lock.cpp - the air-to-air lock of the player's jet in the game (aam_lock.h has the logic and the looks).
 // Goes ROUND the HUD of the plane (609BD0 HudPlaneScreen_UpdateInstruments, game thread, every frame; put on by aam_lock_install like the
 // missile symbols of missile_map.cpp). After the game has placed its crosses:
@@ -69,8 +70,8 @@ const Spec* aamInHand(const Plane* plane, bool& carries) {
     const u32 selected = global<u32>(exe::var::ultra::ultra_1255000) == addressOf(plane) ? global<u32>(exe::var::ultra::ultra_125500C) : 0;
     const Spec* any = nullptr;
     carries = false;
-    for (s32 i = 0; i < plane->rackCount && i < game::limits::kRacksPerPlane; ++i) {
-        const Gun* rack = plane->racks[i].get();
+    for (s32 i = 0; i < game::planes::bayOf(plane).count && i < game::limits::kRacksPerPlane; ++i) {
+        const Gun* rack = game::planes::bayOf(plane).rack<Gun>(i);
         const Spec* spec = aamOf(rack);
         if (!spec) continue;
         carries = true;

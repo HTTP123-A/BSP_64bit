@@ -1,13 +1,7 @@
-// frame_jobs.cpp - the game's own job list: the game thread writes jobs into it, starts it and works on it together with the game's worker threads.
-// In the exe every start costs, for each worker, two event calls, ResumeThread and a wait until that worker has woken up and gone to sleep again. Here the workers look at a counter: one that
-// is still awake needs no system call, only as many are woken as there are jobs, and the game thread waits for the jobs and not for the workers.
-// The jobs, their order (last one first) and the rule that all are done when start() returns are the exe's.
+// The game creates the guest threads and joins their handles at shutdown.
+#include "frame_queue.h"
 #include "game.h"
 #include "limits.h"
-#include "os_sync.h"
-#include <intrin.h>
-#include <algorithm>
-#include <atomic>
 #include <utility>
 #include "../exe/addresses.h"
 #pragma comment(lib, "synchronization.lib")
@@ -15,9 +9,6 @@
 namespace game {
 namespace {
 constexpr s32 kMostJobs = limits::kMostFrameJobs;                            // shared/limits.h: fixed by the game's JobList
-constexpr s32 kAwakeMicroseconds = 40, kWaitMicroseconds = 60;               // how long a worker looks for new jobs, the game thread for the last ones, before they sleep
-constexpr u32 kLookAgainMilliseconds = 50;                                   // nobody relies on being woken: a sleeper looks again by itself. A job that a worker has begun is waited for, as in the exe: it cannot be done twice
-
 struct Job { Ref<void> target; u32 argument; };
 struct JobList {
     u32 table;
@@ -33,57 +24,34 @@ static_assert(offsetof(JobList, workers) == 0x14 && offsetof(JobList, count) == 
 struct Board {                                                               // what the threads share about one list
     std::atomic<u32> list;
     std::atomic<bool> isResumed;
-    alignas(64) std::atomic<u64> open;                                       // number of the start << 32 | jobs nobody has taken
-    alignas(64) std::atomic<u32> start;                                      // a worker sleeps on it
-    std::atomic<s32> asleep;
-    alignas(64) std::atomic<s32> unfinished;                                 // the game thread sleeps on it
-    std::atomic<bool> isWaitedFor;
+    frame::Queue queue;
+    std::atomic<int> exiting;
 };
 Board g_boards[8];
 
 Board* boardOf(const JobList* list) {
     const u32 address = addressOf(list);
+    for (Board& b : g_boards) if (b.list.load() == address) return &b;
     for (Board& b : g_boards) {
         u32 nobody = 0;
-        if (b.list.load() == address || b.list.compare_exchange_strong(nobody, address) || nobody == address) return &b;
+        if (b.list.compare_exchange_strong(nobody, address) || nobody == address) return &b;
     }
     x32::gstop(x32::cur(), "frame_jobs: more than 8 job lists");
 }
-u64 ticksOf(s32 microseconds) {
-    static const u64 perMicrosecond = [] {                                   // 2 ms, once per process, when the first list starts
-        os::LARGE_INTEGER rate, from, now;
-        os::QueryPerformanceFrequency(&rate);
-        os::QueryPerformanceCounter(&from);
-        const u64 ticks = __rdtsc();
-        do os::QueryPerformanceCounter(&now); while ((now.QuadPart - from.QuadPart) * 500 < rate.QuadPart);
-        return (__rdtsc() - ticks) * rate.QuadPart / (now.QuadPart - from.QuadPart) / 1000000;
-    }();
-    return perMicrosecond * microseconds;
-}
-void takeJobs(JobList* list, Board& board, u32 start) {
-    for (u64 open = board.open.load();;) {
-        if (static_cast<u32>(open >> 32) != start || static_cast<u32>(open) == 0) return;
-        if (!board.open.compare_exchange_weak(open, open - 1)) continue;
-        Job& job = list->jobs[static_cast<u32>(open) - 1];
-        callVirtual(job.target.get(), 0, {job.argument});
-        job = {};
-        if (board.unfinished.fetch_sub(1) == 1 && board.isWaitedFor.load()) os::WakeByAddressAll(&board.unfinished);
-        open = board.open.load();
+void leaveBoard(Board& board) {
+    // StopWorkers joins all handles before the list can be used again.
+    if (board.exiting.fetch_sub(1) == 1) {
+        board.queue.ending.store(false);
+        board.queue.epoch.store(0);
+        board.isResumed.store(false);
+        board.list.store(0);
     }
 }
-void waitForJobs(Board& board) {
-    const u64 from = __rdtsc(), most = ticksOf(kWaitMicroseconds);
-    while (board.unfinished.load(std::memory_order_acquire) != 0) {
-        if (__rdtsc() - from < most) { _mm_pause(); continue; }
-        board.isWaitedFor.store(true);
-        for (s32 left; (left = board.unfinished.load()) != 0;) os::WaitOnAddress(&board.unfinished, &left, sizeof left, kLookAgainMilliseconds);
-        board.isWaitedFor.store(false);
-    }
-}
-void wake(Board& board, s32 wanted) {
-    if (board.asleep.load() == 0) return;                                    // everybody is awake and sees the new number
-    if (wanted >= board.asleep.load()) os::WakeByAddressAll(&board.start);
-    else for (s32 i = 0; i < wanted; ++i) os::WakeByAddressSingle(&board.start);
+
+void execute(JobList* list, int index) {
+    Job& job = list->jobs[index];
+    callVirtual(job.target.get(), 0, {job.argument});
+    job = {};
 }
 void resumeThreads(const JobList* list, Board& board) {                      // the game makes them asleep; nothing stops them again
     if (board.isResumed.exchange(true)) return;
@@ -95,43 +63,30 @@ void start(JobList* list, u8 withWorkers) {
     auto* scope = reinterpret_cast<volatile long*>(&x32::m32(::game::exe::var::shared::scopeCount));
     _InterlockedIncrement(scope);
     list->isRunning = 1;
-    if (withWorkers) resumeThreads(list, board);
-    if (list->isEnding) {
-        board.start.fetch_add(1);
-        os::WakeByAddressAll(&board.start);
-    }
+    if (withWorkers && (list->count > 1 || list->isEnding)) resumeThreads(list, board);
     for (s32 count = list->count; count > 0;) {
-        board.unfinished.store(count);
-        const u32 number = board.start.load() + 1;
-        board.open.store(static_cast<u64>(number) << 32 | static_cast<u32>(count));
-        board.start.store(number);
-        if (withWorkers && count > 1) wake(board, std::min(list->workers, count - 1));
-        takeJobs(list, board, number);
-        waitForJobs(board);
+        board.queue.run(count, withWorkers ? list->workers : 0, [list](int i) { execute(list, i); });
         const s32 added = list->count - count;                               // by the jobs themselves: not seen in the exe, but then they run too
         for (s32 i = 0; i < added; ++i) list->jobs[i] = std::exchange(list->jobs[count + i], {});
         list->count = count = added;
     }
     list->count = 0;
     list->isRunning = 0;
+    if (list->isEnding) {
+        if (list->workers > 0) {
+            board.exiting.store(list->workers + 1);
+            board.queue.stop();
+            leaveBoard(board);
+        } else board.list.store(0);
+    }
     _InterlockedDecrement(scope);
 }
 void worker(JobList* list) {                                                 // the life of one worker thread
     call(::game::exe::fn::shared::threadBegins, 0);
     Board& board = *boardOf(list);
-    const u64 most = ticksOf(kAwakeMicroseconds);
-    for (u32 seen = 0; !list->isEnding;) {
-        const u64 from = __rdtsc();
-        while (board.start.load(std::memory_order_acquire) == seen && !list->isEnding) {
-            if (__rdtsc() - from < most) { _mm_pause(); continue; }
-            board.asleep.fetch_add(1);
-            if (!list->isEnding) os::WaitOnAddress(&board.start, &seen, sizeof seen, 10 * kLookAgainMilliseconds);
-            board.asleep.fetch_sub(1);
-        }
-        seen = board.start.load();
-        takeJobs(list, board, seen);
-    }
+    board.queue.work([list](int i) { execute(list, i); });
     call(::game::exe::fn::shared::threadEnds, 0);
+    leaveBoard(board);
 }
 
 x32::Rep rows[] = {

@@ -1,6 +1,7 @@
 // xai9d4e30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9d4e30e_calls.h"
+#include "own/ai/path_plan.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9d4e30e {
@@ -86,325 +87,18 @@ void ShipAiPathNode_ObserverDestructBody2(ShipAiPathNode* self) {
     exe::ShipAiPathNode_ObserverDestructBody(self);
 }
 
-// 9D7AF0
-// to polish: block left with break, long
-Object_12* ShipAi_ObstacleNodePassCorner(ShipAi* self, Object_12* object, Object_13* object2, u32) {
-    if (self->field_68 != 0) {
-        object->field_0 = self->field_44;
-        object->field_4 = self->field_48;
-        return object;
-    }
-    float x{};
-    float x2{};
-    float x3{};
-    float x4{};
-    float x5{};
-    float x6{};
-    do {
-        const float x7 = object2->field_4 - self->field_48;
-        const float x8 = object2->field_0 - self->field_44;
-        const float x9 = self->field_4C * x8 + self->field_50 * x7;
-        const float x10 = x8 * self->field_54 + x7 * self->field_58;
-        float x11{};
-        float x12{};
-        float x13{};
-        float x_44{};
-        float x14{};
-        float x15{};
-        float x16{};
-        float x_442{};
-        float x17{};
-        float x18{};
-        if (self->field_88 == 1) {
-            if (!(x9 >= 0.0f)) {
-                if (x10 >= 0.0f) {
-                    const float x_5C = self->field_5C;
-                    const float x_60 = self->field_60;
-                    x5 = self->field_54 * x_60;
-                    x2 = x_60 * self->field_58;
-                    x = self->field_48 - x_5C * self->field_50;
-                    x6 = self->field_44 - x_5C * self->field_4C;
-                    if (x_5C >= -x9) break;
-                    x4 = x6 - x5;
-                    x3 = x - x2;
-                    object->field_0 = x4;
-                    object->field_4 = x3;
-                    return object;
-                }
-                const float x_602 = self->field_60;
-                x5 = self->field_54 * x_602;
-                x2 = x_602 * self->field_58;
-                const float x_5C2 = self->field_5C;
-                x16 = self->field_4C * x_5C2;
-                x11 = x_5C2 * self->field_50;
-                x_442 = self->field_44;
-                if (x_602 >= -x10) {
-                    x6 = x_442 - x16;
-                    x = self->field_48 - x11;
-                    x4 = x6 - x5;
-                    x3 = x - x2;
-                    object->field_0 = x4;
-                    object->field_4 = x3;
-                    return object;
-                }
-                x6 = x_442 + x16;
-                x = self->field_48 + x11;
-                x4 = x6 - x5;
-                x3 = x - x2;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-            if (!(x10 >= 0.0f)) {
-                const float x_5C3 = self->field_5C;
-                const float x_603 = self->field_60;
-                x5 = self->field_54 * x_603;
-                x2 = x_603 * self->field_58;
-                x = self->field_48 + x_5C3 * self->field_50;
-                x6 = x_5C3 * self->field_4C + self->field_44;
-                if (!(x_5C3 >= x9)) break;
-                x4 = x6 - x5;
-                x3 = x - x2;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-            const float x_604 = self->field_60;
-            x12 = self->field_54 * x_604;
-            if (x_604 >= x10) {
-                const float x_5C4 = self->field_5C;
-                x4 = self->field_44 + x_5C4 * self->field_4C + x12;
-                x3 = self->field_48 + x_5C4 * self->field_50 + x_604 * self->field_58;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-            x14 = x_604 * self->field_58;
-            const float x_5C5 = self->field_5C;
-            x13 = x_5C5 * self->field_4C;
-            x15 = x_5C5 * self->field_50;
-            x_44 = self->field_44;
-        }
-        else {
-            if (!(0.0f > x9)) {
-                if (x10 >= 0.0f) {
-                    const float x_5C6 = self->field_5C;
-                    const float x_605 = self->field_60;
-                    if (x_5C6 >= x9) {
-                        x12 = x_605 * self->field_54;
-                        x14 = x_605 * self->field_58;
-                        x18 = x_5C6 * self->field_4C + self->field_44;
-                        x17 = self->field_48 + x_5C6 * self->field_50;
-                        x4 = x18 + x12;
-                        x3 = x17 + x14;
-                        object->field_0 = x4;
-                        object->field_4 = x3;
-                        return object;
-                    }
-                    x5 = self->field_54 * x_605;
-                    x2 = x_605 * self->field_58;
-                    x16 = x_5C6 * self->field_4C;
-                    x11 = x_5C6 * self->field_50;
-                }
-                else {
-                    const float x_606 = self->field_60;
-                    x5 = self->field_54 * x_606;
-                    x2 = x_606 * self->field_58;
-                    const float x_5C7 = self->field_5C;
-                    x16 = x_5C7 * self->field_4C;
-                    x11 = x_5C7 * self->field_50;
-                    if (!(x_606 >= -x10)) {
-                        x_442 = self->field_44;
-                        x6 = x_442 - x16;
-                        x = self->field_48 - x11;
-                        x4 = x6 - x5;
-                        x3 = x - x2;
-                        object->field_0 = x4;
-                        object->field_4 = x3;
-                        return object;
-                    }
-                }
-                x6 = x16 + self->field_44;
-                x = self->field_48 + x11;
-                x4 = x6 - x5;
-                x3 = x - x2;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-            if (!(x10 >= 0.0f)) {
-                const float x_5C8 = self->field_5C;
-                const float x_607 = self->field_60;
-                x5 = x_607 * self->field_54;
-                x2 = x_607 * self->field_58;
-                x = self->field_48 - x_5C8 * self->field_50;
-                x6 = self->field_44 - x_5C8 * self->field_4C;
-                if (!(x_5C8 >= -x9)) break;
-                x4 = x6 - x5;
-                x3 = x - x2;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-            const float x_608 = self->field_60;
-            x12 = x_608 * self->field_54;
-            x14 = x_608 * self->field_58;
-            const float x_5C9 = self->field_5C;
-            x13 = self->field_4C * x_5C9;
-            x15 = x_5C9 * self->field_50;
-            x_44 = self->field_44;
-            if (!(x_608 >= x10)) {
-                x18 = x_44 + x13;
-                x17 = self->field_48 + x15;
-                x4 = x18 + x12;
-                x3 = x17 + x14;
-                object->field_0 = x4;
-                object->field_4 = x3;
-                return object;
-            }
-        }
-        x18 = x_44 - x13;
-        x17 = self->field_48 - x15;
-        x4 = x18 + x12;
-        x3 = x17 + x14;
-        object->field_0 = x4;
-        object->field_4 = x3;
-        return object;
-    } while (false);
-    x4 = x6 + x5;
-    x3 = x + x2;
-    object->field_0 = x4;
-    object->field_4 = x3;
-    return object;
-}
-
-// 9D8860
-Object_14* ShipAi_ObstacleNodeSupportPoint(ShipAi* self, Object_14* object, Object_15* object2) {
-    if (self->field_68 != 0) {
-        object->field_0 = self->field_44;
-        object->field_4 = self->field_48;
-        return object;
-    }
-    const float x_4 = object2->field_4;
-    const float x_0 = object2->field_0;
-    const float x = self->field_4C * x_0 + self->field_50 * x_4;
-    const float x2 = x_0 * self->field_54 + x_4 * self->field_58;
-    float x3{};
-    float x4{};
-    float x5{};
-    float x6{};
-    float x7{};
-    float x8{};
-    if (x >= 0.0f) {
-        const float x_60 = self->field_60;
-        x4 = self->field_54 * x_60;
-        x5 = x_60 * self->field_58;
-        const float x_5C = self->field_5C;
-        if (x2 >= 0.0f) {
-            x7 = self->field_44 + self->field_4C * x_5C + x4;
-            x3 = x5 + self->field_48 + x_5C * self->field_50;
-            object->field_0 = x7;
-            object->field_4 = x3;
-            return object;
-        }
-        x8 = self->field_44 + x_5C * self->field_4C;
-        x6 = self->field_48 + x_5C * self->field_50;
-    }
-    else {
-        const float x_602 = self->field_60;
-        x4 = self->field_54 * x_602;
-        x5 = x_602 * self->field_58;
-        const float x_5C2 = self->field_5C;
-        x8 = self->field_44 - self->field_4C * x_5C2;
-        x6 = self->field_48 - x_5C2 * self->field_50;
-        if (x2 >= 0.0f) {
-            x7 = x8 + x4;
-            x3 = x6 + x5;
-            object->field_0 = x7;
-            object->field_4 = x3;
-            return object;
-        }
-    }
-    x7 = x8 - x4;
-    x3 = x6 - x5;
-    object->field_0 = x7;
-    object->field_4 = x3;
-    return object;
-}
-
-// 9D8A30
-Object_16* ShipAi_ObstacleNodeClosestPoint(ShipAi* self, Object_16* object, Object_17* object2) {
-    if (self->field_68 != 0) {
-        object->field_0 = self->field_44;
-        object->field_4 = self->field_48;
-        return object;
-    }
-    const float x = -self->field_5C;
-    const float x2 = object2->field_4 - self->field_48;
-    const float x3 = object2->field_0 - self->field_44;
-    float x4 = self->field_50 * x2 + x3 * self->field_4C;
-    if (x > x4) {
-        x4 = x;
-    }
-    else {
-        const float x_5C = self->field_5C;
-        if (x4 > x_5C) x4 = x_5C;
-    }
-    const float x5 = -self->field_60;
-    float x6 = x3 * self->field_54 + x2 * self->field_58;
-    if (x5 > x6) {
-        x6 = x5;
-    }
-    else {
-        const float x_60 = self->field_60;
-        if (x6 > x_60) x6 = x_60;
-    }
-    const float x7 = self->field_44 + self->field_4C * x4 + self->field_54 * x6;
-    const float x8 = self->field_48 + x4 * self->field_50 + x6 * self->field_58;
-    object->field_0 = x7;
-    object->field_4 = x8;
-    return object;
-}
-
-// 9D91D0
-ShipAiPathNode* function_9D91D0(ShipAiPathNode* self, u32 arg1) {
-    auto* next = self->next.get();
-    self->table = kTable_ShipAiPathNode_;
-    if (next) {
-        if (next->field_2C == 0) {
-            callVirtual(next, 0, {1});
-        }
-        else {
-            next->field_28 = 0;
-        }
-        self->next.address = 0;
-    }
-    auto* other = self->other.get();
-    if (other) {
-        if (other->field_28 == 0) {
-            callVirtual(other, 0, {1});
-        }
-        else {
-            other->field_2C = 0;
-        }
-        self->other.address = 0;
-    }
-    if (arg1 & 1) exe::free(self);
-    return self;
-}
-
 // 9D98C0
-void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
+void drawTree(const game::ai::PathNode* self) {
     DebugDraw debugDraw{};
-    if (self->shipAiDebug_20) {
-        auto* shipAiDebug_20 = self->shipAiDebug_20.get();
-        debugDraw.field_C = self->field_18;
-        const float x_1C = self->field_1C;
+    if (self->next) {
+        const auto* next = self->next;
+        debugDraw.field_C = self->place.x;
+        const float x_1C = self->place.y;
         debugDraw.field_10 = 1e+01f;
         debugDraw.field_14 = x_1C;
-        debugDraw.field_0 = shipAiDebug_20->field_18;
+        debugDraw.field_0 = next->place.x;
         debugDraw.field_4 = 1e+01f;
-        debugDraw.field_8 = shipAiDebug_20->field_1C;
+        debugDraw.field_8 = next->place.y;
         debugDraw.field_18 = 1.0f;
         debugDraw.field_1C = 1.0f;
         debugDraw.field_20 = 1.0f;
@@ -417,7 +111,7 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
             g_F8A6C0 = 1.0f;
         }
         exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6B4, 2e+01f, &debugDraw.field_18, 1);
-        if (self->field_31 == 0) {
+        if (self->isNextDone == 0) {
             const u32 global_F8A6B0 = g_F8A6B0;
             if (!(global_F8A6B0 & 1)) {
                 const u32 value = global_F8A6B0 | 1;
@@ -450,17 +144,17 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
             }
             exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(game::exe::var::data::data_F8A6B4), global<s32>(game::exe::var::data::data_F8A6B8), global<s32>(game::exe::var::data::data_F8A6BC), global<s32>(game::exe::var::data::data_F8A6C0));
         }
-        exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_20);
+        drawTree(next);
     }
-    if (!self->shipAiDebug_24) return;
-    auto* shipAiDebug_24 = self->shipAiDebug_24.get();
-    debugDraw.field_C = self->field_18;
-    const float x_1C2 = self->field_1C;
+    if (!self->other) return;
+    const auto* other = self->other;
+    debugDraw.field_C = self->place.x;
+    const float x_1C2 = self->place.y;
     debugDraw.field_10 = 1e+01f;
     debugDraw.field_14 = x_1C2;
-    debugDraw.field_0 = shipAiDebug_24->field_18;
+    debugDraw.field_0 = other->place.x;
     debugDraw.field_4 = 1e+01f;
-    debugDraw.field_8 = shipAiDebug_24->field_1C;
+    debugDraw.field_8 = other->place.y;
     debugDraw.field_18 = 1.0f;
     debugDraw.field_1C = 1.0f;
     debugDraw.field_20 = 1.0f;
@@ -473,7 +167,7 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
         g_F8A6C0 = 1.0f;
     }
     exe::DebugDraw_WireSphereMarker(&debugDraw, game::exe::var::data::data_F8A6B4, 2e+01f, &debugDraw.field_18, 1);
-    if (self->field_32 != 0) {
+    if (self->isOtherDone != 0) {
         if (!(g_F8A6C4 & 1)) {
             global<u32>(game::exe::var::data::data_F8A6C4) |= 1;
             g_F8A6B4 = 0.0f;
@@ -482,7 +176,7 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
             g_F8A6C0 = 1.0f;
         }
         exe::DebugDraw_LineRgbaFloatsOneColour(&debugDraw.field_C, &debugDraw, global<s32>(game::exe::var::data::data_F8A6B4), global<s32>(game::exe::var::data::data_F8A6B8), global<s32>(game::exe::var::data::data_F8A6BC), global<s32>(game::exe::var::data::data_F8A6C0));
-        exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_24);
+        drawTree(other);
         return;
     }
     const u32 global_F8A6B02 = g_F8A6B0;
@@ -506,8 +200,9 @@ void ShipAiDebug_DrawPathTree(ShipAiDebug* self) {
     const s32 value9 = global<s32>(game::exe::var::data::data_F8A6A8);
     const s32 value10 = global<s32>(game::exe::var::data::data_F8A6AC);
     exe::DebugDraw_LineRgbaFloats(&debugDraw.field_C, &debugDraw, value7, value8, value9, value10, value7, value8, value9, value10);
-    exe::ShipAiDebug_DrawPathTree(self->shipAiDebug_24);
+    drawTree(other);
 }
+void ShipAiDebug_DrawPathTree(game::ai::PathNodeShell* self) { drawTree(game::ai::pathNodeOf(self)); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BotTask_MakeTorpedo), "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
@@ -517,21 +212,15 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAiObserverMember_DestructBody), "auto_ai", "ShipAiObserverMember_DestructBody", GAME_MEMBER(ShipAiObserverMember_DestructBody)},
     {EXE_ROW(fn::passSideMessage::construct), "auto_ai", "PassSideMessage_Construct", GAME_MEMBER(PassSideMessage_Construct)},
     {EXE_ROW(fn::ai::ShipAiPathNode_ObserverDestructBody2), "auto_ai", "ShipAiPathNode_ObserverDestructBody2", GAME_MEMBER(ShipAiPathNode_ObserverDestructBody2)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodePassCorner), "auto_ai", "ShipAi_ObstacleNodePassCorner", GAME_MEMBER(ShipAi_ObstacleNodePassCorner)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeSupportPoint), "auto_ai", "ShipAi_ObstacleNodeSupportPoint", GAME_MEMBER(ShipAi_ObstacleNodeSupportPoint)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClosestPoint), "auto_ai", "ShipAi_ObstacleNodeClosestPoint", GAME_MEMBER(ShipAi_ObstacleNodeClosestPoint)},
-    {EXE_ROW(fn::ai::function_9D91D0), "auto_ai", "function_9D91D0", GAME_MEMBER(function_9D91D0)},
     {EXE_ROW(fn::render::BSP_ShipAiDebug_DrawPathTree), "auto_ai", "ShipAiDebug_DrawPathTree", GAME_MEMBER(ShipAiDebug_DrawPathTree)},
 };
-extern "C" const x32::Fn k3a_009D7AF0 = GAME_MEMBER(ShipAi_ObstacleNodePassCorner); extern "C" void k3_009D7AF0(x32::Cpu& c) { k3a_009D7AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D4E30 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009D4E30(x32::Cpu& c) { k3a_009D4E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D5EB0 = GAME_MEMBER(ShipAiPathNode_ObserverDestructBody); extern "C" void k3_009D5EB0(x32::Cpu& c) { k3a_009D5EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D60F0 = GAME_MEMBER(ShipAiObserverMember_DestructBody); extern "C" void k3_009D60F0(x32::Cpu& c) { k3a_009D60F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D66B0 = GAME_MEMBER(PassSideMessage_Construct); extern "C" void k3_009D66B0(x32::Cpu& c) { k3a_009D66B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D98C0 = GAME_MEMBER(ShipAiDebug_DrawPathTree); extern "C" void k3_009D98C0(x32::Cpu& c) { k3a_009D98C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D5E10 = GAME_STDCALL(ShipAiDebug_ColourRecordA); extern "C" void k3_009D5E10(x32::Cpu& c) { k3a_009D5E10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009D8860 = GAME_MEMBER(ShipAi_ObstacleNodeSupportPoint); extern "C" void k3_009D8860(x32::Cpu& c) { k3a_009D8860(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009D8A30 = GAME_MEMBER(ShipAi_ObstacleNodeClosestPoint); extern "C" void k3_009D8A30(x32::Cpu& c) { k3a_009D8A30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+namespace game::ai { void drawPathTree(const PathNode* node) { return ::game::xai9d4e30e::drawTree(node); } }

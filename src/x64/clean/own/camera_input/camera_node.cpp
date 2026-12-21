@@ -1,4 +1,5 @@
 // camera_node.cpp - what the scene's camera sees: projection, view, axes of the picture; aiming it and its settings.
+#include "own/camera_input/lens.h"
 #include "../shared/owners.h"
 #include "camera_node.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -17,7 +18,8 @@ enum { kSetLocal = 11, kSetPlace = 12, kSetMatrix = 13 };                 // vir
 
 const Matrix& CameraNode::projectionMatrix() {
     if (hasToCompute(kProjection)) {
-        callRegisters(::game::exe::fn::cameraInput::perspective, &lens, 0, {fieldOfView, aspect, nearest, farthest});
+        const auto& view = optics::camera(this);
+        callRegisters(::game::exe::fn::cameraInput::perspective, &lens, 0, {view.angle, aspect, view.nearest, view.farthest});
         projection = lens;
     }
     return projection;
@@ -59,9 +61,9 @@ const Matrix* viewProjectionOf(CameraNode* camera) { return &camera->viewProject
 const Matrix* inverseOf(CameraNode* camera) { return &camera->inverseMatrix(); }
 const Vec3* upOf(CameraNode* camera) { camera->computeAxes(); return &camera->up; }
 const Vec3* rightOf(CameraNode* camera) { camera->computeAxes(); return &camera->right; }
-void setFieldOfView(CameraNode* camera, float angle) { camera->setLens(camera->fieldOfView, angle); }
+void setFieldOfView(CameraNode* camera, float angle) { camera->setLens(camera->fieldOfView, optics::camera(camera).angle = angle); }
 void setAspect(CameraNode* camera, float aspect) { camera->setLens(camera->aspect, aspect); }
-float widthOfView(const CameraNode* camera) { return camera->aspect * camera->fieldOfView; }
+float widthOfView(const CameraNode* camera) { return camera->aspect * optics::camera(camera).angle; }
 void setProjection(CameraNode* camera, const Matrix* m) { camera->setProjection(*m); }
 
 // aiming
@@ -102,8 +104,8 @@ void setClearDepth(CameraNode* camera, float depth) { camera->clearDepth = depth
 void setClearColour(CameraNode* camera, u32 colour) { camera->clearColour = colour; }
 u32* clearColourOf(const CameraNode* camera, u32* to) { *to = camera->clearColour; return to; }
 void setClearStencil(CameraNode* camera, u32 stencil) { camera->clearStencil = stencil; }
-void* depthScaleOf(const CameraNode* camera) { return camera->depthScale.get(); }
-void setDepthScale(CameraNode* camera, u32 scale) { camera->depthScale.address = scale; }
+void* depthScaleOf(const CameraNode* camera) { return optics::camera(camera).depth; }
+void setDepthScale(CameraNode* camera, u32 scale) { optics::setDepth(camera, Ref<void>{scale}.get()); }
 void clearPicture(CameraNode* camera) {
     constexpr int kClear = 2;
     callVirtual(owners::renderer<Ref<void>>().get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});

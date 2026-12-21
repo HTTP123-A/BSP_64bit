@@ -398,14 +398,6 @@ void NetworkConsoleSend_Destroy(NetworkConsoleSend* self) {
     exe::NetworkConsoleSendBase_Destroy(self);
 }
 
-// A3D280
-void cNetworkServer_CloseSystemLink(BSP* self) {
-    auto* object_23 = g_F8A2FC.get();
-    if (object_23 && callVirtual<bool>(object_23, 103)) exe::cNetworkConsole_UnregisterKey(self);
-    exe::cNetworkConsole_CloseSockets(self);
-    self->field_818 = 0;
-}
-
 // A3D480
 bool cNetworkServer_Open(BSP* self, u32, u32) {
     if (callVirtual<bool>(g_F8A2FC.get(), 103) && g_E188A8->field_218C != 0) {
@@ -494,7 +486,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SendThreadEntry), "auto_network", "NetworkConsoleSend_SendThreadEntry", GAME_STDCALL(NetworkConsoleSend_SendThreadEntry)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ReceiveThreadEntry), "auto_network", "NetworkConsoleSend_ReceiveThreadEntry", GAME_STDCALL(NetworkConsoleSend_ReceiveThreadEntry)},
     {EXE_ROW(fn::network::NetworkConsoleSend_Destroy), "auto_network", "NetworkConsoleSend_Destroy", GAME_MEMBER(NetworkConsoleSend_Destroy)},
-    {EXE_ROW(fn::network::cNetworkServer_CloseSystemLink), "auto_network", "cNetworkServer_CloseSystemLink", GAME_MEMBER(cNetworkServer_CloseSystemLink)},
     {EXE_ROW(fn::network::BSP_cNetworkServer_Open), "auto_network", "cNetworkServer_Open", GAME_MEMBER(cNetworkServer_Open)},
     {EXE_ROW(fn::network::BSP_cNetworkServer_AnswerLanProbes), "auto_network", "cNetworkServer_AnswerLanProbes", GAME_MEMBER(cNetworkServer_AnswerLanProbes)},
     {EXE_ROW(fn::network::BSP_cNetworkServer_Update), "auto_network", "cNetworkServer_Update", GAME_MEMBER(cNetworkServer_Update)},

@@ -124,7 +124,7 @@ struct SaveWriter {
 };
 static_assert(sizeof(SaveWriter) == 0x4);
 struct FollowObserverMember {
-    u8 unknown_0[0x4];
+    s32 table;
     s32 field_4;
     s32 field_8;
     s32 field_C;

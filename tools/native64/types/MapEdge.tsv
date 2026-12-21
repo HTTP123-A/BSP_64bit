@@ -1,0 +1,42 @@
+# The box of the mission's map that moves into map::Edge (own/scene/map_edge.h). Everything else of the game object stays.
+type	MapEdge
+shell	MapEdgeShell	7134
+native	Edge
+field	0	711C	-	-	ignore(other words of the game object)
+field	711C	4	west	west	copy
+field	7120	4	low	low	copy
+field	7124	4	north	north	copy
+field	7128	4	east	east	copy
+field	712C	4	high	high	copy
+field	7130	4	south	south	copy
+row	4DDB90	gameConstruct	make
+row	4DCF90	gameDestruct	end
+row	4B4850	getMapBoxCenter	use
+row	4B6C40	getMapBoxSpan	use
+row	4BBDD0	clipSegment	use
+row	4BC120	firstBoxEdgeCrossing	use
+row	4C71C0	layoutBorderZones	use
+row	4C74C0	borderZoneAt	use
+row	4CA760	replaceBorderBounds	use
+row	4D5BD0	applyMapBounds	use
+row	59C9B0	isFarOutside	use
+row	681F40	nearWorldEdge	use
+row	71C4F0	isOutsideMap	use
+row	7EF8F0	clampToMap	use
+row	9FA510	worldEdgeOverrun	use
+row	41CCD0	avoidZoneFromPath	use	through(theGame)
+row	49E560	rebuildLayers	use	through(theGame)
+row	59E120	clampPoint	use	through(theGame)
+row	5AB190	registerMapScreen	use	through(theGame)
+row	5BEC50	registerMinimap	use	through(theGame)
+row	66EA60	registerSupportManager	use	through(theGame)
+row	7B1EC0	clipPoints	use	through(theGame)
+row	882AC0	loadTerrain	use	through(theGame)
+row	8AF260	getBorderZone	use	through(theGame)
+row	93D2D0	setupOcean	use	through(theGame)
+row	93DE10	buildQuad	use	through(theGame)
+row	9426D0	lineSearch	use	through(theGame)
+row	942CB0	placeDirectly	use	through(theGame)
+row	9C9310	retreatTick	use	through(theGame)
+row	9DB6C0	keepInWorld	use	through(theGame)
+row	9FD570	flyToPoint	use	through(theGame)

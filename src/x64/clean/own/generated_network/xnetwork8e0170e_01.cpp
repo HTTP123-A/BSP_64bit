@@ -3,7 +3,7 @@
 #include "xnetwork8e0170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork8e0170e {
+namespace game::xlayout8e0170e {
 namespace {
 // 8E0170
 SessionMessage55* SessionMessage55_Construct(SessionMessage55* self) {
@@ -101,64 +101,6 @@ void SessionMessage55_Write(SessionMessage55* self, BitCursor* bitCursor) {
     }
 }
 
-// 8E07D0
-// to polish: 16 places without a name
-String* function_8E07D0(String* string, String* string2, String* string3) {
-    if (string != string2) {
-        auto* object = as<Object_14>(advance(string3, 24));
-        auto* object2 = as<Object_15>(advance(string, 24));
-        for (;;) {
-            if (string3 != string) {
-                exe::NativeString_Resize(string3, string->length, 1);
-                if (string->length != 0) {
-                    std::memcpy(pointer<void>(at<s32>(object, -20)), pointer<void>(at<s32>(object2, -20)), u32(string3->length));
-                }
-            }
-            at<u8>(object, -16) = at<u8>(object2, -16);
-            at<u16>(object, -14) = at<u16>(object2, -14);
-            at<s32>(object, -12) = at<s32>(object2, -12);
-            at<float>(object, -8) = at<float>(object2, -8);
-            string = advance(string, 28);
-            string3 = advance(string3, 28);
-            at<float>(object, -4) = at<float>(object2, -4);
-            object = advance(object, 28);
-            auto* object3 = advance(object2, 28);
-            at<float>(object, -28) = object2->field_0;
-            if (string == string2) break;
-            object2 = object3;
-        }
-    }
-    return string3;
-}
-
-// 8E0860
-// to polish: 14 places without a name
-String* function_8E0860(String* string, String* string2, String* string3) {
-    if (string != string2) {
-        auto* object = as<Object_16>(advance(string3, 24));
-        auto* object2 = as<Object_17>(advance(string2, 24));
-        do {
-            string2 = advance(string2, -28);
-            string3 = advance(string3, -28);
-            object2 += -7;
-            object += -7;
-            if (string3 != string2) {
-                exe::NativeString_Resize(string3, string2->length, 1);
-                if (string2->length != 0) {
-                    std::memcpy(pointer<void>(at<s32>(object, -20)), pointer<void>(at<s32>(object2, -20)), u32(string3->length));
-                }
-            }
-            at<u8>(object, -16) = at<u8>(object2, -16);
-            at<u16>(object, -14) = at<u16>(object2, -14);
-            at<s32>(object, -12) = at<s32>(object2, -12);
-            at<float>(object, -8) = at<float>(object2, -8);
-            at<float>(object, -4) = at<float>(object2, -4);
-            object->field_0 = object2->field_0;
-        } while (string2 != string);
-    }
-    return string3;
-}
-
 // 8E08F0
 SessionMessage55Entry* SessionMessage55Entry_Construct(SessionMessage55Entry* self) {
     self->vtable = kTable_SessionMessage55Entry;
@@ -187,75 +129,17 @@ SessionMessage55Receive* SessionMessage55Receive_CopyConstruct(SessionMessage55R
     return self;
 }
 
-// 8E09C0
-void* function_8E09C0(String* string, String* string2, String* string3) {
-    exe::function_8E07D0(string, string2, string3);
-    const s32 value = s32(addressOf(string2) - addressOf(string));
-    const s32 value2 = value / 28;
-    return as<void>(advance(string3, value2 * 28));
-}
-
-// 8E0A20
-// to polish: 14 places without a name
-void function_8E0A20(String* string, String* string2, String* string3) {
-    auto* object = as<Object_21>(advance(string, 24));
-    while (string != string2) {
-        if (string != string3) {
-            exe::NativeString_Resize(string, string3->length, 1);
-            if (string3->length != 0) std::memcpy(pointer<void>(at<s32>(object, -20)), string3->characters.get(), u32(string->length));
-        }
-        at<u8>(object, -16) = at<u8>(string3, 8);
-        at<u16>(object, -14) = at<u16>(string3, 10);
-        at<s32>(object, -12) = at<s32>(string3, 12);
-        at<float>(object, -8) = at<float>(string3, 16);
-        string = advance(string, 28);
-        object = advance(object, 28);
-        at<float>(object, -32) = at<float>(string3, 20);
-        at<float>(object, -28) = at<float>(string3, 24);
-    }
-}
-
-// 8E0AA0
-s32 function_8E0AA0(String* string, String* string2, String* string3) {
-    exe::function_8E0860(string, string2, string3);
-    const s32 value = s32(addressOf(string2) - addressOf(string));
-    const s32 value2 = value / 28;
-    return s32(addressOf(string3)) - value2 * 28;
-}
-
-// 8E0DA0
-void function_8E0DA0(s32 value, u32, Object_22* object, s32 arg3, s32 arg4) {
-    for (;;) {
-        if (arg3 == 0) return;
-        auto* buyNode4 = exe::STL_List_BuyNode4(object, object->field_4, arg4);
-        exe::STL_List_CheckedSizeAdd(value, 1);
-        object->field_4.address = addressOf(buyNode4);
-        --arg3;
-        (*buyNode4->field_4.get()).address = addressOf(buyNode4);
-    }
-}
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage55_Construct), "auto_network", "SessionMessage55_Construct", GAME_MEMBER(SessionMessage55_Construct)},
     {EXE_ROW(fn::network::SessionMessage55_MatchesType), "auto_network", "SessionMessage55_MatchesType", GAME_MEMBER(SessionMessage55_MatchesType)},
     {EXE_ROW(fn::network::SessionMessage55_ResolveReceivedHandles), "auto_network", "SessionMessage55_ResolveReceivedHandles", GAME_MEMBER(SessionMessage55_ResolveReceivedHandles)},
     {EXE_ROW(fn::network::SessionMessage55_Write), "auto_network", "SessionMessage55_Write", GAME_MEMBER(SessionMessage55_Write)},
-    {EXE_ROW(fn::network::fn_8E07D0), "auto_network", "function_8E07D0", GAME_CDECL(function_8E07D0)},
-    {EXE_ROW(fn::network::fn_8E0860), "auto_network", "function_8E0860", GAME_CDECL(function_8E0860)},
     {EXE_ROW(fn::network::BSP_SessionMessage55Entry_Construct), "auto_network", "SessionMessage55Entry_Construct", GAME_MEMBER(SessionMessage55Entry_Construct)},
     {EXE_ROW(fn::network::BSP_SessionMessage55Receive_CopyConstruct), "auto_network", "SessionMessage55Receive_CopyConstruct", GAME_MEMBER(SessionMessage55Receive_CopyConstruct)},
-    {EXE_ROW(fn::network::fn_8E09C0), "auto_network", "function_8E09C0", GAME_CDECL(function_8E09C0)},
-    {EXE_ROW(fn::network::fn_8E0A20), "auto_network", "function_8E0A20", GAME_CDECL(function_8E0A20)},
-    {EXE_ROW(fn::network::function_8E0AA0), "auto_network", "function_8E0AA0", GAME_CDECL(function_8E0AA0)},
-    {EXE_ROW(fn::network::fn_8E0DA0), "auto_network", "function_8E0DA0", GAME_MEMBER(function_8E0DA0)},
 };
 extern "C" const x32::Fn k3a_008E0950 = GAME_MEMBER(SessionMessage55Receive_CopyConstruct); extern "C" void k3_008E0950(x32::Cpu& c) { k3a_008E0950(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E0170 = GAME_MEMBER(SessionMessage55_Construct); extern "C" void k3_008E0170(x32::Cpu& c) { k3a_008E0170(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E07D0 = GAME_CDECL(function_8E07D0); extern "C" void k3_008E07D0(x32::Cpu& c) { k3a_008E07D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E0860 = GAME_CDECL(function_8E0860); extern "C" void k3_008E0860(x32::Cpu& c) { k3a_008E0860(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E09C0 = GAME_CDECL(function_8E09C0); extern "C" void k3_008E09C0(x32::Cpu& c) { k3a_008E09C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E0A20 = GAME_CDECL(function_8E0A20); extern "C" void k3_008E0A20(x32::Cpu& c) { k3a_008E0A20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008E0DA0 = GAME_MEMBER(function_8E0DA0); extern "C" void k3_008E0DA0(x32::Cpu& c) { k3a_008E0DA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

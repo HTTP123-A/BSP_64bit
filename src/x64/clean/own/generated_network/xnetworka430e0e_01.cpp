@@ -155,14 +155,6 @@ u8 XLiveSystem_HostFlagSession(XLiveSystem* self, u32) {
     return u8(value);
 }
 
-// A43520
-s32 XLiveSystem_RestartVoiceEngine_Unreferenced(XLiveSystem* self) {
-    if (self->field_1D28 != 0) exe::XLiveVoice_Shutdown(&self->field_1C24);
-    exe::XenonSystemManager_HasSelectedUser(g_F8ABE8);
-    exe::XLiveVoice_Initialize(&self->field_1C24);
-    return 0;
-}
-
 // A43560
 s32* XLiveSystem_GetCurrentSessionInfo(XLiveSystem* self) {
     const s32 value_21F0 = self->field_21F0;
@@ -195,7 +187,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_XLiveSystem_HostCreateSession), "auto_network", "XLiveSystem_HostCreateSession", enter_A43330},
     {EXE_ROW(fn::network::XLiveSystem_HostRefreshSessionInfo), "auto_network", "XLiveSystem_HostRefreshSessionInfo", GAME_MEMBER(XLiveSystem_HostRefreshSessionInfo)},
     {EXE_ROW(fn::network::XLiveSystem_HostFlagSession), "auto_network", "XLiveSystem_HostFlagSession", GAME_MEMBER(XLiveSystem_HostFlagSession)},
-    {EXE_ROW(fn::network::XLiveSystem_RestartVoiceEngine_Unreferenced), "auto_network", "XLiveSystem_RestartVoiceEngine_Unreferenced", GAME_MEMBER(XLiveSystem_RestartVoiceEngine_Unreferenced)},
     {EXE_ROW(fn::network::BSP_XLiveSystem_GetCurrentSessionInfo), "auto_network", "XLiveSystem_GetCurrentSessionInfo", GAME_MEMBER(XLiveSystem_GetCurrentSessionInfo)},
     {EXE_ROW(fn::network::XLiveSystem_RestartVoiceEngine), "auto_network", "XLiveSystem_RestartVoiceEngine", GAME_MEMBER(XLiveSystem_RestartVoiceEngine)},
 };

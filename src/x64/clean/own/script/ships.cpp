@@ -1,4 +1,5 @@
 // ships.cpp - script functions for ships and submarines: damage by fire and water, catapults, diving.
+#include "own/ships/unit_state.h"
 #include "call.h"
 #include "calls.h"
 
@@ -135,7 +136,7 @@ void setCatapultStockOf(Call& call) {
 }
 void getCatapultStock(Call& call) {
     const Ship* const ship = call.object<Ship>(0);
-    call.push(ship != nullptr && ship->is(Kind::WithHealth) ? std::max(0, ship->catapultStock) : 0);
+    call.push(ship != nullptr && ship->is(Kind::WithHealth) ? std::max(0, ::units::stateOf(ship).launch.catapultStock) : 0);
 }
 
 // ---- submarines

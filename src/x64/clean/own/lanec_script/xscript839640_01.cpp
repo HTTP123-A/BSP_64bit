@@ -1,6 +1,9 @@
 // xscript839640_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/director/state/progress.h"
+#include "own/weapons/director/state/squadron.h"
 #include "xscript839640_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -264,8 +267,12 @@ s32 PlaneSquadronCommandBlock_AllowsCategory24(s32 category) {
 EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
     EntityPose* entityPose_224{};
     u32 value{};
+    const auto& runs = ::weapons::director::progressOf(self);
+    const auto& progress = runs.queue;
+    auto& orders = ::weapons::director::ordersOf(self);
+    const auto orderIn = [&orders](s32 slot) { return pointer<Entity>(orders.slots[slot].order.address); };
     do {
-        if (!self->entity_0[21]) {
+        if (!orderIn(0)) {
             entityPose_224 = self->entityPose_224.get();
             if (entityPose_224->entityPose_3D0) {
                 entityPose_224 = exe::WeaponDirector_FilledSlotCount(self);
@@ -278,8 +285,8 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         value = 0u;
     } while (false);
     do {
-        if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::moveOrder)) {
-            entityPose_224 = exe::CommandTarget_ResolveObject(as<CommandTarget>(self->items_58));
+        if (orderIn(0) == pointer<Entity>(game::exe::var::ai::moveOrder)) {
+            entityPose_224 = pointer<EntityPose>(orders.slots[0].target.found().address);
             value = (value & 0xFF00FFFFu) | 0x10000u;
             if (entityPose_224 == self->entityPose_224.get()) break;
         }
@@ -307,11 +314,11 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             exe::WeaponDirector_RaiseCommandStage(self, value3);
             break;
         }
-        if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::moveOrder) && s32(self->items_58[1]) != 0 && !self->entity_0[18]) {
+        if (orderIn(0) == pointer<Entity>(game::exe::var::ai::moveOrder) && orders.slots[0].target.isPlace && progress.stage == 0) {
             if (entityPose_3D0->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3D0, value2);
             const float x_FC = entityPose_3D0->field_FC;
             local.field_0 = entityPose_3D0->field_104;
-            auto* orDefault = exe::OptionalVector3_GetOrDefault(as<CommandTarget>(self->items_58), &math);
+            auto* orDefault = exe::OptionalVector3_GetOrDefault(::weapons::LentTarget(orders.slots[0].target).get(), &math);
             const float x = orDefault->x;
             math.field_0 = orDefault->z;
             z = bitsOf(x_FC - x);
@@ -325,19 +332,17 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             }
         }
     } while (false);
-    if (self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::patrol)) exe::WeaponDirector_RaiseCommandStage(self, 1);
+    if (orderIn(0) == pointer<Entity>(game::exe::var::ai::patrol)) exe::WeaponDirector_RaiseCommandStage(self, 1);
     auto* filledSlotCount = exe::WeaponDirector_FilledSlotCount(self);
-    if (s32(addressOf(filledSlotCount)) > 1 && s32(self->entity_0[18].address) < 1) {
-        const s32 result = callVirtual<s32>(self->entity_0[21].get(), 3 /* SetName */);
+    if (s32(addressOf(filledSlotCount)) > 1 && progress.stage < 1) {
+        const s32 result = callVirtual<s32>(orderIn(0), 3 /* SetName */);
         if (result != 1 && result != 2) {
-            auto* object = as<Object_27>(advance(filledSlotCount, -1));
-            const s32 value4 = s32(addressOf(&object->field_3)) * 7;
-            auto* entity_0 = self->entity_0[value4].get();
+            const s32 last = s32(addressOf(filledSlotCount)) - 1;
+            auto* entity_0 = orderIn(last);
             if (entity_0) {
                 const s32 result2 = callVirtual<s32>(entity_0, 3 /* SetName */);
                 if (result2 == 1 || result2 == 2 || entity_0 == pointer<Entity>(game::exe::var::ai::moveOrder)) {
-                    auto* commandTarget = as<CommandTarget>(advance(self, s32(addressOf(object)) * 28 + 88));
-                    auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+                    auto* resolveObject = pointer<EntityPose>(orders.slots[last].target.found().address);
                     if (resolveObject) {
                         auto* worldPositionRefreshed2 = exe::EntityPose_GetWorldPositionRefreshed(resolveObject);
                         auto* entityPose_2242 = self->entityPose_224.get();
@@ -368,7 +373,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             }
         }
     }
-    if (s32(self->entity_0[18].address) < 2 && self->entity_0[21].get() == pointer<Entity>(game::exe::var::ai::followPath) && self->field_1A4) {
+    if (progress.stage < 2 && orderIn(0) == pointer<Entity>(game::exe::var::ai::followPath) && orders.paths[0]) {
         math.field_0 = self->entityPose_224->field_35C->field_26C * 1.2f;
         float maxFloatByRef = exe::Math_MaxFloatByRef(&math, &exe::GameTuning_GetSingleton(0)->field_370);
         s32 value_1AC = self->entityPose_224->entityPose_3D0->field_1AC;
@@ -379,7 +384,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         auto* entityPose_2243 = self->entityPose_224.get();
         if (entityPose_2243->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_2243, value_1AC);
         do {
-            auto* child_1A4 = self->field_1A4.get();
+            auto* child_1A4 = pointer<Object_30>(orders.paths[0].address);
             const float x_104 = entityPose_2243->field_104;
             local.field_0 = entityPose_2243->field_FC;
             local.field_4 = x_104;
@@ -408,7 +413,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         }
     }
     do {
-        if (self->entity_0[18].get() == pointer<Entity>(0x1)) {
+        if (progress.stage == 1) {
             if (s32(addressOf(exe::WeaponDirector_FilledSlotCount(self))) <= 1) {
                 auto* entityPose_3D02 = self->entityPose_224->entityPose_3D0.get();
                 if (!entityPose_3D02 || entityPose_3D02->field_184 == 0 || u8(value >> 16) != 0) break;
@@ -416,11 +421,11 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             exe::WeaponDirector_RaiseCommandStage(self, 2);
         }
     } while (false);
-    if (self->entity_0[20].get() == pointer<Entity>(0x1)) exe::WeaponDirector_RaiseOverrideStage(self, 2);
+    if (runs.direct.stage == 1) exe::WeaponDirector_RaiseOverrideStage(self, 2);
     do {
-        if (self->entity_0[18].get() == pointer<Entity>(0x2) && s32(addressOf(exe::WeaponDirector_FilledSlotCount(self))) <= 1) {
+        if (progress.stage == 2 && s32(addressOf(exe::WeaponDirector_FilledSlotCount(self))) <= 1) {
             if (at<u8>(self->entity_0[14], 60) == 0) {
-                auto* entity_02 = self->entity_0[21].get();
+                auto* entity_02 = orderIn(0);
                 if (entity_02 != pointer<Entity>(game::exe::var::ai::returnToMap) && entity_02 != pointer<Entity>(game::exe::var::returnToBaseOrder) && entity_02 != pointer<Entity>(game::exe::var::ship::moveCommand)) {
                     value = (value & 0xFFFF00FFu) | 0x100u;
                     break;
@@ -429,7 +434,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
             value = (value & 0xFFFFFFu) | 0x1000000u;
         }
     } while (false);
-    if (self->entity_0[20].get() == pointer<Entity>(0x2) && at<u8>(self->entity_0[14], 60) != 0) {
+    if (runs.direct.stage == 2 && at<u8>(self->entity_0[14], 60) != 0) {
         value = (value & 0xFFFFFFu) | 0x1000000u;
     }
     EntityPose* filledSlotCount2{};
@@ -438,7 +443,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         auto* entityPose_2245 = self->entityPose_224.get();
         if (entityPose_2245->field_369 == 0) {
             if (u8(value >> 8) != 0) break;
-            auto* entity_03 = self->entity_0[21].get();
+            auto* entity_03 = orderIn(0);
             if (!entity_03) break;
             entityPose_2245 = callVirtual<EntityPose*>(entity_03, 3 /* SetName */);
             if (entityPose_2245 != pointer<EntityPose>(0x1) && entityPose_2245 != pointer<EntityPose>(0x2)) break;
@@ -446,7 +451,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
         if (value >> 24 == 0u) {
             if (u8(value >> 8) == 0) return entityPose_2245;
             filledSlotCount2 = exe::WeaponDirector_FilledSlotCount(self);
-            if (s32(addressOf(filledSlotCount2)) > (self->entity_0[18].get() == pointer<Entity>(0x2))) return filledSlotCount2;
+            if (s32(addressOf(filledSlotCount2)) > (progress.stage == 2)) return filledSlotCount2;
             issueCommand = exe::WeaponDirector_IssueCommand(self, &g_E08F68, exe::CommandTarget_FromEntity(as<CommandTarget>(math.items_28), self->entityPose_224, 0));
             return issueCommand;
         }
@@ -454,7 +459,7 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
     auto* entityPose_2246 = self->entityPose_224.get();
     if ((entityPose_2246->field_369 != 0 && g_E17BF2 != 0) || entityPose_2246->field_368 != 0) {
         filledSlotCount2 = exe::WeaponDirector_FilledSlotCount(self);
-        if (s32(addressOf(filledSlotCount2)) > (self->entity_0[18].get() == pointer<Entity>(0x2))) return filledSlotCount2;
+        if (s32(addressOf(filledSlotCount2)) > (progress.stage == 2)) return filledSlotCount2;
         issueCommand = exe::WeaponDirector_IssueCommand(self, &g_E08F68, exe::CommandTarget_FromEntity(as<CommandTarget>(math.items_28), self->entityPose_224, 0));
         return issueCommand;
     }
@@ -462,11 +467,11 @@ EntityPose* PlaneSquadronCommandBlock_Step(PlaneSquadronCommandBlock* self) {
     if (math.field_C.entity_0) {
         exe::WeaponDirector_SendClearCommands(self);
         auto* issueCommand2 = exe::WeaponDirector_IssueCommand(self, math.field_C.entity_0, &math.field_10);
-        self->field_228 = 1;
+        ::weapons::director::squadronOf(self).sentHome = 1;
         return issueCommand2;
     }
     filledSlotCount2 = exe::WeaponDirector_FilledSlotCount(self);
-    if (s32(addressOf(filledSlotCount2)) > (self->entity_0[18].get() == pointer<Entity>(0x2))) return filledSlotCount2;
+    if (s32(addressOf(filledSlotCount2)) > (progress.stage == 2)) return filledSlotCount2;
     issueCommand = exe::WeaponDirector_IssueCommand(self, &g_E08F68, exe::CommandTarget_FromEntity(as<CommandTarget>(math.items_28), self->entityPose_224, 0));
     return issueCommand;
 }

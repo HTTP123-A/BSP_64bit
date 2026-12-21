@@ -3,6 +3,10 @@
 // Runner = who does a step: void operator()(mode, State&, const In&, Published&).
 #pragma once
 #include "camera64_exe.h"
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#include "own/camera_input/view_bridge.h"
+#endif
 #include "../../modules/camera64/cam_movie.h"
 
 namespace camx {
@@ -91,7 +95,14 @@ template <class Runner> void PlaceFollow(Runner& run, u32 mod, float elapsed, fl
     cam64::Published none;
     const u32 key = M<u32>(mod + 4), other = M<u32>(mod + 8), parent = M<u32>(key + 0x1C), target = M<u32>(mod + 0x4C);
     c.last = M<float>(mod + 0xC); c.smooth = M<float>(key + 0xCC);
-    if (other) Load(&c, other, kFollow);
+    if (other) {
+        Load(&c, other, kFollow);
+#ifdef X64_PORT
+        const auto& pose = camera_input::mode(x32::gp(other));
+        c.pitchE = pose.slide;
+        c.turnTimeB = pose.offset;
+#endif
+    }
     in.elapsed = elapsed; in.offset = offset;
     in.hasCamera = other != 0;
     in.isPlane = IsKind(parent, 0xF); in.isGunner = IsKind(parent, 0x18); in.isShip = IsKind(parent, 6);
@@ -107,6 +118,12 @@ template <class Runner> void PlaceFollow(Runner& run, u32 mod, float elapsed, fl
     run(ModeOf(&c), c, in, none);
     M<float>(mod + 0xC) = c.last; M<float>(key + 0xCC) = c.smooth;
     if (!c.run) return;
+#ifdef X64_PORT
+    auto& pose = camera_input::mode(x32::gp(other));
+    pose.slide = c.pitchE;
+    pose.offset = c.turnTimeB;
+    camera_input::publish(x32::gp(other));
+#endif
     Store(&c, &before, other, kFollow);
     if (c.gunShake) This<void>(int(::game::exe::fn::weapons::BSP_Plane_SyncCockpitCameraGunShake), parent, other);
     VCall<void>(other, 0xDC, c.dt);
@@ -245,6 +262,14 @@ public:
 
     void LoadMovie(Movie& c, cam64::MovieIn& in) {
         Load(static_cast<Mover*>(&c), cam_, kMover); Load(&c, cam_, kMovie);
+#ifdef X64_PORT
+        const auto& pose = camera_input::mode(x32::gp(cam_));
+        c.shake = pose.shake;
+        c.shakeBase = pose.minimum;
+        c.axis[1] = pose.slide;
+        c.axis[2] = pose.distance;
+        c.axis[3] = pose.offset;
+#endif
         was_ = c;
         ReadMoment(in, cam_, dt_);
         const u32 game = M<u32>(int(::game::exe::var::theGame)), inputs = M<u32>(reinterpret_cast<u32(__cdecl*)()>(0x4BEC00)() + 4);
@@ -266,9 +291,20 @@ public:
         ++part_;                                  // 1: before kMovieBegin, 2: before kMovieEnd
     }
     void KeepMovie(const Movie& c) {
+#ifdef X64_PORT
+        auto& pose = camera_input::mode(x32::gp(cam_));
+        pose.shake = c.shake;
+        pose.slide = c.axis[1];
+        pose.distance = c.axis[2];
+        pose.offset = c.axis[3];
+        camera_input::publish(x32::gp(cam_));
+#endif
         Store(static_cast<const Mover*>(&c), static_cast<const Mover*>(&was_), cam_, kMover); Store(&c, &was_, cam_, kMovie);
         if (part_ < 2) return;
         const u32 node = M<u32>(cam_ + 0x1BC);
+#ifdef X64_PORT
+        optics::camera(x32::gp(node)).angle = c.fov;
+#endif
         M<float>(node + 0x1C4) = c.fov;                                       // B6FBB0
         M<u32>(node + 0x2F0) &= 0xFFFFFF41;
         Deliver(out_, cam_);
@@ -317,7 +353,14 @@ private:
     u32 part_ = 0;
 };
 // 79A3B0 without its debug text
-template <class Runner> void StepMovieCamera(Runner& run, u32 cam, float dt) { MovieGame<Runner> g(cam, dt, run); cam64::StepMovie(g); }
+template <class Runner> void StepMovieCamera(Runner& run, u32 cam, float dt) {
+    MovieGame<Runner> g(cam, dt, run);
+#ifdef X64_PORT
+    cam64::StepMovie(g, camera_input::mode(x32::gp(cam)).state<Movie>());
+#else
+    cam64::StepMovie(g);
+#endif
+}
 
 // ---- 798C80: element = camera +170
 template <class Runner> void StepMovieFirst(Runner& run, u32 element, float dt) {

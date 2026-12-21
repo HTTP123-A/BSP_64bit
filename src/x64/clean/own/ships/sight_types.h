@@ -23,9 +23,6 @@ struct SeenUnit {
         FIELD(0x054, s32, side);
         FIELD(0x1E4, u32, sensedPart);                                       // the base class that sensors see
         FIELD(0x1E8, Sightings, sightings);
-        FIELD(0x294, s32, reportStep);
-        FIELD(0x2FC, s32, bestLevel);                                         // seen at bestTime
-        FIELD(0x300, float, bestTime);
     };
 };
 

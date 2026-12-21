@@ -86,6 +86,7 @@ u32 copyStateAndAppendBindings(Pass* self, const Pass* other) {
     self->word78 = other->word78;
     self->word7C = other->word7C;
     for (u32 index = 0; index < other->bindingCount; ++index) {
+        if (self->bindingCount >= 4 || index >= 4) break;
         const Binding* from = other->bindings[index].get();
         Binding* made = call<Binding*>(::game::exe::fn::crt::newMemory, 0, {0x10});
         if (made != nullptr) call(::game::exe::fn::render::BSP_MaterialPassBinding_Construct, made, {from->field0, from->field4, &from->field8});

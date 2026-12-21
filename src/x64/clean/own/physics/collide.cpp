@@ -37,22 +37,19 @@ void listPairs(CollisionSystem& system) {                                 // a p
     }
 }
 void tell(const Body* body, Shape* own, Shape* other, ContactEvent& event) {
-    if (!body->listener) return;
     setRef(event.own, own);
     setRef(event.other, other);
     callVirtual(body->listener.get(), 0, {&event});
 }
 void tellListeners(CollisionSystem& system) {
     for (s32 i = 0; i < system.meetings.count; ++i) {                     // a listener may change the world: no reference is kept
-        const Meeting meeting = system.meetings[i];
-        const Manifold& m = *meeting.manifold.get();
+        const Manifold& m = *system.meetings[i].manifold.get();
         ContactEvent event{};
         event.count = m.count;
         event.normal = m.points[0].normal;
-        for (s32 k = 0; k < m.count; ++k) event.points[k] = m.a->pose.toWorld(m.points[k].localA);
-        const Body *a = m.a.get(), *b = m.b.get();
-        tell(a, meeting.a.get(), meeting.b.get(), event);
-        tell(b, meeting.b.get(), meeting.a.get(), event);
+        for (s32 k = 0; k < event.count; ++k) event.points[k] = m.a->pose.toWorld(m.points[k].localA);
+        if (m.a->listener) tell(m.a.get(), system.meetings[i].a.get(), system.meetings[i].b.get(), event);
+        if (m.b->listener) tell(m.b.get(), system.meetings[i].b.get(), system.meetings[i].a.get(), event);
     }
 }
 }  // namespace

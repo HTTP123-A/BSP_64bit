@@ -1,0 +1,43 @@
+type	Steering
+shell	SteeringShell	1F4
+native	Steering
+field	0	1C4	-	-	ignore(parent fields before this record)
+field	1C4	4	order.mode	mode	copy
+field	1C8	4	order.throttleMode	throttleMode	copy
+field	1CC	4	order.requestedGear	requestedGear	copy
+field	1D0	4	order.throttle	throttle	copy
+field	1D4	4	order.rudder	rudder	copy
+field	1D8	4	order.heading	heading	copy
+field	1DC	8	order.goal	goal	copy
+field	1E4	1	order.stopsThere	stopsThere	copy
+field	1E5	3	-	-	ignore(padding)
+field	1E8	8	order.plannedGoal	plannedGoal	copy
+field	1F0	4	order.plannedLength	plannedLength	copy
+row	9DDBC0	saveSteering	use
+row	9DA0D0	restoreSteering	use
+row	9DA610	isStillAtGoal	use
+row	9DE050	setGoal	use
+row	9ECA20	selectLayer	use
+row	9ED3E0	refreshPath	use
+row	9ED6B0	controlsStep	use
+row	9F3F80	drive	use
+row	9DFF40	holdHeadingNow	use	through(holder)
+row	9DBF90	setThrottle	use	through(task)
+row	9DFFB0	setRudder	use	through(task)
+row	9E0040	holdHeading	use	through(task)
+row	9E00A0	holdHeadingAndStop	use	through(task)
+row	9DFCB0	seedSteering	use	through(steering)
+row	9E1170	stepCruise	use	through(state)
+row	9E14C0	stepStop	use	through(state)
+row	9E1950	stepLand	use	through(state)
+row	9E2020	stepKamikaze	use	through(state)
+row	9E26C0	stepCircle	use	through(state)
+row	9E9EB0	fireStep	use	through(state)
+row	9F3240	stepGunFight	use	through(state)
+row	9F3670	stepSearch	use	through(state)
+row	9E23B0	stepRam	use	through(state)
+row	9E4B90	stepApproach	use	through(state)
+row	9E5770	stepGoTo	use	through(state)
+row	9E59C0	stepPath	use	through(state)
+row	9E1610	stepFollow	use	through(state)
+row	9F50E0	controllerStep	use	through(bot)

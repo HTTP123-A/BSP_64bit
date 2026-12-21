@@ -2,6 +2,7 @@
 #include "../shared/owners.h"
 #include "call.h"
 #include "calls.h"
+#include "../native64/marshal.h"
 
 namespace script {
 namespace {
@@ -102,6 +103,26 @@ void setVictoryMessages(Call& call) {
         showEndText(*player, i, EndText::Second, call.text(1));
     }
 }
+
+// A single-player session must have a score record for its local player.
+int checkScorePlayer(uint32_t, int (*known)(uint32_t, uint32_t), char* why, uint32_t size) {
+    if (!known || !known(owners::gamePlace(), sizeof(Ref<Game>))) return 1;
+    const auto session = owners::game<Ref<Game>>();
+    if (!session || !known(session.address, offsetof(Game, sessionMode) + sizeof(int32_t))) return 1;
+    if (session->sessionMode != 0) return 1;
+    const int32_t player = session->localPlayer;
+    if (player >= 0 && player < kPlayers) return 1;
+    if (why && size) std::snprintf(why, size, "No score record for local player %d", player);
+    return 0;
+}
+const bool scorePlayerRegistered = [] {
+    static FsTwinRow row{game::exe::fn::script::BSP_LuaScoring_GetTotalMissionScore,
+        game::native64::kTwinImport | game::native64::kTwinShared, 0, 0, 0,
+        "Game", "getTotalMissionScore", "Local player has a score record", nullptr,
+        &checkScorePlayer, nullptr, &checkScorePlayer, nullptr};
+    game::native64::addTwinRow(&row);
+    return true;
+}();
 
 const Row kRows[] = {
     ROW(0x8B8640, "Scoring_SetFinalScoringFunctionName", setFinalFunction),

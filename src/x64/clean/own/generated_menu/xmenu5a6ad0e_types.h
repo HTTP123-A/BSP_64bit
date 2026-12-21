@@ -272,7 +272,7 @@ struct Unit {
     Object_6 worldAxes;
     u8 inverseIsFresh;
     u8 unknown_10D[0x177];
-    Ref<Object_24> formation;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x148];
     Ref<Unit> planes;
     u8 unknown_3D4[0x164];

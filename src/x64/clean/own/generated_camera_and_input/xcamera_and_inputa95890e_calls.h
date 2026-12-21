@@ -20,13 +20,8 @@ inline Ref<Object_9>& g_F8BBF4 = global<Ref<Object_9>>(game::exe::var::inputDevi
 namespace exe {
 inline s32 InputDeviceTable_AttachDevice(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A904E0, game::exe::fn::camera::BSP_InputDeviceTable_AttachDevice, self, {a1, a2}); }
 inline s32 NativeInputBackendGroups_Destroy(Word self) { return callVia<s32>(k3_00A90E00, game::exe::fn::camera::BSP_NativeInputBackendGroups_Destroy, self); }
-inline s32 function_A94230(Word self) { return callVia<s32>(k3_00A94230, game::exe::fn::other::fn_A94230, self); }
-inline s32 function_A94730(Word self, Word a1) { return callVia<s32>(k3_00A94730, game::exe::fn::other::fn_A94730, self, {a1}); }
-inline Object_13* function_A948C0() { return callVia<Object_13*>(k3_00A948C0, game::exe::fn::other::fn_A948C0, 0); }
 inline s32 GamepadForce_RefreshChannel(Word self, Word a1) { return callVia<s32>(k3_00A949A0, game::exe::fn::camera::BSP_GamepadForce_RefreshChannel, self, {a1}); }
-inline s32 function_A95330(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A95330, game::exe::fn::other::fn_A95330, self, {a1, a2, a3, a4, a5}); }
 inline s32 GamepadForce_PumpRequests(Word self, Word a1) { return callVia<s32>(k3_00A954C0, game::exe::fn::camera::BSP_GamepadForce_PumpRequests, self, {a1}); }
-inline s32 function_A95680(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A95680, game::exe::fn::input::insertShake, self, {a1, a2}); }
 inline s32 GamepadForce_ClearRequests(Word self) { return callVia<s32>(k3_00A95890, game::exe::fn::camera::BSP_GamepadForce_ClearRequests, self); }
 inline s32 InputInstanceGuid_Equals(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A972E0, game::exe::fn::camera::BSP_InputInstanceGuid_Equals, self, edx_); }
 inline s32 InputGuidVector_Append_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A97FA0, game::exe::fn::camera::BSP_InputGuidVector_Append_Provisional, self, {a1}); }

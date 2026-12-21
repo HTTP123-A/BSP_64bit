@@ -38,6 +38,7 @@ struct CloudPuffsMarshal {
         {0xBBD310, "stepSky", kTwinImport | kTwinExport, 0, 0, nullptr, "sky"},
     };
     template <class L, class N> static bool importFrom(const L& from, N& to, Check& check) {
+        [[maybe_unused]] const ::game::watch::Pause importing{};     // the import reads the old place on purpose: at birth, or after the exe in a meeting (word watch)
         static_assert(sizeof(L) == 0x90, "CloudPuffs: the shell is not 0x90 bytes");
         static_assert(offsetof(L, puffs) == 0x1C && sizeof(from.puffs) == 12, "CloudPuffs: puffs is not at +1C (12 bytes)");
         {

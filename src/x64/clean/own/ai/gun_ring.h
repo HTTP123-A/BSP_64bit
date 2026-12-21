@@ -1,6 +1,8 @@
 // gun_ring.h - how a captain chooses its course in a gun fight: 60 headings round the ship, each with points for guns, distance, threats and room. "?" = guessed from use.
 #pragma once
+#include "own/ai/ranges.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "exact_math.h"
 #include "ship_navigation.h"
 
 namespace game::ai {
@@ -25,7 +27,7 @@ struct FireCase {                                                            // 
     u8 unknown3C[2], hasTorpedoes, unknown3F, usesHeading, unknown41, unknown42[2];                                    // ?
 };
 static_assert(sizeof(FireCase) == 0x44);
-struct RangeCurve { float values[60]; };                                     // damage over distance ?
+struct RangeCurve { ranges::Curve values; };                                     // damage over distance ?
 
 struct Threat {                                                              // another ship near by that could be in the way or shoot
     u32 table;
@@ -48,7 +50,6 @@ struct RingSlot {                                                            // 
     float guns, distance, steadiness, change, safety;                        // the points; the highest sum wins
     u8 isBlocked, unknown41[3];                                              // land ahead
     float room, untilLook;                                                   // metres; seconds
-    float points() const { return guns + distance + steadiness + change + safety; }
 };
 static_assert(sizeof(RingSlot) == 0x4C);
 
@@ -78,8 +79,6 @@ struct GunRing {
     FireCase enemyFire, ownFire;
     RangeCurve ownCurve, enemyCurve;
     List<Ref<Threat>> threats;
-    const RingSkill& skill() const { return *reinterpret_cast<const RingSkill*>(brain->skill.get()); }
-    const Ship* ship() const { return brain->ship.get(); }
 };
 AT(GunRing, passesRight, 0x11D4); AT(GunRing, slotNow, 0x11E8); AT(GunRing, dodging, 0x11FC); AT(GunRing, steer, 0x120C); AT(GunRing, goal, 0x1228); AT(GunRing, kind, 0x1234);
 AT(GunRing, ownCurve, 0x12C0); AT(GunRing, threats, 0x14A0);
@@ -87,12 +86,59 @@ static_assert(sizeof(GunRing) == 0x14AC);
 struct GunFightState : CaptainState { GunRing ring; float untilLanding; };   // seconds
 AT(GunFightState, untilLanding, 0x14B4);
 
-const Headquarters* targetBase(const GunRing* ring);                         // null = the target is something else
-void scoreDistance(GunRing* ring);                                           // and choose the distance
-void scoreGuns(GunRing* ring);
-void scoreThreats(GunRing* ring, float seconds);
-void scoreCourse(GunRing* ring, float seconds);
+inline float fightLength(const Point& way) {
+    const Arithmetic p;
+    const float square = static_cast<float>(p(p(double(way.x) * way.x) + p(double(way.y) * way.y)));
+    return square > 1e-10 ? std::sqrt(square) : 0.0f;
+}
+
+struct HeadingScore {
+    Ship* ship;
+    GunRing* ring;
+    float heading;
+    Vec3 direction;
+    float damage, answers[4];
+    float guns, distance, steadiness, change, safety;
+    u8 isBlocked;
+    float room, untilLook;
+    float points() const {                                                   // summed as the exe does: two headings that lie alike differ in the last bit only
+        const Arithmetic p;
+        return static_cast<float>(p(p(p(p(double(safety) + guns) + distance) + steadiness) + change));
+    }
+};
+struct ThreatTrack {
+    Unit* unit;
+    RangeCurve curve;
+    float untilUpdate;
+    Vec3 way;
+    float heading, distance, strength;
+};
+struct FireControl {
+    static constexpr s32 kSlots = GunRing::kSlots;
+    GunRing* shell;
+    unsigned users = 0;
+    ShipBrain* brain;
+    std::array<HeadingScore, kSlots> slots;
+    u8 passesRight, passesLeft, unknown11D6;
+    float unknown11D8, wayHeading, distance, range;
+    s32 slotNow;
+    float heading, lookAhead, untilThreats, chosen, dodging;
+    s32 dodgeHeading, manoeuvre;
+    u8 hasLongGuns, unknown1209;
+    float steer, throttle, wander, unknown1218;
+    Vec3 goal;
+    s32 kind;
+    FireCase enemyFire, ownFire;
+    RangeCurve ownCurve, enemyCurve;
+    const RingSkill& skill() const { return *reinterpret_cast<const RingSkill*>(brain->skill.get()); }
+    const Ship* ship() const { return brain->ship.get(); }
+};
+
+const Headquarters* targetBase(const FireControl* ring);                         // null = the target is something else
+void scoreDistance(FireControl* ring);                                           // and choose the distance
+void scoreGuns(FireControl* ring);
+void scoreThreats(FireControl* ring, float seconds);
+void scoreCourse(FireControl* ring, float seconds);
 inline float damageOf(const Unit* unit, FireCase* fire) { return callFloat(::game::exe::fn::unit::expectedDamage, unit, {fire}); }
-inline bool isLedByPlayer(const Ship* ship) { return callVia<bool>(k3_00778890, ::game::exe::fn::entity::isOccupantOwner, ship); }                                     // ?
-inline void look(GunRing* ring, float seconds) { call(::game::exe::fn::shipAi::approachFrameState, ring, {seconds}); }                                    // where the target is, what kind of fight
+void look(FireControl* ring, float seconds);
 }  // namespace game::ai

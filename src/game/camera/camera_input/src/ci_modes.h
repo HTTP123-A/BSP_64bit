@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // ci_modes.h - big camera modes of the camera/input cluster (port_camera_input_1211 round 2, claude3, 11/12/2026). CHUA THU trong game.
 // Translated from the exe listing (capstone, tools\cidis.py / c.py). x87 stack values that the exe never stores are kept
 // in double (PC53 view); every fstp to a float slot rounds to float (PC24 per-op rounding differs by a few ulp: threshold rule 11/12).
@@ -515,7 +518,11 @@ template <class E> void EnvApplyToCamera_78CFF0(E& e, u32 env, u32 cam, float dt
     e.call(::game::exe::fn::ocean::packColour, argb, {env + 0x84});                 // Color_ConvertFloatRgbaToArgb (exe writes into its own arg slot)
     e.call(::game::exe::fn::render::clearColour, cam, {e.r32(argb)});                 // Camera_SetClearColorWord
     e.release(mk);
+#ifdef X64_PORT
+    auto fog = [&] { return optics::fogAddress(x32::gp(cam)); };
+#else
     auto fog = [&] { return e.r32(cam + 0x184); };
+#endif
     e.call(::game::exe::fn::ocean::fogColour, fog(), {env + 0x34});
     for (u32 i = 0; i < 4; i++) e.call(::game::exe::fn::ocean::fogDirection, fog(), {env + 0x44 + 16 * i, i});
     static constexpr u32 sc1[6][2] = {{int(::game::exe::fn::ocean::fog68), 0x08}, {int(::game::exe::fn::ocean::fog6C), 0x0C}, {int(::game::exe::fn::ocean::fog70), 0x10}, {int(::game::exe::fn::ocean::fog78), 0x14}, {int(::game::exe::fn::ocean::fog74), 0x18}, {int(::game::exe::fn::ocean::fog7C), 0x1C}};
@@ -554,7 +561,11 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
         v = float((double(c114) * dy + double(c110) * dx) + double(dz) * c118);
         if (1.0f > v) v = 1.0f;
     } else {
+#ifdef X64_PORT
+        const float q = float(double(optics::atAddress(e.r32(int(::game::exe::var::data::data_E188B0))).angle) * 0.25);
+#else
         const float q = float(double(e.rf(e.r32(int(::game::exe::var::data::data_E188B0)) + 0x1C4)) * 0.25);
+#endif
         float best = float(std::cos(double(q)));
         u32 found = 0;
         for (u32 n = e.r32(e.r32(e.r32(kScene) + 0x19CC) + 0xD0); n; n = e.r32(n + 4)) {
@@ -596,8 +607,16 @@ template <class E> void LensFlareUpdate_452BD0(E& e, u32 fl, float a1, float a2)
 //  rotates by the camera world 3x3 (+F0h rows). out rows = the 4 rays, w = 1. (Near points are rotated too, then dropped.)
 template <class E> void CameraFarCornerRays_B0EB10(E& e, u32 cam, u32 out) {
     const u32 mk = e.mark(), P = e.local(64), Inv = e.local(64), v = e.local(16), o = e.local(16);
+#ifdef X64_PORT
+    const float n0 = optics::atAddress(cam).nearest, nearv = 0.5 > double(n0) ? e.rf(int(::game::exe::var::rdata::rdata_CE3800)) : n0;
+#else
     const float n0 = e.rf(cam + 0x1D4), nearv = 0.5 > double(n0) ? e.rf(int(::game::exe::var::rdata::rdata_CE3800)) : n0;
+#endif
+#ifdef X64_PORT
+    const u32 persp = e.call(::game::exe::fn::cameraInput::perspective, P, {bf(optics::atAddress(cam).angle), e.r32(cam + 0x1C8), bf(nearv), bf(optics::atAddress(cam).farthest)});   // BuildPerspective
+#else
     const u32 persp = e.call(::game::exe::fn::cameraInput::perspective, P, {e.r32(cam + 0x1C4), e.r32(cam + 0x1C8), bf(nearv), e.r32(cam + 0x1D8)});   // BuildPerspective
+#endif
     e.raw(int(::game::exe::fn::cameraInput::inverse), Inv, persp, nullptr, 0, R_EAX);                                                             // InvertGeneral(ecx out, edx src)
     static const float corner[4][2] = {{-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
     float pt[8][3];
@@ -607,7 +626,11 @@ template <class E> void CameraFarCornerRays_B0EB10(E& e, u32 cam, u32 out) {
         const float w = float(1.0 / double(e.rf(r + 12)));
         pt[i][0] = e.rf(r) * w; pt[i][1] = e.rf(r + 4) * w; pt[i][2] = w * e.rf(r + 8);
     }
+#ifdef X64_PORT
+    const float f = float(double(optics::atAddress(cam).farthest) / nearv);
+#else
     const float f = float(double(e.rf(cam + 0x1D8)) / nearv);
+#endif
     for (int i = 0; i < 4; i++) { pt[4 + i][0] = pt[i][0] * f; pt[4 + i][1] = pt[i][1] * f; pt[4 + i][2] = f * pt[i][2]; }
     for (int i = 0; i < 8; i++) {
         if (!(e.r8(cam + 0x5C) & 2)) e.call(kRefreshNodeWorld, cam);

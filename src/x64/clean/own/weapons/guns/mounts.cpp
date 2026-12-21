@@ -1,4 +1,5 @@
 // mounts.cpp - where a gun may turn and fire: the ring of sectors of a mount. Unit files describe single sectors; here they cut the full circle into pieces.
+#include "../own_functions.h"
 #include "guns_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -59,7 +60,6 @@ float nearestFiringYaw(const Mount* mount, float yaw, float most) {
     return best == kNever || gapBetween(yaw, best) > most ? kNever : best;
 }
 
-namespace {
 // Cuts the new piece out of the sector that holds it; what is left to its sides keeps the old angles.
 void cutSector(Mount* mount, const Sector* piece) {
     Array<Sector>& sectors = mount->sectors;
@@ -78,7 +78,6 @@ void cutSector(Mount* mount, const Sector* piece) {
     rest.yawMin = end;
     insertSector(sectors, at + 1, rest);
 }
-}  // namespace
 
 void addSector(Mount* mount, Sector* s) {
     if (s->yawMin == 0.0f && s->yawMax == 0.0f && s->pitchMin == 0.0f && s->pitchMax == 0.0f) return;                            // an empty line of the unit file

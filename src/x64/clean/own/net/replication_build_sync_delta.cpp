@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "replication_build_sync_delta_calls.h"
+#include "own/ships/role_state.h"   // the replication priority of an entity lives in the owner of the role owner layer
 
 namespace game::net_replication_build_sync_delta {
 namespace {
@@ -10,13 +11,14 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
     if (!object) return false;
     auto* playerRecord_0 = object->playerRecord_0.get();
     if (!playerRecord_0) return false;
+    std::uint8_t& priority = ::units::roleOf(entityPose).syncPriority;     // every caller hands over a unit, plane, land vehicle or gun: all role owners
     const s32 value_C8 = playerRecord_0->field_C8;
     const s32 value = u8(value_C8);
     if (u8(arg3) != 0 && u8(value_C8) == 0) {
-        entityPose->field_288 = 64;
+        priority = 64;
     }
     else {
-        entityPose->field_288 = 0;
+        priority = 0;
         if (u8(value_C8) != 0 && !callVirtual<bool>(entityPose, 23, {6}) && u8(arg3) == 0) {
             const s32 result = callVirtual<s32>(entityPose, 87);
             if (u8(result) != g_F87150) return false;
@@ -34,13 +36,13 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
     do {
         local.field_C = callVirtualFloat(child_2078, 5, {object->playerRecord_0->field_50});
         leave = false;
-        if (s8(entityPose->field_288) < 64) {
+        if (s8(priority) < 64) {
             if (u8(value) != 0) {
                 result2 = callVirtual<s32>(entityPose, 87);
                 if (u8(result2) == g_F87150) break;
             }
             float interpolateClamped = float(arg5);
-            entityPose->field_288 = 0;
+            priority = 0;
             local.field_4 = interpolateClamped;
             s32 global_F876B0{};
             if (u8(arg3) == 0) {
@@ -90,7 +92,7 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
                 }
                 global_F876B0 = g_F876B0;
                 float x_0 = local2.field_0;
-                const bool yes = entityPose->field_2EC >= global_F876B0;
+                const bool yes = ::units::roleOf(entityPose).quickSyncUntil >= global_F876B0;
                 local.field_8 = x4;
                 float x3 = float(local2.field_4);
                 math.field_0 = x3;
@@ -142,11 +144,11 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
             result2 = -7 - value5;
             if (-7 - value5 >= 0) {
                 if (result2 > 64) result2 = 64;
-                entityPose->field_288 = u8(result2);
+                priority = u8(result2);
                 leave = true;
             }
             else {
-                entityPose->field_288 = 0;
+                priority = 0;
                 result2 = 0;
                 leave = true;
             }
@@ -157,11 +159,11 @@ bool Replication_BuildSyncDelta(EntityPose* entityPose, Object_2* object, s32 ar
             value2 = 0;
         }
         else {
-            entityPose->field_288 = 64;
+            priority = 64;
             value2 = 6;
         }
     }
-    const s32 value6 = (result2 & ~0xFFu) | entityPose->field_288;
+    const s32 value6 = (result2 & ~0xFFu) | priority;
     if (s8(value6) <= 0) return false;
     const s32 value7 = s8(value6);
     const s32 entry_F1B04C = table_F1B04C[value7];

@@ -1,6 +1,9 @@
 // hit_accuracy.cpp - how good a shooter hits: tables of the settings by kind of weapon, distance and skill. The place to tune the computer's aim.
+#include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "shots_types.h"
+#include "own/ships/unit_state.h"
+#include "own/shared/working_precision.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::shots {
@@ -13,9 +16,11 @@ struct Accuracy {
 };
 FIELD_AT(Accuracy, farTable, 0x30);
 float tableAt(const float* table, float skill) {
-    const float place = std::clamp(skill * 10.0f - 1.0f, 0.0f, static_cast<float>(Accuracy::kSkills - 1));
-    const s32 i = std::min(static_cast<s32>(place), Accuracy::kSkills - 2);
-    return table[i] + (table[i + 1] - table[i]) * (place - static_cast<float>(i));
+    const game::WorkingPrecision kept;                                        // 8384B7: both entries times their shares, then the sum is stored
+    const double tenths = kept(double(skill) * 10.0);
+    const s32 i = static_cast<s32>(std::clamp(tenths, 1.0, double(Accuracy::kSkills - 1))) - 1;
+    const float share = std::clamp(float(kept(tenths - (i + 1))), 0.0f, 1.0f), rest = float(kept(1.0 - share));
+    return float(kept(kept(double(table[i + 1]) * share) + kept(double(table[i]) * rest)));
 }
 float accuracyAt(const Accuracy* a, float distance, float skill) {
     const float nearPart = ramp(a->nearEnds, 1.0f, a->farBegins, 0.0f, distance);
@@ -61,33 +66,26 @@ float torpedoAttackRange(const TorpedoBot* bot, float wanted, bool useFirst) {
 
 // ---- how far apart the shells of the player's ship fall: better while he holds his fire or better while he fires, by the settings
 struct SpreadSettings { u8 unknown00[0x30]; float growsFor, staysFor, growsZoomed, grows, shrinks; };
-struct PlayerShip : Entity {
-    u8 unknown150[0x63C - 0x150];
-    float spread;                                                         // 0 .. 1
-    float lastFire;
-    u8 triggerWasHeld, unknown645[0x708 - 0x645];
-    float nextFire;                                                       // ?
-};
-FIELD_AT(PlayerShip, spread, 0x63C); FIELD_AT(PlayerShip, nextFire, 0x708);
-void stepSpread(PlayerShip* ship, float seconds) {
-    if (!call<bool>(exe::fn::unit::isLocalPlayersRole, ship, {4})) { ship->spread = 1.0f; return; }
-    const float now = global<float>(exe::var::gameTime);
+void stepSpread(Entity* ship, float seconds) {
+    units::Fire& fire = units::stateOf(ship).fire;
+    if (!call<bool>(exe::fn::unit::isLocalPlayersRole, ship, {4})) { fire.spread = 1.0f; return; }
+    const float now = gameTime();
     const u8* trigger = call<const Ref<u8>*>(exe::fn::input::get, 0)[1].get() + 0x1CB0;
     const bool held = trigger[0x28] && *reinterpret_cast<const float*>(trigger + 0x24) > 0.0f;
     float pause = 0.0f;
-    if (held && (ship->triggerWasHeld || ship->nextFire >= ship->lastFire)) {
-        ship->lastFire = now;
-        ship->triggerWasHeld = 1;
+    if (held && (fire.triggerWasHeld || fire.artilleryAt >= fire.triggerAt)) {
+        fire.triggerAt = now;
+        fire.triggerWasHeld = 1;
     } else {
-        ship->triggerWasHeld = 0;
-        pause = now - ship->lastFire;
+        fire.triggerWasHeld = 0;
+        pause = now - fire.triggerAt;
     }
     const u32 camera = global<u32>(owners::view<u32>() + 0xCC);
     const bool zoomed = global<u32>(camera + 0x4C) != 0;
     const auto* s = call<const SpreadSettings*>(exe::fn::settings::get, 0);
     if (pause <= s->growsFor) {
-        if (ship->spread < 1.0f) ship->spread = std::min(ship->spread + (zoomed ? s->growsZoomed : s->grows) * seconds, 1.0f);
-    } else if (pause > s->growsFor + s->staysFor && ship->spread > 0.0f) ship->spread = std::max(ship->spread - s->shrinks * seconds, 0.0f);
+        if (fire.spread < 1.0f) fire.spread = std::min(fire.spread + (zoomed ? s->growsZoomed : s->grows) * seconds, 1.0f);
+    } else if (pause > s->growsFor + s->staysFor && fire.spread > 0.0f) fire.spread = std::max(fire.spread - s->shrinks * seconds, 0.0f);
 }
 
 // ---- small questions about targets
@@ -131,3 +129,6 @@ extern "C" const x32::Fn k3a_00836EF0 = GAME_MEMBER(setDefaults); extern "C" voi
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots
+namespace weapons::own {
+bool canUseDeckGun(void* submarine) { return shots::canUseDeckGun(static_cast<shots::SubmarineUnit*>(submarine)); }
+}  // namespace weapons::own

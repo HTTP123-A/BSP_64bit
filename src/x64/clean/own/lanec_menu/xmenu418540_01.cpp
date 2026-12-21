@@ -1,5 +1,6 @@
 // xmenu418540_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xmenu418540_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -290,7 +291,7 @@ void HudShipScreen45_ApplyUnit(HudShipScreen45* self) {
         value = 1;
     }
     callVirtual(self->field_40.get(), 13, {value});
-    float x = (self->unit_184->rudderOrder + 0.5f) / 1.5f;
+    float x = (::ships::controlsOf(self->unit_184.get()).throttle + 0.5f) / 1.5f;
     if (0.0f > x) {
         x = 0.0f;
     }

@@ -1,4 +1,6 @@
 // captain_attacks.cpp - attacks in which the ship itself goes to the target: ramming, depth charges, and the choice between the ways to attack.
+#include "own/ai/ranges.h"
+#include "own/ships/lever_rates.h"
 #include "ship_navigation.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,12 +9,13 @@ namespace {
 // ---- ramming: first to the place where they meet, then straight at it
 struct RamState : CaptainState { u8 runsStraight; };
 void enterRam(RamState* state) {
-    constexpr float kUnknown = 1225.0f;                                      // ? of both plans
-    for (PathPlan& plan : state->task.brain->navigation.plans) plan.unknown10 = kUnknown;
+    constexpr float kReplanAfter = 35.0f;                                    // metres that the goal moves
+    const Navigation& navigation = state->task.brain->navigation;
+    for (int i = 0; i < 2; ++i) planOfTwo(&navigation, i).goalSquare = kReplanAfter * kReplanAfter;
     state->runsStraight = 0;
 }
 Point meetingPoint(const Unit* target, const Point& way, float distance, const Ship* ship) {
-    constexpr float kLeastSpeed = 0.4f, kMostSeconds = 12.0f, kEarly = 2.0f;
+    constexpr float kLeastSpeed = 0.4f, kMostSeconds = ranges::leadSeconds, kEarly = 2.0f;
     const Point before = mapPoint(velocityOf(target)), direction = distance > 0.0f ? Point{way.x / distance, way.y / distance} : way;   // guard: 9E20FB, 9E2103 divide by distance 0, the goal becomes not-a-number
     const float closing = std::max(dot(mapPoint(velocityOf(ship)) - before, direction), kLeastSpeed);
     const Point velocity = mapPoint(velocityOf(target));                    // 9E21CD: the target is asked again
@@ -61,7 +64,7 @@ void countCircle(CircleState* state, const Point& way, float seconds) {
     const Ship* ship = brain->ship.get();
     const ShipClass* type = brain->type.get();
     if (state->circles) {
-        state->turned += std::fabs(callFloat(::game::exe::fn::helm::yawRate, type, {ship->unknown984, callVirtualFloat(ship, 14), 1.0f}) * seconds);                          // its turn rate
+        state->turned += std::fabs(callFloat(::game::exe::fn::helm::yawRate, type, {::ships::controlsOf(ship).rudder, callVirtualFloat(ship, 14), 1.0f}) * seconds);                          // its turn rate
         if (state->turned > 2.0f * kPi) state->circles = 0;                  // once round: go away and come back
         return;
     }
@@ -86,14 +89,14 @@ void stepCircle(CircleState* state, float seconds) {                       // as
     const Point way = goal - own;
     const float heading = static_cast<float>(std::atan2(static_cast<double>(way.x), static_cast<double>(way.y)));
     if (!state->circles) callFloat(::game::exe::fn::math::addWrappedAngle, 0, {heading, kPi});   // the exe asks and drops the answer
-    float near = static_cast<float>(turnRadius(brain->type.get()) * 1.5);
-    if (300.0 > near) near = kLeastNear;
+    float reach = static_cast<float>(turnRadius(brain->type.get()) * 1.5);
+    if (300.0 > reach) reach = kLeastNear;
     const float error = callFloat(::game::exe::fn::math::turnBetween, 0, {heading, headingOf(ship)});
     const float aside = error > 0.0f ? error : -0.0f - error;
-    if (!state->circles || !(kAside > aside)) near = kNearAway;
+    if (!state->circles || !(kAside > aside)) reach = kNearAway;
     const float square = static_cast<float>(static_cast<double>(way.x) * way.x + static_cast<double>(way.y) * way.y);
-    if (square > static_cast<double>(near) * near || (aside > kAside && !state->circles)) {
-        brain->navigation.steering.throttleMode = 1;
+    if (square > static_cast<double>(reach) * reach || (aside > kAside && !state->circles)) {
+        ordersOf(brain).throttleMode = 1;
         setGoal(&brain->navigation, &goal, false, 0);
     } else {
         const float off = callFloat(::game::exe::fn::math::turnBetween, 0, {heading, headingOf(ship)});
@@ -118,7 +121,7 @@ void enterSearch(SearchState* state) {
     constexpr float kNear = 200.0f;
     state->distance = distanceToGoal(state);
     if (state->distance < kNear) callVia<u32>(k3_009E2B60, ::game::exe::fn::shipAi::fireDepthChargeChildren, state);
-    state->chargesLeft = ramp(state->distance, 500.0f, 1.0f, 1000.0f, 0.0f) * randomBetween(30.0f, 40.0f);
+    state->chargesLeft = ramp(state->distance, 500.0f, 1.0f, ranges::approachMetres, 0.0f) * randomBetween(30.0f, 40.0f);
     state->elapsed = 0.0f;
 }
 void leaveSearch(SearchState* state) { state->elapsed = 0.0f; }
@@ -132,7 +135,7 @@ void endSearchWhenOver(const SearchState* state) {
     if (!(state->elapsed > searchTime())) return;
     const auto director = [state] { return directorOf(state->task.brain->ship.get()); };
     if (!director()) return;
-    if (director()->stance == 2 || state->elapsed > searchTime() + 5.0f) endOrder(director(), ::game::exe::var::attackMoveOrder);
+    if (::weapons::director::progressOf(director()).active == ::weapons::kOverride || state->elapsed > searchTime() + 5.0f) endOrder(director(), ::game::exe::var::attackMoveOrder);
 }
 void stepSearch(SearchState* state, float seconds) {                         // in circles round the place
     constexpr float kLeastCircle = 500.0f, kMostStep = 300.0f, kMostNear = 80000.0f, kOutside = 30.0f, kInside = 200.0f;  // metres; the third square metres
@@ -151,9 +154,9 @@ void stepSearch(SearchState* state, float seconds) {                         // 
     float heading = headingOf(ship);                                         // the exe asks the ship always (9F3869), also when the way gives the answer
     const float square = dot(way, way);
     if (square > 1.0f) heading = std::atan2(way.x, way.y);
-    const float near = ship->type->length * 1.5f;
-    if (square > (kMostNear > near * near ? near * near : kMostNear)) {
-        brain->navigation.steering.throttleMode = 1;
+    const float reach = ship->type->length * 1.5f;
+    if (square > (kMostNear > reach * reach ? reach * reach : kMostNear)) {
+        ordersOf(brain).throttleMode = 1;
         setGoal(&brain->navigation, &goal, false, 0);
         brain->mostThrottle = 1.0f;
     } else {
@@ -182,15 +185,17 @@ struct AttackState : CaptainState {
 AT(AttackState, shoot, 8); AT(AttackState, ram, 0x14C0); AT(AttackState, circle, 0x14CC); AT(AttackState, search, 0x14E0); AT(AttackState, period, 0x14FC); AT(AttackState, states, 0x1504);
 void setState(AttackState* attack, CaptainState* state) { callVia<u32>(k3_007B6EE0, ::game::exe::fn::stateMachine::setCurrentState, &attack->states, {state}); }
 bool canRam(const CaptainState* shoot) {                                     // asked of the state "shoot" (9E87C2). ? a ship with something for it, the goal near and not on land
-    constexpr float kNear = 2000.0f;
+    constexpr float kNear = ranges::nearMetres;
     struct Loads { u8 unknown000[0x510]; float first, second; };
     const ShipBrain* brain = shoot->task.brain.get();
     const Ship* ship = brain->ship.get();
     if (!ship) return false;
     const auto* loads = reinterpret_cast<const Loads*>(ship->type.get());
-    if (loads->first <= 0.0f && loads->second <= 0.0f) return false;
+    if (!(loads->first > 0.0f || loads->second > 0.0f)) return false;
+    const Point place = mapPoint(positionOf(ship));
+    brain = shoot->task.brain.get();
     const Point goal = mapPoint(brain->goal);
-    return !zoneAt(deepZonesOf(ship->type.get()), goal) && squareOf(mapPoint(positionOf(ship)), goal) < kNear * kNear;
+    return !zoneAt(deepZonesOf(brain->ship->type.get()), goal) && squareOf(place, goal) < kNear * kNear;
 }
 CaptainState* bestState(AttackState* attack, const Unit* target) {
     const CaptainState* now = attack->states.current.get();
@@ -222,7 +227,7 @@ bool hasOtherCarrier(const Formation* formation, const Ship* self) {
 }
 void stepAttack(AttackState* attack, float seconds) {
     const Ship* ship = attack->task.brain->ship.get();
-    if (ship && isKind(ship, static_cast<UnitKind>(kMotherShip)) && !hasOtherCarrier(ship->formation.get(), ship)) return endOrder(directorOf(ship), ::game::exe::var::attackMoveOrder);              // ? the only carrier does not go near
+    if (ship && isKind(ship, static_cast<UnitKind>(kMotherShip)) && !hasOtherCarrier(formationOf(ship), ship)) return endOrder(directorOf(ship), ::game::exe::var::attackMoveOrder);              // ? the only carrier does not go near
     callVia<u32>(k3_009E86F0, ::game::exe::fn::shipAi::attackMoveSelectSubState, attack, {seconds});
     callVirtual(attack->states.current.get(), 3, {seconds});
 }

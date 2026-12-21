@@ -3,6 +3,7 @@
 // While the aim is held, the fall lead of the charge sets the projected time of the target reference; otherwise the aim is reset to the
 // plane's own place. The closing speed bend is kept in 5C / 60 and the elapsed time (54) grows by the tick.
 #include "own/shared/game.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
@@ -161,6 +162,10 @@ u32 update(Approach* self, float dt) {
         answer = c.eax;
     }
     answer = inside;
+    if (attack_trace::listener) attack_trace::listener->event(self->plane.address,
+        "event=gate gate=depth distance=%.9g turn=%.9g start=%.9g lead=%.9g slow58=%.9g bend5C=%.9g closing60=%.9g test.window=%d test.closing=%d",
+        self->distance, self->turn, self->windowStart, self->fallLead, self->slowest, self->bend, self->closing,
+        inside != 0, self->bend + self->slowest > self->closing);
     self->inWindow = static_cast<u8>(inside);
 
     if (self->haveCharge != 0) {
@@ -275,6 +280,8 @@ u32 update(Approach* self, float dt) {
         answer = c.eax;
         inReach = self->windowStart > distance;
     }
+    if (attack_trace::listener) attack_trace::listener->event(self->plane.address,
+        "event=gate gate=depth_reset start=%.9g distance=%.9g test.reach=%d test.start=%d", self->windowStart, self->distance, inReach, self->windowStart > self->distance);
     inside = (inReach && self->windowStart > self->distance) ? 1 : 0;
     answer = inside;
     addTick();

@@ -19,7 +19,7 @@ public:
     explicit CloudPuffs(Legacy32_CloudKind* itsShell = nullptr) : shell(itsShell) {}
 
     void addPuff(Vec3 place, float angle, float size);                    // not where one is already
-    void scatterPuffs(Vec3 middle, float nearest, float farthest, float count, float size);   // `count` puffs at random places around the middle
+    void scatterPuffs(const Vec3* middle, float nearest, float farthest, float count, float size);   // `count` puffs at random places around the middle
     void sortFrom(Vec3 way);                                              // the farthest first, seen from outside in this direction (the game's qsort: equal ones stay in the exe's order)
     float computeLight(int which, Vec3 toLight, float thinness, float blur);   // answers how bright it is on the whole
     void writeQuads(u32 buffer) const;                                    // the corners of every puff into the vertex buffer at `buffer`, 4 x 0x20 bytes for each number
@@ -29,6 +29,7 @@ public:
 
     Legacy32_CloudKind* shell;                                            // the shared part (radius, box, ...)
     OwnedVector<Puff*> puffs;
+    void (*publishPuff)(CloudPuffs&, Puff*) = nullptr;  // A twin shares each append with the shell.
     s32 room = 0;                                                         // the game's room of the list (its capacity word)
 
 private:

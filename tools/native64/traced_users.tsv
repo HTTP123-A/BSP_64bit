@@ -1,0 +1,290 @@
+# traced_users.tsv - who uses a moved word of a 64-bit owner outside its rows (tools/checks/owned_trace.py explains the line forms)
+part	Projectile	6E22D0
+part	Gun	72E510
+part	RepairOrders	93BCC0
+part	LeakCurve	74E7B0
+part	Wake	815600
+part	LeverRates	812D40
+part	LensFog	B84E50
+part	CameraLens	B71A80
+part	CameraMover	432750
+part	DeviceHistory	A943D0
+part	DeviceHistory	A9A0B0
+part	DeviceHistory	A962F0
+part	DeviceHistory	A95D70
+part	DeviceHistory	A9A290
+part	DeviceHistory	A9A3E0
+part	DeviceHistory	A9A5A0
+part	VehicleCameraLimits	78E230
+gives	DeviceHistory	4BA6D0
+list	DeviceHistory	F8BBF4	70,94,B8
+same	CameraMover	0	CameraZoom
+part	MouseTravel	A9A290
+part	OcclusionQuery	B5FE90
+part	OceanLife	BA6C40
+part	Estimate	81ED40	FAC
+part	Airframe	7CFD20
+part	BotAim	9FB200
+part	BotAim	9FB3E0
+part	BotStates	411E20
+part	Crowding	9E4330
+part	DriveSectors	9E4330
+part	ZoneSearch	9E4330
+part	Neighbours	9E4330
+part	EnginePower	7CD520
+part	FlightMotion	7D7EA0
+part	History	7BAF90
+part	Neighbour	9E52E0
+part	PathNode	9D9150
+part	PathPlan	9D9CC0
+part	SquadronOrders	9F7590
+part	SquadronLinks	9F7590
+part	SquadronRecord	7F2C60
+part	TubeCache	9F1160
+part	WarningClock	9F1160
+none	CloudPuffs	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	GamepadInputDevice	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	InputActionListener	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	InputCodeVector	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	KeyboardDevice	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	NativeInputBindingVector	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	VehicleCameraRow	0	open (21.12.): its constructor is inline in other code, this check does not follow it yet; owned_fields reads its own code range
+none	CameraZoom	0	made of CameraMover, which has the part line
+owner	DeviceHistory	67C170	src/x64/clean/own/menu/widgets/listbox.cpp	input::historyOf(device).pressed(key)
+owner	DeviceHistory	67C4F0	src/x64/clean/own/generated_menu/xmenu66cc80e_01.cpp	input::historyOf(object).pressed(0x47)
+owner	DeviceHistory	93FF10	src/x64/clean/own/generated_sound/xsound93ff10f_01.cpp	input::historyOf(object6).pressed(0x26)
+owner	DeviceHistory	AA7190	src/x64/clean/own/menu/widgets/widget_basics.cpp	input::historyOf(mouse).pressed(button)
+owner	DeviceHistory	AA87B0	src/x64/clean/own/menu/widgets/widget_update.cpp	input::historyOf(pointer).pressed(0) && input::historyOf(pointer).released(button)
+other	DeviceHistory	A31000	debug picture of the AI: no call and no reference in the exe leads to it
+other	DeviceHistory	BF79F0	memset of the constructor A943D0, which is a row
+other	DeviceHistory	C0C90E	memset of the constructor A943D0, which is a row
+other	DeviceHistory	C0C965	memset of the constructor A943D0, which is a row
+other	LeakCurve	74EC00	deleting destructor through the class table: the object lies inside a ship and is never deleted by itself (open for B10.106: the body frees what the shell names)
+owner	LeverRates	818340	src/x64/clean/own/generated_ships/xships815600e_01.cpp	::ships::controlsOf(self).throttle && ::ships::controlsOf(self).rudder
+owner	LeverRates	822C20	src/x64/clean/own/generated_ships/xships822c20f_01.cpp	ships::controlsOf(
+owner	Wake	818340	src/x64/clean/own/generated_ships/xships815600e_01.cpp	::ships::vehicleWake(self)
+other	Wake	959450	a loop over weapons goes past the class: no word of the wake
+other	LeverRates	42AC60	works on the numbers it is handed; only rows hand it these words
+other	Wake	42B2F0	works on the numbers it is handed; only rows hand it these words
+other	CameraMover	4134F0	works on the numbers it is handed; only rows hand it these words
+other	CameraMover	413920	works on the numbers it is handed; only rows hand it these words
+other	CameraMover	42D5A0	works on the numbers it is handed; only rows hand it these words
+other	CameraMover	42D5E0	works on the numbers it is handed; only rows hand it these words
+owner	LeverRates	8120E0	src/x64/clean/own/ships/helm.cpp	controlsOf(ship).rudder
+owner	LeverRates	824B60	src/x64/clean/subst_ship_parts.py	::ships::controlsOf(s).pending().throttle = 0;
+owner	LeverRates	825F20	src/x64/clean/own/ships/motion.cpp	controlsOf(ship).throttle : 0.0f && controlsOf(ship).rudder && controlsOf(ship).isEmergency
+owner	LeverRates	855420	src/x64/clean/own/ships/motion.cpp	controlsOf(s).rudder
+owner	RepairOrders	816650	src/x64/clean/own/ships/damage.cpp	const auto& crew = vehicleRepair(ship);
+owner	RepairOrders	81F980	src/x64/clean/own/lanec_ships/xships81f980_lc1g_01.cpp	::ships::vehicleRepair(self) && crew.resetSpots(
+owner	RepairOrders	854650	src/x64/clean/own/ships/updates.cpp	vehicleRepair(s).first == kRepairFailures
+owner	Wake	81F3A0	src/x64/clean/subst_ship_parts.py	::ships::wakeLock(s)
+other	RepairOrders	81ED40	the constructor clears three flags; the owner is made with them cleared (93BCC0)
+other	RepairOrders	822C20	an effect of the ship before its repair orders: the pointer is followed one step too far
+other	RepairOrders	80E620	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	81DB50	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	81E600	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	822460	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93A910	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93A940	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93B5C0	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93B690	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93BA80	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93BB80	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	RepairOrders	93BC30	a vector routine: only the repair rows hand it a list, and they hand it a copy of the list of the owner
+other	Wake	41CC80	the critical section of the wake, handed over by rows
+other	Wake	81ED40	the record constructors of ship +B68 and the wake base: no owner exists before the constructor of the ship has run
+owner	LeverRates	8252C0	src/x64/clean/own/lanec_script/xscript414eb0_01.cpp	::ships::controlsOf(
+other	MouseTravel	C0C90E	memset of the constructor A9A290, which is a row
+other	OceanLife	BA1400	the base constructor, called by the rows BA6C40 and BA6FB0 before the owner is made
+other	Estimate	415690	works on the numbers it is handed; only rows hand it these words
+other	Estimate	810900	works on the numbers it is handed; only rows hand it these words
+other	Estimate	81ED40	the constructor of the ship writes the first values; the owner takes them over at its first use
+owner	Estimate	825F20	src/x64/clean/own/ships/motion.cpp	estimateOf(ship).throttle.value && estimateOf(ship).rudder.value
+part	UnitState	95CC90
+owner	UnitState	953CC0	src/x64/clean/own/ships/ship_life.cpp	auto& fire = ::units::stateOf(unit).fire;
+# The plane: Airframe, History, FlightMotion, EnginePower
+part	MapEdge	4DDB90
+owner	Airframe	42A7E0	src/x64/clean/own/generated_physics/xphysics4089e0e_01.cpp	game::planes::statusOf(as<game::planes::Plane>(self)).state
+owner	Airframe	74E210	src/x64/clean/own/generated_planes/xplanes6d4370e_01.cpp	game::planes::statusAt(addressOf(self) - kModeInPlane).state
+owner	Airframe	74E260	src/x64/clean/own/generated_planes/xplanes74e230e_01.cpp	.attitude.heading
+owner	Airframe	74E270	src/x64/clean/own/generated_planes/xplanes74e230e_01.cpp	game::planes::statusAt(addressOf(self)).cockpitPose
+owner	Airframe	74E290	src/x64/clean/own/generated_planes/xplanes74e230e_01.cpp	game::planes::statusAt(addressOf(self)).cockpitInverse
+owner	Airframe	74E440	src/x64/clean/own/generated_planes/xplanes74e440e_01.cpp	game::planes::statusAt(addressOf(self)).state
+owner	Airframe	7C6500	src/x64/clean/subst_planes.py	static_cast<u32>(::game::planes::statusAt(base).state)
+owner	Airframe	7D9A70	src/x64/clean/own/planes/flight_controller.cpp	statusOf(plane).stateSeconds
+owner	Airframe	7D9F60	src/x64/clean/subst_planes.py	airframeAt(pl).attitude.pitch && airframeAt(pl).attitude.roll
+owner	Airframe	7DA380	src/x64/clean/own/planes/flight_controller.cpp	statusOf(plane).isLanding
+owner	Airframe	7DA710	src/x64/clean/own/planes/flight_controller.cpp	statusOf(plane).state == kUnderPlayer && attitudeOf(plane).roll && attitudeOf(plane).pitch
+owner	Airframe	7DB680	src/x64/clean/subst_planes.py	statusAt(unit).isLanding && statusAt(unit).stateSeconds && airframeAt(unit).attitude.pitch && airframeAt(unit).attitude.roll
+owner	Airframe	7DC830	src/x64/clean/own/planes/flight_controller.cpp	statusOf(plane).stateSeconds - 1.0f && attitudeOf(plane).roll
+owner	Airframe	7DCCF0	src/x64/clean/own/planes/flight_controller.cpp	statusOf(plane).state != kBraking
+owner	Airframe	7DCDD0	src/x64/clean/own/planes/water_law.cpp	planes::airframeOf(reinterpret_cast<planes::Plane*>(plane)).attitude && angles.pitch && angles.roll
+owner	Airframe	7EB380	src/x64/clean/own/planes/plane_fx_component_step.cpp	planes::statusOf(reinterpret_cast<const planes::Plane*>(plane)).state
+owner	Airframe	413920	src/x64/clean/own/planes/plane_state.cpp	p->cockpitPose = status.cockpitPose = && status.cockpitInverse = inverseOf(status.cockpitPose)
+owner	Airframe	B63D50	src/x64/clean/own/planes/plane_state.cpp	p->cockpitInverse = status.cockpitInverse = inverseOf(status.cockpitPose)
+other	Airframe	7B8140	its object is the block of control shares at +BCC; the words behind it are only reached by an engine number past the block
+other	Airframe	7D03A0	the four counters at +DDC and their blocks: the trace adds the number of the block to the place of the counters. The owner is dropped by endAirframe in the same body
+other	Airframe	4134F0	copies the cockpit pose +E00 / +E40 only for the rows 7BB310 turnCockpit (calls 7BB3B3, 7BB3BB) and 7BC690 leaveCockpit (call 7BC78E); their C++ writes the pose of the owner
+other	Airframe	7C4DD0	the fire trails of the engines at +A5C, 16 bytes each, counted by the engines of the class (+5A0, in memory): the trace steps on past the end of the list up to +C1C
+other	Airframe	7CC580	the fire trails of the engines at +A5C, 16 bytes each, counted by the engines of the class (+5A0, in memory): the trace steps on past the end of the list up to +C1C
+other	Airframe	815680	the wake of a ship at +BD0 (only call: 815EAA in 815E20, a row of Wake); a plane has no wake there
+owner	History	7BB6E0	src/x64/clean/subst_planes.py	('e.w32(p + 0x9E8, e.r32(p + 0x8AC));', 'const auto& h = ::game::planes::samplesAt(p); && ('e.w32(p + 0x9E4, e.r32(p + 0x894));', 'e.wf(p + 0x9E4, h.yaw.value);')
+owner	History	7C6500	src/x64/clean/subst_planes.py	const auto& h = ::game::planes::samplesAt(base); && ('e.w32(s + 0x6D4, x87copy(e.r32(s + 0x584)));', 'e.wf(s + 0x6D4, h.yaw.value);')
+owner	History	7BAE90	src/x64/clean/own/planes/plane_control.cpp	void stepFollower(Follower* f, float wanted, float seconds) { f->step(wanted, seconds); } && History& history = historyOf(h);
+other	History	415690	clamps the follower for 7BAE90 (only call: 7BAF7F); the four calls of 7BAE90 lie in 7BE9B0, a row, whose C++ steps the followers of the owner
+other	History	85DC80	makes the pose square for 7BE9B0 (call 7BEECC), a row; its C++ does it on the pose of the owner
+other	History	419440	the length of the pose's axes for 85DC80 (call 85DC8D), which makes the pose square only for the row 7BE9B0 (call 7BEECC); its C++ does it on the pose of the owner
+other	History	419510	normalizes the pose's axes for 85DC80, which makes the pose square only for the row 7BE9B0 (call 7BEECC); its C++ does it on the pose of the owner
+other	History	4F9B30	makes the pose square for 7BE9B0 (call 7BEECC), a row; its C++ does it on the pose of the owner
+other	History	B63D50	inverts the pose for 7BE9B0 (call 7BEB6B), a row; its C++ reads the pose of the owner
+owner	FlightMotion	42D0D0	src/x64/clean/own/planes/flight_controller.cpp	f->localVelocity = intoWorld(turn, motionOf(f).velocity); && motionOf(f).velocity = rotated(turn, left);
+owner	FlightMotion	7BBB70	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7C18B0	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7C6F50	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7CBA50	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7CBFA0	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7CE040	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7D7C00	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+owner	FlightMotion	7D9F60	src/x64/clean/own/planes/flight_controller.cpp	void publish(FlightController* f) { MotionMap::exportTo(motionOf(f), *f); }
+other	FlightMotion	7C4DD0	the fire trails of the engines at +A5C, 16 bytes each: the trace runs past the end of the list into the controller at +AB0
+other	FlightMotion	7CC580	the fire trails of the engines at +A5C, 16 bytes each: the trace runs past the end of the list into the controller at +AB0
+other	EnginePower	7DDDE0	writes 1 into three words: for the constructor 7CD520 (call 7CD556), a row that starts the owner with the same values, and for the sound records of 7C4470, where no moved word lies
+other	EnginePower	7DDE00	writes 1, a byte 0 and 0: only for the constructor 7CD520 (call 7CD55E), a row that starts the owner with the same changeDelay
+meeting	EnginePower	7C4470	src/x64/clean/own/planes/plane_fx_component_step.cpp	call(fn::other::BSP_EffectVector_Construct_00D05AB8, sound); && collectSounds(self, power);
+meeting	EnginePower	7E1B30	src/x64/clean/own/planes/plane_fx_component_step.cpp	lend((publishSounds(engines, owner), native64::shellAddress(engines)), sizeof(Engines)) && ~SoundMeeting() { collectSounds(self, power); } && const SoundMeeting meeting(self, power);
+meeting	EnginePower	7E2240	src/x64/clean/own/planes/plane_fx_component_step.cpp	publishSounds(self, powerOf(self)); && const ::game::watch::Lend meeting(native64::shellAddress(self), sizeof(Engines)); && powers().drop(native64::shellAddress(self));
+inmeeting	EnginePower	src/x64/clean/own/planes/plane_fx_component_step.cpp	const SoundMeeting meeting( && const ::game::watch::Lend meeting(	fn::planes::startSound && StopAllEffects && BSP_EffectHolder_StopEffectC_007e1b30 && BSP_EffectVector_Construct_00D05AB8 && BSP_EffectVector_Destruct_00D05AB8 && BSP_PlaneEngineSound_StepParams && PlaneFxComponent_StartClassLoops && PlaneEngineBase_Bind
+part	GunRing	9E5530
+part	RingSlot	9E5530	4
+part	RingSlot	9E5530	50
+part	RingSlot	9E5530	9C
+part	RangeCurve	9E5530	12C0
+part	RangeCurve	9E5530	13B0
+part	RangeCurve	9E8360	18
+part	Threat	9E8360
+part	PlanChoice	9E4330
+part	Station	9E4330
+part	Steering	9E4330
+part	SteeringBackup	9E4330
+part	ThrottleCosts	9E4330	4
+same	GunRing	0	RingSlot
+same	GunRing	0	RangeCurve
+same	RingSlot	0	GunRing
+same	RangeCurve	0	GunRing
+same	Threat	0	RangeCurve
+# the bots, the captains, the squadrons and the gun fight (21.12.)
+owner	SquadronRecord	6EC240	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	6ED1C0	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	7ECFE0	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	7ED4B0	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	9AA630	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	9F7BA0	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	9F8470	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	9F9770	src/x64/clean/own/planes/squadron_world.cpp	s->planes = static_cast<PlaneList>(rosterOf(s)); && list.items[list.count++] = plane;
+owner	SquadronRecord	6E0860	src/x64/clean/own/planes/squadron_orders.cpp	setRef(s->home, home);
+owner	SquadronRecord	6E17D0	src/x64/clean/own/lanec_ships/xships6dfd70_01.cpp	game::planes::homeEnded(self);
+other	SquadronRecord	415550	works on the numbers it is handed; only rows hand it these words
+owner	SquadronLinks	9F9770	src/x64/clean/own/ai/squadron_orders.h	inline const SquadronLinks& linksOf(const void* targets)
+other	PathNode	415510	works on the numbers it is handed; only rows hand it these words
+other	PathNode	416DD0	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	4179D0	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	417E90	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	417EF0	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	4F3630	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	4F3730	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+other	PathNode	85C910	a question about a way between two points: it starts in the rows 9E3040 and 9E3C00, which hand over the points
+owner	LeverRates	80E170	src/x64/clean/own/ships/helm.cpp	void setNextThrottle(Ship* ship, float throttle) { controlsOf(ship).pending().throttle = throttle; }
+owner	LeverRates	80E190	src/x64/clean/own/ships/helm.cpp	void setNextRudder(Ship* ship, float value) { controlsOf(ship).pending().rudder = value; }
+owner	LeverRates	811940	src/x64/clean/own/ships/helm.cpp	float turnRateNow(const Ship* ship) { return yawRateNow(ship, controlsOf(ship).rudder); }
+owner	LeverRates	9E1170	src/x64/clean/own/ai/captain_moves.cpp	::ships::controlsOf(ship).lastRudder && ::ships::controlsOf(ship).lastThrottle
+owner	LeverRates	9E26C0	src/x64/clean/own/ai/captain_attacks.cpp	::ships::controlsOf(ship).rudder
+owner	LeverRates	9EC7C0	src/x64/clean/own/generated_ai/xai9ec770e_01.cpp	::ships::controlsOf(child_3FC).throttle
+owner	LeverRates	9F3F80	src/x64/clean/own/ai/ship_drive.cpp	const auto& order = ::ships::controlsOf(ship).pending();
+owner	BotAim	9CA780	src/x64/clean/own/generated_ai/xai9f6170e_01.cpp	aim.offsetX = aim.errorX + result->x; && aim.write(self);
+other	BotAim	9A3290	its approach is of the class DepthCharge (aim at +7C, states at +FC) and the word lies outside both; other approaches have them there
+other	BotStates	9A3290	its approach is of the class DepthCharge (aim at +7C, states at +FC) and the word lies outside both; other approaches have them there
+other	BotAim	9A4940	its approach is of the class DepthCharge (aim at +7C, states at +FC) and the word lies outside both; other approaches have them there
+other	BotStates	9A4940	its approach is of the class DepthCharge (aim at +7C, states at +FC) and the word lies outside both; other approaches have them there
+other	BotStates	9AD1F0	its approach is of the class DropKamikaze (aim at +30, states at +C4) and the word lies outside both; other approaches have them there
+other	BotAim	9B6670	its approach is of the class LevelBomb (aim at +30, states at +DC) and the word lies outside both; other approaches have them there
+other	BotStates	9B6670	its approach is of the class LevelBomb (aim at +30, states at +DC) and the word lies outside both; other approaches have them there
+other	BotAim	9B8100	its approach is of the class LevelBomb (aim at +30, states at +DC) and the word lies outside both; other approaches have them there
+other	BotAim	9D1360	its approach is of the class Torpedo (aim at +B4) and the word lies outside both; other approaches have them there
+other	BotStates	9D1360	its approach is of the class Torpedo (aim at +B4) and the word lies outside both; other approaches have them there
+other	BotAim	9D1500	its approach is of the class Torpedo (aim at +B4) and the word lies outside both; other approaches have them there
+other	BotStates	9D1500	its approach is of the class Torpedo (aim at +B4) and the word lies outside both; other approaches have them there
+other	BotAim	9D2720	its approach is of the class Torpedo (aim at +B4) and the word lies outside both; other approaches have them there
+other	BotStates	411960	the routines of the list: they start in the rows 411E20 and 411E70, which read the block again afterwards
+other	BotStates	411BB0	the routines of the list: they start in the rows 411E20 and 411E70, which read the block again afterwards
+other	BotStates	411CA0	the routines of the list: they start in the rows 411E20 and 411E70, which read the block again afterwards
+other	BotStates	411D90	the routines of the list: they start in the rows 411E20 and 411E70, which read the block again afterwards
+other	TubeCache	9F3F80	a loop over the twelve ways (2C each, DriveSectors) is followed past its end
+other	WarningClock	9F3F80	a loop over the twelve ways (2C each, DriveSectors) is followed past its end
+other	TubeCache	9E8EF0	a routine of the list: only findTubes (9E97B0), a row, starts it
+other	TubeCache	9E9100	a routine of the list: only findTubes (9E97B0), a row, starts it
+other	TubeCache	9E9740	a routine of the list: only findTubes (9E97B0), a row, starts it
+other	Crowding	42AC60	works on the numbers it is handed; only rows hand it these words
+owner	GunRing	9F1BC0	src/x64/clean/own/ai/gun_ring.cpp	RingMarshal::exportTo(*ring, shell); && call(::game::exe::fn::shipAi::approachFrameState, &shell, {seconds}); && if (!RingMarshal::importFrom(shell, *ring, check))
+owner	RingSlot	9F1BC0	src/x64/clean/own/ai/gun_ring.cpp	RingMarshal::exportTo(*ring, shell); && call(::game::exe::fn::shipAi::approachFrameState, &shell, {seconds}); && if (!RingMarshal::importFrom(shell, *ring, check))
+other	GunRing	9E46F0	called by approachFrameState (9F1BC0), which has the whole ring in the shell while it runs
+other	GunRing	415510	works on the numbers it is handed; only rows hand it these words
+other	GunRing	415690	works on the numbers it is handed; only rows hand it these words
+other	GunRing	605070	works on the numbers it is handed; only rows hand it these words
+other	GunRing	95EB40	works on the numbers it is handed; only rows hand it these words
+other	GunRing	9E6240	works on the numbers it is handed; only rows hand it these words
+other	GunRing	9E5530	the constructor of the ring: an owner lives only inside a row (FightWork)
+other	RingSlot	9E5530	the constructor of the ring: an owner lives only inside a row (FightWork)
+other	RingSlot	9CFC70	the task of a start compares its state with its own states (+448, +490); a ring is none of them
+other	Threat	9E8360	the constructor: an owner lives only inside a row (FightWork)
+other	Threat	545600	the observer of the unit is told or ends: no row is at work then, and an owner lives only inside a row (FightWork)
+other	Threat	546200	the observer of the unit is told or ends: no row is at work then, and an owner lives only inside a row (FightWork)
+owner	PlanChoice	9DBDF0	src/x64/clean/own/ai/path_nodes.cpp	*Choice::owners().make(Choice::key(navigation)) = {&first, &second};
+other	Station	415620	works on the numbers it is handed; only rows hand it these words
+other	Steering	415690	works on the numbers it is handed; only rows hand it these words
+other	Steering	417B10	works on the numbers it is handed; only rows hand it these words
+other	Steering	605070	works on the numbers it is handed; only rows hand it these words
+other	Steering	9D6B40	works on the numbers it is handed; only rows hand it these words
+other	Steering	9E3780	works on the numbers it is handed; only rows hand it these words
+other	Steering	C0C90E	memset of the constructor 9E4330, before the owner is made
+other	SteeringBackup	C0C90E	memset of the constructor 9E4330, before the owner is made
+other	ThrottleCosts	BF79F0	memset of the constructor 9E4330, before the owner is made
+other	ThrottleCosts	C0C90E	memset of the constructor 9E4330, before the owner is made
+other	ThrottleCosts	C0C965	memset of the constructor 9E4330, before the owner is made
+owner	ThrottleCosts	9E4330	src/x64/clean/own/generated_ai/xai9ddcc0e_01.cpp	game::ai::startCosts(&self->field_4);
+# 21.12, after the order repair and the loop bounds of objtrace: read in the exe, none is a fault
+other	Wake	818970	four effect handles at +B44..+B50 (counter lea ebp,[ebx+4] after the loop above ends with ebx = 0): they end before the wake part at +BD0
+other	Wake	8255B0	five splash slots from +B54, step 4, counter in memory ([esp+10h] = 5): they end before the wake part at +BD0
+other	SquadronRecord	C0C7A4	the SSE copy of the name string (+178, assigned by the base constructors 925CE0/928630 through 425F40, from 7F2C60 by 77EED0): objtrace does not know the length and runs on into the roster
+other	Projectile	C0C7A4	the SSE copy of the name string (+178, assigned by the base constructors 925CE0/928630 through 425F40): objtrace does not know the length and runs on into the shot
+other	LeakCurve	81ED40	ship::construct writes the words while the ship is being built, before any owner exists; Owners::adopt imports them later
+part	RoleState	77EED0
+owner	RoleState	7F3BA0	src/x64/clean/own/planes/squadron_world.cpp	if (::units::roleOf(s).sellTime != 0.0f)
+# 21.12 B10.106: the library routines, read with the callers that hand them an owned object (objtrace gives)
+other	Crowding	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	ZoneSearch	BF79F0	memset of the constructor 9E4330 (the three searches lie inside the navigation) and of HullPreStep 9E0270 (9E04CC), both of which run as our bodies in the shipped game (bodies.running)
+other	ZoneSearch	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	DriveSectors	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	Neighbours	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	PlanChoice	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	Station	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	TubeCache	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	WarningClock	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	many	C0C90E	the SSE fill of memset (BF79F0): owned_trace finds it reached only from NavigationBlockConstruct 9E4330, HullPreStep 9E0270 (9E04CC), BrainRecordConstruct 9F1160, BrainConstruct 9F39C0 and ControllerStep 9F50E0, all of which run as our bodies in the shipped game (bodies.running), so the exe never fills a ship AI block
+other	many	BF79F0	memset: reached with an owned object only from constructors (input devices A943D0, A95D70, A962F0, A9A290, A99940; ship AI 9E4330, 9F1160, 9F39C0) before any owner exists, from HullPreStep 9E0270 and KeyboardDevice_PollState A9A4A0, which run as our bodies, and from BF672C (calloc: a fresh block, zeroed before its constructor)
+other	many	C0C7A4	the SSE copy: reached through the name string assign of the base constructors (925CE0/928630 via 425F40, +178) and through C0C82B inside itself; no owner exists yet when it runs
+other	RoleState	C0C7A4	the CRT copy of 128-byte blocks under memcpy (C0C82B): its loop offsets added to entity pointers that objtrace mixes up with the texts memcpy copies there (Lua newlstr A6FCBF, NativeString 425F66, the warning channel names 98563A/9821B3, a scene node name 925EBA); no caller copies a role owner
+none	Sighting	0	no word of it moves yet (all ignore, DESIGN H1 section 11: they move when 8048A0 has a body); owned_fields part_check follows its users by class (flow of hit_types)
+none	CrewTarget	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorOrders	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorProgress	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorSettings	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorShipSettings	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorSquadron	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorTargetRule	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+none	DirectorTargetSearch	0	open (22.12., B20 merge of b20_w2 e1277ec5e): no part line came with the type; constructors 8363E0 BaseDirector / 8366D0 Director / 9F6A20 AutoTarget, SquadronDirector, GunDirector, CrewBase not traced yet; owned_fields reads its own code range
+part	ViewKind	4DDB90
+other	ViewKind	4DB920	Game_UpdateDeviceWaitScreen (translated gui code, no +1A04 in src/game); the exe body has no displacement +1A04, the trace reaches it through a computed address
+part	World	4CB030
+other	many	4BB440	ClaimParticipantRecord scans eight participant records starting at Game +748.
+other	many	4D87B0	CheckMultiplayerPlayerCount checks player slots and session mode in mission/game_check_multiplayer_player_count.cpp.
+other	ViewKind	4D87B0	CheckMultiplayerPlayerCount checks player slots and session mode in mission/game_check_multiplayer_player_count.cpp. The computed player address does not reach the view kind.

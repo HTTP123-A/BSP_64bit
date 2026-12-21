@@ -1,0 +1,10 @@
+type	DirectorSquadron
+shell	SquadronDirector	0x22C
+native	SquadronState
+field	0x0	228	-	-	ignore(the base director and the link to the squadron are not the squadron state)
+field	0x228	1	oldSentHome	sentHome	copy
+field	0x229	3	-	-	ignore(padding)
+row	84D810	constructOfSquadron	make
+row	71D480	destructBase	end
+row	84DDA0	startOfSquadron	use
+row	84E010	stepOfSquadron	use

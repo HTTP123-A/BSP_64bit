@@ -1,4 +1,5 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
+#include <algorithm>
 #include "session_send_game_setup_message_calls.h"
 
 namespace game::net_session_send_game_setup_message {
@@ -8,14 +9,17 @@ void sendTexts(Session* self, GameSetupMessage& message, s32 part, const TextLis
     const s32 count = list.first ? s32(list.last.address - list.first.address) >> 3 : 0;
     for (s32 i = 0; i < count; ++i) {
         const char* from = list.first.get()[i].text();
-        u8* to = message.bytes;
-        while ((*to++ = u8(*from++)) != 0) {}
+        size_t length = 0;
+        while (length < sizeof message.bytes && from[length]) ++length;
+        if (length == sizeof message.bytes) continue;
+        std::memcpy(message.bytes, from, length + 1);
         exe::SessionTransport_BroadcastExcept(self->transport, &message, 0);
     }
 }
 
 s32 addFlags(GameSetupMessage& message, s32 part, FlagList& list, s32 used) {
-    const s32 count = message.counts[part] = list.count;
+    const s32 room = s32(sizeof message.bytes) - used;
+    const s32 count = message.counts[part] = std::clamp(list.count, 0, room);
     for (s32 i = 0; i < count; ++i) {
         FlagPlace place{{addressOf(&list)}, list.first, 0};
         exe::STL_BitIterator_Advance(&place, i);
@@ -25,7 +29,9 @@ s32 addFlags(GameSetupMessage& message, s32 part, FlagList& list, s32 used) {
 }
 
 s32 addNumbers(GameSetupMessage& message, s32 part, const NumberList& list, s32 used) {
-    const s32 count = message.counts[part] = list.first ? s32(list.last.address - list.first.address) >> 2 : 0;
+    const s32 wanted = list.first ? s32(list.last.address - list.first.address) >> 2 : 0;
+    const s32 room = s32(sizeof message.bytes) - used;
+    const s32 count = message.counts[part] = std::clamp(wanted, 0, room);
     for (s32 i = 0; i < count; ++i) message.bytes[used++] = u8(list.first.get()[i]);
     return used;
 }

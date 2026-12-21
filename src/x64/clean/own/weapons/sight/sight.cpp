@@ -1,5 +1,10 @@
 // sight.cpp - what a gun crew sees and where it aims: free line of fire, aiming error, the mark of the player's guns, the permissions of the commander.
+#include "own/ai/ranges.h"
+#include "../own_functions.h"
 #include "../../shared/owners.h"
+#include "own/weapons/director/state/settings.h"
+#include "../ranges.h"
+#include "../random.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -10,7 +15,6 @@ using namespace weapons::racks::calls;
 }  // namespace calls
 namespace {
 u32 worldOfGame() { return global<u32>(owners::game<u32>() + 0x19CC); }
-float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 1, {low, high}); }
 struct SightSettings {                                                    // a function gives their place
     u8 unknown00[0x88];
     float leadSeconds, rememberLine, eyeHeight;
@@ -31,10 +35,10 @@ struct Hit {                                                              // wha
 
 // ---- where the player's gun or a rocket would hit
 Vec3* rocketImpact(const Plane* plane, Vec3* out) {                       // straight on, below the plane by what the rocket loses until it burns
-    constexpr float kFar = 10000.0f;
+    constexpr float kFar = weapon_ranges::sightProjection;
     Entity* entity = const_cast<Plane*>(plane);
     Vec3 from = positionOf(entity);
-    from.y -= callFloat(exe::fn::plane::rocketDrop, plane);
+    from.y -= own::rocketDropOf(plane);
     *out = from + worldOf(entity).forward * kFar;
     Hit hit{};
     constexpr u32 kGroundAndShips = 68;                                 // ?
@@ -58,7 +62,7 @@ void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Ent
         callRegisters(exe::fn::crew::leadTarget, &muzzle, target, {shot->speed, velocity, out, &seconds});
         return;
     }
-    constexpr float kFar = 1000.0f, kLeastShare = 1.0f / 9.0f;
+    constexpr float kFar = ::game::ai::ranges::approachMetres, kLeastShare = 1.0f / 9.0f;
     Vec3 direction;
     callRegisters(exe::fn::math::direction, &direction, 0, {yaw, pitch});
     if (eye.x != 0.0f || eye.z != 0.0f) {
@@ -84,7 +88,7 @@ bool isBlocked(LinePredicate* p, const Vec3* muzzle, Entity* shooter, Entity* ta
     to.y = std::max(to.y + kAbove, kAbove);
     from.y += kAbove;
     if (call<bool>(exe::fn::hit::lineThroughTree, index, {muzzle, &to, 0, &p->hit, kGround})) return true;
-    if (!call<bool>(exe::fn::hit::nearestUnitOnLine, index, {&from, &to, callVirtual(shooter, 44), callVirtual(target, 44), &p->hit, kUnits})) return false;
+    if (!call<bool>(exe::fn::hit::nearestUnitOnLine, index, {&from, &to, shooter->collisionNode(), target->collisionNode(), &p->hit, kUnits})) return false;
     const auto partyOf = [](const Entity* e) { return global<u32>(addressOf(e) + 0x54); };
     const Entity* inTheWay = p->hit.entity.get();
     return inTheWay && partyOf(inTheWay) == partyOf(shooter);
@@ -172,7 +176,7 @@ AimError* beginAim(AimError* e, Entity* shooter, Entity* target) {
     setRef(e->target, target);
     e->skill = global<s32>(addressOf(shooter) + 0x390);
     callRegisters(exe::fn::entity::watch, target, e);
-    e->since80 = e->since = global<float>(exe::var::gameTime);
+    e->since80 = e->since = gameTime();
 
     const ErrorOfSkill& error = global<ErrorOfSkill>(global<u32>(exe::var::skills::aimErrors) + static_cast<u32>(e->skill) * sizeof(ErrorOfSkill));
     // 864880 as the exe: the length in x87 precision with its "too short = 0", the offset turned about the up axis by the game's turnVector,
@@ -189,7 +193,7 @@ AimError* beginAim(AimError* e, Entity* shooter, Entity* target) {
     e->angle = randomBetween(0.0f, kTwoPi);
     e->offset = {0.0f, 0.0f, e->distance};
     Vec3 up{0.0f, 1.0f, 0.0f};                                            // the exe hands this same place to the first lead below as room for its answer
-    callRegisters(exe::fn::turningGun::turnVector, &e->offset, &e->offset, {&up, e->angle});
+    turnAround(&e->offset, &e->offset, &up, e->angle);
 
     const float leadSeconds = settings().leadSeconds;
     Entity* aimedAt = e->target.get();
@@ -226,17 +230,15 @@ struct Crews {
     u8 mayFire[kNoCategory], isStill;                                     // by guns::Category, 0 .. 11
 };
 FIELD_AT(Crews, mayFire, 0x70);
-struct Commander { u8 unknown00[0x3C]; u8 fireIsFree, isStill, unknown3E[0x220 - 0x3E]; u8 artillery, antiAir, torpedoes, depthCharges; };
-FIELD_AT(Commander, depthCharges, 0x223);
-struct Bridge { Ref<Crews> crews; Ref<Commander> commander; s32 untilAll; u8 fireIsFree, torpedoes, artillery, antiAir, depthCharges; };
+struct Bridge { Ref<Crews> crews; Ref<void> director; s32 untilAll; u8 fireIsFree, torpedoes, artillery, antiAir, depthCharges; };
 void passPermissions(Bridge* b, bool all) {
     constexpr s32 kPlaneKind = 15, kEveryTenth = 10;
     Crews* crews = b->crews.get();
-    const Commander* commander = b->commander.get();
-    crews->isStill = commander->isStill;
+    const auto& may = ::weapons::director::settingsOf(b->director.get());
+    crews->isStill = may.mayMove;
     if (--b->untilAll <= 0 || all) { all = true; b->untilAll = kEveryTenth; }
-    if (all || commander->fireIsFree != b->fireIsFree) {
-        b->fireIsFree = commander->fireIsFree;
+    if (all || may.mayFire != b->fireIsFree) {
+        b->fireIsFree = may.mayFire;
         for (s32 category = 0; category < 12; ++category) if (category != kTorpedoTube && category != 8) crews->mayFire[category] = b->fireIsFree != 0;
         if (!b->fireIsFree && crews->owner && crews->owner->isKindOf(kPlaneKind)) crews->mayFire[0] = crews->mayFire[kMachineGun] = 1;                           // gunners of planes always defend themselves
     }
@@ -245,14 +247,14 @@ void passPermissions(Bridge* b, bool all) {
         before = now;
         call(allow, crews, {now});
     };
-    pass(all, commander->torpedoes, b->torpedoes, exe::fn::commander::allowTorpedoes);
-    pass(all, commander->artillery, b->artillery, exe::fn::commander::allowArtillery);
-    pass(all, commander->antiAir, b->antiAir, exe::fn::commander::allowAntiAir);
-    pass(false, commander->depthCharges, b->depthCharges, exe::fn::commander::allowDepthCharges);
+    pass(all, may.torpedoes, b->torpedoes, exe::fn::commander::allowTorpedoes);
+    pass(all, may.artillery, b->artillery, exe::fn::commander::allowArtillery);
+    pass(all, may.antiAir, b->antiAir, exe::fn::commander::allowAntiAir);
+    pass(false, may.depthCharges, b->depthCharges, exe::fn::commander::allowDepthCharges);
 }
 bool submarineMayFire(const Crews* crews, s32 category) {                 // by its depth
     if (category == kTorpedoTube) return call<bool>(exe::fn::submarine::tubesCanFire, crews->unit.get());
-    return category >= kMachineGun && category <= kDualPurpose && call<bool>(exe::fn::submarine::deckGunCanFire, crews->unit.get());
+    return category >= kMachineGun && category <= kDualPurpose && own::canUseDeckGun(crews->unit.get());
 }
 void* orderedTarget(const Crews* crews) {                                 // of the unit, else of the ship that leads its formation
     constexpr s32 kShipKind = 6;
@@ -289,3 +291,6 @@ extern "C" const x32::Fn k3a_00862C30 = GAME_MEMBER(forgetOld); extern "C" void 
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::sight
+namespace weapons::own {
+bool mayShootAt(void* lineOfFire, void* target) { return sight::mayShootAt(static_cast<sight::LineOfFire*>(lineOfFire), static_cast<sight::Entity*>(target)); }
+}  // namespace weapons::own

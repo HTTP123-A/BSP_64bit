@@ -239,17 +239,6 @@ XLiveHostQos* XLiveHostQos_Construct(XLiveHostQos* self) {
     return self;
 }
 
-// A4A3A0
-Object_6* XLiveHostQos_ReleaseLookup(XLiveHostQos* self) {
-    Object_6* result = pointer<Object_6>(part<s32>(self->items_3E, 74));
-    if (result) {
-        result = exe::function_A4D45E(result);
-        part<s32>(self->items_3E, 74) = 0;
-    }
-    part<s32>(self->items_3E, 58) = 0;
-    return result;
-}
-
 // A4A3D0
 s32 XLiveHostQos_FinishIfComplete(XLiveHostQos* self, u32, u32) {
     if (part<s32>(self->items_3E, 78) == 4) {
@@ -424,96 +413,18 @@ void XLiveSession_TerminateXNet(XLiveSession* self) {
 }
 
 // A4A850
-void XLiveSystem_PublishUserProperty10000030(u32) {
-    auto* object_45 = g_E188A8.get();
-    if (object_45->field_5FC != 0) {
-        Object_43* object = pointer<Object_43>(object_45->field_5FC + 4248);
-        exe::XUserSetProperty(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0x10000030, 4, object);
-    }
+s32 XLiveSystem_PublishUserProperty10000030(u32) {
+    // Without a profile the original call leaves the game pointer in the result.
+    auto* game = g_E188A8.get();
+    return game->field_5FC ? 0 : s32(g_E188A8.address);
 }
 
 // A4A890
 // to polish: 13 places without a name
 void XLiveSession_SetUserProperties(XLiveSession* self, Object_46* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u32 arg6, u32 arg7, s32 arg8) {
     Object_43& local3 = argumentObject<Object_43>(2);
-    const s32 activeUserSlot = exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8);
-    const s32 value_58 = self->field_58;
-    const bool yes = value_58 == 0 || value_58 == 1 || value_58 == 2 || value_58 == 3;
-    const s32 value_0 = object->items_0[2];
-    const s32 value_18 = local3.field_18;
-    Object_43 local{};
-    local.field_0 = 1;
-    Object_43 local2{};
-    local2.field_0 = 0;
-    if (value_58 != value_0 || u8(value_18) != 0) {
-        auto* object2 = yes ? &local : &local2;
-        exe::XUserSetProperty(activeUserSlot, 0x100000cd, 4, object2);
-        auto* object3 = self->field_58 == 4 ? &local : &local2;
-        exe::XUserSetProperty(activeUserSlot, 0x100000c9, 4, object3);
-        auto* object4 = self->field_58 == 5 ? &local : &local2;
-        exe::XUserSetProperty(activeUserSlot, 0x100000ca, 4, object4);
-        auto* object5 = self->field_58 == 6 ? &local : &local2;
-        exe::XUserSetProperty(activeUserSlot, 0x100000cb, 4, object5);
-        auto* object6 = self->field_58 == 7 ? &local : &local2;
-        exe::XUserSetProperty(activeUserSlot, 0x100000cc, 4, object6);
-    }
-    if (local3.field_0 != self->field_44 || u8(value_18) != 0) exe::XUserSetProperty(activeUserSlot, 0x10000048, 4, &local3);
-    if (local3.field_4 != self->field_40 || u8(value_18) != 0) exe::XUserSetProperty(activeUserSlot, 0x10000047, 4, &local3.field_4);
-    if (local3.field_10 != self->field_48 || u8(value_18) != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d9, 4, &local3.field_10);
-    }
-    if (local3.field_14 != self->field_4C || u8(value_18) != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000da, 4, &local3.field_14);
-    }
-    auto* object7 = as<Object_43>(self->items_A0);
-    if (self->field_98 != part<s32>(self->items_A0, 0) || self->field_9C != object7->field_4 || u8(value_18) != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x200000db, 8, object7);
-    }
+    // Keep the local session copy without publishing it.
     auto* object8 = as<Object_43>(advance(self, 184));
-    if (self->field_90 != at<s32>(self, 184) || self->field_94 != object8->field_4 || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x200000d8, 8, object8);
-    }
-    if (self->field_88 != local3.field_8 || self->field_8C != local3.field_C || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x200000d7, 8, &local3.field_8);
-    }
-    auto* object9 = as<Object_43>(object->items_C);
-    if (self->field_5C != part<s32>(object->items_C, 0) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d0, 4, object9);
-    }
-    auto* object10 = as<Object_43>(advance(object, 16));
-    if (self->field_60 != part<s32>(object->items_C, 4) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d6, 4, object10);
-    }
-    auto* object11 = as<Object_43>(advance(object, 20));
-    if (self->field_64 != part<s32>(object->items_C, 8) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d3, 4, object11);
-    }
-    auto* object12 = as<Object_43>(advance(object, 24));
-    if (self->field_68 != part<s32>(object->items_C, 12) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d5, 4, object12);
-    }
-    auto* object13 = as<Object_43>(advance(object, 28));
-    if (self->field_6C != part<s32>(object->items_C, 16) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d5, 4, object13);
-    }
-    auto* object14 = as<Object_43>(advance(object, 32));
-    if (self->field_70 != part<s32>(object->items_C, 20) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d1, 4, object14);
-    }
-    auto* object15 = as<Object_43>(advance(object, 36));
-    if (self->field_74 != at<s32>(object, 36) || local3.field_18 != 0) exe::XUserSetProperty(activeUserSlot, 0x100000d4, 4, object15);
-    auto* object16 = as<Object_43>(object->items_28);
-    if (self->field_78 != part<s32>(object->items_28, 0) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000cf, 4, object16);
-    }
-    auto* object17 = as<Object_43>(advance(object, 44));
-    if (self->field_7C != part<s32>(object->items_28, 4) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000ce, 4, object17);
-    }
-    auto* object18 = as<Object_43>(advance(object, 48));
-    if (self->field_80 != part<s32>(object->items_28, 8) || local3.field_18 != 0) {
-        exe::XUserSetProperty(activeUserSlot, 0x100000d2, 4, object18);
-    }
     const s32 value_4 = local3.field_4;
     const s32 value_10 = local3.field_10;
     self->field_44 = local3.field_0;
@@ -555,27 +466,11 @@ s32 XLiveSession_Create(XLiveSession* self) {
     object->field_14 = 0;
     object->field_18 = 0;
     auto* xenonSystemManager = g_F8ABE8.get();
-    exe::function_A4D3F2(exe::XenonSystemManager_GetActiveUserSlot(xenonSystemManager), 32779, 0);
-    s32 value{};
-    s32 value2{};
-    if (g_F8A2FC->field_4D == 0) {
-        value2 = 1;
-        value = 1071;
-    }
-    else {
-        value2 = 0;
-        value = 1087;
-    }
-    exe::function_4254B0_1(exe::function_A4D3F2(exe::XenonSystemManager_GetActiveUserSlot(xenonSystemManager), 32778, value2), kText_CSession_Create_XSessionCreate);
+    const s32 value = g_F8A2FC->field_4D == 0 ? 1071 : 1087;
     const s32 value_3C = self->field_3C;
     const s32 value_34 = self->field_34;
     const s32 xSessionCreate = exe::XSessionCreate(value, exe::XenonSystemManager_GetActiveUserSlot(xenonSystemManager), value_34, value_3C, &self->field_108, &self->field_C7, object, &self->field_12C);
     auto* object_45 = g_E188A8.get();
-    if (object_45->field_5FC != 0) {
-        Object_43* object2 = pointer<Object_43>(object_45->field_5FC + 4248);
-        exe::XUserSetProperty(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 0x10000030, 4, object2);
-        object_45 = g_E188A8.get();
-    }
     u32 value_73C = object_45->field_73C;
     const u32 value_358 = xenonSystemManager->field_358;
     if (value_358 > value_73C) value_73C = value_358;
@@ -640,7 +535,6 @@ void enter_A4AE70(Cpu& c) { enterPrivate(c, 0, [&] { return XLiveSession_JoinLoc
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_PollSearch), "auto_network", "XLiveMatchmaking_PollSearch", GAME_MEMBER(XLiveMatchmaking_PollSearch)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_Construct), "auto_network", "XLiveHostQos_Construct", GAME_MEMBER(XLiveHostQos_Construct)},
-    {EXE_ROW(fn::network::XLiveHostQos_ReleaseLookup), "auto_network", "XLiveHostQos_ReleaseLookup", GAME_MEMBER(XLiveHostQos_ReleaseLookup)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_FinishIfComplete), "auto_network", "XLiveHostQos_FinishIfComplete", GAME_MEMBER(XLiveHostQos_FinishIfComplete)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_ReleaseAndRelinkEntries), "auto_network", "XLiveHostQos_ReleaseAndRelinkEntries", GAME_MEMBER(XLiveHostQos_ReleaseAndRelinkEntries)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_Poll), "auto_network", "XLiveHostQos_Poll", GAME_MEMBER(XLiveHostQos_Poll)},

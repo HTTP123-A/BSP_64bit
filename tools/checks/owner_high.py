@@ -6,11 +6,15 @@
 #                                                     (PASS / FAIL; the Lenovo tour calls it; a log without the line FAILS)
 #   python -B tools/checks/owner_high.py unit         build + run src/x64/clean/tests/native64/owner_high_test.cpp (MSVC here, g++ where there is no cl), with and without BSP_CHECK_ADDRESSES
 #   python -B tools/checks/owner_high.py --selftest   grader plants + wiring plant + unit test + the plants of the test (malloc owner, no reservation, no addressOf check): each must FAIL
+#   The machine can be short of memory for a moment (compilers beside it). Then the test ends with 77 / "no memory", or cl says so: that is neither a pass nor a caught plant.
+#   The case is run again after a pause, TRIES times in all; if it never gets the memory the check is red with "NO MEMORY ... not decided".
 #   (tools/build/player.py runs "--selftest" in its names step)
-import os, re, shutil, subprocess, sys
+import os, re, shutil, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CLEAN = R + '/src/x64/clean'; TEST = CLEAN + '/tests/native64/owner_high_test.cpp'
 WORK = R + '/out/owner_high'
+JOBS = max(1, min(4, int(os.environ.get('BSP_CHECK_JOBS', '2'))))
 LINE = re.compile(r'native64: owner heap at 0x([0-9a-fA-F]{1,16})\s*$')
 STOP = re.compile(r'native64: owner memory stops')
 
@@ -34,7 +38,22 @@ def tools():
     gpp = shutil.which('g++')
     return ('g++', gpp, dict(os.environ)) if gpp else (None, None, None)
 
-def build_run(tag, defines=(), includes=(), linkflags=(), nopie=False):
+NO_MEMORY = 77; TRIES = 6; PAUSE = 10
+CL_MEMORY = re.compile(r'\bC1060\b|\bC1076\b|\bC3859\b|\bLNK1102\b|out of heap space|cannot allocate memory|out of memory', re.I)
+class NoMemory(Exception): pass
+
+def patiently(case, tag, wait=time.sleep):
+    """run case() until it has a result of its own; no memory is never a result"""
+    for left in range(TRIES - 1, -1, -1):
+        code, out = case()
+        if code != NO_MEMORY: return code, out
+        if left: wait(PAUSE)
+    raise NoMemory('%s: NO MEMORY in %d tries, not decided: %s' % (tag, TRIES, out.strip()[-200:]))
+
+def build_run(tag, *rest):
+    return patiently(lambda: build_run_once(tag, *rest), tag)
+
+def build_run_once(tag, defines=(), includes=(), linkflags=(), nopie=False):
     """-> (exit code, output) of the test built into WORK/tag; includes come first (a planted copy of a header)"""
     kind, exe, env = tools()
     if not kind: return None, 'no compiler (cl or g++) here'
@@ -46,15 +65,22 @@ def build_run(tag, defines=(), includes=(), linkflags=(), nopie=False):
     else:
         cmd = [exe, '-std=c++20', '-O1', '-pthread', '-o', d + '/t'] + ['-D' + x for x in defines] + ['-I' + i for i in inc + [CLEAN + '/linux/native/inc']] + ([ '-no-pie'] if nopie else []) + [TEST]
     c = subprocess.run(cmd, capture_output=True, text=True, errors='replace', env=env, cwd=d)
+    if c.returncode and CL_MEMORY.search(c.stdout + c.stderr): return NO_MEMORY, (c.stdout + c.stderr)[-300:]
     if c.returncode: return 2, 'build failed: ' + (c.stdout + c.stderr)[-1200:]
     run = [d + ('/t.exe' if kind == 'cl' else '/t')]
     r = subprocess.run(run, capture_output=True, text=True, errors='replace', cwd=d, timeout=300)
     return r.returncode, (r.stdout + r.stderr)
 
+def builds(cases):
+    tools()  # Prepare the compiler environment before starting workers.
+    with ThreadPoolExecutor(max_workers=JOBS) as pool:
+        pending = [pool.submit(build_run, *case) for case in cases]
+        return [job.result() for job in pending]
+
 def unit():
     bad = 0
-    for tag, defs in (('plain', ()), ('checked', ('BSP_CHECK_ADDRESSES',))):
-        code, out = build_run(tag, defs)
+    cases = [('plain', ()), ('checked', ('BSP_CHECK_ADDRESSES',))]
+    for (tag, defs), (code, out) in zip(cases, builds(cases)):
         print('owner_high_test (%s): %s' % (tag, out.strip().splitlines()[-1] if out.strip() else '(no output)'))
         if code is None: print(out); return 1
         if code: bad += 1; print(out[-1500:])
@@ -65,6 +91,7 @@ def planted_header(tag, change):
     d = '%s/plant_%s' % (WORK, tag); shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/own/shared')
     s = open(CLEAN + '/own/shared/handles.h', encoding='utf-8').read(); t = change(s)
     assert t != s, 'plant %s changed nothing (handles.h moved on: update the plant)' % tag
+    shutil.copy(CLEAN + '/own/shared/word_watch.h', d + '/own/shared')
     open(d + '/own/shared/handles.h', 'w', encoding='utf-8').write(t); return d
 
 def plant1(s):          # ownerAllocate takes malloc (and nothing checks it)
@@ -109,22 +136,32 @@ def selftest():
     kind = tools()[0]
     if not kind: print('no compiler'); return 1
     if unit(): return 1
+    # 3a. no memory is its own result: a bad_alloc in a thread ends with 77 and its name; it is tried again, and never taken for a pass or for a caught plant
+    starved = subprocess.run([WORK + '/plain/t' + ('.exe' if kind == 'cl' else ''), 'no-memory'], capture_output=True, text=True, errors='replace', timeout=60)
+    assert starved.returncode == NO_MEMORY and 'stopped: no memory' in starved.stdout, 'planted "no memory" gave exit %s: %s' % (starved.returncode, starved.stdout[-300:])
+    answers = iter([(NO_MEMORY, ''), (NO_MEMORY, ''), (1, 'FAIL x')]); waits = []
+    assert patiently(lambda: next(answers), 'x', waits.append) == (1, 'FAIL x') and len(waits) == 2
+    try: patiently(lambda: (NO_MEMORY, 'stopped: no memory'), 'x', waits.append)
+    except NoMemory: pass
+    else: raise AssertionError('a test that never got memory was taken for a result')
+    print('owner_high selftest: no memory is its own result (exit %d, tried again, red at the end)' % NO_MEMORY)
     nopie = kind == 'g++'; lowflags = ['/LARGEADDRESSAWARE:NO'] if kind == 'cl' else []
     cases = [('malloc owner (plant 1)', plant1, (), lowflags, nopie), ('no band (plant 3)', plant3, ('BSP_CHECK_ADDRESSES',), [], False), ('no low guard (plant 3b)', plant_low, ('BSP_CHECK_ADDRESSES',), [], False)]
     if kind == 'cl': cases.append(('no address requirement', plant_floor, (), [], False))
-    for name, change, defs, link, np in cases:
-        d = planted_header(change.__name__, change)
-        code, out = build_run('planted_' + change.__name__, defs, [d], link, np)
-        expected = {plant1: 'FAIL owner block below 4 GB', plant_floor: 'FAIL missing 8 GB requirement',
-                    plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable'}[change]
-        assert code == 1 and expected in out, 'planted "%s" was not caught by the unit test: exit %s\n%s' % (name, code, out[-800:])
-        print('owner_high selftest: %s -> test fails: %s' % (name, [l for l in out.splitlines() if expected in l][0][:200]))
+    jobs = [('planted_' + change.__name__, defs, [planted_header(change.__name__, change)], link, np)
+            for name, change, defs, link, np in cases]
     # plant 2: addressOf without its check (hot.h copy): the abort test fails
     hot = open(CLEAN + '/own/hot.h', encoding='utf-8').read()
     d = '%s/plant_noaddr' % WORK; shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/own')
     t = hot.replace('if (at >> 32) [[unlikely]] addressAbove4GB(object);', '').replace('#include "../clean.h"', '#include "%s/clean.h"' % CLEAN)
     assert t != hot; open(d + '/own/hot.h', 'w', encoding='utf-8').write(t)
-    code, out = build_run('planted_noaddr', ('BSP_CHECK_ADDRESSES',), [d])
+    results = builds(jobs + [('planted_noaddr', ('BSP_CHECK_ADDRESSES',), [d])])
+    for (name, change, defs, link, np), (code, out) in zip(cases, results):
+        expected = {plant1: 'FAIL owner block below 4 GB', plant_floor: 'FAIL missing 8 GB requirement',
+                    plant3: 'FAIL 4-8 GB guard writable', plant_low: 'FAIL truncated pointer writable'}[change]
+        assert code == 1 and expected in out, 'planted "%s" was not caught by the unit test: exit %s\n%s' % (name, code, out[-800:])
+        print('owner_high selftest: %s -> test fails: %s' % (name, [l for l in out.splitlines() if expected in l][0][:200]))
+    code, out = results[-1]
     assert code not in (None, 2) and code != 0 and 'did not abort' in out, 'planted "addressOf without the check" was not caught: exit %s\n%s' % (code, out[-800:])
     print('owner_high selftest: addressOf without its check (plant 2) -> test fails: %s' % [l for l in out.splitlines() if 'FAIL' in l][0][:200])
     print('owner_high selftest: ok')
@@ -132,8 +169,10 @@ def selftest():
 
 def main():
     a = sys.argv[1:]
-    if a == ['--selftest']: return selftest()
-    if a == ['unit']: return unit()
+    try:
+        if a == ['--selftest']: return selftest()
+        if a == ['unit']: return unit()
+    except NoMemory as e: print('owner_high: ' + str(e)); return 1
     if a[:1] == ['log'] and len(a) > 1:
         lines = []
         for p in a[1:]:

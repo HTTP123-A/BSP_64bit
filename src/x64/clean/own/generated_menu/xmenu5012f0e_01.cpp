@@ -1,3 +1,4 @@
+#include "own/camera_input/lens.h"
 // xmenu5012f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -174,10 +175,10 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     exe::NativeString_Assign(&string2, kText_StaticShadowTexture);
     exe::WorldParameterTable_SetString(g_F8D434, &string2, &sceneEnvironmentBlock.field_254);
     string2.destroy();
-    sceneEnvironmentBlock.field_D4 = 3e+02f;
-    sceneEnvironmentBlock.field_D8 = 1e+04f;
+    sceneEnvironmentBlock.field_D4 = optics::menuFogStart;
+    sceneEnvironmentBlock.field_D8 = optics::menuFogEnd;
     sceneEnvironmentBlock.field_DC = 0.0f;
-    sceneEnvironmentBlock.field_E0 = 2e+01f;
+    sceneEnvironmentBlock.field_E0 = optics::menuFogHeight;
     struct { String part; u8 rest[8]; } string_{};
     String& string = string_.part;
     string.length = bitsOf(0.2471f);
@@ -224,7 +225,7 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     sceneEnvironmentBlock.field_AC = value;
     sceneEnvironmentBlock.field_B0 = length5;
     string.characters.address = bitsOf(0.0588f);
-    sceneEnvironmentBlock.field_D0 = 1.0f;
+    sceneEnvironmentBlock.field_D0 = optics::menuFogDensity;
     sceneEnvironmentBlock.field_B4 = characters12;
     sceneEnvironmentBlock.tacticalLibraryScreen_B8.address = at<s32>(&string, 8);
     sceneEnvironmentBlock.field_BC = at<s32>(&string, 12);
@@ -235,21 +236,21 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     auto* camera_10 = self->camera_10.get();
     sceneEnvironmentBlock.tacticalLibraryScreen_C8.address = at<s32>(&string, 8);
     sceneEnvironmentBlock.field_CC = at<s32>(&string, 12);
-    exe::SystemFogOwner_SetColor08(camera_10->systemFogOwner_184, &sceneEnvironmentBlock.field_80);
+    exe::SystemFogOwner_SetColor08(optics::fogAddress(camera_10), &sceneEnvironmentBlock.field_80);
     u32 value2 = 0u;
     auto* object = &sceneEnvironmentBlock.field_90;
     do {
-        exe::SystemFogOwner_SetDirectionalColor28(self->camera_10->systemFogOwner_184, object, value2);
+        exe::SystemFogOwner_SetDirectionalColor28(optics::fogAddress(self->camera_10.get()), object, value2);
         ++value2;
         object = advance(object, 16);
     } while (value2 < 4u);
     exe::Color_ConvertFloatRgbaToArgb(&string2, &sceneEnvironmentBlock.field_80);
     exe::Camera_SetClearColorWord(self->camera_10, string2.length);
-    exe::SystemFogOwner_SetScalar68(self->camera_10->systemFogOwner_184, sceneEnvironmentBlock.field_D0);
-    exe::SystemFogOwner_SetScalar6C(self->camera_10->systemFogOwner_184, sceneEnvironmentBlock.field_D4);
-    exe::SystemFogOwner_SetScalar70(self->camera_10->systemFogOwner_184, sceneEnvironmentBlock.field_D8);
-    exe::SystemFogOwner_SetScalar78(self->camera_10->systemFogOwner_184, sceneEnvironmentBlock.field_DC);
-    auto* systemFogOwner_184 = self->camera_10->systemFogOwner_184.get();
+    exe::SystemFogOwner_SetScalar68(optics::fogAddress(self->camera_10.get()), sceneEnvironmentBlock.field_D0);
+    exe::SystemFogOwner_SetScalar6C(optics::fogAddress(self->camera_10.get()), sceneEnvironmentBlock.field_D4);
+    exe::SystemFogOwner_SetScalar70(optics::fogAddress(self->camera_10.get()), sceneEnvironmentBlock.field_D8);
+    exe::SystemFogOwner_SetScalar78(optics::fogAddress(self->camera_10.get()), sceneEnvironmentBlock.field_DC);
+    auto* systemFogOwner_184 = static_cast<SystemFogOwner*>(optics::camera(self->camera_10.get()).fog);
     exe::SystemFogOwner_SetScalar74(systemFogOwner_184, sceneEnvironmentBlock.field_E0);
     sceneEnvironmentBlock.field_260 = 5e+02f;
     sceneEnvironmentBlock.field_264 = 2.5e+02f;
@@ -358,13 +359,13 @@ void TacticalLibraryPreview_SetupEnvironment(TacticalLibraryPreview* self) {
     sceneEnvironmentBlock.field_34 = 0.6f;
     sceneEnvironmentBlock.field_1D8 = 2.0f;
     sceneEnvironmentBlock.field_1DC = 2.0f;
-    sceneEnvironmentBlock.field_D4 = 5e+02f;
+    sceneEnvironmentBlock.field_D4 = optics::previewFogStart;
     sceneEnvironmentBlock.field_38 = 6e+01f;
     sceneEnvironmentBlock.field_1E0 = 1.0f;
     sceneEnvironmentBlock.field_22C = 1.0f;
     sceneEnvironmentBlock.field_230 = 1.0f;
-    sceneEnvironmentBlock.field_D0 = 1.0f;
-    sceneEnvironmentBlock.field_D8 = 1e+04f;
+    sceneEnvironmentBlock.field_D0 = optics::menuFogDensity;
+    sceneEnvironmentBlock.field_D8 = optics::menuFogEnd;
     sceneEnvironmentBlock.field_50 = 1.0f;
     sceneEnvironmentBlock.field_5C = 1.0f;
     sceneEnvironmentBlock.field_3C = 3.0f;

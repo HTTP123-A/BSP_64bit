@@ -131,10 +131,11 @@ struct Object_14 {
 };
 static_assert(sizeof(Object_14) == 0x8);
 struct World {
-    u8 dt[24];
-    u32 biasFrac;
+    u32 table;
+    u8 chains[8];
+    u32 size, last, first, headers;
     u8 unknown_1C[0x490];
-    u8 isRunning;
+    u8 movedActive;
     u8 unknown_4AD[0x3];
     Object_13 field_4B0;
 };

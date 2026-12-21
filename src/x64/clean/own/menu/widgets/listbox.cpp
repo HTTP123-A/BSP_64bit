@@ -1,5 +1,6 @@
 // listbox.cpp - lists of rows: which row is chosen, which can be chosen, showing and moving rows. A row is a widget; its userData says what it stands for.
 #include "list_parts.h"
+#include "own/input/device_owner/state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -98,7 +99,7 @@ void destroyList(ListBox* w) {
     call(exe::fn::menu::destroyWidget, w);
 }
 Rows* rowsOf(ListBox* w) { return &w->rows; }
-s32 rowIsUsable(const u8* s, s32 row) { return s[0xC + row] && !s[0x10C + row]; }
+s32 deviceKeyPressed(const void* device, u32 key) { return input::historyOf(device).pressed(key); }   // asked by the list of the mouse, button 1
 
 x32::Rep rows[] = {
     MENU_ROW(0xA9C920, chosenIndex),
@@ -123,7 +124,7 @@ x32::Rep rows[] = {
     MENU_ROW(0xA9CCE0, showList),
     MENU_ROW(0xA9B340, applyState),
     MENU_ROW(0xA9E130, destroyList),
-    MENU_ROW(0x67C170, rowIsUsable),
+    MENU_ROW(0x67C170, deviceKeyPressed),
 };
 const bool installed = game::install(rows);
 }  // namespace

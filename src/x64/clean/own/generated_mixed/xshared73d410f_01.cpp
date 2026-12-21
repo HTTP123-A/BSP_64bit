@@ -214,7 +214,7 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     auto* allocate13 = as<FileBlock>(allocate(1008u));
     string3.length = addressOf(allocate13);
     if (allocate13) {
-        exe::XLiveSystem_Initialize(allocate13, kFunction_XLiveApplication_SetContextSix, kFunction_XLiveApplication_SetContextFour);
+        exe::XLiveSystem_Initialize(allocate13, 0, 0);
     }
     g_F8ABE8->field_18 = kFunction_XLiveApplication_ApplyProfileName;
     if (g_F8ABDC == 0) {

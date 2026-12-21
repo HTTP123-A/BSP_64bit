@@ -53,7 +53,10 @@ static Planner* constructPlanner(Planner* planner, PartyBrain* brain) {
 template <PlannerSlot SLOT> Planner* constructKind(Planner* planner, PartyBrain* brain) {
     constructPlanner(planner, brain);
     planner->table = kKinds[SLOT].table;
-    planner->name.assign(kKinds[SLOT].name);
+    {
+        const OwnedString name(kKinds[SLOT].name);
+        planner->name.assign(name);
+    }
     if constexpr (SLOT == kCaptureSlot) {
         auto* capture = static_cast<CapturePlanner*>(planner);
         capture->unknown38 = capture->unknown3C = 0;
@@ -114,7 +117,10 @@ static Vec3* middleOfSide(Vec3* out, s32 side, u32) {                        // 
     return out;
 }
 static Unit* defendedUnit(const Group* group, const Members* candidates) {   // what the group looks after: itself when it cannot move
-    if (!hasMobileMember(group)) return group->leader();
+    if (!hasMobileMember(group)) {
+        for (Ref<Unit> unit : group->members) return unit.get();
+        return nullptr;
+    }
     for (Ref<Unit> unit : *candidates) if (isPatrollingTo(group, &positionOf(unit.get()))) return unit.get();
     return nullptr;
 }

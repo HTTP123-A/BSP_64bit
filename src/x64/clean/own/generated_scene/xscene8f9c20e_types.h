@@ -138,9 +138,7 @@ struct World {
     u8 unknown_C[0x340];
     Ref<Object_24> field_34C;
     u8 unknown_350[0x154];
-    u8 field_4A4;
-    u8 unknown_4A5[0x3];
-    s32 field_4A8;
+    u8 movedChainState[8];
 };
 static_assert(sizeof(World) == 0x4AC);
 struct Object_20 {

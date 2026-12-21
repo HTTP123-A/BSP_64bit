@@ -1,6 +1,7 @@
 // xai9cfa10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9cfa10e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -40,6 +41,23 @@ BotTaskTakeoff* function_9CFA60(TakeoffTask* self, u32 arg1) {
     exe::BotTaskTakeoff_DestructBody(botTaskTakeoff);
     if (arg1 & 1) exe::free(botTaskTakeoff);
     return botTaskTakeoff;
+}
+
+// 9CFA80
+// The height the climb may not go below: above the ground here, and never under a height of its own. A first order "move" to the place the squadron starts from is done already
+void TakeoffTask_UpdateAltitudeFloor(TakeoffApproach* self, float) {
+    auto* unit = self->unit_4.get();
+    if (unit->worldValid == 0) exe::EntityPose_RefreshWorld(unit);
+    const float x_30 = self->field_30;
+    const float ground = exe::AvoidZoneLayer_SampleBilinear(self->squadron_C->field_350, unit->field_FC.x, unit->field_FC.z) + x_30;
+    const float least = x_30 + self->field_34;
+    self->field_2C = least > ground ? least : ground;
+    auto* director = callVirtual<WeaponDirector*>(self->squadron_C.get(), 69);
+    if (!director) return;
+    const auto& first = ::weapons::director::ordersOf(director).slots[0];
+    if (first.order.address != game::exe::var::ai::moveOrder) return;
+    const u32 target = first.target.found().address;
+    if (target != 0 && target == self->squadron_C->field_404) exe::WeaponDirector_EndCommand(director, game::exe::var::ai::moveOrder, 0);
 }
 
 // 9CFDD0
@@ -226,6 +244,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::render::BSP_BotTaskTakeoff_DebugDraw), "auto_ai", "BotTaskTakeoff_DebugDraw", enter_9CFA10},
     {EXE_ROW(fn::ai::BotTaskTakeoff_WaitValue), "auto_ai", "BotTaskTakeoff_WaitValue", GAME_MEMBER(BotTaskTakeoff_WaitValue)},
     {EXE_ROW(fn::ai::function_9CFA60), "auto_ai", "function_9CFA60", GAME_MEMBER(function_9CFA60)},
+    {EXE_ROW(fn::planes::BSP_TakeoffTask_UpdateAltitudeFloor), "auto_ai", "TakeoffTask_UpdateAltitudeFloor", GAME_MEMBER(TakeoffTask_UpdateAltitudeFloor)},
     {EXE_ROW(fn::ai::BotTaskTakeoff_Describe), "auto_ai", "BotTaskTakeoff_Describe", GAME_MEMBER(BotTaskTakeoff_Describe)},
     {EXE_ROW(fn::planes::BSP_BotTaskTakeoff_DestructBody), "auto_ai", "BotTaskTakeoff_DestructBody", GAME_MEMBER(BotTaskTakeoff_DestructBody)},
     {EXE_ROW(fn::weapons::BSP_BotApproachTorpedo_SeedRunTime), "auto_ai", "BotApproachTorpedo_SeedRunTime", GAME_MEMBER(BotApproachTorpedo_SeedRunTime)},

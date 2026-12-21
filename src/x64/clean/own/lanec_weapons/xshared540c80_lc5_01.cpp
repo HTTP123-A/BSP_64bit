@@ -1,6 +1,7 @@
 // xshared540c80_lc5_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared540c80_lc5_calls.h"
+#include "own/ships/unit_state.h"
 #include "../auto/plain_support.h"
 
 namespace game::xshared540c80_lc5 {
@@ -184,7 +185,7 @@ at548716:
     eax = memory<u32>(game::exe::var::playerObject);
     edi = memory<u32>(eax + 0x3D0);
 at548779:
-    fpu.push(memory<float>(edi + 0x63C));
+    fpu.push(::units::stateOf(edi).fire.spread);
     wordA0 = ecx;
     ecx = memory<u32>(esi + 0xC4);
     part<float>(word8C, 0) = float(fpu.pop());

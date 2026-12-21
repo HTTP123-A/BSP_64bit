@@ -3,6 +3,8 @@
 // its bindings ask their device for a value, the values are combined, and a listener turns "held before / held now" into taps, double taps,
 // long holds and repeats. The game asks actions by number (WasPressed, IsHeld, ...). Layouts are those of the game (32-bit) and are checked below.
 #pragma once
+#include "device_owner/state.h"
+#include "action_owner/state.h"
 #include "../shared/containers.h"
 #include "../shared/limits.h"
 #include "../exe/addresses.h"
@@ -18,6 +20,8 @@ namespace limits = game::limits;
 
 // ---- devices. Every device of the game is an object with this table of functions (slot numbers)
 struct Device { u32 table; };
+u32 activity(const void* device, u32 controls);
+s32 strongestControl(const void* device, u32 controls);
 enum DeviceSlot : int {
     kDeviceClassOf = 2,                                                   // -> 0 keyboard, 1 mouse, 2 game pad / joystick
     kTick = 4,                                                            // (seconds): read the hardware
@@ -52,27 +56,30 @@ INPUT_FIELD_AT(InputDevices, devicesChanged, 0xD4); INPUT_FIELD_AT(InputDevices,
 enum DevicesSlot : int { kDevicesTick = 1, kDevicesBeforeTick = 4 };
 
 // keyboard (DirectInput): one byte per key code
-struct Keyboard : Device {
-    u8 unknown04[8];
-    u8 now[limits::kKeys], before[limits::kKeys], read[limits::kKeys];   // read: as DirectInput gave it, 1 = down
+struct DeviceShell : Device {
+    u32 references, slot;
+    Keys now, before;
+};
+struct Keyboard : DeviceShell {
+    Keys read;   // DirectInput writes its sample here.
     Ref<void> directInput;                                                // IDirectInputDevice8
 };
 INPUT_FIELD_AT(Keyboard, now, 0xC); INPUT_FIELD_AT(Keyboard, before, 0x10C); INPUT_FIELD_AT(Keyboard, read, 0x20C); INPUT_FIELD_AT(Keyboard, directInput, 0x30C);
 
 // mouse (DirectInput, DIMOUSESTATE2). Controls 0..7 buttons, 8 x, 9 y, 10 wheel
-struct Mouse : Device {
-    u8 unknown04[0x208];
+struct Mouse : DeviceShell {
     Ref<void> directInput;
     bool isRead;                                                          // the last poll gave a state
     u8 unknown211[3];
     s32 moved[3];                                                         // x, y, wheel since the last poll
     u8 buttons[limits::kMouseButtons];                                    // bit 7 = down
-    s32 movedInAll[3];
+    std::array<s32, 3> movedInAll;
     bool cooperates;                                                      // SetCooperativeLevel was called
     bool swapsButtons;                                                    // Windows' setting: left and right exchanged
     u8 unknown236[2];
     float doubleClickSeconds;
 };
+INPUT_FIELD_AT(Mouse, now, 0xC); INPUT_FIELD_AT(Mouse, before, 0x10C);
 INPUT_FIELD_AT(Mouse, directInput, 0x20C); INPUT_FIELD_AT(Mouse, moved, 0x214); INPUT_FIELD_AT(Mouse, buttons, 0x220); INPUT_FIELD_AT(Mouse, movedInAll, 0x228);
 INPUT_FIELD_AT(Mouse, cooperates, 0x234); INPUT_FIELD_AT(Mouse, doubleClickSeconds, 0x238);
 enum MouseControl : u32 { kMouseX = 8, kMouseY = 9, kMouseWheel = 10 };
@@ -114,10 +121,9 @@ struct FadingShake : ShakeRequest { u8 unknown04[0xC]; float seconds, elapsed; }
 struct AlternatingShake : ShakeRequest { u8 unknown04[0x14]; float onSeconds, offSeconds; u8 unknown20[4]; float clock; };
 INPUT_FIELD_AT(FadingShake, seconds, 0x10); INPUT_FIELD_AT(AlternatingShake, onSeconds, 0x18); INPUT_FIELD_AT(AlternatingShake, clock, 0x24);
 struct PadState { u32 packet; u16 buttons; u8 leftTrigger, rightTrigger; s16 sticks[4]; };                        // XINPUT_STATE
-struct Pad : Device {
-    u8 unknown04[0x208];
+struct Pad : DeviceShell {
     Tree<ShakeEntry> shakes;                                              // by key
-    float motors[limits::kPadMotors];                                     // what each motor was told last
+    std::array<float, limits::kPadMotors> motors;                                     // what each motor was told last
     u32 index;                                                            // XInput user index
     u8 unknown224[4];
     PadState state;
@@ -131,14 +137,13 @@ INPUT_FIELD_AT(Pad, vibration, 0x238); INPUT_FIELD_AT(Pad, isConnected, 0x23C);
 struct Modifier { s32 deviceClass, deviceNumber; Ref<Device> device; u32 control; u32 unknown10; };                // another control that must be down (or up)
 static_assert(sizeof(Modifier) == 0x14);
 struct Binding {
-    bool isUsable;                                                        // its device and those of its modifiers are there
-    bool isCurved;                                                        // small values count less (curve)
+    u8 isUsable;                                                        // its device and those of its modifiers are there
+    u8 isCurved;                                                        // small values count less (curve)
     u8 unknown02[2];
     s32 deviceClass, deviceNumber;                                        // which device: class, number among the active ones of the class
     Ref<Device> device;
     u32 control;
-    bool countsFull;                                                      // when one binding of the action has it, no binding uses its sensitivity
-    u8 unknown15[3];
+    std::array<u8, 4> scaleFlags;   // Copies move all four bytes. Polling only tests the first.
     Array<Modifier> mustBeDown, mustBeUp;
     float sensitivity;
 };
@@ -146,8 +151,7 @@ static_assert(sizeof(Binding) == 0x34);
 INPUT_FIELD_AT(Binding, mustBeDown, 0x18); INPUT_FIELD_AT(Binding, mustBeUp, 0x24); INPUT_FIELD_AT(Binding, sensitivity, 0x30);
 // taps and holds of one action. All flags but the four "armed/waiting" ones live for one tick
 struct Listener {
-    u32 table;
-    u8 unknown04[4];
+    u32 table, references;
     bool pressedQuickly;                                                  // pressed less than a tap after the last release
     bool pressedOnce;                                                     // ... and it is not the second such press
     bool pressedTwice;
@@ -157,8 +161,8 @@ struct Listener {
     bool repeats;                                                         // held: once every repeat step after the first repeat time
     bool heldLong;                                                        // held a tap or longer
     bool heldLongNow;                                                     // the first tick of heldLong
-    bool armedPress, armedRelease;                                        // the next quick press / release is the second one
-    bool waitsForHold;
+    u8 armedPress, armedRelease;                                        // the next quick press / release is the second one
+    u8 waitsForHold;
     float sinceRelease, sincePress, heldFor, repeatClock;
 };
 INPUT_FIELD_AT(Listener, pressedQuickly, 8); INPUT_FIELD_AT(Listener, waitsForHold, 0x13); INPUT_FIELD_AT(Listener, sinceRelease, 0x14); INPUT_FIELD_AT(Listener, repeatClock, 0x20);
@@ -221,4 +225,5 @@ bool isDown(const Action& a);
 bool wasDown(const Action& a);
 void pollBindings(Action* action);
 void tickListener(Action* action, float seconds);
+void resetAction(Action* action);
 }  // namespace input

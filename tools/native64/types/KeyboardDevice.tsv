@@ -1,0 +1,12 @@
+type	KeyboardDevice
+shell	Keyboard	310
+native	KeyboardDevice
+field	0	20C	-	-	ignore(shared device base with separate history owner)
+field	20C	100	read	down	copy
+field	30C	4	-	-	ignore(DirectInput interface)
+row	A95E70	keyDown	use
+row	A95F10	firstKeyDown	use
+row	A95E90	keyValue	use
+row	A95ED0	hasActivity	use
+row	A95F00	keysHaveInput	use
+row	A2C100	isAltDown	use

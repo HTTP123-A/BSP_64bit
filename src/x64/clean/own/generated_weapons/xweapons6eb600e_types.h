@@ -116,7 +116,7 @@ struct Object_10 {
 static_assert(sizeof(Object_10) == 0x98);
 struct Object_11 {
     u8 unknown_0[0x4A4];
-    u8 field_4A4;
+    u8 movedChainMode;
     u8 unknown_4A5[0x3];
 };
 static_assert(sizeof(Object_11) == 0x4A8);

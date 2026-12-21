@@ -1,29 +1,32 @@
 // xai72bce0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai72bce0e_calls.h"
+#include "own/weapons/crews/state/target.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai72bce0e {
 namespace {
 // 72BCE0
 // to polish: 3 places without a name
-void GunBot_OnTargetDestroyed(GunBot* self, Observer* observer) {
-    if (exe::CommandTarget_ResolveObject(&self->field_1C) == observer) {
+void GunBot_OnTargetDestroyed(GunBot* self, Observer* observer) {     // `this` is the observer part of the crew
+    if (static_cast<void*>(::weapons::crewTargetOf(advance(self, -28)).resolve()) == observer) {
         call(u32(at<s32>(pointer<u8>(at<s32>(self, -28)), 48)), advance(self, -28));
     }
 }
 
 // 72BD10
 s32 GunBot_HasFireTarget(GunBot* self) {
-    if (self->field_38.isPlace == 0 && self->field_38.isUnit == 0) return 0;
+    const auto& target = ::weapons::crewTargetOf(self);
+    if (target.isPlace == 0 && target.isEntity == 0) return 0;
     return 1;
 }
 
 // 72BD30
 Observer* GunBot_GetFireTargetEntity(GunBot* self) {
-    auto* commandTarget = &self->field_38;
-    if (commandTarget->isUnit == 0) return nullptr;
-    return exe::CommandTarget_ResolveObject(commandTarget);
+    const auto& target = ::weapons::crewTargetOf(self);
+    if (target.isEntity == 0) return nullptr;
+    return reinterpret_cast<Observer*>(target.resolve());
 }
 
 // 72BD40
@@ -36,33 +39,18 @@ TickSubnodeOwner* function_72BD40(GunBot* self, u32 arg1) {
 
 // 72BD50
 void GunBot_ClearFireTarget(GunBot* self) {
-    auto* commandTarget = &self->field_38;
-    if (exe::CommandTarget_ResolveObject(commandTarget)) {
+    auto& target = ::weapons::crewTargetOf(self);
+    if (target.resolve()) {
         auto* commandTarget2 = !self ? nullptr : &self->field_1C;
-        exe::Observer_UnregisterPair(exe::CommandTarget_ResolveObject(commandTarget), commandTarget2);
+        exe::Observer_UnregisterPair(target.resolve(), commandTarget2);
     }
-    commandTarget->place = g_F87574;
-    commandTarget->field_C = g_F87578;
-    commandTarget->field_10 = g_F8757C;
-    at<u16>(commandTarget, 0) = 0;
-    commandTarget->unit = 0;
-    commandTarget->isUnit = 0;
-    commandTarget->unitId = 0;
-    commandTarget->radius = 0.0f;
+    target = ::weapons::OrderTarget::none();
 }
 
 // 72BDD0
 bool GunBot_SetFireTargetPoint(GunBot* self, float x1, float x2, float x3) {
     callVirtual(self, 12 /* ClearFireTarget */);
-    at<u16>(&self->field_38, 0) = 0;
-    self->field_38.isPlace = 1;
-    self->field_38.place = x1;
-    self->field_38.field_C = x2;
-    self->field_38.field_10 = x3;
-    self->field_38.unit = 0;
-    self->field_38.isUnit = 0;
-    self->field_38.unitId = 0;
-    self->field_38.radius = 0.0f;
+    ::weapons::crewTargetOf(self) = ::weapons::OrderTarget::at({x1, x2, x3});
     return false;
 }
 
@@ -187,8 +175,8 @@ void Gun_CreateAiBots(Gun* self) {
 // 779820
 bool Entity_SharesUnitGroup(Entity* self, Entity* entity) {
     if (self != entity) {
-        const s32 formation = self->formation;
-        if (formation == 0 || formation != entity->formation) return false;
+        const u32 formation = ::units::roleOf(self).group;
+        if (formation == 0 || formation != ::units::roleOf(entity).group) return false;
     }
     return true;
 }
@@ -202,31 +190,31 @@ bool Unit_ClassHasAttackSlot(Unit* self) {
 
 // 77BD70
 void UnitGroup_HandOverLeadership(UnitGroup* self, UnitGroup* successor) {
-    auto* unitGroup_284 = self->unitGroup_284.get();
+    auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(self).group);
     if (!unitGroup_284) return;
     if (successor != self && successor) {
-        if (successor->field_5C == 0 || successor->field_5D != 0 || successor->field_60 != 0 || successor->field_5E != 0 || successor->unitGroup_284.get() != unitGroup_284) {
+        if (successor->field_5C == 0 || successor->field_5D != 0 || successor->field_60 != 0 || successor->field_5E != 0 || pointer<UnitGroup>(::units::roleOf(successor).group) != unitGroup_284) {
             return;
         }
     }
     else {
         successor = exe::UnitGroup_SelectSuccessor(unitGroup_284, self);
-        if (successor == self) successor = exe::UnitGroup_SelectSuccessor(self->unitGroup_284, self);
+        if (successor == self) successor = exe::UnitGroup_SelectSuccessor(pointer<UnitGroup>(::units::roleOf(self).group), self);
     }
     if (callVirtual<s32>(self, 69) != 0) callVirtual(callVirtual<Object_16*>(self, 69), 23, {successor});
-    if (successor && self->unitGroup_284->unitGroup_14.get() != successor) {
+    if (successor && pointer<UnitGroup>(::units::roleOf(self).group)->unitGroup_14.get() != successor) {
         const bool result = callVirtual<bool>(self, 23, {6});
         auto* unitGroup = callVirtual<bool>(successor, 23, {6}) ? successor : nullptr;
-        exe::UnitGroup_SetLeader(self->unitGroup_284, unitGroup, result ? self : nullptr);
+        exe::UnitGroup_SetLeader(pointer<UnitGroup>(::units::roleOf(self).group), unitGroup, result ? self : nullptr);
     }
-    exe::UnitGroup_DetachMember(self->unitGroup_284, successor, self, 0);
-    self->unitGroup_284.address = 0;
+    exe::UnitGroup_DetachMember(pointer<UnitGroup>(::units::roleOf(self).group), successor, self, 0);
+    ::units::roleOf(self).group = 0;
 }
 
 // 77C980
 void UnitGroup_ReleaseMember(UnitGroup* self, Object_17* other) {
-    auto* unitGroup_284 = self->unitGroup_284.get();
-    if (!unitGroup_284 || (other && (other->field_5C == 0 || other->field_5D != 0 || other->field_60 != 0 || other->field_5E != 0 || other->unitGroup_284.get() != unitGroup_284))) {
+    auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(self).group);
+    if (!unitGroup_284 || (other && (other->field_5C == 0 || other->field_5D != 0 || other->field_60 != 0 || other->field_5E != 0 || pointer<UnitGroup>(::units::roleOf(other).group) != unitGroup_284))) {
         return;
     }
     const u32 value_1AC = self->field_1AC;

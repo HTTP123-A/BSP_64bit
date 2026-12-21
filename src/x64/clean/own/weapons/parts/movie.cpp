@@ -1,4 +1,5 @@
 // movie.cpp - what a cut scene can do with weapons: fire guns, turn them, drop a depth charge, launch a torpedo or a catapult plane.
+#include "own/ships/unit_state.h"
 #include "../racks/racks_types.h"
 #include "../../shared/strings.h"
 
@@ -45,7 +46,7 @@ void planesFire(const Action* action, Entity* who) {
 void holdFire(const Action* action, Unit* unit) {
     if (!unit || !unit->isKindOf(kUnitKind)) return;
     constexpr std::pair<const char*, u32> kWhat[] = {{"All", 0xFF}, {"AA_Flak", 1}, {"Artillery", 2}, {"Torpedo", 4}, {"DC", 8}};
-    for (const auto& [name, bits] : kWhat) if (action->says(name)) { at<u32>(unit, 0x634) |= bits; return; }
+    for (const auto& [name, bits] : kWhat) if (action->says(name)) { ::units::stateOf(unit).lockedWeapons |= bits; return; }
 }
 void fireAtTargetOnly(const Action* action, Unit* unit) {
     if (!unit || !unit->isKindOf(kUnitKind)) return;

@@ -8,6 +8,14 @@
 #include "own/shared/x87_copy.h"
 #include "own/shared/vectors.h"
 #include "own/hot_node.h"
+#include "own/guest_field.h"
+#include "own/native64/marshal_engine_power.h"
+#include "engine.h"
+#include "airframe.h"
+#include "own/shared/k3_direct.h"
+#include "engine_power.h"
+#include "own/generated_planes/xplanes7ec490e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include <cmath>
 #include <cstring>
 
@@ -76,22 +84,22 @@ static_assert(offsetof(Tuning, roarVolumeFrom) == 0x3C && offsetof(Tuning, roarP
 static_assert(offsetof(Tuning, idlePower) == 0x174 && offsetof(Tuning, fullPower) == 0x178 && offsetof(Tuning, quietAt) == 0x6AC);
 static_assert(offsetof(Tuning, pitchScale) == 0x6B4 && offsetof(Tuning, idleVolume) == 0x6CC);
 
-struct Engine;                                                            // virtual slot 4: step(power, seconds)
+using game::planes::Engine;
 struct SoundHandle;                                                       // virtual slot 7: set(name, value)
 struct EngineSound { u8 unknown00[0x10]; Ref<SoundHandle> handle; u8 unknown14[8]; float pitch; float offset; u8 unknown24[4]; float volume; };
 static_assert(offsetof(EngineSound, handle) == 0x10 && offsetof(EngineSound, pitch) == 0x1C);
 static_assert(offsetof(EngineSound, offset) == 0x20 && offsetof(EngineSound, volume) == 0x28 && sizeof(EngineSound) == 0x2C);
-struct Throttle { float value, rate, target; };                           // value steps to the target by rate per second
 
 // the engines of a plane with their sounds (PlaneFxComponent)
 struct Engines {
     u32 table; Ref<Plane> plane; Ref<Ref<Engine>> items; s32 count;      // 4, 8, C
-    u8 unknown10[4]; u8 isLoud;                                           // 14 the engines run and are heard
-    u8 unknown15[3]; Throttle throttle;                                   // 18
+    s32 capacity; u8 isLoud;                                           // 14 the engines run and are heard
+    u8 unknown15[3]; float throttle, throttleRate, target;                                   // 18
     float changeDelay; u8 flies; u8 unknown29[3]; float changeSeconds;    // 24, 28, 2C
     float loudness, speed, speedWanted, speedRate;                        // 30, 34, 38, 3C
     float quietSeconds, sirenSeconds;                                     // 40, 44
     EngineSound engine, siren, wind, roar;                                // 48, 74, A0, CC
+    u32 loops, loopCount, loopCapacity;
 };
 static_assert(offsetof(Engines, plane) == 4 && offsetof(Engines, count) == 0xC && offsetof(Engines, isLoud) == 0x14);
 static_assert(offsetof(Engines, throttle) == 0x18 && offsetof(Engines, changeDelay) == 0x24 && offsetof(Engines, flies) == 0x28);
@@ -163,44 +171,100 @@ Vec3 difference(const X87& r, const Vec3& a, const Vec3& b) {             // eac
 void freshWorld(Plane* plane, Work& w) {
     if (plane->worldFresh != 0) return;
     if (plane->parent) call(fn::entity::refreshWorld, plane->parent.get());
-    u32 world = addressOf(&plane->local);
+    const u32 base = native64::shellAddress(plane);
+    const u32 local = hot::guestField(base, offsetof(Plane, local));
+    const Matrix* world = pointer<Matrix>(local);
     const u32 parent = plane->parent.address;                             // the exe adds in 32 bits
-    if (parent != 0) world = call(fn::ship::multiplied, &plane->local, {&w.turned, parent + static_cast<u32>(offsetof(Parent, world))});
-    call(fn::other::BSP_Matrix_Copy4x4X87, &plane->world, {world});
+    if (parent != 0) world = call<const Matrix*>(fn::ship::multiplied, local, {&w.turned, parent + static_cast<u32>(offsetof(Parent, world))});
+    call(fn::other::BSP_Matrix_Copy4x4X87, hot::guestField(base, offsetof(Plane, world)), {world});
     plane->worldFresh = 1;
     plane->worldMoved = 0;
 }
-void setSound(EngineSound& sound, u32 name, float value) {
-    if (sound.handle) callVirtual(sound.handle.get(), kSoundSetSlot, {name, value});
+void setSound(void* handle, u32 name, float value) {
+    if (handle) callVirtual(handle, kSoundSetSlot, {name, value});
 }
 
-// the throttle follows the lever; the engine speed follows the throttle, its rate of change held to +-1.6 and to 3 times the
-// way still to go; the load comes from the rate, 0 .. 1
-void throttleAndLoad(const X87& r, Engines* self, float seconds, Work& w) {
-    self->throttle.target = x87Copy(self->plane->lever);
-    w.scratch = rounded(r(double(self->throttle.rate) * seconds));
-    call(fn::math::stepTowards, &self->throttle, {x87Copy(self->throttle.target), w.scratch});
-    w.scratch = self->throttle.value;
-    self->speedWanted = w.scratch;
-    const double push = r(r(double(w.scratch) - self->speed) * dbl(rdata::rdata_CE3D40));   // 0.8
-    self->speedRate = rounded(r(r(push * seconds) + self->speedRate));
-    w.load = self->speedRate;
-    float rate = w.load;
-    if (dbl(rdata::rdata_D086A0) > rate) rate = fl(rdata::rdata_D08698);  // -1.6
-    else if (rate > dbl(rdata::rdata_CE3D48)) rate = fl(rdata::rdata_D06BB4);   // 1.6
-    self->speedRate = rate;
+using game::planes::EnginePower;
+using PowerMap = native64::EnginePowerMarshal;
+Owners<EnginePower>& powers() {
+    static Owners<EnginePower> all;
+    return all;
+}
+const bool powerTwins = native64::registerTwin<Engines, EnginePower, PowerMap, powers>();
 
-    w.scratch = x87Copy(self->speedWanted);
-    w.volume = x87Copy(self->speed);
-    const bool rising = w.scratch > w.volume;
-    w.load = rounded(r(r(double(w.scratch) - w.volume) * dbl(rdata::rdata_D7A2B0)));   // 3
-    if (rising ? self->speedRate > w.load : w.load > self->speedRate) self->speedRate = w.load;
+EnginePower& powerOf(Engines* self) {
+    return *powers().adopt(native64::shellAddress(self), [self](EnginePower& power) {
+        native64::Check check;
+        if (!PowerMap::importFrom(*self, power, check)) ownerStop(check.why, self);
+    });
+}
 
-    w.scratch = x87Copy(self->speedRate);
-    self->speed = rounded(r(double(w.volume) + r(seconds * double(w.scratch))));
-    w.load = rounded(r(r(double(w.scratch) * dbl(rdata::rdata_D08690)) + dbl(rdata::rdata_D7A280)));   // rate * 2.7 + 0.5
-    if (0.0 > w.load) w.load = 0.0f;
-    else if (w.load > fl(rdata::rdata_D7A24C)) w.load = fl(rdata::rdata_D7A24C);   // 1
+void publishSounds(Engines* self, const EnginePower& power) {
+    self->engine.handle.address = native64::shellAddress(power.engineSound);
+    self->siren.handle.address = native64::shellAddress(power.sirenSound);
+    self->wind.handle.address = native64::shellAddress(power.windSound);
+    self->roar.handle.address = native64::shellAddress(power.roarSound);
+}
+void collectSounds(Engines* self, EnginePower& power) {
+    power.engineSound = self->engine.handle.get();
+    power.sirenSound = self->siren.handle.get();
+    power.windSound = self->wind.handle.get();
+    power.roarSound = self->roar.handle.get();
+}
+// The four sound records (engine, siren, wind, roar) belong to the exe's sound code, which works on them in the shell: their handles start,
+// stop (StopAllEffects, StopEffectC set them to 0) and end there. A body that hands them to that code is one meeting: publishSounds before,
+// inside it this body and the exe use the shell's handles only, collectSounds after. The owner is never read in between: after a stop it
+// still held the old handle, and a later start wrote that ended handle back into the shell (word watch 21/12: startChannel, EffectVector_Destruct).
+struct SoundMeeting {
+    Engines* self;
+    EnginePower& power;
+    const ::game::watch::Lend lend;                                       // the shell is current by design until collectSounds
+    SoundMeeting(Engines* engines, EnginePower& owner)
+        : self(engines), power(owner), lend((publishSounds(engines, owner), native64::shellAddress(engines)), sizeof(Engines)) {}
+    ~SoundMeeting() { collectSounds(self, power); }
+    SoundMeeting(const SoundMeeting&) = delete;
+};
+// inside a SoundMeeting only
+void startChannel(EngineSound& sound, bool running) { call(fn::planes::startSound, &sound, {running}); }
+
+Engines* beginEngines(Engines* self) {
+    self->table = rdata::rdata_D05E94;
+    self->items.address = self->count = self->capacity = 0;
+    auto& power = *powers().make(native64::shellAddress(self));
+    power.throttle = power.target = power.throttleRate = power.changeDelay = 1;
+    // The constructor leaves these three words alone.
+    std::memcpy(&power.speed, &self->speed, sizeof(float));
+    std::memcpy(&power.speedWanted, &self->speedWanted, sizeof(float));
+    std::memcpy(&power.speedRate, &self->speedRate, sizeof(float));
+    self->flies = 0;
+    self->changeSeconds = 0;
+    {
+        const ::game::watch::Lend meeting(native64::shellAddress(self), sizeof(Engines));   // the records are made in the shell; the owner takes their handles
+        for (auto* sound : {&self->engine, &self->siren, &self->wind, &self->roar})
+            call(fn::other::BSP_EffectVector_Construct_00D05AB8, sound);
+        collectSounds(self, power);
+    }
+    self->loops = self->loopCount = self->loopCapacity = 0;
+    return self;
+}
+void endEngines(Engines* self) {
+    publishSounds(self, powerOf(self));
+    const ::game::watch::Lend meeting(native64::shellAddress(self), sizeof(Engines));   // the records stop and end in the shell; the owner ends with them
+    self->table = rdata::rdata_D05E94;
+    call(fn::planes::BSP_PlaneFxComponent_StopAllEffects, self);
+    for (s32 i = 0; i < self->count; ++i) {
+        auto* engine = self->items[i].get();
+        if (!engine) continue;
+        engine->fire.set(nullptr);
+        call(fn::ship::deleteSlot, 0, {engine});
+    }
+    call(fn::other::BSP_LiveEffectReferences_Resize, &self->loops, {0});
+    call(fn::crt::free, 0, {self->loops});
+    for (auto* sound : {&self->roar, &self->wind, &self->siren, &self->engine})
+        call(fn::other::BSP_EffectVector_Destruct_00D05AB8, sound);
+    call(fn::other::fn_7C3000, &self->items, {0});
+    call(fn::crt::free, 0, {self->items.address});
+    powers().drop(native64::shellAddress(self));
 }
 
 // the flight state of the plane is taken over when it has stayed for changeDelay seconds
@@ -213,7 +277,7 @@ void followFlightState(const X87& r, Engines* self, float seconds, Work& w) {
     }
     w.scratch = rounded(r(double(self->changeSeconds) + seconds));
     self->changeSeconds = w.scratch;
-    if (w.scratch > self->changeDelay) self->flies = flies;
+    if (w.scratch > powerOf(self).changeDelay) self->flies = flies;
 }
 
 // the engines must be loud: the plane flies, and it is no carrier plane, or it is kept running or committed
@@ -226,10 +290,10 @@ bool mustBeLoud(Engines* self) {
 }
 
 // loud engines grow louder; the power follows the speed. They fall quiet after 3 seconds without speed when they need not be loud
-void stepLoud(const X87& r, Engines* self, float seconds, bool loud, const Tuning* tuning, Work& w) {
+void stepLoud(const X87& r, Engines* self, const EnginePower& power, float seconds, bool loud, const Tuning* tuning, Work& w) {
     w.power = rounded(r(double(self->loudness) + seconds));
     const float loudness = 1.0 > w.power ? w.power : fl(rdata::rdata_D7A24C);
-    w.volume = x87Copy(self->speed);
+    w.volume = x87Copy(power.speed);
     self->loudness = loudness;
     w.power = ramp(0.0f, x87Copy(tuning->idlePower), 1.0f, x87Copy(tuning->fullPower), w.volume);
     if (!loud && w.volume == 0.0f) {
@@ -245,15 +309,15 @@ void stepLoud(const X87& r, Engines* self, float seconds, bool loud, const Tunin
 }
 
 // quiet engines fade out; they start when they must be loud, or after 1 second with speed
-void stepQuiet(const X87& r, Engines* self, float seconds, bool loud, Work& w) {
+void stepQuiet(const X87& r, Engines* self, const EnginePower& power, float seconds, bool loud, Work& w) {
     w.volume = rounded(r(double(self->loudness) - seconds));
     const float loudness = w.volume > 0.0 ? w.volume : 0.0f;
     w.volume = rounded(r(seconds + double(self->quietSeconds)));
     self->loudness = loudness;
     self->quietSeconds = w.volume;
-    if (loud || (w.volume > fl(rdata::rdata_D7A24C) && self->speed > 0.0f)) {
+    if (loud || (w.volume > fl(rdata::rdata_D7A24C) && power.speed > 0.0f)) {
         if (!(seconds > 0.0f)) return;
-        call(fn::planes::startSound, &self->engine, {1});
+        startChannel(self->engine, true);
         call(fn::planes::startLoops, self);
         self->isLoud = 1;
         w.power = 0.0f;
@@ -269,7 +333,7 @@ void stepQuiet(const X87& r, Engines* self, float seconds, bool loud, Work& w) {
 // an .ultra patch of ours (1252604): for half a second after the player's plane was boosted, its engines get more power
 void boostPower(Engines* self, float& power) {
     Plane* plane = self->plane.get();
-    if (plane == nullptr || addressOf(plane) != global<u32>(ultra::ultra_1253088)) return;
+    if (plane == nullptr || plane != global<Ref<Plane>>(ultra::ultra_1253088).get()) return;
     const u32 now = call(global<u32>(var::import::kernel32_GetTickCount), 0);
     if (now - global<u32>(ultra::ultra_125308C) > kBoostMilliseconds) return;
     float speed = global<float>(ultra::ultra_125309C);
@@ -290,14 +354,14 @@ void boostPower(Engines* self, float& power) {
 }
 
 // the engine's volume: full while it must be loud, else the idle volume less what the speed takes away
-float engineVolume(const X87& r, Engines* self, bool loud, const Tuning* tuning, Work& w) {
+float engineVolume(const X87& r, Engines* self, const EnginePower& power, bool loud, const Tuning* tuning, Work& w) {
     if (loud) return fl(rdata::rdata_D7A24C);
     double volume;
     if (self->isLoud == 0) volume = r(double(tuning->idleVolume) - dbl(rdata::rdata_D7A210));
     else {
         const double idle = double(tuning->idleVolume);                     // the exe keeps it as a double in its frame
         std::memcpy(&w.before.x, &idle, sizeof idle);
-        const double taken = callRaw(fn::math::rampThroughTwo, 0, {0.0f, 1.0f, x87Copy(tuning->quietAt), 0.0f, x87Copy(self->speed)});
+        const double taken = callRaw(fn::math::rampThroughTwo, 0, {0.0f, 1.0f, x87Copy(tuning->quietAt), 0.0f, x87Copy(power.speed)});
         double kept;
         std::memcpy(&kept, &w.before.x, sizeof kept);
         volume = r(kept - taken);
@@ -311,8 +375,8 @@ float engineVolume(const X87& r, Engines* self, bool loud, const Tuning* tuning,
 void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuning, Work& w) {
     const Camera* listener = owners::game<Ref<Game>>()->camera.get();
     Plane* plane = self->plane.get();
-    const u32 velocity = callVirtual(plane, kVelocitySlot, {&w.offset});
-    w.place = difference(r, *x32::gp<Vec3>(velocity), listener->velocity);
+    const Vec3* velocity = callVirtual<const Vec3*>(plane, kVelocitySlot, {&w.offset});
+    w.place = difference(r, *velocity, listener->velocity);
     w.step = {rounded(r(double(w.place.x) * seconds)), rounded(r(double(w.place.y) * seconds)), rounded(r(seconds * double(w.place.z)))};
     freshWorld(plane, w);
     w.before.x = rounded(r(double(plane->world.place.v.x) - w.step.x));
@@ -383,7 +447,7 @@ void diveSounds(const X87& r, Engines* self, float seconds, const Tuning* tuning
         self->sirenSeconds = w.scratch;
         if (dbl(rdata::rdata_CE7630) > w.scratch) {                       // 30
             if (w.scratch >= fl(rdata::rdata_CE3958) && w.volume > fl(rdata::rdata_CE3D30)) {   // 2 seconds, share 0.6
-                call(fn::planes::startSound, &self->siren, {1});
+                startChannel(self->siren, true);
                 self->siren.offset = 0.0f;
                 self->siren.volume = 0.0f;
                 self->sirenSeconds = fl(rdata::rdata_CE38C8);             // 30
@@ -398,20 +462,20 @@ void diveSounds(const X87& r, Engines* self, float seconds, const Tuning* tuning
     w.load = ramp(x87Copy(tuning->windVolumeFrom), 0.0f, x87Copy(tuning->windVolumeTo), 1.0f, w.volume);
     w.diveRamp = ramp(x87Copy(tuning->windPitch.from), x87Copy(tuning->windPitch.fromValue), x87Copy(tuning->windPitch.to),
                       x87Copy(tuning->windPitch.toValue), w.volume);
-    call(fn::planes::startSound, &self->wind, {0});
+    startChannel(self->wind, false);
     self->wind.volume = w.load;
     self->wind.pitch = w.diveRamp;
     w.load = ramp(x87Copy(tuning->roarVolumeFrom), 0.0f, x87Copy(tuning->roarVolumeTo), 1.0f, w.volume);
     w.diveRamp = ramp(x87Copy(tuning->roarPitch.from), x87Copy(tuning->roarPitch.fromValue), x87Copy(tuning->roarPitch.to),
                       x87Copy(tuning->roarPitch.toValue), w.volume);
-    call(fn::planes::startSound, &self->roar, {0});
+    startChannel(self->roar, false);
     self->roar.volume = w.load;
     self->roar.pitch = w.diveRamp;
 }
 
 bool hearsDive(const Plane* plane) {
     if (plane == nullptr) return false;
-    const s32 state = plane->state;
+    const s32 state = planes::statusOf(reinterpret_cast<const planes::Plane*>(plane)).state;
     return state == kDiving4 || state == kDiving3 || state == kDiving || state == kDiving2;
 }
 
@@ -423,34 +487,162 @@ u32 step(Engines* self, float seconds) {
     Work& w = frameWord<Work>(entry, kWorkAt);
     const X87 r{(cpu().cw & kPrecisionBits) == 0};
 
-    throttleAndLoad(r, self, seconds, w);
+    auto& power = powerOf(self);
+    const SoundMeeting meeting(self, power);
+    w.load = power.step(r, x87Copy(self->plane->lever), power.throttleRate, seconds);
+    w.scratch = power.speedRate;
     const Tuning* tuning = call<const Tuning*>(fn::settings::tuning, 0);
     followFlightState(r, self, seconds, w);
     const bool loud = mustBeLoud(self);
     w.power = 0.0f;
-    if (self->isLoud != 0) stepLoud(r, self, seconds, loud, tuning, w);
-    else stepQuiet(r, self, seconds, loud, w);
+    if (self->isLoud != 0) stepLoud(r, self, power, seconds, loud, tuning, w);
+    else stepQuiet(r, self, power, seconds, loud, w);
 
     boostPower(self, w.power);
     for (s32 i = 0; i < self->count; ++i) callVirtual(self->items[i].get(), kEngineStepSlot, {x87Copy(w.power), x87Copy(seconds)});
 
-    w.volume = engineVolume(r, self, loud, tuning, w);
+    w.volume = engineVolume(r, self, power, loud, tuning, w);
     dopplerPitch(r, self, seconds, tuning, w);
-    setSound(self->engine, var::text::rpm, x87Copy(self->speed));
-    setSound(self->engine, var::text::load, x87Copy(w.load));
-    setSound(self->engine, var::text::Pass, passValue(r, self, w));
+    setSound(self->engine.handle.get(), var::text::rpm, x87Copy(power.speed));
+    setSound(self->engine.handle.get(), var::text::load, x87Copy(w.load));
+    setSound(self->engine.handle.get(), var::text::Pass, passValue(r, self, w));
 
     if (seconds > fl(rdata::rdata_D7A218) && hearsDive(self->plane.get())) diveSounds(r, self, seconds, tuning, w);
 
-    call(fn::planes::BSP_PlaneEngineSound_StepParams, &self->engine, {x87Copy(seconds)});
-    call(fn::planes::BSP_PlaneEngineSound_StepParams, &self->siren, {x87Copy(seconds)});
-    call(fn::planes::BSP_PlaneEngineSound_StepParams, &self->wind, {x87Copy(seconds)});
-    return call(fn::planes::BSP_PlaneEngineSound_StepParams, &self->roar, {x87Copy(seconds)});
+    u32 result = 0;
+    for (auto* sound : {&self->engine, &self->siren, &self->wind, &self->roar})
+        result = call(fn::planes::BSP_PlaneEngineSound_StepParams, sound, {x87Copy(seconds)});
+    return result;                                                        // the meeting's end gives the owner the handles
+}
+
+extern "C" const x32::Fn k3a_007CD520 = GAME_MEMBER(beginEngines);
+extern "C" void k3_007CD520(x32::Cpu& c) { k3a_007CD520(c); }
+extern "C" const x32::Fn k3a_007EC490 = GAME_MEMBER(endEngines);
+extern "C" void k3_007EC490(x32::Cpu& c) { k3a_007EC490(c); }
+namespace fx = game::xplanes7ec490e;
+
+bool largePlane(fx::Entity* plane) {
+    return callVirtual<bool>(plane, 23, {16}) || callVirtual<bool>(plane, 23, {22});
+}
+
+void bindLoop(EngineSound& sound, fx::Entity* plane, s32& slot, u32 smallName, u32 largeName, float pitch, float volume) {
+    if (!slot) {
+        OnGameStack<String, sizeof(String)> name;
+        OnGameStack<fx::EffectHandle, sizeof(fx::EffectHandle)> effect;
+        fx::exe::NativeString_Assign(name.get(), largePlane(plane) ? largeName : smallName);
+        const auto acquired = fx::exe::EffectHandle_AcquireByName(effect.get(), name.get(), 1);
+        fx::exe::function_440580(&slot, acquired);
+        if (auto* temporary = effect.get()->field_0.get()) letGo(temporary);
+        name.get()->destroy();
+    }
+    if (slot) fx::exe::PlaneEngineBase_Bind(&sound, plane->field_4A4, &slot, volume, pitch);
+}
+
+void makeEngines(Engines* self, fx::Entity* plane, fx::Object_11& cls) {
+    const s32 count = cls.field_140;
+    OnGameStack<fx::Object_10, sizeof(fx::Object_10)> offsets;
+    auto* list = offsets.get();
+    fx::exe::STL_CheckedFloatVector_Resize(list, count + 1, 0);
+    const float first = fx::exe::Random_UniformFloatRange(1, 0, 0.2f);
+    const float last = fx::exe::Random_UniformFloatRange(1, 8.0f, 1.0f);
+    const X87 round{(cpu().cw & kPrecisionBits) == 0};
+    const double range = round(double(last) - first);
+    auto offset = [&](s32 i) -> float& {
+        checked::checkIndex<4>(list, i);
+        return as<float>(list->field_4.get())[i];
+    };
+    // Shuffle one extra offset so a single engine can use either end.
+    for (s32 i = 0; i <= count; ++i) {
+        const float fraction = float(round(double(i) / float(count)));
+        offset(i) = float(round(round(fraction * range) + first));
+    }
+    for (s32 i = 1; i <= count; ++i) {
+        const s32 other = fx::exe::RandomThreads_NextU32(1) % u32(i + 1);
+        std::swap(offset(other), offset(i));
+    }
+    self->quietSeconds = 0;
+    for (s32 i = 0; i < count; ++i) {
+        const bool simple = cls.field_144 != 0;
+        auto* engine = as<Engine>(allocate(simple ? sizeof(Engine) : 64));
+        if (engine) {
+            engine->table = simple ? fx::kTable_PlaneFxComponent__ : fx::kTable_PlaneFxComponent_;
+            engine->fire.address = 0;
+            engine->burns = engine->isOff = 0;
+        }
+        if (self->count == self->capacity)
+            fx::exe::PodArray4_Reserve(&self->items, std::max(1, self->capacity * 2));
+        setRef(self->items[self->count++], engine);
+        auto* model = plane->field_6F4.get();
+        const s32 visual = model ? model->field_160 : 0;
+        const float phase = offset(i);
+        callVirtual(self->items[i].get(), 0, {fx::exe::Entity_GetVisualClassField160(plane), visual, count <= 1 ? -1 : i, phase});
+    }
+    if (list->field_4) fx::exe::free(list->field_4.get());
+}
+
+void loadEngineClass(Engines* self, fx::Entity* plane, u32 flying) {
+    setRef(self->plane, as<Plane>(plane));
+    auto& cls = *plane->unitClass.get();
+    self->sirenSeconds = 0;
+    auto& power = powerOf(self);
+    const SoundMeeting meeting(self, power);
+    power.throttleRate = largePlane(plane) ? 0.5f : 1.0f;
+    auto* tuning = pointer<fx::Object_12>(fx::exe::GameTuning_GetSingleton(0));
+    const float pitch = tuning->field_6B8, volume = tuning->field_6BC;
+    auto& sound = *as<fx::PlaneFxComponent>(self);
+    sound.field_4C = plane->field_4A4;
+    auto* previous = sound.field_50.get();
+    auto* next = cls.field_E8.get();
+    if (previous != next) {
+        setRef(sound.field_50, next);
+        hold(next);
+        if (previous && !call<s32>(imported(fx::kImport_InterlockedDecrement), 0, {&previous->field_4}))
+            callVirtual(previous, 0);
+    }
+    sound.field_6C = volume;
+    sound.field_60 = pitch;
+    bindLoop(self->siren, plane, cls.field_F0, fx::kText_DyingSmallPlane, fx::kText_DyingBigPlane, pitch, volume);
+    self->siren.offset = self->siren.volume = self->wind.offset = self->wind.volume = 0;
+    bindLoop(self->roar, plane, cls.field_F8, fx::kText_FallingSmallPlane, fx::kText_FallingBigPlane, pitch, volume);
+    self->roar.offset = self->roar.volume = 0;
+    power.changeDelay = tuning->field_6C0;
+    self->flies = u8(flying);
+    self->changeSeconds = 0;
+    self->isLoud = self->flies && (plane->field_BC8 || !callVirtual<bool>(plane, 23, {23}) || plane->field_C24);
+    self->engine.offset = self->engine.volume = self->loudness = self->isLoud ? 1.0f : 0.0f;
+    if (self->isLoud) fx::exe::PlaneFxComponent_StartClassLoops(self);
+    else fx::exe::PlaneFxComponent_StopAllEffects(self, 0);
+    makeEngines(self, plane, cls);
 }
 
 x32::Rep rows[] = {
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_LoadFromClass), "planes_plane_fx_component_step", "loadEngineClass", GAME_MEMBER(loadEngineClass)},
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_Construct), "planes_plane_fx_component_step", "beginEngines", k3a_007CD520},
+    {EXE_ROW(fn::planes::BSP_PlaneFxComponent_Destruct), "planes_plane_fx_component_step", "endEngines", k3a_007EC490},
     {EXE_ROW(fn::planes::stepEffects), "planes_plane_fx_component_step", "PlaneFxComponent_Step", GAME_MEMBER(step)},
 };
 const bool installed = install(rows);
 }  // namespace
 }  // namespace planes_plane_fx_component_step
+
+void game::planes::restartPower(void* component, float power) {
+    using namespace planes_plane_fx_component_step;
+    powerOf(static_cast<Engines*>(component)).restart(power);
+}
+
+void game::planes::startEngineSound(void* component) {
+    using namespace planes_plane_fx_component_step;
+    auto* self = static_cast<Engines*>(component);
+    const SoundMeeting meeting(self, powerOf(self));
+    startChannel(self->engine, true);
+}
+void game::planes::publishEngineDelay(void* component) {
+    using namespace planes_plane_fx_component_step;
+    auto* self = static_cast<Engines*>(component);
+    self->changeDelay = powerOf(self).changeDelay;
+}
+void game::planes::acceptEngineDelay(void* component) {
+    using namespace planes_plane_fx_component_step;
+    auto* self = static_cast<Engines*>(component);
+    powerOf(self).changeDelay = self->changeDelay;
+}

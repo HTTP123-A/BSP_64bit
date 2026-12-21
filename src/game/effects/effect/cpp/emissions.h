@@ -20,14 +20,15 @@ inline EmissionContainer* __fastcall acquireContainer(Emitter* self, Edx) {
 }
 // the row from goes to the place to, those between move up
 inline void __fastcall moveRowBack(const Ptr32<EmissionRow>* self, Edx, int32_t from, int32_t to) {
-    EmissionRow* const rows = *self;
-    const EmissionRow moved = rows[from];
+    const EmissionRow moved = (*self)[from];
     for (int32_t i = from; i < to; ++i) {
+        EmissionRow* const rows = *self;
         rows[i].emission = rows[i + 1].emission;
         rows[i].key = rows[i + 1].key;
     }
-    rows[to].emission = moved.emission;
-    rows[to].key = moved.key;
+    EmissionRow& last = (*self)[to];
+    last.emission = moved.emission;
+    last.key = moved.key;
 }
 inline uint8_t __fastcall cleanUp(Emission* self, Edx, uint32_t argument) {
     const uint8_t gone = mayEmissionGo(self->definition, self, argument);
@@ -68,21 +69,24 @@ inline void __fastcall findStart(const Particle* self, Edx, Vec3* point, Vec3* s
     addScaled(*point, way, part - 1.0f);
 }
 inline int32_t __fastcall spawn(EmissionContainer* self, Edx, const EmissionDefinition* kind, const Particle* particle, float wanted, float time, float step) {
-    const int32_t room = self->capacity - self->count, whole = static_cast<int32_t>(roundDown(wanted)), number = whole < room ? whole : room;
-    if (number <= 0) return 0;
+    const int32_t whole = static_cast<int32_t>(roundDown(wanted));
+    if (whole <= 0) return 0;
+    const int32_t room = static_cast<int32_t>(static_cast<uint32_t>(self->capacity) - self->count);
+    const int32_t number = whole < room ? whole : room;
+    int32_t created = 0;
     const float part = 1.0f / static_cast<float>(number);
-    for (int32_t i = 0; i < number; ++i) {
+    for (; created < number && self->count < self->capacity; ++created) {
         Emission& emission = self->emissions[self->rows[self->count].emission];
         Vec3 point, speed;
-        findEmissionStart(particle, &point, &speed, i, static_cast<float>(i + 1) * part);
-        beginEmission(&emission, kind, static_cast<float>(i) * part * step + time, self->emitter, &point, &speed, particle);
+        findEmissionStart(particle, &point, &speed, created, static_cast<float>(created + 1) * part);
+        beginEmission(&emission, kind, static_cast<double>(created) * (part * step) + time, self->emitter, &point, &speed, particle);
         emission.opacity *= particle->opacity;
         self->count += 1;
     }
     ParticleModel* const model = self->emitter->model;                       // counted everywhere; the next update counts exactly
-    if (kind->inFront) model->spritesInFront += number;
-    model->sprites += number;
-    model->floatingSprites += number;
+    if (kind->inFront) model->spritesInFront += created;
+    model->sprites += created;
+    model->floatingSprites += created;
     return number;
 }
 inline void startLight(Emission* self, const Vec3& point) {

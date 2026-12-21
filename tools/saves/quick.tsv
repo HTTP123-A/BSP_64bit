@@ -1,0 +1,40 @@
+order	type	name	writer_site_or_entry	length_or_checksum
+block+0	u32le XOR C7040F48	compressedLength	BD4A70	N including zlib header and checksum
+block+4	u16 XOR FE4C	zlib header	BD4A70	2
+block+6	DEFLATE	text	BD48F0	N-6 compressed bytes, up to 65536 plain
+block+N	u32be	Adler32	BD48F0	per plain block
+0	Lua table	Options	008D64BD	until closing brace
+1	bool	imperial	008D6509	-
+2	bool	subtitle	008D654A	-
+3	i32	hints	008D6594	-
+4	bool	cameraShake	008D65D6	-
+5	bool	TargetIndicator	008D6618	-
+6	f32	masterVolume	008D6641	-
+7	f32	musicVol	008D666D	-
+8	f32	sfxVol	008D6699	-
+9	f32	speechVol	008D66C5	-
+10	bool	rumbleOff	008D66E9	-
+11	bool	swapSticks	008D672D	-
+12	bool	invertCameraY	008D676F	-
+13	bool	invertPlaneY	008D67B1	-
+14	bool	swapMapSticks	008D67F2	-
+15	map<table>	keyboardSetup	008D6806	-
+16	map<binding[2]>	inputSettings	006A524E	-
+17	i32	binding.deviceType	006A5346	-
+18	i32	binding.deviceIdx	006A5369	-
+19	i32	binding.key	006A538C	-
+20	bool	binding.slider	006A53CB	-
+21	bool	binding.reverse	006A54F0	-
+22	map<f32>	sensitivitySettings	006A5556	-
+23	bool	HardwareReported	008D6861	-
+24	bool	waterDrops	008D68A3	-
+25	i32	oldFilmEffect	008D68EC	-
+26	bool	MotionBlur	008D6931	-
+27	f32	gamma	008D695C	-
+28	f32	markerAlpha	008D698F	-
+29	bool	XboxCompatibilityMode	008D69BA	-
+30	bool	ShowSafeArea	008D69E5	-
+31	bool	CockpitMode	008D6A10	-
+32	str	ClanText	008D6A48	-
+33	str[]	DownloadedContent	008D6A63	-
+end	unknown	unknown bytes	-	0

@@ -1,0 +1,10 @@
+type	SteeringBackup
+shell	SteeringBackupShell	3C4
+native	SteeringBackup
+field	0	1F4	-	-	ignore(parent fields before this record)
+field	1F4	30	order	order	copy
+field	224	184	-	-	ignore(unrelated navigation fields)
+field	3A8	1C	station	station	copy
+row	9DDBC0	saveSteering	use
+row	9DA0D0	restoreSteering	use
+row	9DFCB0	seedSteering	use	through(steering)

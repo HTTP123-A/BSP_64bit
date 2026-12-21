@@ -1,6 +1,7 @@
 // submarine_test.cpp - the attack of the computer's submarines (submarine_attack) against the exe
 #include "stage.h"
 #include "../../own/ai/ship_navigation.h"
+#include "../../own/ai/tube_cache.h"
 using namespace stage;
 
 namespace {
@@ -26,7 +27,7 @@ struct Deep : Stage {                                                        // 
         setRef(brain->ship, static_cast<Ship*>(submarine)); setRef(brain->submarine, submarine); setRef(brain->type, submarine->type.get()); submarine->type->topSpeed = random.number(5, 20);
         auto* skill = fresh<CaptainSkill>(); skill->divesDeep = random.chance(50); setRef(brain->skill, skill);
         if (random.chance(92)) { Unit* t = unit(random.chance(30) ? 8 : random.chance(80) ? 6 : 0x1C, 1, random.chance(40) ? 60 : 900); if (t->classId == kSubmarine) t->place.y = random.number(-12, 0); if (random.chance(5)) t->place = submarine->place; setRef(brain->target, t); }
-        brain->navigation.steering.mode = random.below(4);
+        steeringOf(&brain->navigation).mode = random.below(4);
         attack = fresh<u32>(0x40);
         for (s32 at : {0, 0x34, 0x58}) attack[at / 4 + 1] = addressOf(brain);
         auto f = reinterpret_cast<float*>(attack);
@@ -64,12 +65,12 @@ struct Deep : Stage {                                                        // 
         u->nextPart = submarine->firstPart; setRef(submarine->firstPart, u);
     }
     std::string show() const {
-        const Steering& s = brain->navigation.steering;
-        std::string t = written + say("scope %d tubes %d speed %g bow", submarine->periscope, brain->knowsTubes, brain->slowestTorpedo);
-        for (const Ref<Gun>& g : brain->bowTubes) t += " " + name(g.address);
+        const Steering& s = steeringOf(&brain->navigation);
+        std::string t = written + say("scope %d tubes %d speed %g bow", submarine->periscope, tubesOf(brain).isKnown, tubesOf(brain).slowest);
+        for (const Gun* g : tubesOf(brain).bow.guns) t += " " + name(addressOf(g));
         t += " stern";
-        for (const Ref<Gun>& g : brain->sternTubes) t += " " + name(g.address);
-        t += say("\nhelm %d %d %d ", s.mode, s.throttleMode, s.unknown08) + number(s.throttle) + " " + number(s.heading) + " (" + number(s.goal.x) + " " + number(s.goal.y) + ")\n";
+        for (const Gun* g : tubesOf(brain).stern.guns) t += " " + name(addressOf(g));
+        t += say("\nhelm %d %d %d ", s.mode, s.throttleMode, s.requestedGear) + number(s.throttle) + " " + number(s.heading) + " (" + number(s.goal.x) + " " + number(s.goal.y) + ")\n";
         for (s32 i = 0; i < 0x36; ++i) {
             const float f = reinterpret_cast<const float*>(attack)[i];
             t += attack[i] < 100 ? say(" %d", attack[i]) : std::fabs(f) > 1e-4f && std::fabs(f) < 1e5f ? " " + number(f) : " " + name(attack[i]);

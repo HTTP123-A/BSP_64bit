@@ -1,3 +1,4 @@
+#include "own/camera_input/lens.h"
 // xscene7fd1c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -348,17 +349,17 @@ void WorldAtmosphere_ApplyPreset(WorldAtmosphere* self, Object_28* object) {
     }
     auto* object_31 = g_E188A8.get();
     if (!object_31 || !object_31->camera_19FC) return;
-    exe::SystemFogOwner_SetScalar68(object_31->camera_19FC->systemFogOwner_184, child_0->field_D0);
-    exe::SystemFogOwner_SetScalar78(g_E188A8->camera_19FC->systemFogOwner_184, child_0->field_DC);
-    exe::SystemFogOwner_SetScalar6C(g_E188A8->camera_19FC->systemFogOwner_184, child_0->field_D4);
-    exe::SystemFogOwner_SetScalar70(g_E188A8->camera_19FC->systemFogOwner_184, child_0->field_D8);
-    exe::SystemFogOwner_SetScalar74(g_E188A8->camera_19FC->systemFogOwner_184, child_0->field_E0);
+    exe::SystemFogOwner_SetScalar68(optics::fogAddress(object_31->camera_19FC.get()), child_0->field_D0);
+    exe::SystemFogOwner_SetScalar78(optics::fogAddress(g_E188A8->camera_19FC.get()), child_0->field_DC);
+    exe::SystemFogOwner_SetScalar6C(optics::fogAddress(g_E188A8->camera_19FC.get()), child_0->field_D4);
+    exe::SystemFogOwner_SetScalar70(optics::fogAddress(g_E188A8->camera_19FC.get()), child_0->field_D8);
+    exe::SystemFogOwner_SetScalar74(optics::fogAddress(g_E188A8->camera_19FC.get()), child_0->field_E0);
     void* p = &child_0->field_80;
-    exe::SystemFogOwner_SetColor08(g_E188A8->camera_19FC->systemFogOwner_184, p);
+    exe::SystemFogOwner_SetColor08(optics::fogAddress(g_E188A8->camera_19FC.get()), p);
     auto* object2 = &child_0->field_90;
     s32 value = 0;
     do {
-        exe::SystemFogOwner_SetDirectionalColor28(g_E188A8->camera_19FC->systemFogOwner_184, object2, value);
+        exe::SystemFogOwner_SetDirectionalColor28(optics::fogAddress(g_E188A8->camera_19FC.get()), object2, value);
         ++value;
         object2 = advance(object2, 16);
     } while (value < 4);

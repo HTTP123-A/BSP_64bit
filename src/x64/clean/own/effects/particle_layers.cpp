@@ -1,6 +1,10 @@
+#include "../../../d3d9/frame_audit.h"
+#include "own/camera_input/lens.h"
 // particle_layers.cpp - the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end.
 #include "../shared/owners.h"
 #include "particle_model.h"
+#include "../scene/camera.h"
+#include "../scene/sprite_bounds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/limits.h"
 #include "../scene/pools.h"
@@ -108,6 +112,7 @@ s32 Layer::draw(const Matrix& view, float distance, float scale) {
 
 // ---- a model
 void ParticleModel::destroy() {
+    sprites::buffers.erase(this);
     table = ::game::exe::vtable::EffectsModel;
     if (emitters) {
         emitters->destroy();
@@ -190,8 +195,32 @@ void ParticleModel::buildFrame(SceneNode* camera) {
 
     const Matrix& cameraView = *call<const Matrix*>(exe::fn::cameraInput::viewOfCamera, camera);
     const Matrix view = isLocal ? Matrix::of(this->world().pose().then(cameraView.pose())) : cameraView;
-    const float viewAngle = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(camera) + 0x1C4);                    // ?
+    const float viewAngle = optics::camera(camera).angle;                    // ?
+    const auto firstSprite=nextSprite, firstDistorting=nextDistorting;
     drawLayers(this, &view, 1.0f / viewAngle);
+    sprites::update(this, spriteMesh.get(), firstSprite.get(), isLocal || isFakeLocal ? 0 : sprites - spritesLeft);
+    if (frameaudit::enabled && !isLocal) {
+        const auto& eye=*reinterpret_cast<const game::Camera*>(camera);
+        auto& row=frameaudit::scene().rows[frameaudit::camera(camera,eye.kind)];
+        auto inspect=[&](const SpriteCorner* quad,int count) {
+            if (!quad || !(eye.known & game::kPlanesKnown) || eye.planes.count>16) return;
+            for (int i=0;i<count;++i,quad+=4) {
+                ++row.n[frameaudit::Particles];
+                for (int j=0;j<eye.planes.count;++j) {
+                    const auto& p=eye.planes.entries[j].plane;
+                    bool outside=true;
+                    for (int k=0;k<4;++k) {
+                        const auto& q=quad[k];
+                        float radius=std::abs(q.along)+std::abs(q.across);
+                        if (!(dot(p.normal,q.centre)+radius < p.distance)) { outside=false; break; }
+                    }
+                    if (outside) { ++row.n[frameaudit::Offscreen]; break; }
+                }
+            }
+        };
+        inspect(firstSprite.get(),sprites-spritesLeft);
+        inspect(firstDistorting.get(),distorting-distortingLeft);
+    }
     geometryIsReady = 1;
     if (sprites || distorting) {
         const Guard guard(world.lock.get());

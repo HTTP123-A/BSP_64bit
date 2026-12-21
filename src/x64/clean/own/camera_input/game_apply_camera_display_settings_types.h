@@ -15,7 +15,7 @@ struct Game {
     u8 unknown_0[0x19FC];
     Ref<Camera> camera;
     u8 unknown_1A00[0x4];
-    s32 viewKind;
+    u8 movedViewKind[4];  // view::kindOf
 };
 struct DisplaySettings {
     u8 unknown_0[0x10];

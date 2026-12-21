@@ -1,0 +1,23 @@
+type	CameraMover
+shell	MoverShell	384
+native	MoverPose
+field	0	1C0	-	-	ignore(scene)
+field	1C0	4	shake	shake	copy
+field	1C4	4	maximum	maximum	copy
+field	1C8	4	minimum	minimum	copy
+field	1CC	EC	-	-	ignore(effects)
+field	2B8	40	aim	aim	copy
+field	2F8	8C	-	-	ignore(view)
+row	42A830	destroyMover	end
+row	42A940	Camera_SetShakeMax	use
+row	42A970	Camera_SetShakeBase	use
+row	42C3D0	Target_AccumulateClampedShake	use
+row	42C450	CameraMover_ClampZoom	use
+row	42C560	CameraMover_GetChaseMatrix	use
+row	42CB30	AirfieldCamera_Setup	use
+row	42CC00	PlaneCockpitCamera_GetChaseMatrix	use
+row	42EB20	ShipyardCamera_Setup	use
+row	432750	CameraMover_ConstructBase	make
+row	4329D0	CameraMover_ApplyShakeAndPublishPose	use
+row	433560	ShipyardCamera_Step	use
+row	433590	AirfieldCamera_Step	use

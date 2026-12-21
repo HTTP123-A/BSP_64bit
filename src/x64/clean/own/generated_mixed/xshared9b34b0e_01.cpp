@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xshared9b34b0e_calls.h"
+#include "own/ai/squadron_orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared9b34b0e {
@@ -32,6 +33,8 @@ BotApproachMoveTo* function_9BE2E0(BotApproachMoveTo* self, u32 arg1) {
 
 // 9F7620
 SquadronAutoTarget* function_9F7620(SquadronAutoTarget* self, u32 arg1) {
+    game::ai::OrderLinks::owners().drop(game::ai::OrderLinks::key(self));
+    game::ai::OrderFlags::owners().drop(game::ai::OrderFlags::key(self));
     self->selector2c = kTable_CG;
     self->filterCVtable1c = kTable_CG;
     self->field_C = kTable_CG;

@@ -16,10 +16,6 @@ inline void __fastcall fall(Bomb* bomb, Edx, float dt) {
     squareToForward(axes);
     bomb->local.setAxes(axes);
 }
-inline void __fastcall spareOwner(Shot* shot, Edx, float dt) {               // for a moment a shot does not hit who fired it
-    shot->spareOwner -= dt;
-    if (shot->spareOwner < 0.0f && shot->owner.object != nullptr) watchEnds(shot->owner.object, &shot->owner);
-}
 inline Bomb* bombOf(uint32_t* tickPart) { return reinterpret_cast<Bomb*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Bomb, tickPart)); }
 inline void __fastcall bombStep(uint32_t* tickPart, Edx, float seconds) {
     Bomb* const bomb = bombOf(tickPart);

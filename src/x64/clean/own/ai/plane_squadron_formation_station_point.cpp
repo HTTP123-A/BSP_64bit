@@ -1,3 +1,4 @@
+#include "own/planes/squadron_record.h"
 // plane_squadron_formation_station_point.cpp - where wingman number "index" flies in its squadron's formation (7F23A0). The station
 // takes the leader's heading and pitch; its offset comes from the formation shape (spacing from the tuning, scaled by the rank
 // (index + 1) / 2 and the squadron's tightness), mirrored to the other side for odd numbers, and is turned into the world by the
@@ -57,8 +58,14 @@ double dbl(u32 address) { return global<double>(address); }
 float rounded(double v) { return static_cast<float>(v); }
 float maxByRef(float* a, float* b) { return callFloatRegisters(fn::other::BSP_Math_MaxFloatByRef, a, b); }   // *a when *a > *b, else *b
 float minByRef(float* a, float* b) { return callFloatRegisters(fn::other::BSP_Math_MinFloatByRef, a, b); }   // *a when *b > *a, else *b
+const game::planes::Roster& roster(Squadron* self) {
+    return game::planes::rosterOf(reinterpret_cast<game::planes::Squadron*>(self));
+}
+Leader* leaderOf(Squadron* self) {
+    return reinterpret_cast<Leader*>(roster(self).items[0]);
+}
 Leader* freshLeader(Squadron* self) {
-    Leader* leader = self->leader.get();
+    Leader* leader = leaderOf(self);
     if (leader->worldFresh == 0) call(fn::entity::refreshWorld, leader);
     return leader;
 }
@@ -86,17 +93,17 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
     Work& w = frameWord<Work>(entry, kWorkAt);
 
     // the leader's heading and pitch, and its frame: level flight turns about y only
-    out->heading = callVirtualFloat(self->leader.get(), kHeadingSlot);
-    out->pitch = x87Copy(self->leader.get()->pitch);
-    const bool level = (callVirtual(self->leader.get(), kIsLevelSlot, {kLevelFlag}) & 255) != 0 ||
-                       (callVirtual(self->leader.get(), kIsLevelSlot, {kLevelFlag2}) & 255) != 0;
+    out->heading = callVirtualFloat(leaderOf(self), kHeadingSlot);
+    out->pitch = x87Copy(leaderOf(self)->pitch);
+    const bool level = (callVirtual(leaderOf(self), kIsLevelSlot, {kLevelFlag}) & 255) != 0 ||
+                       (callVirtual(leaderOf(self), kIsLevelSlot, {kLevelFlag2}) & 255) != 0;
     if (!level) {
         w.spacing = call<const Tuning*>(fn::settings::tuning, 0)->spacing;
         Leader* leader = freshLeader(self);
         call(fn::other::BSP_Matrix_Copy4x4X87, &w.basis, {&leader->world});
     } else {
         w.spacing = call<const Tuning*>(fn::settings::tuning, 0)->spacingLevel;
-        w.half.word = callVirtualFloat(self->leader.get(), kHeadingSlot);   // negated twice by the exe
+        w.half.word = callVirtualFloat(leaderOf(self), kHeadingSlot);   // negated twice by the exe
         const u32 turn = callRegisters(fn::matrix::buildRotationY, &w.basis, &w.half.word);
         call(fn::other::BSP_Matrix_Copy4x4X87, &w.turned, {turn});
         call(fn::other::BSP_Matrix_Copy4x4X87, &w.basis, {&w.turned});
@@ -111,10 +118,10 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
     bool closeUp = false;
     w.closeUp = 0;
 
-    switch (self->formation) {
+    switch (roster(self).formation()) {
     case kLine: {
         w.rankF = static_cast<float>(w.half.rank);
-        w.half.word = x87Copy(self->tightness);
+        w.half.word = x87Copy(roster(self).tightness());
         const double rank = w.rankF, tight = w.half.word;
         w.offset.z = rounded(rank * w.spacing.z * tight);
         w.offset.x = rounded(rank * w.width * tight);
@@ -124,10 +131,11 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
     case kVee: {
         w.rankF = static_cast<float>(w.half.rank);
         w.scratch2 = fl(rdata::rdata_D7A24C);
-        const double shrink = 1.0 / maxByRef(&w.scratch2, &self->tightness);
+        const float tightness = roster(self).tightness();
+        const double shrink = 1.0 / (w.scratch2 > tightness ? w.scratch2 : tightness);
         w.scratch = fl(rdata::rdata_CE74F8);
         w.offset.z = rounded(shrink * (double(w.rankF) * w.spacing.z));
-        w.half.word = x87Copy(self->tightness);
+        w.half.word = x87Copy(roster(self).tightness());
         w.scratch2 = rounded(1.0 + (double(w.half.word) - 1.0) * 2.0);
         const float spread = maxByRef(&w.scratch, &w.scratch2);
         w.offset.x = rounded(double(spread) * (double(w.rankF) * w.width));
@@ -136,7 +144,7 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
     }
     case kEchelon: {
         const Tuning* tuning = call<const Tuning*>(fn::settings::tuning, 0);
-        const double tight = self->tightness;
+        const double tight = roster(self).tightness();
         if (tuning->keepHeight != 0) {
             w.scratch = rounded(tight);
             const double loose = 1.0 - double(w.scratch);
@@ -151,19 +159,19 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
             const double back = loose * w.scratch;
             w.scratch = rounded(double(w.spacing.z) * rank);
             w.offset.z = rounded(back + tight * w.scratch);
-            w.offset.y = rounded(rank * w.spacing.y * self->tightness);
+            w.offset.y = rounded(rank * w.spacing.y * roster(self).tightness());
         } else {
             w.scratch = rounded(tight);
             w.rankF = static_cast<float>(w.half.rank);
             const double t = w.scratch, rank = w.rankF;
             w.offset.x = rounded((t * dbl(rdata::rdata_CEFFA0) + dbl(rdata::rdata_CE3DC8)) * (rank * w.width));
             w.offset.z = rounded((t * dbl(rdata::rdata_D7A348) + dbl(rdata::rdata_CEC9D8)) * (rank * w.spacing.z));
-            w.offset.y = rounded(rank * w.spacing.y * self->tightness);
+            w.offset.y = rounded(rank * w.spacing.y * roster(self).tightness());
         }
         break;
     }
     case kWedge: {
-        w.scratch = x87Copy(self->tightness);
+        w.scratch = x87Copy(roster(self).tightness());
         w.scratch2 = fl(rdata::rdata_CE7804);
         w.rankF = static_cast<float>(w.half.rank);
         const double t = w.scratch, eight = dbl(rdata::rdata_CE3D40);
@@ -171,7 +179,7 @@ u32 stationPoint(Squadron* self, s32 index, Station* out) {
         w.scratch = rounded(1.0 + eight * (t - 1.0));
         const float spread = maxByRef(&w.scratch2, &w.scratch);
         w.offset.x = rounded(double(spread) * (double(w.rankF) * w.width));
-        w.half.word = x87Copy(self->tightness);
+        w.half.word = x87Copy(roster(self).tightness());
         heightFromTightness(w, dbl(rdata::rdata_D08B20) - double(w.half.word) * dbl(rdata::rdata_D045F0), closeUp);
         break;
     }

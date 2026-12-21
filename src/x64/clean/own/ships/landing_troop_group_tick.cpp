@@ -1,6 +1,8 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "landing_troop_group_tick_calls.h"
 
+namespace ships { float landingFootHeight(void*, float, float, float); }
+
 namespace game::ships_landing_troop_group_tick {
 namespace {
 constexpr s32 OnTheShip = 0, Fighting = 5;
@@ -18,7 +20,8 @@ void setUp(Matrix& pose, const Vec3& up) {
 
 float groundAt(const LandingTroopGroup* self, const Vec3& place) {
     auto* landscape = self->landscape.get();
-    return float(double(exe::Landscape_ForwardLocalHeight(landscape, place.x, place.z)) - landscape->heightOffset);
+    const float ground = float(double(exe::Landscape_ForwardLocalHeight(landscape, place.x, place.z)) - landscape->heightOffset);
+    return self->ship ? ::ships::landingFootHeight(self->ship.get(), place.x, place.z, ground) : ground;
 }
 
 // where the soldier is on his way from the ship over the beach

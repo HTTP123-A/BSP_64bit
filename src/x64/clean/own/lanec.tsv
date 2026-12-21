@@ -64,14 +64,14 @@
 00419710	proven	lanec_scene	AI	40	0/-1	210	known	STL_Vector12_CopyBackward
 004197F0	proven	lanec_scene	AI	34	0/-1	44	known	STL_Pod12Range_CopyBackward
 00419900	proven	lanec_ai	scene	16	0/-1	258	known	STL_Vector12_UninitializedCopy
-00419930	proven	lanec_network	shared	14	0/-1	350	known	STL_Pod8Range_UninitializedCopy
+00419930	proven	lanec_shared_containers	containers	14	0/-1	350	known	STL_Pod8Range_UninitializedCopy
 00419960	proven	lanec_ai	AI	17	0/-1	350	known	STL_Pod8Range_UninitializedCopy
 00419990	proven	lanec_scene	AI	19	0/-1	201	known	STL_Pod12Range_UninitializedCopy
 0041C0F0	proven	lanec_camera_and_input	ships	45	0/-1	198	known	STL_List_BuyNode_HullHandle
 0041C1F0	proven	lanec_scene	scene	19	0/-1	350	known	STL_List_BuyNode
 0041C4D0	proven	lanec_shared	scene	17	0/-1	217	known	STL_Vector12_MoveForwardDispatch
 0041C500	proven	lanec_ai	shared	15	0/-1	350	known	STL_Vector12_AssignFill
-0041C580	proven	lanec_network	shared	13	0/-1	350	passed	STL_Pod8Range_Fill
+0041C580	proven	lanec_shared_containers	containers	13	0/-1	350	passed	STL_Pod8Range_Fill
 0041C630	proven	lanec_menu	scene	13	0/-1	313	known	STL_ByteRange_Fill
 0041C650	proven	lanec_menu	scene	17	0/-1	350	known	STL_ByteRange_CopyBackwardMemmove
 0041C6E0	proven	lanec_scene	AI	17	0/-1	109	known	STL_Pod12Range_Fill
@@ -80,7 +80,7 @@
 0041C7E0	proven	lanec_ai	AI	17	0/-1	281	known	STL_Pod8Range_UninitializedFillN
 0041C970	proven	lanec_scene	AI	19	0/-1	299	known	STL_Pod12Range_UninitializedFillN
 0041D7D0	proven	lanec_menu	scene	35	0/-1	178	known	STL_inst_41D7D0
-0041D9F0	proven	lanec_network	shared	27	0/-1	98	known	STL_Pod8Range_CopyBackward
+0041D9F0	proven	lanec_shared_containers	containers	27	0/-1	98	known	STL_Pod8Range_CopyBackward
 0041DAC0	proven	lanec_ai	AI	27	0/-1	253	known	STL_Pod8Range_CopyBackward
 0041E200	proven	lanec_ai	AI	26	0/-1	79	known	STL_List_Clear
 0041E310	proven	lanec_ai	AI	22	0/-1	350	known	STL_Vector12_UninitializedFill
@@ -102,7 +102,7 @@
 00426350	proven	lanec_ships	menu	37	0/-1	150	known	AutoTest_EnsureScreen
 00426650	proven	lanec_physics	scene	558	0/-1	350	known	AutoTest_NextMpakScene
 00427190	proven	lanec_ships	menu	438	0/-1	350	known	AutoTest_Step
-00427AE0	proven	lanec_network	menu	18	0/-1	350	known	function_427AE0
+00427AE0	proven	lanec_shared_containers	containers	18	0/-1	350	known	ControlBindingVector_ElementAddress
 00427C90	proven	lanec_planes	shared	12	0/-1	350	known	Vector3f_SubtractTo
 00427E30	proven	lanec_scene	shared	16	0/-1	350	known	Vector3f_LengthSquared
 00427EB0	proven	lanec_scene	scene	8	0/-1	350	known	EntityPose_GetWorldPositionRefreshed
@@ -194,7 +194,7 @@
 0042D800	proven	lanec_camera_and_input	camera and input	3	0/-1	350	known	CameraMover_ClearByteC
 0042D810	proven	lanec_camera_and_input	scene	6	0/-1	350	known	Entity_PickBodyFrameAimPoint_OriginStub
 0042DBA0	proven	lanec_camera_and_input	camera and input	34	0/-1	223	known	CameraMover_Release
-0042DFD0	proven	lanec_network	ships	22	0/-1	350	known	SubmarineCamera_CopyStateIfSameTarget
+0042DFD0	proven	lanec_shared_camera	camera	22	0/-1	350	known	SubmarineCamera_CopyStateIfSameTarget
 0042E950	proven	lanec_camera_and_input	ships	5	0/-1	350	known	UnitInstance_NamePointerOrFallback
 0042E960	proven	lanec_camera_and_input	scene	9	0/-1	350	known	Entity_GetName
 0042ED80	weak	lanec_physics	scene	22	0/-1	3	known	MissionEntity_SetInvincible
@@ -261,7 +261,7 @@
 0044D0C0	proven	lanec_mission	ships	35	0/-1	50	known	STL_NativeStringRange_UninitializedCopy
 0044D4B0	proven	lanec_script	scene	43	0/-1	350	known	STL_MapNativeStringDword_BuyNode
 0044D850	proven	lanec_weapons	ships	33	0/-1	178	known	STL_NativeStringRange_CopyBackwardDispatch
-0044DA70	proven	lanec_network	shared	77	0/-1	350	known	STL_inst_44DA70
+0044DA70	proven	lanec_shared_containers	containers	77	0/-1	350	known	DialogRecordVector_CopyConstruct
 0044E9B0	proven	lanec_menu	menu	15	0/-1	47	known	STL_PanelSequenceSlotRange_Destroy
 0044F410	proven	lanec_weapons	ships	254	0/-1	183	known	STL_CheckedNativeStringVector_InsertCount
 0044F6F0	proven	lanec_menu	menu	250	0/-1	157	known	STL_PanelSequenceSlotVector_InsertN
@@ -289,7 +289,7 @@
 00468A90	proven	lanec_ships	scene	39	0/-1	350	known	SceneClassMap_BucketInsensitive
 00468AF0	proven	lanec_menu	scene	26	0/-1	350	known	STL_CheckedDwordVector_Clear
 00468C90	proven	lanec_ai	scene	26	0/-1	350	known	STL_CheckedDwordVector_ClearEmbedded8
-00468CD0	proven	lanec_network	scene	39	0/-1	350	known	STL_MapNativeStringPtr_Find
+00468CD0	proven	lanec_shared_containers	containers	39	0/-1	350	known	STL_MapNativeStringPtr_Find
 00468DB0	proven	lanec_scene	scene	39	0/-1	350	known	STL_inst
 00468FB0	proven	lanec_scene	scene	41	0/-1	240	known	SceneClassMap_FindNode
 00469A20	weak	lanec_scene	scene	28	0/-1	350	known	STL_PairNativeStringPtr_CopyConstruct
@@ -321,7 +321,7 @@
 00479BC0	proven	lanec_ai	scene	2	0/-1	350	known	function_479BC0
 00479F10	untested	lanec_scene	scene	2	0/-1	0	known	function_479F10
 00479F20	untested	lanec_scene	scene	2	0/-1	0	known	function_479F20
-0047BC00	proven	lanec_network	menu	18	0/-1	350	known	function_47BC00
+0047BC00	proven	lanec_shared_containers	containers	18	0/-1	350	known	MenuPairVector_ElementAddress
 0047C2A0	proven	lanec_camera_and_input	effects	27	0/-1	350	known	Matrix_BuildFromEulerYXZ
 0047E540	proven	lanec_scene	scene	23	0/-1	350	known	Transform_InitTranslation
 0047EAC0	proven	lanec_scene	ships	26	0/-1	350	known	function_47EAC0
@@ -379,11 +379,11 @@
 004916A0	untested	lanec_ships	shared	142	0/-1	0	known	STL_BitVector_CopyBackward
 00491950	proven	lanec_scene	ships	122	0/-1	150	known	ShipIdleActor_Instantiate
 00491AC0	weak	lanec_scene	ocean	289	0/-1	16	passed	LayeredWaterEntity_Update
-00491F40	proven	lanec_network	scene	241	0/-1	317	known	STL_Tree_EraseIterator
+00491F40	proven	lanec_shared_containers	containers	241	0/-1	317	known	STL_Tree_EraseIterator
 004924C0	proven	lanec_scene	ships	28	0/-1	350	known	STL_DwordVector_Buy
 004926A0	proven	lanec_scene	scene	42	0/-1	350	known	STL_Tree_InsertEqual
 004932E0	proven	lanec_scene	scene	261	0/-1	204	known	STL_Vector_InsertN_Pod18
-00493770	proven	lanec_network	effects	247	0/-1	350	known	STL_Vector_InsertN_Record54
+00493770	proven	lanec_shared_containers	containers	247	0/-1	350	known	STL_Vector_InsertN_Record54
 00493A00	proven	lanec_scene	mission	247	0/-1	350	known	STL_Vector_InsertN_Record4C
 00494930	proven	lanec_scene	ships	133	0/-1	350	known	STL_Vector_Assign_494930
 00494F30	proven	lanec_scene	ships	181	0/-1	227	known	ShipIdleActors_Update
@@ -407,7 +407,7 @@
 004A9BD0	proven	lanec_planes	planes	1118	0/-1	150	known	PlanePartClasses_LoadGlobals
 004AB010	proven	lanec_shared	shared	2	0/-1	350	known	function_4AB010
 004ACFA0	proven	lanec_shared	ships	46	0/-1	150	known	ShipPart_Destruct
-004AD5E0	proven	lanec_network	shared	0	0/-1	76	known	sub_4AD5E0
+004AD5E0	proven	lanec_shared_containers	containers	0	0/-1	76	known	StringTree_ConstructNode
 004AF520	proven	lanec_shared	shared	2	0/-1	350	known	SoldierClass_ReturnTrue
 004AF820	untested	lanec_shared	shared	2	0/-1	0	known	function_4AF820
 004AF830	untested	lanec_shared	shared	2	0/-1	0	known	function_4AF830
@@ -427,7 +427,7 @@
 004B8410	proven	lanec_ai	shared	10	0/-1	350	known	FormatString255
 004B8450	proven	lanec_shared	sound	10	0/-1	350	known	FormatString4092
 004BA0D0	proven	lanec_shared	shared	3	0/-1	350	known	PointerSlot_ConstructNull
-004BCF00	proven	lanec_network	menu	18	0/-1	192	known	function_4BCF00
+004BCF00	proven	lanec_shared_containers	containers	18	0/-1	192	known	OptionIterator_NotEqual
 004BD550	proven	lanec_shared	network	11	0/-1	350	known	SessionMessage83_ScalarDelete
 004BEB60	proven	lanec_planes	shared	49	0/-1	243	known	STL_LegacySboString_CompareSubstring
 004BF5A0	proven	lanec_menu	scene	16	0/-1	350	known	function_4BF5A0
@@ -571,9 +571,9 @@
 005194C0	proven	lanec_menu	weapons	2	0/-1	150	known	CG_scalar_deleting_dtor_00519500_Adjustor170
 005194D0	proven	lanec_menu	weapons	2	0/-1	150	known	CG_scalar_deleting_dtor_00519500_Adjustor24
 005194E0	proven	lanec_menu	weapons	2	0/-1	150	known	CG_scalar_deleting_dtor_00519500_Adjustor10
-005198F0	proven	lanec_network	weapons	116	0/-1	150	known	BomberView_EnsureCamera
+005198F0	proven	lanec_shared_camera	camera	116	0/-1	150	known	BomberView_EnsureCamera
 00519D50	proven	lanec_menu	menu	9	0/-1	350	known	function_519D50
-00519DC0	proven	lanec_network	menu	18	0/-1	350	known	STL_inst
+00519DC0	proven	lanec_shared_containers	containers	18	0/-1	350	known	ListboxVector_ElementAddress
 00519E00	proven	lanec_menu	network	16	0/-1	350	known	function_519E00
 0051B9E0	weak	lanec_shared	scene	41	0/-1	350	known	TMPL_Rec1C_Construct
 0051BB50	proven	lanec_shared	scene	43	0/-1	196	known	STL_Tree_Buynode_N1C
@@ -712,7 +712,7 @@
 0056F280	proven	lanec_menu	network	71	0/-1	350	known	STL_WString_Clear
 00574370	untested	lanec_shared	shared	0	0/-1	0	known	sub_574370
 00574850	proven	lanec_scene	scene	47	0/-1	350	known	STL_Tree_Buynode_TreeValue
-005748F0	proven	lanec_network	scene	47	0/-1	350	known	STL_Tree_Buynode_TreeValue
+005748F0	proven	lanec_shared_containers	containers	47	0/-1	350	known	STL_Tree_Buynode_TreeValue
 0057C540	untested	lanec_shared	shared	0	0/-1	0	known	sub_57C540
 0057CF10	proven	lanec_shared	menu	5	0/-1	350	known	LoadingScreen_CollectChildren
 0057D3A0	proven	lanec_shared	menu	1	0/-1	350	known	function_57D3A0
@@ -764,12 +764,12 @@
 005B5DA0	proven	lanec_weapons	sound	26	0/-1	350	known	function_5B5DA0
 005B5E50	proven	lanec_camera_and_input	sound	24	0/-1	350	known	function_5B5E50
 005B7090	proven	lanec_menu	shared	0	0/-1	350	known	sub_5B7090
-005B7790	proven	lanec_network	sound	36	0/-1	350	known	VoiceLineQueue_Append
+005B7790	proven	lanec_shared_sound	sound	36	0/-1	350	known	VoiceLineQueue_Append
 005B77F0	proven	lanec_sound	sound	29	0/-1	250	known	function_5B77F0
-005B7840	proven	lanec_network	sound	40	0/-1	250	known	OwnedObjectList_Clear
+005B7840	proven	lanec_shared_containers	containers	40	0/-1	250	known	OwnedObjectList_Clear
 005B7DC0	proven	lanec_menu	scene	14	0/-1	350	known	MessageResourceReference_CopyConstruct
 005B7F60	proven	lanec_script	mission	21	0/-1	253	known	ObserverSlot_Set
-005BCA70	proven	lanec_network	mission	1	0/-1	350	known	function_5BCA70
+005BCA70	proven	lanec_shared_mission	mission	1	0/-1	350	known	MissionCountdown_NoOp
 005BCBD0	proven	lanec_camera_and_input	menu	18	0/-1	350	known	function_5BCBD0
 005C0800	proven	lanec_menu	menu	5	0/-1	350	known	HudMinimapScreen_CollectChildren
 005C0910	untested	lanec_menu	shared	0	0/-1	0	known	sub_5C0910
@@ -809,16 +809,16 @@
 005D6350	proven	lanec_ships	network	24	0/-1	350	known	MultiGameLobby_SetSettingForRow1
 005DB000	proven	lanec_network	shared	0	0/-1	350	passed	sub_5DB000
 005DF010	proven	lanec_network	shared	0	0/-1	350	known	sub_5DF010
-005DF1A0	proven	lanec_network	network	171	0/-1	261	known	STL_List_Sort
+005DF1A0	proven	lanec_shared_containers	containers	171	0/-1	261	known	STL_List_Sort
 005E10F0	proven	lanec_network	network	15	0/-1	350	known	MultiGameLobbyScreen_CollectChildren
 005E11D0	untested	lanec_network	shared	0	0/-1	0	known	sub_5E11D0
 005E7140	untested	lanec_network	shared	0	0/-1	0	known	sub_5E7140
 005EADA0	untested	lanec_network	shared	0	0/-1	0	known	sub_5EADA0
-005ED5C0	proven	lanec_network	menu	1	0/-1	350	known	HudObjectivesScreen_Exit
-005EDFE0	proven	lanec_network	menu	1	0/-1	350	known	HudObjectivesScreen_OnListboxActivateNoOp
-005EDFF0	proven	lanec_network	menu	1	0/-1	350	known	HudObjectivesScreen_OnListboxSelectionChangedNoOp
-005EE100	untested	lanec_network	shared	0	0/-1	0	known	sub_5EE100
-005EE510	proven	lanec_network	menu	5	0/-1	350	known	HudObjectivesScreen_CollectChildren
+005ED5C0	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudObjectivesScreen_Exit
+005EDFE0	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudObjectivesScreen_OnListboxActivateNoOp
+005EDFF0	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudObjectivesScreen_OnListboxSelectionChangedNoOp
+005EE100	untested	lanec_shared_menu	menu	0	0/-1	0	known	HudObjectivesScreen_ScalarDelete
+005EE510	proven	lanec_shared_hud	hud	5	0/-1	350	known	HudObjectivesScreen_CollectChildren
 005EF4F0	proven	lanec_menu	menu	1	0/-1	350	known	function_5EF4F0
 005EF5F0	proven	lanec_menu	menu	1	0/-1	350	known	function_5EF5F0
 005EF810	proven	lanec_menu	menu	26	0/-1	350	known	function_5EF810
@@ -850,37 +850,36 @@
 006052E0	proven	lanec_menu	network	13	0/-1	350	passed	SessionMessage196_Write
 00605300	proven	lanec_menu	network	13	0/-1	350	passed	SessionMessage196_Read
 00605320	proven	lanec_network	network	11	0/-1	350	known	SessionMessage196_ScalarDelete
-006058A0	proven	lanec_network	shared	182	0/-1	350	known	Unknown_Owner168_ComputeWeightedScore
-00606230	proven	lanec_network	effects	1	0/-1	350	known	HudPlaneEffectsScreen_CollectChildrenNoOp
-006065B0	untested	lanec_network	shared	0	0/-1	0	known	sub_6065B0
+00606230	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudPlaneEffectsScreen_CollectChildrenNoOp
+006065B0	untested	lanec_shared_menu	menu	0	0/-1	0	known	HudPlaneEffectsScreen_ScalarDelete
 00609620	proven	lanec_script	planes	438	0/-1	200	known	HudPlaneScreen_UpdateDropIndicator
 00609BD0	proven	lanec_planes	planes	1088	0/-1	350	known	HudPlaneScreen_UpdateInstruments
-0060C750	proven	lanec_network	menu	1	0/-1	159	passed	HudScreenSlot40_Register
-0060C760	proven	lanec_network	menu	1	0/-1	350	known	HudScreenSlot40_UpdateNoOp
-0060C770	proven	lanec_network	menu	1	0/-1	350	known	HudScreenSlot40_EnterNoOp
-0060C780	proven	lanec_network	menu	23	0/-1	350	known	HudScreenSlot40_Exit
-0060C960	proven	lanec_network	planes	2	0/-1	350	known	PlaneSpawnCamera_Slot130_ReturnZero
-0060C9B0	untested	lanec_network	shared	0	0/-1	0	known	sub_60C9B0
-0060CA00	untested	lanec_network	shared	0	0/-1	0	known	sub_60CA00
-0060CF90	proven	lanec_network	planes	108	0/-1	150	known	HudPlaneSpawnScreen_AttachPlane
-0060D1A0	untested	lanec_network	shared	0	0/-1	0	known	sub_60D1A0
-0060D2C0	proven	lanec_network	menu	2	0/-1	350	known	PleaseWaitScreen_IsSelfManaged
-0060D560	proven	lanec_network	menu	5	0/-1	350	known	PleaseWaitScreen_CollectChildren
-0060D9F0	proven	lanec_network	menu	23	0/-1	350	known	HudScoringScreen_OnWidgetFocus0C
-0060F0F0	proven	lanec_network	menu	32	0/-1	69	known	STL_HudScoreRowVector_CopyForward
-0060F170	proven	lanec_network	menu	35	0/-1	31	known	STL_HudScoreRowVector_CopyBackward
-0060F500	proven	lanec_network	menu	18	0/-1	31	known	STL_HudScoreRowVector_FillAssign
-0060F8C0	proven	lanec_network	menu	22	0/-1	231	known	STL_HudScoreRowVector_UninitializedFillThunk
-0060F900	proven	lanec_network	menu	15	0/-1	44	known	STL_HudScoreRowVector_DestroyRange
-0060F960	weak	lanec_network	menu	49	0/-1	8	known	STL_HudScoreRowVector_Erase
+0060C750	proven	lanec_shared_hud	hud	1	0/-1	159	passed	HudScreenSlot40_Register
+0060C760	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudScreenSlot40_UpdateNoOp
+0060C770	proven	lanec_shared_hud	hud	1	0/-1	350	known	HudScreenSlot40_EnterNoOp
+0060C780	proven	lanec_shared_hud	hud	23	0/-1	350	known	HudScreenSlot40_Exit
+0060C960	proven	lanec_shared_camera	camera	2	0/-1	350	known	PlaneSpawnCamera_Slot130_ReturnZero
+0060C9B0	untested	lanec_shared_camera	camera	0	0/-1	0	known	CameraMover_ScalarDelete
+0060CA00	untested	lanec_shared_menu	menu	0	0/-1	0	known	HudScreenSlot40_ScalarDelete
+0060CF90	proven	lanec_shared_hud	hud	108	0/-1	150	known	HudPlaneSpawnScreen_AttachPlane
+0060D1A0	untested	lanec_shared_menu	menu	0	0/-1	0	known	HudPlaneSpawnScreen_ScalarDelete
+0060D2C0	proven	lanec_shared_hud	hud	2	0/-1	350	known	PleaseWaitScreen_IsSelfManaged
+0060D560	proven	lanec_shared_hud	hud	5	0/-1	350	known	PleaseWaitScreen_CollectChildren
+0060D9F0	proven	lanec_shared_hud	hud	23	0/-1	350	known	HudScoringScreen_OnWidgetFocus0C
+0060F0F0	proven	lanec_shared_containers	containers	32	0/-1	69	known	STL_HudScoreRowVector_CopyForward
+0060F170	proven	lanec_shared_containers	containers	35	0/-1	31	known	STL_HudScoreRowVector_CopyBackward
+0060F500	proven	lanec_shared_containers	containers	18	0/-1	31	known	STL_HudScoreRowVector_FillAssign
+0060F8C0	proven	lanec_shared_containers	containers	22	0/-1	231	known	STL_HudScoreRowVector_UninitializedFillThunk
+0060F900	proven	lanec_shared_containers	containers	15	0/-1	44	known	STL_HudScoreRowVector_DestroyRange
+0060F960	weak	lanec_shared_containers	containers	49	0/-1	8	known	STL_HudScoreRowVector_Erase
 0060F9E0	proven	lanec_camera_and_input	menu	26	0/-1	94	known	STL_HudScoreRowVector_Tidy
-0060FFA0	untested	lanec_network	shared	0	0/-1	0	known	sub_60FFA0
+0060FFA0	untested	lanec_shared_menu	menu	0	0/-1	0	known	HudScoringScreen_ScalarDelete
 00611C80	proven	lanec_camera_and_input	menu	18	0/-1	192	known	function_611C80
 00614060	proven	lanec_scene	scene	39	0/-1	350	known	STL_IntMap_Find
-00614FF0	weak	lanec_network	scene	41	0/-1	350	known	STL_Tree_NodeConstruct
-00615950	proven	lanec_network	scene	43	0/-1	196	known	STL_Tree_BuyNode
+00614FF0	weak	lanec_shared_containers	containers	41	0/-1	350	known	STL_Tree_NodeConstruct
+00615950	proven	lanec_shared_containers	containers	43	0/-1	196	known	STL_Tree_BuyNode
 00617030	proven	lanec_weapons	scene	64	0/-1	350	known	STL_Map_Subscript
-006170F0	proven	lanec_network	scene	49	0/-1	350	known	STL_Map_Subscript
+006170F0	proven	lanec_shared_containers	containers	49	0/-1	350	known	STL_Map_Subscript
 006171B0	proven	lanec_scene	scene	49	0/-1	350	known	STL_Map_Subscript
 0061C7F0	proven	lanec_menu	menu	1	0/-1	350	known	function_61C7F0
 0061D2D0	proven	lanec_menu	menu	27	0/-1	350	known	function_61D2D0
@@ -998,7 +997,7 @@
 00658B50	proven	lanec_scene	menu	14	0/-1	350	known	function_658B50
 00658FB0	proven	lanec_camera_and_input	menu	14	0/-1	350	known	function_658FB0
 00658FE0	proven	lanec_camera_and_input	menu	23	0/-1	350	known	function_658FE0
-00659070	proven	lanec_network	menu	14	0/-1	350	known	function_659070
+00659070	proven	lanec_shared_containers	containers	14	0/-1	350	known	LoadoutIterator_ValueAddress
 00659AA0	proven	lanec_weapons	scene	25	0/-1	350	known	STL_List_BuyNode
 00659BE0	proven	lanec_effects	menu	19	0/-1	350	known	function_659BE0
 00659C30	proven	lanec_mission	menu	19	0/-1	350	known	function_659C30
@@ -1007,19 +1006,19 @@
 00659D40	proven	lanec_ships	scene	29	0/-1	350	known	STL_List_BuyNode_659D40
 0065B090	proven	lanec_ships	scene	14	0/-1	350	known	ObserverRef_OnObservedReleased
 0065B0F0	proven	lanec_weapons	scene	39	0/-1	350	known	STL_Tree_Find
-0065B160	proven	lanec_network	scene	39	0/-1	350	known	STL_Tree_Find_65B160
-0065CD40	proven	lanec_network	scene	39	0/-1	350	known	STL_Tree_Find_65CD40
-0065EFA0	proven	lanec_network	weapons	132	0/-1	206	known	HudSupportManagerScreen_SyncWeaponCursor
+0065B160	proven	lanec_shared_containers	containers	39	0/-1	350	known	STL_Tree_Find_65B160
+0065CD40	proven	lanec_shared_containers	containers	39	0/-1	350	known	STL_Tree_Find_65CD40
+0065EFA0	proven	lanec_shared_hud	hud	132	0/-1	206	known	HudSupportManagerScreen_SyncWeaponCursor
 00664030	proven	lanec_ships	ships	26	0/-1	33	known	STL_Copy_LegacySboString
 00664070	weak	lanec_ships	ships	47	0/-1	18	known	STL_UninitCopy_LegacySboString
 00664120	proven	lanec_menu	ships	30	0/-1	350	known	STL_Vector_Buy
 00664940	proven	lanec_sound	ships	37	0/-1	178	known	STL_TagDispatch
-00665150	proven	lanec_network	menu	23	0/-1	350	known	STL_List_PushBack
+00665150	proven	lanec_shared_containers	containers	23	0/-1	350	known	STL_List_PushBack
 00665210	proven	lanec_ai	menu	47	0/-1	47	known	STL_List_ClearNested
 006652C0	proven	lanec_ships	menu	24	0/-1	350	known	STL_List_PushFront
-006654C0	proven	lanec_network	shared	47	0/-1	350	known	STL_List_ClearNested
+006654C0	proven	lanec_shared_containers	containers	47	0/-1	350	known	STL_List_ClearNested
 00665EF0	proven	lanec_ships	script	23	0/-1	350	known	STL_List_PushBack
-00668480	proven	lanec_network	scene	19	0/-1	350	known	STL_Tree_Construct
+00668480	proven	lanec_shared_containers	containers	19	0/-1	350	known	STL_Tree_Construct
 00669660	proven	lanec_ships	mission	29	0/-1	208	known	STL_allocator_construct_669660
 00669CF0	proven	lanec_sound	ships	159	0/-1	183	known	STL_Vector_Assign
 00669EE0	proven	lanec_effects	menu	20	0/-1	159	known	STL_List_Assign
@@ -1027,7 +1026,7 @@
 00669FF0	proven	lanec_ships	scene	23	0/-1	221	known	STL_allocator_construct_669FF0
 0066B260	proven	lanec_ships	scene	43	0/-1	230	known	STL_List_BuyNode_66B260
 0066B2F0	proven	lanec_ships	scene	49	0/-1	350	known	STL_Tree_BuyNode
-0066FC30	proven	lanec_network	scene	116	0/-1	329	known	STL_Map_U16Map_Subscript
+0066FC30	proven	lanec_shared_containers	containers	116	0/-1	329	known	STL_Map_U16Map_Subscript
 0067AF30	proven	lanec_ships	menu	1	0/-1	350	known	HudTacticalSheetScreen_OnListboxSelectionChangedNoOp
 0067AF80	proven	lanec_ships	menu	5	0/-1	350	known	HudTacticalSheetScreen_IsSelfManaged
 0067B0E0	proven	lanec_ships	menu	3	0/-1	257	passed	HudTacticalSheetScreen_OnListboxActivate
@@ -1058,11 +1057,11 @@
 00687470	proven	lanec_menu	network	9	0/-1	350	known	function_687470
 00687BD0	proven	lanec_effects	network	15	0/-1	350	known	function_687BD0
 00687DB0	proven	lanec_effects	network	15	0/-1	274	known	function_687DB0
-00687FA0	proven	lanec_network	network	24	0/-1	193	known	function_687FA0
-00688470	proven	lanec_network	network	216	0/-1	350	known	STL_Vector_InsertN
+00687FA0	proven	lanec_shared_containers	containers	24	0/-1	193	known	DwordRange_CopyBackward
+00688470	proven	lanec_shared_containers	containers	216	0/-1	350	known	STL_Vector_InsertN
 00688780	proven	lanec_scene	network	36	0/-1	68	known	STL_List_ClearStrings
 00689BD0	proven	lanec_menu	menu	1	0/-1	350	known	AttractScreen_Virtual04NoOp
-00689FE0	proven	lanec_network	weapons	12	0/-1	150	known	InGameInterface_SetTorpedoBoatInputContexts
+00689FE0	proven	lanec_shared_hud	hud	12	0/-1	150	known	InGameInterface_SetTorpedoBoatInputContexts
 0068A320	proven	lanec_menu	menu	2	0/-1	350	known	HudScreenSlot24_GetScreenId
 0068A390	untested	lanec_menu	shared	0	0/-1	0	known	sub_68A390
 0068A410	proven	lanec_menu	menu	1	0/-1	350	known	HudScreenSlot46_CollectChildrenNoOp
@@ -1102,24 +1101,24 @@
 0069B790	proven	lanec_shared	camera and input	22	0/-1	350	known	STL_Copy20_69B790
 0069B810	proven	lanec_shared	camera and input	22	0/-1	141	known	STL_CopyBackward20_69B810
 0069B9B0	proven	lanec_weapons	camera and input	26	0/-1	350	known	function_69B9B0
-0069BAE0	proven	lanec_network	menu	18	0/-1	192	known	function_69BAE0
+0069BAE0	proven	lanec_shared_containers	containers	18	0/-1	192	known	InputBindingIterator_NotEqual
 0069C930	proven	lanec_script	camera and input	23	0/-1	40	known	function_69C930
-0069CB10	proven	lanec_network	menu	14	0/-1	350	known	function_69CB10
+0069CB10	proven	lanec_shared_containers	containers	14	0/-1	350	known	InputBindingIterator_ValueAddress
 0069CB40	proven	lanec_menu	menu	14	0/-1	350	known	function_69CB40
 0069D610	proven	lanec_scene	camera and input	23	0/-1	291	known	STL_UninitFillN20
 0069DF70	proven	lanec_menu	scene	39	0/-1	350	known	STL_Tree_Find_StrKeyCI_N24
 0069DFE0	proven	lanec_menu	scene	39	0/-1	350	known	STL_Tree_Find_IntKey_N1C
 0069E680	proven	lanec_script	scene	33	0/-1	350	known	STL_IntStringPair_Construct
 0069E6E0	weak	lanec_script	scene	37	0/-1	350	known	STL_StringPresetPair_Construct
-0069E7A0	weak	lanec_network	scene	37	0/-1	350	known	STL_StringPresetPair_CopyConstruct
+0069E7A0	weak	lanec_shared_containers	containers	37	0/-1	350	known	STL_StringPresetPair_CopyConstruct
 0069E810	proven	lanec_scene	scene	33	0/-1	350	known	STL_IntStringPair_CopyConstruct
 0069EEA0	proven	lanec_weapons	camera and input	25	0/-1	350	known	STL_DwordVectorRange_Destroy
 0069F1A0	proven	lanec_script	scene	24	0/-1	350	known	STL_xlen_throw
 0069FF40	proven	lanec_script	camera and input	257	0/-1	350	known	STL_CheckedInputDescriptorVector_InsertCount
 006A0DB0	proven	lanec_script	camera and input	91	0/-1	268	known	STL_CheckedInputDescriptorVector_Resize
 006A1460	proven	lanec_script	scene	49	0/-1	350	known	STL_Tree_MapIndex_IntKey_N18B
-006A1560	proven	lanec_network	scene	50	0/-1	350	known	STL_Tree_MapIndex_IntKey_N18A
-006A19A0	proven	lanec_network	script	41	0/-1	183	known	STL_StringDescriptorVectorPair_Construct
+006A1560	proven	lanec_shared_containers	containers	50	0/-1	350	known	STL_Tree_MapIndex_IntKey_N18A
+006A19A0	proven	lanec_shared_containers	containers	41	0/-1	183	known	STL_StringDescriptorVectorPair_Construct
 006A1A20	proven	lanec_physics	scene	41	0/-1	211	known	STL_StringWordVectorPair_Construct
 006A1D00	proven	lanec_weapons	camera and input	18	0/-1	202	known	function_6A1D00
 006A1E70	proven	lanec_script	scene	75	0/-1	281	known	STL_Tree_MapIndex_StrKeyCI_N2C
@@ -1132,17 +1131,17 @@
 006A2BB0	proven	lanec_script	scene	46	0/-1	350	known	STL_ControllerNamePair_Destroy
 006A3100	proven	lanec_ships	scene	41	0/-1	225	known	STL_StringControllerNamesPair_CopyConstruct
 006A31B0	proven	lanec_weapons	camera and input	29	0/-1	209	known	STL_MoveBackward_DwordVector16
-006A3200	proven	lanec_network	camera and input	72	0/-1	209	known	STL_StringVectorRange_TransferToEmpty
+006A3200	proven	lanec_shared_containers	containers	72	0/-1	209	known	STL_StringVectorRange_TransferToEmpty
 006A3300	proven	lanec_script	camera and input	26	0/-1	350	known	STL_SwapBackward_Vector16
 006A3CB0	proven	lanec_script	scene	41	0/-1	350	known	STL_StringControllerNamesPair_Construct
 006A3D30	proven	lanec_weapons	camera and input	220	0/-1	271	known	STL_CheckedDwordVectorVector_InsertCount
 006A44B0	proven	lanec_physics	scene	89	0/-1	156	known	STL_WordVectorMap_Index_N28
-006A45C0	proven	lanec_network	scene	89	0/-1	190	known	STL_DescriptorVectorMap_Index_N28
+006A45C0	proven	lanec_shared_containers	containers	89	0/-1	190	known	STL_DescriptorVectorMap_Index_N28
 006A4710	proven	lanec_weapons	camera and input	87	0/-1	350	known	STL_CheckedDwordVectorVector_Resize
 006A4B80	proven	lanec_script	camera and input	29	0/-1	209	known	STL_MoveBackward_Vector16
 006A4CA0	proven	lanec_scene	scene	95	0/-1	280	known	STL_BitVectorMap_Index_N2C
 006A5170	proven	lanec_script	camera and input	23	0/-1	243	known	STL_TagDispatch
-006A5AA0	proven	lanec_network	scene	113	0/-1	350	known	STL_IntScalarTreeMap_Index_N20
+006A5AA0	proven	lanec_shared_containers	containers	113	0/-1	350	known	STL_IntScalarTreeMap_Index_N20
 006A5BF0	proven	lanec_script	camera and input	37	0/-1	154	known	STL_CheckedStringVectorVector_EraseRange
 006A5C50	proven	lanec_script	camera and input	229	0/-1	158	known	STL_CheckedStringVectorVector_InsertCount
 006A62D0	proven	lanec_scene	scene	25	0/-1	350	known	STL_ControllerNameTree_DestroySubtree
@@ -1162,8 +1161,8 @@
 006A7630	proven	lanec_scene	scene	37	0/-1	155	known	STL_CheckedStringVectorGroups_EraseRange
 006A78E8	untested	lanec_scene	scene	22	0/-1	0	known	STL_CheckedStringVectorGroups_InsertCount_NormalCleanup
 006A79A0	proven	lanec_scene	scene	95	0/-1	271	known	STL_CheckedStringVectorGroups_Resize
-006AC2F0	proven	lanec_network	ships	19	0/-1	350	known	function_6AC2F0
-006ACD80	proven	lanec_network	ships	23	0/-1	350	known	STL_List_PushBack
+006AC2F0	proven	lanec_shared_containers	containers	19	0/-1	350	known	DwordList_AllocateNode
+006ACD80	proven	lanec_shared_containers	containers	23	0/-1	350	known	STL_List_PushBack
 006AD180	proven	lanec_scene	mission	1	0/-1	350	known	function_6AD180
 006B8700	proven	lanec_shared	script	11	0/-1	350	known	function_6B8700
 006B8CC0	proven	lanec_scene	menu	7	0/-1	350	known	STL_List_Begin
@@ -1195,7 +1194,7 @@
 006C03F0	proven	lanec_planes	planes	23	0/-1	291	known	STL_UninitFillN20_6C03F0
 006C06A0	proven	lanec_planes	planes	26	0/-1	138	known	STL_RemoveCopy20
 006C06E0	proven	lanec_planes	planes	18	0/-1	199	known	function_6C06E0
-006C48F0	proven	lanec_network	planes	60	0/-1	137	known	function_6C48F0
+006C48F0	proven	lanec_shared_containers	containers	60	0/-1	137	known	DwordList_RemoveValue
 006C4C40	proven	lanec_planes	planes	22	0/-1	350	known	function_6C4C40
 006C4D00	proven	lanec_planes	planes	22	0/-1	350	known	function_6C4D00
 006C4D40	proven	lanec_planes	planes	22	0/-1	350	known	function_6C4D40
@@ -1332,8 +1331,8 @@
 006E7C90	proven	lanec_weapons	weapons	2	0/-1	350	known	bullet_weapon_scale
 006E7DE0	proven	lanec_ai	weapons	31	0/-1	150	known	Bullet_Destruct
 006E7E80	proven	lanec_weapons	weapons	86	0/-1	348	known	Bullet_Activate
-006E8320	proven	lanec_network	weapons	45	0/-1	350	known	BulletClass_Construct
-006E86F0	proven	lanec_network	weapons	50	0/-1	350	known	BulletClassCache_Resize
+006E8320	proven	lanec_shared_weapons	weapons	45	0/-1	350	known	BulletClass_Construct
+006E86F0	proven	lanec_shared_weapons	weapons	50	0/-1	350	known	BulletClassCache_Resize
 006E8770	proven	lanec_script	script	1211	0/-1	25	known	BulletClass_ReadLuaFields
 006E9E80	weak	lanec_weapons	weapons	304	0/-1	6	known	BulletClass_Destruct
 006EA240	proven	lanec_weapons	weapons	2	0/-1	350	known	bullet_class_unavailable_aux
@@ -1620,13 +1619,13 @@
 00721A40	proven	lanec_weapons	weapons	216	0/-1	350	known	WeaponDirector_ApplyGameUnitMessage
 00721CB0	proven	lanec_weapons	scene	2	0/-1	350	known	GeomMeshResourceItem_GetRuntimeTypeToken
 00721ED0	proven	lanec_scene	scene	12	0/-1	350	known	STL_Vector_Size6
-007227E0	proven	lanec_network	scene	26	0/-1	350	known	function_7227E0
+007227E0	proven	lanec_shared_containers	containers	26	0/-1	350	known	TreeNode44_Allocate
 00722B20	proven	lanec_scene	scene	64	0/-1	350	known	Vector3f_MinMax
-00722C20	proven	lanec_network	scene	31	0/-1	350	known	Vector3f_AccumulateAbsScaled
+00722C20	proven	lanec_shared_math	math	31	0/-1	350	known	Vector3f_AccumulateAbsScaled
 00723700	proven	lanec_scene	scene	30	0/-1	44	known	STL_CopyBackward6
-007237C0	proven	lanec_network	scene	17	0/-1	31	known	STL_UninitCopy6
+007237C0	proven	lanec_shared_containers	containers	17	0/-1	31	known	STL_UninitCopy6
 00724540	proven	lanec_scene	shared	11	0/-1	350	known	function_724540
-007247E0	proven	lanec_network	scene	21	0/-1	350	known	STL_MoveWords
+007247E0	proven	lanec_shared_containers	containers	21	0/-1	350	known	STL_MoveWords
 00724810	proven	lanec_scene	scene	18	0/-1	350	known	STL_MoveWords
 00724840	proven	lanec_ai	scene	13	0/-1	350	known	STL_FillWords
 00724860	proven	lanec_ai	scene	19	0/-1	350	known	STL_MoveWordsBackward
@@ -1636,8 +1635,8 @@
 00725050	proven	lanec_scene	mission	17	0/-1	350	known	function_725050
 00725230	proven	lanec_ai	scene	18	0/-1	350	known	STL_MoveWords
 00725550	proven	lanec_scene	scene	17	0/-1	164	passed	GeomMeshComponent_DebugDraw
-00725670	proven	lanec_network	scene	18	0/-1	350	known	STL_DestroyRange_GeomMeshElement
-007256A0	proven	lanec_network	scene	29	0/-1	248	known	STL_Vector_Tidy_GeomMeshElement
+00725670	proven	lanec_shared_containers	containers	18	0/-1	350	known	STL_DestroyRange_GeomMeshElement
+007256A0	proven	lanec_shared_containers	containers	29	0/-1	248	known	STL_Vector_Tidy_GeomMeshElement
 007259B0	proven	lanec_ai	scene	21	0/-1	350	known	STL_FillNWords
 00725AA0	proven	lanec_scene	scene	64	0/-1	350	known	STL_VectorU16_Reserve
 00725D30	proven	lanec_ai	scene	194	0/-1	350	known	STL_CheckedWordVector_InsertFill
@@ -1647,12 +1646,12 @@
 007267B0	proven	lanec_scene	scene	38	0/-1	336	known	STL_ConstructGeomMeshElement
 00726830	proven	lanec_scene	scene	37	0/-1	178	known	STL_CopyBackward_GeomMeshElements
 00726A20	proven	lanec_scene	scene	37	0/-1	174	known	STL_CopyBackward_GeomMeshElements_Thunk
-00726A80	weak	lanec_network	scene	35	0/-1	13	known	STL_UninitCopy_GeomMeshElements
+00726A80	weak	lanec_shared_containers	containers	35	0/-1	13	known	STL_UninitCopy_GeomMeshElements
 00726B10	proven	lanec_scene	scene	35	0/-1	59	known	STL_UninitFillN_GeomMeshElements
 00726EB0	proven	lanec_scene	scene	260	0/-1	258	known	STL_Vector_InsertN_GeomMeshElements
 00728110	proven	lanec_menu	weapons	18	0/-1	350	known	function_728110
-00728740	proven	lanec_network	weapons	21	0/-1	350	known	STL_Fill20
-007287E0	proven	lanec_network	weapons	22	0/-1	350	known	STL_Copy20
+00728740	proven	lanec_shared_containers	containers	21	0/-1	350	known	STL_Fill20
+007287E0	proven	lanec_shared_containers	containers	22	0/-1	350	known	STL_Copy20
 00728860	proven	lanec_scene	weapons	22	0/-1	141	known	STL_CopyBackward20
 007289B0	proven	lanec_scene	weapons	2	0/-1	350	known	gun_failure_slot101
 007289C0	proven	lanec_scene	weapons	2	0/-1	350	known	gun_failure_slot102
@@ -1665,15 +1664,15 @@
 007290D0	proven	lanec_ai	network	40	0/-1	350	known	SessionMessage_S_T_GUN_FIRE_Construct
 00729510	proven	lanec_scene	shared	13	0/-1	350	known	function_729510
 0072A910	proven	lanec_scene	weapons	39	0/-1	198	known	function_72A910
-0072A9D0	proven	lanec_network	weapons	23	0/-1	175	known	function_72A9D0
+0072A9D0	proven	lanec_shared_containers	containers	23	0/-1	175	known	Pod20Range_UninitializedCopy
 0072ACC0	proven	lanec_scene	weapons	11	0/-1	350	known	function_72ACC0
 0072ACE0	proven	lanec_scene	weapons	11	0/-1	350	known	function_72ACE0
 0072AD00	proven	lanec_scene	weapons	11	0/-1	350	known	function_72AD00
 0072AD40	proven	lanec_script	weapons	45	0/-1	350	known	Gun_AgePendingTimers
 0072ADC0	untested	lanec_weapons	weapons	387	0/-1	0	known	Gun_DebugDumpFields
 0072B990	proven	lanec_menu	scene	16	0/-1	350	known	Entity_AsKind08
-0072BA60	proven	lanec_network	weapons	35	0/-1	199	known	function_72BA60
-0072BB00	proven	lanec_network	weapons	23	0/-1	291	known	STL_UninitFillN_Dwords
+0072BA60	proven	lanec_shared_containers	containers	35	0/-1	199	known	Pod20Range_CopyAndAdvance
+0072BB00	proven	lanec_shared_containers	containers	23	0/-1	291	known	STL_UninitFillN_Dwords
 0072BBD0	proven	lanec_scene	AI	38	0/-1	350	known	GunBot_ConstructBase
 0072BC90	proven	lanec_weapons	AI	2	0/-1	350	known	GunBot_DefaultSlot1C_False
 0072BCA0	proven	lanec_weapons	AI	2	0/-1	350	known	GunBot_DefaultSlot20_One
@@ -1682,13 +1681,13 @@
 0072BCD0	proven	lanec_weapons	AI	2	0/-1	350	known	GunBot_DefaultSlot2C_Zero
 0072BD00	proven	lanec_weapons	AI	1	0/-1	350	known	GunBot_DefaultSlot3C_Noop
 0072BED0	proven	lanec_weapons	shared	2	0/-1	77	known	function_72BED0
-0072D450	proven	lanec_network	weapons	22	0/-1	350	known	function_72D450
-0072D730	proven	lanec_network	weapons	28	0/-1	155	known	function_72D730
+0072D450	proven	lanec_shared_containers	containers	22	0/-1	350	known	Pod20Range_FillAndAdvance
+0072D730	proven	lanec_shared_containers	containers	28	0/-1	155	known	Pod20Vector_EraseRange
 0072D950	weak	lanec_scene	weapons	196	0/-1	8	known	Gun_Destruct
 0072DBF0	untested	lanec_weapons	weapons	2	0/-1	0	known	function_72DBF0
 0072DC00	untested	lanec_weapons	weapons	2	0/-1	0	known	function_72DC00
 0072DC10	untested	lanec_weapons	weapons	2	0/-1	0	known	function_72DC10
-0072E0A0	proven	lanec_network	weapons	257	0/-1	259	passed	STL_Vector_InsertN
+0072E0A0	proven	lanec_shared_containers	containers	257	0/-1	259	passed	STL_Vector_InsertN
 0072E6D0	untested	lanec_scene	weapons	682	0/-1	0	known	Gun_SetupFromDescriptor
 0072F060	proven	lanec_scene	weapons	438	0/-1	150	known	Gun_LoadSavedState
 00730C30	untested	lanec_weapons	weapons	2	0/-1	0	known	function_730C30
@@ -1720,7 +1719,7 @@
 00743E50	proven	lanec_shared	network	2	0/-1	350	known	SessionMessage_LANDFORT_CREATE_Field110
 00744020	proven	lanec_scene	ships	18	0/-1	350	known	function_744020
 00744A00	proven	lanec_shared	effects	11	0/-1	350	known	CG_LandFortEffect_ScalarDeletingDestructor
-00744C40	proven	lanec_network	effects	24	0/-1	350	known	function_744C40
+00744C40	proven	lanec_shared_containers	containers	24	0/-1	350	known	EffectVector_ElementAddress
 00745030	proven	lanec_shared	physics	39	0/-1	33	known	STL_CopyBackward48
 00745200	proven	lanec_weapons	scene	29	0/-1	262	known	IntrusiveList_ClearNodes
 00745480	proven	lanec_shared	physics	19	0/-1	57	passed	function_745480
@@ -1763,7 +1762,7 @@
 00750880	proven	lanec_scene	network	64	0/-1	350	known	Metrics_EncodeIdChar
 00750910	proven	lanec_ships	mission	20	0/-1	350	known	STL_inst_750910
 00750F90	proven	lanec_mission	mission	29	0/-1	350	known	STL_allocator_allocate
-00751150	proven	lanec_network	mission	28	0/-1	164	known	STL_inst_751150
+00751150	proven	lanec_shared_containers	containers	28	0/-1	164	known	PairedRecordRange_Copy
 00751240	proven	lanec_shared	mission	28	0/-1	201	known	STL_inst_751240
 00751310	proven	lanec_ships	mission	38	0/-1	350	known	STL_inst_751310
 00751800	proven	lanec_mission	mission	21	0/-1	350	known	MetricStringData_Construct
@@ -1776,7 +1775,7 @@
 007520A0	proven	lanec_mission	mission	36	0/-1	350	known	Metric_AddString
 00752120	proven	lanec_ai	mission	26	0/-1	350	known	Metric_AddInt
 00752170	proven	lanec_ai	mission	26	0/-1	350	known	Metric_AddBool
-007521C0	proven	lanec_network	mission	35	0/-1	310	known	STL_inst_7521C0
+007521C0	proven	lanec_shared_containers	containers	35	0/-1	310	known	PairedRecordRange_CopyAndAdvance
 007522A0	proven	lanec_shared	mission	47	0/-1	32	known	STL_inst_7522A0
 00752360	proven	lanec_mission	mission	47	0/-1	203	known	STL_inst_752360
 007526D0	proven	lanec_mission	mission	17	0/-1	350	known	STL_inst_7526D0
@@ -1826,7 +1825,7 @@
 0075B200	proven	lanec_network	network	11	0/-1	350	known	SessionMessage65_ScalarDelete
 0075B280	proven	lanec_network	network	11	0/-1	350	known	function_75B280
 0075B420	proven	lanec_network	network	2	0/-1	350	known	SessionMessageRoot_StoreVtable
-0075B830	proven	lanec_network	network	17	0/-1	350	known	STL_UninitCopy8
+0075B830	proven	lanec_shared_containers	containers	17	0/-1	350	known	STL_UninitCopy8
 0075B880	proven	lanec_network	network	11	0/-1	350	known	SessionMessageModeZero_ScalarDelete
 0075B900	proven	lanec_network	network	11	0/-1	350	known	function_75B900
 0075BD30	proven	lanec_network	network	11	0/-1	350	known	function_75BD30
@@ -1966,12 +1965,12 @@
 00764650	proven	lanec_network	network	11	0/-1	350	known	function_764650
 00764890	proven	lanec_network	network	11	0/-1	350	known	SessionMessage36_ScalarDelete
 00764940	proven	lanec_network	network	11	0/-1	350	known	function_764940
-00764C20	proven	lanec_network	network	17	0/-1	281	known	STL_UninitFillN8
+00764C20	proven	lanec_shared_containers	containers	17	0/-1	281	known	STL_UninitFillN8
 00764D20	proven	lanec_network	network	11	0/-1	350	known	SessionMessage88_ScalarDelete
-007653F0	proven	lanec_network	network	27	0/-1	98	known	STL_CopyBackward8
+007653F0	proven	lanec_shared_containers	containers	27	0/-1	98	known	STL_CopyBackward8
 00765680	proven	lanec_network	network	16	0/-1	350	known	SessionMessage_VOICEOVER_Write
 007656B0	proven	lanec_network	network	17	0/-1	350	known	SessionMessage_VOICEOVER_Read
-00766790	proven	lanec_network	network	42	0/-1	150	known	function_766790
+00766790	proven	lanec_shared_containers	containers	42	0/-1	150	known	PairVector_EraseRange
 00767450	proven	lanec_network	network	4	0/-1	350	known	SessionMessage_VOICEDATA_IsType
 00767970	proven	lanec_network	network	27	0/-1	350	known	function_767970
 00767B90	proven	lanec_network	network	27	0/-1	350	known	function_767B90
@@ -1988,16 +1987,16 @@
 0076CED0	proven	lanec_network	network	16	0/-1	350	passed	SessionMessage34_Write
 0076CF00	proven	lanec_network	network	17	0/-1	350	passed	SessionMessage34_Read
 0076E850	proven	lanec_menu	network	22	0/-1	79	known	function_76E850
-0076EA10	proven	lanec_network	network	19	0/-1	350	known	function_76EA10
+0076EA10	proven	lanec_shared_containers	containers	19	0/-1	350	known	ValueList_AllocateNode
 0076F6F0	proven	lanec_network	network	60	0/-1	137	known	function_76F6F0
 00770FA0	proven	lanec_network	network	30	0/-1	350	known	LanHostRecord_CopyConstruct
-00773FD0	proven	lanec_network	network	48	0/-1	350	known	function_773FD0
-00774050	proven	lanec_network	network	35	0/-1	107	known	function_774050
+00773FD0	proven	lanec_shared_containers	containers	48	0/-1	350	known	NativeStringList_EraseNode
+00774050	proven	lanec_shared_containers	containers	35	0/-1	107	known	NativeStringList_Clear
 007765A0	proven	lanec_network	network	171	0/-1	227	known	STL_List_Sort
 00778800	proven	lanec_network	network	1	0/-1	350	known	function_778800
 00778820	proven	lanec_weapons	weapons	10	0/-1	350	known	EntityWeaponDirectorRef_Construct
 0077BAC0	proven	lanec_ships	network	19	0/-1	350	known	SessionDeferred_AllocateMessageNode
-0077BB00	proven	lanec_network	scene	19	0/-1	350	known	STL_List_BuyNode
+0077BB00	proven	lanec_shared_containers	containers	19	0/-1	350	known	STL_List_BuyNode
 0077BCF0	proven	lanec_camera_and_input	scene	16	0/-1	350	known	Entity_AsKind1B
 0077BEA0	proven	lanec_scene	AI	60	0/-1	137	known	STL_List_Remove
 0077CC50	proven	lanec_weapons	network	20	0/-1	245	known	GameParticipant_BindObservedEndpoint
@@ -2005,7 +2004,7 @@
 00781080	proven	lanec_network	network	2	0/-1	350	known	session_false_slot
 00781260	proven	lanec_weapons	scene	60	0/-1	160	known	function_781260
 00783FA0	proven	lanec_mission	network	17	0/-1	350	known	function_783FA0
-007841A0	proven	lanec_network	network	19	0/-1	350	known	function_7841A0
+007841A0	proven	lanec_shared_containers	containers	19	0/-1	350	known	ScalarList_AllocateNode
 00784780	proven	lanec_network	network	2	0/-1	350	known	function_784780
 00786C90	proven	lanec_network	network	1	0/-1	350	known	function_786C90
 00786CA0	proven	lanec_network	network	1	0/-1	350	known	function_786CA0
@@ -2015,7 +2014,7 @@
 00787AA0	proven	lanec_network	network	30	0/-1	64	known	NetworkPacketStatistics_RecordReceived
 00787B00	untested	lanec_menu	network	30	0/-1	0	known	NetworkPacketStatistics_RecordSent
 00787E90	proven	lanec_ships	network	15	0/-1	274	known	function_787E90
-007880A0	proven	lanec_network	network	24	0/-1	101	known	function_7880A0
+007880A0	proven	lanec_shared_containers	containers	24	0/-1	101	known	ScalarRange_CopyBackward
 0078A430	untested	lanec_weapons	network	729	0/-1	0	known	NetworkPacketStatistics_FrameUpdate
 0078BA20	proven	lanec_scene	network	35	0/-1	350	known	function_78BA20
 0078BA70	proven	lanec_ai	network	25	0/-1	26	known	function_78BA70
@@ -2048,7 +2047,7 @@
 00796610	proven	lanec_script	menu	14	0/-1	350	known	function_796610
 00796680	proven	lanec_script	menu	22	0/-1	350	known	function_796680
 00796930	proven	lanec_script	camera and input	19	0/-1	350	known	function_796930
-00796980	proven	lanec_network	menu	19	0/-1	350	known	function_796980
+00796980	proven	lanec_shared_containers	containers	19	0/-1	350	known	IntList_AllocateNode
 00796D90	proven	lanec_script	script	17	0/-1	281	known	STL_Pod8Range_UninitFillN
 00799400	proven	lanec_script	script	27	0/-1	98	known	STL_Pod8Range_CopyBackward
 007995B0	proven	lanec_script	scene	2	0/-1	350	known	function_7995B0
@@ -2135,7 +2134,6 @@
 007BA2E0	proven	lanec_mission	shared	27	0/-1	350	known	Math_HeadingToDirectionXZ
 007BA890	proven	lanec_network	network	14	0/-1	350	known	SessionMessage_ResolveEntityByNetId
 007BAAF0	proven	lanec_ai	planes	37	0/-1	350	known	PlaneControlState_Copy
-007BAF90	proven	lanec_network	planes	34	0/-1	350	known	PlaneUnitInstance_InitControlBlock
 007BB6E0	proven	lanec_ai	planes	166	0/-1	350	known	Plane_QuantizeControlAxes
 007BB9A0	proven	lanec_scene	planes	35	0/-1	350	known	Plane_IsLocalInputEnabled
 007BC8C0	proven	lanec_scene	weapons	37	0/-1	218	known	WeaponController_TotalBombRounds
@@ -2160,7 +2158,7 @@
 007CCF10	proven	lanec_ships	planes	48	0/-1	350	known	STL_UninitCopy_7CCF10
 007CD370	proven	lanec_script	planes	44	0/-1	282	known	STL_UninitFillN
 007CD3F0	proven	lanec_weapons	ocean	30	0/-1	350	known	STL_DestroyRange
-007CD430	proven	lanec_network	planes	30	0/-1	350	known	STL_DestroyRange
+007CD430	proven	lanec_shared_containers	containers	30	0/-1	350	known	STL_DestroyRange
 007CDF20	proven	lanec_planes	script	87	0/-1	60	passed	Plane_AttachLuaAndReadType
 007CF770	proven	lanec_ships	planes	239	0/-1	350	known	STL_Vector_InsertN
 007CFCF0	proven	lanec_planes	planes	2	0/-1	350	known	PlaneClass_Slot1C_Return0F
@@ -2188,7 +2186,7 @@
 007E0F20	proven	lanec_scene	planes	51	0/-1	174	known	PlaneNeighbours_AppendObserved
 007E1150	proven	lanec_planes	planes	18	0/-1	193	known	function_7E1150
 007E1D30	proven	lanec_planes	planes	32	0/-1	350	known	function_7E1D30
-007E1E20	proven	lanec_network	planes	114	0/-1	350	known	PlaneNeighbours_Construct
+007E1E20	proven	lanec_shared_units	units	114	0/-1	350	known	PlaneNeighbours_Construct
 007E23B0	proven	lanec_planes	planes	1	0/-1	350	known	engine_step_rpm_noop
 007E23C0	proven	lanec_planes	planes	1	0/-1	350	known	engine_apply_spin_noop
 007E23D0	proven	lanec_planes	planes	1	0/-1	350	known	engine_blur_blend_noop
@@ -2276,7 +2274,6 @@
 0080E160	proven	lanec_script	weapons	2	0/-1	350	known	UnitInstance_WeaponDirectorDirect
 0080E620	proven	lanec_weapons	effects	18	0/-1	350	known	function_80E620
 0080FFD0	proven	lanec_network	ships	18	0/-1	350	known	UnitMessage_AddHullTorque_Construct
-00810900	proven	lanec_ai	ships	74	0/-1	350	known	UnitHelmEstimator_RateLimitTowards
 00810E90	proven	lanec_weapons	weapons	77	0/-1	138	known	Ship_CountLoadedTorpedoTubes
 00810F60	proven	lanec_ai	ships	100	0/-1	150	known	Unit_InitializeDirectorAndHullDimensions
 00812B00	proven	lanec_weapons	ships	128	0/-1	260	known	ShipUnit_IsCommandAvailable
@@ -2362,7 +2359,7 @@
 0082EAB0	proven	lanec_script	scene	36	0/-1	241	known	STL_UncheckedCopyTrafficRecords
 0082EBB0	proven	lanec_weapons	scene	38	0/-1	181	known	STL_UncheckedCopyBackwardTrafficRecords
 0082ED80	proven	lanec_scene	scene	20	0/-1	29	known	STL_FillTrafficRecords
-0082EE30	weak	lanec_network	ships	49	0/-1	19	known	STL_UninitializedCopyIdleRecords
+0082EE30	weak	lanec_shared_containers	containers	49	0/-1	19	known	STL_UninitializedCopyIdleRecords
 0082EF40	proven	lanec_scene	ships	48	0/-1	157	known	STL_UninitializedFillNIdleRecords
 0082F030	proven	lanec_scene	scene	44	0/-1	20	known	STL_UninitializedCopyTrafficRecords
 0082F160	proven	lanec_scene	scene	45	0/-1	158	known	STL_UninitializedFillNTrafficRecords
@@ -2378,7 +2375,7 @@
 008360C0	proven	lanec_weapons	weapons	103	0/-1	350	known	WeaponDirector_VisitProperties
 008367B0	proven	lanec_weapons	weapons	2	0/-1	51	known	function_8367B0
 00836F80	proven	lanec_camera_and_input	script	504	0/-1	150	known	WeaponHitAccuracy_LoadFromLuaTable
-00837DE0	proven	lanec_network	ships	6	0/-1	350	known	GameplaySettings_GetShipTuningBlock
+00837DE0	proven	lanec_shared_units	units	6	0/-1	350	known	GameplaySettings_GetShipTuningBlock
 00838380	proven	lanec_scene	script	17	0/-1	331	known	STL_UninitializedCopy8
 00838530	proven	lanec_weapons	weapons	128	0/-1	350	known	WeaponHitAccuracyProfile_Evaluate
 00838C80	proven	lanec_scene	script	17	0/-1	281	known	STL_UninitializedFillN8
@@ -2387,11 +2384,11 @@
 00839640	proven	lanec_script	script	49	0/-1	27	known	STL_CopyBackwardSettingsKeyedStrings
 00839700	proven	lanec_camera_and_input	script	42	0/-1	150	known	function_839700
 00839960	proven	lanec_menu	script	33	0/-1	74	known	STL_UncheckedCopySettingsRecords30
-008399B0	proven	lanec_network	script	42	0/-1	51	known	STL_FillSettingsKeyedStrings
+008399B0	proven	lanec_shared_containers	containers	42	0/-1	51	known	STL_FillSettingsKeyedStrings
 00839AB0	proven	lanec_script	script	34	0/-1	27	known	STL_CopyBackwardSettingsRecords30
 00839DF0	proven	lanec_scene	script	67	0/-1	83	known	STL_UninitializedCopySettingsKeyedStrings
-00839FD0	proven	lanec_network	script	68	0/-1	241	known	STL_UninitializedFillNSettingsKeyedStrings
-0083AB40	proven	lanec_network	script	259	0/-1	186	known	STL_Vector_InsertN
+00839FD0	proven	lanec_shared_containers	containers	68	0/-1	241	known	STL_UninitializedFillNSettingsKeyedStrings
+0083AB40	proven	lanec_shared_containers	containers	259	0/-1	186	known	STL_Vector_InsertN
 0083AE40	proven	lanec_scene	script	250	0/-1	243	known	STL_Vector_InsertN_83AE40
 008429D0	proven	lanec_script	shared	2	0/-1	350	known	function_8429D0
 00843080	proven	lanec_sound	ships	26	0/-1	350	known	function_843080
@@ -2399,7 +2396,7 @@
 008434C0	proven	lanec_script	ships	2	0/-1	350	known	function_8434C0
 00844040	proven	lanec_sound	planes	20	0/-1	350	known	STL_UninitializedCopyShipyardHangars
 008444A0	proven	lanec_sound	planes	19	0/-1	309	known	STL_FillShipyardHangars
-008444E0	proven	lanec_network	planes	20	0/-1	260	known	STL_UninitializedFillNShipyardHangars
+008444E0	proven	lanec_shared_containers	containers	20	0/-1	260	known	STL_UninitializedFillNShipyardHangars
 00844610	proven	lanec_script	ships	74	0/-1	26	known	Shipyard_CountAvailableOfClass
 00845A00	proven	lanec_sound	ships	18	0/-1	335	known	STL_DestroyRangeShipyardStock
 00845A30	proven	lanec_sound	planes	18	0/-1	350	known	STL_DestroyRangeShipyardHangars
@@ -2428,10 +2425,10 @@
 00847EB0	proven	lanec_scene	ships	85	0/-1	22	known	STL_UninitializedCopyShipyardNames
 008486F0	proven	lanec_scene	ships	265	0/-1	152	known	STL_Vector_InsertN
 00848A10	proven	lanec_sound	ships	254	0/-1	164	known	STL_Vector_InsertN_848A10
-00848D70	proven	lanec_network	ships	35	0/-1	202	known	Shipyard_CopyStockRecord
+00848D70	proven	lanec_shared_units	units	35	0/-1	202	known	Shipyard_CopyStockRecord
 00849070	proven	lanec_script	ships	31	0/-1	181	known	STL_CopyBackwardShipyardStock
 008490C0	weak	lanec_ships	ships	49	0/-1	5	known	STL_UninitializedCopyShipyardStock
-00849330	proven	lanec_network	ships	49	0/-1	38	known	STL_UninitializedFillNShipyardStock
+00849330	proven	lanec_shared_containers	containers	49	0/-1	38	known	STL_UninitializedFillNShipyardStock
 008493F0	proven	lanec_ships	ships	27	0/-1	212	known	STL_FillShipyardStock
 00849660	proven	lanec_ships	ships	237	0/-1	222	known	STL_Vector_InsertN
 0084AF00	proven	lanec_camera_and_input	physics	26	0/-1	350	known	function_84AF00
@@ -2448,8 +2445,8 @@
 0084E640	proven	lanec_shared	shared	2	0/-1	350	known	function_84E640
 0084EFB0	proven	lanec_scene	effects	17	0/-1	350	known	STL_UninitializedCopy8
 0084F5C0	proven	lanec_scene	effects	27	0/-1	163	known	STL_CopyBackward8
-0084FC50	weak	lanec_network	scene	41	0/-1	350	known	function_84FC50
-008500F0	proven	lanec_network	scene	43	0/-1	197	known	STL_Tree_BuyNode
+0084FC50	weak	lanec_shared_containers	containers	41	0/-1	350	known	StringRecord_Construct
+008500F0	proven	lanec_shared_containers	containers	43	0/-1	197	known	STL_Tree_BuyNode
 00850860	untested	lanec_shared	shared	0	0/-1	0	known	sub_850860
 00852200	proven	lanec_shared	ships	1	0/-1	200	known	ShipClass_DeriveTurnFieldsThunk
 00852350	weak	lanec_weapons	weapons	22	0/-1	4	known	Unit_CountBombPlatformChildren
@@ -2613,33 +2610,33 @@
 008DD0E0	proven	lanec_network	network	25	0/-1	350	passed	SessionMessage62_Read
 008DD310	proven	lanec_weapons	mission	39	0/-1	350	known	function_8DD310
 008DDBE0	weak	lanec_network	mission	117	0/-1	2	known	ObjectiveSync_DescribeObjectives
-008DE660	proven	lanec_network	network	24	0/-1	63	known	STL_Receive28Range_Destroy
+008DE660	proven	lanec_shared_containers	containers	24	0/-1	63	known	STL_Receive28Range_Destroy
 008DF000	proven	lanec_network	mission	151	0/-1	350	known	ObjectiveSync_ReadObjectives
-008E0EC0	proven	lanec_network	network	48	0/-1	350	known	STL_PointerList_Resize
-008E1060	proven	lanec_network	network	267	0/-1	153	known	STL_Receive28Vector_InsertCopies
-008E17C0	proven	lanec_network	network	114	0/-1	350	known	STL_Receive28Vector_Resize
+008E0EC0	proven	lanec_shared_containers	containers	48	0/-1	350	known	STL_PointerList_Resize
+008E1060	proven	lanec_shared_containers	containers	267	0/-1	153	known	STL_Receive28Vector_InsertCopies
+008E17C0	proven	lanec_shared_containers	containers	114	0/-1	350	known	STL_Receive28Vector_Resize
 008E253F	proven	lanec_shared	shared	0	0/-1	350	known	sub_8E253F
 008E2543	untested	lanec_network	shared	0	0/-1	0	known	sub_8E2543
-008E5610	proven	lanec_network	mission	37	0/-1	350	known	function_8E5610
-008E57C0	proven	lanec_network	mission	14	0/-1	350	known	function_8E57C0
-008E57F0	proven	lanec_network	mission	14	0/-1	350	known	function_8E57F0
-008E5AA0	proven	lanec_network	scene	19	0/-1	350	known	STL_List_BuyNode_8E5AA0
+008E5610	proven	lanec_shared_containers	containers	37	0/-1	350	known	ModifierList_EraseNode
+008E57C0	proven	lanec_shared_containers	containers	14	0/-1	350	known	ModifierIterator_ValueAddress
+008E57F0	proven	lanec_shared_containers	containers	14	0/-1	350	known	PowerUpIterator_ValueAddress
+008E5AA0	proven	lanec_shared_containers	containers	19	0/-1	350	known	STL_List_BuyNode_8E5AA0
 008E65E0	proven	lanec_scene	mission	39	0/-1	350	known	function_8E65E0
 008E70B0	proven	lanec_script	mission	29	0/-1	350	known	STL_PowerupClassPair_Destroy
 008E7AE0	untested	lanec_script	scene	41	0/-1	0	known	STL_PowerupClassMapValue_CopyConstruct
 008E7C80	proven	lanec_script	mission	41	0/-1	150	known	STL_PowerupClassPair_Construct
 008E7EB0	proven	lanec_ships	shared	36	0/-1	257	known	STL_List_Clear
-008E8480	proven	lanec_network	scene	45	0/-1	239	known	STL_List_BuyNode_8E8480
+008E8480	proven	lanec_shared_containers	containers	45	0/-1	239	known	STL_List_BuyNode_8E8480
 008E93F0	proven	lanec_camera_and_input	scene	51	0/-1	350	known	STL_PowerupClassMap_EraseSubtree
-008E9680	proven	lanec_network	effects	23	0/-1	184	known	STL_List_PushBack
+008E9680	proven	lanec_shared_containers	containers	23	0/-1	184	known	STL_List_PushBack
 008E9700	proven	lanec_scene	scene	48	0/-1	213	known	STL_PowerupRandomNameMapValue_Destroy
 008E9790	proven	lanec_scene	scene	41	0/-1	78	known	STL_PowerupRandomNameMapValue_Construct
 008E9960	proven	lanec_ai	scene	41	0/-1	214	known	STL_PowerupRandomNameMapValue_CopyConstruct
-008EB670	proven	lanec_network	mission	27	0/-1	221	known	STL_Construct_PowerupItem
+008EB670	proven	lanec_shared_containers	containers	27	0/-1	221	known	STL_Construct_PowerupItem
 008ED660	proven	lanec_planes	mission	41	0/-1	350	known	STL_List_CopyConstruct
 008EEB10	proven	lanec_render	scene	22	0/-1	350	known	PropertyHash64Iterator_Begin
 008EEB60	proven	lanec_render	scene	33	0/-1	350	known	PropertyHash64Iterator_NextCopy
-008F7C60	proven	lanec_network	shared	1	0/-1	350	known	function_8F7C60
+008F7C60	proven	lanec_shared_scene	scene	1	0/-1	350	known	ScenePropertyBag_NoOp
 008F8F30	proven	lanec_menu	scene	44	0/-1	51	known	STL_RefPtrRange_Copy_8F8F30
 008F8F90	proven	lanec_menu	scene	44	0/-1	227	known	STL_RefPtrRange_Copy_8F8F90
 008F8FF0	proven	lanec_menu	scene	44	0/-1	350	known	STL_RefPtrRange_CopyBackward_8F8FF0
@@ -2659,14 +2656,14 @@
 008FA740	proven	lanec_scene	scene	238	0/-1	350	known	STL_RefPtrVector_InsertN_8FA740
 008FAA00	proven	lanec_scene	scene	238	0/-1	350	known	STL_RefPtrVector_InsertN_8FAA00
 008FB520	proven	lanec_weapons	weapons	2	0/-1	350	known	function_8FB520
-008FB770	proven	lanec_network	shared	1	0/-1	350	known	RobotConfig_ReadParametersBase
-008FB780	proven	lanec_network	shared	2	0/-1	350	known	entity_predicate_true
-008FB8D0	proven	lanec_network	weapons	199	0/-1	350	known	Math_SolveInterceptTime
-008FBFC0	proven	lanec_network	AI	32	0/-1	154	known	AAFlakBot_AcceptsTarget
-008FC010	proven	lanec_network	AI	31	0/-1	350	known	TorpedoBot_AcceptsTarget
-008FC4D0	proven	lanec_network	shared	0	0/-1	350	known	sub_8FC4D0
-008FC4F0	proven	lanec_network	shared	0	0/-1	350	known	sub_8FC4F0
-008FD370	proven	lanec_network	AI	107	0/-1	254	known	read_ArtilleryGunnerBot_parameters
+008FB770	proven	lanec_shared_ai	ai	1	0/-1	350	known	RobotConfig_ReadParametersBase
+008FB780	proven	lanec_shared_ai	ai	2	0/-1	350	known	entity_predicate_true
+008FB8D0	proven	lanec_shared_math	math	199	0/-1	350	known	Math_SolveInterceptTime
+008FBFC0	proven	lanec_shared_ai	ai	32	0/-1	154	known	AAFlakBot_AcceptsTarget
+008FC010	proven	lanec_shared_ai	ai	31	0/-1	350	known	TorpedoBot_AcceptsTarget
+008FC4D0	proven	lanec_shared_containers	containers	0	0/-1	350	known	Tree_RightmostNode
+008FC4F0	proven	lanec_shared_containers	containers	0	0/-1	350	known	Tree_LeftmostNode
+008FD370	proven	lanec_shared_ai	ai	107	0/-1	254	known	read_ArtilleryGunnerBot_parameters
 008FDAC0	proven	lanec_ai	AI	12	0/-1	350	passed	RobotConfig_DestructDepthChargeBot
 008FDF30	proven	lanec_menu	scene	47	0/-1	350	known	STL_Tree_BuyNode
 008FE140	proven	lanec_weapons	ships	16	0/-1	350	known	Entity_AsShipOrNull
@@ -2737,7 +2734,7 @@
 0092BE80	proven	lanec_script	ships	1	0/-1	350	known	UnitController_UpdateStub
 0092BF30	proven	lanec_camera_and_input	ships	2	0/-1	350	known	UnitController_AddHullTorque
 0092C750	proven	lanec_shared	ships	26	0/-1	350	known	function_92C750
-0092C7B0	proven	lanec_network	effects	26	0/-1	350	known	function_92C7B0
+0092C7B0	proven	lanec_shared_containers	containers	26	0/-1	350	known	Pod16Range_Allocate
 0092CAD0	proven	lanec_shared	effects	21	0/-1	350	known	function_92CAD0
 0092CBF0	proven	lanec_scene	effects	22	0/-1	350	known	function_92CBF0
 0092CD70	proven	lanec_mission	effects	22	0/-1	141	known	function_92CD70
@@ -2765,17 +2762,14 @@
 00931760	proven	lanec_scene	ships	25	0/-1	102	known	function_931760
 00931A10	proven	lanec_shared	physics	38	0/-1	350	known	DynShapeDescVector_ResizeWithDefault
 00931D90	proven	lanec_mission	ships	26	0/-1	350	known	function_931D90
-00931EC0	proven	lanec_network	effects	26	0/-1	350	known	function_931EC0
-00932230	proven	lanec_network	effects	29	0/-1	209	known	function_932230
+00931EC0	proven	lanec_shared_containers	containers	26	0/-1	350	known	RecordRange_SwapPayloadsBackward
+00932230	proven	lanec_shared_containers	containers	29	0/-1	209	known	RecordVector_SwapPayloadsBackward
 00937C90	untested	lanec_ships	ships	2157	0/-1	0	known	UnitController_BuildSubObjectsAndHullBody
 0093A1C0	proven	lanec_effects	ships	26	0/-1	350	known	function_93A1C0
-0093A3F0	proven	lanec_menu	ships	51	0/-1	264	known	RepairTask_EngineJamSeconds
-0093A5D0	proven	lanec_network	ships	18	0/-1	192	known	function_93A5D0
-0093A910	proven	lanec_network	ships	17	0/-1	350	known	function_93A910
+0093A5D0	proven	lanec_shared_containers	containers	18	0/-1	192	known	ComponentIterator_NotEqual
+0093A910	proven	lanec_shared_containers	containers	17	0/-1	350	known	ComponentVector_Begin
 0093A940	proven	lanec_ships	ships	17	0/-1	350	known	function_93A940
 0093AC30	proven	lanec_ships	ships	12	0/-1	350	known	NativeString_ReleaseStorage
-0093BED0	proven	lanec_ships	ships	170	0/-1	350	known	ShipSystems_RollComponentFailure
-0093C300	weak	lanec_mission	ships	175	0/-1	8	passed	ShipSystems_PickRandomFailure
 0093EEE0	proven	lanec_mission	sound	12	0/-1	350	known	Math_RoundToStep
 0093EFC0	proven	lanec_mission	sound	118	0/-1	350	known	Matrix44_NotEqual
 0093F280	proven	lanec_mission	sound	130	0/-1	350	known	SoundOverlay_AxisStep
@@ -2786,7 +2780,7 @@
 009413B0	proven	lanec_sound	AI	9	0/-1	350	known	function_9413B0
 009416B0	proven	lanec_weapons	mission	26	0/-1	350	known	function_9416B0
 009439B0	proven	lanec_mission	scene	37	0/-1	350	known	function_9439B0
-00943C00	proven	lanec_network	scene	19	0/-1	350	known	SpawnList_LinkNode
+00943C00	proven	lanec_shared_containers	containers	19	0/-1	350	known	SpawnList_LinkNode
 00946D70	proven	lanec_weapons	mission	28	0/-1	350	known	function_946D70
 0094D030	proven	lanec_sound	shared	11	0/-1	350	known	function_94D030
 00951AC0	proven	lanec_sound	planes	2	0/-1	350	known	function_951AC0
@@ -2838,7 +2832,7 @@
 00954F90	proven	lanec_scene	weapons	31	0/-1	350	known	function_954F90
 00955180	proven	lanec_weapons	planes	29	0/-1	256	known	function_955180
 00955EB0	proven	lanec_shared	weapons	29	0/-1	238	known	GunCategoryList_Clear
-00956150	proven	lanec_network	ships	34	0/-1	350	known	function_956150
+00956150	proven	lanec_shared_ships	ships	34	0/-1	350	known	ShipClass_ReleaseThreeVectors
 00956BA0	proven	lanec_scene	weapons	38	0/-1	92	known	unit_remove_gun
 00956EE0	proven	lanec_shared	weapons	103	0/-1	350	known	Plane_SetGunFireEffect
 00957080	proven	lanec_shared	weapons	1	0/-1	350	passed	thunk_BSP_GunCategoryList_Clear
@@ -2875,7 +2869,7 @@
 00963F90	proven	lanec_menu	ships	33	0/-1	150	known	SubmarineClass_Destruct
 00964020	proven	lanec_planes	script	496	0/-1	150	known	VehicleClass_CreateFromLuaType_Unreferenced
 009653B0	proven	lanec_script	script	57	0/-1	150	known	VehicleClass_GetOrCreateFromLuaIndex
-009658B0	proven	lanec_network	script	18	0/-1	350	known	function_9658B0
+009658B0	proven	lanec_shared_containers	containers	18	0/-1	350	known	DwordVector_ElementAddress
 00968090	proven	lanec_script	shared	2	0/-1	350	known	EventParam_GetKind_968090
 009680F0	proven	lanec_script	shared	2	0/-1	350	known	EventParam_GetKind_9680F0
 00968130	proven	lanec_script	shared	2	0/-1	350	known	EventParam_GetKind_968130
@@ -3028,7 +3022,7 @@
 009B5C80	proven	lanec_ai	AI	516	0/-1	150	known	BotStateLevelBombAim_Tick
 009B6660	proven	lanec_shared	AI	1	0/-1	350	known	BotStateLevelBombPrepare_Exit
 009B6D20	proven	lanec_shared	AI	525	0/-1	150	known	BotStateLevelBombMoveTo_Tick
-009B75E0	proven	lanec_network	AI	105	0/-1	150	known	BotApproachLevelBomb_Construct
+009B75E0	proven	lanec_shared_ai	ai	105	0/-1	150	known	BotApproachLevelBomb_Construct
 009B7A80	proven	lanec_scene	AI	9	0/-1	350	known	BotStateLevelBombPrepare_IsWaiting
 009B7BC0	proven	lanec_shared	AI	2	0/-1	350	known	BotTaskLevelBomb_Slot10
 009B7C90	proven	lanec_ai	AI	308	0/-1	247	known	BotApproachLevelBomb_Update
@@ -3121,16 +3115,13 @@
 009D3290	proven	lanec_ai	AI	2	0/-1	350	known	BotTaskTorpedo_Slot10
 009D32A0	proven	lanec_ai	AI	2	0/-1	350	known	BotTaskTorpedo_GetName
 009D3420	proven	lanec_ai	AI	649	0/-1	152	known	BotApproachTorpedo_Update
-009D3E40	proven	lanec_network	AI	20	0/-1	350	known	BotTaskTorpedo_SetState
+009D3E40	proven	lanec_shared_ai	ai	20	0/-1	350	known	BotTaskTorpedo_SetState
 009D3E80	proven	lanec_ai	AI	28	0/-1	350	passed	BotTaskTorpedo_DumpRemainingRounds
 009D4A30	proven	lanec_ai	AI	18	0/-1	350	known	BotTaskTorpedo_TargetRecord
 009D56A0	proven	lanec_ai	AI	2	0/-1	350	known	validate_NavigatorBot_parameters
 009D5DF0	proven	lanec_menu	ships	1	0/-1	350	known	function_9D5DF0
 009D5E00	proven	lanec_ai	ships	1	0/-1	350	known	function_9D5E00
 009D7780	proven	lanec_ai	AI	131	0/-1	350	known	OrientedRect_DistanceToPoint
-009D80C0	proven	lanec_script	AI	50	0/-1	350	known	ShipAi_ObstacleNodePointInNearBox
-009D8CE0	proven	lanec_scene	AI	300	0/-1	350	known	ShipAi_PredictTrackCrossing
-009D9E50	proven	lanec_weapons	AI	113	0/-1	350	known	ShipAiPathPlan_RemainingLength
 009DAA60	proven	lanec_ai	AI	1	0/-1	350	known	ShipAiState_DebugDrawNoOp
 009DAA70	proven	lanec_ai	AI	2	0/-1	350	known	function_9DAA70
 009DAA80	proven	lanec_ai	AI	2	0/-1	350	known	function_9DAA80
@@ -3152,8 +3143,6 @@
 009DB610	proven	lanec_ai	AI	2	0/-1	350	known	ShipAiAttackSubState2174C_Command
 009DB690	proven	lanec_ai	AI	2	0/-1	350	known	ShipAiAttackSubState2177C_Command
 009DB7E0	proven	lanec_ai	AI	2	0/-1	350	known	ShipAiAttackSubState217AC_Command
-009DCEB0	proven	lanec_weapons	AI	110	0/-1	350	known	ShipAi_NeighbourPassBearing
-009DE5B0	proven	lanec_weapons	AI	691	0/-1	350	known	ShipAi_HeadingTargetFinalPass
 009DF160	proven	lanec_ai	AI	11	0/-1	350	known	function_9DF160
 009DF1A0	proven	lanec_ai	AI	11	0/-1	350	known	function_9DF1A0
 009DF1C0	proven	lanec_ai	AI	11	0/-1	350	known	Compiler_ShipAiStopStateDeletingDtor
@@ -3170,9 +3159,6 @@
 009DFC30	proven	lanec_ai	shared	2	0/-1	350	known	function_9DFC30
 009DFC40	proven	lanec_ai	shared	2	0/-1	67	known	function_9DFC40
 009DFC70	proven	lanec_ai	shared	18	0/-1	350	known	CG_scalar_deleting_dtor
-009DFF40	proven	lanec_ai	AI	18	0/-1	350	known	ShipAi_SetHeadingAndDropPath
-009DFFB0	proven	lanec_ships	AI	22	0/-1	350	known	ShipAi_SetDesiredSteering
-009E0040	proven	lanec_planes	AI	19	0/-1	350	known	ShipAi_SetDesiredHeading
 009E2D10	proven	lanec_ai	AI	14	0/-1	350	known	ObserverRef_OnObservedReleased_9E2D10
 009E2DC0	proven	lanec_ai	AI	14	0/-1	350	known	ObserverRef_OnObservedReleased_9E2DC0
 009E2FB0	proven	lanec_planes	AI	41	0/-1	232	known	ShipAi_LatchCommandTarget
@@ -3189,12 +3175,11 @@
 009F1BC0	proven	lanec_ai	AI	1269	0/-1	150	known	ShipAi_ApproachFrameState
 009F3DD0	proven	lanec_weapons	AI	34	0/-1	350	known	ShipAi_SyncStateToCurrentCommand
 009F3F00	untested	lanec_ai	shared	0	0/-1	0	known	sub_9F3F00
-009F3F80	proven	lanec_weapons	AI	856	0/-1	350	known	ShipAi_DriveOrderRing
 009F5830	proven	lanec_ai	AI	17	0/-1	350	known	function_9F5830
-009F5860	proven	lanec_network	AI	16	0/-1	350	known	function_9F5860
+009F5860	proven	lanec_shared_ai	ai	16	0/-1	350	known	AutoTargetIterator_GetCandidate
 009F5940	proven	lanec_ai	AI	17	0/-1	281	known	function_9F5940
 009F5B00	proven	lanec_ai	AI	27	0/-1	98	known	function_9F5B00
-009F5B70	proven	lanec_network	AI	140	0/-1	350	known	AutoTarget_ScoreCandidate
+009F5B70	proven	lanec_shared_ai	ai	140	0/-1	350	known	AutoTarget_ScoreCandidate
 009F5DA0	proven	lanec_ai	AI	135	0/-1	350	known	WeaponDirector_AutoTargetTick
 009F6A20	proven	lanec_shared	AI	42	0/-1	350	known	WeaponDirector_AutoTargetConstruct
 009F6C10	proven	lanec_ai	planes	2	0/-1	350	known	SquadronFilter_Enabled
@@ -3389,11 +3374,11 @@
 00A31910	proven	lanec_ai	shared	6	0/-1	350	known	function_A31910
 00A31920	proven	lanec_ai	shared	7	0/-1	350	passed	function_A31920
 00A322B0	proven	lanec_shared	shared	0	0/-1	350	known	sub_A322B0
-00A32310	proven	lanec_network	AI	19	0/-1	161	known	function_A32310
-00A32900	proven	lanec_network	AI	17	0/-1	134	known	function_A32900
+00A32310	proven	lanec_shared_containers	containers	19	0/-1	161	known	Pod12Range_UninitializedCopy
+00A32900	proven	lanec_shared_containers	containers	17	0/-1	134	known	Pod12Range_Fill
 00A32930	proven	lanec_shared	AI	19	0/-1	299	known	function_A32930
 00A329D0	untested	lanec_shared	shared	0	0/-1	0	known	sub_A329D0
-00A32D70	proven	lanec_network	AI	22	0/-1	350	known	function_A32D70
+00A32D70	proven	lanec_shared_containers	containers	22	0/-1	350	known	Pod12Range_FillAndAdvance
 00A33470	proven	lanec_shared	AI	6	0/-1	350	known	function_A33470
 00A3A340	proven	lanec_shared	network	1	0/-1	350	known	NetworkConsoleSlot_Destroy
 00A3A3E0	proven	lanec_shared	network	1	0/-1	350	known	NetworkConsoleQueue82c_Destroy
@@ -3423,10 +3408,10 @@
 00A42AA0	proven	lanec_network	network	2	0/-1	350	known	XLiveSystem_ReturnTrue_Slot30
 00A43300	proven	lanec_network	network	1	0/-1	350	known	XLiveSystem_Nop_Slot50
 00A43460	proven	lanec_network	network	42	0/-1	350	known	XLiveSystem_HostRefreshSessionInfo_Copy
-00A44340	proven	lanec_network	network	28	0/-1	79	passed	function_A44340
+00A44340	proven	lanec_shared_containers	containers	28	0/-1	79	passed	List_DestroyNodesAndSentinel
 00A446A0	proven	lanec_network	network	8	0/-1	350	known	function_A446A0
 00A44820	proven	lanec_network	network	7	0/-1	350	known	XLiveSystem_IgnoreString_Slot9C
-00A449A0	untested	lanec_network	shared	0	0/-1	0	passed	sub_A449A0
+00A449A0	untested	lanec_shared_containers	containers	0	0/-1	0	passed	StatRecordHeap_Push
 00A47350	proven	lanec_network	network	165	0/-1	168	known	STL_XLiveStatRecordVector_Assign
 00A478F0	proven	lanec_network	network	2	0/-1	350	known	XLiveSystem_ReturnTrue_Slot1A8
 00A47930	proven	lanec_network	network	1	0/-1	350	known	XLiveSystem_Nop_SlotF8
@@ -3451,7 +3436,7 @@
 00A48ED0	proven	lanec_network	network	12	0/-1	350	known	function_A48ED0
 00A48F00	proven	lanec_scene	network	2	0/-1	350	known	function_A48F00
 00A4B410	proven	lanec_ai	network	17	0/-1	350	known	XLiveHostQos_Cancel_Copy
-00A4B470	proven	lanec_network	shared	12	0/-1	350	known	PooledString_ReleaseStorage
+00A4B470	proven	lanec_shared_strings	strings	12	0/-1	350	known	PooledString_ReleaseStorage
 00A4C290	untested	lanec_network	sound	1	0/-1	0	known	function_A4C290
 00A4C296	untested	lanec_weapons	sound	1	0/-1	0	known	function_A4C296
 00A4C29C	untested	lanec_network	sound	1	0/-1	0	known	function_A4C29C
@@ -3459,21 +3444,18 @@
 00A4C2AE	untested	lanec_script	render	1	0/-1	0	known	function_A4C2AE
 00A4C2C0	proven	lanec_network	network	1	0/-1	350	known	function_A4C2C0
 00A4C2D0	proven	lanec_render	menu	1	0/-1	350	known	function_A4C2D0
-00A4C700	proven	lanec_network	menu	2	0/-1	350	known	MovieDecoder_Completed
-00A4C710	proven	lanec_network	menu	3	0/-1	350	known	MovieDecoder_MarkCompleted
-00A4C730	proven	lanec_network	menu	1	0/-1	350	known	MovieDecoder_Nop_Ret4
-00A4C740	proven	lanec_network	menu	1	0/-1	350	known	MovieDecoder_Nop
+00A4C700	proven	lanec_shared_movie	movie	2	0/-1	350	known	MovieDecoder_Completed
+00A4C710	proven	lanec_shared_movie	movie	3	0/-1	350	known	MovieDecoder_MarkCompleted
+00A4C730	proven	lanec_shared_movie	movie	1	0/-1	350	known	MovieDecoder_Nop_Ret4
+00A4C740	proven	lanec_shared_movie	movie	1	0/-1	350	known	MovieDecoder_Nop
 00A4C760	proven	lanec_scene	menu	2	0/-1	350	known	MovieDecoder_ReturnFalse
-00A4C8F0	proven	lanec_network	menu	1	0/-1	350	known	MovieFileBase_Nop_Ret4
-00A4C900	proven	lanec_network	menu	2	0/-1	350	known	MovieFileBase_ReturnZero
-00A4C910	proven	lanec_network	menu	2	0/-1	350	known	MovieFileBase_ReturnZero_Ret4
+00A4C8F0	proven	lanec_shared_movie	movie	1	0/-1	350	known	MovieFileBase_Nop_Ret4
+00A4C900	proven	lanec_shared_movie	movie	2	0/-1	350	known	MovieFileBase_ReturnZero
+00A4C910	proven	lanec_shared_movie	movie	2	0/-1	350	known	MovieFileBase_ReturnZero_Ret4
 00A4D356	untested	lanec_scene	menu	1	0/-1	0	known	function_A4D356
 00A4D3F2	untested	lanec_weapons	network	1	0/-1	0	known	function_A4D3F2
 00A4D3F8	untested	lanec_camera_and_input	mission	1	0/-1	0	known	function_A4D3F8
 00A4D3FE	untested	lanec_network	mission	1	0/-1	0	known	function_A4D3FE
-00A4D404	untested	lanec_network	network	1	0/-1	0	known	function_A4D404
-00A4D40A	untested	lanec_network	network	1	0/-1	0	known	function_A4D40A
-00A4D410	untested	lanec_network	network	1	0/-1	0	known	function_A4D410
 00A4D416	untested	lanec_network	network	1	0/-1	0	known	function_A4D416
 00A4D41C	untested	lanec_mission	mission	1	0/-1	0	known	function_A4D41C
 00A4D422	untested	lanec_script	network	1	0/-1	0	known	function_A4D422
@@ -3559,9 +3541,9 @@
 00A607D0	untested	lanec_network	network	1	0/-1	0	known	function_A607D0
 00A607D6	untested	lanec_network	network	1	0/-1	0	known	function_A607D6
 00A607E2	untested	lanec_network	network	1	0/-1	0	known	function_A607E2
-00A60870	proven	lanec_network	shared	4	0/-1	350	known	function_A60870
+00A60870	proven	lanec_shared_lua	lua	4	0/-1	350	known	LuaDebug_GetRegistry
 00A613E0	proven	lanec_shared	shared	197	0/-1	319	known	function_A613E0
-00A61620	proven	lanec_network	shared	5	0/-1	150	known	function_A61620
+00A61620	proven	lanec_shared_lua	lua	5	0/-1	150	known	LuaDebug_OpenLibrary
 00A61640	wrong	lanec_shared	shared	12	0/-1	19	known	function_A61640
 00A616D0	proven	lanec_shared	shared	12	0/-1	33	known	function_A616D0
 00A618D0	proven	lanec_shared	shared	23	0/-1	247	known	function_A618D0
@@ -3569,14 +3551,14 @@
 00A619A0	untested	lanec_shared	shared	23	0/-1	0	known	function_A619A0
 00A61AB0	wrong	lanec_shared	shared	12	0/-1	3	known	function_A61AB0
 00A61B70	proven	lanec_shared	shared	41	0/-1	162	known	function_A61B70
-00A61C50	proven	lanec_network	script	34	0/-1	350	known	luaopen_math
-00A62250	proven	lanec_network	shared	44	0/-1	350	known	classend
-00A622C0	proven	lanec_network	shared	77	0/-1	350	known	match_class
-00A623D0	proven	lanec_network	shared	66	0/-1	350	known	matchbracketclass
-00A624D0	proven	lanec_network	shared	50	0/-1	196	known	matchbalance
-00A62540	proven	lanec_network	shared	61	0/-1	350	known	max_expand
-00A625D0	proven	lanec_network	shared	59	0/-1	350	known	min_expand
-00A62660	proven	lanec_network	shared	27	0/-1	346	known	start_capture
+00A61C50	proven	lanec_shared_lua	lua	34	0/-1	350	known	luaopen_math
+00A62250	proven	lanec_shared_lua	lua	44	0/-1	350	known	classend
+00A622C0	proven	lanec_shared_lua	lua	77	0/-1	350	known	match_class
+00A623D0	proven	lanec_shared_lua	lua	66	0/-1	350	known	matchbracketclass
+00A624D0	proven	lanec_shared_lua	lua	50	0/-1	196	known	matchbalance
+00A62540	proven	lanec_shared_lua	lua	61	0/-1	350	known	max_expand
+00A625D0	proven	lanec_shared_lua	lua	59	0/-1	350	known	min_expand
+00A62660	proven	lanec_shared_lua	lua	27	0/-1	346	known	start_capture
 00A626B0	proven	lanec_shared	shared	33	0/-1	109	known	end_capture
 00A62710	proven	lanec_shared	shared	91	0/-1	236	known	match_capture
 00A627F0	proven	lanec_shared	shared	240	0/-1	350	known	match
@@ -3706,7 +3688,7 @@
 00A6CCE0	weak	lanec_script	script	82	0/-1	3	known	atomic
 00A6CDE0	proven	lanec_script	script	91	0/-1	350	known	singlestep
 00A6CEE0	proven	lanec_script	script	49	0/-1	350	known	function_A6CEE0
-00A6CF60	untested	lanec_network	script	36	0/-1	0	known	luaC_fullgc
+00A6CF60	untested	lanec_shared_lua	lua	36	0/-1	0	known	luaC_fullgc
 00A6CFD0	proven	lanec_script	script	17	0/-1	350	known	luaC_barrierf
 00A6D000	proven	lanec_script	script	6	0/-1	350	known	luaC_barrierback
 00A6D020	proven	lanec_script	script	13	0/-1	350	known	function_A6D020
@@ -3810,7 +3792,7 @@
 00A93E90	proven	lanec_sound	camera and input	1	0/-1	350	known	set_native_input_relative_noop
 00A93EB0	proven	lanec_sound	camera and input	2	0/-1	350	known	InputDevice_IdentifierZero_Provisional
 00A943D0	proven	lanec_camera_and_input	camera and input	19	0/-1	350	known	InputDevice_Construct
-00A94AB0	proven	lanec_network	camera and input	39	0/-1	350	known	function_A94AB0
+00A94AB0	proven	lanec_shared_camera	camera	39	0/-1	350	known	GamepadForce_FindRequestIterator
 00A95BD0	proven	lanec_camera_and_input	camera and input	2	0/-1	350	known	GamepadInputDevice_GetClass
 00A95E60	proven	lanec_camera_and_input	camera and input	2	0/-1	350	known	CG_adjustor_thunk
 00A96350	proven	lanec_camera_and_input	camera and input	2	0/-1	350	known	KeyboardDevice_Class
@@ -3825,9 +3807,9 @@
 00A9A5F0	proven	lanec_camera_and_input	camera and input	2	0/-1	350	known	XInputDevice_IdentifierZero
 00A9AC00	proven	lanec_camera_and_input	menu	1	0/-1	350	known	GuiWidget_BasePostConstructReturn
 00A9AC30	proven	lanec_camera_and_input	menu	1	0/-1	350	known	GuiListbox_ConstructedNoOp
-00A9AF60	proven	lanec_network	menu	15	0/-1	350	known	function_A9AF60
+00A9AF60	proven	lanec_shared_containers	containers	15	0/-1	350	known	ListIterator_Previous
 00A9AF90	proven	lanec_scene	menu	22	0/-1	350	known	function_A9AF90
-00A9B430	proven	lanec_network	menu	16	0/-1	350	known	function_A9B430
+00A9B430	proven	lanec_shared_containers	containers	16	0/-1	350	known	ListIterator_Next
 00A9B790	proven	lanec_ai	menu	19	0/-1	350	known	GuiWidget_ListAllocateNode
 00A9BE00	proven	lanec_scene	shared	37	0/-1	350	known	STL_inst
 00A9C860	proven	lanec_ships	menu	47	0/-1	193	known	GuiListbox_SelectFirstItem
@@ -3862,8 +3844,8 @@
 00AAC210	proven	lanec_menu	scene	19	0/-1	350	known	STL_ButtonList_BuyNode
 00AAC310	proven	lanec_menu	menu	60	0/-1	137	known	STL_ButtonList_Remove
 00AAC930	proven	lanec_menu	menu	24	0/-1	350	known	function_AAC930
-00AAF0E0	proven	lanec_network	menu	24	0/-1	141	known	STL_inst_AAF0E0
-00AAF120	proven	lanec_network	menu	24	0/-1	30	known	STL_inst_AAF120
+00AAF0E0	proven	lanec_shared_movie	movie	24	0/-1	141	known	SubtitleTextRange_Destroy
+00AAF120	proven	lanec_shared_movie	movie	24	0/-1	30	known	SubtitleRowRange_Destroy
 00AB1230	proven	lanec_scene	menu	19	0/-1	350	known	function_AB1230
 00AB1520	proven	lanec_weapons	menu	26	0/-1	350	known	function_AB1520
 00AB6A50	proven	lanec_menu	menu	2	0/-1	350	known	function_AB6A50
@@ -3888,15 +3870,15 @@
 00ACEF10	proven	lanec_scene	menu	26	0/-1	350	known	STL_allocator_allocate
 00AD1810	proven	lanec_scene	menu	24	0/-1	350	known	STL_xlen_throw_AD1810
 00AD19A0	proven	lanec_menu	shared	0	0/-1	350	known	sub_AD19A0
-00AD21B0	proven	lanec_network	menu	26	0/-1	81	known	STL_Vector_TidyDestroy
+00AD21B0	proven	lanec_shared_containers	containers	26	0/-1	81	known	STL_Vector_TidyDestroy
 00AD2230	proven	lanec_scene	menu	77	0/-1	350	known	STL_Vector_CopyConstruct
 00AD26D0	proven	lanec_menu	menu	2	0/-1	350	known	GuiFrameBox_GetCurrentState
 00AD3A20	proven	lanec_menu	menu	2	0/-1	350	known	GuiTimedEntryBase_GetKind
 00AD3A60	proven	lanec_menu	menu	11	0/-1	350	known	GuiTimedEntryBase_Delete
 00AD3E70	proven	lanec_script	menu	14	0/-1	350	known	function_AD3E70
 00AD4370	proven	lanec_script	scene	39	0/-1	350	known	STL_Tree_LboundU16
-00AD4540	proven	lanec_network	scene	39	0/-1	350	known	STL_Tree_LboundU16
-00AD4AA0	proven	lanec_network	scene	73	0/-1	350	known	STL_Tree_InsertUnique
+00AD4540	proven	lanec_shared_containers	containers	39	0/-1	350	known	STL_Tree_LboundU16
+00AD4AA0	proven	lanec_shared_containers	containers	73	0/-1	350	known	STL_Tree_InsertUnique
 00AD56C0	proven	lanec_menu	render	3	0/-1	350	known	TerrainRenderObject_SetField3C_Provisional
 00AD5CE0	proven	lanec_scene	scene	29	0/-1	350	known	STL_Allocate18hElements
 00AD72A0	weak	lanec_weapons	scene	69	0/-1	5	known	FoliageSystem_DebugDraw_Provisional
@@ -4231,7 +4213,7 @@
 00B7AA90	proven	lanec_render	render	2	0/-1	350	known	Light_GetRuntimeTypeId
 00B7AB00	proven	lanec_render	render	2	0/-1	350	known	DirectionalLight_GetRuntimeTypeId
 00B7B620	proven	lanec_render	render	46	0/-1	350	known	AmbientBacklinks_EraseFirstSwapLast
-00B7BDF0	proven	lanec_network	render	24	0/-1	350	known	DirectionalLight_SetShadowOwner
+00B7BDF0	proven	lanec_shared_scene	scene	24	0/-1	350	known	DirectionalLight_SetShadowOwner
 00B7D290	proven	lanec_render	scene	11	0/-1	350	known	DefaultResourceFactory_ScalarDelete
 00B7E740	proven	lanec_scene	scene	39	0/-1	350	known	ResourceParserMap_Find
 00B7E7B0	proven	lanec_scene	scene	39	0/-1	350	known	ResourceNameTree_FindEquivalent
@@ -4368,7 +4350,7 @@
 00BC3030	proven	lanec_effects	effects	2	0/-1	350	known	NativeTaggedBCBD_ReadDword14
 00BC3080	proven	lanec_effects	effects	2	0/-1	350	known	NativeTaggedBCBD_ReadDword68
 00BC3100	proven	lanec_scene	effects	2	0/-1	350	known	NativeTaggedBCBD_ReadDword20
-00BC7A60	proven	lanec_network	ocean	2	0/-1	350	known	NativeTaggedBCBD_ReadDword08
+00BC7A60	proven	lanec_shared_scene	scene	2	0/-1	350	known	NativeTaggedBCBD_ReadDword08
 00BC7A90	proven	lanec_effects	effects	3	0/-1	350	known	CloudPuff_SetSortKey
 00BC7AA0	proven	lanec_effects	effects	2	0/-1	350	known	CloudPuff_GetSortKey
 00BC8070	proven	lanec_effects	effects	42	0/-1	350	known	LightningStrandVector_Reserve
@@ -4432,7 +4414,7 @@
 00BD3770	proven	lanec_effects	save	17	0/-1	350	known	STL_Pod8Range_UninitializedCopy
 00BD3A60	proven	lanec_effects	save	17	0/-1	281	known	STL_Pod8Range_UninitializedFillN
 00BD3BB0	proven	lanec_effects	save	27	0/-1	98	known	STL_Pod8Range_CopyBackward
-00BD3CA0	proven	lanec_network	save	42	0/-1	150	known	function_BD3CA0
+00BD3CA0	proven	lanec_shared_containers	containers	42	0/-1	150	known	Pod8Vector_EraseRange
 00BD53C0	proven	lanec_shared	save	1	0/-1	350	known	StorageOperation_EmptyContinuation
 00BD5DA0	proven	lanec_shared	shared	16	0/-1	350	known	function_BD5DA0
 00BD7A30	proven	lanec_shared	script	2	0/-1	350	known	function_BD7A30
@@ -4459,7 +4441,7 @@
 00BE3300	proven	lanec_mission	mission	6	0/-1	350	known	ProfilerCounterRecord_Reset
 00BE3360	proven	lanec_mission	mission	7	0/-1	350	known	PerfCounter_TicksToSeconds
 00BE3BF0	proven	lanec_script	render	241	0/-1	40	known	Profiler_DrawOverlay
-00BE3FD0	proven	lanec_network	network	39	0/-1	350	known	AllocationStats_LogStartupReport
+00BE3FD0	proven	lanec_shared_memory	memory	39	0/-1	350	known	AllocationStats_LogStartupReport
 00BE40D0	proven	lanec_scene	scene	11	0/-1	350	known	Stream_WriteDword
 00BE4340	proven	lanec_scene	scene	10	0/-1	350	known	Stream_ReadWord3C
 00BE5A50	proven	lanec_script	scene	39	0/-1	350	known	FileStore_FindNativeName

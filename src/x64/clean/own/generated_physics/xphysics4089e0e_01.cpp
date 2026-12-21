@@ -1,5 +1,7 @@
 // xphysics4089e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/planes/airframe.h"
+#include "own/camera_input/view_bridge.h"
 #include "xphysics4089e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -58,7 +60,7 @@ Object_2* LegacySboString_AllocateBytes(u32 bytes) {
 
 // 42A7E0
 bool Plane_IsOnGround(Plane* self) {
-    const s32 value_900 = self->field_900;
+    const s32 value_900 = game::planes::statusOf(as<game::planes::Plane>(self)).state;
     if (value_900 != 4 && value_900 != 5) return false;
     return true;
 }
@@ -76,9 +78,9 @@ void PlaneChaseCamera_SetTarget(PlaneChaseCamera* self, Observer* observer) {
     self->observer_388.address = addressOf(observer);
     if (observer) exe::Observer_RegisterPair(observer, &self->field_10);
     if (self->field_3F8 != 0) return;
-    self->field_3A8 = 0.0f;
-    self->field_3A4 = 0.0f;
-    self->field_3A0 = 0.0f;
+    auto& pose = ::camera_input::mode(self);
+    pose.offset = pose.distance = pose.slide = 0.0f;
+    ::camera_input::publish(self);
     self->field_39C = 0.0f;
     self->field_3BC = 0.0f;
     self->field_3B8 = 0.0f;
@@ -112,7 +114,10 @@ Vector3f* Vector3f_ScaleInPlace(Vector3f* self, float x1) {
 // 42CB30
 void AirfieldCamera_Setup(AirfieldCamera* self, Object_10* unitPart) {
     callVirtual(self, 43 /* EntitySetParent */, {unitPart->field_7C});
-    exe::Matrix_Copy4x4X87(&self->field_2B8, callVirtual<u32>(unitPart, 6));
+    const auto* frame = callVirtual<const void*>(unitPart, 6);
+    auto& pose = ::camera_input::mover(self);
+    std::memcpy(pose.aim.data(), frame, sizeof(pose.aim));
+    ::camera_input::publish(self);
 }
 
 // 42CBE0
@@ -123,9 +128,10 @@ s32 PlaneCockpitCamera_GetLookFrame(PlaneCockpitCamera* self, s32 arg1) {
 
 // 42CC00
 s32 PlaneCockpitCamera_GetChaseMatrix(PlaneCockpitCamera* self, s32 arg1) {
-    auto* matrix = &self->field_2B8;
-    exe::Matrix_Copy4x4X87(matrix, &self->field_74);
-    std::memcpy(pointer<void>(arg1), matrix, 64u);
+    auto& pose = ::camera_input::mover(self);
+    std::memcpy(pose.aim.data(), &self->field_74, sizeof(pose.aim));
+    ::camera_input::publish(self);
+    std::memcpy(pointer<void>(arg1), pose.aim.data(), sizeof(pose.aim));
     return arg1;
 }
 

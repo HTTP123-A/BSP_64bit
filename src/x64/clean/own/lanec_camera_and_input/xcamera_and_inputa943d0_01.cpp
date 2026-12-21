@@ -1,26 +1,30 @@
 // xcamera_and_inputa943d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa943d0_calls.h"
+#include "own/input/input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa943d0 {
 namespace {
-// A943D0
-InputDevice* InputDevice_Construct(InputDevice* self) {
-    self->assignedSlot = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->assignedSlot = kTable_CG;
-    std::memset(&self->field_C, 0, 256u);
-    std::memset(&self->field_10C, 0, 256u);
-    return self;
+::input::DeviceShell* InputDevice_Construct(::input::DeviceShell* device) {
+    device->table = kTable_LogicalTextureBase;
+    device->references = 1;
+    device->table = kTable_CG;
+    ::input::beginHistory(device);
+    return device;
 }
 
-// A96370
-KeyboardInputDevice* function_A96370(KeyboardInputDevice* self, u32 arg1) {
-    self->assignedSlot = kTable_CG;
-    exe::RefCounted_DestroyBase(self);
-    if (arg1 & 1) exe::free(self);
-    return self;
+::input::DeviceShell* deleteDevice(::input::DeviceShell* device, u32 flags) {
+    device->table = kTable_CG;
+    ::input::endHistory(device);
+    exe::RefCounted_DestroyBase(device);
+    if (flags & 1) exe::free(device);
+    return device;
+}
+
+::input::DeviceShell* deleteKeyboardBase(::input::DeviceShell* keys, u32 flags) {
+    ::input::endKeyboard(keys);
+    return deleteDevice(keys, flags);
 }
 
 // A974D0
@@ -58,20 +62,12 @@ s32 MouseDevice_Class() {
     return 1;
 }
 
-// A9A110
-MouseDevice* function_A9A110(MouseDevice* self, u32 arg1) {
-    self->field_0 = kTable_CG;
-    exe::RefCounted_DestroyBase(self);
-    if (arg1 & 1) exe::free(self);
-    return self;
-}
 
-// A9A390
-MouseInputDevice* CG_scalar_deleting_dtor(MouseInputDevice* self, u32 arg1) {
-    self->assignedSlot = kTable_CG;
-    exe::RefCounted_DestroyBase(self);
-    if (arg1 & 1) exe::free(self);
-    return self;
+
+::input::Mouse* deleteMouse(::input::Mouse* mouse, u32 flags) {
+    ::input::endTravel(mouse);
+    deleteDevice(mouse, flags);
+    return mouse;
 }
 
 // A9A5F0
@@ -580,13 +576,13 @@ GuiNamedWidgetEntry* GuiNamedWidgetEntry_CopyConstruct(GuiNamedWidgetEntry* self
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::InputDevice_Construct), "lanec_camera_and_input", "InputDevice_Construct", GAME_MEMBER(InputDevice_Construct)},
-    {EXE_ROW(fn::camera_and_input::function_A96370), "lanec_camera_and_input", "function_A96370", GAME_MEMBER(function_A96370)},
+    {EXE_ROW(fn::camera_and_input::function_A96370), "lanec_camera_and_input", "function_A96370", GAME_MEMBER(deleteKeyboardBase)},
     {EXE_ROW(fn::menu::fn_A974D0), "lanec_camera_and_input", "function_A974D0", GAME_MEMBER(function_A974D0)},
     {EXE_ROW(fn::camera::BSP_JoystickObject_InitializeName_Provisional), "lanec_camera_and_input", "JoystickObject_InitializeName_Provisional", GAME_MEMBER(JoystickObject_InitializeName_Provisional)},
     {EXE_ROW(fn::camera::BSP_JoystickObject_DestroyName_Provisional), "lanec_camera_and_input", "JoystickObject_DestroyName_Provisional", GAME_MEMBER(JoystickObject_DestroyName_Provisional)},
     {EXE_ROW(fn::camera_and_input::MouseDevice_Class), "lanec_camera_and_input", "MouseDevice_Class", GAME_STDCALL(MouseDevice_Class)},
-    {EXE_ROW(fn::camera_and_input::function_A9A110), "lanec_camera_and_input", "function_A9A110", GAME_MEMBER(function_A9A110)},
-    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor), "lanec_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::camera_and_input::function_A9A110), "lanec_camera_and_input", "function_A9A110", GAME_MEMBER(deleteDevice)},
+    {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor), "lanec_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(deleteMouse)},
     {EXE_ROW(fn::camera_and_input::XInputDevice_IdentifierZero), "lanec_camera_and_input", "XInputDevice_IdentifierZero", GAME_STDCALL(XInputDevice_IdentifierZero)},
     {EXE_ROW(fn::camera_and_input::GuiWidget_BasePostConstructReturn), "lanec_camera_and_input", "GuiWidget_BasePostConstructReturn", GAME_STDCALL(GuiWidget_BasePostConstructReturn)},
     {EXE_ROW(fn::camera_and_input::GuiListbox_ConstructedNoOp), "lanec_camera_and_input", "GuiListbox_ConstructedNoOp", GAME_STDCALL(GuiListbox_ConstructedNoOp)},

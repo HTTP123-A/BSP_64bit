@@ -1,0 +1,10 @@
+type	VehicleCameraRow
+shell	CameraRow	5C
+native	VehicleCameraRow
+field	0	4	-	-	ignore(name length managed by the string library)
+field	4	4	-	-	ignore(name storage managed by the string library)
+field	8	40	settings	settings	copy
+field	48	10	limits	limits	copy
+field	58	1	flag	pureCut	copy
+field	59	3	-	-	ignore(padding)
+row	5CD070	copyRow	use	arg(1)

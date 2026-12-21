@@ -53,11 +53,7 @@ struct ZoneCopy {
 };
 
 // ---- land, coast and avoid zones
-volatile long g_terrainCalls, g_cellCalls, g_coastCalls, g_hitCalls, g_turnCalls, g_roomCalls, g_insideCalls, g_boundaryCalls, g_wayCalls, g_sideCalls, g_slideCalls;
-float __fastcall terrainHeight(AvoidLayer* layer, int, float x, float z) {
-    InterlockedIncrement(&g_terrainCalls);
-    return ai::terrainHeight(gridOf(layer), {x, z});
-}
+volatile long g_cellCalls, g_coastCalls, g_hitCalls, g_turnCalls, g_roomCalls, g_insideCalls, g_boundaryCalls, g_wayCalls, g_sideCalls, g_slideCalls;
 Point* __fastcall cellAt(AvoidLayer* layer, int, Point* out, float x, float z) {
     InterlockedIncrement(&g_cellCalls);
     *out = ai::cellAt(gridOf(layer), {x, z});
@@ -179,7 +175,6 @@ void __fastcall dogfightRule(DogfightTask* task, int, float) {
 // ---- installing
 #define ROW(VA, FUNCTION, BYTES, GROUP, CALLS) {VA, #FUNCTION, reinterpret_cast<const void*>(&FUNCTION), BYTES, &GROUP, &CALLS}
 const Row kRows[] = {
-    ROW(::game::exe::fn::planes::groundForPilots, terrainHeight, 8, g_avoid, g_terrainCalls),
     ROW(::game::exe::fn::ai::BSP_AvoidZoneLayer_WorldToCell, cellAt, 12, g_avoid, g_cellCalls),
     ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_PointDistance, distanceToCoast, 4, g_avoid, g_coastCalls),
     ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_NearestHit, firstCoastHit, 12, g_avoid, g_hitCalls),

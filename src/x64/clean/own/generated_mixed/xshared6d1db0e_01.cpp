@@ -43,7 +43,7 @@ s32 unit_class(DummyTargetVehicle* self) {
 
 // 6D1FC0
 s32 UnitTickElement_CommitStepPose(AirField* self) {
-    if (self->field_1C8 != 0) return exe::Matrix_Copy4x4X87(&self->field_364, &self->field_1D0);
+    // the pose without a jump of another machine (+1C8, +1D0) is the pose itself since N1: the game has no multiplayer
     return exe::Matrix_Copy4x4X87(&self->field_364, advance(self, -668));
 }
 

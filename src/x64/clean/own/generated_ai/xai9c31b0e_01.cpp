@@ -1,6 +1,7 @@
 // xai9c31b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9c31b0e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -12,13 +13,12 @@ s32 BotTaskMoveTo_IsCommandStillValid(BotTaskMoveTo* self) {
     if (!child_C) return 2;
     auto* result = callVirtual<WeaponDirector*>(child_C, 69);
     if (!result || exe::WeaponDirector_CurrentCommand(result) != game::exe::var::ai::moveOrder) return 0;
-    const s32 resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+    const s32 resolveObject = ::weapons::director::activeTarget(result).found().address;
     if (resolveObject == 0) {
         Object_6 local{};
         callVirtual(self, 3 /* GetTargetPoint */, {&local});
         if (local.field_C == 0) return 0;
-        Vec3 place{};
-        exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(result), &place);
+        Vec3 place = ::weapons::director::activeTarget(result).position();
         place.x -= local.field_0;
         place.z -= local.field_8;
         const float z = place.z;
@@ -65,6 +65,34 @@ float BotTaskMoveTo_WaitValue(BotTaskMoveTo* self) {
     auto* botStateFollow = &self->field_494;
     if (self->botStateFollow_310.get() != botStateFollow) return -1.0f;
     return exe::BotStateFollow_WaitValue(botStateFollow);
+}
+
+// 9C3570
+// Every now and then the place is looked up again. The closing in is complete when the unit has been near the place for a while; T: the precision of the game's x87
+template <class T> void updateMoveTo(BotApproachMoveTo* self, float dt) {
+    const float left = self->field_54.left;
+    if (dt >= left) {
+        self->field_54.left = static_cast<float>(static_cast<T>(static_cast<T>(self->field_54.period) - dt) + left);
+        exe::BotApproach_RefreshTarget(self);
+    }
+    else self->field_54.left = static_cast<float>(static_cast<T>(left) - dt);
+    const auto director = [self] { return callVirtual<WeaponDirector*>(self->field_C.get(), 69); };
+    if (director() && ::weapons::director::ordersOf(director()).slots[0].order.address == game::exe::var::ai::moveOrder) {
+        self->field_6C = ::weapons::director::ordersOf(director()).slots[0].target.unknown14;
+    }
+    if (self->field_5C == 0) {
+        if (static_cast<T>(exe::GameTuning_GetSingleton()->field_370) * self->field_24 > self->distance_64) self->field_60 = -1.0f;
+        else {
+            const float x_268 = self->field_8->field_268;
+            if (static_cast<T>(static_cast<T>(exe::GameTuning_GetSingleton()->field_370) * self->field_24) + x_268 > self->distance_64) self->field_60 = static_cast<float>(static_cast<T>(self->field_60) - dt);
+        }
+        if (0.0f > self->field_60) self->field_5C = 1;
+        if (self->field_5C == 0) return;
+    }
+    callVirtual(self, 2);
+}
+void BotApproachMoveTo_Update(BotApproachMoveTo* self, float dt) {
+    if ((cpu().cw & 0x300) == 0) updateMoveTo<float>(self, dt); else updateMoveTo<double>(self, dt);
 }
 
 // 9C3990
@@ -145,6 +173,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachMoveTo_Save), "auto_ai", "BotApproachMoveTo_Save", GAME_MEMBER(BotApproachMoveTo_Save)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_Save), "auto_ai", "BotTaskMoveTo_Save", GAME_MEMBER(BotTaskMoveTo_Save)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_WaitValue), "auto_ai", "BotTaskMoveTo_WaitValue", GAME_MEMBER(BotTaskMoveTo_WaitValue)},
+    {EXE_ROW(fn::other::BSP_BotApproachMoveTo_Update), "auto_ai", "BotApproachMoveTo_Update", GAME_MEMBER(BotApproachMoveTo_Update)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_ConstructFromStream), "auto_ai", "BotTaskMoveTo_ConstructFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructFromStream)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_Describe), "auto_ai", "BotTaskMoveTo_Describe", GAME_MEMBER(BotTaskMoveTo_Describe)},
     {EXE_ROW(fn::ai::BSP_BotTaskMoveToForAttackMove_Construct), "auto_ai", "BotTaskMoveToForAttackMove_Construct", GAME_MEMBER(BotTaskMoveToForAttackMove_Construct)},

@@ -3,7 +3,7 @@
 #include "xnetwork8dd040e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork8dd040e {
+namespace game::xlayout8dd040e {
 namespace {
 // 8DD040
 SessionMessage62* SessionMessage62_Construct(SessionMessage62* self) {
@@ -144,21 +144,6 @@ SessionMessage62* SessionMessage62_ConstructObjFailed(SessionMessage62* self, s3
     return self;
 }
 
-// 8DE5F0
-void function_8DE5F0() {
-    CharacterString characterString{};
-    characterString.field_18 = 15;
-    characterString.field_14 = 0;
-    characterString.field_4 = 0;
-    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-    logic_error_std.field_0 = kTable_length_error_std;
-    exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
-    return;
-}
-
 // 8DEC10
 SessionMessage55Entry* SessionMessage55Entry_ReadProperties(SessionMessage55Entry* self, Object_18* object) {
     Ref<Object_18> local3{};
@@ -221,6 +206,7 @@ SessionMessage55Entry* SessionMessage55Entry_ReadProperties(SessionMessage55Entr
     }
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage62_Construct), "auto_network", "SessionMessage62_Construct", GAME_MEMBER(SessionMessage62_Construct)},
     {EXE_ROW(fn::network::SessionMessage62_MatchesType), "auto_network", "SessionMessage62_MatchesType", GAME_MEMBER(SessionMessage62_MatchesType)},
@@ -232,13 +218,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::messageRemovePlace), "auto_network", "SessionMessage60_ConstructObjRemovePosition", GAME_MEMBER(SessionMessage60_ConstructObjRemovePosition)},
     {EXE_ROW(fn::mission::messageCompleted), "auto_network", "SessionMessage61_ConstructObjCompleted", GAME_MEMBER(SessionMessage61_ConstructObjCompleted)},
     {EXE_ROW(fn::mission::messageFailed), "auto_network", "SessionMessage62_ConstructObjFailed", GAME_MEMBER(SessionMessage62_ConstructObjFailed)},
-    {EXE_ROW(fn::network::fn_8DE5F0), "auto_network", "function_8DE5F0", GAME_STDCALL(function_8DE5F0)},
     {EXE_ROW(fn::network::BSP_SessionMessage55Entry_ReadProperties), "auto_network", "SessionMessage55Entry_ReadProperties", GAME_MEMBER(SessionMessage55Entry_ReadProperties)},
 };
 extern "C" const x32::Fn k3a_008DD040 = GAME_MEMBER(SessionMessage62_Construct); extern "C" void k3_008DD040(x32::Cpu& c) { k3a_008DD040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DD780 = GAME_MEMBER(SessionMessage57_ConstructObjAddEntity); extern "C" void k3_008DD780(x32::Cpu& c) { k3a_008DD780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DD820 = GAME_MEMBER(SessionMessage58_ConstructObjRemoveEntity); extern "C" void k3_008DD820(x32::Cpu& c) { k3a_008DD820(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008DE5F0 = GAME_STDCALL(function_8DE5F0); extern "C" void k3_008DE5F0(x32::Cpu& c) { k3a_008DE5F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DEC10 = GAME_MEMBER(SessionMessage55Entry_ReadProperties); extern "C" void k3_008DEC10(x32::Cpu& c) { k3a_008DEC10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

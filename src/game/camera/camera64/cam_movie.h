@@ -565,8 +565,7 @@ template <class Game> void EditMovie(Game& g, float lastAxis1) {
     RewindTrack(g, kLookTrack);
     RewindTrack(g, kEyeTrack);
 }
-template <class Game> void StepMovie(Game& g) {
-    Movie c;
+template <class Game> void StepMovie(Game& g, Movie& c) {
     MovieIn in;
     g.LoadMovie(c, in);
     in.act = kMovieBegin;
@@ -583,4 +582,8 @@ template <class Game> void StepMovie(Game& g) {
     g.KeepMovie(c);
 }
 
+template <class Game> void StepMovie(Game& g) {
+    Movie movie;
+    StepMovie(g, movie);
+}
 }  // namespace cam64

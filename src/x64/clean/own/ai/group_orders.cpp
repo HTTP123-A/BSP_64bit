@@ -1,5 +1,6 @@
 // group_orders.cpp - giving a group its command, asking what it is busy with, and letting the command work from time to time.
 #include "commands.h"
+#include "director.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 #include "../exe/addresses.h"
@@ -9,7 +10,7 @@ void setCommand(Group* group, Command* command) {
     if (group->command) destroyCommand(group->command.get());
     setRef(group->command, command);
 }
-static void forwardOrder(Group* group, u32 order, const Target* target) { if (group->command) tellMemberOrder(group->command.get(), order, target); }
+static void forwardOrder(Group* group, u32 order, const void* target) { if (group->command) tellMemberOrder(group->command.get(), order, target); }
 
 // ---- what it is busy with
 static const Vec3& placeOf(const Group* group) { return static_cast<const MoveCommand*>(group->command.get())->place; }
@@ -40,8 +41,9 @@ static void updateGroup(Group* group) {
     if (group->members.isEmpty()) return;                                    // without a command the members are asked all the same (A2C833)
     for (Ref<Unit> unit : group->members)
         if (directorOf(unit.get())) {                                        // A2C7FD, A2C80D, A2C822: asked for its director three times, the target first
-            auto* const target = orderedTarget(directorOf(unit.get()));
-            forwardOrder(group, orderNow(directorOf(unit.get())), target);
+            ::weapons::OrderTarget target = orderedTarget(directorOf(unit.get()));
+            const u32 order = orderNow(directorOf(unit.get()));
+            forwardOrder(group, order, ::weapons::LentTarget(target).get());
         }
     if (group->nextTick > gameTime() || !group->command) return;            // the exe ended here without a command
     tickCommand(group->command.get());

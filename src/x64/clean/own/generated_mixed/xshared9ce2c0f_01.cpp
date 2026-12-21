@@ -1,3 +1,4 @@
+#include "own/planes/airframe.h"
 // xshared9ce2c0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared9ce2c0f_calls.h"
@@ -10,7 +11,7 @@ s32 TakeoffStateTakeoff_Step(TakeoffTask* self, float x1) {
     const s32 value_4 = self->field_4;
     const s32 value_42 = pointer<EntityPose>(value_4)->field_4;
     if (value_42 == 0) return value_4;
-    if (pointer<EntityPose>(value_42)->field_904 != 0) pointer<EntityPose>(value_42)->field_904 = 0;
+    game::planes::statusAt(u32(value_42)).isLanding = pointer<EntityPose>(value_42)->field_904 = 0;
     auto* planeClass_538 = pointer<EntityPose>(value_42)->planeClass_538.get();
     s32 value_BF4{};
     if (!call<bool>(u32(at<s32>(pointer<u8>(pointer<EntityPose>(value_42)->field_72C.table), 56)), value_42 + 1836)) {

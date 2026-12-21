@@ -1,6 +1,8 @@
 """test_rules.py : planted-case check of the 18.12 faultsim3 gate rules (python -B test_rules.py). Same code as gate.py (SEV / is_open / untested), kept as plain lines here: a copy that drifts
 fails the 'grep' check at the end (the gate.py lines must contain these exact rule texts)."""
 import os
+import runpy
+runpy.run_path(os.path.join(os.path.dirname(__file__), '../../checks/enabled_rows.py'))['check']()
 SEV = {'nocase': 1, 'diff': 2, 'abi': 3, 'crash': 3}
 OPEN = {'AAAAAAAA': SEV['diff'], 'BBBBBBBB': SEV['crash'], 'CCCCCCCC': 0}   # diff tracked, crash tracked, heap-only tracked
 def is_open(b): return b[0] in OPEN and SEV.get(b[3], 99) <= OPEN[b[0]]
@@ -14,6 +16,28 @@ assert not is_open(['ZZZZZZZZ', 'm', 'f', 'diff']), 'a new diff row must FAIL'
 assert not untested(['DDDDDDDD', 'm', 'f', 'nocase']), 'nocase after an equal (coverage lost) must FAIL'
 assert not untested(['EEEEEEEE', 'm', 'f', 'nocase']), 'nocase of a changed row must FAIL'
 assert untested(['FFFFFFFF', 'm', 'f', 'nocase'])
+import accepted as _acc                                                  # 21.12: a judge build without COMMIT.txt is refused (planted: no file, an empty one, a word that is no commit)
+class _R:
+    def __init__(s, rc, out): s.returncode, s.stdout = rc, out
+for _bad in (_R(0, ''), _R(1, ''), _R(0, 'none\n')):
+    try: _acc.commit_of('g_x', lambda c, _b=_bad: _b); raise AssertionError('a judge build without its commit was accepted')
+    except SystemExit: pass
+assert _acc.commit_of('g_x', lambda c: _R(0, '5e5662a2a1234\n')) == '5e5662a2a1234'
+assert '[ -s COMMIT.txt ] ||' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh must refuse a build without COMMIT.txt'
+import re, sys
+try: _acc.core_of('g_x', lambda c: _R(0, 'o4fs=x\n')); raise AssertionError('a judge build without core= was accepted')
+except SystemExit: pass
+_core = re.search(r'CORE=\$\{CORE:-\$HOME/bsp_ci/agents/faultsim/(core_\w+)\}', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'judge', 'build_judge.sh'), encoding='utf-8').read()).group(1)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'judge')); import core_pin
+_BIG = _acc.R + '/'
+assert core_pin.check(_BIG + _core) == [], 'the default judge core %s must equal the tree lifter in every FLRET function' % _core
+assert core_pin.check(_BIG + 'core_g2e6daa8a7b7_1216') == ['00C083D5', '0125162A'], 'planted: the 16.12 core (lifted before c644657e9) must be refused'
+try: core_pin.require(_BIG + 'core_g2e6daa8a7b7_1216'); raise AssertionError('an old judge core was accepted')
+except SystemExit: pass
+import disk_space
+disk_space.selftest()                                                       # 21.12: the free space of big before an upload (planted full disks)
+import gate_verdicts
+gate_verdicts.selftest()                                                    # with the planted crash row without a proof
 import heap_rules
 FS = lambda va, side, kind: '%s\t3\t%s\t%s\ttext\t' % (va, side, kind)
 assert heap_rules.heap_fail([FS('AAAAAAAA', 'CPP', 'OVERRUN')], set(), set()) == ['AAAAAAAA'], 'a new C++ overrun must FAIL'
@@ -24,7 +48,7 @@ assert heap_rules.heap_fail([FS('AAAAAAAA', 'BOTH', 'OVERRUN')], set(), set()) =
 assert heap_rules.heap_fail([FS('AAAAAAAA', 'CPP', 'NOT A LIVE GUEST BLOCK')], set(), {'AAAAAAAA'}) == [], 'a tracked free-kind row passes'
 assert heap_rules.heap_fail([FS('ZZZZZZZZ', 'CPP', 'NOT A LIVE GUEST BLOCK')], set(), {'AAAAAAAA'}) == ['ZZZZZZZZ'], 'a new free-kind row must FAIL'
 g = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gate.py'), encoding='utf-8').read()
-for t in ("import heap_rules; return heap_rules.heap_fail(fs, knownrows, set(OPEN))", "def is_open(b): return b[0] in OPEN and SEV.get(b[3], 99) <= OPEN[b[0]]", "def untested(b): return b[3] == 'nocase' and STATE.get(b[0], [b[0], ''])[1] != 'equal' and b[0] not in CHANGED", "SEV = {'nocase': 1, 'diff': 2, 'abi': 3, 'crash': 3}"):
+for t in ("gv.crash_stays(b, PROOFS) and (is_open(b) or was(b))", "gv.crash_stays(l.split('\\t'), PROOFS, captured=True)", "PROOFS[q[0]] = gv.crash_proof(l)", "import heap_rules; return heap_rules.heap_fail(fs, knownrows, set(OPEN))", "def is_open(b): return b[0] in OPEN and SEV.get(b[3], 99) <= OPEN[b[0]]", "def untested(b): return b[3] == 'nocase' and STATE.get(b[0], [b[0], ''])[1] != 'equal' and b[0] not in CHANGED", "SEV = {'nocase': 1, 'diff': 2, 'abi': 3, 'crash': 3}"):
     assert t in g, 'gate.py drifted from test_rules.py: ' + t[:50]
 
 # heapfree 19.12: the rows whose frees of made-up pointers were fixed (the C++ lacked the exe's checked-iterator tests, call 00BF6713) stay OUT of open_baseline.tsv:
@@ -138,6 +162,21 @@ else:
     assert subprocess.run(_thunk, capture_output=True).returncode == 0
     _lost = subprocess.run(_thunk + ['--plant', '0072E6D0'], capture_output=True, text=True)
     assert _lost.returncode == 1 and '006E35A0' in _lost.stdout, _lost.stdout
+    # A lost guard must also fail through two tail jumps and a hand-written adapter.
+    _names = {}
+    with open(os.path.join(_here, '../../../src/game/exe/exe.tsv'), encoding='utf-8') as _table:
+        for _line in _table:
+            if _line.startswith('fn\t'):
+                _, _address, _name, *_ = _line.split('\t')
+                _names[_name] = '%08X' % int(_address, 16)
+    # (22.12 H1 B2b: the observer chain 925C90 -> 696340 -> 695F90 became host code, own/shared/observers.cpp; the movie skip chain stands in:
+    # 4F8960 jumps to the movie skip AB04A0, written by hand (filmSkip), which jumps to the checked AB00C0)
+    _caller = _names['menu::fn_4F8960']
+    _chain = _ic[:-1] + [_caller]
+    _ok = subprocess.run(_chain, capture_output=True, text=True)
+    assert _ok.returncode == 0 and '0 without' in _ok.stdout, _ok.stdout
+    _lost = subprocess.run(_chain + ['--plant', _names['guiMovie::clearSubtitles']], capture_output=True, text=True)
+    assert _lost.returncode == 1 and _caller in _lost.stdout, _lost.stdout
     for _va in ('0050B440', '0050B730', '00A9E400', '00ABE1D0', '004A5B30', '0048A5A0'):
         assert not any(l.startswith(_va + '\t') for l in open(os.path.join(_here, 'iter_baseline.tsv'), encoding='utf-8')), _va + ' is fixed: it must not sit in iter_baseline.tsv'
 # gate1095: the nocase confirm (gate_verdicts.confirm_nocase, planted lines in its selftest) and its use in gate.py
@@ -391,7 +430,172 @@ assert 'if ((u64)b + i >= image_end_) return false;' in open(os.path.join(_here,
 _cm = open(os.path.join(_here, '..', 'judge', 'eps', 'patch_callmatch.py'), encoding='utf-8').read()
 for _t in ('ORA_CALLMATCH', '0xFEFEFEFEu && callmatch_()'):
     assert _t in _cm, 'patch_callmatch.py lost its rule: ' + _t
-assert 'O=${O4FS:-$JD/o4fs44}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs44'
+# W1 20.12 (weapon twins): o4fs45 = o4fs44 + patch_twincall.py: while the exe's code runs inside a twin row (a callee by address), the shell holds the owner's words, and the owner takes them back after it.
+# And a start with valid objects for every row of Gun and Projectile that takes an object: the import refuses a made-up one (class tables, back links), so without a start the row is nocase with 0 cases.
+_rc45 = [l.split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs45\t')]
+assert len(_rc45) == 1 and _rc45[0] == _rc44[0] + ['patch_twincall.py'], 'o4fs.txt: o4fs45 must be o4fs44 + patch_twincall.py'
+_wt = os.path.join(_here, '..', '..', '..')
+_wread = lambda *p_: open(os.path.join(_wt, *p_), encoding='utf-8').read()
+def _twin_start_problems(_tables, _starts, _marshal, _twin):
+    _bad = []
+    for _type, _table in _tables.items():
+        _bad += ['%s row %s has no valid start state' % (_type, _l.split('\t')[1]) for _l in _table.splitlines() if _l.startswith('row\t') and _l.split('\t')[3].split()[0] != 'make' and '%08X' % int(_l.split('\t')[1], 16) not in _starts]
+    _bad += ['marshal.h lost ' + _t for _t in ('if constexpr (kMeets) addMeeting(&leaveAll, &comeBackAll);', 'kMeets = M::kContainerCount == 0;', 'addMeeting(&exportFixed, &comeBack);', 'if (!taken) return;') if _t not in _marshal]
+    _bad += ['twin.cpp lost ' + _t for _t in ('void fs_twin_leave()', 'void fs_twin_return()') if _t not in _twin]
+    return _bad
+_wtab = {_t: _wread('tools', 'native64', 'types', _t + '.tsv') for _t in ('Gun', 'Projectile')}
+_wbr = _wread('src', 'x64', 'clean', 'own', 'native64', 'marshal.h')
+_wtw = _wread('src', 'x64', 'clean', 'own', 'native64', 'twin.cpp')
+assert _twin_start_problems(_wtab, _owner, _wbr, _wtw) == [], 'weapon twins: ' + '; '.join(_twin_start_problems(_wtab, _owner, _wbr, _wtw))
+assert any('6E25A0' in _x for _x in _twin_start_problems(_wtab, {k: v for k, v in _owner.items() if k != '006E25A0'}, _wbr, _wtw)), 'planted: a projectile row without a start must FAIL'
+assert len(_twin_start_problems(_wtab, {k: v for k, v in _owner.items() if v != 'setup_weapon_twins.cpp'}, _wbr, _wtw)) > 60, 'planted: the start file gone must FAIL'
+assert _twin_start_problems(_wtab, _owner, _wbr.replace('if constexpr (kMeets) addMeeting', '//'), _wtw), 'planted: types that do not meet their callees must FAIL'
+for _t in ('if (!g_twin_crosses || !fs_twin_leave) { dispatch_(c, va); return; }', 'fs_twin_leave(); dispatch_(c, va); fs_twin_return(); }', 'x32::g_twin_crosses = 1; g_twin_body(c); x32::g_twin_crosses = 0;'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_twincall.py'), 'patch_twincall.py lost its rule: ' + _t
+print('test_rules weapon twins ok: starts for every row of Gun and Projectile, all types meet their callees, o4fs45 (4 plants caught)')
+_rc46 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs46\t')]
+assert len(_rc46) == 1 and _rc46[0] == _rc44[0] + ['patch_twinstop.py'], 'o4fs.txt: o4fs46 must be o4fs44 + patch_twinstop.py'
+for _t in ('(g_twin->mode & 8)', 'fs_low_again(); g_twin_body(c)', 'if (g_twin && !g_twin_exits++)'):
+    assert _t in open(os.path.join(_here, '..', 'judge', 'eps', 'patch_twinstop.py'), encoding='utf-8').read(), 'patch_twinstop.py lost its rule: ' + _t
+_rc47 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs47\t')]
+assert len(_rc47) == 1 and _rc47[0] == _rc46[0] + ['patch_twincall.py'], 'o4fs.txt: o4fs47 must be o4fs46 + patch_twincall.py'
+# W1 20.12 (camera, ships, planes): o4fs48 = o4fs47 + patch_twinall.py: the same for every row and every type with an owner; ownerStop says its reason.
+_rc48 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs48\t')]
+assert len(_rc48) == 1 and _rc48[0] == _rc47[0] + ['patch_twinall.py'], 'o4fs.txt: o4fs48 must be o4fs47 + patch_twinall.py'
+for _t in ('x32::g_twin_crosses = 1; g_twin_body(c); x32::g_twin_crosses = 0; fs_twin_export_all();', 'body = twin_body_; } else if (twin_on_() && fs_twin_export_all) { g_twin_body = body; body = any_body_; }', 'twin_words_back_(f, s); }', 'fs_owner_sink(owner_said_);'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_twinall.py'), 'patch_twinall.py lost its rule: ' + _t
+for _t in ('if (setup) { vary_first_(va, seed, setup); R_ = r; setup(c, self); }', 'if (is_hand_(s)) vary_globals(va, seed);', 'if (!is_hand_(s)) vary_globals(va, seed);', 'OFF in replace.ini'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_twinall.py'), 'patch_twinall.py lost its rule: ' + _t
+import re
+# Camera steps: a start must give the camera the table of a class of camera64_table.h, else the row compares the exe with itself (12 rows were "equal" that way until 20.12).
+def _camera_start_problems(table, names, starts):
+    rows = re.findall(r'CAM64_(?:SHIP|VIEW)_ROW\("\w+", int\(([\w:]+)\), (?:int\([\w:]+\), )?int\(([\w:]+)\)', table) + [(a, c) for a, b, c in re.findall(r'\{"\w+", int\(([\w:]+)\), int\(([\w:]+)\), int\(([\w:]+)\)', table)]
+    given = {int(v, 16): int(t, 16) for v, t in re.findall(r'\(\{0x([0-9A-F]{8})\}, camera<0x([0-9A-F]+)', starts)}
+    bad = [] if len(rows) == 12 else ['camera64_table.h: %d rows read, not 12' % len(rows)]
+    for t, f in rows:
+        t, f = names.get(t.split('::exe::')[1]), names.get(f.split('::exe::')[1])
+        if f is None or t is None or given.get(f) != t: bad.append('%s: no start with the table %s' % ('%08X' % f if f else f, '%06X' % t if t else t))
+    return bad
+def _exe_addresses(text):
+    out, at = {}, []
+    for line in text.splitlines():
+        m = re.match(r'\s*namespace ([\w:]+)\s*\{', line)
+        if m and '}' not in line: at.append(m[1]); continue
+        if re.match(r'\s*\}', line) and at: at.pop(); continue
+        m = re.match(r'\s*inline constexpr uint32_t (\w+) = 0x([0-9A-Fa-f]+);', line)
+        if m: out['::'.join(at + [m[1]]).split('exe::')[-1]] = int(m[2], 16)
+    return out
+_cam = (_wread('src', 'game', 'features', 'camera64_table.h'), _exe_addresses(_wread('src', 'x64', 'clean', 'own', 'exe', 'addresses.h')), _wread('tools', 'faultsim', 'judge', 'starts', 'setup_cameras.cpp'))
+assert not _camera_start_problems(*_cam), _camera_start_problems(*_cam)
+assert len(_camera_start_problems(_cam[0], _cam[1], _cam[2].replace('camera<0xCF4410', 'camera<0xCF4411'))) == 1, 'plant: a start with another table must fail'
+assert len(_camera_start_problems(_cam[0], _cam[1], _cam[2].replace('({0x00434140}, ', '({0x00434141}, '))) == 1, 'plant: a camera without a start must fail'
+assert "gfn_rewrite" in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the guest calls of the src/game headers are not rewritten'
+# B10.104 gate 20.12: o4fs49 = o4fs47 + patch_gamestates.py: a script gets an entity as a table with the object in Ptr / Pointer (no bare object), and padding the exe never wrote is not compared.
+_rc49 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs49\t')]
+assert len(_rc49) == 1 and _rc49[0] == _rc47[0] + ['patch_gamestates.py'], 'o4fs.txt: o4fs49 must be o4fs47 + patch_gamestates.py'
+_rc50 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs50\t')]
+assert len(_rc50) == 1 and _rc50[0] == _rc48[0] + ['patch_gamestates.py', 'patch_timecut.py'], 'o4fs.txt: o4fs50 must be o4fs48 + patch_gamestates.py + patch_timecut.py'
+# 21.12 o4fs52 = o4fs50 + patch_keep.py: words a start keeps (keep() in starts/setup.h) and answers a start fixed are never changed by the odd-case edit
+_rc52 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs52\t')]
+assert len(_rc52) == 1 and _rc52[0] == _rc50[0] + ['patch_keep.py'], 'o4fs.txt: o4fs52 must be o4fs50 + patch_keep.py'
+_rc53 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs53\t')]
+assert len(_rc53) == 1 and _rc53[0] == _rc52[0] + ['patch_freshlive.py'], 'o4fs.txt: o4fs53 must be o4fs52 + patch_freshlive.py'
+def _freshlive_plant():   # 21.12: a byte where the normal ends of exe and C++ differ is no fresh-memory finding; planted: the old condition (patch not applied) is caught
+    import importlib.util, tempfile; sp = importlib.util.spec_from_file_location('pf', os.path.join(_here, '..', 'judge', 'eps', 'patch_freshlive.py'))
+    old = 'bool byte_ = false; for (int b_ = 0; b_ < 32; b_ += 8) if (((v1 ^ v3) >> b_ & 255) && !((e1 ^ e2) >> b_ & 255) && (!xn_ || x)) byte_ = true;'
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/cmp.cpp', 'w').write(old); import sys as _s, runpy as _r; a = _s.argv; _s.argv = ['x', d]
+        try: _r.run_path(sp.origin, run_name='__main__')
+        finally: _s.argv = a
+        new = open(d + '/cmp.cpp').read()
+    assert '!((v1 ^ e1) >> b_ & 255)' in new and 'same_ = false' in new and old != new, 'patch_freshlive does not add the tests that both sides ended the same (the byte, and the whole block)'
+_freshlive_plant()
+_rc54 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs54\t')]
+assert len(_rc54) == 1 and _rc54[0] == _rc53[0] + ['patch_removednear.py'], 'o4fs.txt: o4fs54 must be o4fs53 + patch_removednear.py'
+def _removednear_plant():   # 21.12: a removed stop has no near-part (it was a library address that changed with seed and count); planted: the old how() (patch not applied) is caught
+    import importlib.util, tempfile; sp = importlib.util.spec_from_file_location('pr', os.path.join(_here, '..', 'judge', 'eps', 'patch_removednear.py'))
+    old = 'if (cpp && e.status == OTHER && !e.note.empty()) return fmt("stops: %s (near %X)", e.note.c_str(), e.at);'
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/cmp.cpp', 'w').write(old); import sys as _s, runpy as _r; a = _s.argv; _s.argv = ['x', d]
+        try: _r.run_path(sp.origin, run_name='__main__')
+        finally: _s.argv = a
+        new = open(d + '/cmp.cpp').read()
+    assert old != new and 'e.note.rfind("our owner code: removed: ", 0) == 0 ? fmt("stops: %s", e.note.c_str())' in new and '(near %X)' in new, 'patch_removednear: a removed stop must lose the near-part, every other stop must keep it'
+    import weigh as _w; assert getattr(_w, 'STOPPED', 'C++ stops: our owner code: removed: ') == 'C++ stops: our owner code: removed: ', 'weigh.STOPPED (b1107 on) no longer matches the removed stop text'
+_removednear_plant()
+_rc55 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs55\t')]
+assert len(_rc55) == 1 and _rc55[0] == _rc54[0] + ['patch_twinalso.py'], 'o4fs.txt: o4fs55 must be o4fs54 + patch_twinalso.py'
+def _twinalso_plant():   # 21.12: twin_also imports the other object's owner before BOTH kinds of C++ body, stops on a refused import or an unknown row, and is cleared per case; planted: the unpatched core is changed in all four places
+    import importlib.util, tempfile; sp = importlib.util.spec_from_file_location('pt', os.path.join(_here, '..', 'judge', 'eps', 'patch_twinalso.py'))
+    old = ('static u32 twin_self_(const Cpu& c) {\n    fs_low_again(); x32::g_twin_crosses = 1; g_twin_body(c);\n'
+           'static void any_body_(Cpu& c) { x32::g_twin_crosses = 1;\nstatic void new_case(u32 va, u64 seed, Cpu& c, Setup s, u16 cw) { g_fixed.clear();\n')
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/cmp.cpp', 'w').write(old); import sys as _s, runpy as _r; a = _s.argv; _s.argv = ['x', d]
+        try: _r.run_path(sp.origin, run_name='__main__')
+        finally: _s.argv = a
+        new = open(d + '/cmp.cpp').read()
+    assert new.count('also_in_();') == 2 and 'g_also.clear();' in new and 'stop(WILD); }\n    if (!r->import_shell(x[0], fs_twin_known' in new and 'twin_also names no twin row' in new, 'patch_twinalso: the import of other objects is missing in a body, not cleared per case, or does not stop on a refusal'
+_twinalso_plant()
+_rc56 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs56\t')]
+assert len(_rc56) == 1 and _rc56[0] == _rc55[0] + ['patch_caseshowpool.py'], 'o4fs.txt: o4fs56 must be o4fs55 + patch_caseshowpool.py'
+def _caseshowpool_plant():   # 21.12 (Codex): the case show prints the start words of pool objects (kind 0); planted: patch_caseshow's own object loop, which skips them, must change so that only kind 7 is skipped
+    import re as _re, tempfile, runpy as _r, sys as _s
+    show = open(os.path.join(_here, '..', 'judge', 'eps', 'patch_caseshow.py'), encoding='utf-8').read(); old = _re.search(r'\n( +if \(o\.kind == 0 \|\| o\.kind == 7\) continue;[^\n]*)\n', show)
+    assert old, 'patch_caseshow.py: the object loop of the case show is not where patch_caseshowpool expects it'
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/cmp.cpp', 'w').write('x\n' + old.group(1) + '\ny\n'); a = _s.argv; _s.argv = ['x', d]
+        try: _r.run_path(os.path.join(_here, '..', 'judge', 'eps', 'patch_caseshowpool.py'), run_name='__main__')
+        finally: _s.argv = a
+        new = open(d + '/cmp.cpp').read()
+    assert 'o.kind == 0' not in new and 'if (o.kind == 7) continue; if (all) {' in new, 'patch_caseshowpool: a pool object (kind 0) still prints no start words'
+_caseshowpool_plant()
+_rc57 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs57\t')]
+assert len(_rc57) == 1 and _rc57[0] == _rc56[0] + ['patch_keepedge.py'], 'o4fs.txt: o4fs57 must be o4fs56 + patch_keepedge.py'
+def _keepedge_plant():   # 21.12: the made-up edge edit (fs_edge_madeup) must drop kept words before its pick; planted: the unpatched fs_edge_madeup text is caught
+    import tempfile, runpy as _r, sys as _s
+    old = ('static bool kept_(u32 a, u32 n) { return false; }\nstatic int g_keep_skips = 0;\nstatic void fs_edge_madeup(u32 va, u32 k, Cpu& c) {\n'
+           '    if (W.empty()) return; u32 h = va * 2654435761u ^ (k >> 2) * 40503u; h ^= h >> 13;\n')
+    assert 'W.erase(' not in old.split('fs_edge_madeup')[1], 'plant: the unpatched text must have no kept filter'
+    with tempfile.TemporaryDirectory() as d:
+        open(d + '/cmp.cpp', 'w').write(old); a = _s.argv; _s.argv = ['x', d]
+        try: _r.run_path(os.path.join(_here, '..', 'judge', 'eps', 'patch_keepedge.py'), run_name='__main__')
+        finally: _s.argv = a
+        new = open(d + '/cmp.cpp').read()
+    body = new.split('fs_edge_madeup')[1]
+    assert body.index('return kept_(w, 4); }), W.end());') < body.index('if (W.empty()) return;') and 'g_keep_skips +=' in body and 'ORA_KEEP_DBG' in body, 'patch_keepedge: fs_edge_madeup still edits a kept word (no kept filter before the pick)'
+_keepedge_plant()
+assert 'O=${O4FS:-$JD/o4fs57}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs57 (o4fs56 + patch_keepedge; the patch_keep texts below stay in it)'
+for _t in ('if (kept_(a, (u32)e.bytes)) {', 'return kept_(w, (u32)e.bytes); }), W.end());', '&& !fixed_(z[0])) {', 'g_kept.clear();'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_keep.py'), 'patch_keep.py lost its rule: ' + _t
+assert 'inline void keep(u32 at, u32 bytes) { g_kept.push_back({at, bytes}); }' in _wread('tools', 'faultsim', 'judge', 'starts', 'setup.h'), 'setup.h: keep() is gone'
+for _t in ('g_alarm_times = 10;', 'why = "cut by time (ten times the limit) with old memory', 'why = "cut by time (ten times the limit) with zeros'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_timecut.py'), 'patch_timecut.py lost its rule: ' + _t
+for _t in ("k == \\'Ptr\\' or k == \\'Pointer\\'", '(exe >> 8 == 0xEEEEEEu && !((exe ^ cpp) & 0xFFu)) || (exe >> 16 == 0xEEEEu && !((exe ^ cpp) & 0xFFFFu))'):
+    assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_gamestates.py'), 'patch_gamestates.py lost its rule: ' + _t
+# 20.12: the light list (the judge core differs) must hold the rows the build changed, and they come before what older gates left over.
+def _pick_problems(_src):
+    import random
+    _space = {'random': random}; exec(_src[_src.index('def pick('):_src.index('full_rows, later, room = pick(')], _space)
+    _rows, _rest, _left = _space['pick'](['a', 'b'], ['new1', 'new2'], ['old%d' % _i for _i in range(50)], 6, 'x')
+    _bad = [] if {'a', 'b', 'new1', 'new2'} <= _rows and len(_rows) == 6 and len(_rest) == 48 and _left == 0 else ['fastlist.py: a changed row is put off: %s' % sorted(_rows)]
+    return _bad + ['fastlist.py: the list does not compare the objects when the judge differs (%s)' % _t for _t in ('if FNI and P:', "if P else []):   # also when") if _t not in _src]
+_fast = _wread('tools', 'faultsim', 'gate', 'fastlist.py')
+assert not _pick_problems(_fast), _pick_problems(_fast)
+assert _pick_problems(_fast.replace('if FNI and P:', 'if FNI and P and not LIGHT:')), 'planted: a light list without the changed rows must FAIL'
+_g0 = "(sorted(set(changed) - rows_), [v for v in carried if v not in changed and v not in critical])"; assert _g0 in _fast
+assert _pick_problems(_fast.replace(_g0, "([v for v in carried if v not in changed and v not in critical], sorted(set(changed) - rows_))")), 'planted: leftovers before the changed rows must FAIL'
+# B10.104: the Linux host gate said FAIL for all seven groups, because gun.h and flight.cpp had moved their words into owners whose files were not in its list: sim was not linked. The files that hold an
+# owner of a file in the list are in the list, too, and the gate names a link that failed.
+def _linux_owner_problems(_list):
+    _bad = []
+    for _user, _owners in (('own/weapon_cpp.cpp', ('own/weapons/gun_bridge.cpp',)), ('own/weapons/shots/flight.cpp', ('own/weapons/projectile_bridge.cpp', 'own/weapons/projectile/projectile.cpp'))):
+        if 'echo %s;' % _user in _list: _bad += ['linux_sim.sh: %s is linked without %s' % (_user, _o) for _o in _owners if 'echo %s;' % _o not in _list]
+    if '[ -x ./sim ] ||' not in _list: _bad.append('linux_sim.sh: a failed link is not named')
+    return _bad
+_lsh = _wread('src', 'x64', 'clean', 'linux', 'linux_sim.sh')
+assert not _linux_owner_problems(_lsh), _linux_owner_problems(_lsh)
+assert len(_linux_owner_problems(_lsh.replace('echo own/weapons/projectile_bridge.cpp;', ''))) == 1, 'planted: an owner left out of the Linux host must FAIL'
+assert len(_linux_owner_problems(_lsh.replace('[ -x ./sim ] ||', ''))) == 1, 'planted: a link that fails in silence must FAIL'
 # zerocase1219 ZEROCASE2: constructor starts (judge/starts/exe_call.h + setup_zero_ctor.cpp: 'this' built by the exe's own operator new + class constructor). Plant = the judge
 # of the same tree without the file: the 6 rows are nocase again (out/zc2a vs zc2c on big).
 _zc = open(os.path.join(_sd, 'setup_zero_ctor.cpp'), encoding='utf-8').read()
@@ -425,40 +629,60 @@ assert _norm(_sj) == _norm(_st), 'FsTwinRow differs between judge/eps/patch_twin
 _mg = os.path.join(_root, 'tools', 'native64', 'marshal_gen.py')
 _r = subprocess.run([_sys.executable, '-B', _mg, 'check'], capture_output=True, text=True); assert _r.returncode == 0, 'marshal_gen check: ' + _r.stdout + _r.stderr
 _r = subprocess.run([_sys.executable, '-B', _mg, 'selftest'], capture_output=True, text=True); assert _r.returncode == 0, 'marshal_gen selftest: ' + _r.stdout + _r.stderr
-# the pilot: OcclusionQuery's 8 rows are twins, the game adopts through the generated import (one path), no hand import left
+# 21.12 (9EB660): a pointer word an owner follows that a start sets must be kept, or the odd-case edit makes a start the game never has (start_keeps.py; planted: the 9EB660 start without its keep)
+for _a in ('selftest', 'check'):
+    _r = subprocess.run([_sys.executable, '-B', os.path.join(_here, 'start_keeps.py'), _a], capture_output=True, text=True); assert _r.returncode == 0, 'start_keeps ' + _a + ': ' + _r.stdout + _r.stderr
+print('test_rules start_keeps ok: every owner pointer word a start sets is kept (2 plants caught)')
+# the pilot: OcclusionQuery's 9 rows are twins, the game adopts through the generated import (one path), no hand import left
 _ps = open(os.path.join(_root, 'src', 'x64', 'clean', 'own', 'render', 'passes.cpp'), encoding='utf-8').read()
 assert 'native64::OcclusionQueryMarshal::importFrom(*self, o, game)' in _ps and 'native64::registerTwin<Query, QueryOwner, native64::OcclusionQueryMarshal, &queries>()' in _ps, 'passes.cpp: the query no longer goes through its twin marshaller'
 assert 'self->oldState' not in _ps and 'self->oldMade' not in _ps, 'passes.cpp: a hand import of the query shell is back (the marshaller is the one path)'
 _oq = open(os.path.join(_root, 'tools', 'native64', 'types', 'OcclusionQuery.tsv'), encoding='utf-8').read()
-assert sorted(l.split('\t')[1] for l in _oq.splitlines() if l.startswith('row\t')) == sorted(['B5FE90', 'B5FDA0', 'B5FE20', 'B5FE60', 'B5FC30', 'B5FC60', 'B5FCA0', 'B5FCE0']), 'OcclusionQuery.tsv: the 8 query rows must stay twins'
+assert sorted(l.split('\t')[1] for l in _oq.splitlines() if l.startswith('row\t')) == sorted(['B5FE90', 'B5FDA0', 'B5FE20', 'B5FE60', 'B5FC30', 'B5FC60', 'B5FCA0', 'B5FCE0', 'B5FE40']), 'OcclusionQuery.tsv: the 9 query rows must stay twins'
 # case show (coordinator 20.12): the dump checker and its plants; the patch prints every section the checker wants
 _r = subprocess.run([_sys.executable, '-B', os.path.join(_jd, 'case_show_check.py'), '--selftest'], capture_output=True, text=True); assert _r.returncode == 0, 'case_show_check selftest: ' + _r.stdout + _r.stderr
 print('test_rules twin ok: o4fs41 recipe + default, patch_twin rules, FsTwinRow judge == tree, marshal_gen check + plants, OcclusionQuery pilot, case show checker')
 # native64 ratchet 19.12 (Step 2a S0): player.py runs tools/checks/native64_ratchet.py as a fatal check next to host_locals; a dropped line = counts may rise unseen. Plants: tools/checks/native64_ratchet.py --self-test
 _pl = open(os.path.join(_here, '..', '..', 'build', 'player.py'), encoding='utf-8').read()
-assert "REPO + '/tools/checks/native64_ratchet.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)" in _pl and "if r.returncode: sys.exit('native64_ratchet.py failed:" in _pl, 'player.py lost the native64_ratchet fatal check'
+assert "jobs.append(('native64_ratchet', [REPO + '/tools/checks/native64_ratchet.py']))" in _pl, "player.py lost native64_ratchet"
 assert _pl.index('native64_ratchet.py') > _pl.index('host_locals.py') and _pl.index('native64_ratchet.py') < _pl.index('test_utf8_widen.py'), 'native64_ratchet must run next to host_locals'
 # S3a 20.12 (Step 2a, the first native object): player.py builds and runs the unit test of the marshal rules and of OceanLife with its plants; the settings are filled where the exe sets the word
-assert "REPO + '/tools/checks/native64_unit.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)" in _pl and "if r.returncode: sys.exit('native64_unit.py --selftest failed:" in _pl, 'player.py lost the native64_unit fatal check'
+assert "jobs.append(('native64_unit', [REPO + '/tools/checks/native64_unit.py', '--selftest']))" in _pl, "player.py lost native64_unit"
 _own = os.path.join(_root, 'src', 'x64', 'clean', 'own')
 # 20.12 (B10.99 stopped at every start): the functions with a boot marker / the engine log run as TRANSLATED code (set_fn "refused: belongs to mark"), their C++ body never runs.
 # So nothing made by hand may live in such a body. Planted: the old fillSettings line of 73D410.
 import re as _re
 _boot = [open(os.path.join(_root, 'src', 'x64', 'boot', f), encoding='utf-8').read() for f in ('hooks.cpp', 'engine_log.cpp')]
-_hooked = sorted({int(v, 16) for t in _boot for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', t)}); assert 0x73D410 in _hooked and len(_hooked) >= 14, 'boot markers not found: %d' % len(_hooked)
+_hooked = sorted({int(v, 16) for t in _boot for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', t)}); assert 0x73D410 in _hooked and len(_hooked) == 10, 'boot markers not found: %d' % len(_hooked)
 def _by_hand(text, va):
     m = _re.search(r'^// 0*%X\b.*?$(.*?)(?=^// [0-9A-F]{6}\b|\Z)' % va, text, _re.S | _re.M); return bool(m) and 'by hand' in m.group(1)
-_seen = 0
+# 20.12 evening: the three menu functions are marked AFTER the rows (wrap_fn), so their C++ runs. A marker may not take a place again beyond the start-up list; planted below.
+_TAKEN = {0x73CE20, 0x73D410, 0x738360, 0x73CB10, 0xBECEE0, 0x4254B0, 0xBFE2B6, 0xC053DC, 0xC0D36C, 0xBFBC47}   # start of the program and logs: to be turned into ROUND one by one
+def _takes(text): return {int(v, 16) for v in _re.findall(r'(?:\bON|\bset_fn)\(0x([0-9A-Fa-f]+)', text)} - _TAKEN
+assert not _takes(''.join(_boot)), 'a boot marker takes the place of a C++ row: %s' % sorted(map(hex, _takes(''.join(_boot))))
+assert _takes(_boot[0].replace('ROUND(0x584AE0', 'ON(0x584AE0')) == {0x584AE0}, 'planted: a marker on the main menu must FAIL'
+_mn = open(os.path.join(_root, 'src', 'x64', 'boot', 'main.cpp'), encoding='utf-8').read(); assert 'replace_install(); boot_marks();' in _mn, 'the markers must come after the rows'
+_round = {0x584AE0, 0x588460, 0x5884A0, 0x8F81F0, 0xBEC1A0, 0xBECE70}
+for _va in _round:
+    _mark = 'ROUND(0x%X,' % _va
+    assert _boot[0].split('void boot_marks() {')[1].split('}')[0].count(_mark) == 1
+    assert _takes(_boot[0].replace(_mark, _mark.replace('ROUND', 'ON'))) == {_va}
+assert set(_hooked) == _TAKEN
+assert 'enter_4254B0' not in open(os.path.join(_own, 'lanec_script', 'xscript414eb0_01.cpp'), encoding='utf-8').read()
+_marked_bodies = set()
 for _d, _, _fs in os.walk(_own):
     if not os.path.basename(_d).startswith(('generated_', 'lanec_')): continue
     for _f in _fs:
         if not _f.endswith('.cpp'): continue
         _t = open(os.path.join(_d, _f), encoding='utf-8').read()
-        for _va in _hooked:
+        for _va in [*_hooked, 0x8F81F0]:
             if '// %X' % _va not in _t: continue
-            _seen += 1; assert not _by_hand(_t, _va), '%s: hand-made code in the body of %X, which a boot marker owns: it never runs (boot/hooks.cpp)' % (_f, _va)
+            _marked_bodies.add(_va)
+            if _va not in _hooked: continue
+            assert not _by_hand(_t, _va), '%s: hand-made code in the body of %X, which a boot marker owns: it never runs (boot/hooks.cpp)' % (_f, _va)
             if _va == 0x73D410: assert 'g_F8D398 = g_F88A0C;' in _t and _by_hand(_t.replace('g_F8D398 = g_F88A0C;', 'fillSettings(g_F8D398 = g_F88A0C);   // by hand'), _va), 'planted: hand-made code in 73D410 must FAIL'
-assert _seen >= 6, 'bodies of marked functions found: %d' % _seen
+assert _marked_bodies == {0x73CE20, 0x73D410, 0xBECEE0, 0x8F81F0}, _marked_bodies
+assert _boot[1].count('static void log_(Cpu& c)') == 1 and 'set_fn(0x4254B0, log_,' in _boot[1]
 assert 'bridge::takeSettings();' in open(os.path.join(_own, 'ocean', 'field_life.cpp'), encoding='utf-8').read(), 'a sea no longer takes F8D398 when it is made'
 _br = open(os.path.join(_own, 'ocean', 'field_life_bridge.cpp'), encoding='utf-8').read()
 assert 'OceanLifeMarshal::importFrom(*shell, taken, game)' in _br and 'native64::registerTwin<Legacy32_OceanLife, OceanLife, OceanLifeMarshal, &seas, native64::FixedTwin<' in _br, 'field_life_bridge.cpp: the sea no longer goes through its twin marshaller, or its rows lost the settings twin'
@@ -552,7 +776,7 @@ _un = open(os.path.join(_root, 'tools', 'checks', 'native64_unit.py'), encoding=
 assert _rt and all(len(r) == 7 and all(x.strip() for x in r) for r in _rt), 'retired_ranges.tsv: every line has all seven fields, the two plant results among them'
 assert all(r[6] in _un for r in _rt), 'retired_ranges.tsv: plant 2 names a plant of native64_unit.py'
 _pl = open(os.path.join(_root, 'tools', 'build', 'player.py'), encoding='utf-8').read()
-assert "REPO + '/tools/checks/retired_ranges.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)" in _pl and "if r.returncode: sys.exit('retired_ranges.py failed:" in _pl, 'player.py lost the retired_ranges fatal check'
+assert "jobs.append(('retired_ranges', [REPO + '/tools/checks/retired_ranges.py', '--selftest']))" in _pl, "player.py lost retired_ranges"
 print('test_rules S4 ok: curves from the effects owner, a generation per place, the range retired once, stop mode, twin rows, retired_ranges.tsv with its plants, player.py runs it')
 
 # S4 pool 2. Both bridges use the same book and different owners.
@@ -585,6 +809,40 @@ for _a, _b in (('? &checkGive : &checkRow', '? &checkRow : &checkRow'), ('"delet
     assert not _gives_ok(_pool_twin.replace(_a, _b)), 'planted: the pool twin without its give rule must FAIL: ' + _a
 print('test_rules S4 pool 2 ok: weak owner, shared book, retired range, twin rows and plants')
 
+# Lua handles (step 2b): scripts hold handles; every place of the switch is there, with no second path. One plant for each place.
+def _handles_wrong(read):
+    values, bind = read('src/x64/clean/own/script/lua_values.cpp'), read('src/game/script/lua_cpp/script_bindings.h')
+    twin, rows = read('src/x64/clean/own/script/lua_handles_twin.cpp'), read('src/x64/clean/own/script/lua_handles_twin_rows.inc')
+    wrong = []
+    def want(ok, what): ok or wrong.append(what)
+    want('void pushValue(LuaState* L, void* object) { luaPushHandle(L, handleOf(object)); }' in values and 'luaPushPointer' not in values, 'write')
+    want('== kPointer ? objectOf(' in values and 'pointerOf(const LuaObject* self) { return objectAt(self->state(), self->index); }' in values, 'read')
+    want('script::objectAt(pointer<lua_cpp::LuaState>(self->field_4), arg1)' in read('src/x64/clean/own/generated_script/xscript6b8040e_01.cpp'), 'read from the stack')
+    want('    destroyRefCountedBase(self);\n    x64_script_object_ended(self);\n}' in read('src/game/effects/effect/cpp/point_effect.h'), 'end of an effect')
+    want('    entity_destruct_base_925780(e, s);\n    x64_script_object_ended(' in read('src/game/units/unit_entity/src/ue_game32.cpp'), 'end of a unit')
+    want('if (!hasEnded) destroyEffects(effect);' in bind and 'destroyEffects(call.count()' not in bind, 'DestroyEffect of an ended effect')
+    want('x64_script_got_effect(started);' in bind, 'mark of an effect')
+    want(sum(read('src/x64/clean/own/generated_save/xsave%s_01.cpp' % u).count('script::unitOnly(exe::LuaObject_ToUserdata(') for u in ('6aedc0e', '437ea0e')) == 3, 'saved effects')
+    want('kTwinImport | native64::kTwinExport | native64::kTwinShared | native64::kTwinStopped' in twin and 'answerTheFour(state != 0);' in twin and '    answerTheFour(false);\n    if (exchange' in twin and all('{0x%s,' % v in rows for v in ('6B80A0', 'B662D0', 'B66620', 'B67530', '8CB5B0', '8A9CA0', '8A9730', '888AA0', '6AEBF0')), 'twin rows')
+    want(_json.loads(read('src/x64/clean/modules.json'))['lua_scan'].get('instrument') is True and "if not m.get('instrument') or n in INSTRUMENTS" in read('src/x64/clean/port.py')
+         and "'--instruments' not in a" in read('tools/build/pack_player.py'), 'the scan stays out of a release')
+    return wrong
+import json as _json
+def _read_handles(path, _kept={}):
+    if path not in _kept: _kept[path] = open(os.path.join(_root, *path.split('/')), encoding='utf-8').read().replace('\r\n', '\n')
+    return _kept[path]
+assert not _handles_wrong(_read_handles), _handles_wrong(_read_handles)
+for _a, _b, _what in (
+    ('luaPushHandle(L, handleOf(object))', 'luaPushHandle(L, game::addressOf(object))', 'write'), ('== kPointer ? objectOf(game::addressOf(word)) : word', '== kPointer ? word : word', 'read'),
+    ('script::objectAt(pointer<lua_cpp::LuaState>(self->field_4), arg1)', 'exe::function_A67910(self->field_4, arg1)', 'read from the stack'),
+    ('    destroyRefCountedBase(self);\n    x64_script_object_ended(self);\n}', '    destroyRefCountedBase(self);\n}', 'end of an effect'),
+    ('    entity_destruct_base_925780(e, s);\n    x64_script_object_ended(', '    entity_destruct_base_925780(e, s);\n    (void)(', 'end of a unit'),
+    ('if (!hasEnded) destroyEffects(effect);', 'destroyEffects(effect);', 'DestroyEffect of an ended effect'), ('x64_script_got_effect(started);', '', 'mark of an effect'),
+    ('script::unitOnly(', '(', 'saved effects'), ('{0x8CB5B0,', '{0x8CB5B1,', 'twin rows'), ('"instrument": true', '"instrument": false', 'the scan stays out of a release'),
+):
+    assert _what in _handles_wrong(lambda path: _read_handles(path).replace(_a, _b)), 'planted, must FAIL: ' + _what
+print('test_rules Lua handles ok: every place of the switch, 10 plants')
+
 # S5. An old read must fail even in a folder whose dependency counts fell.
 _sys.path.insert(0, os.path.join(_root, 'tools', 'checks'))
 import native64_ratchet as _ratchet
@@ -604,3 +862,87 @@ for _plant in (
     assert len(_hits) == 1 and _hits[0].startswith('singleton %s:%d:' % (_menu, _clean.count('\n') + 2)), (_plant, _hits)
 assert not _ratchet.check_singletons(_root), 'singleton outside shared/owners.h'
 print('test_rules S5 ok: clean tree and singleton plants by name, number and local wrapper')
+
+_sys.path.insert(0, os.path.join(_root, 'tools', 'build'))
+import test_check_pool
+test_check_pool.selftest(_root)
+
+# Only the local player selects a record in single-player sessions.
+_score_source = open(os.path.join(_own, 'script', 'scoring.cpp'), encoding='latin1').read()
+def _score_player_ok(source):
+    return all(part in source for part in (
+        'if (session->sessionMode != 0) return 1;',
+        'const int32_t player = session->localPlayer;',
+        'if (player >= 0 && player < kPlayers) return 1;',
+        '&checkScorePlayer, nullptr, &checkScorePlayer, nullptr',
+        'game::exe::fn::script::BSP_LuaScoring_GetTotalMissionScore'))
+assert _score_player_ok(_score_source)
+for original, changed in (('player < kPlayers', 'player <= kPlayers'),
+                          ('session->sessionMode != 0', 'session->sessionMode == 0'),
+                          ('&checkScorePlayer, nullptr', 'nullptr, nullptr')):
+    assert not _score_player_ok(_score_source.replace(original, changed)), 'planted score player rule passed'
+# 20.12 rows with ONE accepted difference (known.tsv KINDS, accepted_kinds.tsv): judged again by step U3k, never waived; 5 planted second faults must fail, and the gate must keep them out of its waived rows
+import accepted as _acc; assert _acc.selftest() == 0
+# 21.12 the rows that stop a release (weigh.py): every kind has its plant, and the gate must ask it, keep the rest on the list, stay red when it cannot run, and keep a stopped row out of the state
+import weigh as _wg; assert _wg.selftest() == 0; import unchanged as _un; assert _un.selftest() == 0
+import helpers as _hp; assert _hp.selftest() == 0   # 21.12: the gate runs its own scripts on the judge machine, not old copies
+# 21.12 MOD_CHANGES: the gate reads the on-purpose lines of the judged commit (weigh.new_rows -> deliberate, plants in weigh.selftest) and fails U3 on a known.tsv line
+# that points at a MOD_CHANGES line that is not there. Planted: the link step taken out, the reading in new_rows taken out.
+_gm = open(os.path.join(_here, 'gate.py'), encoding='utf-8').read(); _wm = open(os.path.join(_here, 'weigh.py'), encoding='utf-8').read()
+def _reads_mod(g, w): return "weigh.known_links(" in g and "badrows.append(['LINK'" in g and g.index("weigh.known_links(") < g.index("step('U3'") and 'mods = mod_lines(git.read(MODF))' in w and 'ok, why = deliberate(' in w
+assert _reads_mod(_gm, _wm), 'the gate does not read MOD_CHANGES'
+assert not _reads_mod(_gm.replace("badrows.append(['LINK'", "pass  # ("), _wm) and not _reads_mod(_gm, _wm.replace('ok, why = deliberate(', 'ok, why = (False, ""); (')), 'planted: the MOD_CHANGES reading taken out is not caught'
+assert not _wg.known_links(open(os.path.join(_here, 'known.tsv'), encoding='utf-8').read(), _wg.mod_lines(open(os.path.join(_here, '..', '..', '..', 'src', 'x64', 'clean', 'MOD_CHANGES.tsv'), encoding='utf-8').read())), 'known.tsv points at a MOD_CHANGES line that is not there'
+def _asks(g): return all(x in g for x in ('weigh.new_rows(badrows', 'weigh.ledger(', "all stay red", 'HELD = new_', 'if l.split(\'\\t\')[0] not in HELD])', 'if SMALLTXT: verdict += SMALLTXT'))
+_gw = open(os.path.join(_here, 'gate.py'), encoding='utf-8').read(); assert _asks(_gw), 'gate.py does not weigh the red rows of U3'
+for _x in ('weigh.ledger(', 'HELD = new_', 'if SMALLTXT: verdict += SMALLTXT'): assert not _asks(_gw.replace(_x, '')), _x
+_gt = open(os.path.join(_here, 'gate.py'), encoding='utf-8').read()
+for _t in ('ACC = _acc.marked(); knownrows -= ACC', "_okk, _txtk = _acc.check(BUILD)", "step('U3k', _okk, _txtk[:900])", "_acc.captured(l) if l.split('\\t')[0] in ACC"): assert _t in _gt, 'gate.py lost a part of step U3k: ' + _t
+# 20.12 U0: a tree without the commit of the last installed package is refused (planted: a tree beside it, an install line of something else behind it, a package whose commit nobody wrote down, an empty log)
+import gate_verdicts as _gv0
+_il = '20/12/2026 14:57 B10.101 (exe 339feb096a9c) -> out\\game.\n20/12/2026 22:36 B10.104b (exe d580f36224d3) -> out\\game.\n20/12/2026 22:40 BUNDLE6B_20261220: 20 replaced\n'; _ad = 'B10.101 b947c79b4 FAIL x\nB10.104b aaaaaaaaa FAIL x\nB10.104b 2e86b6190 FAIL x\n'
+assert _gv0.last_installed(_il, _ad) == ('B10.104b', '2e86b6190') and _gv0.contains_installed(_il, _ad, lambda c: c == '2e86b6190')[0]
+for _l, _d, _h in ((_il, _ad, lambda c: c != '2e86b6190'), (_il, 'B10.101 b947c79b4 FAIL x\n', lambda c: True), ('', _ad, lambda c: True)): assert not _gv0.contains_installed(_l, _d, _h)[0], 'a tree without the installed package passes'
+assert "step('U0', _ok0, _txt0)" in _gt and "if not _ok0: print('GATE REFUSED" in _gt and _gt.index("step('U0'") < _gt.index("run_L()"), 'gate.py: U0 must refuse before any work'
+# 21.12 (siege on map 11 crashed at A371A0): a pointer to an exe function must become a GuestFn. subst_guestfn.py reads the calling convention; a type without one ((*)()) stayed a raw jump
+# to an address where the 64-bit process has no code. Rule over every source that reaches the overlay; planted with the old line of coord.cpp.
+def _raw_exe_calls(text):
+    bare = set(_re.findall(r'\busing\s+(\w+)\s*=\s*[^;=]*\(\s*\*\s*\)\s*\(', text)) | set(_re.findall(r'\btypedef\s+[^;(]*\(\s*\*\s*(\w+)\s*\)\s*\(', text))
+    out = [m.group(0) for m in _re.finditer(r'reinterpret_cast<\s*(?:[\w:]+::)?(\w+)\s*>\s*\(\s*(0x[0-9A-Fa-f]{6}u?|::game::exe::fn::[\w:]+)\s*\)', text) if m.group(1) in bare]
+    return out + [m.group(0) for m in _re.finditer(r'reinterpret_cast<[^;<>]*\(\s*\*\s*\)\s*\([^;<>]*\)\s*>\s*\(\s*(0x[4-9A-Ca-c][0-9A-Fa-f]{5}u?|::game::exe::fn::[\w:]+)\s*\)', text)]
+_bad = []
+for _d, _, _fs in os.walk(os.path.join(_root, 'src', 'game')):
+    for _f in _fs:
+        if _f.endswith(('.cpp', '.h', '.inc')): _bad += ['%s: %s' % (_f, x) for x in _raw_exe_calls(open(os.path.join(_d, _f), encoding='utf-8', errors='replace').read())]
+assert not _bad, 'raw calls of exe functions (add the calling convention in src/game): ' + '; '.join(_bad[:5])
+_cs = open(os.path.join(_root, 'src', 'game', 'features', 'coord.cpp'), encoding='utf-8').read()
+assert 'uint8_t* (__cdecl*)()' in _cs and _raw_exe_calls(_cs.replace('uint8_t* (__cdecl*)()', 'uint8_t* (*)()')), 'planted raw TuneFn not caught'
+print('test_rules raw exe calls ok')
+# 21.12 (U4 of B10.105): the Linux host read the shells of the ships while their levers live in 64-bit owners, so every ship stood still; and the sources of own/ it builds must all be sent
+_hw = open(os.path.join(_root, 'src', 'x64', 'clean', 'tests', 'writer', 'harness.cpp'), encoding='utf-8').read(); _ls = open(os.path.join(_root, 'src', 'x64', 'clean', 'linux', 'linux_sim.sh'), encoding='utf-8').read()
+def _host_rules(h, l): return 'if (own) game::native64::exportEverything();' in h and 'bsp_owners_reset();' in h[h.index('freshHeap();' + chr(10)):] and '/src/x64/d3d9/*.h' in l and 'own/ships/leaks.cpp' in l
+assert _host_rules(_hw, _ls), 'the Linux host loses the state of 64-bit owners or a source'
+for _t, _l in ((_hw.replace('if (own) game::native64::exportEverything();', ''), _ls), (_hw.replace('bsp_owners_reset();', ''), _ls), (_hw, _ls.replace('own/ships/leaks.cpp', ''))): assert not _host_rules(_t, _l), 'a planted fault of the Linux host passes'
+# 21.12: the judge compiled src/game WITHOUT the SUBST rules of port.py (src/x64/clean/subst_*.py), so no rule was ever judged (6D1FF0: the owner write of the game was the plain shell write
+# in the judge). gate.py builds gs/src through the judged commit's own port.py and stops (INFRA) when a rule lost its text or no file changed.
+def _port_problems(_src):
+    _v = _src[_src.index('def vendor_layout_tar'):_src.index('def ported')]
+    return [x for x, t in (('the judge takes src/game without port.py', 'port.port('), ('a lost rule does not stop the gate', 'if port.BAD or not changed:')) if t not in _v]
+_gsrc = _wread('tools', 'faultsim', 'gate', 'gate.py')
+assert not _port_problems(_gsrc), _port_problems(_gsrc)
+assert _port_problems(_gsrc.replace("new = port.port(rel.replace('/', '\\\\'), data.decode('latin1')).encode('latin1')", "new = data")), 'planted: src/game without the SUBST rules must FAIL'
+import port_same as _ps; assert _ps.selftest() == 0
+import select_changed as _sc; assert _sc.selftest() == 0   # 21.12 owner: the default gate judges changed rows (+ callers, suspicious, smoke); a changed row is in, an unchanged one out
+assert "os.environ.get('GATE_SEL') == 'changed' and P" in open(os.path.join(_here, 'fastlist.py'), encoding='utf-8').read() and "'GATE_SEL=changed ' if SEL == 'changed'" in open(os.path.join(_here, 'gate.py'), encoding='utf-8').read(), 'the gate no longer passes its changed selection to fastlist.py'
+print("test_rules port of src/game ok")
+# 22.12 (B20.0 0072E6D0): the U5 state kept cap:0072E6D0 'diff' of a row that stopped the release, and was() would have passed the next diff of its NEW body as old. Now a row that stops the
+# release does not enter the capture state (as U3), and an old verdict stands only for a row whose code did not change (carry.py: the body the judge runs, its machine code and callees).
+import carry as _ca; assert _ca.selftest() == 0
+def _carry_problems(_src):
+    return [x for x, t in (('was() ignores whether the code changed', "def was(b, pre=''): return STATE.get(pre + b[0], [b[0], ''])[1] == b[3] and CARRY.get(pre + b[0], False)"),
+                           ('U3 does not ask carry.py', 'carry_check(badall); badrows ='), ('U5 does not ask carry.py', "l.split('\\t')[3] in gv.BAD], 'cap:')"),
+                           ('a capture row that stops the release enters the state', "state_put([l for l in res5 if l.split('\\t')[0] not in {b[0] for b in bad5}], 'cap:')")) if t not in _src]
+assert not _carry_problems(_gsrc), _carry_problems(_gsrc)
+assert _carry_problems(_gsrc.replace(" and CARRY.get(pre + b[0], False)", "")), 'planted: was() that keeps the verdict of changed code must FAIL'
+assert _carry_problems(_gsrc.replace("state_put([l for l in res5 if l.split('\\t')[0] not in {b[0] for b in bad5}], 'cap:')", "state_put(res5, 'cap:')")), 'planted: U5 putting a stopping row into the state must FAIL'
+print("test_rules carry of old verdicts ok")

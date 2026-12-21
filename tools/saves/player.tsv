@@ -1,0 +1,80 @@
+order	type	name	writer_site_or_entry	length_or_checksum
+block+0	u32le XOR C7040F48	compressedLength	BD4A70	N including zlib header and checksum
+block+4	u16 XOR FE4C	zlib header	BD4A70	2
+block+6	DEFLATE	text	BD48F0	N-6 compressed bytes, up to 65536 plain
+block+N	u32be	Adler32	BD48F0	per plain block
+0	Lua table	PlayerProfile	007F9556	until closing brace
+1	str	Name	007F958D	-
+2	i32	Version	007F95CF	-
+3	bool	Voice	007F95FB	-
+4	i32	Difficulty	007F9613	-
+5	i32	SelectedDifficulty	007F9636	-
+6	i32	JapanNoseArt	007F965C	-
+7	i32	AlliedNoseArt	007F9682	-
+8	i32	DropRateTC	007F96A5	-
+9	i32	DropRateDC	007F96CE	-
+10	str	SelectedMissionID	007F970E	-
+11	str[]	Bonus	007F9729	-
+12	str[]	Unlocks	007F97E7	-
+13	str[]	SeenUnlocks	007F98B0	-
+14	str[]	AllSeenHints	007F9986	-
+15	table	SavedLobbyFilters	007F9A2C	-
+16	i32	SavedLobbyFilters.filterPlayerCount	007F9A58	-
+17	i32	SavedLobbyFilters.filterFreeSlots	007F9A84	-
+18	i32	SavedLobbyFilters.filterLatency	007F9AB0	-
+19	i32	SavedLobbyFilters.arraySize	007F9ADC	flag count
+20	bool	SavedLobbyFilters.[i]	7F9540	-
+21	map<i32>	Achievements	007F9B73	-
+22	table	Score	007F9C79	-
+23	map<i32>	Score.singleBestScores	0090CB56	-
+24	map<i32>	Score.MultiScores	0090CC12	-
+25	map<table>	Score.missionScores	0090CCD2	-
+26	table	missionScores.[name].sum	0090CD48	-
+27	f32	play_time	00908A61	-
+28	i32	mission_completed	00908AB9	-
+29	i32	ranking	00908AFE	-
+30	f32	completion_time	00908B4D	-
+31	i32	difficulty	00908B7C	-
+32	table	TotalScores	00908BA6	-
+33	i32	TotalScores.[0..2].completed	00908BEE	-
+34	i32	TotalScores.[0..2].score	00908C19	-
+35	i32	TotalScores.winnerMode	00908C60	-
+36	i32	total.mission	00908CB4	-
+37	i32	total.action	00908CE3	-
+38	i32	total.ship	00908D12	-
+39	i32	total.plane	00908D41	-
+40	i32	total.command	00908D70	-
+41	i32	total.badge	00908D9F	-
+42	i32	total.total	00908C84	-
+43	map<i32>	ScoreMaps.mission	00908CB4	-
+44	map<i32>	ScoreMaps.action	00908CE3	-
+45	map<i32>	ScoreMaps.plane	00908D41	-
+46	map<i32>	ScoreMaps.ship	00908D12	-
+47	map<i32>	ScoreMaps.command	00908D70	-
+48	map<i32>	ScoreMaps.actionMedals	00909296	-
+49	map<i32>	ScoreMaps.missionMedals	00909382	-
+50	map3<i32>	trace.player_kills	0090948D	-
+51	map3<i32>	trace.player_damages	009096C7	-
+52	map3<i32>	trace.party_kills	00909900	-
+53	map3<i32>	trace.party_damages	00909B30	-
+54	map2<i32>	trace.unit_remaining	00909D60	-
+55	map<i32>	trace.unit_suicide	00909EEC	-
+56	map<f32>	trace.unit_usage	00909FD5	-
+57	i32	objective.allied_party	0090A123	-
+58	i32	objective.japanese_party	0090A16C	-
+59	map<i32>	objective.allied_losses	0090A18F	-
+60	map<i32>	objective.japanese_losses	0090A28F	-
+61	map2<i32>	objective.allied_primary_objectives	0090A38B	-
+62	map2<i32>	objective.allied_secondary_objectives	0090A4B5	-
+63	map2<i32>	objective.allied_hidden_objectives	0090A5D5	-
+64	map2<i32>	objective.japanese_primary_objectives	0090A6F5	-
+65	map2<i32>	objective.japanese_secondary_objectives	0090A815	-
+66	map2<i32>	objective.japanese_hidden_objectives	0090A935	-
+67	f32	map_usage	0090AA66	-
+68	i32	usedSlot	0090AA95	-
+69	i32	ChackPointData.repairuses	0090AAEC	-
+70	i32	ChackPointData.formationuses	0090AB1B	-
+71	i32	ChackPointData.shipvsShip	0090AB4A	-
+72	i32	ChackPointData.islandCapture	0090AB79	-
+73	i32	missionScores.[name].count	0090CD88	-
+end	unknown	unknown bytes	-	0

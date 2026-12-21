@@ -28,7 +28,6 @@ inline float& g_108FC68 = global<float>(game::exe::var::data::data_108FC68);
 inline float& g_108FC6C = global<float>(game::exe::var::data::data_108FC6C);
 inline Ref<ParticleClock>& g_1090AB0 = global<Ref<ParticleClock>>(game::exe::var::timer);
 namespace exe {
-inline s32 node_bounds(Word self, Word a1, Word a2) { return callVia<s32>(k3_0098A710, game::exe::fn::other::node_bounds_0098a710, self, {a1, a2}); }
 inline bool ShipAi_SnapThrottleToProfile(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<bool>(game::exe::fn::planes::BSP_ShipAi_SnapThrottleToProfile, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline Object_36* ShipAi_ObstacleNodePassCorner(Word self, Word a1, Word a2, Word a3) { return callVia<Object_36*>(k3_009D7AF0, game::exe::fn::ships::BSP_ShipAi_ObstacleNodePassCorner, self, {a1, a2, a3}); }
 inline s32 ShipAi_ObstacleNodeSupportPoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_009D8860, game::exe::fn::ships::BSP_ShipAi_ObstacleNodeSupportPoint, self, {a1, a2}); }
@@ -87,14 +86,12 @@ inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_004
 inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
 inline s32 STL_BitIterator_Advance(Word self, Word a1) { return callVia<s32>(k3_0048D3B0, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
 inline Object_44* ParticleClock_GetSingleton(Word self) { return callVia<Object_44*>(k3_004DE4B0, game::exe::fn::render::clock, self); }
-inline Object_3* CommandTarget_ResolveObject(Word self) { return callVia<Object_3*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline s32 UnitOrderRing_SetWriteSlotParamA(Word self, Word a1) { return callVia<s32>(k3_0080E170, game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamA, self, {a1}); }
 inline s32 UnitOrderRing_SetWriteSlotParamB(Word self, Word a1) { return callVia<s32>(k3_0080E190, game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamB, self, {a1}); }
 inline float UnitInstance_ComputeYawRateFromRudder(Word self, Word a1) { return callFloatVia(k3_00811890, game::exe::fn::ship::yawRateNow, self, {a1}); }
 inline float UnitInstance_ApplyPropellerTurnAssist(Word self, Word a1) { return callFloatVia(k3_00825DE0, game::exe::fn::other::BSP_UnitInstance_ApplyPropellerTurnAssist, self, {a1}); }
 inline float ShipClass_ComputeRudderCurveDenominator(Word a1) { return callFloatVia(k3_0082E890, game::exe::fn::ships::BSP_ShipClass_ComputeRudderCurveDenominator, 0, {a1}); }
-inline float torpedo_bot_attack_range(Word self, Word a1, Word a2) { return callFloatVia(k3_00901BA0, game::exe::fn::torpedo::botAttackRange, self, {a1, a2}); }
 inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloatVia(k3_0092D730, game::exe::fn::body::axisSpeed, self); }
 }
 }

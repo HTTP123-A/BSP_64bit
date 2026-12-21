@@ -300,51 +300,6 @@ bool SessionRecord_IsJoinable(SessionRecord* self) {
     return false;
 }
 
-// 574240
-MultiSessionBrowserScreen* MultiSessionBrowserScreen_Construct(MultiSessionBrowserScreen* self) {
-    exe::FrontEndScreen_Construct(self);
-    self->field_8 = kTable_BriefingScreen;
-    self->field_C = kTable_BriefingScreen_;
-    self->base = kTable_MultiSessionBrowserScreen;
-    self->field_8 = kTable_MultiSessionBrowserScreen_;
-    self->field_C = kTable_MultiSessionBrowserScreen__;
-    exe::GuiScroller_Construct(&self->field_12C);
-    exe::GuiScroller_Construct(&self->field_188);
-    exe::GuiScroller_Construct(&self->field_1E4);
-    auto* object = &self->field_278;
-    auto* result = exe::function_56A430();
-    object->field_4.address = addressOf(result);
-    result->field_11 = 1;
-    auto* child_4 = object->field_4.get();
-    child_4->field_4.address = addressOf(child_4);
-    auto* child_42 = object->field_4.get();
-    child_42->field_0.address = addressOf(child_42);
-    auto* child_43 = object->field_4.get();
-    child_43->field_8.address = addressOf(child_43);
-    object->field_8 = 0;
-    self->field_290.sessionRecord_4.address = 0;
-    self->field_290.field_8 = 0;
-    self->field_290.field_C = 0;
-    self->field_2A0.sessionRecord_4.address = 0;
-    self->field_2A0.field_8 = 0;
-    self->field_2A0.field_C = 0;
-    self->field_28C = 0;
-    self->field_2B0 = 0;
-    self->field_270 = 2.5f;
-    self->field_274 = -1;
-    exe::function_56A090(object, object->field_4->field_4);
-    auto* child_44 = object->field_4.get();
-    child_44->field_4.address = addressOf(child_44);
-    auto* child_45 = object->field_4.get();
-    object->field_8 = 0;
-    child_45->field_0.address = addressOf(child_45);
-    auto* child_46 = object->field_4.get();
-    child_46->field_8.address = addressOf(child_46);
-    self->field_288 = 0;
-    self->field_284 = 0.0f;
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::TMPL_SessionRecord_UnguardedPartition_005736a0), "auto_network", "TMPL_SessionRecord_UnguardedPartition", GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition)},
     {EXE_ROW(fn::network::TMPL_SessionRecord_InsertionSort_005738c0), "auto_network", "TMPL_SessionRecord_InsertionSort", GAME_REGISTERS(TMPL_SessionRecord_InsertionSort)},
@@ -357,7 +312,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::TMPL_SessionRecordHeap_SortHeap_00573fd0), "auto_network", "TMPL_SessionRecordHeap_SortHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap)},
     {EXE_ROW(fn::network::BSP_SessionFilter_ReadRankSetting), "auto_network", "SessionFilter_ReadRankSetting", GAME_MEMBER(SessionFilter_ReadRankSetting)},
     {EXE_ROW(fn::network::BSP_SessionRecord_IsJoinable), "auto_network", "SessionRecord_IsJoinable", GAME_MEMBER(SessionRecord_IsJoinable)},
-    {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_Construct), "auto_network", "MultiSessionBrowserScreen_Construct", GAME_MEMBER(MultiSessionBrowserScreen_Construct)},
 };
 extern "C" const x32::Fn k3a_00573FD0 = GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap); extern "C" void k3_00573FD0(x32::Cpu& c) { k3a_00573FD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005736A0 = GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition); extern "C" void k3_005736A0(x32::Cpu& c) { k3a_005736A0(c); }   // K3 direct target
@@ -366,7 +320,6 @@ extern "C" const x32::Fn k3a_00573C90 = GAME_MEMBER(function_573C90); extern "C"
 extern "C" const x32::Fn k3a_00573DC0 = GAME_MEMBER(function_573DC0); extern "C" void k3_00573DC0(x32::Cpu& c) { k3a_00573DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00574050 = GAME_MEMBER(SessionFilter_ReadRankSetting); extern "C" void k3_00574050(x32::Cpu& c) { k3a_00574050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00574100 = GAME_MEMBER(SessionRecord_IsJoinable); extern "C" void k3_00574100(x32::Cpu& c) { k3a_00574100(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00574240 = GAME_MEMBER(MultiSessionBrowserScreen_Construct); extern "C" void k3_00574240(x32::Cpu& c) { k3a_00574240(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

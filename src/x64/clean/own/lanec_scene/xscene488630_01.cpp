@@ -1,5 +1,6 @@
 // xscene488630_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "xscene488630_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -629,7 +630,7 @@ Object_56* ShipIdleActors_Update(ShipIdleActors* self) {
             const float x2 = local.field_10 * x - entityPose_1ED4->field_100;
             const float x3 = local.field_C * x - entityPose_1ED4->field_FC;
             const float x4 = x * local.field_14 - entityPose_1ED4->field_104;
-            const float x5 = 3e+02f / camera->field_1C4;
+            const float x5 = 3e+02f / optics::camera(camera).angle;
             if (x5 * x5 > x2 * x2 + x3 * x3 + x4 * x4) {
                 camera = exe::ShipIdleActor_Instantiate(self, value);
             }

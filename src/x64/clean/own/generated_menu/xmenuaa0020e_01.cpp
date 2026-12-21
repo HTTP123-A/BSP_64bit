@@ -113,6 +113,11 @@ void Localization_SetLanguage(Localization* self, String* lanfile) {
 
 // AA0D30
 void Localization_RegisterTableName(Localization* self, s32 arg1) {
+    // Only the growing append constructs a checked end iterator.
+    const u32 first = self->field_8;
+    const u32 last = self->field_C;
+    if (!first || u32(s32(last - first) >> 3) >= u32(s32(self->tableNamesLimit - first) >> 3))
+        checked::checkIteratorRange(first, last);
     exe::STL_CheckedNativeStringVector_Append(&self->field_4, arg1);
 }
 

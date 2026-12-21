@@ -1,0 +1,26 @@
+type	DeviceHistory
+shell	HistoryShell	20C
+native	DeviceHistory
+field	0	4	-	-	ignore(dispatch stays with the device)
+field	4	4	-	-	ignore(shared reference count)
+field	8	4	-	-	ignore(slot belongs to the manager)
+field	C	100	now	now	copy
+field	10C	100	before	before	copy
+row	A93EC0	clearHistory	use
+row	A943D0	constructDevice	make
+row	A9A0B0	constructMouseBase	make
+row	A962F0	initializeKeyboard	make
+row	A9A3E0	constructKeyboard	make
+row	A95D70	initializePad	make
+row	A9A5A0	constructPad	make
+row	A99E90	sampleMouse	use
+row	A9A4A0	sampleKeyboard	use
+row	A96370	deleteKeyboardBase	end
+row	A9A470	deleteKeyboard	end
+row	A9A110	deleteMouseBase	end
+row	A9A390	deleteMouse	end
+row	A95A80	destroyPad	end
+row	A9A7C0	deletePad	end
+row	A9A600	destroyXInput	end
+row	A95E40	deletePadBase	end
+row	A95E60	endKeyboardBase	end

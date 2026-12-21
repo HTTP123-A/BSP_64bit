@@ -3,7 +3,7 @@
 #include "xnetworka435e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetworka435e0e {
+namespace game::xlayouta435e0e {
 namespace {
 // A435E0
 void XLiveSystem_OnCountdownExpired(XLiveSystem* self) {
@@ -43,58 +43,8 @@ OnlineStats* XLiveSystem_ArmCountdown(XLiveSystem* self) {
 }
 
 // A43AF0
-void XLiveSystem_CreateStatsSession(XLiveSystem* self) {
-    if (exe::XenonSystemManager_HasSelectedUser(g_F8ABE8) != 0) {
-        const s32 value_48 = self->field_48;
-        struct { Object_8 part; u8 rest[4]; } local_{};
-        Object_8& local = local_.part;
-        local.field_8.address = g_E188A8->field_21A0 + 4;
-        if (value_48 > 0) {
-            local.field_4 = -1;
-            auto* object = pointer<Object_9>(game::exe::var::data::data_E19434);
-            s32 value = 0;
-            s32* child_4{};
-            do {
-                u32 value2 = 0u;
-                for (;;) {
-                    child_4 = object->field_4.get();
-                    if (!child_4 || value2 >= u32(object->field_8 - s32(addressOf(child_4)) >> 2)) break;
-                    if (child_4[s32(value2)] == value_48) local.field_4 = value;
-                    ++value2;
-                }
-                object = advance(object, 16);
-                ++value;
-            } while (s32(addressOf(object)) < s32(game::exe::var::data::data_E19464));
-            if (local.field_4 != -1) {
-                const s32 value_1E0 = local.field_8->field_1E0;
-                const s32 value3 = ((value_1E0 <= 0) - 1) & value_1E0;
-                exe::function_A4D3F2(exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 32778, 1);
-                u32 local4[15]{};
-                exe::XSessionCreate(1798, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 4, 2, &local.field_14, local4, 0, &local);
-                if (local.field_0 != 0) {
-                    const s32 activeUserSlot = exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8);
-                    auto* child_8 = local.field_8.get();
-                    s32 local3[4]{};
-                    *local3 = activeUserSlot;
-                    s32 local2[4]{};
-                    *local2 = 1;
-                    const s32 value4 = child_8->field_1E8 == 0 ? 1 : 2;
-                    exe::XSessionJoinLocal(local.field_0, 1, local3, local2, 0);
-                    exe::XSessionStart(local.field_0, 0, 0);
-                    exe::ScoreMap_SumCampaignBestScores(g_E188A8->scoreMap_6B4, value_48, &local.field_10, &local.field_C);
-                    const s32 value_C = local.field_C;
-                    const s32 value_10 = local.field_10;
-                    const s32 value_74 = child_8->field_74;
-                    const u64 activeXuid = exe::XenonSystemManager_GetActiveXuid(g_F8ABE8);
-                    const s32 value_0 = local.field_0;
-                    exe::OnlineStats_WriteSessionStats(g_E188A8, value_0, u32(activeXuid), u32(activeXuid >> 32), value_48, -1, 0, value_74, value4, 0, value_10, value_C, value3);
-                    exe::XSessionEnd(local.field_0, 0);
-                    exe::XSessionDelete(local.field_0, 0);
-                }
-            }
-        }
-    }
-}
+// The campaign result went to the online rankings only. The row stays: the class table names it.
+void XLiveSystem_CreateStatsSession(XLiveSystem*) {}
 
 // A43F40
 bool function_A43F40(Object_11* self, s32 arg1, s32 arg2) {
@@ -262,26 +212,6 @@ void XLiveSystem_IgnoreString_Slot98(u32, s32 arg2, u32, u32, u32, u32, u32 arg7
     if (arg7 >= 16u) exe::free(arg2);
 }
 
-// A44840
-// to polish: 6 places without a name
-void function_A44840(Object_25* self) {
-    const u32 value_18 = self->field_18;
-    auto* object = &self->field_4;
-    auto* object2 = value_18 < 16u ? object : pointer<Object_26>(at<s32>(object, 0));
-    const s32 value_14 = self->field_14;
-    void* p = as<void>(&object2->items_0[value_14]);
-    if (p) auto* object3 = value_18 < 16u ? object : pointer<Object_26>(at<s32>(object, 0));
-    const u32 value_182 = self->field_18;
-    auto* object4 = value_182 < 16u ? object : pointer<Object_26>(at<s32>(object, 0));
-    if (object4) {
-        auto* object5 = value_182 < 16u ? object : pointer<Object_26>(at<s32>(object, 0));
-        if (object5 <= object4 && value_182 >= 16u) object = pointer<Object_26>(at<s32>(object, 0));
-    }
-    u32 local[2]{};
-    exe::function_A44700(self, local, self, object4, self, p);
-}
-
-// ---- functions whose arguments come in registers
 void enter_A44100(Cpu& c) { enterPrivate(c, 5, [&] { return function_A44100(incoming<XLiveSystem*>(c.ecx), incoming<void*>(c.ebx), incomingArgument<s32>(c, 0), incomingArgument<s32>(c, 1), incomingArgument<u32>(c, 2), incomingArgument<u32>(c, 3), incomingArgument<s32>(c, 4)); }); }
 
 x32::Rep rows[] = {
@@ -296,7 +226,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::XLiveSystem_AddRemoteTalker), "auto_network", "XLiveSystem_AddRemoteTalker", GAME_MEMBER(XLiveSystem_AddRemoteTalker)},
     {EXE_ROW(fn::network::fn_A446E0), "auto_network", "function_A446E0", GAME_MEMBER(function_A446E0)},
     {EXE_ROW(fn::network::XLiveSystem_IgnoreString_Slot98), "auto_network", "XLiveSystem_IgnoreString_Slot98", GAME_STDCALL(XLiveSystem_IgnoreString_Slot98)},
-    {EXE_ROW(fn::network::function_A44840), "auto_network", "function_A44840", GAME_MEMBER(function_A44840)},
 };
 extern "C" const x32::Fn k3a_00A43F40 = GAME_MEMBER(function_A43F40); extern "C" void k3_00A43F40(x32::Cpu& c) { k3a_00A43F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A43FA0 = GAME_MEMBER(XLiveSystem_ClearFriendsList); extern "C" void k3_00A43FA0(x32::Cpu& c) { k3a_00A43FA0(c); }   // K3 direct target

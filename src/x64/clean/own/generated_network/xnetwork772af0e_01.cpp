@@ -3,7 +3,7 @@
 #include "xnetwork772af0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork772af0e {
+namespace game::xlayout772af0e {
 namespace {
 // 772AF0
 void Session_SendToRemotePlayer(Session* self, s32 arg1, Object_4* object) {
@@ -197,33 +197,6 @@ Object_19* function_7740B0(s32 arg1, s32 arg2, s32 arg3) {
     return allocate2;
 }
 
-// 774150
-Object_21* function_774150(Object_21* self, Object_22* object) {
-    const u32 value_4 = object->field_4;
-    Bad_alloc_std* bad_alloc_std{};
-    if (value_4 == 0u) {
-        bad_alloc_std = nullptr;
-    }
-    else {
-        Bad_alloc_std* bad_alloc_std2 = pointer<Bad_alloc_std>((object->field_8 - s32(value_4)) / 10);
-        bad_alloc_std = bad_alloc_std2;
-    }
-    self->field_4 = 0;
-    self->field_8 = 0;
-    self->field_C = 0;
-    if (!bad_alloc_std) return self;
-    if (bad_alloc_std > pointer<Bad_alloc_std>(0x19999999)) exe::function_42A000();
-    const s32 result = exe::function_429390(bad_alloc_std);
-    self->field_4 = result;
-    self->field_8 = result;
-    self->field_C = result + s32(addressOf(bad_alloc_std)) * 10;
-    const s32 value_8 = object->field_8;
-    const u32 value_42 = object->field_4;
-    const s32 value = value_42 & 0xFFFFFF00u;
-    self->field_8 = exe::function_76EB40(value_42, value_8, self->field_4, self, value, value);
-    return self;
-}
-
 // 774280
 void function_774280(Object_24* self) {
     if (self->field_8 >= 2u) {
@@ -334,22 +307,9 @@ void Session_ReceiveSessionManager(Session* self, Object_28* object, u32) {
         (*result->field_4.get()).address = addressOf(result);
         child_0 = child_0->field_0.get();
     }
-    auto* child_22042 = g_F8A2FC->field_2204.get();
-    const s32 value_0 = child_22042->field_0;
-    std::memcpy(&sessionMessageE4, pointer<void>(value_0 + 8), 56u);
-    const s32 value_20 = sessionMessageE4.field_20;
-    const s32 value_28 = sessionMessageE4.field_28;
-    const s32 value2 = at<s32>(&sessionMessageE4, 24);
-    const s32 value_14 = sessionMessageE4.field_14;
-    const s32 value_10 = sessionMessageE4.field_10;
-    const s32 value_C = sessionMessageE4.field_C;
-    const s32 value_8 = sessionMessageE4.field_8;
-    auto* onlineStats4 = g_E188A8.get();
-    exe::OnlineStats_WriteSessionStats(onlineStats4, value, value_8, value_C, value_10, value_14, value2, value_28, value_20, sessionMessageE4.field_1C.field_0, 0, sessionMessageE4.field_2C, sessionMessageE4.field_30);
     exe::LuaOptionTables_ApplyDefaultStrings();
 }
 
-// ---- functions whose arguments come in registers
 void enter_772D20(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ServerReceiveAddRemoteVoice(incoming<Session*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_9*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 void enter_772D80(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ServerReceiveRemoveRemoteVoice(incoming<Session*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_10*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 
@@ -362,17 +322,15 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_OnPeerRemoved), "auto_network", "Session_OnPeerRemoved", GAME_MEMBER(Session_OnPeerRemoved)},
     {EXE_ROW(fn::network::Session_HostClearAllSelections), "auto_network", "Session_HostClearAllSelections", GAME_MEMBER(Session_HostClearAllSelections)},
     {EXE_ROW(fn::network::fn_7740B0), "auto_network", "function_7740B0", GAME_STDCALL(function_7740B0)},
-    {EXE_ROW(fn::network::fn_774150), "auto_network", "function_774150", GAME_MEMBER(function_774150)},
     {EXE_ROW(fn::network::fn_774280), "auto_network", "function_774280", GAME_MEMBER(function_774280)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveSessionManager), "auto_network", "Session_ReceiveSessionManager", GAME_MEMBER(Session_ReceiveSessionManager)},
 };
 extern "C" const x32::Fn k3a_00772BB0 = GAME_MEMBER(Session_SetRemoteVoice); extern "C" void k3_00772BB0(x32::Cpu& c) { k3a_00772BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772EC0 = GAME_MEMBER(Session_OnPeerRemoved); extern "C" void k3_00772EC0(x32::Cpu& c) { k3a_00772EC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772B30 = GAME_MEMBER(Session_BroadcastCountdownText); extern "C" void k3_00772B30(x32::Cpu& c) { k3a_00772B30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00774150 = GAME_MEMBER(function_774150); extern "C" void k3_00774150(x32::Cpu& c) { k3a_00774150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007746F0 = GAME_MEMBER(Session_ReceiveSessionManager); extern "C" void k3_007746F0(x32::Cpu& c) { k3a_007746F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00772D20 = &::game::xnetwork772af0e::enter_772D20; extern "C" void k3_00772D20(x32::Cpu& c) { k3a_00772D20(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00772D80 = &::game::xnetwork772af0e::enter_772D80; extern "C" void k3_00772D80(x32::Cpu& c) { k3a_00772D80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00772D20 = &::game::xlayout772af0e::enter_772D20; extern "C" void k3_00772D20(x32::Cpu& c) { k3a_00772D20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00772D80 = &::game::xlayout772af0e::enter_772D80; extern "C" void k3_00772D80(x32::Cpu& c) { k3a_00772D80(c); }   // K3 direct target (batch 6: adapter of this module)

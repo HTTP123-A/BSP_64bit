@@ -1,5 +1,6 @@
 // scoring_combat.cpp - what a hit, a lost unit and a broken part bring to the scores, badges and achievements of a player.
 #include "../shared/owners.h"
+#include "own/ships/role_state.h"   // the last hit of a unit lives in the owner of the role owner layer
 #include "scoring.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,6 +14,7 @@ float now() { return game::global<float>(exe::var::gameTime); }
 s32 sideOf(u32 player) { return (*owners::game<Ref<Game>>().get()).players[player]->side; }
 // the thing that hit, as a shot; none for a unit that rams
 Shot* shotOf(const Hit* hit) { return callVirtual<Shot*>(hit->source.get(), 66); }
+Unit* lastAttackerOf(const Unit* victim) { Ref<Unit> attacker; attacker.address = units::attackerOf(victim); return attacker.get(); }   // the owner keeps him (DESIGN H1 12 B3)
 void freshPlace(Unit* unit) { if (!unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, unit); }
 float distance(Unit* a, Unit* b) {
     freshPlace(a);
@@ -68,11 +70,11 @@ void Scoring::recordKill(Unit* victim) {
     (*owners::view<Ref<Hud>>().get()).scores->isFresh = 0;
     countLoss(*this, victim);
 
-    const Unit::LastHit& last = victim->lastHit;
+    const units::LastHit& last = units::roleOf(victim).lastHit;
     if (!isPlayer(last.player)) return;
     ScoreRecord& record = records[last.player];
     ++countOf(last.player == last.owner ? record.playerKills : record.partyKills, relation(last.attackerSide, victim->side), last.attackerCategory, victim->category());
-    Unit* attacker = last.attacker.get();
+    Unit* attacker = lastAttackerOf(victim);
     if (!attacker) return;
     if (isPlayer(last.owner)) {
         if (attacker->isA(kShip)) ++valueOf(records[last.owner].units1A4, victim->number);
@@ -86,7 +88,7 @@ void Scoring::recordKill(Unit* victim) {
     HitStory& story = storyOf(record.hitStories, HitStory::key(victim->number, last.attackerNumber));
     story.killer = static_cast<s32>(last.player);
     story.deadlyWeapon = last.weapon;
-    story.isKillCredited = last.isCredited != 0;
+    story.isKillCredited = last.credit != 0;
     const bool canLimp = attacker->isA(kPlane) || attacker->isA(kKind07) || attacker->isA(kKind0A) || attacker->isA(kKind09);
     if (canLimp && victim->side != attacker->side && attacker->lastPlayer != 0 && game::callFloat(exe::fn::entity::health, attacker) * 100.0 <= limitOf("GA_WY")) grant(last.player, OwnedString("GA_WY"), 1);
 }
@@ -105,12 +107,12 @@ const char* badgeOf(s32 weapon) {
 }
 // several units hit by the same plane within a short time
 void checkSeries(Scoring& scoring, Unit* victim, u32 player, s32 weapon) {
-    const Unit* attacker = victim->lastHit.attacker.get();
+    const Unit* attacker = lastAttackerOf(victim);
     const OwnedString award("RUA_LBU");
     if (weapon != kWeapon9 || !(victim->isA(kShip) || victim->isA(kPart)) || !attacker || !attacker->isA(kKind10) || scoring.hasAward(player, award)) return;
     const s32 longest = limitOf("RUA_LBU", 1);
     for (const HitStory& story : scoring.records[player].hitStories)
-        if (story.attacker() == victim->lastHit.attackerNumber && story.victim() != victim->number && static_cast<double>(now()) - story.lastHit < longest) scoring.grant(player, award, 1);
+        if (story.attacker() == units::roleOf(victim).lastHit.attackerNumber && story.victim() != victim->number && static_cast<double>(now()) - story.lastHit < longest) scoring.grant(player, award, 1);
 }
 // what counts once for each shot
 void countShot(Scoring& scoring, Unit* victim, Unit* source, const Shot& shot, u32 player) {
@@ -121,17 +123,17 @@ void countShot(Scoring& scoring, Unit* victim, Unit* source, const Shot& shot, u
     }
     (*owners::view<Ref<Hud>>().get()).scores->isFresh = 0;
     const s32 weapon = shot.kind->weapon;
-    if (relation(sideOf(player), victim->side) == kEnemy && victim->lastHit.owner == player) {
+    if (relation(sideOf(player), victim->side) == kEnemy && units::roleOf(victim).lastHit.owner == player) {
         if (const char* badge = badgeOf(weapon)) ++valueOf(record.weaponHits, badge);
         checkSeries(scoring, victim, player, weapon);
     }
-    const u32 attacker = shot.shooter ? shot.shooter->number : victim->lastHit.attackerNumber;
+    const u32 attacker = shot.shooter ? shot.shooter->number : units::roleOf(victim).lastHit.attackerNumber;
     if (attacker == 0 || !victim->isA(kShip) || weapon != kWeapon10) return;
     if (HitStory* story = find(record.hitStories, HitStory::key(victim->number, attacker))) ++story->torpedoHits;
 }
 void tellStory(ScoreRecord& record, Unit* victim, u32 attacker, u32 player, s32 damage) {
     constexpr float kNoHealth = 100000;
-    const Unit::LastHit& last = victim->lastHit;
+    const units::LastHit& last = units::roleOf(victim).lastHit;
     const u32 key = HitStory::key(victim->number, attacker);
     if (HitStory* known = find(record.hitStories, key)) {
         known->damage = static_cast<float>(damage) + known->damage;
@@ -142,7 +144,7 @@ void tellStory(ScoreRecord& record, Unit* victim, u32 attacker, u32 player, s32 
     HitStory& story = storyOf(record.hitStories, key);
     story.health = victim->isA(kScoredUnit) ? victim->unitClass->health : kNoHealth;
     story.victimCategory = victim->category();
-    story.attackerCategory = last.attacker->category();
+    story.attackerCategory = lastAttackerOf(victim)->category();
     story.damage = static_cast<float>(damage);
     story.player = static_cast<s32>(player);
     story.lastHit = now();
@@ -170,10 +172,10 @@ void Scoring::recordHit(Unit* victim, const Hit* hit) {
     const s32 damage = static_cast<s32>(static_cast<double>(hit->damage2) + hit->damage + hit->damage3 + hit->extraDamage);
     if (damage <= 0 || !isPlayer(player)) return;
     ScoreRecord& record = records[player];
-    const bool isOwn = shooter && shooter->commander == player && victim->lastHit.owner == player;
+    const bool isOwn = shooter && shooter->commander == player && units::roleOf(victim).lastHit.owner == player;
     countOf(isOwn ? record.playerDamages : record.partyDamages, shot->category, relation(shot->side, victim->side), victim->category()) += damage;
     if (victim->isA(kShip) && source->isA(kShip)) ++record.shipDuels;
-    if (victim->lastHit.attacker) tellStory(record, victim, shooter ? shooter->number : victim->lastHit.attackerNumber, player, damage);
+    if (lastAttackerOf(victim)) tellStory(record, victim, shooter ? shooter->number : units::roleOf(victim).lastHit.attackerNumber, player, damage);
 }
 
 // ---- a part of a ship breaks

@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "h5ab190_calls.h"
 
@@ -14,9 +15,9 @@ void HudMapScreen_Register(HudMapScreen* self) {
     auto* object_10 = g_E188A8.get();
     struct { Object_8 part; u8 rest[4]; } local2_{};
     Object_8& local2 = local2_.part;
-    local2.field_8 = object_10->field_7124 - object_10->field_7130;
+    local2.field_8 = ::map::edgeOf(object_10).north - ::map::edgeOf(object_10).south;
     local2.field_0 = local2.field_8 / 0.75f * 1.1f;
-    local2.field_8 = object_10->field_7128 - object_10->field_711C;
+    local2.field_8 = ::map::edgeOf(object_10).east - ::map::edgeOf(object_10).west;
     Object_8 local{};
     local.field_0 = 1.1f * local2.field_8;
     auto* object = local2.field_0 > local.field_0 ? &local2 : &local;
@@ -69,8 +70,8 @@ void HudMapScreen_Register(HudMapScreen* self) {
     self->field_90 = exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), 0, &local2.field_10, 1, 0);
     local2.field_10.destroy();
     auto* object_102 = g_E188A8.get();
-    local2.field_8 = (object_102->field_7128 + object_102->field_711C) * 0.5f;
-    local2.field_4 = (object_102->field_7130 + object_102->field_7124) * 0.5f;
+    local2.field_8 = (::map::edgeOf(object_102).east + ::map::edgeOf(object_102).west) * 0.5f;
+    local2.field_4 = (::map::edgeOf(object_102).south + ::map::edgeOf(object_102).north) * 0.5f;
     const float x_8 = local2.field_8;
     self->field_54C = x_8;
     self->field_550 = local2.field_4;
@@ -198,9 +199,9 @@ void HudMapScreen_Register(HudMapScreen* self) {
         } while (value != 0);
         object_103 = g_E188A8.get();
     }
-    auto* p = &object_103->field_7124;
-    auto* p2 = &object_103->field_7130;
-    local2.field_8 = object_103->field_7128 - object_103->field_711C;
+    auto* p = &::map::edgeOf(object_103).north;
+    auto* p2 = &::map::edgeOf(object_103).south;
+    local2.field_8 = ::map::edgeOf(object_103).east - ::map::edgeOf(object_103).west;
     const float p3 = *p;
     at<s32>(&string, 20) = 300;
     local2.field_4 = p3 - *p2;
@@ -208,7 +209,7 @@ void HudMapScreen_Register(HudMapScreen* self) {
     self->field_55C = x_82;
     const float x_4 = local2.field_4;
     self->field_560 = x_4;
-    local2.field_10.length = bitsOf((object_103->field_7128 + object_103->field_711C) * 0.5f);
+    local2.field_10.length = bitsOf((::map::edgeOf(object_103).east + ::map::edgeOf(object_103).west) * 0.5f);
     const float x3 = -0.0f - floatOf(local2.field_10.length);
     const float p22 = *p2;
     local2.field_10.length = addressOf(&string);

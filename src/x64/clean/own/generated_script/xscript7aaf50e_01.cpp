@@ -1,3 +1,4 @@
+#include "own/planes/squadron_record.h"
 // xscript7aaf50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript7aaf50e_calls.h"
@@ -94,7 +95,8 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
         if (value_C2 >= 1) local.field_4 = value_C2;
     }
     const s32 value_42 = local.field_4;
-    self->field_3C8 = value_42;
+    auto* squadron = as<game::planes::Squadron>(self);
+    game::planes::setInitialSize(squadron, value_42);
     self->field_35C = exe::VehicleClass_GetOrCreateThunk(value_C);
     auto* find3 = exe::ScenePropertyBag_Find(at<s32>(pointer<u8>(self->scene), 8), kText_PlaneParentID);
     s32 resolve{};
@@ -218,11 +220,10 @@ s32 PlaneSquadron_AttachLuaSelfAndSpawnPlanes(PlaneSquadron* self) {
             singleton = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, vehicleClass.field_C, vehicleClass.field_10);
         } while (false);
-        result->field_9D8 = self->field_3CC;
+        result->field_9D8 = game::planes::rosterOf(squadron).count;
         result->planeSquadron_9D4.address = addressOf(self);
-        at<s32>(self, self->field_3CC * 4 + 976) = addressOf(result);
+        game::planes::appendMember(squadron, as<game::planes::Plane>(result));
         const s32 value_0 = local.field_0;
-        ++self->field_3CC;
         const s32 value6 = value_0 + 1;
         const s32 value_44 = local.field_4;
         self->field_3EC = 1;

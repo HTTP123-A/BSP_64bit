@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
+#include "own/ships/wake.h"
 #include "unit_wake_sample_at_distance_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -18,22 +19,23 @@ void setDirection(Vec3& to, double heading) {
 }
 
 void UnitWake_SampleAtDistance(UnitWake* self, float distance, Vec3* position, Vec3* direction, float* strength) {
+    const auto& wake = ::ships::wakeAt(self);
     if (distance <= 0.0f) {                                               // ahead of the newest point
-        const WakePoint& newest = self->points[self->current];
-        setDirection(*direction, newest.angle);
+        const auto& newest = wake.points[wake.current];
+        setDirection(*direction, newest.heading);
         Vec3 way{direction->x * distance, 0.0f * distance, direction->z * distance};
-        position->x = newest.position.x - way.x;
-        position->y = newest.position.y - way.y;
-        position->z = newest.position.z - way.z;
+        position->x = newest.x - way.x;
+        position->y = newest.y - way.y;
+        position->z = newest.z - way.z;
         return;
     }
-    s32 index = self->current;
-    float angleBefore = self->points[index].angle;
+    s32 index = wake.current;
+    float angleBefore = wake.points[index].heading;
     float angle = angleBefore;
     s32 steps = 0;
     for (; steps < kWakePoints; ++steps) {
-        angle = self->points[index].angle;
-        const float length = self->points[index].length;
+        angle = wake.points[index].heading;
+        const float length = wake.points[index].distance;
         if (!(distance > length)) {
             distance /= length;
             break;
@@ -43,18 +45,18 @@ void UnitWake_SampleAtDistance(UnitWake* self, float distance, Vec3* position, V
         angleBefore = angle;
     }
     if (steps == kWakePoints) distance = 1.0f;
-    const WakePoint& next = self->points[index != kWakePoints - 1 ? index + 1 : 0];
-    const WakePoint& point = self->points[index];
+    const auto& next = wake.points[index != kWakePoints - 1 ? index + 1 : 0];
+    const auto& point = wake.points[index];
     const double exactRest = 1.0 - distance;
     const float rest = float(exactRest);
-    const Vec3 a{next.position.x * rest, next.position.y * rest, next.position.z * rest};
-    const Vec3 b{point.position.x * distance, point.position.y * distance, point.position.z * distance};
+    const Vec3 a{next.x * rest, next.y * rest, next.z * rest};
+    const Vec3 b{point.x * distance, point.y * distance, point.z * distance};
     position->x = b.x + a.x;
     position->y = b.y + a.y;
     position->z = b.z + a.z;
     const float turn = exe::Math_SubtractWrappedAngle(angleBefore, angle);
     setDirection(*direction, exe::Math_AddWrappedAngle(angle, float(turn * exactRest)));
-    *strength = float(double(point.strength) * distance + next.strength * exactRest);
+    *strength = float(double(point.turn) * distance + next.turn * exactRest);
 }
 
 x32::Rep rows[] = {

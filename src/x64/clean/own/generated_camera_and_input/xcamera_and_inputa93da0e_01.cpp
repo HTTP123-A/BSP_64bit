@@ -2,7 +2,24 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xcamera_and_inputa93da0e_calls.h"
+#include "own/input/input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+
+namespace input {
+s32 strongestControl(const void* device, u32 controls) {
+    float best = 0.0f;
+    s32 selected = -1;
+    for (u32 code = 0; code < controls; ++code) {
+        if (!callVirtual<bool>(device, kIsDown, {code})) continue;
+        const float magnitude = std::fabs(callVirtualFloat(device, kValueOf, {code}));
+        if (magnitude > best) {
+            selected = static_cast<s32>(code);
+            best = magnitude;
+        }
+    }
+    return selected;
+}
+}
 
 namespace game::xcamera_and_inputa93da0e {
 namespace {
@@ -47,15 +64,8 @@ CG* function_A93EF0(CG* self, u32 arg1) {
     return self;
 }
 
-// A93F60
-u8 native_gamepad_buttons_active(GamepadForce* self) {
-    u32 value = 0u;
-    for (;;) {
-        const s32 result = callVirtual<s32>(self, 8, {value});
-        if (u8(result) != 0) return 1;
-        ++value;
-        if (value >= 60u) return u8(result);
-    }
+u32 native_gamepad_buttons_active(::input::Device* device) {
+    return ::input::activity(device, 60);
 }
 
 // A93F90
@@ -65,92 +75,55 @@ void GamepadForce_ConstantRequestUpdate(GamepadForce* self, float x1) {
     if (x_10 != 3.4028235e+38f) self->field_10 = x_10 - x1;
 }
 
-// A94440
-s32 select_native_gamepad_control(GamepadForce* self) {
-    s32 value = 0;
-    float x = 0.0f;
-    s32 value2 = -1;
-    for (;;) {
-        if (callVirtual<bool>(self, 8, {value})) {
-            const float result = callVirtualFloat(self, 9, {value});
-            const float x2 = !(result > 0.0f) ? -0.0f - result : result;
-            const float x3 = !(x > 0.0f) ? -0.0f - x : x;
-            if (x2 > x3) {
-                value2 = value;
-                x = result;
-            }
-        }
-        ++value;
-        if (u32(value) >= 90u) return value2;
-    }
+s32 select_native_gamepad_control(::input::Device* pad) {
+    return ::input::strongestControl(pad, 90);
 }
 
 // A94BC0
 bool GamepadForce_SetRequestPayload(GamepadForce* self, GamepadForce* gamepadForce, float x2) {
     Object_6& local2 = argumentObject<Object_6>(1);
-    auto* object = &self->field_20C;
-    Object_5 local{};
-    exe::function_A94AB0(object, &local, &local2);
-    auto* child_4 = object->field_4.get();
-    checked::checkIteratorOwner(local.field_0, addressOf(object));
-    auto* child_42 = local.field_4.get();
-    if (child_42 == child_4) return false;
-    checked::checkIteratorNode(local.field_0, addressOf(child_42));
-    auto* child_10 = child_42->field_10.get();
+    auto& requests = ::input::padState(self).requests;
+    auto found = requests.find(local2.gamepadForce_0.address);
+    if (found == requests.end()) return false;
+    auto* child_10 = as<Object_8>(found->second);
     child_10->field_C = local2.field_4;
     exe::GamepadForce_RefreshChannel(self, callVirtual<s32>(child_10, 1));
     return true;
 }
 
-// A94C50
-void GamepadForce_SetEnabled(GamepadForce* self) {
-    g_E12F2C = addressOf(self);
-    auto* object_9 = g_F8BBF4.get();
-    auto* child_B8 = object_9->field_B8.get();
-    const s32 value = child_B8 ? object_9->field_BC - s32(addressOf(child_B8)) >> 2 : 0;
-    for (s32 i = 0; i < value; ++i) {
-        auto* child_B82 = object_9->field_B8.get();
-        if (child_B82 && u32(i) < u32(object_9->field_BC - s32(addressOf(child_B82)) >> 2)) {
-            checked::checkIndex<4>(advance(object_9, 180), i);
-            auto* gamepadForce = advance(object_9->field_B8, s32(u32(i) << 2))->get();
-            if (gamepadForce) {
-                auto* object = as<Object_10>(advance(gamepadForce, 536));
-                s32 value2 = 0;
-                do {
-                    if (g_E12F2C == 0) {
-                        callVirtual(gamepadForce, 14, {value2, 0});
-                        object->field_0 = 0.0f;
-                    }
-                    else {
-                        exe::GamepadForce_RefreshChannel(gamepadForce, value2);
-                    }
-                    ++value2;
-                    object = advance(object, 4);
-                } while (value2 < 2);
-                object_9 = g_F8BBF4.get();
+void GamepadForce_SetEnabled(GamepadForce* enabled) {
+    g_E12F2C = addressOf(enabled);
+    auto* devices = g_F8BBF4.get();
+    auto count = [&]() -> s32 {
+        const u32 first = devices->field_B8.address;
+        return first ? static_cast<s32>(static_cast<u32>(devices->field_BC) - first) >> 2 : 0;
+    };
+    const s32 initial = count();
+    for (s32 i = 0; i < initial; ++i) {
+        if (!devices->field_B8 || static_cast<u32>(i) >= static_cast<u32>(count())) continue;
+        checked::checkIndex<4>(advance(devices, 180), i);
+        auto* pad = devices->field_B8.get()[i].get();
+        if (!pad) continue;
+        for (u32 motor = 0; motor < 2; ++motor) {
+            if (g_E12F2C) exe::GamepadForce_RefreshChannel(pad, motor);
+            else {
+                callVirtual(pad, 14, {motor, 0});
+                ::input::padState(pad).motors[motor] = 0.0f;
             }
         }
+        devices = g_F8BBF4.get();
     }
 }
 
 // A95410
 bool GamepadForce_RemoveRequest(GamepadForce* self, GamepadForce* gamepadForce) {
-    Object_6 local2{};
-    local2.gamepadForce_0.address = addressOf(gamepadForce);
-    auto* object = &self->field_20C;
-    Object_5 local{};
-    exe::function_A94AB0(object, &local, &local2);
-    const s32 value_0 = local.field_0;
-    auto* child_4 = object->field_4.get();
-    checked::checkIteratorOwner(value_0, addressOf(object));
-    auto* child_42 = local.field_4.get();
-    if (child_42 == child_4) return false;
-    checked::checkIteratorNode(value_0, addressOf(child_42));
-    const s32 result = callVirtual<s32>(child_42->field_10.get(), 1);
-    checked::checkIterator(addressOf(child_42) != at<u32>(u32(value_0), 4));
-    auto* child_10 = child_42->field_10.get();
-    if (child_10) callVirtual(child_10, 0, {1});
-    exe::STL_tree_erase(object, &local, value_0, child_42);
+    auto& requests = ::input::padState(self).requests;
+    auto found = requests.find(addressOf(gamepadForce));
+    if (found == requests.end()) return false;
+    auto* request = found->second;
+    const s32 result = callVirtual<s32>(request, 1);
+    if (request) callVirtual(request, 0, {1});
+    requests.erase(found);
     exe::GamepadForce_RefreshChannel(self, result);
     return true;
 }

@@ -18,14 +18,11 @@ struct Object_10;
 struct Object_12;
 struct GamepadInputDevice;
 struct Object_13;
-struct KeyboardInputDevice;
 struct InputDeviceManager;
 struct InputGuidVector;
 struct InputDeviceTable;
 struct Object_18;
-struct JoystickInputDevice;
 struct SizedStoragePool;
-struct MouseInputDevice;
 
 struct Object_2 {
     u8 unknown_0[0x4];
@@ -113,17 +110,6 @@ struct Object_13 {
     u8 unknown_16[0x2];
 };
 static_assert(sizeof(Object_13) == 0x18);
-struct KeyboardInputDevice {
-    u32 table;
-    s32 currentDown;
-    u8 unknown_8[0x4];
-    u32 field_C;
-    u8 unknown_10[0xFC];
-    u32 field_10C;
-    u8 unknown_110[0xFC];
-    u32 field_20C;
-};
-static_assert(sizeof(KeyboardInputDevice) == 0x210);
 struct InputDeviceManager {
     s32 field_0;
     u8 unknown_4[0xE4];
@@ -162,17 +148,9 @@ struct Object_18 {
     u32 field_12C;
 };
 static_assert(sizeof(Object_18) == 0x130);
-struct JoystickInputDevice {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(JoystickInputDevice) == 0x4);
 struct SizedStoragePool {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(SizedStoragePool) == 0x4);
-struct MouseInputDevice {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(MouseInputDevice) == 0x4);
 #pragma pack(pop)
 }

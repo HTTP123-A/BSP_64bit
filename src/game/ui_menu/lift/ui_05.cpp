@@ -7159,6 +7159,7 @@ void f_005E7900(Cpu& c) {
     esp = esp - 0x10u;                                           // 005E7915 sub esp, 0x10
     esp -= 4; m32(esp) = esi;                                    // 005E7918 push esi
     esi = ecx;                                                   // 005E7919 mov esi, ecx
+    if (!esi) goto L_005E7A31;
     ecx = m32(0xf8a2fcu);                                        // 005E791B mov ecx, dword ptr [0xf8a2fc]
     eax = m32(ecx);                                              // 005E7921 mov eax, dword ptr [ecx]
     edx = m32(eax + 0x198u);                                     // 005E7923 mov edx, dword ptr [eax + 0x198]
@@ -7278,7 +7279,7 @@ L_005E7AA6: X32_TICK(0x005E7AA6u);
     ecx = m32(0xe188a8u);                                        // 005E7AB3 mov ecx, dword ptr [0xe188a8]
     esp -= 4; m32(esp) = 0x4u;                                   // 005E7AB9 push 4
     CALLD(0x005E7AC0u, 0x004D7920u, 4, 0);                       // 005E7ABB call 0x4d7920 BSP_Game_RequestState
-    m32(esi + 0xf4u) = (u32)(0xffffffffu);                       // 005E7AC0 mov dword ptr [esi + 0xf4], 0xffffffff
+    if (esi) m32(esi + 0xf4u) = 0xffffffffu;
 L_005E7ACA: X32_TICK(0x005E7ACAu);
     ecx = m32(esp + 0x14u);                                      // 005E7ACA mov ecx, dword ptr [esp + 0x14]
     esi = m32(esp); esp += 4;                                    // 005E7ACE pop esi

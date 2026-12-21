@@ -8,7 +8,7 @@ namespace {
 // ---- telling others
 void publishStock(AirBase* base, const StockItem& item) {
     u32 room[16];
-    call(::game::exe::fn::unit::sendToOthers, base->owner.get(), {call<void*>(::game::exe::fn::planes::stockMessage, room, {item.cls.get(), item.planes}), 0});
+    notifyOthers(base->owner.get(), call<void*>(::game::exe::fn::planes::stockMessage, room, {item.cls.get(), item.planes}));
 }
 void tellQueued(AirBase* base, s32 slot) {
     Message m(0x89, ::game::exe::vtable::QueueMessage);
@@ -67,7 +67,7 @@ s32 statusOf(const AirBase* base) {                                          // 
 void setDeck(AirBase* base, u8* deck) { setRef(base->deck, deck); }
 Vec3* endOfDeck(const AirBase* base, Vec3* out) {
     if (base->deck) callVirtual(base->deck.get(), 17, {out});
-    else *out = global<Vec3>(::game::exe::var::nowhere);
+    else *out = kNoVector;
     return out;
 }
 void readTraffic(AirBase* base, void* reader) {
@@ -125,8 +125,8 @@ Stock* stockOf(const AirBase* base, Stock* out, const PlaneClass* cls) {
     *out = {left, all};
     return out;
 }
-s32 allOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return call<Stock*>(::game::exe::fn::planes::stockOf, base, {&stock, cls})->all; }
-s32 leftOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return call<Stock*>(::game::exe::fn::planes::stockOf, base, {&stock, cls})->left; }
+s32 allOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return stockOf(base, &stock, cls)->all; }
+s32 leftOf(const AirBase* base, const PlaneClass* cls) { Stock stock; return stockOf(base, &stock, cls)->left; }
 void consumeStock(AirBase* base, const PlaneClass* cls, s32 planes) {
     if (StockItem* item = find(base, cls)) {
         item->planes -= std::min(item->planes, planes);
@@ -185,7 +185,7 @@ bool stepSlot(Slot* s, float seconds) {                                      // 
     s->seconds += seconds;
     if (s->startsLate) { s->seconds = s->seconds > 5.0f ? s->seconds : 5.0f; s->startsLate = 0; }   // 6C0534: an unordered time becomes 5
     if (s->squadron) {
-        const s32 planes = s->squadron->planes.count;
+        const s32 planes = rosterOf(s->squadron.get()).count;
         if (planes == s->planes) return false;
         s->planes = planes;
         return true;
@@ -193,9 +193,9 @@ bool stepSlot(Slot* s, float seconds) {                                      // 
     if (s->state != kSlotAway && s->state != kSlotLost) return false;
     AirBase* base = s->base.get();                                           // the squadron is gone: the slot fills itself again from the stock
     s->planes = 0;
-    const s32 room = base->mostPlanes - call<s32>(::game::exe::fn::planes::committed, base);
+    const s32 room = availableSpace(base);
     Stock stock;
-    const s32 left = call<Stock*>(::game::exe::fn::planes::stockOf, base, {&stock, s->cls.get()})->left;
+    const s32 left = stockOf(base, &stock, s->cls.get())->left;
     s->planes = std::min(std::min(left, room), s->wantedPlanes);
     s->state = kSlotFilled;
     return true;
@@ -222,12 +222,12 @@ void assignToSlot(AirBase* base, Squadron* squadron) {                       // 
     for (Slot& s : *base) {
         if (s.squadron.get() == squadron) break;
         const bool isEmpty = s.state == kSlotReturned || s.state == kSlotFree;
-        if (!free && isEmpty && s.cls.address == squadron->type.address && s.planes == squadron->planes.count) free = &s;
+        if (!free && isEmpty && s.cls.address == squadron->type.address && s.planes == rosterOf(squadron).count) free = &s;
     }
     if (!free) return;
     const s32 number = static_cast<s32>(free - base->begin());
     free->enter(kSlotFree);
-    call(::game::exe::fn::planes::fillSlot, base, {number, squadron->leader()->cls.get(), squadron->fullCount});
+    call(::game::exe::fn::planes::fillSlot, base, {number, squadron->leader()->cls.get(), recordOf(squadron).fullCount});
     if (free->state == kSlotQueued) free->wantedPlanes = free->planes;
     free->enter(kSlotAway);
     watchInstead(free->squadron, squadron, free->squadronWatch);
@@ -256,7 +256,7 @@ void queueSlot(AirBase* base, s32 number) {
     if (isQueued) removeFromQueue(base, number);
     else call(::game::exe::fn::planes::consumeStock, base, {s.cls.get(), s.planes});
     base->startQueue.append(number);
-    call(::game::exe::fn::planes::publishSlot, base, {number});
+    publishSlot(base, number);
 }
 void startOrQueue(AirBase* base, s32 number, u32 now) {                      // what a message of the host says
     Slot& s = *base->slot(number);
@@ -265,7 +265,7 @@ void startOrQueue(AirBase* base, s32 number, u32 now) {                      // 
         s.enter(kSlotQueued);
         removeFromQueue(base, number);
         base->startQueue.append(number);
-        call(::game::exe::fn::planes::publishSlot, base, {number});
+        publishSlot(base, number);
     }
     call(::game::exe::fn::planes::consumeStock, base, {s.cls.get(), s.planes});
 }
@@ -276,7 +276,7 @@ void cancelQueued(AirBase* base, s32 number) {
     s.enter(kSlotFree);
     call(::game::exe::fn::planes::addStock, base, {s.cls.get(), s.planes});
     removeFromQueue(base, number);
-    call(::game::exe::fn::planes::publishSlot, base, {number});
+    publishSlot(base, number);
 }
 s32 launch(AirBase* base, s32 kind, s32 planes, s32 ordnance) {              // of the Lua function LaunchSquadron; answers the slot
     Guard guard(base->slotLock.get());
@@ -296,7 +296,7 @@ void stepQueue(AirBase* base, float) {
     const s32 number = base->startQueue.head->next->value;
     const Slot& s = *base->slot(number);
     if (s.state == kSlotQueued) {
-        if (!(s.seconds > 1.0f) || base->starting || !call<bool>(::game::exe::fn::planes::isReady, base)) return;
+        if (!(s.seconds > 1.0f) || base->starting || !baseReady(base)) return;
         call(::game::exe::fn::planes::tellQueued, base, {number});
     }
     base->startQueue.erase(base->startQueue.head->next.get());
@@ -326,7 +326,7 @@ void endStart(AirBase* base, float) {                                        // 
     Squadron* squadron = base->starting.get();
     if (!squadron || !call<bool>(::game::exe::fn::planes::allFlyOrStand, squadron)) return;
     Guard guard(base->slotLock.get());
-    for (s32 i = 0; i < base->slotCount; ++i) if (base->slot(i)->squadron.get() == squadron) call(::game::exe::fn::planes::publishSlot, base, {i});
+    for (s32 i = 0; i < base->slotCount; ++i) if (base->slot(i)->squadron.get() == squadron) publishSlot(base, i);
     watchInstead(base->starting, nullptr, &base->startingWatch);
 }
 void refuse(AirBase* base, Squadron* squadron) { base->refused.append({addressOf(squadron)}); }

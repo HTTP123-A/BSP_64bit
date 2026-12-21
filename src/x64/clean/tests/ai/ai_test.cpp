@@ -45,8 +45,8 @@ void groups() {
         Field f(r);
         if (r.chance(30)) f.own->leader()->dead = 1;
         if (r.chance(30)) f.command(f.own, 1 + r.below(14), f.other);
-        if (r.chance(30)) shownGroup().address = addressOf(f.own);
-        if (r.chance(30)) f.own->observers = 1;
+        if (r.chance(30)) owners::shownGroup<Ref<Group>>().address = addressOf(f.own);
+        // (22.12 H1 B2b: no faked count of watchers any more: the links are host objects, the exe body would read the dead guest array)
         go(va, f.own);
         if (va == 0xA2D440) { f.own->members.construct(); return f.log(); }
         return f.log(); });

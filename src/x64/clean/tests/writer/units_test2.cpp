@@ -143,7 +143,7 @@ void landTests() {
         for (int i = 0; i < count; ++i) x32::m32(x32::m32(vehicle + 0x72C) + 4 * static_cast<u32>(i)) = addressOf(s.effect);
         s.type->explosion.address = addressOf(s.effect);
         if (r.chance(50)) s.type->explosionSound.address = addressOf(s.parts[1]);
-        s.world->isRunning = 0;                                           // the rest has its own test
+        ::world::stateOf(s.world).active = 0;                                          // the rest has its own test
         begin(r.next());
         go(0x74DB70, s.unit); return report(); });
     compare("make_vehicle", 0x74DF10, 20, [](Run& go, Random& r) {

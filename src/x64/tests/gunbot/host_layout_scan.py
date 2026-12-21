@@ -27,12 +27,20 @@ if os.environ.get('SCAN_COMPILED'):
     for q in list(files):
         if q not in keep: del files[q]
     print('# compiled closure: %d files' % len(files), file=sys.stderr)
+BRACES = re.compile(r'[{}]')
 alias = set(); structs = {}
 for p, s in files.items():
-    for m in re.finditer(r'\busing\s+(\w+)\s*=\s*(?:x32::)?GuestFn<', s): alias.add(m[1])
+    if 'GuestFn<' in s:
+        for m in re.finditer(r'\busing\s+(\w+)\s*=\s*(?:x32::)?GuestFn<', s): alias.add(m[1])
+    if 'struct' not in s and 'class' not in s: continue
     for m in re.finditer(r'\b(?:struct|class)\s+(?:alignas\(\d+\)\s*)?(\w+)\s*(?::[^{;]*)?\{', s):
         d = 1; k = m.end()
-        while d and k < len(s): d += (s[k] == '{') - (s[k] == '}'); k += 1
+        for brace in BRACES.finditer(s, k):
+            d += 1 if brace[0] == '{' else -1
+            if not d:
+                k = brace.end()
+                break
+        else: k = len(s)
         structs.setdefault(m[1], []).append((p, s[m.end():k - 1]))
 def body_wide(name, seen=(), near=''):
     defs = structs.get(name, [])
@@ -59,7 +67,10 @@ def args_of(s, k):                       # s[k] == '(' -> list of top level args
     return a, i
 def decl(s, pos, name):                  # nearest declaration before pos
     best = None
-    for m in re.finditer(r'(struct\s*\{[^{}]*\}|[\w:]+(?:<[^;(){}]*?>)?(?:\s*[*&])*)\s*\b%s\b\s*(\[[^\]]*\])?\s*(?=[;={(\[,])' % re.escape(name), s[:pos]):
+    if s.find(name, 0, pos) < 0: return None
+    # A suffix of a type token cannot match if the whole token failed.
+    pattern = re.compile(r'(struct\s*\{[^{}]*\}|(?<![\w:])[\w:]+(?:<[^;(){}]*?>)?(?:\s*[*&])*)\s*\b%s\b\s*(\[[^\]]*\])?\s*(?=[;={(\[,])' % re.escape(name))
+    for m in pattern.finditer(s, 0, pos):
         t = m[1].strip()
         if t in ('return', 'else', 'case', 'goto', 'sizeof', 'delete', 'new', 'throw') or t.endswith('.') or t.endswith('->'): continue
         best = (t, m[2] or '', m.start())
@@ -69,7 +80,9 @@ CAST = re.compile(r'\(\s*(?:x32::)?u32\s*\)\s*\(\s*uintptr_t\s*\)\s*\(?\s*&\s*(\
 for p, s in files.items():
     if 'GuestFn' not in s and 'fn_cast' not in s and 'uintptr_t' not in s: continue
     gvars = set(re.findall(r'(\w+)\s*=\s*(?:x32::)?fn_cast<', s))
-    gvars |= {m[1] for a in alias for m in re.finditer(r'\b%s\s+(\w+)\s*[;={(]' % a, s)}
+    # Only aliases present as whole words can declare variables here.
+    words = set(re.findall(r'\w+', s))
+    gvars |= {m[1] for a in alias if a in words for m in re.finditer(r'\b%s\s+(\w+)\s*[;={(]' % a, s)}
     sites = []
     for m in re.finditer(r'(?:x32::)?fn_cast<[^;]*?>\s*\([^;]*?\)\s*(?=\()', s): sites.append(m.end())
     for g in gvars:

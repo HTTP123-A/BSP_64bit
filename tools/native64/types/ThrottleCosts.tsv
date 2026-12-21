@@ -1,0 +1,10 @@
+type	ThrottleCosts
+shell	ThrottleCostsShell	42
+native	ThrottleCosts
+field	0	41	price	price	copy
+field	41	1	isEmpty	isEmpty	copy
+row	9D56F0	addPrice	use
+row	9D67F0	addUnitPrice	use	through(navigation)
+row	9D6B40	chooseThrottle	use
+row	9E0270	layOutProbes	use	through(navigation)
+row	9E04E0	ShipAi_BuildThrottleCostProfile	use	through(navigation)

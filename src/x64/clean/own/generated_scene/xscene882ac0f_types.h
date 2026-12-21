@@ -81,12 +81,7 @@ struct Object_7 {
     s32 field_19EC;
     Ref<Object_12> field_19F0;
     u8 unknown_19F4[0x5728];
-    float field_711C;
-    u8 unknown_7120[0x4];
-    float field_7124;
-    float field_7128;
-    u8 unknown_712C[0x4];
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Object_7) == 0x7134);
 struct Object_8 {

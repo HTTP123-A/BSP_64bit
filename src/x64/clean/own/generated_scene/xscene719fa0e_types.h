@@ -129,12 +129,7 @@ struct CG {
 static_assert(sizeof(CG) == 0x4);
 struct Game {
     u8 unknown_0[0x711C];
-    float box;
-    u8 unknown_7120[0x4];
-    float field_7124;
-    float field_7128;
-    u8 unknown_712C[0x4];
-    float field_7130;
+    u8 movedMapEdge[0x18];  // map::edgeOf
 };
 static_assert(sizeof(Game) == 0x7134);
 struct DirectorPathObject {

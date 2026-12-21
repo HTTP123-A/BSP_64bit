@@ -19,8 +19,6 @@ struct Object_12;
 struct Object_13;
 struct Object_15;
 struct MouseDevice;
-struct MouseInputDevice;
-struct MouseInput;
 struct Object_18;
 struct Platform;
 
@@ -156,21 +154,6 @@ struct MouseDevice {
     u8 unknown_10D[0x3];
 };
 static_assert(sizeof(MouseDevice) == 0x110);
-struct MouseInputDevice {
-    u8 unknown_0[0x228];
-    s32 field_228;
-    s32 field_22C;
-    s32 doubleClickSeconds;
-};
-static_assert(sizeof(MouseInputDevice) == 0x234);
-struct MouseInput {
-    u8 unknown_0[0x20C];
-    Ref<Ref<Object_18>> field_20C;
-    u8 unknown_210[0x24];
-    u8 field_234;
-    u8 unknown_235[0x3];
-};
-static_assert(sizeof(MouseInput) == 0x238);
 struct Object_18 {
     u8 unknown_0[0x34];
     s32 field_34;

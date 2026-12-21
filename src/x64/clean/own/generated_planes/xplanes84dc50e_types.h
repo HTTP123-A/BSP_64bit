@@ -59,8 +59,7 @@ struct PlaneSquadronCommandBlock {
     Ref<Object_3> field_188;
     u8 unknown_18C[0x98];
     Ref<Object_4> field_224;
-    u8 field_228;
-    u8 unknown_229[0x3];
+    u8 unknown_228[0x4];
 };
 static_assert(sizeof(PlaneSquadronCommandBlock) == 0x22C);
 struct Object_3 {
@@ -167,7 +166,7 @@ struct PowerUpManager {
 static_assert(sizeof(PowerUpManager) == 0x158);
 struct Observer {
     u8 unknown_0[0x30C];
-    Ref<PowerUpManager> powerUpManager_30C;
+    u8 unknown_30C[0x4];                     // the power-up player: units::RoleState::powerUpPlayer (own/ships/role_state.h)
 };
 static_assert(sizeof(Observer) == 0x310);
 struct Object_17 {

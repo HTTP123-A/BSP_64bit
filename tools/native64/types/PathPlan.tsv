@@ -1,0 +1,50 @@
+type	PathPlan
+shell	PathPlanShell	68
+native	PathPlan
+field	0	4	-	-	ignore(the exe's function table, set when the plan is made)
+field	4	4	roomLeft	roomLeft	copy
+field	8	4	roomRight	roomRight	copy
+field	C	4	leaveSquare	leaveSquare	copy
+field	10	4	goalSquare	goalSquare	copy
+field	14	4	untilCheck	untilCheck	copy
+field	18	4	unknown18	unknown18	copy
+field	1C	4	state	state	copy
+field	20	4	first	first	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	24	4	last	last	ptr->owner(game::ai::pathNodes(); game::ai::PathNodeShell; PathNodeMarshal)
+field	28	4	-	-	ignore(nothing writes or reads it)
+field	2C	4	slack	slack	copy
+field	30	4	best	best	copy
+field	34	4	depth	depth	copy
+field	38	4	layer	layer	copy
+field	3C	4	ship	ship	ptr->ptr
+field	40	8	goal	goal	copy
+field	48	4	-	-	ignore(the other plan of the navigation: written once, nobody reads it, and the second plan ends while the first still names it)
+field	4C	4	turnRadius	turnRadius	copy
+field	50	8	ahead	ahead	copy
+field	58	8	unknown58	unknown58	copy
+field	60	8	turnCentre	turnCentre	copy
+row	9D9CC0	startPlan	make
+row	9DBDF0	startPlans	make
+row	9DBDB0	endPlan	use
+row	9DBEF0	deletePlan	use
+row	9D5AE0	passesOnPositiveSide	use
+row	9D5B90	passesOnNegativeSide	use
+row	9D9D40	clearPlan	use
+row	9D9DE0	corridorChanged	use
+row	9D9E50	remainingLength	use
+row	9DD9C0	drawPlan	use
+row	9E3780	requestPlan	use
+row	9E3C00	nextPathPoint	use
+row	9EC680	workOnPlan	use
+row	9DA4E0	clearWay	use	through(navigation)
+row	9DA590	isStillAtNode	use	through(navigation)
+row	9DE050	setGoal	use	through(navigation)
+row	9DDCC0	draw	use	through(navigation)
+row	9E0130	destroyNavigation	use	through(navigation)
+row	9ED3E0	refreshPath	use	through(navigation)
+row	9E46F0	wayHeading	use	through(navigation)
+row	9ED6B0	controlsStep	use	through(navigation)
+row	9F3F80	drive	use	through(navigation)
+row	9DB320	enterRam	use	through(state)
+row	9DB5E0	enterEngage	use	through(state)
+row	9F3240	stepGunFight	use	through(state)

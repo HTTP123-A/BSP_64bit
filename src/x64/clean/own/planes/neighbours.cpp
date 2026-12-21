@@ -90,7 +90,7 @@ Unit* findTarget(Neighbours* n, float widest, float narrow, float farthest, floa
     for (const auto& one : n->enemies.units) {
         if (!one->isActive() || (onlyOf && static_cast<const Plane*>(one.get())->squadron.get() != onlyOf)) continue;
         float value = callFloat(::game::exe::fn::planes::scoreTarget, n, {one.get()});
-        if (value > 0.0f && chance > 0.0f) value += callFloat(::game::exe::fn::random::between, 1, {0.0f, chance});
+        if (value > 0.0f && chance > 0.0f) value += randomBetween(1, 0.0f, chance);
         if (value > least) { least = value; found = one.get(); }
     }
     n->aim(found);

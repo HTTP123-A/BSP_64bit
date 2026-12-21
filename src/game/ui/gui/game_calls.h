@@ -290,9 +290,7 @@ constexpr uint32_t kMoviePlayerSecondVtable = ::game::exe::var::rdata::moviePlay
 constexpr uint32_t kMoviePlayerVtable = ::game::exe::var::rdata::moviePlayerVtable;
 constexpr uint32_t kMovieScreenCallbackVtable = ::game::exe::vtable::MovieScreenCallback;
 constexpr uint32_t kMultiGameLobbyScreenConstruct = ::game::exe::fn::network::BSP_MultiGameLobbyScreen_Construct;
-constexpr uint32_t kMultiMainMenuScreenConstruct = ::game::exe::fn::hud::BSP_MultiMainMenuScreen_Construct;
 constexpr uint32_t kMultiModeSelectorScreenConstruct = ::game::exe::fn::other::BSP_MultiModeSelectorScreen_Construct;
-constexpr uint32_t kMultiSessionBrowserScreenConstruct = ::game::exe::fn::network::BSP_MultiSessionBrowserScreen_Construct;
 constexpr uint32_t kMultiSessionBrowserScreenGetSelectedXuid = ::game::exe::fn::network::BSP_MultiSessionBrowserScreen_GetSelectedXuid;
 constexpr uint32_t kNativeStringRangeDestroy = ::game::exe::fn::other::STL_NativeStringRange_Destroy_00432050;
 constexpr uint32_t kNearPlaneBefore = ::game::exe::var::data::nearPlaneBefore;
@@ -586,15 +584,12 @@ template <class... A> inline void frontEndScreenDestruct(const void* self, A... 
 template <class... A> inline void frontEndScreenRegister(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::weaponGroups::beginScreen)>(self, a...); }
 template <class... A> inline void frontEndScreensRecomputeRequests(A... a) { return cdecl_<void, int(::game::exe::fn::frontEndScreens::recomputeRequests)>(a...); }
 template <class... A> inline bool gGameNearWorldEdge(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::other::BSP_GGame_NearWorldEdge)>(self, a...); }
-template <class... A> inline void gameAcceptPendingInvite(A... a) { return cdecl_<void, int(::game::exe::fn::other::BSP_Game_AcceptPendingInvite)>(a...); }
-template <class... A> inline void gameBeginLeaderboardRead(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::Game_BeginLeaderboardRead)>(self, a...); }
 template <class... A> inline void gameEnterMissionState(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::script::BSP_Game_EnterMissionState)>(self, a...); }
 template <class... A> inline void gameEntityUnlinkFromParentList(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::entity::leaveWorld)>(self, a...); }
 template <class R, class... A> inline R gameGetControlledVehicle(A... a) { return cdecl_<R, int(::game::exe::fn::hud::playerUnit)>(a...); }
 template <class R, class... A> inline R gameGetEffectiveGameMode(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::session::gameMode)>(self, a...); }
 template <class... A> inline uint32_t gameGetMissionCampaignKind(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::script::BSP_Game_GetMissionCampaignKind)>(self, a...); }
 template <class... A> inline const void* gameOptions(A... a) { return cdecl_<const void*, int(::game::exe::fn::menu::soundAnswerCall2)>(a...); }
-template <class... A> inline void gameRaiseMultiplayerMenu(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu)>(self, a...); }
 template <class... A> inline void gameRequestReturnToTitle(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_Game_RequestReturnToTitle)>(self, a...); }
 template <class... A> inline void gameRequestState(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::requestState)>(self, a...); }
 template <class... A> inline void gameSetCameraMover(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::camera::BSP_Game_SetCameraMover)>(self, a...); }
@@ -959,10 +954,6 @@ template <class... A> inline void luaVariantVectorResize(const void* self, A... 
 template <class... A> inline void mainMenuActivateTopLevelItem(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenu_ActivateTopLevelItem)>(self, a...); }
 template <class... A> inline void mainMenuBuildMissionDetailPage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::mainMenu::buildMissionDetailPage)>(self, a...); }
 template <class... A> inline void mainMenuBuildTopLevelPage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenu_BuildTopLevelPage)>(self, a...); }
-template <class... A> inline bool mainMenuCheckAccountGate(const void* first, Word second, A... a) { return fastcall<bool, int(::game::exe::fn::hud::BSP_MainMenu_CheckAccountGate)>(first, second, a...); }
-template <class... A> inline bool mainMenuCheckConnectionGate(A... a) { return cdecl_<bool, int(::game::exe::fn::hud::BSP_MainMenu_CheckConnectionGate)>(a...); }
-template <class... A> inline void mainMenuCheckLiveConnection(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::MainMenu_CheckLiveConnection)>(self, a...); }
-template <class... A> inline void mainMenuCheckLiveSignIn(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::MainMenu_CheckLiveSignIn)>(self, a...); }
 template <class... A> inline void mainMenuCommandBarRebuild(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenuCommandBar_Rebuild)>(self, a...); }
 template <class... A> inline void mainMenuCommandBarSetHelpLine(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenuCommandBar_SetHelpLine)>(self, a...); }
 template <class... A> inline void mainMenuFinishAsyncTextRequest(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::mainMenu::finishAsyncTextRequest)>(self, a...); }
@@ -970,7 +961,7 @@ template <class R, class... A> inline R mainMenuGetSelectedMission(const void* s
 template <class... A> inline bool mainMenuIsVehicleClassUnlocked(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::hud::BSP_MainMenu_IsVehicleClassUnlocked)>(self, a...); }
 template <class... A> inline void mainMenuOpenTacticalLibrary(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenu_OpenTacticalLibrary)>(self, a...); }
 template <class... A> inline void mainMenuPlaySelectedMission(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::script::BSP_MainMenu_PlaySelectedMission)>(self, a...); }
-template <class... A> inline void mainMenuRequestSessionStates(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::hud::BSP_MainMenu_RequestSessionStates)>(self, a...); }
+template <class... A> inline void mainMenuRequestSessionStates(A... a) { return cdecl_<void, int(::game::exe::fn::hud::BSP_MainMenu_RequestSessionStates)>(a...); }
 template <class... A> inline void mainMenuScreenBuildMissionListPage(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::script::BSP_MainMenuScreen_BuildMissionListPage)>(self, a...); }
 template <class... A> inline void mainMenuScreenReleaseMissionPreview(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::script::BSP_MainMenuScreen_ReleaseMissionPreview)>(self, a...); }
 template <class... A> inline void mainMenuStartTitleMusic(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::mainMenu::startTitleMusic)>(self, a...); }
@@ -1245,8 +1236,6 @@ template <class... A> inline void sessionSend(const void* self, A... a) { return
 template <class... A> inline void sessionSendPlayerUnlockUnit(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::BSP_Session_SendPlayerUnlockUnit)>(self, a...); }
 template <class... A> inline void sessionSendToPlayerSlot(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::BSP_Session_SendToPlayerSlot)>(self, a...); }
 template <class... A> inline void sessionTransportFlushPeerBuffers(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::network::BSP_SessionTransport_FlushPeerBuffers)>(self, a...); }
-template <class... A> inline uint32_t setUserContext(A... a) { return stdcall_<uint32_t, int(::game::exe::fn::network::fn_A4D3F2)>(a...); }
-template <class... A> inline uint32_t setUserContextEx(A... a) { return stdcall_<uint32_t, int(::game::exe::fn::mission::function_A4D41C)>(a...); }
 template <class... A> inline void settingsApplyAll(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::menu::applySettings)>(self, a...); }
 template <class... A> inline void settingsSetXboxCompatibilityMode(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::mission::setXboxCompatible)>(self, a...); }
 template <class... A> inline void showGamerCard(A... a) { return stdcall_<void, int(::game::exe::fn::network::showGamerCard)>(a...); }
@@ -1400,7 +1389,6 @@ template <class... A> inline void wideStringResize(const void* self, A... a) { r
 template <class... A> inline const void* wideStringSubstring(const void* self, A... a) { return thiscall<const void*, int(::game::exe::fn::other::BSP_WideString_Substring)>(self, a...); }
 template <class... A> inline void wordArrayReserve(const void* self, A... a) { return thiscall<void, int(::game::exe::fn::other::BSP_WordArray_Reserve)>(self, a...); }
 template <class... A> inline uint32_t xenonSystemManagerFindSlotForInvitee(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::other::BSP_XenonSystemManager_FindSlotForInvitee)>(self, a...); }
-template <class... A> inline uint32_t xenonSystemManagerGetAcceptedInviteInfo(const void* self, A... a) { return thiscall<uint32_t, int(::game::exe::fn::other::BSP_XenonSystemManager_GetAcceptedInviteInfo)>(self, a...); }
 template <class R, class... A> inline R xenonSystemManagerGetActiveUserSlot(const void* self, A... a) { return thiscall<R, int(::game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot)>(self, a...); }
 template <class... A> inline const char* xenonSystemManagerGetSelectedUsername(const void* self, A... a) { return thiscall<const char*, int(::game::exe::fn::other::BSP_XenonSystemManager_GetSelectedUsername)>(self, a...); }
 template <class... A> inline bool xenonSystemManagerHasSelectedUser(const void* self, A... a) { return thiscall<bool, int(::game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser)>(self, a...); }

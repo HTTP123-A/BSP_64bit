@@ -1,6 +1,7 @@
 // xai536800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai536800e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -77,7 +78,7 @@ void HudFormationScreen_AddMemberMarker(HudFormationScreen* self, Object_4* obje
 void HudFormationScreen_Enter(HudFormationScreen* self) {
     auto* object_26 = g_E188D8.get();
     if (object_26) {
-        auto* unitGroup_284 = object_26->unitGroup_284.get();
+        auto* unitGroup_284 = pointer<UnitGroup>(::units::roleOf(object_26).group);
         self->unitGroup_138.address = addressOf(unitGroup_284);
         if (!unitGroup_284) {
             exe::InGameInterface_CollapseOverlays(g_E198C4, 1, 1);

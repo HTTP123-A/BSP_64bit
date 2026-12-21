@@ -1,5 +1,7 @@
+#include "own/planes/history.h"
 // xai401170_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/lens.h"
 #include "own/auto/checked_iterators.h"
 #include "xai401170_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -408,11 +410,12 @@ void Plane_QuantizeControlAxes(Plane* self, Object_27* object) {
     }
     self->field_9F9 = object->field_15;
     if (self->isInMovie == 0) return;
-    self->field_9E8 = self->field_8AC;
+    const auto& history = game::planes::samplesOf(self);
+    self->field_9E8 = history.pitch.value;
     self->field_9F4 = 0.0f;
-    self->field_9F0 = self->field_8DC;
-    self->field_9EC = self->field_8C4;
-    self->field_9E4 = self->field_894;
+    self->field_9F0 = history.power.value;
+    self->field_9EC = history.roll.value;
+    self->field_9E4 = history.yaw.value;
 }
 
 // 7BCA50
@@ -664,92 +667,6 @@ void PlaneWanderer_FixedStep(PlaneWanderer* self, float x1) {
     at<float>(self, 44) = x19;
 }
 
-// 7CBFA0
-void Plane_GroundRollStep(Plane* self, float x1) {
-    exe::Plane_LandingSiteProbe(self, x1);
-    if (self->field_904 == 0) {
-        auto* child_DEC = self->field_DEC.get();
-        if (child_DEC->field_45 != 1) {
-            child_DEC->field_45 = 1;
-            child_DEC->field_4C = 1;
-        }
-        if (child_DEC->field_4C != 0) child_DEC->field_11 = 1;
-    }
-    struct { String part; u8 rest[4]; } string_{};
-    String& string = string_.part;
-    if (self->dead != 0) {
-        self->field_C44 -= x1;
-        if (self->field_C0C == 0) {
-            float x_C44 = self->field_C44;
-            if (!(5.0f > x_C44)) x_C44 = 5.0f;
-            self->field_C44 = x_C44;
-        }
-        if (0.0f >= self->field_C44) {
-            auto* object_9 = g_E188A8.get();
-            if (!object_9) return;
-            const s32 value_1FE4 = object_9->field_1FE4;
-            if (value_1FE4 == 0 || value_1FE4 == 1) {
-                exe::NativeString_Assign(&string, kText_explosion);
-                callVirtual(self, 101, {&string, 0});
-                string.destroy();
-            }
-            return;
-        }
-    }
-    const bool yes = self->field_904 == 0 && self->field_900 != 5;
-    self->field_C0C = yes;
-    auto* squadron = self->squadron.get();
-    if (!squadron || squadron->field_360 == 0) {
-        string.length = bitsOf(self->field_B1C);
-        auto* singleton = exe::GameTuning_GetSingleton(0);
-        const bool yes2 = floatOf(string.length) > singleton->field_18C;
-        self->field_C0C = u8(self->field_C0C & yes2);
-    }
-    const u32 result = callVirtual<u32>(self, 123, {x1});
-    exe::PlaneFlight_GroundRollLaw(&self->field_AB0, x1, (result & 0xFFFFFF00u) | (self->field_900 == 2));
-    if (self->field_904 == 0) {
-        auto* child_DEC2 = self->field_DEC.get();
-        if (child_DEC2->field_45 != 1) {
-            child_DEC2->field_45 = 1;
-            child_DEC2->field_4C = 1;
-        }
-        if (child_DEC2->field_4C != 0) child_DEC2->field_11 = 1;
-    }
-    else {
-        auto* base = self->base.get();
-        if (base) {
-            auto* child_4 = base->field_4.get();
-            if (child_4 && callVirtual<bool>(child_4->field_3C.get(), 14, {self})) exe::Plane_ActuatorCRetract(self);
-        }
-    }
-    if (self->field_900 != 5) {
-        const float x = self->field_BFC - self->field_538->field_1FC;
-        if (g_E188A8->field_1FE4 != 2 && x > 0.8f) {
-            string.characters.address = bitsOf(self->lateralMotion);
-            if (floatOf(string.characters.address) > 0.1f) {
-                struct { SessionMessage part; u8 rest[1]; } sessionMessage_{};
-                SessionMessage& sessionMessage = sessionMessage_.part;
-                exe::Session_RouteMessage(self, exe::SessionMessage_ConstructPlaneTakeoff(&sessionMessage), 1, 0);
-                return;
-            }
-        }
-        if (self->hasAuxiliary == 0) {
-            auto* base2 = self->base.get();
-            if (base2) {
-                auto* child_42 = base2->field_4.get();
-                if (child_42 && callVirtual<bool>(child_42->field_7C.get(), 23, {9})) {
-                    struct { SessionMessage part; u8 rest[1]; } sessionMessage2_{};
-                    SessionMessage& sessionMessage2 = sessionMessage2_.part;
-                    exe::Session_RouteMessage(self, exe::SessionMessage_ConstructPlaneTakeoff(&sessionMessage2), 1, 0);
-                    return;
-                }
-            }
-            if (g_E188A8->field_1FE4 == 2 || self->hasAuxiliary != 0) return;
-            self->field_C01 = 2;
-        }
-    }
-}
-
 // 815850
 s32 Unit_TorpedoStockTotal(Unit* self) {
     const s32 value_104C = self->field_104C;
@@ -920,7 +837,7 @@ float GaussianDistribution(float x1, float x2, float x3) {
 // B6FBF0
 void Camera_SetNearPlane(Camera* self, float x1) {
     self->state &= 0xFFFFFF41u;
-    self->field_1D4 = x1;
+    self->field_1D4 = optics::camera(self).nearest = x1;
 }
 
 x32::Rep rows[] = {
@@ -941,7 +858,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::roundControls), "lanec_ai", "Plane_QuantizeControlAxes", GAME_MEMBER(Plane_QuantizeControlAxes)},
     {EXE_ROW(fn::planes::BSP_Plane_OrdnanceIconKind), "lanec_ai", "Plane_OrdnanceIconKind", GAME_MEMBER(Plane_OrdnanceIconKind)},
     {EXE_ROW(fn::planes::stepWanderer), "lanec_ai", "PlaneWanderer_FixedStep", GAME_MEMBER(PlaneWanderer_FixedStep)},
-    {EXE_ROW(fn::planes::rollStep), "lanec_ai", "Plane_GroundRollStep", GAME_MEMBER(Plane_GroundRollStep)},
     {EXE_ROW(fn::weapons::BSP_Unit_TorpedoStockTotal), "lanec_ai", "Unit_TorpedoStockTotal", GAME_MEMBER(Unit_TorpedoStockTotal)},
     {EXE_ROW(fn::planes::BSP_PilotBot_PrependActiveTask), "lanec_ai", "PilotBot_PrependActiveTask", GAME_MEMBER(PilotBot_PrependActiveTask)},
     {EXE_ROW(fn::planes::BSP_PilotAvoidBands_Insert), "lanec_ai", "PilotAvoidBands_Insert", GAME_MEMBER(PilotAvoidBands_Insert)},

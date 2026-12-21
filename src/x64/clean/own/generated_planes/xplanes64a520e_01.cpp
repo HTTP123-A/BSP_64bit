@@ -140,22 +140,6 @@ void HudSupportManager_HighlightHangarLoadout(HudSupportManager* self) {
     }
 }
 
-// 695830
-void CallbackOwner_DetachAllIfBound(CallbackOwner* self) {
-    auto* get = exe::ObserverLockOwner_Get(self);
-    auto* child_4 = get->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    const s32 value_8 = self->field_8;
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
-    if (value_8 != 0) exe::CallbackOwner_DetachAll(self);
-}
-
 // 6AD0D0
 void Application_InstallObjectHandleResolvers() {
     exe::ObjectHandle_InstallResolvers(kFunction_ObjectHandle_Resolve, kFunction_ObjectHandle_FromLuaTable, kFunction_ObjectHandle_FromObject);
@@ -206,7 +190,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_AirOpsSlotRecord_Assign), "auto_planes", "AirOpsSlotRecord_Assign", GAME_MEMBER(AirOpsSlotRecord_Assign)},
     {EXE_ROW(fn::planes::copySlot), "auto_planes", "AirOpsSlotRecord_CopyConstruct", GAME_MEMBER(AirOpsSlotRecord_CopyConstruct)},
     {EXE_ROW(fn::render::BSP_HudSupportManager_HighlightHangarLoadout), "auto_planes", "HudSupportManager_HighlightHangarLoadout", GAME_MEMBER(HudSupportManager_HighlightHangarLoadout)},
-    {EXE_ROW(fn::planes::stopAllWatches), "auto_planes", "CallbackOwner_DetachAllIfBound", GAME_MEMBER(CallbackOwner_DetachAllIfBound)},
     {EXE_ROW(fn::planes::BSP_Application_InstallObjectHandleResolvers), "auto_planes", "Application_InstallObjectHandleResolvers", GAME_STDCALL(Application_InstallObjectHandleResolvers)},
     {EXE_ROW(fn::airBase::mayFollow), "auto_planes", "CString_EqualsInsensitive", GAME_STDCALL(CString_EqualsInsensitive)},
     {EXE_ROW(fn::planes::NativeVector20_Grow), "auto_planes", "NativeVector20_Grow", GAME_MEMBER(NativeVector20_Grow)},

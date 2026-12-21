@@ -4,6 +4,7 @@
 //   3. (BSP_CHECK_ADDRESSES) a pointer cut to 32 bits and zero-extended back lands in memory that is not free and that faults
 //      (the low image of every owner block is reserved with no access); no block had its low image taken.
 //   4. (BSP_CHECK_ADDRESSES) addressOf(owner pointer) aborts with "lies above 4 GB" (run as a child of this program).
+// Exit code 77 and "no memory": the machine could not give the memory, nothing is said about the owners (owner_high.py runs it again later).
 // Build (MSVC):  cl /nologo /EHsc /std:c++20 /O1 /DBSP_CHECK_ADDRESSES /I src/x64/clean /I src/x64 owner_high_test.cpp
 // Build (g++):   g++ -std=c++20 -O1 -pthread -DBSP_CHECK_ADDRESSES -I src/x64/clean -I src/x64 owner_high_test.cpp
 #if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
@@ -33,6 +34,10 @@ static void* observeRegion(HANDLE process, void* base, SIZE_T size, ULONG flags,
 #endif
 #include <csetjmp>
 #include <csignal>
+#include <cstdlib>
+#include <exception>
+#include <new>
+#include <thread>
 #include <cstring>
 #include <string>
 #if !defined(_WIN32)
@@ -40,7 +45,19 @@ static void* observeRegion(HANDLE process, void* base, SIZE_T size, ULONG flags,
 #endif
 
 namespace {
+constexpr int kNoMemory = 77;
 int failures = 0;
+// A bad_alloc may come from any thread, also from one of the workers: it ends here and not in an abort without a word.
+[[noreturn]] void stopped() {
+    const char* why = "an exception of another kind";
+    int code = 3;
+    try { if (auto thrown = std::current_exception()) std::rethrow_exception(thrown); else why = "terminate without an exception"; }
+    catch (const std::bad_alloc&) { why = "no memory"; code = kNoMemory; }
+    catch (...) {}
+    std::printf("owner_high_test: stopped: %s\n", why);
+    std::fflush(stdout);
+    std::_Exit(code);
+}
 void fail(const char* what, const void* at, std::size_t bytes) {
     ++failures;
     std::printf("FAIL %s: owner block %p of %zu bytes\n", what, at, bytes);
@@ -116,6 +133,7 @@ void addressOfAborts(const char* self) {
 #else
     const int code = pclose(pipe);
 #endif
+    if (out.find("stopped: no memory") != std::string::npos) throw std::bad_alloc();
     if (code == 0 || code == -1 || out.find("lies above 4 GB") == std::string::npos) {
         ++failures; std::printf("FAIL addressOf(owner pointer) did not abort with \"lies above 4 GB\" (exit %d): %s\n", code, out.c_str());
     }
@@ -144,6 +162,7 @@ void exerciseArena() {
     std::barrier ready(8);
     std::atomic<bool> bad{};
     for (int t = 0; t < 8; ++t) threads[t] = std::thread([&, t] {
+        std::set_terminate(stopped);                                           // MSVC keeps the handler per thread
         for (int i = 0; i < n; ++i) {
             auto b = static_cast<char*>(game::ownerAllocate(65536));
             blocks[t][i] = b;
@@ -167,6 +186,9 @@ void exerciseArena() {
 }  // namespace
 
 int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);                                  // a stop must not swallow what was found before it
+    std::set_terminate(stopped);
+    if (argc > 1 && !std::strcmp(argv[1], "no-memory")) std::thread([] { std::set_terminate(stopped); throw std::bad_alloc(); }).join();
 #if defined(BSP_CHECK_ADDRESSES)
     if (argc > 1 && !std::strcmp(argv[1], "address-of")) return addressOfChild();
 #endif

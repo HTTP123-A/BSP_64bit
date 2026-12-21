@@ -1,6 +1,7 @@
 // xai9bc960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9bc960e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -245,6 +246,15 @@ at9BCEF6:
     c.esp = entry + 8; return;
 }
 
+// 9BCF70
+// where the squadron is on its path, when its first order is to follow one
+Object_20* BotApproachMoveOnPath_CommandPathCursor(BotApproachMoveOnPath* self) {
+    auto* child_C = self->field_C.get();
+    if (!child_C) return nullptr;
+    if (::weapons::director::ordersOf(callVirtual<WeaponDirector*>(child_C, 69)).slots[0].order.address != game::exe::var::ai::followPath) return nullptr;
+    return exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->field_C.get(), 69), 0);
+}
+
 // 9BCFB0
 s32 BotTaskMoveOnPath_Slot5C() {
     return s32(game::exe::var::data::data_F8A534);
@@ -259,8 +269,8 @@ s32 BotTaskMoveOnPath_GetCommandClass() {
 s32 BotApproachMoveOnPath_PathEntity(BotApproachMoveOnPath* self) {
     auto* child_C = self->field_C.get();
     if (child_C) {
-        auto* result = callVirtual<Object_19*>(child_C, 69);
-        if (result->field_54 == game::exe::var::ai::followPath) {
+        auto* result = callVirtual<WeaponDirector*>(child_C, 69);
+        if (::weapons::director::ordersOf(result).slots[0].order.address == game::exe::var::ai::followPath) {
             auto* commandPathCursor = exe::WeaponDirector_CommandPathCursor(callVirtual<WeaponDirector*>(self->field_C.get(), 69), 0);
             if (commandPathCursor) {
                 auto* child_4 = commandPathCursor->field_4.get();
@@ -329,6 +339,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_ConstructWithStates), "auto_ai", "BotApproachMoveOnPath_ConstructWithStates", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStates)},
     {EXE_ROW(fn::files::BSP_BotApproachMoveOnPath_ConstructWithStatesFro), "auto_ai", "BotApproachMoveOnPath_ConstructWithStatesFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStatesFromStream)},
     {EXE_ROW(fn::ai::BSP_BotTaskMoveOnPath_Construct), "auto_ai", "BotTaskMoveOnPath_Construct", enter_9BCE50},
+    {EXE_ROW(fn::ai::BotApproachMoveOnPath_CommandPathCursor), "auto_ai", "BotApproachMoveOnPath_CommandPathCursor", GAME_MEMBER(BotApproachMoveOnPath_CommandPathCursor)},
     {EXE_ROW(fn::ai::BotTaskMoveOnPath_Slot5C), "auto_ai", "BotTaskMoveOnPath_Slot5C", GAME_STDCALL(BotTaskMoveOnPath_Slot5C)},
     {EXE_ROW(fn::ai::BotTaskMoveOnPath_GetCommandClass), "auto_ai", "BotTaskMoveOnPath_GetCommandClass", GAME_STDCALL(BotTaskMoveOnPath_GetCommandClass)},
     {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_PathEntity), "auto_ai", "BotApproachMoveOnPath_PathEntity", GAME_MEMBER(BotApproachMoveOnPath_PathEntity)},

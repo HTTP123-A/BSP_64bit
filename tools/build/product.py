@@ -10,6 +10,7 @@
 # so a fresh clone needs nothing copied from another PC except assets\ (assets\ref\bsp_hybrid.exe = BSP_GAME_EXE by default, assets\shaders).
 # Exit 0 = built (and installed with --install); anything else = stopped, the message says where.
 import json, os, subprocess, sys, time
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '.')); import nowin   # no console windows (tools/build/nowin.py)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build'))
 a = sys.argv[1:]

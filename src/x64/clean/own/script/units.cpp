@@ -1,6 +1,8 @@
 // units.cpp - script functions for every kind of unit: place, side, health, formation, think functions; entities that only run a script.
 #include "call.h"
 #include "calls.h"
+#include "transform.h"
+#include "own/ships/role_state.h"
 
 namespace script {
 namespace {
@@ -59,8 +61,13 @@ void setSkillLevel(Call& call) {
 void getSkillLevel(Call& call) {
     if (const Unit* const unit = call.object(0)) call.push(skill(unit));
 }
+// Squadrons have no damage slots. Only individual damageable objects do.
+Unit* damageable(Call& call) {
+    Unit* const unit = call.object(0);
+    return unit && unit->is(Kind::Damageable) ? unit : nullptr;
+}
 void addDamageTo(Call& call) {
-    if (Unit* const unit = call.object(0)) addDamage(unit, call.number(1));
+    if (Unit* const unit = damageable(call)) addDamage(unit, call.number(1));
 }
 void getHpPercentage(Call& call) {
     if (const Unit* const unit = call.object(0)) call.push(health(unit));
@@ -74,27 +81,27 @@ void isInvincible(Call& call) {
     call.push(unit != nullptr && unit->invincible > 0.0f);
 }
 void setDamagedGfxLevel(Call& call) {
-    if (Unit* const unit = call.object(0)) setDamageLook(unit, call.integer(1));
+    if (Unit* const unit = damageable(call)) setDamageLook(unit, call.integer(1));
 }
 void getDamagedGfxLevel(Call& call) {
     if (const Vehicle* const unit = call.object<Vehicle>(0)) call.push(unit->damageLook);
 }
 void setFailureOf(Call& call) {
-    if (Unit* const unit = call.object(0)) setFailure(unit, Text(call, 1), &call.frame);
+    if (Unit* const unit = damageable(call)) setFailure(unit, Text(call, 1), &call.frame);
 }
 void isFailure(Call& call) {
-    const Unit* const unit = call.object(0);
+    const Unit* const unit = damageable(call);
     call.push(unit != nullptr && hasFailure(unit, Text(call, 1), &call.frame));
 }
 void clearFailureOf(Call& call) {
-    if (Unit* const unit = call.object(0)) clearFailure(unit, Text(call, 1), &call.frame);
+    if (Unit* const unit = damageable(call)) clearFailure(unit, Text(call, 1), &call.frame);
 }
 void getProperty(Call& call) {
     if (const Unit* const unit = call.object(0)) pushProperty(unit, &call.frame, Text(call, 1));
 }
 // SetControlFactor(unit, name, factor) or (unit, name, number of the part, factor)
 void setControlFactorOf(Call& call) {
-    Unit* const unit = call.object(0);
+    Unit* const unit = damageable(call);
     if (unit == nullptr) return;
     const bool onePart = call.count() != 3;
     setControlFactor(unit, Text(call, 1), onePart ? call.integer(2) : -1, call.number(onePart ? 3 : 2));
@@ -104,7 +111,7 @@ void inferiorIsDisabled(Call& call) {
     call.push(unit != nullptr && unit->isDisabled != 0);
 }
 void setAiControl(Call& call) {
-    if (Vehicle* const unit = call.object<Vehicle>(0)) unit->aiControls = 0;      // the game never read the second argument
+    if (Vehicle* const unit = call.object<Vehicle>(0)) ::units::roleOf(unit).playerCommand = 0;      // "hasPlrCmd" lives in the owner of the role owner layer; the game never read the second argument
 }
 
 // ---- place and movement
@@ -127,8 +134,7 @@ void relativePosition(Call& call) {
     if (unit == nullptr) return;
     const Vec3 p = call.vector(1);
     const Matrix& m = unit->matrix();
-    const auto along = [&](int i) { return p.x * m.right[i] + p.y * m.up[i] + p.z * m.forward[i]; };
-    call.pushVector({along(0) + m.place.x, along(1) + m.place.y, along(2) + m.place.z});
+    call.pushVector(worldPoint(p, m));
 }
 // how fast the other one goes along the axis of unit, and the speed of unit itself. The game takes the first argument for both units, so the scripts know
 // GetRelativeSpeed as twice the speed of the unit and GetETA as 0. ? to be corrected together with the scripts that use them
@@ -165,11 +171,16 @@ void getEta(Call& call) {
 // EntityTurnToEntity(unit, other [, up and down, too]), EntityTurnToPosition(unit, place [, up and down, too]): at once
 void turnTowards(Unit* unit, const Vec3& place, bool level) {
     const Vec3 from = unit->place();
+    const Vec3 direction{place.x - from.x, level ? 0.0f : place.y - from.y, place.z - from.z};
     Matrix turned = kNoTurn;
-    turned.forward[0] = place.x - from.x;
-    turned.forward[1] = level ? 0.0f : place.y - from.y;
-    turned.forward[2] = place.z - from.z;
+    turned.forward[0] = direction.x;
+    turned.forward[1] = direction.y;
+    turned.forward[2] = direction.z;
     makeUpright(&turned);
+    if (owners::game<Ref<Game>>().get()->sessionMode != 0 && unit->is(Kind::Networked)) {           // 8A11B1: the unit turns on all machines, by a message; in a formation its leader turns it
+        if (!followsInFormation(unit)) send(unit, PlaceMessage(-thiscall<float, ::game::exe::fn::other::BSP_Vector3_CompassHeading>(&direction)), kHere);
+        return;
+    }
     const auto turn = [&](Unit* one) {
         turned.place = one->place();
         setLocalMatrix(one, turned);
@@ -178,8 +189,9 @@ void turnTowards(Unit* unit, const Vec3& place, bool level) {
         for (const Ref<Plane>& plane : *static_cast<Squadron*>(unit)) if (plane) turn(plane.get());
         return;
     }
+    const bool isShip = unit->is(Kind::Ship);
     turn(unit);
-    if (unit->is(Kind::Ship)) movePhysicsBody(parts(unit)->collisionShape.get(), turned);
+    if (isShip) movePhysicsBody(parts(unit)->collisionShape.get(), turned);
 }
 void entityTurnToEntity(Call& call) {
     Unit* const unit = call.object(0);
@@ -203,7 +215,7 @@ void getBounding(Call& call) {
 // ---- formations
 void isInFormation(Call& call) {
     const Unit* const unit = call.object(0);
-    call.push(unit != nullptr && static_cast<bool>(unit->formation));
+    call.push(unit != nullptr && static_cast<bool>(formationOf(unit)));
 }
 template <bool (*question)(const Unit*)> void askUnit(Call& call) {
     const Unit* const unit = call.object(0);
@@ -215,7 +227,7 @@ void getFormationLeader(Call& call) {
 }
 void getFormationShape(Call& call) {
     const Unit* const unit = call.object(0);
-    if (unit != nullptr) call.push(unit->formation ? unit->formation->shape : -1);
+    if (unit != nullptr) call.push(formationOf(unit) ? formationOf(unit)->shape : -1);
 }
 void joinFormationOf(Call& call) {
     Unit* const unit = call.object(0);
@@ -228,7 +240,7 @@ template <void (*work)(Unit*)> void unitWork(Call& call) {
 // IsInPosition(unit, metres): is it that near to its place in the formation
 void isInPosition(Call& call) {
     const Unit* const unit = call.object(0);
-    call.push(unit != nullptr && unit->formation && isAtItsPlace(unit->formation.get(), call.number(1)));
+    call.push(unit != nullptr && formationOf(unit) && isAtItsPlace(formationOf(unit), call.number(1)));
 }
 
 // ---- who plays it

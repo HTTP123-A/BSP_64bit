@@ -2,7 +2,7 @@
 #include "../runtime/quit.h"
 #include "direct.h"
 #include "short.h"
-#include "../clean/gen_src/modules/render_core/short_path_ops.h"
+#include "clean/gen_src/modules/render_core/short_path_ops.h"
 #include "ring.h"
 #include "../imports/live.h"
 #include <algorithm>

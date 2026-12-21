@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa917e0e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/input/input.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa917e0e {
@@ -98,31 +99,7 @@ void InputAction_ForceHeld(InputAction* self, float amount) {
     self->value = amount;
 }
 
-// A91E20
-void InputAction_Reset(InputAction* self) {
-    auto* child_2C = self->field_2C.get();
-    self->field_1C = 0.0f;
-    self->field_20 = 0;
-    self->value = 0.0f;
-    self->field_28 = 0;
-    if (!child_2C) return;
-    child_2C->field_8 = 0;
-    child_2C->field_A = 0;
-    child_2C->field_B = 0;
-    child_2C->field_D = 0;
-    child_2C->field_E = 0;
-    child_2C->field_F = 0;
-    child_2C->field_10 = 0;
-    child_2C->field_9 = 0;
-    child_2C->field_C = 0;
-    child_2C->field_11 = 0;
-    child_2C->field_12 = 0;
-    child_2C->field_13 = 0;
-    child_2C->field_14 = 0.0f;
-    child_2C->field_18 = 0.0f;
-    child_2C->field_1C = 0.0f;
-    child_2C->field_20 = 0.0f;
-}
+
 
 // A92050
 // to polish: 2 places without a name
@@ -201,7 +178,7 @@ s32 InputManager_CountBindings(InputManager* self, s32 action) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputBackend_ConfigureClass), "auto_camera_and_input", "InputBackend_ConfigureClass", enter_A917E0},
     {EXE_ROW(fn::camera_and_input::InputAction_ForceHeld), "auto_camera_and_input", "InputAction_ForceHeld", GAME_MEMBER(InputAction_ForceHeld)},
-    {EXE_ROW(fn::camera::BSP_InputAction_Reset), "auto_camera_and_input", "InputAction_Reset", GAME_MEMBER(InputAction_Reset)},
+    {EXE_ROW(fn::camera::BSP_InputAction_Reset), "auto_camera_and_input", "InputAction_Reset", GAME_MEMBER(::input::resetAction)},
     {EXE_ROW(fn::camera::BSP_InputAction_AnyBindingForcesUnitScale), "auto_camera_and_input", "InputAction_AnyBindingForcesUnitScale", GAME_MEMBER(InputAction_AnyBindingForcesUnitScale)},
     {EXE_ROW(fn::camera_and_input::InputManagerBase_Destruct), "auto_camera_and_input", "InputManagerBase_Destruct", GAME_MEMBER(InputManagerBase_Destruct)},
     {EXE_ROW(fn::camera::BSP_InputManager_IsActionRegistered), "auto_camera_and_input", "InputManager_IsActionRegistered", GAME_MEMBER(InputManager_IsActionRegistered)},
@@ -212,7 +189,7 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00A917E0 = enter_A917E0; extern "C" void k3_00A917E0(x32::Cpu& c) { k3a_00A917E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A926F0 = GAME_MEMBER(InputAction_ApplyModifierName); extern "C" void k3_00A926F0(x32::Cpu& c) { k3a_00A926F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A91E20 = GAME_MEMBER(InputAction_Reset); extern "C" void k3_00A91E20(x32::Cpu& c) { k3a_00A91E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A91E20 = GAME_MEMBER(::input::resetAction); extern "C" void k3_00A91E20(x32::Cpu& c) { k3a_00A91E20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

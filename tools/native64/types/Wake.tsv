@@ -1,0 +1,59 @@
+type	Wake
+shell	WakeShell	0x3DC
+native	Wake
+field	0x0	4	-	-	ignore(table used by vehicle teardown)
+field	0x4	4	lock	lock	ptr->ptr(28)
+field	0x8	18	points[0]	points[0]	copy
+field	0x20	18	points[1]	points[1]	copy
+field	0x38	18	points[2]	points[2]	copy
+field	0x50	18	points[3]	points[3]	copy
+field	0x68	18	points[4]	points[4]	copy
+field	0x80	18	points[5]	points[5]	copy
+field	0x98	18	points[6]	points[6]	copy
+field	0xB0	18	points[7]	points[7]	copy
+field	0xC8	18	points[8]	points[8]	copy
+field	0xE0	18	points[9]	points[9]	copy
+field	0xF8	18	points[10]	points[10]	copy
+field	0x110	18	points[11]	points[11]	copy
+field	0x128	18	points[12]	points[12]	copy
+field	0x140	18	points[13]	points[13]	copy
+field	0x158	18	points[14]	points[14]	copy
+field	0x170	18	points[15]	points[15]	copy
+field	0x188	18	points[16]	points[16]	copy
+field	0x1A0	18	points[17]	points[17]	copy
+field	0x1B8	18	points[18]	points[18]	copy
+field	0x1D0	18	points[19]	points[19]	copy
+field	0x1E8	18	points[20]	points[20]	copy
+field	0x200	18	points[21]	points[21]	copy
+field	0x218	18	points[22]	points[22]	copy
+field	0x230	18	points[23]	points[23]	copy
+field	0x248	18	points[24]	points[24]	copy
+field	0x260	18	points[25]	points[25]	copy
+field	0x278	18	points[26]	points[26]	copy
+field	0x290	18	points[27]	points[27]	copy
+field	0x2A8	18	points[28]	points[28]	copy
+field	0x2C0	18	points[29]	points[29]	copy
+field	0x2D8	18	points[30]	points[30]	copy
+field	0x2F0	18	points[31]	points[31]	copy
+field	0x308	18	points[32]	points[32]	copy
+field	0x320	18	points[33]	points[33]	copy
+field	0x338	18	points[34]	points[34]	copy
+field	0x350	18	points[35]	points[35]	copy
+field	0x368	18	points[36]	points[36]	copy
+field	0x380	18	points[37]	points[37]	copy
+field	0x398	18	points[38]	points[38]	copy
+field	0x3B0	18	points[39]	points[39]	copy
+field	0x3C8	4	current	current	copy
+field	0x3CC	1	oldShortening	shortening	copy
+field	0x3CD	3	-	-	ignore(padding)
+field	0x3D0	4	oldX	x	copy
+field	0x3D4	4	oldY	y	copy
+field	0x3D8	4	oldZ	z	copy
+row	815600	constructWake	make
+row	818100	destructWake	end
+row	810020	fillWake	use
+row	810190	appendWake	use
+row	815E20	handoffWake	use	through(ship)
+row	810630	sampleWake	use
+row	811180	decompose	use	through(ship)
+row	815680	copyWake	use

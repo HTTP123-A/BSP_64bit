@@ -1,0 +1,10 @@
+type	DirectorTargetSearch
+shell	AutoTarget	0x40
+native	TargetSearch
+field	0x0	34	-	-	ignore(the links, the finder and the order switch stay in the shell)
+field	0x34	4	oldInterval	interval	copy
+field	0x38	4	oldTimeLeft	timeLeft	copy
+field	0x3C	4	oldScoreNow	scoreNow	copy
+row	9F6A20	construct	make
+row	9F5DA0	lookForTarget	use
+row	9F6170	destroy	end

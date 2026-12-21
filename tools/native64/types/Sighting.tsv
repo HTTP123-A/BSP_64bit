@@ -1,0 +1,11 @@
+# What one side knows of one unit (own/ships/sight_types.h Sighting, 0x34 bytes): three in a row from +1E8 of a role owner (one per side). An object of its own:
+# class table D08E74, made by 805A70 (our constructSighting, own/ships/reports.cpp). Its users get a Sighting* and read +4..+30 of it, so owned_fields follows them by
+# class (hit_types: a hit whose base register cannot hold D08E74 is another object). The words stay in the shell until 8048A0 (Recon_EvaluateSensors, exe only)
+# has a body of ours (DESIGN H1 section 11): every field is ignore, the users are "user" lines of owned_users.tsv.
+type	Sighting
+shell	SightingShell	34
+native	SightingState
+class	D08E74	805A70
+within	RoleState	1E8	3	34
+field	0	4	-	-	ignore(the class table D08E74, written by 805A70)
+field	4	30	-	-	ignore(level, forced level, certainty, forced flag, spotter, listener, unit: stay in the shell until 8048A0 has a body of ours)

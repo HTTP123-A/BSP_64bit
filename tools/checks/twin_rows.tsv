@@ -1,0 +1,491 @@
+CloudPuffs	BC4660	end	destructBody
+Gun	72E510	make	newGun
+Gun	730B80	make	newFixedGun
+Gun	6FDDA0	make	newTurningGun
+Gun	730E80	make	newRapidTurningGun
+Gun	6E3C00	make	newBombRack
+Gun	6E42D0	make	newMultipleBombRack
+Gun	6EC640	make	newCatapult
+Gun	6FDED0	make	newSingleTurningGun
+Gun	6FDFC0	make	newDepthChargeRack
+Gun	6E08F0	make	makeBombRack
+Gun	6E0970	make	makeMultipleBombRack
+Gun	6EC860	make	makeCatapult
+Gun	731C80	make	makeFixedGun
+Gun	731D50	make	makeRapidTurningGun
+Gun	731E20	make	makeSingleTurningGun
+Gun	6FE390	make	makeDepthChargeRack
+Gun	72D950	end	endGun
+Gun	6EC7F0	end	endCatapult
+Gun	6E3340	end	endGunJumpA
+Gun	6E4370	end	endGunJumpB
+Gun	6FDC80	end	endGunJumpC
+Gun	6FDCC0	end	endGunJumpD
+Gun	6FE0A0	end	endGunJumpE
+Gun	730C10	end	endGunJumpF
+Gun	730F10	end	endGunJumpG
+Gun	72DD00	end	deleteGun
+Gun	730E60	end	deleteFixedGun
+Gun	6FDEB0	end	deleteTurningGun
+Gun	730F50	end	deleteRapidTurningGun
+Gun	6FDFA0	end	deleteSingleTurningGun
+Gun	6FE0B0	end	deleteDepthChargeRack
+Gun	6E3E50	end	deleteBombRack
+Gun	6E43F0	end	deleteMultipleBombRack
+Gun	6EC840	end	deleteCatapult
+OcclusionQuery	B5FE90	make	constructQuery
+OcclusionQuery	B5FDA0	end	destructQuery
+OcclusionQuery	B5FC60	use	endQuery
+OcclusionQuery	B5FE40	end	deleteQuery
+OceanLife	BA6C40	make	construct
+OceanLife	BA6FB0	make	create
+OceanLife	BA24B0	end	destruct
+OceanLife	BA6F80	end	endWaveField
+OceanLife	BA6F90	end	deleteWaveField
+OceanSettings	B9A330	use	forgetQuality
+OceanSettings	78DAA0	use	environmentConstruct
+Projectile	6E22D0	make	newShotPart
+Projectile	6E2670	make	newBomb
+Projectile	6FC960	make	newDepthCharge
+Projectile	856050	make	newTorpedo
+Projectile	6FF3F0	make	newDummy
+Projectile	6FE950	make	newDummyKamikaze
+Projectile	6E7B00	make	newBullet
+Projectile	70CAE0	make	newFlakShell
+Projectile	7CFD20	make	newPlane
+Projectile	6E25A0	end	endShotPart
+Projectile	6E2A20	use	endBomb
+Projectile	6E7DE0	use	endBullet
+Projectile	7D03A0	use	endPlane
+Projectile	72BF10	make	createShot
+Projectile	7AB8C0	make	newParatrooper
+Projectile	74E0F0	make	newReconPlane
+Projectile	6FF800	make	newDummySubmarine
+Projectile	700A20	make	newDummyTarget
+Projectile	85E9C0	make	newWaterMine
+Projectile	80AB40	make	newRocket
+Projectile	74E2D0	make	newLargeReconPlane
+Projectile	84C920	make	newSmallReconPlane
+Projectile	7D7720	make	newLevelBomber
+Projectile	7DD9B0	make	newFighter
+Projectile	951B60	make	newDiveBomber
+Projectile	951C40	make	newTorpedoBomber
+Projectile	951D20	make	newKamikaze
+Projectile	80ACF0	use	endRocket
+Projectile	6FE8B0	use	endDummy
+Projectile	8562A0	use	endTorpedo
+Projectile	6FF920	use	endDummySubmarine
+Projectile	6FF540	end	deleteDummyFromShot
+OceanLife	78DAA0	other	Environment stores the separately allocated result of create at +A8. Its own twin is OceanSettings.
+OceanLife	BA6F70	other	Adjusts the secondary this pointer by four and jumps to BA6F90 which owns the deletion.
+OceanSettings	4DE610	other	World setup calls the environment row on a different object. Settings are fixed globals with no world member.
+CloudPuffs	BC54F0	use	constructRenderModel
+CloudPuffs	BC4A60	other	Shell constructor clears the puff vector before the owner exists.
+OceanLife	BA1400	other	Base construction clears the shell before bridge construction creates the owner.
+Crowding	9E4330	make	constructNavigation
+SteeringBackup	9DFCB0	use	seedSteering at(1C4)
+PathPlan	9D9CC0	make	startPlan
+PathPlan	9DBDF0	make	startPlans
+PathNode	9D9150	make	constructNode
+PathNode	9D91D0	end	deleteNode
+PlanChoice	9ED3E0	use	refreshPath
+ThrottleCosts	9E0270	use	layOutProbes
+WarningClock	9F1160	make	constructBrain
+Steering	9DFCB0	use	seedSteering at(1C4)
+Station	9DFCB0	use	seedSteering at(1C4)
+DriveSectors	9E4330	make	constructNavigation
+TubeCache	9F1160	make	constructBrain
+TubeCache	9E5460	end	destroyBrain
+ZoneSearch	9E4330	use	constructNavigation (the searches lie inside the navigation)
+ZoneSearch	9E0130	use	destroyNavigation (the searches lie inside the navigation)
+Neighbour	9E52E0	make	constructNeighbour
+Neighbours	9E4330	make	constructNavigation
+Neighbours	9E0130	end	destroyNavigation
+GunRing	9F30F0	use	resetRing
+RingSlot	9E6640	use	roomAhead
+RangeCurve	954940	use	clearCurve
+Threat	9E6240	use	update
+BotAim	9FB200	make	BotApproachTargetRef_Construct
+BotAim	9FB3E0	make	BotApproachTargetRef_ConstructFromStream
+BotAim	9FB3C0	end	deleteObject
+BotStates	4116D0	end	BotStateRegistry_Destroy
+BotStates	411810	end	BotStateRegistry_ScalarDelete
+BotStates	411E20	make	BotStateRegistry_Construct
+SquadronLinks	9F7590	make	sq_autotarget_ctor_9f7590
+SquadronLinks	9F7620	end	function_9F7620
+SquadronOrders	9F7590	make	sq_autotarget_ctor_9f7590
+SquadronOrders	9F7620	end	function_9F7620
+BotAim	7B41E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	7B6830	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	7B6A40	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A3390	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A35D0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A4DC0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A5000	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A5240	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A6820	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A6C10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A6D40	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A94E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A9670	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9A9810	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AB3D0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AB920	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9ABAB0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9ABBE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AD720	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AD920	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9ADBF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AEAE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AED20	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9AEEF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B44F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B4690	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B75E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B77C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B7990	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9B8EE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9C3EA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9C73A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9C7710	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9CA4A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9CC020	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotAim	9CC230	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	7B6680	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	7B6830	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	7B6A40	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	7B7E10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2440	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2500	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2610	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2730	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2DF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A2E50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A4680	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A4DC0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A5000	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A5240	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A67C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A6820	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A93E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A94E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A9670	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9A9810	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AB370	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AB3D0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9ACE50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AD720	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AD920	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9ADAE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9ADBF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AEAE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AEB80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AED20	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AEEC0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AEEF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9AF610	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B2C80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B2E50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B3040	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B3220	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B3240	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B3F50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B4120	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B6480	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B75E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B77C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B7990	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B8E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9B8EE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BCB70	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BCC60	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BCD50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BCE50	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BD9D0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9BDA30	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C2880	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C2920	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C2DF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C2EF0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C3000	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C3990	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C3B10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C70A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C73A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C7710	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C8B60	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C9A80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C9BB0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9C9D00	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CA1A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CBE90	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CC020	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CC200	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CC230	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CD1F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CF710	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CF850	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CF8E0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9CFEE0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9D2390	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9D2DA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9D3050	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9D4DB0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9DB470	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9E4F90	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9E8C10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+BotStates	9F3E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Crowding	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Crowding	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Crowding	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DriveSectors	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DriveSectors	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DriveSectors	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9E5460	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9E8C10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Neighbours	9F3E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SquadronLinks	84D810	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SquadronOrders	84D810	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+TubeCache	9E8C10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+TubeCache	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+TubeCache	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+TubeCache	9F3E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9E5460	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9E8C10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ZoneSearch	9F3E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+WarningClock	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+WarningClock	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9E5530	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9E5CA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9E8360	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9E8450	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+RangeCurve	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Station	9E4330	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Station	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Station	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Station	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Steering	9E4330	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Steering	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Steering	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Steering	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SteeringBackup	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SteeringBackup	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SteeringBackup	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ThrottleCosts	9E4330	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ThrottleCosts	9F1160	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ThrottleCosts	9F39C0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ThrottleCosts	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+SteeringBackup	9E4330	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+Airframe	7CFD20	make	constructPlane
+Airframe	7D7720	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+Airframe	951B60	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+Airframe	951C40	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+Airframe	951D20	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+Airframe	74E0F0	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+Airframe	7DD9B0	other	Calls the base constructor 7CFD20 through its row, which makes the owner, then writes only class tables, +C4 (kind) and +AAC, no moved field.
+CameraLens	B71A80	make	constructCamera
+CameraLens	B71F10	end	destroyCamera
+CameraLens	B71FE0	other	Ends the lens through the row B71F10, which drops the owner, then gives back the memory.
+CameraLens	A8E2E0	other	The shadow cameras are other objects, each made through the row B71A80.
+CameraLens	B4E840	other	The camera of the effect is an object of its own, made through the row B71A80.
+CameraLens	B3C800	other	The camera of the cockpit is an object of its own, made through the row B71A80. +1C4 and +1D4 of 73DC70 and B14A10 are words of the resource table.
+CameraLens	BA1400	other	The sea makes its cameras through the row B71A80; they are objects of their own.
+CameraLens	BA6C40	other	The sea makes its cameras through the row B71A80; they are objects of their own.
+CameraLens	4DE610	other	The main camera is made through the row B71A80. Its draw distance (+178) goes to the owner, too (subst_own.py); +1C4 and +1D4 are words of the sunlight at +19F8.
+CameraLens	B4E470	other	The camera of the effect is an object of its own, made through the row B71A80.
+CameraMover	42A830	end	destroyMover
+CameraMover	432750	make	CameraMover_ConstructBase
+CameraMover	435120	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	435280	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	79D020	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	79F480	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	519290	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	5176F0	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	605130	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	6065D0	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	60C930	other	Dead code (src/x64/k2/dead.txt): nothing in the game calls it.
+CameraMover	78E830	other	Calls the base constructor 432750 through its row, which makes the owner; it writes none of +1C0..1C8 and +2B8..2F7 itself.
+CameraMover	42C3A0	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	517880	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	4353A0	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	519240	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	606800	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	79A260	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	79D640	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	435210	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	605250	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	7926F0	other	Ends the base part through the row 42A830, which drops the owner; it touches no moved field.
+CameraMover	60C9A0	other	Moves this back by 10 and jumps to the deleting destructor 60C9B0, which ends the base part through the row 42A830.
+CameraZoom	42AA00	use	Camera_SetAngles
+DeviceHistory	A943D0	make	constructDevice
+DeviceHistory	A9A0B0	make	constructMouseBase
+DeviceHistory	A962F0	make	initializeKeyboard
+DeviceHistory	A9A3E0	make	constructKeyboard
+DeviceHistory	A95D70	make	initializePad
+DeviceHistory	A9A5A0	make	constructPad
+DeviceHistory	A96370	end	deleteKeyboardBase
+DeviceHistory	A9A470	end	deleteKeyboard
+DeviceHistory	A9A110	end	deleteMouseBase
+DeviceHistory	A9A390	end	deleteMouse
+DeviceHistory	A95A80	end	destroyPad
+DeviceHistory	A9A7C0	end	deletePad
+DeviceHistory	A9A600	end	destroyXInput
+DeviceHistory	A95E40	end	deletePadBase
+DeviceHistory	A95E60	end	endKeyboardBase
+DeviceHistory	A99940	other	The joystick starts its base part through the row A95D70, which makes the owner.
+DeviceHistory	A982D0	other	The manager makes the gamepads, objects of their own, through the row A9A5A0.
+DeviceHistory	A991F0	other	The joystick ends its base part through the row A95A80, which drops the owner.
+EnginePower	7CD520	make	beginEngines
+EnginePower	7CFD20	other	Calls 7CD520 for the part at +C98 through its row, which makes the owner; no word of the part is written after it.
+Estimate	810A90	use	estimateLevers
+FlightMotion	7D7EA0	make	constructController
+FlightMotion	7CFD20	other	Calls 7D7EA0 for the part at +AB0 through its row, which makes the owner; no moved word of the part is written after it.
+GamepadInputDevice	A949A0	use	refreshMotor
+History	7BAF90	make	beginHistory
+History	7CFD20	make	newPlane
+History	74E0F0	make	newRecon
+History	74E2D0	make	newLargeRecon
+History	7D7720	make	newBomber
+History	7DD9B0	make	newFighter
+History	84C920	make	newSmallRecon
+History	951B60	make	newDiveBomber
+History	951C40	make	newTorpedoBomber
+History	951D20	make	newKamikaze
+History	7D1C90	make	createPlane
+InputActionListener	A92150	end	deleteListener
+InputCodeVector	69E860	use	sameCodes
+KeyboardDevice	A95E70	use	keyDown
+LeakCurve	74E7B0	make	constructLeaks
+LeakCurve	74E7F0	end	destructLeaks
+LeakCurve	81ED40	other	The ship constructor (ue_l3_c.h) calls 74E7B0 through its row, which makes the owner. The classes of ships call 81ED40 and touch no field of it.
+LeakCurve	81F3A0	other	The ship destructor (ue_l3_c.h) calls 74E7F0 through its row, which drops the owner. The classes of ships end through 81F3A0.
+LensFog	B84E50	make	constructFog
+LensFog	B84F70	end	destroyFog
+LensFog	4DE610	other	The fog is an object of its own, made through the row B84E50.
+LensFog	BA1400	other	The fog is an object of its own, made through the row B84E50; +84 is a word of the sea.
+LensFog	78DAA0	other	The fog is an object of its own, made through the row B84E50.
+LeverRates	812D40	make	constructHelm
+LeverRates	81ED40	other	The ship constructor (ue_l3_c.h) calls 812D40 through its row, which makes the owner. The classes of ships call 81ED40 and touch no field of it.
+MouseTravel	A9A290	make	constructMouse
+NativeInputBindingVector	A93900	make	copyConstruct
+NativeInputBindingVector	A938E0	end	destroy
+RepairOrders	93BCC0	make	constructRepair
+RepairOrders	93B920	end	destructRepair
+RepairOrders	81ED40	late	The ship constructor (ue_l3_c.h) calls 93BCC0 through its row, which makes the owner. It then clears the three known flags (+A74, +A84, +A94): subst_own.py hands that to the owner (clearRepairSpots).
+RepairOrders	81F3A0	other	The ship destructor (ue_l3_c.h) calls 93B920 through its row, which drops the owner. The classes of ships end through 81F3A0.
+SquadronRecord	7F2C60	make	beginSquadron
+SquadronRecord	7F3500	make	makeOneLike
+VehicleCameraLimits	78E230	make	initLimits
+VehicleCameraLimits	5CC700	other	Starts every limit of the array through the row 78E230, which makes its owner.
+VehicleCameraRow	5CD070	use	copyRow
+Wake	815600	make	constructWake
+Wake	818100	end	destructWake
+Wake	81ED40	other	The ship constructor (ue_l3_c.h) calls 815600 through its row, which makes the owner. The classes of ships call 81ED40 and touch no field of it.
+UnitState	95CC90	make	constructUnit
+UnitState	959940	end	destructUnit
+UnitState	701170	make	makes a unit of this kind
+UnitState	848380	make	makes a unit of this kind
+UnitState	857E20	make	makes a unit of this kind
+UnitState	8531A0	make	makes a unit of this kind
+UnitState	758D30	make	makes a unit of this kind
+UnitState	6DFEF0	make	makes a unit of this kind
+UnitState	74BE00	make	makes a unit of this kind
+UnitState	6FE590	make	makes a unit of this kind
+UnitState	6EB290	make	makes a unit of this kind
+UnitState	6FB430	make	makes a unit of this kind
+UnitState	74DF10	make	makes a unit of this kind
+UnitState	747000	make	makes a unit of this kind
+UnitState	6F5C10	make	makes a unit of this kind
+UnitState	7D1C90	make	makes a unit of this kind
+UnitState	7DDAE0	make	makes a unit of this kind
+UnitState	8091D0	make	makes a unit of this kind
+UnitState	84CA50	make	makes a unit of this kind
+UnitState	74E540	make	makes a unit of this kind
+UnitState	956240	make	makes a unit of this kind
+UnitState	9564E0	make	makes a unit of this kind
+UnitState	956390	make	makes a unit of this kind
+UnitState	7D7850	make	makes a unit of this kind
+UnitState	6D3110	make	makes a unit of this kind
+UnitState	6D40A0	other	the call belongs to the deleting destructor without a name behind this function: it ends the unit, and its owner with it
+UnitState	847570	other	the call belongs to the deleting destructor without a name behind this function: it ends the unit, and its owner with it
+UnitState	6FE4D0	other	the call belongs to the deleting destructor without a name behind this function: it ends the unit, and its owner with it
+UnitState	847BD0	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+UnitState	847EB0	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+UnitState	847E20	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+RoleState	77EED0	make	constructRoleOwner: every unit, squadron, gun, bomb, torpedo, mine, spawn point, net path and score keeper goes through it
+RoleState	77E380	end	destructRoleOwner
+RoleState	6D40A0	other	the call belongs to the deleting destructor without a name behind this function: it ends the object, and its owner with it
+RoleState	847570	other	the call belongs to the deleting destructor without a name behind this function: it ends the object, and its owner with it
+RoleState	6FE4D0	other	the call belongs to the deleting destructor without a name behind this function: it ends the object, and its owner with it
+RoleState	847BD0	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+RoleState	847EB0	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+RoleState	847E20	other	copies the slots of a shipyard; it reaches a unit only by the name list, see 847570
+MapEdge	4DDB90	make	gameConstruct
+MapEdge	4DCF90	end	gameDestruct
+MapEdge	4DE270	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+MapEdge	73DC70	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ViewKind	4DDB90	make	gameConstruct
+ViewKind	4DCF90	end	gameDestruct
+ViewKind	4DE270	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+ViewKind	73DC70	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+World	4CB030	make	worldConstruct
+World	904C40	end	worldDestruct
+World	4CB0B0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+World	4DE610	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorOrders	720180	make	constructBase
+DirectorOrders	84D810	make	constructOfSquadron
+DirectorOrders	8363E0	make	constructWithGuns
+DirectorOrders	8366D0	make	constructOfShip
+DirectorOrders	71D480	end	destructBase
+DirectorProgress	720180	make	constructBase
+DirectorProgress	84D810	make	constructOfSquadron
+DirectorProgress	8363E0	make	constructWithGuns
+DirectorProgress	8366D0	make	constructOfShip
+DirectorProgress	71D480	end	destructBase
+DirectorSettings	720180	make	constructBase
+DirectorSettings	84D810	make	constructOfSquadron
+DirectorSettings	8363E0	make	constructWithGuns
+DirectorSettings	8366D0	make	constructOfShip
+DirectorSettings	71D480	end	destructBase
+DirectorShipSettings	8366D0	make	constructOfShip
+DirectorShipSettings	835F10	end	destruct
+DirectorSquadron	84D810	make	constructOfSquadron
+DirectorSquadron	71D480	end	destructBase
+DirectorTargetRule	8363E0	make	constructWithGuns
+DirectorTargetRule	8366D0	make	constructOfShip
+DirectorTargetRule	835F10	end	destruct
+DirectorTargetSearch	9F6A20	make	construct
+DirectorTargetSearch	9F6170	end	destroy
+CrewTarget	72BBD0	make	constructBase
+CrewTarget	7293D0	end	destructBase
+CrewTarget	99A720	end	destructPilot
+CrewTarget	72BE40	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	864380	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	864580	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	8FE740	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	8FE9F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	8FEFD0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	8FF260	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	8FF4A0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	99A880	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	9D66F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	9F3BA0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+CrewTarget	9F3E80	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorOrders	71E3F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorOrders	835F10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorProgress	71E3F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorProgress	835F10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorSettings	71E3F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorSettings	835F10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorSquadron	71E3F0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorSquadron	835F10	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).
+DirectorTargetSearch	8366D0	other	Builds or ends it through the rows of the type and writes none of its moved fields afterwards (late_writes.py).

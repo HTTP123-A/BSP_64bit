@@ -6,6 +6,8 @@
 #include "../shared/geometry.h"
 #include "../shared/views.h"
 #include "planes_calls.h"
+#include "squadron_record.h"
+#include "history.h"
 
 namespace game::planes {
 using ai::kSquadron; using ai::kPlane; using ai::kShip; using ai::kVehicle; using ai::kKamikaze;
@@ -48,6 +50,7 @@ struct PlaneClass {
     union {
         u32 table;
         FIELD(0x070, s32, number);
+        FIELD(0x07C, s32, fireSources);
         FIELD(0x140, s32, engineCount);
         FIELD(0x164, float, thrust);                                         // metres per second, per second
         FIELD(0x170, float, pitchWeathercock);                               // how fast the nose turns into the wind of its flight, up and down / sideways
@@ -56,7 +59,9 @@ struct PlaneClass {
         FIELD(0x184, float, stallSpeed);
         FIELD(0x188, float, topSpeed);
         FIELD(0x18C, float, cruiseSpeed);
+        FIELD(0x15C, float, loadedSpeedFactor);
         FIELD(0x190, float, travelSpeed);
+        FIELD(0x1F4, float, releaseInterval);
         FIELD(0x198, float, hookOrWheels);                                   // ? 0 = does not land
         FIELD(0x19C, float, speedInLevelFlight);                             // ?
         FIELD(0x1A8, float, rollRate);                                       // radians per second, at full stick
@@ -76,8 +81,11 @@ struct PlaneClass {
         FIELD(0x21C, Ref<void>, wreck);
         FIELD(0x260, float, steepestTurn);                                   // roll of the leader in a turn
         FIELD(0x270, float, turnRate);
+        FIELD(0x508, float, waterOffset);
+        FIELD(0x5B8, Vector<Vec3>, contactPoints);
         FIELD(0x50C, float, dragPerSpeed);                                   // thrust / top speed squared
         FIELD(0x604, float, turboThrust);
+        FIELD(0x608, float, turboSpeedFactor);
     };
 };
 
@@ -163,10 +171,6 @@ AT(FlightController, velocity, 0x18); AT(FlightController, localVelocity, 0x3C);
 AT(FlightController, toLocal, 0xB0); AT(FlightController, tumble, 0xF0); AT(FlightController, mode, 0xFC);
 
 // ---- a plane that another machine flies: places come in with gaps, the stick is guessed back from them
-struct Follower {                                                            // a value that runs after the wanted one
-    float value, low, high, rate, mostRate, acceleration;
-    void step(float wanted, float seconds);
-};
 struct PoseHistory {
     Matrix pose;
     u8 isNew, unknown41[3];
@@ -190,14 +194,24 @@ struct ControlShares { float roll, pitch, power, engine[4]; };               // 
 struct Wingman { u8 canDrop, doorsAreOpen, unknown2, isReady; float share; };  // ? one per simulation step
 struct Site { union { FIELD(0x04, Ref<struct AirBase>, base); FIELD(0x48, Matrix, toLocal); }; };     // place on a ship or an airfield where a plane stands
 struct TaskStack { union { FIELD(0x58, Ref<Ref<void>>, tasks); FIELD(0x5C, s32, count); }; void* current() const { return count != 0 ? tasks[0].get() : nullptr; } };       // the computer pilot
+using FailureFlags = u8[4];
+struct RackSlots { Ref<Unit> items[8]; };
+using StepRecords = Wingman[2];
 struct Plane : Unit {
     union {
+        MORE(0x310, u32, simulation);
+        MORE(0x4E0, Matrix, receivedPose);                                  // a copy of the pose (9580E0): no message of another machine moves it since N1
+        MORE(0x6E8, u8, resetCorrection);
+        MORE(0x9E0, u8, replayingInput);
+        MORE(0x9E1, u8, localInputSeen);
+        MORE(0xC49, u8, applyingMessage);
         MORE(0x4A4, Ref<void>, sceneNode);                                   // ?
         MORE(0x520, u8, unknown520);
         MORE(0x538, Ref<PlaneClass>, cls);
         MORE(0x674, Matrix, pose);                                           // after the last step
         MORE(0x6DC, Ref<void>, unknown6DC);
         MORE(0x72C, u32, controlMode);                                       // second base of the object; see isFlying()
+        MORE(0x770, u8, checkWaterPoints);
         MORE(0x730, Ref<u8>, modeClass);                                     // ? effects and collision points hang there
         MORE(0x748, s32, lastOwner);
         MORE(0x800, u32, lastHitPart);
@@ -212,10 +226,12 @@ struct Plane : Unit {
         MORE(0x904, u8, isLanding);
         MORE(0x908, float, stateSeconds);
         MORE(0x90C, float, unknown90C);
+        MORE(0x911, u8, hasSplashed);
         MORE(0x910, u8, unknown910);
-        MORE(0x974, Ref<Unit>, racks[1]);
+        MORE(0x974, RackSlots, racks);
         MORE(0x994, s32, rackCount);
-        MORE(0x9C0, Wingman, wingman[1]);                                    // ?
+        MORE(0x9C0, StepRecords, wingman);
+        MORE(0x9D0, s32, formationIndex);
         MORE(0x9D4, Ref<Squadron>, squadron);
         MORE(0x9D8, s32, index);                                             // in the squadron, 0 = leader
         MORE(0x9DC, float, noContactSeconds);
@@ -228,13 +244,16 @@ struct Plane : Unit {
         MORE(0xA68, Ref<void>, skill);
         MORE(0xA9D, u8, isCockpitShown);
         MORE(0xAA0, float, launchDelay);
+        MORE(0xACC, float, verticalMotion);
         MORE(0xAB0, FlightController, flight);
         MORE(0xBB0, KeptInput, kept);                                        // the input of the step that runs
+        MORE(0xBC8, u8, turboActive);
         MORE(0xBCC, ControlShares, shares);
         MORE(0xBE8, Vec3, unknownBE8);
         MORE(0xBF4, Ref<Site>, site);
         MORE(0xBF8, u8, isOnSite);
         MORE(0xC00, u8, isInHangar);
+        MORE(0xC01, u8, deathCause);
         MORE(0xC04, float, unknownC04);
         MORE(0xC08, s32, gearMode);
         MORE(0xC0C, u8, engineIsOn);
@@ -242,7 +261,14 @@ struct Plane : Unit {
         MORE(0xC14, float, wreckSeconds);                                    // ?
         MORE(0xC18, s32, landingTries);
         MORE(0xC1C, u8, gearIsOut);
+        MORE(0xC20, s32, bombsTriggered);
         MORE(0xC24, u8, isCommitted);                                        // a kamikaze on its last way
+        MORE(0xC25, u8, bombing);
+        MORE(0xC28, float, bombDelay);
+        MORE(0xC35, u8, lastGunState);
+        MORE(0xC36, FailureFlags, failures);
+        MORE(0xC40, u8, firingListed);
+        MORE(0xC44, float, groundWreckTime);
         MORE(0xC36, u8, spinsDown);                                          // of a wreck
         MORE(0xC37, u8, spinsRight);
         MORE(0xC38, u8, spinsFlat);                                          // ?
@@ -265,6 +291,7 @@ struct Plane : Unit {
         MORE(0xDEC, Ref<ActuatorSet>, actuators);
         MORE(0xDF0, u8, isSelected);                                         // ?
         MORE(0xDF4, Ref<TaskStack>, pilot);                                  // computer pilot
+        MORE(0xDF8, s32, aiBayDoorState);
         MORE(0xDFC, u8, rammed);
         MORE(0xE00, Matrix, cockpitPose);
         MORE(0xE40, Matrix, cockpitInverse);
@@ -276,10 +303,26 @@ struct Plane : Unit {
 };
 AT(Plane, cls, 0x538); AT(Plane, state, 0x900); AT(Plane, flight, 0xAB0); AT(Plane, shares, 0xBCC); AT(Plane, pilot, 0xDF4);
 
-inline void beginGroundRun(Plane* p) {
-    if (p->cls->hookOrWheels == 0.0f) return;
-    p->isLanding = p->stateSeconds > 5.0f;                                   // else it has just started
-    p->landingTries = 3;
+void beginGroundRun(Plane* p);
+void issueReleaseOrders(Squadron* s, const Plane* first);
+
+inline float randomBetween(u32 stream, float low, float high) {
+    return callFloat(::game::exe::fn::random::between, stream, {low, high});
+}
+inline float turnBetween(float to, float from) { return callFloat(::game::exe::fn::math::turnBetween, 0, {to, from}); }
+inline void* flightSettings() { return call<void*>(::game::exe::fn::settings::tuning, 0); }
+inline void* unitLock() { return at<Ref<void>>(call<void*>(::game::exe::fn::unitLife::unitsLock, 0), 4).get(); }
+inline void refreshSearch(Plane* p) { callVirtual(&p->simulation, 3); }
+inline float unitSpeed(const Unit* unit) { return callVirtualFloat(unit, 14); }
+inline void startFall(Plane* p) { call(::game::exe::fn::planes::tearDown, &p->flight, {0}); }
+inline void invalidatePose(Unit* unit) { call(::game::exe::fn::entity::forgetWorld, unit); }
+inline Unit* carrierOf(const Unit* unit) { return call<Unit*>(::game::exe::fn::entity::ancestor, unit, {1}); }
+inline void attachToElevator(Plane* p, bool attached) {
+    call(::game::exe::fn::plane::setElevatorAttachment, p, {attached});
+}
+inline void syncElevatorPosition(Plane* p) { call(::game::exe::fn::planes::syncElevator, p); }
+inline const Vec3* fromTouchdown(const void* site, Vec3& local, const Vec3& place) {
+    return call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, site, {&local, &place});
 }
 
 // ---- squadrons
@@ -295,6 +338,7 @@ struct Squadron : Unit {
     union {
         MORE(0x348, Ref<void>, director);
         MORE(0x35C, Ref<PlaneClass>, type);
+        MORE(0x360, u8, keepEngineOn);
         MORE(0x361, u8, isLeaving);                                          // flies off the map
         MORE(0x370, s32, releaseMode);
         MORE(0x374, float, armedShare);                                      // share of the planes that can still drop something
@@ -305,15 +349,18 @@ struct Squadron : Unit {
         MORE(0x3A0, float, travelSpeed);
         MORE(0x3AC, u8, hasTravelSpeed);
         MORE(0x3B0, u8, isLanding);
-        MORE(0x3B8, u8, unknown3B8);
+        MORE(0x3B8, u8, leaderReturned);
         MORE(0x3BC, s32, readyWingmen);
+        MORE(0x3C0, float, interval);
+        MORE(0x3C4, float, untilCount);
         MORE(0x3C8, s32, fullCount);                                         // planes it began with
         MORE(0x3CC, PlaneList, planes);                                      // the first one leads
         MORE(0x3EC, u8, racksHaveChanged);
         MORE(0x404, Ref<Unit>, home);                                        // ship or airfield
         MORE(0x408, u8, isStowed);
     };
-    Plane* leader() const { return planes.items[0].get(); }
+    // The exe reads the first place (+3D0) whatever the count says: with no plane it still holds the word left there.
+    Plane* leader() const { return reinterpret_cast<Plane*>(static_cast<std::uintptr_t>(rosterOf(this).wordAt(0))); }
 };
 AT(Squadron, type, 0x35C); AT(Squadron, planes, 0x3CC); AT(Squadron, racksHaveChanged, 0x3EC);
 
@@ -321,6 +368,10 @@ AT(Squadron, type, 0x35C); AT(Squadron, planes, 0x3CC); AT(Squadron, racksHaveCh
 
 inline u32 ownedByGame(u32 offset) { return x32::m32(owners::game<u32>() + offset); }                // an object the game holds that has no type here yet
 inline bool isGuest() { return owners::game<Ref<ai::Game>>().get() && owners::game<Ref<ai::Game>>().get()->sessionMode == 2; }                         // another machine decides
+inline Unit* targetUnit(const ai::Target* target) {
+    return call<Unit*>(::game::exe::fn::crew::orderedTarget, target);
+}
+inline float missionSeconds() { return global<float>(::game::exe::var::gameTime); }
 inline u32 currentStep() { return global<u16>(::game::exe::var::pictureParity); }                               // 0 or 1: which half of the double fields is valid ?
 inline bool isComputer(const Unit* unit, s32 player) { return call<bool>(::game::exe::fn::entity::isComputerPlayer, unit, {player}); }
 struct NoVector { operator Vec3() const { return global<Vec3>(::game::exe::var::nowhere); } };   // the game's zero vector (F87574): the exe reads it each time
@@ -344,5 +395,8 @@ struct Message {
     }
 };
 AT(Message, words, 0x20);
-inline void route(const Unit* unit, const Message& m, s32 to) { call(::game::exe::fn::message::sendToHost, unit, {&m, to, 0}); }
+inline void notifyOthers(const Unit* unit, const void* message) { call(::game::exe::fn::unit::sendToOthers, unit, {message, 0}); }
+inline void routeMessage(const Unit* unit, const void* message, s32 to) { call(::game::exe::fn::message::sendToHost, unit, {message, to, 0}); }
+inline void route(const Unit* unit, const Message& m, s32 to) { routeMessage(unit, &m, to); }
+void sendFlightState(const Plane* p, s32 before, s32 next);
 }  // namespace game::planes

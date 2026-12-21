@@ -58,16 +58,12 @@ struct LocaleTableManager {
 static_assert(sizeof(LocaleTableManager) == 0x4040);
 struct Unit {
     u8 unknown_0[0x2F4];
-    float visibility;
-    float field_2F8;
+    u8 unknown_2F4[0x8];                     // the visibility and its target: units::RoleState (own/ships/role_state.h)
 };
 static_assert(sizeof(Unit) == 0x2FC);
 struct Object_6 {
     u8 unknown_0[0x2F0];
-    u8 field_2F0;
-    u8 unknown_2F1[0x3];
-    float field_2F4;
-    float field_2F8;
+    u8 unknown_2F0[0xC];                     // forced visibility, visibility and its target: units::RoleState (own/ships/role_state.h)
 };
 static_assert(sizeof(Object_6) == 0x2FC);
 struct LargeReconPlaneUnitInstance {

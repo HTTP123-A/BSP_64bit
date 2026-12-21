@@ -1,0 +1,39 @@
+type	LensFog
+shell	LensFogShell	94
+native	LensFog
+field	0	68	-	-	ignore(colours)
+field	68	4	density	density	copy
+field	6C	4	start	start	copy
+field	70	4	end	end	copy
+field	74	4	height	height	copy
+field	78	4	verticalDensity	verticalDensity	copy
+field	7C	4	bottom	bottom	copy
+field	80	4	top	top	copy
+field	84	4	falloff	falloff	copy
+field	88	4	low	low	copy
+field	8C	4	high	high	copy
+field	90	4	blend	blend	copy
+row	B84D00	setDensity	use
+row	B84D10	setStart	use
+row	B84D20	setEnd	use
+row	B84D30	setHeight	use
+row	B84D40	setVerticaldensity	use
+row	B84D50	setBottom	use
+row	B84D60	setTop	use
+row	B84CA0	getDensity	use
+row	B84CB0	getStart	use
+row	B84CC0	getEnd	use
+row	B84CD0	getHeight	use
+row	B84CE0	getVerticaldensity	use
+row	B84CF0	getBottom	use
+row	B84D80	setFalloff	use
+row	B84DA0	getTop	use
+row	B84DB0	getFalloff	use
+row	B84DC0	setLow	use
+row	B84DE0	setHigh	use
+row	B84E00	setBlend	use
+row	B84E20	getLow	use
+row	B84E30	getHigh	use
+row	B84E40	getBlend	use
+row	B84E50	constructFog	make
+row	B84F70	destroyFog	end

@@ -3,7 +3,7 @@
 #include "xnetwork778590e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork778590e {
+namespace game::xlayout778590e {
 namespace {
 // 778590
 void GamePeerPairs_Reset(GamePeerPairs* self) {
@@ -25,13 +25,6 @@ void GamePeerPairs_Reset(GamePeerPairs* self) {
 GamePeerPairs* GamePeerPairs_Construct(GamePeerPairs* self) {
     exe::GamePeerPairs_Reset(self);
     return self;
-}
-
-// 7789D0
-float function_7789D0(float x) {
-    if (x > 1.0f) return 0.0f;
-    if (!(-1.0f > x)) return std::acos(x);
-    return 3.1415927f;
 }
 
 // 7796F0
@@ -183,10 +176,10 @@ void SessionMessage_FORMATION_SET_Read(SessionMessage* self, s32 arg1) {
     exe::BitCursor_ReadNumericFloatArray(bitCursor, self->position, object->field_0 * 4, 0, 1, 0x7f7fffff, 32);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_GamePeerPairs_Reset_00778590), "auto_network", "GamePeerPairs_Reset", GAME_MEMBER(GamePeerPairs_Reset)},
     {EXE_ROW(fn::network::BSP_GamePeerPairs_Construct_00778610), "auto_network", "GamePeerPairs_Construct", GAME_MEMBER(GamePeerPairs_Construct)},
-    {EXE_ROW(fn::network::fn_7789D0), "auto_network", "function_7789D0", GAME_STDCALL(function_7789D0)},
     {EXE_ROW(fn::network::BSP_SessionMessage_ROLEOWNER_Construct), "auto_network", "SessionMessage_ROLEOWNER_Construct", GAME_MEMBER(SessionMessage_ROLEOWNER_Construct)},
     {EXE_ROW(fn::network::BSP_SessionMessage_ConstructEntityRelease), "auto_network", "SessionMessage_ConstructEntityRelease", GAME_MEMBER(SessionMessage_ConstructEntityRelease)},
     {EXE_ROW(fn::network::SessionMessage_RECONLEVEL_Construct), "auto_network", "SessionMessage_RECONLEVEL_Construct", GAME_MEMBER(SessionMessage_RECONLEVEL_Construct)},
@@ -199,7 +192,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00779FF0 = GAME_STDCALL(SessionMessage_IsPrivilegedKind); extern "C" void k3_00779FF0(x32::Cpu& c) { k3a_00779FF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00778610 = GAME_MEMBER(GamePeerPairs_Construct); extern "C" void k3_00778610(x32::Cpu& c) { k3a_00778610(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007789D0 = GAME_STDCALL(function_7789D0); extern "C" void k3_007789D0(x32::Cpu& c) { k3a_007789D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007796F0 = GAME_MEMBER(SessionMessage_ROLEOWNER_Construct); extern "C" void k3_007796F0(x32::Cpu& c) { k3a_007796F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00779780 = GAME_MEMBER(SessionMessage_ConstructEntityRelease); extern "C" void k3_00779780(x32::Cpu& c) { k3a_00779780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00779F90 = GAME_MEMBER(Session_SendMessageToHost); extern "C" void k3_00779F90(x32::Cpu& c) { k3a_00779F90(c); }   // K3 direct target

@@ -33,16 +33,7 @@ struct Unit {
     u32 unknown184, unknown188;
     u8 unknown18C[0x1AC - 0x18C];
     u32 commander, lastPlayer;                                            // ? the first two of a list: players by kind of weapon
-    u8 unknown1B4[0x2C4 - 0x1B4];
-    struct LastHit {                                                      // who hit this unit last
-        Ref<Unit> attacker;
-        u32 unknown04;
-        s32 attackerCategory, attackerSide, weapon;
-        u32 player, owner;                                                // ? the player that gets the score, and the one whose unit it was
-        u16 attackerNumber, unknown1E;
-        u32 unknown20, isCredited;
-    } lastHit;
-    u8 unknown2EC[0x370 - 0x2EC];
+    u8 unknown1B4[0x370 - 0x1B4];                                         // +2C4: who hit it last lives in units::RoleState::lastHit.attacker (DESIGN H1 12 B3)
     float health;
     u8 unknown374[0x538 - 0x374];
     struct Class { u8 unknown00[0x48]; float health; };
@@ -56,7 +47,7 @@ struct Unit {
     s32 category() const { return callVirtual<s32>(&categoryTable, 0); }  // 0 .. 18
 };
 AT(Unit, side, 0x54); AT(Unit, dead, 0x5D); AT(Unit, removed, 0x5E); AT(Unit, categoryTable, 0x170); AT(Unit, number, 0x174); AT(Unit, player, 0x180); AT(Unit, commander, 0x1AC); AT(Unit, lastPlayer, 0x1B0); AT(Unit, isPlaceFresh, 0xC8); AT(Unit, place, 0xFC);
-AT(Unit, lastHit, 0x2C4); AT(Unit, lastHit.attackerNumber, 0x2E0); AT(Unit, lastHit.isCredited, 0x2E8); AT(Unit, health, 0x370); AT(Unit, unitClass, 0x538); AT(Unit, fire, 0xA4C);
+AT(Unit, health, 0x370); AT(Unit, unitClass, 0x538); AT(Unit, fire, 0xA4C);
 
 struct UnitNumbers {                                                     // number -> unit or another thing of the mission
     struct Entry { u32 unknown0[3]; Ref<Unit> unit; };

@@ -57,7 +57,7 @@ u64 timeOf(const std::string& path) {
     if (!file.isOpen() || !ask(exe::var::imports::getFileTime, {file.handle(), &made, &used, &written})) return 0;
     return static_cast<u64>(written[1]) << 32 | written[0];
 }
-void makeFolder(const std::string& path) { ask(exe::var::imports::createDirectory, {Path(path).get(), 0}); }
+void makeFolder(const char* path) { ask(exe::var::imports::createDirectory, {path, 0}); }
 void eraseFolder(const std::string& path) { ask(exe::var::imports::removeDirectory, {Path(path).get()}); }
 bool hasRoom(const char* folder, u64 bytes) {                               // folder: the game's own text, handed on as it is
     auto& c = game::cpu();                                                // the three 64-bit sizes where the exe (BEB810) has them in its frame:

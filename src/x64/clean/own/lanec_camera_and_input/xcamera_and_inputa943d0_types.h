@@ -5,13 +5,9 @@
 
 namespace game::xcamera_and_inputa943d0 {
 #pragma pack(push, 1)
-struct InputDevice;
-struct KeyboardInputDevice;
 struct Bad_alloc_std;
 struct Exception_std;
 struct JoystickObject;
-struct MouseDevice;
-struct MouseInputDevice;
 struct Object_8;
 struct Object_9;
 struct Object_10;
@@ -47,19 +43,6 @@ struct GuiNamedWidgetEntry;
 struct Object_41;
 struct Object_42;
 
-struct InputDevice {
-    s32 assignedSlot;
-    s32 field_4;
-    u8 unknown_8[0x4];
-    u32 field_C;
-    u8 unknown_10[0xFC];
-    u32 field_10C;
-};
-static_assert(sizeof(InputDevice) == 0x110);
-struct KeyboardInputDevice {
-    s32 assignedSlot;
-};
-static_assert(sizeof(KeyboardInputDevice) == 0x4);
 struct Bad_alloc_std {
     u8 unknown_0[0x4];
 };
@@ -73,14 +56,6 @@ struct JoystickObject {
     s32 field_4;
 };
 static_assert(sizeof(JoystickObject) == 0x8);
-struct MouseDevice {
-    s32 field_0;
-};
-static_assert(sizeof(MouseDevice) == 0x4);
-struct MouseInputDevice {
-    s32 assignedSlot;
-};
-static_assert(sizeof(MouseInputDevice) == 0x4);
 struct Object_8 {
     u8 unknown_0[0x4];
     s32 field_4;

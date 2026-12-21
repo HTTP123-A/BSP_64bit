@@ -121,11 +121,6 @@ PilotBotSettings* PilotBotSettings_Init(PilotBotSettings* self) {
     return self;
 }
 
-// 80E190
-void UnitOrderRing_SetWriteSlotParamB(UnitOrderRing* self, float x1) {
-    at<float>(self, self->field_97C * 32 + 2108) = x1;
-}
-
 // 810DD0
 s32 Ship_EnsureAiOwners(SubmarineUnit* self) {
     if (self->field_740 == 0) self->field_740 = exe::ShipAi_AllocateBrain(self);
@@ -155,7 +150,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::PlaneSquadron_GetAiCommandBlock), "auto_ai", "PlaneSquadron_GetAiCommandBlock", GAME_MEMBER(PlaneSquadron_GetAiCommandBlock)},
     {EXE_ROW(fn::planes::BSP_PlaneSquadron_SelectAvoidZoneLayers), "auto_ai", "PlaneSquadron_SelectAvoidZoneLayers", GAME_MEMBER(PlaneSquadron_SelectAvoidZoneLayers)},
     {EXE_ROW(fn::planes::BSP_PilotBotSettings_Init), "auto_ai", "PilotBotSettings_Init", GAME_MEMBER(PilotBotSettings_Init)},
-    {EXE_ROW(fn::other::BSP_UnitOrderRing_SetWriteSlotParamB), "auto_ai", "UnitOrderRing_SetWriteSlotParamB", GAME_MEMBER(UnitOrderRing_SetWriteSlotParamB)},
     {EXE_ROW(fn::ai::Ship_EnsureAiOwners), "auto_ai", "Ship_EnsureAiOwners", GAME_MEMBER(Ship_EnsureAiOwners)},
 };
 extern "C" const x32::Fn k3a_007B96D0 = GAME_MEMBER(Unit_FriendlyInLineOfFire); extern "C" void k3_007B96D0(x32::Cpu& c) { k3a_007B96D0(c); }   // K3 direct target
@@ -163,7 +157,6 @@ extern "C" const x32::Fn k3a_007F1D90 = GAME_MEMBER(PlaneSquadron_SelectAvoidZon
 extern "C" const x32::Fn k3a_007F2BD0 = GAME_MEMBER(PilotBotSettings_Init); extern "C" void k3_007F2BD0(x32::Cpu& c) { k3a_007F2BD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B80A0 = GAME_MEMBER(Target_FlagE4SetOrGlobalF874FD); extern "C" void k3_007B80A0(x32::Cpu& c) { k3a_007B80A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B9000 = GAME_MEMBER(function_7B9000); extern "C" void k3_007B9000(x32::Cpu& c) { k3a_007B9000(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0080E190 = GAME_MEMBER(UnitOrderRing_SetWriteSlotParamB); extern "C" void k3_0080E190(x32::Cpu& c) { k3a_0080E190(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

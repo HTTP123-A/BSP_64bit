@@ -6,7 +6,7 @@
 # linux/wraps_gen.py writes on the host from g++'s preprocessor (port.py wrap_text), with their extra files (abi_add / reg_site: the oracle runtime's entry.cpp).
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(H); OUT = sys.argv[1]
-M = json.load(open(os.path.join(C, 'modules.json')))
+M = {n: m for n, m in json.load(open(os.path.join(C, 'modules.json'))).items() if not m.get('instrument')}      # test instruments are not the player's
 skip = {l.split('\t')[0].strip() for l in open(os.path.join(H, 'left_out.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')}
 every = ' '.join('-Iclean/gen_src/' + x for x in sorted({i for m in M.values() for i in m.get('inc', [])}))
 units, flags = [], []

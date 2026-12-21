@@ -8,6 +8,7 @@
 #include "lua_types.h"
 #include "../exe/addresses.h"
 #include "../shared/views.h"
+#include "own/ships/role_state.h"
 
 namespace script {
 using lua_cpp::CommandTarget; using lua_cpp::LuaObject; using lua_cpp::LuaState; using lua_cpp::LuaValue; using game::Ref; using game::String; using game::Vec3;
@@ -70,7 +71,7 @@ struct UnitParts {                                                           // 
     };
 };
 struct Command { uint32_t vtable; };                                         // kind of an order
-struct WeaponDirector { union { FIELD(0x54, Ref<const Command>, command); }; };      // fires the weapons of a unit and keeps its orders
+struct WeaponDirector;                                                       // fires the weapons of a unit and keeps its orders (weapons/director/state)
 struct TargetInfo { union { FIELD(0x1D4, uint8_t, untouchable); }; };
 struct Formation {
     union {
@@ -105,7 +106,7 @@ struct Unit {                                                                // 
         FIELD(0x1D8, Ref<char>, thinkFunction);                            // script function called again and again
         FIELD(0x1DC, uint8_t, thinkWaits);
         FIELD(0x1E0, float, thinkDelay);                                     // seconds
-        FIELD(0x284, Ref<Formation>, formation);
+        FIELD(0x284, uint32_t, movedGroup);                                    // lives in units::RoleState::group (ships/role_state.h): formationOf()
     };
     bool is(Kind kind) const { return vcall<bool, 0x5C>(this, kind); }
     const Matrix& matrix() {
@@ -115,13 +116,12 @@ struct Unit {                                                                // 
     const Vec3& place() { return matrix().place; }
 };
 static_assert(sizeof(Unit) == 0x288);
+inline Formation* formationOf(const Unit* unit) { return x32::gp<Formation>(::units::roleOf(unit).group); }   // its unit group, 0 = none
 
 struct Fire { uint32_t vtable; int32_t zone, kind; };                        // ? words 1 and 2
 struct Vehicle : Unit {                                                      // with health: ships, planes, buildings
     using Base = Unit;
     union {
-        MORE(0x290, uint8_t, aiControls);
-        MORE(0x2F0, uint8_t, always3d);                                      // ? Force3dVisibility
         MORE(0x340, float, cheatSpeed);
         MORE(0x348, Ref<Ref<Fire>>, fires);
         MORE(0x34C, Ref<Ref<Fire>>, firesEnd);
@@ -137,12 +137,10 @@ struct Ship : Unit {
     union {
         MORE(0x358, int32_t, damageLook);
         MORE(0x538, Ref<ShipClass>, shipClass);
-        MORE(0x638, int32_t, catapultStock);
         MORE(0x738, Ref<WeaponDirector>, director);
         MORE(0x73C, Ref<ShipDriver>, driver);
         MORE(0x740, Ref<ShipOrders>, orders);
         MORE(0x114C, float, repairDelay);                                    // seconds until the repair goes on
-        MORE(0xA48, float, repairEffectivity);
         MORE(0xA20, uint8_t, failures);                                      // the failures begin here
         MORE(0x1014, float, manoeuvrability);
         MORE(0x101C, float, artilleryPower);                                 // shares of the fire power that are left
@@ -386,8 +384,6 @@ struct Game {
         FIELD(0x21D0, Ref<void>, traffic);
         FIELD(0x21D4, Ref<void>, markers);
         FIELD(0x21DC, Ref<void>, messageMaps);
-        FIELD(0x711C, Vec3, borderLow);
-        FIELD(0x7128, Vec3, borderHigh);
         FIELD(0x19CC, Ref<World>, world);
         FIELD(0x1ED4, Ref<GameCamera>, camera);
         FIELD(0x1EF0, uint8_t, session);                                     // the network game

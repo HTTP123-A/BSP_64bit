@@ -90,22 +90,6 @@ Session* function_76B220(Session* self, u32 arg1) {
     return self;
 }
 
-// 76B320
-void* MNetwork_LockIncomingPeers(MNetwork* self) {
-    auto* child_34 = self->field_34.get();
-    call(imported(kImport_EnterCriticalSection), 0, {child_34});
-    ++child_34->field_18;
-    return &self->field_28;
-}
-
-// 76B350
-void* MNetwork_LockRemovalQueue(MNetwork* self) {
-    auto* child_24 = self->field_24.get();
-    call(imported(kImport_EnterCriticalSection), 0, {child_24});
-    ++child_24->field_18;
-    return &self->field_18;
-}
-
 // 76B400
 bool SessionStartGate_TickCounter(SessionStartGate* self) {
     const s32 value_10 = self->field_10;
@@ -150,8 +134,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamBlackBar), "auto_network", "Session_ReceiveMovCamBlackBar", GAME_STDCALL(Session_ReceiveMovCamBlackBar)},
     {EXE_ROW(fn::network::BSP_Session_UpdateTransport), "auto_network", "Session_UpdateTransport", GAME_MEMBER(Session_UpdateTransport)},
     {EXE_ROW(fn::network::function_76B220), "auto_network", "function_76B220", GAME_MEMBER(function_76B220)},
-    {EXE_ROW(fn::network::MNetwork_LockIncomingPeers), "auto_network", "MNetwork_LockIncomingPeers", GAME_MEMBER(MNetwork_LockIncomingPeers)},
-    {EXE_ROW(fn::network::MNetwork_LockRemovalQueue), "auto_network", "MNetwork_LockRemovalQueue", GAME_MEMBER(MNetwork_LockRemovalQueue)},
     {EXE_ROW(fn::network::BSP_SessionStartGate_TickCounter), "auto_network", "SessionStartGate_TickCounter", GAME_MEMBER(SessionStartGate_TickCounter)},
     {EXE_ROW(fn::network::BSP_SessionMessage05_BuildServerInfo), "auto_network", "SessionMessage05_BuildServerInfo", GAME_MEMBER(SessionMessage05_BuildServerInfo)},
 };

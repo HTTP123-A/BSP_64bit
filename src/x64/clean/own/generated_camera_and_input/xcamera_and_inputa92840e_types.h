@@ -21,11 +21,6 @@ struct Object_13;
 struct Object_14;
 struct Object_15;
 struct InputBinding;
-struct Object_17;
-struct InputBindingVector;
-struct Object_19;
-struct Object_20;
-struct Object_21;
 struct Object_22;
 
 struct InputActions {
@@ -156,60 +151,6 @@ struct InputBinding {
     float field_30;
 };
 static_assert(sizeof(InputBinding) == 0x34);
-struct Object_17 {
-    u8 field_0;
-    u8 field_1;
-    u8 unknown_2[0x2];
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-    s32 field_14;
-    Object_13 field_18;
-    Object_13 field_24;
-    float field_30;
-};
-static_assert(sizeof(Object_17) == 0x34);
-struct InputBindingVector {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-};
-static_assert(sizeof(InputBindingVector) == 0xC);
-struct Object_19 {
-    s32 field_0;
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-};
-static_assert(sizeof(Object_19) == 0x14);
-struct Object_20 {
-    u8 field_0;
-    u8 field_1;
-    u8 unknown_2[0x2];
-    s32 field_4;
-    s32 field_8;
-    s32 field_C;
-    s32 field_10;
-    u8 field_14;
-    u8 unknown_15[0x3];
-    s32 field_18;
-    s32 field_1C;
-    s32 field_20;
-    s32 field_24;
-    s32 field_28;
-    s32 field_2C;
-    float field_30;
-};
-static_assert(sizeof(Object_20) == 0x34);
-struct Object_21 {
-    s32 field_0;
-    s32 field_4;
-    u8 unknown_8[0x4];
-    s32 field_C;
-};
-static_assert(sizeof(Object_21) == 0x10);
 struct Object_22 {
     u8 field_0;
     u8 field_1;

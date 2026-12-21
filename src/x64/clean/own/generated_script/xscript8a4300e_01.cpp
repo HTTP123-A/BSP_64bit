@@ -1,5 +1,6 @@
 // xscript8a4300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xscript8a4300e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -494,7 +495,7 @@ at8AA49C:
 at8AA4CE:
     edx = edi - 1;
     if (edx > ebx) goto at8AA4E5;
-    ecx = memory<u32>(esi + 0x284);
+    ecx = ::units::roleOf(esi).group;
     if (ecx == ebp) goto at8AA4E5;
     word574 = edi;
     enter(c, entry - 0x574, game::exe::fn::unitGroup::applyFormationShape, game::exe::fn::ai::BSP_LuaBinding_PutFormationTo + 0x285);  // UnitGroup_ApplyFormationShape
@@ -747,12 +748,12 @@ at8AA829:
     ecx = ebp;
     enter(c, entry - 0x588, game::exe::fn::entity::isOccupantOwner, game::exe::fn::camera::BSP_LuaBinding_PutRelTo + 0x2ED);  // UnitInstance_IsOccupantOwner
     if (u8(eax) == 0) goto at8AA899;
-    eax = memory<u32>(ebp + 0x284);
+    eax = ::units::roleOf(ebp).group;
     ebx = memory<u32>(eax + 0x4F8);
     edi = 0;
     if (s32(ebx) <= 0) goto at8AA899;
 at8AA863:
-    ecx = memory<u32>(ebp + 0x284);
+    ecx = ::units::roleOf(ebp).group;
     word58C = edi;
     enter(c, entry - 0x58C, game::exe::fn::unitGroup::memberAt, game::exe::fn::camera::BSP_LuaBinding_PutRelTo + 0x30F);  // UnitGroup_MemberAt
     esi = eax;

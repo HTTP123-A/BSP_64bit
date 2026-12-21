@@ -11,7 +11,13 @@ local.json
 !/assets/layout.tsv
 /locks/
 # owner's run/farm tools from the 32-bit tree: not used by the build, holds private host lists and a bundled Python (331 MB)
-/tools/mod/
+/tools/mod/*
+!/tools/mod/bounds/
+/tools/mod/bounds/*
+!/tools/mod/bounds/hierarchy.py
+!/tools/mod/bounds/bounds.py
+!/tools/mod/bounds/node_bounds.py
+!/tools/mod/validate/
 
 # ---- added for the first local commit (see docs/git_scan.md) ----
 # private: machine names, IPs, ssh, owner's notes and agent prompts; backups of local settings
@@ -62,3 +68,11 @@ src/x64/k3/link_b2/*.map
 # 18/12 privacy pattern list (build check reads it)
 /privacy_patterns.local.txt
 obj/
+
+# Offline save tools only. Keep game data ignored.
+!/tools/saves/
+/tools/saves/*
+!/tools/saves/roundtrip.py
+!/tools/saves/offline.cpp
+!/tools/saves/build.cmd
+!/tools/saves/*.tsv

@@ -1,9 +1,12 @@
 // xweapons4887a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "../auto/checked_iterators.h"
+#include "own/weapons/director/state/progress.h"
 #include "xweapons4887a0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
+#include "../weapons/director/director_types.h"
+#include "../weapons/director/remove_order.h"
 
 namespace game::xweapons4887a0 {
 namespace {
@@ -241,331 +244,100 @@ void AwardTracker_UpdateWeaponHints(AwardTracker* self) {
 }
 
 // 720850
-// to be polished: plain form, because: argument nobody takes at 72089F
+// The unit name call leaves the step number on the stack for the log.
+struct RemovalEffects {
+    Cpu& cpu;
+    weapons::Director& director;
+    u32 self;
+    weapons::director::Orders& orders = director.orders();
+    void invoke(u32 function, u32 receiver, u32 resume) {
+        cpu.ecx = receiver;
+        plain::enter(cpu, cpu.esp, function, game::exe::fn::director::clearQueued + resume);
+    }
+    void clearOverride() {
+        invoke(game::exe::fn::weapons::BSP_WeaponDirector_ClearOverrideCommand, self, 0xA4);
+    }
+    u32 stopWatching() {
+        const u32 entity = orders.slots[0].target.found().address;
+        if (entity) {
+            cpu.edx = self + offsetof(weapons::Director, watcher);
+            invoke(game::exe::fn::entity::watchEnds, entity, 0xDF);
+        }
+        return entity;
+    }
+    weapons::OrderTarget lastPosition(u32 entity) {
+        if (!plain::memory<u8>(entity + 0xC8)) invoke(game::exe::fn::entity::refreshWorld, entity, 0x150);
+        const auto& p = pointer<weapons::Entity>(entity)->worldPosition;
+        return weapons::OrderTarget::at({weapons::copiedCoordinate(p.x), weapons::copiedCoordinate(p.y), weapons::copiedCoordinate(p.z)});
+    }
+    weapons::OrderTarget emptyTarget() { return weapons::OrderTarget::none(); }
+    void releasePath(int index) {
+        auto& path = orders.paths[index];
+        if (!path) return;
+        plain::push(cpu, 1);
+        invoke(plain::memory<u32>(path->table), path.address, index ? 0x337 : 0x253);
+        path.address = 0;
+    }
+    void replaceLastPath() {
+        const bool head = cpu.ebx == 0;
+        plain::push(cpu, 0x50);
+        invoke(game::exe::fn::crt::newMemory, 0, head ? 0x2D0 : 0x40C);
+        cpu.esp += 4;
+        plain::memory<u32>(cpu.esp + 0x20) = cpu.eax;
+        plain::memory<u32>(cpu.esp + 0x18) = head ? 0 : 1;
+        if (cpu.eax) {
+            plain::push(cpu, self);
+            invoke(game::exe::fn::other::BSP_DirectorPathObject_Construct, cpu.eax, head ? 0x2EB : 0x427);
+        }
+        if (head) plain::memory<u32>(cpu.esp + 0x18) = ~0u;
+        orders.paths[orders.kSlots - 1].address = cpu.eax;
+    }
+    void restartQueue() {
+        plain::push(cpu, 1);
+        invoke(plain::memory<u32>(director.table + 0x6C), self, 0x308);
+    }
+};
+
 void enter_720850(Cpu& c) {
     using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    x32::Xmm &x0 = c.x[0];
-    const Fpu fpu{c};
-    bool zero = false, less = false;
-    eax = memory<u32>(x32::g_fs);
-    push(c, 0xFFFFFFFFu);
+    const u32 self = c.ecx;
+    auto& director = *pointer<weapons::Director>(self);
+    const s32 index = memory<s32>(c.esp + 4);
+    push(c, ~0u);
     push(c, game::exe::fn::eh::clearQueued);
-    push(c, eax);
-    memory<u32>(x32::g_fs) = esp;
-    push(c, ebx);
-    ebx = memory<u32>(esp + 0x14);
-    push(c, ebp);
-    push(c, esi);
-    esi = ecx;
-    eax = ebx + 3;
-    ecx = eax * 8;
-    ecx -= eax;
-    ecx = memory<u32>(esi + ecx * 4);
-    push(c, edi);
-    edi = 0;
-    if (ecx == edi) goto at72088F;
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx + 4);
-    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x3B);
-    ebp = eax;
-    goto at720894;
-at72088F:
-    ebp = game::exe::var::text::EmptyCommand;  // "EmptyCommand"
-at720894:
-    ecx = memory<u32>(esi + 0x34);
-    edx = memory<u32>(game::exe::var::stepNumber);
-    eax = memory<u32>(ecx);
-    push(c, edx);
-    edx = memory<u32>(eax + 0x10);
-    enter(c, esp, edx, game::exe::fn::director::clearQueued + 0x55);
-    push(c, eax);
-    eax = memory<u32>(esi + 0x30);
-    push(c, eax);
-    push(c, ebx);
-    push(c, ebp);
-    push(c, game::exe::var::text::InternalClearPrimaryCommand_s_d_mode_d_s);  // "---InternalClearPrimaryCommand: %s (%d), mode:%d, (%s, %d)"
-    enter(c, esp, game::exe::fn::planes::complain, game::exe::fn::director::clearQueued + 0x66);
-    esp += 0x18u;
-    { const u32 left = memory<u32>(esi + 0x30), right = edi, result = u32(left - right); zero = result == 0; }
-    eax = 2;
-    if (!zero) goto at7208E0;
-    if (memory<u32>(esi + 0x188) == edi) goto at7208D0;
-    memory<u32>(esi + 0x30) = eax;
-    goto at7208E0;
-at7208D0:
-    if (memory<u32>(esi + 0x54) == edi) goto at720C81;
-    memory<u32>(esi + 0x30) = 1;
-at7208E0:
-    if (ebx != edi) goto at720B6D;
-    if (memory<u32>(esi + 0x30) != eax) goto at7208F4;
-    ecx = esi;
-    enter(c, esp, game::exe::fn::weapons::BSP_WeaponDirector_ClearOverrideCommand, game::exe::fn::director::clearQueued + 0xA4);  // WeaponDirector_ClearOverrideCommand
-at7208F4:
-    ebx = esi + 0x54;
-    memory<u32>(esi + 0x30) = 1;
-    ebp = 0;
-    eax = ebx;
-at720902:
-    if (memory<u32>(eax) == edi) goto at720911;
-    ebp += 1;
-    eax += 0x1Cu;
-    if (s32(ebp) < 10) goto at720902;
-at720911:
-    edi = esi + 0x58;
-    ecx = edi;
-    enter(c, esp, game::exe::fn::crew::orderedTarget, game::exe::fn::director::clearQueued + 0xCB);  // CommandTarget_ResolveObject
-    ecx = eax;
-    edx = 0;
-    { const u32 left = ecx, right = edx, result = u32(left - right); zero = result == 0; }
-    memory<u32>(esp + 0x20) = ecx;
-    if (zero) goto at720935;
-    edx = esi + 0x1C;
-    enter(c, esp, game::exe::fn::entity::watchEnds, game::exe::fn::director::clearQueued + 0xDF);  // Observer_UnregisterPair
-    ecx = memory<u32>(esp + 0x20);
-    edx = 0;
-at720935:
-    { const u32 left = ebp, right = 1, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
-    eax = memory<u32>(ebx);
-    memory<u32>(esi + 0x16C) = eax;
-    eax = memory<u8>(ebx + 4);
-    memory<u8>(esi + 0x170) = u8(u8(eax));
-    eax = memory<u8>(ebx + 5);
-    memory<u8>(esi + 0x171) = u8(u8(eax));
-    setWord(eax, memory<u16>(ebx + 6));
-    memory<u16>(esi + 0x172) = u16(u16(eax));
-    eax = memory<u32>(ebx + 8);
-    memory<u32>(esi + 0x174) = eax;
-    fpu.push(memory<float>(ebx + 0xC));
-    memory<float>(esi + 0x178) = float(fpu.pop());
-    fpu.push(memory<float>(ebx + 0x10));
-    memory<float>(esi + 0x17C) = float(fpu.pop());
-    fpu.push(memory<float>(ebx + 0x14));
-    memory<float>(esi + 0x180) = float(fpu.pop());
-    fpu.push(memory<float>(ebx + 0x18));
-    memory<float>(esi + 0x184) = float(fpu.pop());
-    if (!less && !zero) goto at7209E4;
-    if (ecx == edx) goto at7209DA;
-    if (memory<u8>(ecx + 0xC8) != 0) goto at7209A6;
-    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::director::clearQueued + 0x150);  // EntityPose_RefreshWorld
-    ecx = memory<u32>(esp + 0x20);
-    edx = 0;
-at7209A6:
-    x0 = {};
-    memory<u16>(edi) = u16(u16(edx));
-    memory<u8>(edi + 1) = u8(1);
-    fpu.push(memory<float>(ecx + 0xFC));
-    memory<float>(edi + 8) = float(fpu.pop());
-    fpu.push(memory<float>(ecx + 0x100));
-    memory<float>(edi + 0xC) = float(fpu.pop());
-    fpu.push(memory<float>(ecx + 0x104));
-    memory<float>(edi + 0x10) = float(fpu.pop());
-    memory<u32>(edi + 4) = edx;
-    memory<u8>(edi) = u8(0);
-    memory<u16>(edi + 2) = u16(u16(edx));
-    memory<u32>(edi + 0x14) = x0.u[0];
-at7209DA:
-    memory<u32>(ebx) = edx;
-    memory<u32>(esi + 0x30) = edx;
-    goto at720A89;
-at7209E4:
-    eax = esi + 0x64;
-    ecx = ebp - 1;
-    ebx = ebx;
-at7209F0:
-    edi = memory<u32>(eax + 0xC);
-    memory<u32>(eax - 0x10) = edi;
-    ebx = memory<u8>(eax + 0x10);
-    memory<u8>(eax - 0xC) = u8(u8(ebx));
-    ebx = memory<u8>(eax + 0x11);
-    memory<u8>(eax - 0xB) = u8(u8(ebx));
-    setWord(edi, memory<u16>(eax + 0x12));
-    memory<u16>(eax - 0xA) = u16(u16(edi));
-    edi = memory<u32>(eax + 0x14);
-    memory<u32>(eax - 8) = edi;
-    eax += 0x1Cu;
-    { const u32 left = ecx, right = 1, result = u32(left - right); ecx = result; zero = result == 0; }
-    fpu.push(memory<float>(eax - 4));
-    memory<float>(eax - 0x20) = float(fpu.pop());
-    fpu.push(memory<float>(eax));
-    memory<float>(eax - 0x1C) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 4));
-    memory<float>(eax - 0x18) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 8));
-    memory<float>(eax - 0x14) = float(fpu.pop());
-    if (!zero) goto at7209F0;
-    eax = ebp + 2;
-    ecx = eax * 8;
-    ecx -= eax;
-    memory<u32>(esi + ecx * 4) = edx;
-    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
-    eax = ebp * 8;
-    eax -= ebp;
-    eax = esi + eax * 4 + 0x3C;
-    memory<u32>(eax + 8) = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(eax + 0xC) = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(eax + 0x10) = x0.u[0];
-    x0 = {};
-    memory<u16>(eax) = u16(u16(edx));
-    memory<u32>(eax + 4) = edx;
-    memory<u8>(eax) = u8(0);
-    memory<u16>(eax + 2) = u16(u16(edx));
-    memory<u32>(eax + 0x14) = x0.u[0];
-at720A89:
-    if (s32(ebp) <= s32(edx)) goto at720B4D;
-    ecx = memory<u32>(esi + 0x1A4);
-    if (ecx == edx) goto at720AAD;
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx);
-    push(c, 1);
-    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x253);
-    memory<u32>(esi + 0x1A4) = 0;
-at720AAD:
-    ecx = memory<u32>(esi + 0x1A8);
-    edx = memory<u32>(esi + 0x1AC);
-    eax = memory<u32>(esi + 0x1B0);
-    memory<u32>(esi + 0x1A4) = ecx;
-    ecx = memory<u32>(esi + 0x1B4);
-    memory<u32>(esi + 0x1A8) = edx;
-    edx = memory<u32>(esi + 0x1B8);
-    memory<u32>(esi + 0x1AC) = eax;
-    eax = memory<u32>(esi + 0x1BC);
-    memory<u32>(esi + 0x1B0) = ecx;
-    ecx = memory<u32>(esi + 0x1C0);
-    memory<u32>(esi + 0x1B4) = edx;
-    edx = memory<u32>(esi + 0x1C4);
-    memory<u32>(esi + 0x1B8) = eax;
-    eax = memory<u32>(esi + 0x1C8);
-    push(c, 0x50u);
-    memory<u32>(esi + 0x1BC) = ecx;
-    memory<u32>(esi + 0x1C0) = edx;
-    memory<u32>(esi + 0x1C4) = eax;
-    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::director::clearQueued + 0x2D0);  // operator_new_00bf681b
-    esp += 4;
-    memory<u32>(esp + 0x20) = eax;
-    { const u32 result = u32(eax); zero = result == 0; }
-    memory<u32>(esp + 0x18) = 0;
-    if (zero) goto at720B3D;
-    push(c, esi);
-    ecx = eax;
-    enter(c, esp, game::exe::fn::other::BSP_DirectorPathObject_Construct, game::exe::fn::director::clearQueued + 0x2EB);  // DirectorPathObject_Construct
-    goto at720B3F;
-at720B3D:
-    eax = 0;
-at720B3F:
-    memory<u32>(esp + 0x18) = 0xFFFFFFFFu;
-    memory<u32>(esi + 0x1C8) = eax;
-at720B4D:
-    edx = memory<u32>(esi);
-    eax = memory<u32>(edx + 0x6C);
-    push(c, 1);
-    ecx = esi;
-    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x308);
-    ecx = memory<u32>(esp + 0x10);
-    memory<u32>(x32::g_fs) = ecx;
-    edi = pop(c);
-    esi = pop(c);
-    ebp = pop(c);
-    ebx = pop(c);
-    esp += 0xCu;
-    c.esp = esp + 8; return;
-at720B6D:
-    ecx = memory<u32>(esi + ebx * 4 + 0x1A4);
-    { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
-    ebp = esi + ebx * 4 + 0x1A4;
-    if (zero) goto at720B8A;
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx);
-    push(c, 1);
-    enter(c, esp, eax, game::exe::fn::director::clearQueued + 0x337);
-    memory<u32>(ebp) = edi;
-at720B8A:
-    if (s32(ebx) >= 9) goto at720C55;
-    ecx = ebp;
-    edx = ebx * 8;
-    edx -= ebx;
-    ebp = 9;
-    eax = esi + edx * 4 + 0x64;
-    ebp -= ebx;
-    esp = esp;
-at720BB0:
-    edx = memory<u32>(eax + 0xC);
-    memory<u32>(eax - 0x10) = edx;
-    edx = memory<u8>(eax + 0x10);
-    memory<u8>(eax - 0xC) = u8(u8(edx));
-    edx = memory<u8>(eax + 0x11);
-    memory<u8>(eax - 0xB) = u8(u8(edx));
-    setWord(edx, memory<u16>(eax + 0x12));
-    memory<u16>(eax - 0xA) = u16(u16(edx));
-    edx = memory<u32>(eax + 0x14);
-    memory<u32>(eax - 8) = edx;
-    eax += 0x1Cu;
-    fpu.push(memory<float>(eax - 4));
-    ecx += 4;
-    { const u32 left = ebp, right = 1, result = u32(left - right); ebp = result; zero = result == 0; }
-    memory<float>(eax - 0x20) = float(fpu.pop());
-    fpu.push(memory<float>(eax));
-    memory<float>(eax - 0x1C) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 4));
-    memory<float>(eax - 0x18) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 8));
-    memory<float>(eax - 0x14) = float(fpu.pop());
-    edx = memory<u32>(ecx);
-    memory<u32>(ecx - 4) = edx;
-    if (!zero) goto at720BB0;
-    memory<u32>(esi + 0x150) = edi;
-    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(esi + 0x15C) = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(esi + 0x160) = x0.u[0];
-    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
-    memory<u32>(esi + 0x164) = x0.u[0];
-    x0 = {};
-    memory<u16>(esi + 0x154) = u16(u16(edi));
-    memory<u32>(esi + 0x158) = edi;
-    memory<u8>(esi + 0x154) = u8(0);
-    memory<u16>(esi + 0x156) = u16(u16(edi));
-    memory<u32>(esi + 0x168) = x0.u[0];
-at720C55:
-    push(c, 0x50u);
-    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::director::clearQueued + 0x40C);  // operator_new_00bf681b
-    esp += 4;
-    memory<u32>(esp + 0x20) = eax;
-    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
-    memory<u32>(esp + 0x18) = 1;
-    if (zero) goto at720C79;
-    push(c, esi);
-    ecx = eax;
-    enter(c, esp, game::exe::fn::other::BSP_DirectorPathObject_Construct, game::exe::fn::director::clearQueued + 0x427);  // DirectorPathObject_Construct
-    goto at720C7B;
-at720C79:
-    eax = 0;
-at720C7B:
-    memory<u32>(esi + 0x1C8) = eax;
-at720C81:
-    ecx = memory<u32>(esp + 0x10);
-    edi = pop(c);
-    esi = pop(c);
-    ebp = pop(c);
-    memory<u32>(x32::g_fs) = ecx;
-    ebx = pop(c);
-    esp += 0xCu;
-    c.esp = esp + 8; return;
-}
-
-// 720CA0
-void WeaponDirector_ClearAllCommandSlots(WeaponDirector* self) {
-    auto* object = &self->field_150;
-    s32 value = 9;
-    for (;;) {
-        if (object->field_0 != 0) exe::WeaponDirector_InternalClearPrimaryCommand(self, value);
-        --value;
-        object += -7;
-        if (value < 0) return;
+    push(c, memory<u32>(x32::g_fs));
+    memory<u32>(x32::g_fs) = c.esp;
+    push(c, c.ebx);
+    push(c, c.ebp);
+    push(c, c.esi);
+    push(c, c.edi);
+    c.ebx = index;
+    c.esi = self;
+    c.edi = 0;
+    RemovalEffects effects{c, director, self};
+    const auto order = effects.orders.slots[index].order;
+    u32 name = game::exe::var::text::EmptyCommand;
+    if (order) {
+        effects.invoke(memory<u32>(order->table + 4), order.address, 0x3B);
+        name = c.eax;
     }
+    push(c, memory<u32>(game::exe::var::stepNumber));
+    effects.invoke(memory<u32>(director.unit->table + 0x10), director.unit.address, 0x55);
+    push(c, c.eax);
+    push(c, ::weapons::director::progressOf(self).active);
+    push(c, index);
+    push(c, name);
+    push(c, game::exe::var::text::InternalClearPrimaryCommand_s_d_mode_d_s);
+    enter(c, c.esp, game::exe::fn::planes::complain, game::exe::fn::director::clearQueued + 0x66);
+    c.esp += 24;
+    weapons::removeOrder(effects.orders, ::weapons::director::progressOf(self).active, index, effects);
+    c.ecx = memory<u32>(c.esp + 0x10);
+    memory<u32>(x32::g_fs) = c.ecx;
+    c.edi = pop(c);
+    c.esi = pop(c);
+    c.ebp = pop(c);
+    c.ebx = pop(c);
+    c.esp += 20;
 }
 
 // 720FA0
@@ -1086,7 +858,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::ships::BSP_HudShipScreen45_ClearTimedEntry), "lanec_weapons", "HudShipScreen45_ClearTimedEntry", enter_644240},
     {EXE_ROW(fn::weapons::AwardTracker_UpdateWeaponHints), "lanec_weapons", "AwardTracker_UpdateWeaponHints", GAME_MEMBER(AwardTracker_UpdateWeaponHints)},
     {s32(game::exe::fn::director::clearQueued), "lanec_weapons", "WeaponDirector_InternalClearPrimaryCommand", enter_720850},
-    {EXE_ROW(fn::weapons::BSP_WeaponDirector_ClearAllCommandSlots), "lanec_weapons", "WeaponDirector_ClearAllCommandSlots", GAME_MEMBER(WeaponDirector_ClearAllCommandSlots)},
     {EXE_ROW(fn::other::BSP_GameUnitMessage_ResolveEntityAtField20), "lanec_weapons", "GameUnitMessage_ResolveEntityAtField20", GAME_MEMBER(GameUnitMessage_ResolveEntityAtField20)},
     {EXE_ROW(fn::weapons::BSP_WeaponDirector_ApplyGameUnitMessage), "lanec_weapons", "WeaponDirector_ApplyGameUnitMessage", GAME_MEMBER(WeaponDirector_ApplyGameUnitMessage)},
     {EXE_ROW(fn::weapons::BSP_EntityWeaponDirectorRef_Construct), "lanec_weapons", "EntityWeaponDirectorRef_Construct", GAME_MEMBER(EntityWeaponDirectorRef_Construct)},
@@ -1102,6 +873,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::endScripts), "lanec_weapons", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
     {EXE_ROW(fn::planes::BSP_Plane_IntersectSegment), "lanec_weapons", "Plane_IntersectSegment", GAME_MEMBER(Plane_IntersectSegment)},
 };
+extern "C" const x32::Fn k3a_00720850 = enter_720850; extern "C" void k3_00720850(x32::Cpu& c) { k3a_00720850(c); }   // K3 direct target (on at 720850 since W2-3: the progress is in the owner; the weapon port reads the shell)
 extern "C" const x32::Fn k3a_0078A430 = GAME_MEMBER(NetworkPacketStatistics_FrameUpdate); extern "C" void k3_0078A430(x32::Cpu& c) { k3a_0078A430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004887A0 = GAME_MEMBER(function_4887A0); extern "C" void k3_004887A0(x32::Cpu& c) { k3a_004887A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C4CC0 = GAME_MEMBER(function_4C4CC0); extern "C" void k3_004C4CC0(x32::Cpu& c) { k3a_004C4CC0(c); }   // K3 direct target

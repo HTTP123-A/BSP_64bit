@@ -15,7 +15,7 @@ struct Box24 { u8 bytes[0x18]; };
 struct Effect { u8 unknown_0[0x9]; u8 isOwn; };
 struct Model { u8 unknown_0[0x160]; Ref<Node> root; };
 struct Wheels { u8 unknown_0[0x38]; u32 areOnGround; };                   // its table of virtual functions
-struct Options { u8 unknown_0[0x4AC]; u8 debris; };
+struct Options { u8 unknown_0[0x4AC]; u8 movedActive; };
 struct Session {
     u8 unknown_0[0x19CC];
     Ref<Options> options;

@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
 #include "player_support_points_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,7 +16,7 @@ float player_support_points(s32 player) {
             if (!exe::Unit_IsSquadronFlightLeader(unit)) continue;
             unit = unit->squadron.get();
         }
-        if (exe::Unit_LossCountingSlot(unit) == player && unit->cost > 0.0f) points -= unit->cost;
+        if (exe::Unit_LossCountingSlot(unit) == player && ::units::roleOf(unit).cost > 0.0f) points -= ::units::roleOf(unit).cost;
     }
     return points - exe::SpawnManager_SumRequestValue(g_F89B3C, player);
 }

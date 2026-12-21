@@ -5,10 +5,6 @@
 
 namespace game::xweapons4121a0 {
 #pragma pack(push, 1)
-struct Object_1;
-struct CommandTarget;
-struct Object_3;
-struct Object_4;
 struct Geometry;
 struct Entity;
 struct Unit;
@@ -84,27 +80,6 @@ struct Foliage;
 struct D3D9Renderer;
 struct RenderService;
 
-struct Object_1 {
-    u8 unknown_0[0x68];
-    float field_68;
-    u8 field_6C;
-    u8 unknown_6D[0x3];
-};
-static_assert(sizeof(Object_1) == 0x70);
-struct CommandTarget {
-    u8 unknown_0[0x4];
-};
-static_assert(sizeof(CommandTarget) == 0x4);
-struct Object_3 {
-    u8 unknown_0[0x538];
-    Ref<Object_4> field_538;
-};
-static_assert(sizeof(Object_3) == 0x53C);
-struct Object_4 {
-    u8 unknown_0[0xA0];
-    float field_A0;
-};
-static_assert(sizeof(Object_4) == 0xA4);
 struct Geometry {
     float field_0;
     float field_4;

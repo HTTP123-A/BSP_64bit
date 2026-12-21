@@ -16,7 +16,7 @@ void SingletonCEF260_Destruct(SingletonCEF260* self) {
         ++child_10->field_18;
     }
     auto* loadingScreen = g_E194B4.get();
-    const s32 value = !loadingScreen ? 0 : s32(addressOf(&loadingScreen->singletonVtable));
+    const s32 value = !loadingScreen ? 0 : s32(addressOf(loadingScreen) + u32(offsetof(LoadingScreen, singletonVtable)));
     exe::SingletonLifetime_Unregister(exe::SingletonLifetime_GetManager(), value);
     g_E194B4.address = 0;
     if (child_10) {
@@ -147,7 +147,6 @@ void LoadingScreen_WorkerTick(LoadingScreen* self) {
     auto* loadingScreen = g_E194B4.get();
     g_E194BC = float(double(std::int64_t(local.field_0)) / double(std::int64_t(local.field_8))) * 1e+03f;
     if (loadingScreen) exe::LoadingScreen_TickHint(loadingScreen);
-    exe::OnlineStats_UpdateWrite(g_E188A8);
 }
 
 // 57D060

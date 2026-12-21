@@ -1,5 +1,7 @@
+#include "own/camera_input/lens.h"
 // xrender4d2660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender4d2660e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -1065,13 +1067,13 @@ void InterfaceView_DrawTargetOrtho(InterfaceView* self, s32 extra) {
     const float x_382 = object->field_38;
     local.field_C.x = x_30;
     local.field_8 = x_382;
-    local.field_C.y = 1e+04f;
+    local.field_C.y = optics::mapHeight;
     local.field_C.z = x_382;
     const s32 buildLookAt = exe::Matrix_BuildLookAt(&local.field_18, &local.field_C, &local, value_20, value_24, value_28);
     exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);
     const float x_34 = self->field_34;
     const float x_302 = self->field_30;
-    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_302, x_302 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, s32(floatBits(1.5e+04f)));
+    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_302, x_302 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, optics::initialNear, s32(floatBits(optics::mapFar)));
     exe::Simple3dScene_SubmitRender(&self->field_8, extra);
 }
 
@@ -1085,7 +1087,7 @@ void InterfaceView_DrawGroundOrtho(InterfaceView* self, s32 extra) {
     Vec3 place{};
     place.x = x_54C;
     local.field_8 = x_550;
-    place.y = 1e+04f;
+    place.y = optics::mapHeight;
     place.z = x_550;
     struct { Matrix part; u8 rest[60]; } matrix_{};
     Matrix& matrix = matrix_.part;
@@ -1093,7 +1095,7 @@ void InterfaceView_DrawGroundOrtho(InterfaceView* self, s32 extra) {
     exe::Camera_SetViewMatrix(self->camera_10, buildLookAt);
     const float x_34 = self->field_34;
     const float x_30 = self->field_30;
-    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_30, x_30 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, 1.0f, s32(floatBits(1.5e+04f)));
+    exe::Camera_SetGuiOrthoProjection(self->camera_10, 0.5f * -x_30, x_30 * 0.5f, -x_34 * 0.5f, x_34 * 0.5f, optics::initialNear, s32(floatBits(optics::mapFar)));
     const float x_302 = self->field_30;
     place.y = 4.5e+03f;
     const float x = x_302 * 0.5f * 2.0f;
@@ -1129,10 +1131,14 @@ void Game_SubmitMainSceneRender() {
     auto* game4 = g_E188A8.get();
     auto* child_0 = game4->field_716C.field_4->field_0.get();
     auto* object = &game4->field_716C;
+    auto* const owner = object;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(owner == object);
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != owner->field_4.get());
         callVirtual(child_0->field_8.get(), 1);
+        checked::checkIterator(child_0 != owner->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }

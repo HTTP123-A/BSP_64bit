@@ -51,13 +51,6 @@ void* XLiveSystem_GetVoiceMaskRecord(XLiveSystem* self, s32 index) {
     return as<void>(advance(self, u8(index) * 28 + 7516));
 }
 
-// A428D0
-s32 XLiveSystem_HasPlayersDispatch_Unreferenced(XLiveSystem* self) {
-    const s32 result = callVirtual<s32>(self, 16 /* HasPlayers */);
-    if (u8(result) != 0) return result;
-    return callVirtual<s32>(self, 17 /* Copy */);
-}
-
 // A428F0
 u8 XLiveSystem_GetFlag2060(XLiveSystem* self, s32 i) {
     return self->items_2060[u8(i)];
@@ -99,7 +92,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::XLiveSystem_GetSlotFlag1C02), "auto_network", "XLiveSystem_GetSlotFlag1C02", GAME_MEMBER(XLiveSystem_GetSlotFlag1C02)},
     {EXE_ROW(fn::network::XLiveSystem_GetBlock1F1C), "auto_network", "XLiveSystem_GetBlock1F1C", GAME_MEMBER(XLiveSystem_GetBlock1F1C)},
     {EXE_ROW(fn::network::XLiveSystem_GetVoiceMaskRecord), "auto_network", "XLiveSystem_GetVoiceMaskRecord", GAME_MEMBER(XLiveSystem_GetVoiceMaskRecord)},
-    {EXE_ROW(fn::network::XLiveSystem_HasPlayersDispatch_Unreferenced), "auto_network", "XLiveSystem_HasPlayersDispatch_Unreferenced", GAME_MEMBER(XLiveSystem_HasPlayersDispatch_Unreferenced)},
     {EXE_ROW(fn::network::XLiveSystem_GetFlag2060), "auto_network", "XLiveSystem_GetFlag2060", GAME_MEMBER(XLiveSystem_GetFlag2060)},
     {EXE_ROW(fn::network::XLiveSystem_GetFlag205C), "auto_network", "XLiveSystem_GetFlag205C", GAME_MEMBER(XLiveSystem_GetFlag205C)},
     {EXE_ROW(fn::network::XLiveSystem_ClearFlag2060), "auto_network", "XLiveSystem_ClearFlag2060", GAME_MEMBER(XLiveSystem_ClearFlag2060)},

@@ -748,7 +748,7 @@ function Save-Found {
 function Invoke-Installer([string]$file, [string]$argline, [bool]$admin, [string]$label) {
     $sp = @{ FilePath = $file; ArgumentList = $argline; PassThru = $true }
     if ($admin -and -not (Test-Admin)) { $sp.Verb = 'RunAs'; Out-Line '  Windows will ask for permission (UAC) for this step.' 'Yellow' }
-    return (Wait-Proc (Start-Process @sp) $label)
+    return (Wait-Proc (Start-Process @sp) $label)   # window-ok: the player's own installer, run by the player
 }
 function Invoke-Plan($p) {
     $t = $p.Tool

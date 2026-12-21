@@ -33,62 +33,6 @@ s32 Session_ClearReceiveQueue(Session* self) {
     return value_250;
 }
 
-// 76C600
-// to polish: block left with break
-void Session_DrainMessageQueue(Session* self) {
-    if (self->field_250 > 0) {
-        auto* child_24C = self->field_24C.get();
-        s32 local{};
-        Object_6* child_0{};
-        Object_5* object{};
-        s32 value_10{};
-        Object_5* object2{};
-        s32 state{};
-        s32 value_C{};
-        while (child_24C != advance(self->field_24C.get(), self->field_250 * 4)) {
-            bool leave = false;
-            do {
-                child_0 = child_24C->field_0.get();
-                object = as<Object_5>(&child_24C->field_4);
-                self->field_258.address = addressOf(object);
-                local = 2;
-                if (g_E188A8 && child_0) {
-                    exe::Session_DispatchQueuedMessage(child_0, &local);
-                    if (local == 0) {
-                        state = g_E188A8->state;
-                        if (state < 10) {
-                            value_C = child_0->field_C;
-                            if (value_C > 0) {
-                                value_10 = child_0->field_10;
-                                exe::function_4254B0(value_10, kText_multi_msg_s_from_tick_d_is_dropped_in_ga, table_E0AB68[value_10], value_C, state);
-                                local = 2;
-                                break;
-                            }
-                        }
-                        child_24C = object;
-                        leave = true;
-                        break;
-                    }
-                }
-            } while (false);
-            if (!leave) {
-                auto* object3 = advance(self->field_24C.get(), self->field_250 * 4 + -4);
-                if (child_24C != object3) {
-                    auto* object4 = child_24C;
-                    do {
-                        object4->field_0.address = object4->field_4.address;
-                        object4 = advance(object4, 4);
-                        object2 = advance(self->field_24C.get(), self->field_250 * 4 + -4);
-                    } while (object4 != object2);
-                }
-                --self->field_250;
-                if (local == 2 && child_0) callVirtual(child_0, 0, {1});
-            }
-        }
-    }
-    self->field_258.address = 0;
-}
-
 // 76C740
 s32 SessionHostInfo_Classify(Object_7* info14, s32* host) {
     info14->field_14 = info14->field_8->field_D50;
@@ -212,7 +156,6 @@ void Session_ReceiveAiSkillLevel(Session* self, Object_15* object) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_AllRemotePlayersInState), "auto_network", "Session_AllRemotePlayersInState", GAME_MEMBER(Session_AllRemotePlayersInState)},
     {EXE_ROW(fn::network::Session_ClearReceiveQueue), "auto_network", "Session_ClearReceiveQueue", GAME_MEMBER(Session_ClearReceiveQueue)},
-    {EXE_ROW(fn::network::BSP_Session_DrainMessageQueue), "auto_network", "Session_DrainMessageQueue", GAME_MEMBER(Session_DrainMessageQueue)},
     {EXE_ROW(fn::network::SessionHostInfo_Classify), "auto_network", "SessionHostInfo_Classify", GAME_STDCALL(SessionHostInfo_Classify)},
     {EXE_ROW(fn::network::BSP_Session_KickPlayerPeer), "auto_network", "Session_KickPlayerPeer", GAME_MEMBER(Session_KickPlayerPeer)},
     {EXE_ROW(fn::network::BSP_Session_HostSelectPlayer), "auto_network", "Session_HostSelectPlayer", GAME_MEMBER(Session_HostSelectPlayer)},
@@ -223,7 +166,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveAiEnable), "auto_network", "Session_ReceiveAiEnable", GAME_MEMBER(Session_ReceiveAiEnable)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveAiSkillLevel), "auto_network", "Session_ReceiveAiSkillLevel", GAME_MEMBER(Session_ReceiveAiSkillLevel)},
 };
-extern "C" const x32::Fn k3a_0076C600 = GAME_MEMBER(Session_DrainMessageQueue); extern "C" void k3_0076C600(x32::Cpu& c) { k3a_0076C600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C790 = GAME_MEMBER(Session_KickPlayerPeer); extern "C" void k3_0076C790(x32::Cpu& c) { k3a_0076C790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C840 = GAME_MEMBER(Session_HostSelectPlayer); extern "C" void k3_0076C840(x32::Cpu& c) { k3a_0076C840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C9C0 = GAME_MEMBER(Session_BroadcastMultiSettings); extern "C" void k3_0076C9C0(x32::Cpu& c) { k3a_0076C9C0(c); }   // K3 direct target

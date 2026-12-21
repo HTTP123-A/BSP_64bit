@@ -21,7 +21,8 @@ def expected_source(judge_dir, name, read=None):   # read(relative path under ju
     if not r: return None
     lines = ['base ' + r[0]]
     for p in r[1]:
-        b = read('eps/' + p).replace(b'\r\n', b'\n')   # mk_o4fs.sh hashes the file as git stores it (LF)
+        b = read('eps/' + p)   # 21.12: the bytes exactly as git stores them (.gitattributes * -text), as mk_o4fs.sh hashes the uploaded file; the old CRLF->LF here made the pin refuse
+                               # every o4fs53+ (patch_freshlive.py is stored with CRLF: SOURCE.txt ff3b6a8e.., pin wanted 50fd12bc..), B10.107 gate INFRA
         lines.append(hashlib.md5(b).hexdigest() + ' ' + p)
     return lines
 def starts_sum(files):
@@ -54,6 +55,10 @@ if __name__ == '__main__' and '--selftest' in sys.argv:
     assert problems(bj, good_cmd, good_src.replace('4567', '9999'), exp), 'planted: a patch changed in the tree but o4fs31 not rebuilt must FAIL'
     assert problems(bj, good_cmd, '', exp), 'planted: o4fs31 never built on big (no SOURCE.txt) must FAIL'
     assert problems('O=$JD/o4fs31', good_cmd, good_src, exp), 'no default in build_judge.sh must FAIL'
+    import hashlib as _h; crlf = b'x = 1\r\ny = 2\r\n'; files = {'o4fs.txt': b'o4fs31\tora_fs28\tpatch_c.py\n', 'eps/patch_c.py': crlf}   # planted 21.12: a patch stored with CRLF is hashed as stored (mk_o4fs.sh md5sum of the file)
+    e2 = expected_source(None, 'o4fs31', files.__getitem__); built = 'base ora_fs28\n%s patch_c.py\n' % _h.md5(crlf).hexdigest()
+    assert problems(bj, good_cmd, built, e2) == [], 'planted: a CRLF-stored patch hashed as mk_o4fs.sh hashes it must PASS: %s' % problems(bj, good_cmd, built, e2)
+    assert problems(bj, good_cmd, 'base ora_fs28\n%s patch_c.py\n' % _h.md5(crlf.replace(b'\r\n', b'\n')).hexdigest(), e2), 'planted: a SOURCE.txt of other bytes (CR dropped) must FAIL'
     sf = {'setup_00AAAAAA.cpp': b'A\n', 'setup.h': b'H\n'}; ss = starts_sum(sf); gc = good_cmd + ' starts=' + ss
     assert problems(bj, gc, good_src, exp, ss) == [], problems(bj, gc, good_src, exp, ss)
     assert problems(bj, good_cmd, good_src, exp, ss), 'planted: a judge built without the starts field must FAIL'
@@ -63,4 +68,4 @@ if __name__ == '__main__' and '--selftest' in sys.argv:
     # the tree itself: its build_judge.sh default has a recipe and every patch file exists
     t = open(os.path.join(JUDGE, 'build_judge.sh'), encoding='utf-8').read(); d = tree_default(t)
     assert d and expected_source(JUDGE, d), 'tree: build_judge.sh default %s has no recipe in judge/o4fs.txt' % d
-    print('judge_pin selftest ok (5 + 3 starts plants; tree default %s = %d patches)' % (d, len(expected_source(JUDGE, d)) - 1))
+    print('judge_pin selftest ok (5 + 3 starts + 2 line-end plants; tree default %s = %d patches)' % (d, len(expected_source(JUDGE, d)) - 1))

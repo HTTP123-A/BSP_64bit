@@ -1,6 +1,9 @@
 // plane_step.cpp - one step of the simulation for a plane, 25 times a second: the pilot's input, flight or rolling, what it runs into, what others must know.
 #include "../shared/owners.h"
+#include "own/ships/role_state.h"
 #include "air_base.h"
+#include "airframe.h"
+#include "../weapons/racks/racks_types.h"
 
 namespace game::planes {
 namespace {
@@ -19,9 +22,6 @@ struct StepParts {                                                           // 
     float& heightGained() const { return at<float>(p, 0x9B8); }              // in this step
     float& dragOfLoad() const { return at<float>(p, 0xB48); }
     signed char& cause() const { return at<signed char>(p, 0xC01); }
-    s32& roundsToRelease() const { return at<s32>(p, 0xC20); }
-    u8& hasReleased() const { return at<u8>(p, 0xC25); }
-    float& releaseSeconds() const { return at<float>(p, 0xC28); }            // until the next round goes
     Ref<void>& repairZone() const { return at<Ref<void>>(p, 0xC30); }
     float& turboLeft() const { return at<float>(p, 0xE84); }                 // 0 .. 1
     u8& turboIsEmpty() const { return at<u8>(p, 0xE88); }
@@ -37,18 +37,18 @@ void sinkWreck(const StepParts& s) {                                         // 
     if (!p->dead || !(placeOf(p).y < 15.0f)) return;
     if (!p->flight.fallsDown) {
         const Pose pose = worldPose(p).pose();
-        const auto& points = at<Vector<Vec3>>(p->cls.get(), 0x5B8);
-        if (std::any_of(points.begin(), points.end(), [&](Vec3 one) { return pose.toWorld(one).y < -1.0f; })) call(::game::exe::fn::planes::tearDown, &p->flight, {0});
+        const auto& points = p->cls->contactPoints;
+        if (std::any_of(points.begin(), points.end(), [&](Vec3 one) { return pose.toWorld(one).y < -1.0f; })) startFall(p);
     }
-    for (s32 i = 0; i < p->rackCount; ++i)
-        for (Unit *part = firstPartOf(p->racks[i].get()), *next; part; part = next) {
+    for (s32 i = 0; i < bayOf(p).count; ++i)
+        for (Unit *part = firstPartOf(bayOf(p).rack<Unit>(i)), *next; part; part = next) {
             next = nextPartOf(part);
             if (placeOf(part).y < 0.0f) kill(part, 1);
         }
 }
 void repairOnWater(const StepParts& s) {                                     // a flying boat that comes into a repair zone
     Plane* p = s.p;
-    if (p->cls->hookOrWheels != 0.0f || p->state != kUnderPlayer) return;
+    if (p->cls->hookOrWheels != 0.0f || statusOf(p).state != kUnderPlayer) return;
     const Vec3 place = placeOf(p);
     const bool wasInside = static_cast<bool>(s.repairZone());
     setRef(s.repairZone(), callRegisters<void*>(::game::exe::fn::base::dockAround, p, p->side, {&place}));
@@ -76,8 +76,8 @@ void checkGround(const StepParts& s) {
 void weighLoad(const StepParts& s) {                                         // what hangs outside slows the plane down
     const Plane* p = s.p;
     s.dragOfLoad() = 1.0f;
-    for (s32 i = 0; i < p->rackCount; ++i) {
-        const Unit* load = callVirtual<const Unit*>(p->racks[i].get(), 134, {kAnyLoad});
+    for (s32 i = 0; i < bayOf(p).count; ++i) {
+        const Unit* load = callVirtual<const Unit*>(bayOf(p).rack<Unit>(i), 134, {kAnyLoad});
         if (!load) continue;
         const bool isLarge = isKind(p, kLevelBomber) || isKind(p, kFlyingBoat);
         s.dragOfLoad() = tuningNumber(isLarge ? 0x344 : isKind(load, kTorpedoRack) ? 0x33C : isKind(load, kRocketRack) ? 0x340 : 0x338);
@@ -88,22 +88,21 @@ void weighLoad(const StepParts& s) {                                         // 
 // ---- what has been decided since the last step
 void fillRacks(const StepParts& s, float seconds) {                          // at a guest: after another loadout was chosen
     Plane* p = s.p;
-    if (!p->wasReEquipped || !(seconds > 0.0f) || !p->cls) return;
-    p->wasReEquipped = 0;
-    if (static_cast<s32>(p->loadout) <= 0) return;
+    if (!airframeOf(p).bay.takeRefill(seconds, p->cls.get() != nullptr)) return;
+    if (static_cast<s32>(bayOf(p).loadout) <= 0) return;
     struct Load { u32 unknown00; s32 weapon, rounds; };
     struct Node { u32 unknown00; Ref<Node> next; Ref<Load> load; };
     struct Loadout { u32 unknown00; Ref<Node> first; };
-    for (const Node* n = call<const Loadout*>(::game::exe::fn::rack::loadoutOf, p->cls.get(), {p->loadout})->first.get(); n; n = n->next.get()) {
+    for (const Node* n = call<const Loadout*>(::game::exe::fn::rack::loadoutOf, p->cls.get(), {bayOf(p).loadout})->first.get(); n; n = n->next.get()) {
         if (n->load->rounds <= 1) continue;                                  // one hangs there already
         for (Unit* part = firstPartOf(p); part; part = nextPartOf(part))
             if (isKind(part, kOrdnanceRack) && at<s32>(at<Ref<void>>(part, 0x3F4).get(), 0x6C) == n->load->weapon) callVirtual(part, 111, {n->load->rounds - 1});
     }
 }
 void endLandingFlag(Plane* p) {
-    if (!p->isLanding) return;
-    if (p->state == kFlying || p->state == kUnderPlayer) p->isLanding = 0;
-    else if (p->state == kTakingOffOrLanding && p->index != 0 && p->squadron && !p->squadron->isLanding) call(::game::exe::fn::planes::endLandingMode, p);
+    if (!statusOf(p).isLanding) return;
+    if (statusOf(p).state == kFlying || statusOf(p).state == kUnderPlayer) p->isLanding = statusOf(p).isLanding = 0;
+    else if (statusOf(p).state == kTakingOffOrLanding && p->index != 0 && p->squadron && !p->squadron->isLanding) call(::game::exe::fn::planes::endLandingMode, p);
 }
 void leaveHangar(const StepParts& s) {
     Plane* p = s.p;
@@ -143,21 +142,67 @@ void fireGuns(const StepParts& s) {
         if (places[number].get()[0xC] != 0) callVirtual(part, 122, {fires});  // ? a gun that fires forward
     }
 }
+struct WeaponSelection {
+    u32 plane, table, planeClass, rackClass;
+    bool applies(const Plane* p) const {
+        return rackClass && (plane == addressOf(p) || (table == p->table && planeClass == p->cls.address));
+    }
+};
+struct RackTiming {
+    union { FIELD(0xE0, s32, delayBits); };
+};
+Ref<RackTiming> timingOf(const Unit* rack) { return at<Ref<RackTiming>>(rack, 0x3F4); }
+void releaseNext(Plane* p) {
+    const auto& selection = global<WeaponSelection>(::game::exe::var::ultra::ultra_1255000);
+    float delay = 0.0f;
+    const Unit* load = nullptr;
+    const auto matches = [&](s32 kind) { return callVirtual<bool>(load, 2, {kind}); };
+    bool fired = false;
+    for (Unit* rack = firstPartOf(p); rack; rack = nextPartOf(rack)) {
+        if (!isKind(rack, kOrdnanceRack)) continue;
+        if (selection.applies(p) && timingOf(rack).address != selection.rackClass) continue;
+        if (!callVirtual<bool>(rack, 132, {kAnyLoad, 0}) || callVirtual<bool>(rack, 127)) continue;
+        load = callVirtual<const Unit*>(rack, 136, {0});
+        callVirtual(rack, 124, {delay});
+        fired = true;
+        // Firing can change the selected rack.
+        if (selection.applies(p)) {
+            if (timingOf(rack)->delayBits >= std::bit_cast<s32>(1.0f)) break;
+            delay += 0.1f;
+            continue;
+        }
+        if (!isKind(p, kLevelBomber) || matches(44) || matches(43) || matches(51)) break;
+        const PlaneClass* cls = p->cls.get();
+        const float factor = randomBetween(1, 0.9f, 1.1f);
+        if ((cpu().cw & 0x300) == 0) delay += factor * cls->releaseInterval;
+        else delay = static_cast<float>(delay + static_cast<double>(factor) * cls->releaseInterval);
+        if (matches(49)) {
+            Vec3 velocity, point;
+            const auto* speed = callVirtual<const Vec3*>(p, 13, {&velocity});
+            const auto* target = call<const Vec3*>(::game::exe::fn::planes::BSP_Plane_OrdnanceReleasePointWorld, p, {&point});
+            weapons::racks::aimAt(reinterpret_cast<weapons::racks::Gun*>(rack), target, speed);
+        }
+    }
+    if (!fired) return;
+    bayOf(p).queue.dropping = 1;
+    if (!load || !matches(51)) issueReleaseOrders(p->squadron.get(), p);
+}
 void releaseRounds(const StepParts& s, float seconds) {                      // bombs one after the other
     const Plane* p = s.p;
-    if (sessionMode() == kGuest || s.isShadow() || p->hidesHits || p->dead || !isOutside(p->state)) return;
-    s.releaseSeconds() -= seconds;
-    if (!(s.releaseSeconds() < 0.0f)) return;
-    if (s.roundsToRelease() > 0) {
-        --s.roundsToRelease();
-        call(::game::exe::fn::planes::releaseNext, p);
-        s.releaseSeconds() = callFloat(::game::exe::fn::random::between, 1, {0.9f, 1.1f}) * s.classNumber(0x1F4);
-    } else if (s.hasReleased() && s.releaseSeconds() < -1.2f) {              // the doors stay open as long as a rack still works
-        s.releaseSeconds() = -0.5f;
-        for (s32 i = 0; i < p->rackCount; ++i) if (callVirtual<bool>(p->racks[i].get(), 127)) return;
-        s.hasReleased() = 0;
+    if (sessionMode() == kGuest || s.isShadow() || p->hidesHits || p->dead || !isOutside(statusOf(p).state)) return;
+    auto& bay = bayOf(p);
+    auto& queue = bay.queue;
+    if (queue.due(seconds)) {
+        releaseNext(s.p);
+        queue.delay = randomBetween(1, 0.9f, 1.1f) * p->cls->releaseInterval;
+    } else if (queue.dropping && queue.delay < -1.2f) {
+        queue.delay = -0.5f;
+        publishQueue(s.p);
+        for (s32 i = 0; i < bay.count; ++i) if (callVirtual<bool>(bay.rack<Unit>(i), 127)) return;
+        queue.dropping = 0;
         at<float>(p, 0xC2C) = 0.0f;
     }
+    publishQueue(s.p);
 }
 float turboBonus(const Plane* p) {
     const void* modifiers = global<u8>(::game::exe::var::modifiersOn) ? owners::modifiers<Ref<void>>().get() : nullptr;
@@ -177,10 +222,10 @@ void stepTurbo(const StepParts& s, float seconds) {
 void move(const StepParts& s, float seconds) {
     Plane* p = s.p;
     if (p->isFlying()) {
-        if (!s.isShadow()) p->stateSeconds += seconds;
+        if (!s.isShadow()) p->stateSeconds = statusOf(p).stateSeconds += seconds;
         call(::game::exe::fn::planes::flyStep, p, {seconds});
-    } else if (p->state == kTakingOffOrLanding || p->state == kBraking) call(::game::exe::fn::planes::rollStep, p, {seconds});
-    else if (p->state == kUnderPlayer) call(::game::exe::fn::planes::swimStep, p, {seconds});
+    } else if (statusOf(p).state == kTakingOffOrLanding || statusOf(p).state == kBraking) call(::game::exe::fn::planes::rollStep, p, {seconds});
+    else if (statusOf(p).state == kUnderPlayer) call(::game::exe::fn::planes::swimStep, p, {seconds});
     else return;
     call(::game::exe::fn::math::makeSquare, &p->pose);
 }
@@ -192,7 +237,7 @@ void stepBody(const StepParts& s, float seconds) {
     releaseRounds(s, seconds);
     stepTurbo(s, seconds);
     move(s, seconds);
-    if (!s.isShadow() && !p->removed && p->state != kStowed && p->state != kInside) call(::game::exe::fn::planes::stepEffects, &p->engines, {seconds});
+    if (!s.isShadow() && !p->removed && statusOf(p).state != kStowed && statusOf(p).state != kInside) call(::game::exe::fn::planes::stepEffects, &p->engines, {seconds});
 }
 void measureMotion(const StepParts& s, float seconds) {                      // from the places, not from the flight model
     if (!(seconds > 0.0f)) return;
@@ -204,10 +249,9 @@ void measureMotion(const StepParts& s, float seconds) {                      // 
 
 // ---- collisions
 void forgetLead(Plane* p) {                                                  // ? the target of the guns, and the scripts are told
-    if (Ref<void>& target = at<Ref<void>>(p, 0x2C4)) { unwatch(target.get(), &at<u8>(p, 0x2B0)); target.address = 0; }
-    at<u16>(p, 0x2C8) = 0;
-    at<s32>(p, 0x2D8) = -1;
-    const Guard guard(at<Ref<void>>(call<void*>(::game::exe::fn::unitLife::unitsLock, 0), 4).get());
+    ::units::forgetAttacker(p);                                   // the watcher at +2B0 lets go of the attacker, id 0 (DESIGN H1 12 B3)
+    ::units::roleOf(p).lastHit.player = 0xFFFFFFFFu;                         // +2D8 lives in units::RoleState (U4c; the exe writes it through the tick part, [esi - 0x38])
+    const Guard guard(unitLock());
     const OwnedString name("Collided");
     u32 room[8];
     call(::game::exe::fn::lua::setBool, call<void*>(::game::exe::fn::scriptArgs::thisTableOf, p, {room}), {&name, 1});
@@ -224,7 +268,7 @@ void collide(const StepParts& s, float seconds) {
     if (hit != kWater || !p->flight.fallsDown) {
         u32 room[16];
         const Vec3 place = placeOf(p);
-        call(::game::exe::fn::message::sendToHost, p, {call<void*>(::game::exe::fn::planes::hitMessage, room, {hit, place.x, place.y, place.z, &velocity}), kOthers, 0});
+        routeMessage(p, call<void*>(::game::exe::fn::planes::hitMessage, room, {hit, place.x, place.y, place.z, &velocity}), kOthers);
     }
     call(::game::exe::fn::planes::scoreHit, at<Ref<void>>(owners::game<Ref<ai::Game>>().get(), 0x21A0).get(), {p, hit});
     if (hit == kLand) at<u8>(p, 0xC41) = 1;
@@ -242,7 +286,7 @@ void fixedStep(u8* part, float seconds) {                                    // 
     const StepParts s{p};
     if (s.unknown914() >= 0.0f) s.unknown914() -= seconds;
     call(::game::exe::fn::ship::stepShip, part, {seconds});
-    p->launchDelay -= seconds;
+    p->launchDelay = statusOf(p).launchDelay -= seconds;
     if (!s.isMissile()) {
         if (sessionMode() == kSinglePlayer) call(::game::exe::fn::planes::stepWanderer, &p->drift, {seconds});
         sinkWreck(s);
@@ -251,7 +295,7 @@ void fixedStep(u8* part, float seconds) {                                    // 
     }
     if (sessionMode() == kGuest) fillRacks(s, seconds);
     else {
-        if (!isOutside(p->state) && p->dead) s.cause() = kExplosion;
+        if (!isOutside(statusOf(p).state) && p->dead) s.cause() = kExplosion;
         endLandingFlag(p);
     }
     if (!s.isShadow() && !s.isMissile()) {
@@ -264,7 +308,7 @@ void fixedStep(u8* part, float seconds) {                                    // 
         call(::game::exe::fn::planes::useCommand, p);
         if (!s.isMissile()) stepBody(s, seconds);
         measureMotion(s, seconds);
-        call(::game::exe::fn::entity::forgetWorld, p);
+        invalidatePose(p);
         call(::game::exe::fn::planes::updateAngles, p, {seconds});
         collide(s, seconds);
     }
@@ -273,6 +317,7 @@ void fixedStep(u8* part, float seconds) {                                    // 
 }
 
 x32::Rep rows[] = {
+    {EXE_ROW(fn::planes::releaseNext), "planes_fixed", "releaseNext", GAME_MEMBER(releaseNext)},
     {0x7CE040, "planes_fixed", "fixedStep", GAME_MEMBER(fixedStep)},
 };
 const bool installed = game::install(rows);

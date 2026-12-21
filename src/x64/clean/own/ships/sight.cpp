@@ -1,16 +1,18 @@
 // sight.cpp - what one side knows of a unit of the other: nothing, seen, recognised, and how old the report is.
 #include "../shared/owners.h"
 #include "sight_types.h"
+#include "own/ships/role_state.h"   // the step at which a unit came into the game lives in the owner of the role owner layer
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
-float reportAge(const SeenUnit* unit) { constexpr float kStep = 0.05f; return static_cast<float>(stepNumber() - unit->reportStep) * kStep; }
+float reportAge(const SeenUnit* unit) { constexpr float kStep = 0.05f; return static_cast<float>(stepNumber() - units::roleOf(unit).activeStep) * kStep; }
 s32 knownLevel(const SeenUnit* unit) {                                       // by the enemy. What it once knew counts for a while
     constexpr float kMemory = 30.0f;                                         // seconds
     const s32 now = unit->sightings[unit->side == 0].now();
-    return now < unit->bestLevel && unit->bestTime + kMemory > gameTime() ? unit->bestLevel : now;
+    const units::RoleState& role = units::roleOf(unit);                     // the best level and its time live in the owner of the role owner layer
+    return now < role.bestLevel && role.bestTime + kMemory > gameTime() ? role.bestLevel : now;
 }
 s32 relationAsSeen(s32 side, const SeenUnit* unit) { return unit->sightings[side].now() < kRecognised ? kUnknown : relationOf(side, unit->side); }
 const char* nameAsSeen(s32 side, Unit* unit) {

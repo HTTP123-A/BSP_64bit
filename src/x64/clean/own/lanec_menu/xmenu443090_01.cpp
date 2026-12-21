@@ -302,54 +302,6 @@ void STL_CopyBackward8(Object_35* object, Object_35* object2, s32 arg3) {
     }
 }
 
-// 7EF2C0
-// to polish: 13 places without a name
-float Squadron_WingmenWaitValue(Squadron* self) {
-    const s32 planes = self->planes;
-    if (planes <= 1 || self->field_3D8.field_C == 0) return 1.0f;
-    float x{};
-    s32 value2{};
-    if (planes - 1 < 4) {
-        value2 = 1;
-        x = 1.0f;
-    }
-    else {
-        const s32 value = g_F876B8 * 8;
-        s32 value3 = (u32(planes - 5) >> 2) + 1;
-        auto* object = &self->field_3D8;
-        value2 = value3 * 4 + 1;
-        x = 1.0f;
-        for (;;) {
-            float x2 = at<float>(pointer<u8>(at<s32>(object, -4)), value + 2500);
-            if (!(x2 >= 0.0f) || x2 > x) x2 = x;
-            float x3 = at<float>(object->field_0, value + 2500);
-            if (!(x3 >= 0.0f) || x3 > x2) x3 = x2;
-            float x4 = at<float>(object->field_4, value + 2500);
-            if (!(x4 >= 0.0f) || x4 > x3) x4 = x3;
-            x = at<float>(object->field_8, value + 2500);
-            if (!(x >= 0.0f) || x > x4) x = x4;
-            object = advance(object, 16);
-            const s32 value4 = value3 - 1;
-            if (value3 == 1) break;
-            value3 = value4;
-        }
-    }
-    if (value2 < planes) {
-        const s32 value5 = g_F876B8 * 8;
-        auto* object2 = as<Object_5>(advance(self, value2 * 4 + 976));
-        s32 value6 = planes - value2;
-        for (;;) {
-            const float x5 = at<float>(object2->field_0, value5 + 2500);
-            if (x5 >= 0.0f && !(x5 > x)) x = x5;
-            object2 = advance(object2, 4);
-            const s32 value7 = value6 - 1;
-            if (value6 == 1) break;
-            value6 = value7;
-        }
-    }
-    return x;
-}
-
 // 8551C0
 void SubmarineUnit_StepCrushDepthDamage(SubmarineUnit* self, s32 extra, float x1) {
     const float x = x1 + self->field_1284;
@@ -575,7 +527,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_CheckedDwordVector_CopyConstruct_00712040), "lanec_menu", "STL_CheckedDwordVector_CopyConstruct_712040", GAME_MEMBER(STL_CheckedDwordVector_CopyConstruct_712040)},
     {EXE_ROW(fn::menu::STL_UninitCopy8), "lanec_menu", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
     {EXE_ROW(fn::menu::STL_CopyBackward8), "lanec_menu", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {EXE_ROW(fn::menu::Squadron_WingmenWaitValue), "lanec_menu", "Squadron_WingmenWaitValue", GAME_MEMBER(Squadron_WingmenWaitValue)},
     {s32(game::exe::fn::submarineUnit::stepCrushDepthDamage), "lanec_menu", "SubmarineUnit_StepCrushDepthDamage", enter_8551C0},
     {s32(game::exe::fn::submarineUnit::stepAirSupply), "lanec_menu", "SubmarineUnit_StepAirSupply", enter_855250},
     {EXE_ROW(fn::menu::STL_IntPointerTree18_Find), "lanec_menu", "STL_IntPointerTree18_Find", GAME_MEMBER(STL_IntPointerTree18_Find)},

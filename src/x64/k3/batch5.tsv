@@ -407,7 +407,7 @@ own/generated_ai/xai9cfa10e_calls.h	19	009FB200	BotApproachTargetRef_Construct	G
 own/generated_ai/xai9cfa10e_calls.h	20	00BD2F10	mg32_rng_uniform_tls_bd2f10	WRAP	wrap/math_geom
 own/generated_ai/xai9cfa10e_calls.h	23	0042E740	game::entryOf<x32::CC_STDCALL, &getSingleton<::game::exe::var::data::data_F87440, 0x6D0, ::game::exe::fn::planes::BSP_GameTuning_LoadFromPlaneGlobals>>()	EXPR	own/shared/library_objects.cpp	shared_library	10
 own/generated_ai/xai9cfa10e_calls.h	29	007B7E70	BotTask_BuildDebugString	GAME_CDECL	own/generated_ai/xai7b6a40e_01.cpp
-own/generated_ai/xai9cfa10e_calls.h	32	007BCFA0	weapon32_torpedo_run_value_7bcfa0	WRAP	wrap/weapon
+own/generated_ai/xai9cfa10e_calls.h	32	007BCFA0	leastSwimSpeed	GAME_MEMBER	own/weapons/shots/plane_weapons.cpp
 own/generated_ai/xai9d0c10e_calls.h	22	009D2DA0	weapon32_torpedo_construct_states_9d2da0	WRAP	wrap/weapon
 own/generated_ai/xai9d0c10e_calls.h	26	00BD2F10	mg32_rng_uniform_tls_bd2f10	WRAP	wrap/math_geom
 own/generated_ai/xai9d0c10e_calls.h	31	00414EB0	mg32_heading_angle_414eb0	WRAP	wrap/math_geom
@@ -415,7 +415,7 @@ own/generated_ai/xai9d0c10e_calls.h	32	00415510	Math_MinFloatByRef	GAME_REGISTER
 own/generated_ai/xai9d0c10e_calls.h	33	00415550	Math_MaxFloatByRef	GAME_REGISTERS	own/generated_mixed/xshared415450e_01.cpp
 own/generated_ai/xai9d0c10e_calls.h	34	00419010	interpolateClamped	GAME_STDCALL	own/shared/geometry.cpp
 own/generated_ai/xai9d0c10e_calls.h	35	0042E740	game::entryOf<x32::CC_STDCALL, &getSingleton<::game::exe::var::data::data_F87440, 0x6D0, ::game::exe::fn::planes::BSP_GameTuning_LoadFromPlaneGlobals>>()	EXPR	own/shared/library_objects.cpp	shared_library	10
-own/generated_ai/xai9d0c10e_calls.h	46	007BCFA0	weapon32_torpedo_run_value_7bcfa0	WRAP	wrap/weapon
+own/generated_ai/xai9d0c10e_calls.h	46	007BCFA0	leastSwimSpeed	GAME_MEMBER	own/weapons/shots/plane_weapons.cpp
 own/generated_ai/xai9d31b0e_calls.h	42	007B7E70	BotTask_BuildDebugString	GAME_CDECL	own/generated_ai/xai7b6a40e_01.cpp
 own/generated_ai/xai9d31b0e_calls.h	45	00860BE0	DebugDraw_WireSphereMarker	GAME_REGISTERS	own/generated_render/xrender860be0e_01.cpp
 own/generated_ai/xai9d4e30e_calls.h	43	006952A0	gw32_observer_unregister_pair_6952a0	WRAP	wrap/game_world
@@ -1748,11 +1748,9 @@ own/generated_network/xnetwork412010e_calls.h	54	006EAFE0	weapon32_bulletclass_a
 own/generated_network/xnetwork4b5ca0e_calls.h	21	0076FAD0	Session_SetMode	GAME_MEMBER	own/generated_network/xnetwork76f630e_01.cpp
 own/generated_network/xnetwork4bb8a0e_calls.h	33	00415350	appc32_singleton_lifetime_mgr_415350	WRAP	wrap/app_core
 own/generated_network/xnetwork4c5f10e_calls.h	31	00415350	appc32_singleton_lifetime_mgr_415350	WRAP	wrap/app_core
-own/generated_network/xnetwork4c5f10e_calls.h	38	004C04C0	OnlineStats_WriteSessionStats	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork4c5f10e_calls.h	40	004C0EF0	Singleton_Destroy	GAME_STDCALL	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork4c5f10e_calls.h	52	0076FAD0	Session_SetMode	GAME_MEMBER	own/generated_network/xnetwork76f630e_01.cpp
 own/generated_network/xnetwork4d9ca0e_calls.h	44	004DA780	Game_TeardownSessionState	GAME_MEMBER	own/generated_network/h4da780_01.cpp
-own/generated_network/xnetwork564f60e_calls.h	58	004DD7C0	gw32_game_complete_lb_read_4dd7c0	WRAP	wrap/game_world
 own/generated_network/xnetwork564f60e_calls.h	60	0054B530	MainMenuCommandBar_Rebuild	GAME_MEMBER	own/generated_menu/xmenu54b2e0e_01.cpp
 own/generated_network/xnetwork568cb0e_calls.h	15	00A92C40	update	GAME_MEMBER	own/input/actions.cpp
 own/generated_network/xnetwork568cb0e_calls.h	27	004BEC00	game::entryOf<x32::CC_STDCALL, &getSingleton<::game::exe::var::input::manager, 0x24, ::game::exe::fn::camera_and_input::InputActionOwner_Construct>>()	EXPR	own/shared/library_objects.cpp	shared_library	10
@@ -1881,7 +1879,6 @@ own/generated_network/xnetwork7712f0e_calls.h	56	00770FF0	SessionMessage08_Build
 own/generated_network/xnetwork7712f0e_calls.h	64	008EB710	PowerUpManager_BroadcastCommandBuildingBindings	GAME_STDCALL	own/generated_scene/xscene8e8ea0e_01.cpp
 own/generated_network/xnetwork772020e_calls.h	39	00770D40	Session_SendToTeamUnmuted	GAME_MEMBER	own/generated_network/xnetwork770940e_01.cpp
 own/generated_network/xnetwork772020e_calls.h	43	00772020	Session_HostRelayChat	GAME_MEMBER	own/generated_network/xnetwork772020e_01.cpp
-own/generated_network/xnetwork772af0e_calls.h	34	004C04C0	OnlineStats_WriteSessionStats	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetwork772af0e_calls.h	41	00626C50	LuaOptionTables_ApplyDefaultStrings	GAME_STDCALL	own/generated_script/xscript626c50e_01.cpp
 own/generated_network/xnetwork772af0e_calls.h	59	00772BB0	Session_SetRemoteVoice	GAME_MEMBER	own/generated_network/xnetwork772af0e_01.cpp
 own/generated_network/xnetwork772af0e_calls.h	66	007864E0	GamePeerRows_AddPeer	GAME_MEMBER	own/generated_network/xnetwork785f90e_01.cpp
@@ -1969,7 +1966,6 @@ own/generated_network/xnetworka430e0e_calls.h	11	00A395E0	cNetworkClient_Arbitra
 own/generated_network/xnetworka430e0e_calls.h	20	00A4AFD0	XLiveHostQos_Cancel	GAME_MEMBER	own/generated_network/xnetworka4aed0e_01.cpp
 own/generated_network/xnetworka430e0e_calls.h	21	00A4B1F0	XLiveSession_PollOverlapped	GAME_MEMBER	own/generated_network/xnetworka4aed0e_01.cpp
 own/generated_network/xnetworka435e0e_calls.h	20	00A495E0	XLiveVoice_AddRemoteTalker	GAME_MEMBER	own/generated_network/xnetworka49220e_01.cpp
-own/generated_network/xnetworka435e0e_calls.h	32	004C04C0	OnlineStats_WriteSessionStats	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetworka44920e_calls.h	11	00992F60	XLiveStatRecord_Assign	GAME_MEMBER	own/generated_network/xnetwork992f60e_01.cpp
 own/generated_network/xnetworka45d90e_calls.h	19	00A42FB0	VoiceChangeMessage_Construct	GAME_MEMBER	own/generated_network/xnetworka42960e_01.cpp
 own/generated_network/xnetworka45d90e_calls.h	28	00A46330	XLiveSystem_SendLocalVoice	GAME_MEMBER	own/generated_network/xnetworka45d90e_01.cpp
@@ -1981,7 +1977,6 @@ own/generated_network/xnetworka47b80e_calls.h	31	00992F60	XLiveStatRecord_Assign
 own/generated_network/xnetworka47b80e_calls.h	51	00A49DF0	XLiveMatchmaking_PollSearch	GAME_MEMBER	own/generated_network/xnetworka49df0e_01.cpp
 own/generated_network/xnetworka47b80e_calls.h	56	00A4AFD0	XLiveHostQos_Cancel	GAME_MEMBER	own/generated_network/xnetworka4aed0e_01.cpp
 own/generated_network/xnetworka47b80e_calls.h	57	00A4B1F0	XLiveSession_PollOverlapped	GAME_MEMBER	own/generated_network/xnetworka4aed0e_01.cpp
-own/generated_network/xnetworka47b80e_calls.h	62	004C04C0	OnlineStats_WriteSessionStats	GAME_MEMBER	own/generated_network/xnetwork4bb8a0e_01.cpp
 own/generated_network/xnetworka47b80e_calls.h	78	005789C0	MultiSessionBrowserScreen_BuildRows	GAME_MEMBER	own/generated_network/xnetwork5789c0f_01.cpp
 own/generated_network/xnetworka4b7f0e_calls.h	42	00A4B490	XLiveMatchmaking_SelectQueryId	GAME_STDCALL	own/generated_network/xnetworka4aed0e_01.cpp
 own/generated_ocean/h6fd660_calls.h	10	0042B2F0	mg32_length_thr_42b2f0	WRAP	wrap/math_geom
@@ -3415,7 +3410,6 @@ own/generated_weapons/xweapons4739f0e_calls.h	36	00694A60	gw32_observer_register
 own/generated_weapons/xweapons519830e_calls.h	14	005198F0	weapon32_bomber_view_ensure_cam_5198f0	WRAP	wrap/weapon
 own/generated_weapons/xweapons519830e_calls.h	18	00694A60	gw32_observer_register_pair_694a60	WRAP	wrap/game_world
 own/generated_weapons/xweapons519830e_calls.h	20	006952A0	gw32_observer_unregister_pair_6952a0	WRAP	wrap/game_world
-own/generated_weapons/xweapons549260e_calls.h	20	0042FEE0	weapon32_torp_cam_set_target_42fee0	WRAP	wrap/weapon
 own/generated_weapons/xweapons549260e_calls.h	23	00435120	weapon32_torp_cam_ctor_435120	WRAP	wrap/weapon
 own/generated_weapons/xweapons549260e_calls.h	26	004BEC00	game::entryOf<x32::CC_STDCALL, &getSingleton<::game::exe::var::input::manager, 0x24, ::game::exe::fn::camera_and_input::InputActionOwner_Construct>>()	EXPR	own/shared/library_objects.cpp	shared_library	10
 own/generated_weapons/xweapons549260e_calls.h	27	004C43C0	wasPressed	GAME_STDCALL	own/input/actions.cpp
@@ -3431,7 +3425,7 @@ own/generated_weapons/xweapons6e1f00y_calls.h	10	00B6E680	GAME_MEMBER(setParent)
 own/generated_weapons/xweapons6e1f00y_calls.h	13	0042ED50	scd32_node_invalidate_pose_42ed50	WRAP	wrap/scene_data
 own/generated_weapons/xweapons6e2770e_calls.h	11	006E2820	GAME_MEMBER(bombRoll)	EXPR	own/weapons/parts/shot_values.cpp	weapon_values	147
 own/generated_weapons/xweapons6e2a20e_calls.h	18	006E25A0	ue32_projectile_shot_destruct_6e25a0	WRAP	wrap/unit_entity
-own/generated_weapons/xweapons6e2a20e_calls.h	19	0072E6D0	weapon32_gun_setup_desc_72e6d0	WRAP	wrap/weapon
+own/generated_weapons/xweapons6e2a20e_calls.h	19	0072E6D0	Gun_SetupFromDescriptor	FN	own/lanec_scene/xscene407a50_01.cpp
 own/generated_weapons/xweapons6e4950e_calls.h	16	006E7C90	weapon32_bullet_weapon_scale_6e7c90	WRAP	wrap/weapon
 own/generated_weapons/xweapons6e4950e_calls.h	19	006E86F0	weapon32_bc_cache_resize_6e86f0	WRAP	wrap/weapon
 own/generated_weapons/xweapons6e6750y_calls.h	19	007B22A0	scd32_entity_pathsource_create_7b22a0	WRAP	wrap/scene_data
@@ -3923,7 +3917,7 @@ own/lanec_weapons/xweapons4887a0_calls.h	59	00690FD0	AwardTracker_TriggerHint	GA
 own/lanec_weapons/xweapons4887a0_calls.h	60	00694A60	gw32_observer_register_pair_694a60	WRAP	wrap/game_world
 own/lanec_weapons/xweapons4887a0_calls.h	61	006952A0	gw32_observer_unregister_pair_6952a0	WRAP	wrap/game_world
 own/lanec_weapons/xweapons4887a0_calls.h	63	0071C0B0	GAME_MEMBER(setPathPoint)	EXPR	own/weapons/parts/permissions.cpp	weapon_permissions	67
-own/lanec_weapons/xweapons4887a0_calls.h	69	00720850	weapon32_wd_internal_clear_primary_720850	WRAP	wrap/weapon
+own/lanec_weapons/xweapons4887a0_calls.h	69	00720850	enter_720850	FN	own/lanec_weapons/xweapons4887a0_01.cpp
 own/lanec_weapons/xweapons4887a0_calls.h	70	00720CA0	weapon32_wd_clear_all_slots_720ca0	WRAP	wrap/weapon
 own/lanec_weapons/xweapons4887a0_calls.h	78	00860030	DebugDraw_ScreenLineRgbaFloats	GAME_MEMBER	own/generated_menu/h860030_01.cpp
 own/lanec_weapons/xweapons4887a0_calls.h	79	008E3710	mr32_powerup_slot_reset_8e3710	WRAP	wrap/mission_rules

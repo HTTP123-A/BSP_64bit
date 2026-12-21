@@ -1,5 +1,6 @@
 // xscript414eb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xscript414eb0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -23,11 +24,6 @@ float Math_ClampFloatByRef(Math* self, float* to, float* to2) {
     const float to22 = *to2;
     if (!(x_0 > to22)) return x_0;
     return to22;
-}
-
-// 4254B0
-s32 function_4254B0(s32 extra) {
-    return extra;
 }
 
 // 6DEE40
@@ -158,7 +154,7 @@ void UnitInstance_UpdateEngineAudio(UnitInstance* self, float x1) {
         }
         const float x = object->field_8 * x1;
         auto* math = &self->field_BC4;
-        const float x2 = self->field_5D == 0 ? std::fabs(self->field_980) : 0.0f;
+        const float x2 = self->field_5D == 0 ? std::fabs(::ships::controlsOf(self).throttle) : 0.0f;
         exe::Math_StepTowards(math, x2, x);
         auto* child_BBC = self->field_BBC.get();
         if (child_BBC) callVirtual(child_BBC, 7, {kText_rpm, math->field_0});
@@ -192,20 +188,6 @@ s32 function_8762A0(Object_2* self, s32 arg1) {
 // 92BE80
 void UnitController_UpdateStub(u32) {
 
-}
-
-// 9D80C0
-bool ShipAi_ObstacleNodePointInNearBox(ShipAi* self, Object_31* object) {
-    if (self->field_68 == 0) {
-        const float x = object->field_4 - self->classReference168;
-        const float x2 = object->field_0 - self->value164;
-        const float x3 = std::fabs(self->flag3e8 * x2 + self->sectors * x);
-        if (self->field_38 >= x3) {
-            const float x4 = std::fabs(x2 * self->field_30 + x * self->field_34);
-            if (self->field_3C >= x4) return true;
-        }
-    }
-    return false;
 }
 
 // A68900
@@ -403,20 +385,17 @@ void* AmbientLight_GetColor(AmbientLight* self) {
 }
 
 // ---- functions whose arguments come in registers
-void enter_4254B0(Cpu& c) { enterPrivate(c, 0, [&] { return function_4254B0(incoming<s32>(c.eax)); }); }
 void enter_A6D040(Cpu& c) { enterPrivate(c, 0, [&] { return luaC_linkupval(incoming<Object_4*>(c.ecx), incoming<Object_5*>(c.edx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Geometry_HeadingAngle), "lanec_script", "Geometry_HeadingAngle", GAME_MEMBER(Geometry_HeadingAngle)},
     {EXE_ROW(fn::other::BSP_Math_ClampFloatByRef), "lanec_script", "Math_ClampFloatByRef", GAME_REGISTERS(Math_ClampFloatByRef)},
-    {s32(game::exe::fn::planes::complain), "lanec_script", "function_4254B0", enter_4254B0},
     {EXE_ROW(fn::weapons::BSP_GunBot_AngleWithinTolerance), "lanec_script", "GunBot_AngleWithinTolerance", GAME_STDCALL(GunBot_AngleWithinTolerance)},
     {s32(game::exe::fn::weapons::BSP_GunBot_RerollAimErrorEnvelope), "lanec_script", "GunBot_RerollAimErrorEnvelope", enter_6DEFF0},
     {EXE_ROW(fn::unitInstance::weaponDirectorDirect), "lanec_script", "UnitInstance_WeaponDirectorDirect", GAME_MEMBER(UnitInstance_WeaponDirectorDirect)},
     {EXE_ROW(fn::script::UnitInstance_UpdateEngineAudio), "lanec_script", "UnitInstance_UpdateEngineAudio", GAME_MEMBER(UnitInstance_UpdateEngineAudio)},
     {EXE_ROW(fn::script::function_8762A0), "lanec_script", "function_8762A0", GAME_MEMBER(function_8762A0)},
     {EXE_ROW(fn::other::BSP_UnitController_UpdateStub), "lanec_script", "UnitController_UpdateStub", GAME_STDCALL(UnitController_UpdateStub)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox), "lanec_script", "ShipAi_ObstacleNodePointInNearBox", GAME_MEMBER(ShipAi_ObstacleNodePointInNearBox)},
     {EXE_ROW(fn::script::luaE_freethread), "lanec_script", "luaE_freethread", GAME_REGISTERS(luaE_freethread)},
     {s32(game::exe::fn::script::luaC_linkupval), "lanec_script", "luaC_linkupval", enter_A6D040},
     {EXE_ROW(fn::script::luaF_freeupval), "lanec_script", "luaF_freeupval", GAME_REGISTERS(luaF_freeupval)},

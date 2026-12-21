@@ -186,15 +186,24 @@ template <> struct Element<ocean::Level> {
 inline void copyBytes(Array<u8>& to, const Array<u8>& from) {
     to.resize(0);
     to.reserve(from.count);
-    std::memcpy(to.items.get(), from.items.get(), static_cast<size_t>(from.count));
-    to.count = from.count;
+    for (s32 i = 0; i < from.count; ++i) {
+        const u8* source = from.place(i);
+        if (to.count == to.capacity) to.reserve(static_cast<s32>(2u * to.capacity));
+        if (u8* dest = to.place(to.count)) *dest = *source;
+        ++to.count;
+    }
 }
 template <> struct Element<ocean::Coverage> {
     static void begin(ocean::Coverage& c) { c.owner.address = 0; c.mask = {}; }
     static void copy(ocean::Coverage& to, const ocean::Coverage& from) {
-        to = from;
+        to.owner = from.owner;
         to.mask = {};
         copyBytes(to.mask, from.mask);
+        to.low = from.low;
+        to.high = from.high;
+        to.inverseSize = from.inverseSize;
+        to.width = from.width;
+        to.height = from.height;
     }
     static void end(ocean::Coverage& c) { c.mask.destroy(); }
     static void assign(ocean::Coverage& to, const ocean::Coverage& from) {

@@ -150,39 +150,6 @@ void STL_CopyBackward8(Object_24* object, Object_24* object2, s32 arg3) {
     }
 }
 
-// 7C0F40
-// to polish: 3 places without a name
-float Plane_BombLoadFactor(Plane* self) {
-    float interpolateClamped{};
-    if (self->field_994 <= 0) {
-        interpolateClamped = 1.0f;
-    }
-    else {
-        auto* object = &self->field_974;
-        s32 value = 0;
-        bool leave = false;
-        do {
-            if (callVirtual<bool>(object->field_0.get(), 132, {42, 0})) {
-                leave = true;
-                break;
-            }
-            ++value;
-            object = advance(object, 4);
-        } while (value < self->field_994);
-        if (!leave) {
-            interpolateClamped = 1.0f;
-        }
-        else {
-            auto* child_538 = self->field_538.get();
-            const float result = callVirtualFloat(pointer<void>(at<s32>(&self->field_974, value * 4)), 133);
-            interpolateClamped = exe::Math_InterpolateClamped(0, 1.0f, s32(floatBits(0.8f)), child_538->field_15C, result);
-        }
-    }
-    if (self->field_BC8 == 0) return interpolateClamped;
-    const float x = self->field_538->field_608 * interpolateClamped;
-    return x;
-}
-
 // 8042B0
 void ReconList_Clear(ReconList* self) {
     while (self->count != 0) {
@@ -362,7 +329,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::STL_UninitCopy8), "lanec_camera_and_input", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
     {EXE_ROW(fn::camera_and_input::STL_UninitFillN8), "lanec_camera_and_input", "STL_UninitFillN8", GAME_REGISTERS(STL_UninitFillN8)},
     {EXE_ROW(fn::camera_and_input::STL_CopyBackward8), "lanec_camera_and_input", "STL_CopyBackward8", GAME_CDECL(STL_CopyBackward8)},
-    {EXE_ROW(fn::planes::bombLoad), "lanec_camera_and_input", "Plane_BombLoadFactor", GAME_MEMBER(Plane_BombLoadFactor)},
     {EXE_ROW(fn::other::BSP_ReconList_Clear), "lanec_camera_and_input", "ReconList_Clear", GAME_MEMBER(ReconList_Clear)},
     {EXE_ROW(fn::reconList::destroyPayloads), "lanec_camera_and_input", "ReconList_DestroyPayloads", GAME_MEMBER(ReconList_DestroyPayloads)},
     {EXE_ROW(fn::camera_and_input::Entity_NarrowToClass6), "lanec_camera_and_input", "Entity_NarrowToClass6", GAME_MEMBER(Entity_NarrowToClass6)},

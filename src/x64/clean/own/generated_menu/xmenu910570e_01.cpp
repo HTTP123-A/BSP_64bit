@@ -211,16 +211,6 @@ void UnitRoleMaskFor(BSP* self, s32 arg1) {
     }
 }
 
-// 939FB0
-float function_939FB0(Object_23* self) {
-    return self->field_2C;
-}
-
-// 939FC0
-float function_939FC0(Object_24* self) {
-    return self->field_30;
-}
-
 // 94C900
 void spawn_manager_send_single(s32 value, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     Object_26& local2 = argumentObject<Object_26>(2);
@@ -289,8 +279,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::damagePoints), "auto_menu", "ScoreTable_DamagePoints", GAME_MEMBER(ScoreTable_DamagePoints)},
     {EXE_ROW(fn::script::BSP_MissionScoring_SpawnAwards), "auto_menu", "MissionScoring_SpawnAwards", GAME_MEMBER(MissionScoring_SpawnAwards)},
     {EXE_ROW(fn::other::BSP_UnitRoleMaskFor), "auto_menu", "UnitRoleMaskFor", GAME_MEMBER(UnitRoleMaskFor)},
-    {EXE_ROW(fn::menu::fn_939FB0), "auto_menu", "function_939FB0", GAME_MEMBER(function_939FB0)},
-    {EXE_ROW(fn::menu::fn_939FC0), "auto_menu", "function_939FC0", GAME_MEMBER(function_939FC0)},
     {EXE_ROW(fn::other::spawn_manager_send_single_0094c900), "auto_menu", "spawn_manager_send_single", GAME_MEMBER(spawn_manager_send_single)},
     {EXE_ROW(fn::hud::scene_text_writer_write_indent_0094fdc0), "auto_menu", "scene_text_writer_write_indent", GAME_MEMBER(scene_text_writer_write_indent)},
     {EXE_ROW(fn::menu::scene_text_writer_write_string), "auto_menu", "scene_text_writer_write_string", GAME_MEMBER(scene_text_writer_write_string)},
@@ -301,8 +289,6 @@ extern "C" const x32::Fn k3a_009119E0 = GAME_MEMBER(function_9119E0); extern "C"
 extern "C" const x32::Fn k3a_00911C00 = GAME_MEMBER(ScoreTable_KillPoints); extern "C" void k3_00911C00(x32::Cpu& c) { k3a_00911C00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094C900 = GAME_MEMBER(spawn_manager_send_single); extern "C" void k3_0094C900(x32::Cpu& c) { k3a_0094C900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0094FDC0 = GAME_MEMBER(scene_text_writer_write_indent); extern "C" void k3_0094FDC0(x32::Cpu& c) { k3a_0094FDC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00939FB0 = GAME_MEMBER(function_939FB0); extern "C" void k3_00939FB0(x32::Cpu& c) { k3a_00939FB0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00939FC0 = GAME_MEMBER(function_939FC0); extern "C" void k3_00939FC0(x32::Cpu& c) { k3a_00939FC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

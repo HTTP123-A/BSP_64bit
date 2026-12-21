@@ -599,6 +599,7 @@ constexpr u32 UnitsTable = 0xCE7008;   // lifted; ? named after where it is used
 constexpr u32 UnitsTable2 = 0xCE6FEC;   // lifted; ? named after where it is used
 constexpr u32 UnitsTable3 = 0xCE6FE4;   // lifted; ? named after where it is used
 constexpr u32 ResourceRegistry = 0xD5E59C;   // lifted; ? the TABLE argument of the registry singleton row
+constexpr u32 MouseDevice = 0xD5B850;   // Mouse base dispatch
 }  // namespace exe::vtable
 namespace exe::slot {
 namespace object {

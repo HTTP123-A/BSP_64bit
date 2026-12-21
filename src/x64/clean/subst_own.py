@@ -147,3 +147,27 @@ void Hook64(void* L, const char* libname, const void* l) {   // x64: own/lua64.c
 const bool g_hook64 = (lua64_register_hook = &Hook64, true);
 }  // namespace'''),
 ]
+# Vehicle teardown releases the wake lock inline.
+SUBST += [
+ ('unit_entity\\src\\ue_game32.cpp', r'#include "ue_unit.h"', '#include "own/ships/repair_orders.h"\n#include "own/ships/wake.h"\n#include "own/ships/estimate.h"\n#include "own/ships/lever_rates.h"\n#include "ue_unit.h"'),
+ ('unit_entity\\src\\ue_game32.cpp', r'l3c_vehicle_base_destruct_81f3a0\(e, s\);', 'l3c_vehicle_base_destruct_81f3a0(e, s); ::ships::endHelm(reinterpret_cast<void*>(static_cast<uintptr_t>(s))); ::ships::endEstimate(reinterpret_cast<void*>(static_cast<uintptr_t>(s))); ::ships::endWake(reinterpret_cast<void*>(static_cast<uintptr_t>(s + 0xBD0)));'),
+]
+
+SUBST += [
+ ('unit_entity\\src\\ue_l3_c.h', r'f\(0xFD0, 0\);.*?f\(0xFF0, ::game::exe::floatBits\(3.0f\)\);', '::ships::beginEstimate(reinterpret_cast<void*>(static_cast<uintptr_t>(s)));'),
+]
+
+SUBST += [
+ ('unit_entity\\src\\ue_l3_c.h', r'b0\(0xA74\); b0\(0xA84\); b0\(0xA94\);', '::ships::clearRepairSpots(reinterpret_cast<void*>(static_cast<uintptr_t>(s)));'),
+]
+
+SUBST += [
+ ('gui\\hud_frame\\unit_row.h', r'#include "../gui_common.h"', '#include "own/ships/repair_orders.h"\n#include "../gui_common.h"'),
+ ('gui\\hud_frame\\unit_row.h', r'ship->damageControlOrder', '::ships::vehicleRepair(ship).first'),
+]
+
+# Binoculars up or down: the flag of the camera goes to its owner.
+SUBST += [
+ ('camera_input\\src\\ci_camera.h', r'\{ e\.w8\(m \+ 0x3A0, on\); \}', '{ e.w8(m + 0x3A0, on); ::camera_input::setBinoculars(m, on != 0); }'),
+ ('camera_input\\src\\ci_camera.h', r'#pragma once', '#pragma once\n#include "own/camera_input/binoculars.h"'),
+]

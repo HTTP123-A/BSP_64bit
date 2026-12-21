@@ -23,6 +23,10 @@ struct BotStateTorpedoAttackRun;
 struct FollowObserverMember;
 struct BotStateFollow;
 struct Weapon;
+struct EntityPose;
+struct Squadron;
+struct WeaponDirector;
+struct TakeoffApproach;
 
 struct BotStateRegistry {
     u8 unknown_0[0x4];
@@ -189,5 +193,34 @@ struct Weapon {
     u8 unknown_0[0x4];
 };
 static_assert(sizeof(Weapon) == 0x4);
+struct EntityPose {
+    u8 unknown_0[0xC8];
+    u8 worldValid;
+    u8 unknown_C9[0x33];
+    Vec3 field_FC;
+};
+static_assert(sizeof(EntityPose) == 0x108);
+struct Squadron {
+    u8 unknown_0[0x350];
+    s32 field_350;
+    u8 unknown_354[0xB0];
+    u32 field_404;
+};
+static_assert(sizeof(Squadron) == 0x408);
+struct WeaponDirector {
+    u8 unknown_0[0x4];
+};
+static_assert(sizeof(WeaponDirector) == 0x4);
+struct TakeoffApproach {
+    u8 unknown_0[0x4];
+    Ref<EntityPose> unit_4;
+    u8 unknown_8[0x4];
+    Ref<Squadron> squadron_C;
+    u8 unknown_10[0x1C];
+    float field_2C;
+    float field_30;
+    float field_34;
+};
+static_assert(sizeof(TakeoffApproach) == 0x38);
 #pragma pack(pop)
 }

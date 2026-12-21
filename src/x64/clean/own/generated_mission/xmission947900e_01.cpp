@@ -1,6 +1,7 @@
 // xmission947900e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ships/role_state.h"   // the spawn request of a unit lives in the owner of the role owner layer
 #include "xmission947900e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -177,7 +178,7 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
             local.planeSquadronTickableEntity_0.address = addressOf(construct);
         }
         auto* sceneUnit_4 = local.sceneUnit_4.get();
-        construct->field_28C = self->field_7C;
+        ::units::roleOf(construct).spawnRequest = self->field_7C;
         exe::SceneUnit_DeferHierarchyToProperties(sceneUnit_4, 0, &local.field_50);
         s32 value_8 = object->field_8;
         if (value_8 == 0) value_8 = game::exe::var::data::data_F89B40;

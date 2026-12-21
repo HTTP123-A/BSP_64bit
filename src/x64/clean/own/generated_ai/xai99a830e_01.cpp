@@ -1,5 +1,7 @@
+#include "own/planes/airframe.h"
 // xai99a830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/shared/attack_trace.h"
 #include "xai99a830e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -75,6 +77,7 @@ void PilotBot_Tick(PilotBot* self, float dt) {
     self->field_80 += x;
     callVirtual(unit_50->squadron.get(), 69);
     if (self->field_7C != 0) {
+        if (attack_trace::listener) attack_trace::listener->retire(self->unit_50.address, "PilotBot_Tick.InstallCommandTask");
         exe::PilotBot_RetireAllActiveTasks(self);
         exe::PilotBot_DrainRetiredTasks(self);
         exe::Bot_InstallCommandTask(self);
@@ -108,6 +111,7 @@ void PilotBot_Tick(PilotBot* self, float dt) {
         exe::PilotBot_RetireFinishedTasks(self);
         auto* pilotBot2 = self->field_5C == 0 ? nullptr : self->field_58->pilotBot_0.get();
         if (pilotBot != pilotBot2) {
+            if (attack_trace::listener) attack_trace::listener->retire(self->unit_50.address, "PilotBot_Tick.RetireFinishedTasks");
             auto* squadron = self->unit_50->squadron.get();
             if (squadron) exe::PlaneSquadron_RefreshTravelSpeed(squadron);
             if (pilotBot2) callVirtual(pilotBot2, 21);
@@ -123,6 +127,7 @@ void PilotBot_Tick(PilotBot* self, float dt) {
                 bool leave = false;
                 do {
                     exe::PilotBot_Update(pilotBot2, x);
+                    if (attack_trace::listener) attack_trace::listener->tick(pilotBot2);
                     auto* unit_504 = self->unit_50.get();
                     if (unit_504) {
                         if (at<u8>(unit_504, g_F876B8 * 8 + 2498) != 0) {
@@ -130,7 +135,7 @@ void PilotBot_Tick(PilotBot* self, float dt) {
                             leave = true;
                             break;
                         }
-                        if (unit_504->field_C58 > 0) {
+                        if (game::planes::bayOf(unit_504).queue.orders > 0) {
                             if (callVirtual<bool>(&unit_504->field_72C, 14)) {
                                 auto* unit_505 = self->unit_50.get();
                                 if (unit_505->inWorld != 0 && exe::Unit_CanDropOrdnance(unit_505, 0)) {
@@ -148,11 +153,12 @@ void PilotBot_Tick(PilotBot* self, float dt) {
                                     }
                                     if (leave2) break;
                                     auto* unit_506 = self->unit_50.get();
-                                    --unit_506->field_C58;
+                                    --game::planes::bayOf(unit_506).queue.orders;
+                                    game::planes::publishQueue(unit_506);
                                     break;
                                 }
                             }
-                            self->unit_50->field_C58 = 0;
+                            game::planes::bayOf(self->unit_50.get()).queue.orders = self->unit_50->field_C58 = 0;
                         }
                     }
                 } while (false);
@@ -174,7 +180,7 @@ void PilotBot_Tick(PilotBot* self, float dt) {
                         }
                         result = 1;
                     } while (false);
-                    self->unit_50->field_DF8 = result;
+                    game::planes::bayOf(self->unit_50.get()).queue.doorMode = self->unit_50->field_DF8 = result;
                     u32 value2 = (value & 0xFFFFFF00u) | (result == 2);
                     if (result == 1) {
                         auto* unit_507 = self->unit_50.get();

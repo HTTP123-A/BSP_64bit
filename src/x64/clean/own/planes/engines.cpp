@@ -1,5 +1,7 @@
 // engines.cpp - what one sees of the engines of a plane: propellers, the fire of a hit engine; and the parts of the model that the flight state moves (rudders, gear, doors, wings).
 #include "air_base.h"
+#include "engine_power.h"
+#include "engine.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
 #include <cstdio>
@@ -17,11 +19,6 @@ void stopEffect(Counted<CountedObject>& effect) {
     effect.set(nullptr);
 }
 
-struct Engine {                                                              // table: 0 begin, 1 restart, 2 reset, 3 stop, 4 step, 5 turn, 6 blend
-    u32 table;
-    Counted<CountedObject> fire;
-    u8 burns, isOff, unknown0A[2];
-};
 struct Propeller : Engine {                                                  // a blurred disc while it turns fast, blades while it is slow; each in two copies, the second may be missing (? the model without details)
     Ref<Node> disc[2], blades[2], bentBlades[2], shown[2];
     float side, topSpeed, power, place, placeAtStep;                         // side: engines turn against each other
@@ -29,7 +26,7 @@ struct Propeller : Engine {                                                  // 
         for (int i = 0; i < 2; ++i) shown[i].address = (bent ? bentBlades : blades)[i].address;
     }
     void begin() {
-        place = placeAtStep = callFloat(::game::exe::fn::random::between, 1, {0.0f, kFullTurn});
+        place = placeAtStep = randomBetween(1, 0.0f, kFullTurn);
         isOff = 0;
         stopEffect(fire);
     }
@@ -116,13 +113,9 @@ struct Engines {
         FIELD(0x08, Ref<Ref<Engine>>, items);
         FIELD(0x0C, s32, count);
         FIELD(0x14, u8, isLoud);                                             // ? names of the rest
-        FIELD(0x18, float, wantedPower);
-        FIELD(0x20, float, power);
         FIELD(0x28, u8, flies);
         FIELD(0x2C, float, changeSeconds);
         FIELD(0x30, float, loudness);
-        FIELD(0x34, float, speed);
-        FIELD(0x38, float, speedWanted);
         FIELD(0x40, float, quietSeconds);
         FIELD(0x48, u8, sound);
         FIELD(0x68, float, soundLoudness);
@@ -155,7 +148,7 @@ void setOnFire(Engine* e, Plane* plane, s32 number) {
     }
     e->burns = 1;
 }
-void destroyOne(Engines* all, s32 number) { if (number >= 0 && number < all->count) call(::game::exe::fn::planes::setEngineOnFire, all->items[number].get(), {all->plane.get(), number}); }
+void destroyOne(Engines* all, s32 number) { if (number >= 0 && number < all->count) setOnFire(all->items[number].get(), all->plane.get(), number); }
 void startLoops(Engines* all) {                                              // effects the class always shows in flight: exhaust, trails
     if (all->loopCount != 0) return;
     const PlaneClass* c = all->plane->cls.get();
@@ -177,13 +170,14 @@ void onFlightState(Engines* all, u32 flies) {                                // 
     const float now = runs ? 1.0f : 0.0f;
     all->quietSeconds = 0.0f;
     for (s32 i = 0; i < all->count; ++i) callVirtual(all->items[i].get(), 1, {told});
-    all->wantedPower = all->power = all->loudness = all->speed = all->speedWanted = now;
+    restartPower(all, now);
+    all->loudness = now;
     all->flies = all->isLoud = runs;
     all->changeSeconds = 0.0f;
     if (!runs) return;
-    call(::game::exe::fn::planes::startSound, &all->sound, {1});
+    startEngineSound(all);
     all->soundLoudness = all->soundPitch = 1.0f;
-    call(::game::exe::fn::planes::startLoops, all);
+    startLoops(all);
 }
 
 // ---- rudders and flaps

@@ -1,5 +1,6 @@
 // hot_tick.cpp - the fixed step's lists of things that tick (0x8759B0): each element steps when it is on, and an element marked for removal
 // leaves its list under the list lock and deletes itself. The exe's function as C++; the elements' own steps stay theirs (their tables).
+#include "../../d3d9/frame_audit.h"
 #include "hot.h"
 #include "exe/addresses.h"
 
@@ -47,6 +48,7 @@ void takeOut(TickList& list, TickElement& element) {
     --list.count;
 }
 void runAll(Cpu& c, TickList& list, float seconds) {
+    frameaudit::Timer timer(frameaudit::Step);
     for (TickElement* element = list.first.get(); element;) {
         TickElement* const next = element->next.get();                   // read before the step, as the exe does
         if (element->isOn) callVirtual(c, element, 3, {bitsOf(seconds)});

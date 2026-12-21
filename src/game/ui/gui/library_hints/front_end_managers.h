@@ -130,15 +130,14 @@ inline bool lobbyIsOpenOrBelow(const FrontEndManager* self) {
 
 // back from a battle: makes the multiplayer screens again and returns to the lobby when the player came from there
 inline void __fastcall multiMenuOnSceneExit(FrontEndManager* self, int /*edx*/) {
+    if (self->screens[1] != nullptr) return;
     FileBlock block;
     {
         const TempString name("GVMultiMenu::SceneExit");
         game::fileBlockConstruct(&block, &name, 1);
     }
-    createScreen<0xF8, game::kMultiMainMenuScreenConstruct>(&self->screens[0]);
     createScreen<0x100, game::kMultiModeSelectorScreenConstruct>(&self->screens[1]);
     createScreen<0x300, game::kMultiGameLobbyScreenConstruct>(&self->screens[2]);
-    createScreen<0x2D0, game::kMultiSessionBrowserScreenConstruct>(&self->screens[3]);
     if (self->requestedInterface != INTERFACE_KEEP_AS_IS && lobbyIsOpenOrBelow(self)) game::multiMenuPopRequestInterfaceUpTo(self, INTERFACE_LOBBY);
     vcall<void, 0x08>(self);
     game::fileBlockDestroy(&block);

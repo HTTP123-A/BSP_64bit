@@ -56,7 +56,7 @@ def _count_file(p):
 
 def _count_chunk(paths): return [_count_file(p) for p in paths]
 
-def scan(root, jobs=0):
+def scan(root, jobs=0, done=()):
     """-> {folder: {metric: n}}, {relpath: {metric: n}} (only files with a nonzero count), kinds {folder: 'readable'|'generated'}"""
     own = own_dir(root)
     items = []                                                   # (top, relpath, path)
@@ -66,14 +66,18 @@ def scan(root, jobs=0):
         top = '(root)' if rel == '.' else rel.split('/')[0]
         for f in sorted(fs):
             if f.endswith(EXTS): items.append((top, f if rel == '.' else rel + '/' + f, os.path.join(d, f)))
-    jobs = jobs or min(8, os.cpu_count() or 1)
+    jobs = jobs or max(1, min(4, os.cpu_count() or 1, int(os.getenv('BSP_CHECK_JOBS', '4'))))
     if jobs > 1 and len(items) > 400:
         from concurrent.futures import ProcessPoolExecutor
         n = 64; chunks = [[i[2] for i in items[k:k + n]] for k in range(0, len(items), n)]
         with ProcessPoolExecutor(jobs) as ex: counts = [c for part in ex.map(_count_chunk, chunks) for c in part]
     else: counts = [_count_file(i[2]) for i in items]
     folders, files, kinds = {}, {}, {}
-    for (top, r, _), c in zip(items, counts):
+    for (top, r, path), c in zip(items, counts):
+        # Done code must not use the other shell spellings either.
+        if done and done_matches(done, r):
+            with open(path, encoding='utf-8', errors='replace') as source:
+                c['container'] += len(re.findall(r'\b(?:NativeString|OwnedString)\b', strip(source.read())))
         fo = folders.setdefault(top, {n: 0 for n in NAMES})
         kinds[top] = 'generated' if GEN.match(top) else 'readable'
         nz = {n: v for n, v in c.items() if v}
@@ -194,7 +198,8 @@ def check_singletons(root):
 
 def run(root, update=False, init=False, listing=False):
     base_p, done_p = os.path.join(HERE, 'native64_baseline.tsv'), os.path.join(HERE, 'native64_done.tsv')
-    folders, files, kinds = scan(root)
+    done = read_tsv(done_p)
+    folders, files, kinds = scan(root, done=done)
     if listing:
         print('%-26s %-9s ' % ('folder', 'kind') + ' '.join('%9s' % n for n in NAMES))
         for fo in sorted(folders): print('%-26s %-9s ' % (fo, kinds[fo]) + ' '.join('%9d' % folders[fo][n] for n in NAMES))
@@ -207,7 +212,7 @@ def run(root, update=False, init=False, listing=False):
         print('baseline written: %s' % base_p); return 0
     if not os.path.exists(base_p): print('native64_ratchet: no baseline (%s); run with --init once' % base_p); return 2
     baseline = read_baseline(base_p)
-    fails, better = check(folders, files, kinds, baseline, read_tsv(done_p))
+    fails, better = check(folders, files, kinds, baseline, done)
     fails.extend(check_singletons(root))
     for l in better: print(l)
     for l in fails: print(l)
@@ -276,6 +281,11 @@ def self_test():
         open(os.path.join(own, 'zz.cpp'), 'w').write('String s;\n')                          # a new folder "(root)" above 0 has baseline 0
         f, b = check(*scan(tmp), base, [])
         expect(any('(root)' in x for x in f), 'a new folder with a count above 0 fails (baseline 0)')
+        with open(os.path.join(own, 'fx', 'b.cpp'), 'w') as f:
+            f.write('NativeString a; OwnedString b; // String c;\n')
+        done = [['fx/b.cpp', 'test']]
+        _, files, _ = scan(tmp, done=done)
+        expect(files['fx/b.cpp']['container'] == 2, 'done code rejects both shell string types')
     # 4. --update never raises
     z = {n: 0 for n in NAMES}
     fo = {'a': dict(z, ref_field=7, at_off=2), 'new': dict(z, ref_field=9)}

@@ -1,6 +1,7 @@
 // xweapons857c80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons857c80e_calls.h"
+#include "own/weapons/director/state/settings.h"
 #include "../auto/plain_support.h"
 
 namespace game::xweapons857c80e {
@@ -10,7 +11,7 @@ Object_4* TorpedoBoat_SEntityInit(TorpedoBoat* self) {
     exe::UnitInstance_SEntityInit(self);
     if (g_E188A8->field_19D0 != 0) {
         auto* weaponDirector_738 = self->weaponDirector_738.get();
-        exe::WeaponDirector_SendSubKind2Message(weaponDirector_738, weaponDirector_738->field_1CC & 0xFFFFFFFBu);
+        exe::WeaponDirector_SendSubKind2Message(weaponDirector_738, ::weapons::director::settingsOf(weaponDirector_738).orderFlags & 0xFFFFFFFBu);
     }
     auto* child_538 = self->field_538.get();
     const float x_808 = child_538->field_808;

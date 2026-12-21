@@ -1,12 +1,15 @@
 // xai9b59f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9b59f0e_calls.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9b59f0e {
 namespace {
 // 9B59F0
 s32 BotStateLevelBombRelease_Tick(BotApproachLevelBomb* self, float x1) {
+    if (attack_trace::listener) attack_trace::listener->event(self->rounds2c->rounds2c.address,
+        "event=gate gate=level_release delay1C=%.9g test.first_tick=%d", self->attackDistB4, part<u8>(self->dropAltB0.field_0, 0) == 0);
     self->rounds2c->field_CC = 1;
     self->rounds2c->field_C8 = 1;
     if (part<u8>(self->dropAltB0.field_0, 0) == 0) {
@@ -154,6 +157,9 @@ void BotStateLevelBombPrepare_Tick(BotApproachLevelBomb* self, s32 arg1) {
                     const double result2 = callVirtualFloat(rounds2c3->rounds2c.get(), 20);
                     geometry.field_0 = exe::Math_SubtractWrappedAngle(exe::Geometry_HeadingAngle(&vector2f), result2);
                     const double value = !(geometry.field_0 > 0.0) ? -0.0 - geometry.field_0 : geometry.field_0;
+                    if (attack_trace::listener) attack_trace::listener->event(rounds2c3->rounds2c.address,
+                        "event=gate gate=level_prepare timer98=%.9g distance=%.9g error=%.9g reset_range=200 limit=1.22173059 test.expired_or_off_course=%d",
+                        math->field_0, vector2f.field_14, value, value > 1.2217305898666382);
                     if (200.0 > vector2f.field_14) {
                         if (!(value > 1.2217305898666382)) {
                             geometry.field_0 = float(1.0);
@@ -163,6 +169,8 @@ void BotStateLevelBombPrepare_Tick(BotApproachLevelBomb* self, s32 arg1) {
                     }
                     else if (!(value > 1.2217305898666382)) break;
                 }
+                else if (attack_trace::listener) attack_trace::listener->event(self->rounds2c->rounds2c.address,
+                    "event=gate gate=level_prepare timer98=%.9g test.expired_or_off_course=1", math->field_0);
                 self->field_A0 = 1;
                 exe::Unit_RequestOrdnanceRelease(self->rounds2c->rounds2c);
                 auto* rounds2c4 = self->rounds2c.get();

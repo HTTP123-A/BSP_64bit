@@ -360,19 +360,6 @@ s32 WeaponDirector_DetectedTarget(WeaponDirectorBase* self) {
     return exe::Recon_FilterUndetectedUnit(self->field_34->recon_54, self->field_238);
 }
 
-// 8360C0
-void WeaponDirector_VisitProperties(WeaponDirector* self, Object_41* archive) {
-    callVirtual(archive, 1, {0, kText_gameUnit});
-    exe::function_71BDD0(archive);
-    callVirtual(archive, 2);
-    callVirtual(archive, 3, {0, kText_artilleryEnabled, 3, self->field_220});
-    callVirtual(archive, 3, {0, kText_aaEnabled, 3, self->field_221});
-    callVirtual(archive, 3, {0, kText_torpedoEnabled, 3, self->field_222});
-    callVirtual(archive, 3, {0, kText_depthChargeEnabled, 3, self->field_223});
-    callVirtual(archive, 3, {0, kText_fireTargetID, 4, self->field_238});
-    callVirtual(archive, 3, {0, kText_fireTargetIsPrimary, 3, self->field_23C});
-}
-
 // 8367B0
 ShipWeaponDirector* function_8367B0(WeaponDirector* self, u32 arg1) {
     auto* shipWeaponDirector = as<ShipWeaponDirector>(advance(self, -28));
@@ -464,7 +451,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_CopyBackwardTrafficRecords_0082E810), "lanec_weapons", "STL_CopyBackwardTrafficRecords", GAME_CDECL(STL_CopyBackwardTrafficRecords)},
     {EXE_ROW(fn::weapons::STL_UncheckedCopyBackwardTrafficRecords), "lanec_weapons", "STL_UncheckedCopyBackwardTrafficRecords", GAME_CDECL(STL_UncheckedCopyBackwardTrafficRecords)},
     {EXE_ROW(fn::weapons::WeaponDirector_DetectedTarget), "lanec_weapons", "WeaponDirector_DetectedTarget", GAME_MEMBER(WeaponDirector_DetectedTarget)},
-    {EXE_ROW(fn::weapons::BSP_WeaponDirector_VisitProperties), "lanec_weapons", "WeaponDirector_VisitProperties", GAME_MEMBER(WeaponDirector_VisitProperties)},
     {EXE_ROW(fn::weapons::function_8367B0), "lanec_weapons", "function_8367B0", GAME_MEMBER(function_8367B0)},
     {EXE_ROW(fn::settings::accuracyOf), "lanec_weapons", "WeaponHitAccuracyProfile_Evaluate", GAME_MEMBER(WeaponHitAccuracyProfile_Evaluate)},
 };

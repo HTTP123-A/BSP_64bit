@@ -1,23 +1,22 @@
 // xcamera_and_input42aa00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input42aa00e_calls.h"
+#include "own/camera_input/view_bridge.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input42aa00e {
 namespace {
 // 42AA00
-void Camera_SetAngles(Camera* self, float a, float b, s32 c) {
-    self->field_384 = a;
-    self->field_398 = b;
-    if (u8(c) == 0) {
-        self->field_394 = 5.0f;
-        self->field_3A8 = 5.0f;
-        return;
+void Camera_SetAngles(Camera* self, float yaw, float pitch, s32 snap) {
+    self->field_384 = yaw;
+    self->field_398 = pitch;
+    auto& pose = ::camera_input::mode(self);
+    if (u8(snap)) {
+        self->field_38C = yaw;
+        pose.slide = pitch;
     }
-    self->field_38C = a;
-    self->field_3A0 = b;
-    self->field_394 = 1.0f;
-    self->field_3A8 = 1.0f;
+    pose.offset = self->field_394 = u8(snap) ? 1.0f : 5.0f;
+    ::camera_input::publish(self);
 }
 
 // 42AE20
@@ -59,19 +58,26 @@ Matrix* Matrix_Assign(Matrix* self, s32 arg1) {
     return self;
 }
 
-// 42C450
-void CameraMover_ClampZoom(CameraMover* self, float x1) {
-    const float x_1C0 = self->field_1C0;
-    if (x1 > x_1C0) {
-        self->field_1C0 = x1;
-        return;
-    }
-    const float x_1C4 = self->field_1C4;
-    if (!(x_1C0 > x_1C4)) {
-        self->field_1C0 = x_1C0;
-        return;
-    }
-    self->field_1C0 = x_1C4;
+void CameraMover_ClampZoom(::camera_input::MoverShell* camera, float minimum) {
+    ::camera_input::mover(camera).clamp(minimum);
+    ::camera_input::publish(camera);
+}
+
+u32 applyZoom(::camera_input::MoverShell* camera) {
+    auto& pose = ::camera_input::mode(camera);
+    // The binocular option patches the branch after the raised flag test.
+    const bool movement = *pointer<u8>(game::exe::fn::camera::BSP_CameraMover_ApplyZoom + 13) == 116;
+    const auto answer = pose.apply(movement, [&](auto& direction) {
+        using Direction = ::camera_input::MoverPose::Vector3;
+        OnGameStack<Direction, sizeof(Direction)> local;
+        *local.get() = direction;
+        ::camera_input::publish(camera);
+        const u32 result = callVia<u32>(k3_0042B260, game::exe::fn::math::normalize, local.get());
+        direction = *local.get();
+        return result;
+    });
+    ::camera_input::publish(camera);
+    return answer;
 }
 
 // 42C4C0
@@ -129,14 +135,19 @@ void CameraMover_SetTarget(CameraMover* self, EntityPose* unit2) {
     self->field_3D8 = 0;
 }
 
+extern "C" const x32::Fn k3a_0042C450 = GAME_MEMBER(CameraMover_ClampZoom); extern "C" void k3_0042C450(x32::Cpu& c) { k3a_0042C450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042C610 = GAME_MEMBER(applyZoom);
+extern "C" void k3_0042C610(x32::Cpu& c) { k3a_0042C610(c); }
+extern "C" const x32::Fn k3a_0042AA00 = GAME_MEMBER(Camera_SetAngles); extern "C" void k3_0042AA00(x32::Cpu& c) { k3a_0042AA00(c); }   // K3 direct target
 x32::Rep rows[] = {
-    {EXE_ROW(fn::camera::BSP_Camera_SetAngles), "auto_camera_and_input", "Camera_SetAngles", GAME_MEMBER(Camera_SetAngles)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_ApplyZoom), "b8", "CameraMover_ApplyZoom", k3a_0042C610},
+    {EXE_ROW(fn::camera::BSP_Camera_SetAngles), "auto_camera_and_input", "Camera_SetAngles", k3a_0042AA00},
     {EXE_ROW(fn::other::BSP_Vector3f_DivideScalarTo), "auto_camera_and_input", "Vector3f_DivideScalarTo", GAME_MEMBER(Vector3f_DivideScalarTo)},
     {EXE_ROW(fn::other::BSP_Vector3f_SubtractInPlace), "auto_camera_and_input", "Vector3f_SubtractInPlace", GAME_MEMBER(Vector3f_SubtractInPlace)},
     {EXE_ROW(fn::other::BSP_Vector3f_Dot), "auto_camera_and_input", "Vector3f_Dot", GAME_REGISTERS(Vector3f_Dot)},
     {EXE_ROW(fn::other::BSP_Matrix_SetRotationXNegated), "auto_camera_and_input", "Matrix_SetRotationXNegated", GAME_MEMBER(Matrix_SetRotationXNegated)},
     {EXE_ROW(fn::other::BSP_Matrix_Assign_0042B680), "auto_camera_and_input", "Matrix_Assign", GAME_MEMBER(Matrix_Assign)},
-    {EXE_ROW(fn::camera::BSP_CameraMover_ClampZoom), "auto_camera_and_input", "CameraMover_ClampZoom", GAME_MEMBER(CameraMover_ClampZoom)},
+    {EXE_ROW(fn::camera::BSP_CameraMover_ClampZoom), "auto_camera_and_input", "CameraMover_ClampZoom", k3a_0042C450},
     {EXE_ROW(fn::camera::BSP_CameraMover_SetShake), "auto_camera_and_input", "CameraMover_SetShake", GAME_MEMBER(CameraMover_SetShake)},
     {EXE_ROW(fn::camera::BSP_Camera_GetEyeOffset), "auto_camera_and_input", "Camera_GetEyeOffset", GAME_MEMBER(Camera_GetEyeOffset)},
     {EXE_ROW(fn::camera_and_input::CameraMover_FrustumContainsPoint), "auto_camera_and_input", "CameraMover_FrustumContainsPoint", GAME_MEMBER(CameraMover_FrustumContainsPoint)},
@@ -145,9 +156,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_0042B450 = GAME_MEMBER(Matrix_SetRotationXNegated); extern "C" void k3_0042B450(x32::Cpu& c) { k3a_0042B450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042B680 = GAME_MEMBER(Matrix_Assign); extern "C" void k3_0042B680(x32::Cpu& c) { k3a_0042B680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042F650 = GAME_MEMBER(CameraMover_SetTarget); extern "C" void k3_0042F650(x32::Cpu& c) { k3a_0042F650(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0042AA00 = GAME_MEMBER(Camera_SetAngles); extern "C" void k3_0042AA00(x32::Cpu& c) { k3a_0042AA00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042AE20 = GAME_MEMBER(Vector3f_DivideScalarTo); extern "C" void k3_0042AE20(x32::Cpu& c) { k3a_0042AE20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0042C450 = GAME_MEMBER(CameraMover_ClampZoom); extern "C" void k3_0042C450(x32::Cpu& c) { k3a_0042C450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042C4C0 = GAME_MEMBER(CameraMover_SetShake); extern "C" void k3_0042C4C0(x32::Cpu& c) { k3a_0042C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042CD00 = GAME_MEMBER(Camera_GetEyeOffset); extern "C" void k3_0042CD00(x32::Cpu& c) { k3a_0042CD00(c); }   // K3 direct target
 const bool installed = install(rows);

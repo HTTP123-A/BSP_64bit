@@ -200,7 +200,7 @@ inline void __fastcall rebuildUnitLists(InGameHudRootScreen* self) {
     if (leader != nullptr) {
         const int32_t slot = theGame()->localPlayer;
         const auto mayTake = [slot](const Unit* unit) { return unit->ownerSlot == 9 || unit->ownerSlot == slot; };
-        const UnitGroup* const group = leader->group;
+        const UnitGroup* const group = groupOf(leader);
         Ptr32<Unit> unit = leader;
         if (mayTake(leader)) pushBack(self->formation, &unit);
         const int32_t count = group->memberCount;

@@ -3,7 +3,7 @@
 #include "xnetworka45d90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetworka45d90e {
+namespace game::xlayouta45d90e {
 namespace {
 // A45D90
 void XLiveSystem_ClearList168(XLiveSystem* self) {
@@ -54,49 +54,6 @@ void function_A45E70(Object_2* self, Object_10* xuid) {
         }
     }
     if (legacySboString.field_18 >= 16u) exe::free(at<s32>(&legacySboString, 4));
-}
-
-// A45F70
-Object_14* function_A45F70(s32 arg1, s32 arg2, s32 arg3) {
-    auto* allocate2 = as<Object_14>(allocate(72u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    auto* legacySboStringPair = &allocate2->field_8;
-    if (legacySboStringPair) exe::LegacySboStringPair_Construct(legacySboStringPair, arg3);
-    return allocate2;
-}
-
-// A46010
-void function_A46010(Length_error_std* self, u32, Object_17* object, s32 arg3, s32 arg4) {
-    for (;;) {
-        if (arg3 == 0) return;
-        auto* result = exe::function_A456D0(object, object->field_4, arg4);
-        exe::function_A45150(self, 1);
-        object->field_4.address = addressOf(result);
-        --arg3;
-        (*result->field_4.get()).address = addressOf(result);
-    }
-}
-
-// A460E0
-s32 function_A460E0(s32 value, s32 extra) {
-    const s32 value2 = (extra - value) / 80;
-    const s32 value3 = value2;
-    if (value3 <= 1) return value3;
-    s32 value4 = extra - 80;
-    const s32 value5 = 80 - value;
-    OnGameStack<XLiveStatRecord, 84> xLiveStatRecord_;
-    XLiveStatRecord& xLiveStatRecord = *xLiveStatRecord_.get();
-    for (;;) {
-        xLiveStatRecord.field_50 = 0;
-        exe::XLiveStatRecord_CopyConstruct(&xLiveStatRecord, value4);
-        exe::function_A44E20_placed(value, value4, value4, &xLiveStatRecord);
-        value4 -= 80;
-        const s32 value6 = (value5 + value4) / 80;
-        const s32 value7 = value6;
-        if (value7 <= 1) return value7;
-    }
 }
 
 // A46150
@@ -281,33 +238,21 @@ void XLiveSystem_ResetVoice(XLiveSystem* self, s32 arg1) {
     if (self->field_1D44 != 0) callVirtual(self, 59 /* RefreshTalkerFlags */, {0});
 }
 
-// A46760
-void function_A46760(Length_error_std* self, s32 arg1, s32 arg2) {
-    exe::function_A46010(self, self, self->field_4->field_0, arg1, arg2);
-}
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::XLiveSystem_ClearList168), "auto_network", "XLiveSystem_ClearList168", GAME_MEMBER(XLiveSystem_ClearList168)},
     {EXE_ROW(fn::network::fn_A45E70), "auto_network", "function_A45E70", GAME_MEMBER(function_A45E70)},
-    {EXE_ROW(fn::network::fn_A45F70), "auto_network", "function_A45F70", GAME_STDCALL(function_A45F70)},
-    {EXE_ROW(fn::network::fn_A46010), "auto_network", "function_A46010", GAME_MEMBER(function_A46010)},
-    {EXE_ROW(fn::network::fn_A460E0), "auto_network", "function_A460E0", GAME_REGISTERS(function_A460E0)},
     {EXE_ROW(fn::other::BSP_StatsListMessage_Construct), "auto_network", "StatsListMessage_Construct", GAME_MEMBER(StatsListMessage_Construct)},
     {EXE_ROW(fn::network::XLiveSystem_StopVoice), "auto_network", "XLiveSystem_StopVoice", GAME_MEMBER(XLiveSystem_StopVoice)},
     {EXE_ROW(fn::network::XLiveSystem_RemovePlayer), "auto_network", "XLiveSystem_RemovePlayer", GAME_MEMBER(XLiveSystem_RemovePlayer)},
     {EXE_ROW(fn::sound::BSP_XLiveSystem_SendLocalVoice), "auto_network", "XLiveSystem_SendLocalVoice", GAME_MEMBER(XLiveSystem_SendLocalVoice)},
     {EXE_ROW(fn::sound::BSP_XLiveSystem_UpdateFriendsAndVoice), "auto_network", "XLiveSystem_UpdateFriendsAndVoice", GAME_MEMBER(XLiveSystem_UpdateFriendsAndVoice)},
     {EXE_ROW(fn::network::XLiveSystem_ResetVoice), "auto_network", "XLiveSystem_ResetVoice", GAME_MEMBER(XLiveSystem_ResetVoice)},
-    {EXE_ROW(fn::network::fn_A46760), "auto_network", "function_A46760", GAME_MEMBER(function_A46760)},
 };
 extern "C" const x32::Fn k3a_00A46330 = GAME_MEMBER(XLiveSystem_SendLocalVoice); extern "C" void k3_00A46330(x32::Cpu& c) { k3a_00A46330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A45E70 = GAME_MEMBER(function_A45E70); extern "C" void k3_00A45E70(x32::Cpu& c) { k3a_00A45E70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A45F70 = GAME_STDCALL(function_A45F70); extern "C" void k3_00A45F70(x32::Cpu& c) { k3a_00A45F70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A46010 = GAME_MEMBER(function_A46010); extern "C" void k3_00A46010(x32::Cpu& c) { k3a_00A46010(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A460E0 = GAME_REGISTERS(function_A460E0); extern "C" void k3_00A460E0(x32::Cpu& c) { k3a_00A460E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A46150 = GAME_MEMBER(StatsListMessage_Construct); extern "C" void k3_00A46150(x32::Cpu& c) { k3a_00A46150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A46480 = GAME_MEMBER(XLiveSystem_UpdateFriendsAndVoice); extern "C" void k3_00A46480(x32::Cpu& c) { k3a_00A46480(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A46760 = GAME_MEMBER(function_A46760); extern "C" void k3_00A46760(x32::Cpu& c) { k3a_00A46760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

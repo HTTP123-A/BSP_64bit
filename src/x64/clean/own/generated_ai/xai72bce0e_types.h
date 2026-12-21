@@ -42,9 +42,7 @@ struct GunBot {
     u32 table;
     u8 unknown_4[0x18];
     CommandTarget field_1C;
-    u8 unknown_34[0x4];
-    CommandTarget field_38;
-    u8 unknown_50[0x8];
+    u8 unknown_34[0x24];
     s32 field_58;
     u8 unknown_5C[0x20];
     u8 field_7C;
@@ -109,7 +107,7 @@ struct Object_11 {
 static_assert(sizeof(Object_11) == 0x4);
 struct Entity {
     u8 unknown_0[0x284];
-    s32 formation;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Entity) == 0x288);
 struct Unit {
@@ -135,7 +133,7 @@ struct UnitGroup {
     u8 unknown_61[0x14B];
     u32 field_1AC;
     u8 unknown_1B0[0xD4];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(UnitGroup) == 0x288);
 struct Object_16 {
@@ -152,7 +150,7 @@ struct Object_17 {
     u8 unknown_61[0x113];
     u16 field_174;
     u8 unknown_176[0x10E];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Object_17) == 0x288);
 struct SessionMessage {

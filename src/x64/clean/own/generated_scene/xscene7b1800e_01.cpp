@@ -1,5 +1,6 @@
 // xscene7b1800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene7b1800e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -150,9 +151,9 @@ void Point3Vector_ClipToWorldBounds(Point3Vector* self) {
                 value3 = s32(u32(value2) * 3);
                 object = as<Object_19>(advance(child_42, s32(u32(value3) * 4)));
                 x = at<float>(child_42, s32(u32(value3) * 4));
-                if (!(object_15->field_711C > x) && !(x > object_15->field_7128)) {
+                if (!(::map::edgeOf(object_15).west > x) && !(x > ::map::edgeOf(object_15).east)) {
                     x_8 = object->field_8;
-                    if (!(x_8 > object_15->field_7124) && !(object_15->field_7130 > x_8)) break;
+                    if (!(x_8 > ::map::edgeOf(object_15).north) && !(::map::edgeOf(object_15).south > x_8)) break;
                 }
                 exe::function_71F3E0(self, value2);
                 size = exe::STL_CheckedVector12_Size(self);

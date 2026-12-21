@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/camera_input/lens.h"
 #include "hb9ae00_calls.h"
 
 namespace game::hb9ae00 {
@@ -46,9 +47,9 @@ Vec3 projected(const Vec3& point, const Matrix& matrix) {
 // the 8 corners of the view in the world: 4 on the near plane, 4 on the far one
 void findCorners(Camera* camera, float nearPlane, Vec3 (&corners)[8]) {
     Matrix perspective, inverse;
-    const Matrix* projection = exe::Matrix_BuildPerspective(&perspective, camera->fieldOfView, camera->aspect, nearPlane, camera->farPlane);
+    const Matrix* projection = exe::Matrix_BuildPerspective(&perspective, optics::camera(camera).angle, camera->aspect, nearPlane, optics::camera(camera).farthest);
     exe::Matrix4f_InvertGeneral(&inverse, projection);
-    const float longer = camera->farPlane / nearPlane;
+    const float longer = optics::camera(camera).farthest / nearPlane;
     for (s32 i = 0; i < 4; ++i) corners[i] = projected({i % 2 ? 1.0f : -1.0f, i >= 2 ? 1.0f : -1.0f, 0.0f}, inverse);
     for (s32 i = 0; i < 4; ++i) corners[4 + i] = scaled(corners[i], longer);
     for (Vec3& corner : corners) {
@@ -123,7 +124,7 @@ Matrix packing(const Points& points) {
 
 bool computeMatrices(OceanWaveField* self, Camera* camera) {
     const Plane lowest{kUp, self->highestWave}, highest{kUp, -self->highestWave};
-    const float nearPlane = camera->nearPlane < 1.5 ? 1.5f : camera->nearPlane;
+    const float nearPlane = optics::camera(camera).nearest < optics::oceanNear ? optics::oceanNear : optics::camera(camera).nearest;
     Vec3 corners[8];
     findCorners(camera, nearPlane, corners);
     Points points;
@@ -132,7 +133,7 @@ bool computeMatrices(OceanWaveField* self, Camera* camera) {
 
     worldOf(camera);
     Matrix room, other;
-    const Matrix projection = *exe::Matrix_BuildPerspective(&room, camera->fieldOfView, camera->aspect, nearPlane, camera->farPlane);
+    const Matrix projection = *exe::Matrix_BuildPerspective(&room, optics::camera(camera).angle, camera->aspect, nearPlane, optics::camera(camera).farthest);
     Vec3 projector = rowOf(camera, 3);
     const Vec3 eye = rowOf(camera, 3);
     Vec3 direction = rowOf(camera, 2);
@@ -161,7 +162,7 @@ bool computeMatrices(OceanWaveField* self, Camera* camera) {
 // false: no sea in the view. The camera looks a little wider and stands above the middle of the world meanwhile
 bool OceanWaveField_ComputeProjectorMatrices(OceanWaveField* self, Camera* camera) {
     worldOf(camera);
-    const float fieldOfView = camera->fieldOfView;
+    const float fieldOfView = optics::camera(camera).angle;
     const Vec3 place{camera->world.m[3][0], camera->world.m[3][1], camera->world.m[3][2]};
     exe::Camera_SetFieldOfView(camera, fieldOfView * 1.2f);
     const Vec3 middle{0.0f, place.y, 0.0f};

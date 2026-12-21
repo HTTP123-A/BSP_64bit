@@ -74,9 +74,7 @@ struct Object_11 {
 };
 static_assert(sizeof(Object_11) == 0x178);
 struct BSP {
-    u8 unknown_0[0x290];
-    u8 field_290;
-    u8 unknown_291[0x3];
+    u8 unknown_0[0x294];
 };
 static_assert(sizeof(BSP) == 0x294);
 #pragma pack(pop)

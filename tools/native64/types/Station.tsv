@@ -1,0 +1,21 @@
+type	Station
+shell	StationShell	3A8
+native	Station
+field	0	38C	-	-	ignore(parent fields before this record)
+field	38C	8	station.ahead	ahead	copy
+field	394	4	station.heading	heading	copy
+field	398	4	station.speed	speed	copy
+field	39C	4	station.throttle	throttle	copy
+field	3A0	4	station.behind	behind	copy
+field	3A4	1	station.goesAhead	goesAhead	copy
+field	3A5	1	station.isKept	isKept	copy
+field	3A6	1	station.isFar	isFar	copy
+field	3A7	1	-	-	ignore(padding)
+row	9DDBC0	saveSteering	use
+row	9DA0D0	restoreSteering	use
+row	9DA3B0	setStation	use
+row	9DE5B0	finishHeading	use
+row	9ED6B0	controlsStep	use
+row	9DFCB0	seedSteering	use	through(steering)
+row	9F1420	prePass	use	through(holder)
+row	9F4DA0	throttleCeilingStep	use	through(holder)

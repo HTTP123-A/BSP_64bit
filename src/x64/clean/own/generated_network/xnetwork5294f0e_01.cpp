@@ -3,7 +3,7 @@
 #include "xnetwork5294f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork5294f0e {
+namespace game::xlayout5294f0e {
 namespace {
 // 5294F0
 void SessionMessage35_Write(HudCounters* self, BitCursor* bitCursor) {
@@ -32,17 +32,6 @@ void SessionMessage35_Write(HudCounters* self, BitCursor* bitCursor) {
             }
         }
     }
-}
-
-// 529980
-void WordArray_Resize(WordArray* self, s32 arg1) {
-    if (arg1 > self->field_8) exe::WordArray_Reserve(self, arg1);
-    for (s32 i = self->field_4; i < arg1; ++i) {
-        auto* p = self->field_0.get() + i;
-        if (p) *p = 0;
-    }
-    while (arg1 < self->field_4) --self->field_4;
-    self->field_4 = arg1;
 }
 
 // 52ABE0
@@ -144,29 +133,6 @@ s32 SessionMessageFormation_MatchesType(s32 type) {
     return 1;
 }
 
-// 560FE0
-void LeaderboardsScreen_Exit() {
-    exe::Game_CancelLeaderboardRead(g_E188A8);
-}
-
-// 561250
-s32 function_561250(Bad_alloc_std* self) {
-    if (!self) {
-        self = nullptr;
-    }
-    else if (0xFFFFFFFFu / addressOf(self) < 64u) {
-        s32 local{};
-        local = 0;
-        struct { Exception_std part; u8 rest[8]; } exception_std_{};
-        Exception_std& exception_std = exception_std_.part;
-        exe::exception(&exception_std, &local);
-        exception_std.field_0 = kTable_bad_alloc_std;
-        exe::throwException(&exception_std, s32(game::exe::var::rdata::rdata_E03CC0));
-        return {};
-    }
-    return addressOf(allocate(u32(s32(addressOf(self)) * 64)));
-}
-
 // 561300
 s32 LeaderboardsScreen_GetSelectedRow(LeaderboardsScreen* self) {
     auto* upperArrows = self->upperArrows.get();
@@ -179,23 +145,19 @@ s32 function_561510(Object_12* self, s32 arg1) {
     return arg1 * 64 + self->field_4;
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage35_Write), "auto_network", "SessionMessage35_Write", GAME_MEMBER(SessionMessage35_Write)},
-    {EXE_ROW(fn::other::BSP_WordArray_Resize), "auto_network", "WordArray_Resize", GAME_MEMBER(WordArray_Resize)},
     {EXE_ROW(fn::network::SessionMessage35_Read), "auto_network", "SessionMessage35_Read", GAME_MEMBER(SessionMessage35_Read)},
     {EXE_ROW(fn::network::SessionMessage35_Construct), "auto_network", "SessionMessage35_Construct", GAME_MEMBER(SessionMessage35_Construct)},
     {EXE_ROW(fn::network::SessionMessage35_IsType), "auto_network", "SessionMessage35_IsType", GAME_STDCALL(SessionMessage35_IsType)},
     {EXE_ROW(fn::network::BSP_SessionMessage35_Destroy), "auto_network", "SessionMessage35_Destroy", GAME_MEMBER(SessionMessage35_Destroy)},
     {EXE_ROW(fn::ai::BSP_SessionMessageFormation_Destruct), "auto_network", "SessionMessageFormation_Destruct", GAME_MEMBER(SessionMessageFormation_Destruct)},
     {EXE_ROW(fn::network::SessionMessageFormation_MatchesType), "auto_network", "SessionMessageFormation_MatchesType", GAME_STDCALL(SessionMessageFormation_MatchesType)},
-    {EXE_ROW(fn::network::LeaderboardsScreen_Exit), "auto_network", "LeaderboardsScreen_Exit", GAME_STDCALL(LeaderboardsScreen_Exit)},
-    {EXE_ROW(fn::network::fn_561250), "auto_network", "function_561250", GAME_MEMBER(function_561250)},
     {EXE_ROW(fn::other::BSP_LeaderboardsScreen_GetSelectedRow), "auto_network", "LeaderboardsScreen_GetSelectedRow", GAME_MEMBER(LeaderboardsScreen_GetSelectedRow)},
     {EXE_ROW(fn::network::fn_561510), "auto_network", "function_561510", GAME_MEMBER(function_561510)},
 };
-extern "C" const x32::Fn k3a_00529980 = GAME_MEMBER(WordArray_Resize); extern "C" void k3_00529980(x32::Cpu& c) { k3a_00529980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005347C0 = GAME_MEMBER(SessionMessageFormation_Destruct); extern "C" void k3_005347C0(x32::Cpu& c) { k3a_005347C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00561250 = GAME_MEMBER(function_561250); extern "C" void k3_00561250(x32::Cpu& c) { k3a_00561250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00561300 = GAME_MEMBER(LeaderboardsScreen_GetSelectedRow); extern "C" void k3_00561300(x32::Cpu& c) { k3a_00561300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00561510 = GAME_MEMBER(function_561510); extern "C" void k3_00561510(x32::Cpu& c) { k3a_00561510(c); }   // K3 direct target
 const bool installed = install(rows);

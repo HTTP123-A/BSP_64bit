@@ -1,0 +1,7 @@
+# the one map-scale factor of attack_ctl (docs/proposals/attack_ctl.md "Scale"): plane speeds of the game x speed_scale.
+# 1.0 = vehicleclasses.lua as it is. The plane rescale (BSP_Source docs/mod/proposals/scale_ranges/README_planes.md, f = 0.62: TravelSpeed,
+# MaxSpd, StallSpd, Accel, TurnCircleRadius x f; heights and ranges unchanged) sets it to 0.62 when it is installed; then classes.py scales
+# the class numbers the simulator flies, the table's dive / drop speeds follow (attack_ctl_table.h kSpeedScale), and table_check.py flies
+# the table again (re-run tune.py if a class falls below its gates). Heights (h_rel, h_min, h_drop) and ranges (tol, r_lo, r_hi) are in
+# machine metres and do not scale.
+speed_scale	1.0

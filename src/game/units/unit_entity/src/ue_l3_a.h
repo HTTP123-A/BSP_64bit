@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // ue_l3_a.h - luot 3 worker a: DetachPart 934150 + parts/group/track (fn 115-129). CHUA THU trong game.
 // Helpers: prefix l3a_ (no clash with other headers). Template<class E> (and R for x87 math), namespace ue.
 // Translated from bsp_vanilla.exe (asm/lin/<VA>.asm, capstone).
@@ -483,7 +486,11 @@ template <class R, class E> u32 unit_path_in_view_480c60(E& e, u32 s) {
         const float dy = st<R>(ld<R>(e, u + 0x100) - ld<R>(e, viewer + 0x100));
         const float dz = st<R>(ld<R>(e, u + 0x104) - ld<R>(e, viewer + 0x104));
         const u32 cam = e.r32(e.r32(l3a_kGame) + 0x19FC);
+#ifdef X64_PORT
+        const float r = st<R>((R)300.0 / static_cast<R>(optics::atAddress(cam).angle));        // 480D03 fdivr qword
+#else
         const float r = st<R>((R)300.0 / ld<R>(e, cam + 0x1C4));        // 480D03 fdivr qword
+#endif
         const R sum = ((R)dx * (R)dx + (R)dy * (R)dy) + (R)dz * (R)dz;  // 480D1D..480D2B (kept in st)
         const float sf = st<R>(sum);
         const float r2 = st<R>((R)r * (R)r);
@@ -535,7 +542,11 @@ template <class R, class E> u32 unit_path_in_view_480c60(E& e, u32 s) {
     // 480FA5 viewer distance test
     const float cx = e.rf(viewer + 0xFC), cy = e.rf(viewer + 0x100), cz = e.rf(viewer + 0x104);
     const u32 cam = e.r32(e.r32(l3a_kGame) + 0x19FC);
+#ifdef X64_PORT
+    const float r = st<R>((R)300.0 / static_cast<R>(optics::atAddress(cam).angle));
+#else
     const float r = st<R>((R)300.0 / ld<R>(e, cam + 0x1C4));
+#endif
     const float r2 = st<R>((R)r * (R)r);
     u32 res = 0;
     for (u32 i = 0; i < 4; ++i) {

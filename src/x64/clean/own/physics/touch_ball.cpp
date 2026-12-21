@@ -22,8 +22,9 @@ bool touchBalls(const Solid& a, const Solid& b, Touches& found) {
     const float radiusA = static_cast<const Ball*>(a.shape)->radius, radiusB = static_cast<const Ball*>(b.shape)->radius;
     const Vec3 middleA = middleOf(a), middleB = middleOf(b), between = middleB - middleA;
     const float squared = lengthSquared(between);
-    if (!(squared < (radiusA + radiusB) * (radiusA + radiusB))) return false;
-    const Vec3 normal = squared > kSquaredNothing ? unit(between) : Vec3{0.0f, 1.0f, 0.0f};
+    if (squared >= (radiusA + radiusB) * (radiusA + radiusB)) return false; // C51A28 also enters on unordered
+    const float distance = std::sqrt(squared);
+    const Vec3 normal = squared <= kSquaredNothing ? Vec3{0.0f, 1.0f, 0.0f} : Vec3{between.x / distance, between.y / distance, between.z / distance};
     found.count = 0;
     addTouch(found, a, b, middleA + normal * radiusA, middleB - normal * radiusB, normal);
     return true;

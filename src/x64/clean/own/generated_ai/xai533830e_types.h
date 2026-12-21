@@ -114,7 +114,7 @@ struct FrontEnd {
 static_assert(sizeof(FrontEnd) == 0x19D0);
 struct Object_8 {
     u8 unknown_0[0x4AC];
-    u8 field_4AC;
+    u8 movedActive;
     u8 unknown_4AD[0x3];
 };
 static_assert(sizeof(Object_8) == 0x4B0);

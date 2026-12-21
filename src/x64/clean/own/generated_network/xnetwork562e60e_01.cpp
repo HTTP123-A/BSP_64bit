@@ -4,34 +4,8 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
-namespace game::xnetwork562e60e {
+namespace game::xlayout562e60e {
 namespace {
-// 562E60
-s32 TMPL_LeaderboardRow_CopyBackward(LeaderboardRow* leaderboardRow, LeaderboardRow* leaderboardRow2, LeaderboardRow* leaderboardRow3) {
-    const s32 value = s32(addressOf(leaderboardRow3)) - (s32(addressOf(leaderboardRow2) - addressOf(leaderboardRow)) >> 6) * 64;
-    if (leaderboardRow != leaderboardRow2) {
-        const s32 value2 = s32(addressOf(leaderboardRow3) - addressOf(leaderboardRow2));
-        do {
-            leaderboardRow2 = advance(leaderboardRow2, -64);
-            exe::LeaderboardRow_Assign(advance(leaderboardRow2, value2), leaderboardRow2);
-        } while (leaderboardRow2 != leaderboardRow);
-    }
-    return value;
-}
-
-// 562EE0
-LeaderboardRow* function_562EE0(LeaderboardRowVector* self, LeaderboardRow* leaderboardRow, u32 arg2, LeaderboardRow* leaderboardRow2) {
-    exe::function_562C80(leaderboardRow, arg2, leaderboardRow2, self, leaderboardRow2, addressOf(self) & 0xFFFFFF00u);
-    return advance(leaderboardRow, s32(arg2) * 64);
-}
-
-// 562F20
-void function_562F20(LeaderboardRow* leaderboardRow, LeaderboardRow* leaderboardRow2) {
-    for (; leaderboardRow != leaderboardRow2; leaderboardRow = advance(leaderboardRow, 64)) {
-        exe::LeaderboardRow_Destroy(leaderboardRow);
-    }
-}
-
 // 5630F0
 // to polish: 5 places without a name
 void LeaderboardRowVector_InsertN(LeaderboardRowVector* self, u32, LeaderboardRow* leaderboardRow, u32 arg3, s32 arg4) {
@@ -92,22 +66,6 @@ void LeaderboardRowVector_InsertN(LeaderboardRowVector* self, u32, LeaderboardRo
         }
     }
     exe::LeaderboardRow_Destroy(&leaderboardRow2);
-}
-
-// 563370
-LeaderboardsScreen* LeaderboardsScreen_Construct(LeaderboardsScreen* self) {
-    exe::FrontEndScreen_Construct(self);
-    self->field_8 = kTable_BriefingScreen;
-    self->field_C = kTable_BriefingScreen_;
-    self->field_0 = kTable_LeaderboardsScreen;
-    self->field_8 = kText__4V;
-    self->field_C = kTable_LeaderboardsScreen_;
-    self->field_10.field_4 = 0;
-    self->field_10.field_8 = 0;
-    self->field_10.field_C = 0;
-    exe::GuiScroller_Construct(&self->field_34);
-    exe::GuiScroller_Construct(&self->field_BC);
-    return self;
 }
 
 // 5633F0
@@ -257,15 +215,10 @@ void LeaderboardsScreen_ResetRows(LeaderboardsScreen* self, s32 extra) {
     self->field_154 = 2;
 }
 
-// ---- functions whose arguments come in registers
 void enter_564E70(Cpu& c) { enterPrivate(c, 0, [&] { return LeaderboardsScreen_ResetRows(incoming<LeaderboardsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::TMPL_LeaderboardRow_CopyBackward_00562e60), "auto_network", "TMPL_LeaderboardRow_CopyBackward", GAME_CDECL(TMPL_LeaderboardRow_CopyBackward)},
-    {EXE_ROW(fn::network::fn_562EE0), "auto_network", "function_562EE0", GAME_MEMBER(function_562EE0)},
-    {EXE_ROW(fn::network::fn_562F20), "auto_network", "function_562F20", GAME_STDCALL(function_562F20)},
     {EXE_ROW(fn::network::LeaderboardRowVector_InsertN), "auto_network", "LeaderboardRowVector_InsertN", GAME_MEMBER(LeaderboardRowVector_InsertN)},
-    {EXE_ROW(fn::other::BSP_LeaderboardsScreen_Construct), "auto_network", "LeaderboardsScreen_Construct", GAME_MEMBER(LeaderboardsScreen_Construct)},
     {EXE_ROW(fn::network::LeaderboardsScreen_GetScreenId), "auto_network", "LeaderboardsScreen_GetScreenId", GAME_STDCALL(LeaderboardsScreen_GetScreenId)},
     {s32(game::exe::fn::hud::BSP_LeaderboardsWidgetListener_Current1C), "auto_network", "LeaderboardsWidgetListener_Current1C", enter_563400},
     {EXE_ROW(fn::network::LeaderboardsScreen_CollectChildren), "auto_network", "LeaderboardsScreen_CollectChildren", GAME_MEMBER(LeaderboardsScreen_CollectChildren)},
@@ -274,13 +227,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_563760), "auto_network", "function_563760", GAME_MEMBER(function_563760)},
     {s32(game::exe::fn::other::BSP_LeaderboardsScreen_ResetRows), "auto_network", "LeaderboardsScreen_ResetRows", enter_564E70},
 };
-extern "C" const x32::Fn k3a_00562E60 = GAME_CDECL(TMPL_LeaderboardRow_CopyBackward); extern "C" void k3_00562E60(x32::Cpu& c) { k3a_00562E60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00562EE0 = GAME_MEMBER(function_562EE0); extern "C" void k3_00562EE0(x32::Cpu& c) { k3a_00562EE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00562F20 = GAME_STDCALL(function_562F20); extern "C" void k3_00562F20(x32::Cpu& c) { k3a_00562F20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00563370 = GAME_MEMBER(LeaderboardsScreen_Construct); extern "C" void k3_00563370(x32::Cpu& c) { k3a_00563370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00563500 = GAME_MEMBER(function_563500); extern "C" void k3_00563500(x32::Cpu& c) { k3a_00563500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00563760 = GAME_MEMBER(function_563760); extern "C" void k3_00563760(x32::Cpu& c) { k3a_00563760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_00564E70 = &::game::xnetwork562e60e::enter_564E70; extern "C" void k3_00564E70(x32::Cpu& c) { k3a_00564E70(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00564E70 = &::game::xlayout562e60e::enter_564E70; extern "C" void k3_00564E70(x32::Cpu& c) { k3a_00564E70(c); }   // K3 direct target (batch 6: adapter of this module)

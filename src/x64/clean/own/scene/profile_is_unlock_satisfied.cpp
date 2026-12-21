@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "profile_is_unlock_satisfied_calls.h"
+#include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::scene_profile_is_unlock_satisfied {
@@ -23,8 +24,10 @@ bool isFulfilled(Profile* self, const char* word) {
 // 7FC4C0
 // one of the words (a mission, an unlocked thing, a counter, bought content) is enough
 bool Profile_IsUnlockSatisfied(Profile* self, const String* words) {
-    char copy[256];
-    std::strcpy(copy, words->text());
+    const size_t room = std::strlen(words->text()) + 1;
+    ExeFrame frame(u32(room + 3) & ~3u);                                      // a copy on the stack as in the exe, as long as the text
+    char* const copy = &frameWord<char>(cpu().esp, 0);
+    std::memcpy(copy, words->text(), room);
     bool satisfied = false;
     for (const char* word = exe::strtok(copy, game::exe::var::rdata::rdata_D08D18); word && !satisfied; word = exe::strtok(0, game::exe::var::rdata::rdata_D08D18)) satisfied = isFulfilled(self, word);
     return satisfied;

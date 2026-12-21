@@ -1,5 +1,7 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "water_law_calls.h"
+#include "flight_motion.h"
+#include "airframe.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes_water {
@@ -86,9 +88,10 @@ void steerOnWater(PlaneFlight* self, float seconds) {
     speed.y = 0.0f;
     const float fast = exe::Math_InterpolateClamped(0.0f, 3.0f, 83.3333282f, 16.0f, exe::Vector3_LengthFloatThreshold(&speed));
     plane = self->plane.get();
-    float straight = float(1.0 - std::fabs(double(plane->steerX)));
+    const auto& angles = planes::airframeOf(reinterpret_cast<planes::Plane*>(plane)).attitude;
+    float straight = float(1.0 - std::fabs(double(angles.pitch)));
     if (0.0f > straight) straight = 0.0f;
-    float turn = (plane->steerY > 0.0f ? plane->steerY : -plane->steerY) * 2.0f;
+    float turn = (angles.roll > 0.0f ? angles.roll : -angles.roll) * 2.0f;
     if (turn > 1.0f) turn = 1.0f;
     const Vec3 down{0.0f, -1.0f, 0.0f}, ahead{0.0f, 0.0f, 1.0f};
     exe::PlaneFlightController_ApplyForceAtPoint(self, &ahead, &down, float(double(turn) * straight * fast), seconds, 1000.0f);
@@ -113,6 +116,7 @@ float PlaneFlight_WaterSurfaceLaw(PlaneFlight* self, float seconds, float second
     normal = {one * normal.x, one * normal.y, one * normal.z};
     const Vec3 up = normal;
     exe::PlaneFlight_CoreLaw(self, seconds, second, depth, &normal);
+    game::planes::acceptFlightLaw(self);
 
     const float angle = self->planeClass->floatAngle;
     float lift = liftOf(self->planeClass.get(), depth);
@@ -135,6 +139,7 @@ float PlaneFlight_WaterSurfaceLaw(PlaneFlight* self, float seconds, float second
         brakeTurn(self->turnX, added.x);
         brakeTurn(self->turnY, added.y);
         brakeTurn(self->turnZ, added.z);
+        game::planes::acceptFlightLaw(self);
     }
     return depth;
 }

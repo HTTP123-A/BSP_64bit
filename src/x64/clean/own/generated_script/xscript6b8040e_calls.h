@@ -9,6 +9,5 @@ namespace game::xscript6b8040e {
 namespace exe {
 inline float lua_tonumber(Word self, Word edx_) { return callFloatRegistersVia(k3_00A67770, game::exe::fn::other::lua_tonumber, self, edx_); }
 inline s32 function_A67810(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A67810, game::exe::fn::other::fn_A67810, self, edx_, {a1}); }
-inline s32 function_A67910(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67910, game::exe::fn::script::luaToUserDataCall, self, edx_); }
 }
 }

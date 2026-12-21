@@ -90,7 +90,7 @@ void destructProp(Prop* prop) {
 }
 Prop* createProp(const void* propClass) {
     constexpr u32 kSize = 428;
-    void* const memory = allocate(kSize);
+    void* const memory = shipStorage(1, kSize);
     if (!memory) return nullptr;
     std::memset(memory, 0, kSize);
     auto* const prop = thiscall<Prop*, ::game::exe::fn::stationaryProp::construct>(memory);
@@ -187,7 +187,7 @@ void* zoneAround(void* unit, u32 side, const Vec3* place) {                  // 
 
 Unit* createBuoy(const void* buoyClass) {
     constexpr u32 kSize = 396, kBuoy = 60;
-    void* const memory = allocate(kSize);
+    void* const memory = shipStorage(1, kSize);
     if (!memory) return nullptr;
     std::memset(memory, 0, kSize);
     thiscall<void, ::game::exe::fn::ship::createBuoy>(memory);

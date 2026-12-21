@@ -3,7 +3,7 @@ in this process. Ends at 06:50 or when MACHINE_OFF_win4060.txt exists."""
 import datetime, glob, json, os, shutil, subprocess, sys, time
 _popen = subprocess.Popen.__init__
 def _quiet(self, *a, **k):
-    if not k.get('creationflags', 0) & 0x18: k['creationflags'] = k.get('creationflags', 0) | subprocess.CREATE_NO_WINDOW
+    k['creationflags'] = (k.get('creationflags', 0) & ~0x18 | 0x200 if k.get('creationflags', 0) & 0x18 else k.get('creationflags', 0)) | subprocess.CREATE_NO_WINDOW   # DETACHED/NEW_CONSOLE would void NO_WINDOW (tools/build/nowin.py)
     _popen(self, *a, **k)
 subprocess.Popen.__init__ = _quiet
 import w4060_link as W

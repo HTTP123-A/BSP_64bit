@@ -1,5 +1,6 @@
 // xmenu639230y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/repair_orders.h"
 #include "xmenu639230y_calls.h"
 #include "../weapons/parts/weapon_groups.h"
 
@@ -426,7 +427,7 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                         string3.length = bitsOf(exe::function_939F80(assign));
                         at<float>(&string4, 8) = exe::function_939FC0(assign);
                         string4.length = bitsOf(exe::function_939FB0(assign));
-                        const s32 damageControlOrder = unit2->damageControlOrder;
+                        const s32 damageControlOrder = ::ships::vehicleRepair(unit2).first;
                         float x_3C8{};
                         float x_3CC{};
                         if (damageControlOrder == 4) {

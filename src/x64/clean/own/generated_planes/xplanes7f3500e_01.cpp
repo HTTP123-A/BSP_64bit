@@ -1,3 +1,5 @@
+#include "own/scene/world_state.h"
+#include "own/planes/squadron_record.h"
 // xplanes7f3500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -37,7 +39,7 @@ Object_3* PlaneSquadron_CloneFrom(SessionMessage* self) {
 // 7F3A60
 void PlaneSquadron_ReleaseControlledUnit(PlaneSquadron* self) {
     if (self == g_E188D8.get()) {
-        if (g_E188A8->entityRegistry_19CC->field_4AC != 0) {
+        if (::world::stateOf(g_E188A8->entityRegistry_19CC.get()).active != 0) {
             auto* frontEndManager = g_E198C4.get();
             const s32 requestedInterface = frontEndManager->requestedInterface;
             if (requestedInterface != 43 && requestedInterface != 44 && requestedInterface != 45 && requestedInterface != 41) {
@@ -82,8 +84,8 @@ void enter_7F4BA0(Cpu& c) {
     word68 = edi;
     esi = ecx;
     enter(c, entry - 0x68, game::exe::fn::entity::readState, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x22);  // NetEntity_ReadReplicationState
-    eax = memory<u32>(esi + 0x3CC);
-    memory<u32>(esi + 0x3C8) = eax;
+    eax = game::planes::rosterOf(pointer<game::planes::Squadron>(esi)).count;
+    game::planes::setInitialSize(pointer<game::planes::Squadron>(esi), eax);
     eax = memory<u32>(esi + 0x3D0);
     if (eax == 0) goto at7F4BEE;
     edx = memory<u32>(eax + 0x170);
@@ -93,7 +95,7 @@ void enter_7F4BA0(Cpu& c) {
     memory<u32>(esi + 0x354) = eax;
 at7F4BEE:
     ecx = esi;
-    memory<u32>(esi + 0x3E4) = 1;
+    game::planes::setFormation(pointer<game::planes::Squadron>(esi), 1);
     enter(c, entry - 0x68, game::exe::fn::planes::numberPlanes, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x5F);  // PlaneSquadron_AssignFormationIndices
     eax = memory<u32>(esi + 0xC0);
     if (memory<u32>(eax + 4) != 1) goto at7F4EEC;
@@ -350,10 +352,9 @@ at7F4F74:
     word78 = ecx;
     ecx = entry - 0x38;
     enter(c, entry - 0x78, edx, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x41D);
-    eax = memory<u32>(esi + 0x3CC);
+    eax = game::planes::rosterOf(pointer<game::planes::Squadron>(esi)).count;
     ecx = word5C;
-    memory<u32>(esi + eax * 4 + 0x3D0) = ecx;
-    memory<u32>(esi + 0x3CC) += 1;
+    game::planes::appendMember(pointer<game::planes::Squadron>(esi), pointer<game::planes::Plane>(ecx));
     edi += 1;
     goto at7F4F74;
 at7F4FDA:
@@ -411,6 +412,7 @@ at7F5009:
     memory<u32>(eax) = 0;
     memory<u32>(eax + 4) = game::exe::var::text::initialSize;  // "initialSize"
     enter(c, entry - 0x78, game::exe::fn::saved::readField, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x52A);  // LuaReader_ReadField
+    game::planes::setInitialSize(pointer<game::planes::Squadron>(esi), memory<s32>(esi + 0x3C8));
     eax = (entry - 0x70);
     edx = game::exe::var::text::psFormation;  // "psFormation"
     ecx = 0;
@@ -425,7 +427,7 @@ at7F5009:
     enter(c, entry - 0x78, eax, game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4 + 0x552);
     ecx = word5C;
     eax = (entry - 0x70);
-    memory<u32>(esi + 0x3E4) = ecx;
+    game::planes::setFormation(pointer<game::planes::Squadron>(esi), ecx);
     edx = game::exe::var::text::homeBase;  // "homeBase"
     word54 = (entry - 0x70);
     ecx = 0;
@@ -828,19 +830,6 @@ Unit* ReconPlaneClass_CreateUnitInstance(VehicleClass* self, s32 arg1) {
     return construct;
 }
 
-// 80D9B0
-// to polish: 2 places without a name
-void UnitOrderRing_SetThrottleImmediate(UnitOrderRing* self, float throttle) {
-    s32 readCursor = self->readCursor;
-    while (readCursor != self->writeCursor) {
-        const s32 value = readCursor + 1;
-        at<float>(self, readCursor * 32) = throttle;
-        readCursor = value < 10 ? value : 0;
-    }
-    at<float>(self, readCursor * 32) = throttle;
-    self->currentParamA = throttle;
-}
-
 // 844CE0
 Object_21* Shipyard_FindFreeLiveHangar(Shipyard* self) {
     auto* child_4 = self->field_780.field_4.get();
@@ -962,7 +951,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::planes::BSP_PlaneSquadron_SEntityInitSlotA4), "auto_planes", "PlaneSquadron_SEntityInitSlotA4", enter_7F4BA0},
     {s32(game::exe::fn::ai::BSP_Recon_GroupMembersUnderSquadron), "auto_planes", "Recon_GroupMembersUnderSquadron", enter_805490},
     {EXE_ROW(fn::planes::ReconPlaneClass_CreateUnitInstance), "auto_planes", "ReconPlaneClass_CreateUnitInstance", GAME_MEMBER(ReconPlaneClass_CreateUnitInstance)},
-    {EXE_ROW(fn::planes::BSP_UnitOrderRing_SetThrottleImmediate), "auto_planes", "UnitOrderRing_SetThrottleImmediate", GAME_MEMBER(UnitOrderRing_SetThrottleImmediate)},
     {EXE_ROW(fn::ships::BSP_Shipyard_FindFreeLiveHangar), "auto_planes", "Shipyard_FindFreeLiveHangar", GAME_MEMBER(Shipyard_FindFreeLiveHangar)},
     {EXE_ROW(fn::shipyard::firstLiveHangarObject), "auto_planes", "Shipyard_FirstLiveHangarObject", GAME_MEMBER(Shipyard_FirstLiveHangarObject)},
     {EXE_ROW(fn::planes::Shipyard_OnHangarsLost), "auto_planes", "Shipyard_OnHangarsLost", GAME_MEMBER(Shipyard_OnHangarsLost)},
@@ -974,7 +962,6 @@ extern "C" const x32::Fn k3a_00844CE0 = GAME_MEMBER(Shipyard_FindFreeLiveHangar)
 extern "C" const x32::Fn k3a_00845750 = GAME_MEMBER(Shipyard_FirstLiveHangarObject); extern "C" void k3_00845750(x32::Cpu& c) { k3a_00845750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00848410 = GAME_MEMBER(Shipyard_CollectLiveHangarObjects); extern "C" void k3_00848410(x32::Cpu& c) { k3a_00848410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0084C920 = GAME_MEMBER(SmallReconPlaneUnitInstance_Construct); extern "C" void k3_0084C920(x32::Cpu& c) { k3a_0084C920(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0080D9B0 = GAME_MEMBER(UnitOrderRing_SetThrottleImmediate); extern "C" void k3_0080D9B0(x32::Cpu& c) { k3a_0080D9B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -56,6 +56,11 @@ template <class T> struct Element<Counted<T>> {
 };
 
 // ---- growing array of the game
+// A game array can wrap past the end of the address space.
+template <class T> T* elementAt(Ref<T> base, s32 index) {
+    base.address += static_cast<u32>(index) * static_cast<u32>(sizeof(T));
+    return base.get();
+}
 template <class T> struct Array {
     Ref<T> items;
     s32 count, capacity;
@@ -76,8 +81,7 @@ template <class T> struct Array {
         return nullptr;
     }
     T* place(s32 i) const {                                               // where a new element goes, a 32-bit address as the game computes it (it wraps past 4 GB);
-        Ref<T> to; to.address = items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(T));   // the game's placement new skips a null place
-        return to.address != 0 ? to.get() : nullptr;
+        return elementAt(items, i);
     }
 
     void reserve(s32 wanted) {

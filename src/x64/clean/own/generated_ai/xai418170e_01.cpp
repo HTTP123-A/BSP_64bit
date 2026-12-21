@@ -1,5 +1,6 @@
 // xai418170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/camera_input/view_bridge.h"
 #include "own/auto/checked_iterators.h"
 #include "xai418170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -21,6 +22,7 @@ void CameraMover_DestructBase(CameraMover* self) {
     unitTickElement->field_0 = kTable_CameraMover___;
     exe::UnitTickElement_Destruct(unitTickElement);
     exe::Entity_DestructBase(self);
+    ::camera_input::endMover(self);
 }
 
 // 42A920
@@ -29,15 +31,18 @@ void CameraMover_SetCameraNode(CameraMover* self, s32 arg1) {
 }
 
 // 42A940
-void Camera_SetShakeMax(Camera* self, float x1) {
-    self->field_1C4 = x1;
-    if (self->field_1C0 > x1) self->field_1C0 = x1;
+void Camera_SetShakeMax(Camera* self, float limit) {
+    auto& pose = ::camera_input::mover(self);
+    pose.maximum = limit;
+    if (pose.shake > limit) pose.shake = limit;
+    ::camera_input::publish(self);
 }
 
-// 42A970
-void Camera_SetShakeBase(Camera* self, float x1) {
-    self->field_1C8 = x1;
-    if (x1 > self->field_1C0) self->field_1C0 = x1;
+void Camera_SetShakeBase(Camera* self, float floor) {
+    auto& pose = ::camera_input::mover(self);
+    pose.minimum = floor;
+    if (floor > pose.shake) pose.shake = floor;
+    ::camera_input::publish(self);
 }
 
 // A33020

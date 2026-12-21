@@ -211,21 +211,6 @@ String* STL_StringArrayPair_Construct(String* self, String* string, PodPointerAr
     return self;
 }
 
-// 7BB9A0
-bool Plane_IsLocalInputEnabled(Plane* self) {
-    if (self->field_C0C != 0 && !(self->field_AA0 > 0.0f)) {
-        Object_29* object = pointer<Object_29>(self->field_DEC + 68);
-        if (object->field_0 == 0 || object->field_4 == 1.0f) {
-            auto* squadron = self->squadron.get();
-            if (!squadron || squadron->field_3B0 == 0) {
-                const bool allowsInput = exe::InGameInterface_AllowsInput(self);
-                if (!allowsInput && self->dead == allowsInput) return true;
-            }
-        }
-    }
-    return false;
-}
-
 // 814870
 // to polish: 4 places without a name
 s32 STL_String_Find(Object_11* self, u8* text2, s32 pos, u32 count) {
@@ -567,7 +552,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::rack::hasRound), "lanec_scene", "MBombPlatform_HasRoundOfKind", GAME_MEMBER(MBombPlatform_HasRoundOfKind)},
     {EXE_ROW(fn::scene::STL_StringArrayPair_CopyConstruct), "lanec_scene", "STL_StringArrayPair_CopyConstruct", GAME_MEMBER(STL_StringArrayPair_CopyConstruct)},
     {EXE_ROW(fn::other::STL_StringArrayPair_Construct_0079dd50), "lanec_scene", "STL_StringArrayPair_Construct", GAME_MEMBER(STL_StringArrayPair_Construct)},
-    {EXE_ROW(fn::planes::BSP_Plane_IsLocalInputEnabled), "lanec_scene", "Plane_IsLocalInputEnabled", GAME_MEMBER(Plane_IsLocalInputEnabled)},
     {EXE_ROW(fn::other::STL_String_Find_00814870), "lanec_scene", "STL_String_Find", GAME_MEMBER(STL_String_Find)},
     {EXE_ROW(fn::other::STL_DestroyRangeRefPtrPair_0081C980), "lanec_scene", "STL_DestroyRangeRefPtrPair", GAME_REGISTERS(STL_DestroyRangeRefPtrPair)},
     {EXE_ROW(fn::other::STL_RefPtrVector_Assign_0081e350), "lanec_scene", "STL_RefPtrVector_Assign", GAME_MEMBER(STL_RefPtrVector_Assign)},

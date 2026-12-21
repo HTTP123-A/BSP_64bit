@@ -1,6 +1,9 @@
 // landing_ship.cpp - a landing craft: it asks the nearest base of the enemy for a place on the beach, lowers its ramp, lets the soldiers out and leaves the game.
 #include "../shared/owners.h"
 #include "site_types.h"
+#include "beach.h"
+#include "../physics/physics_types.h"
+#include <unordered_map>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -43,11 +46,9 @@ void leaveLandingPlace(const u8* place) {                                    // 
     if (!soldiers) return;
     struct Node { Ref<Node> next, previous; Ref<LandingEntry> entry; };
     const Node* const end = reinterpret_cast<const Ref<Node>*>(place + 0x200)->get();
-    for (const Node* node = end->next.get(); node != end;) {
-        const Node* const next = node->next.get();
+    for (const Node* node = end->next.get(); node != end; node = node->next.get()) {
         u8* const unit = node->entry->unit ? node->entry->unit.get() : node->entry->otherUnit.get();
         thiscall<void, ::game::exe::fn::manager21D0::clearEntryActive>(soldiers, unit ? unit + 0x1E4 : nullptr);
-        node = next;
     }
 }
 void isWrecked(LandingShip* ship) {
@@ -56,6 +57,68 @@ void isWrecked(LandingShip* ship) {
 }
 
 // ---- on the beach
+struct Settlement {
+    Matrix start, end;
+    float since, gapBefore, gapAfter;
+    int type;
+    bool finished;
+};
+std::unordered_map<LandingShip*, Settlement> settling;
+
+const beach::Hull* hullOf(int type) {
+    return type == 40 ? &beach::higgins : type == 90 ? &beach::daihatsu : nullptr;
+}
+int craftType(LandingShip* ship) {
+    return vcall<s32, 0>(&valueAt<u32>(ship, 0x170));
+}
+bool intact(LandingShip* ship) {
+    return !ship->isDead && !isLeaving(ship) && ship->sinkingSeconds == 0 && ship->health >= ship->fullHealth;
+}
+void settle(LandingShip* ship) {
+    if (!ship->rampIsDown || !intact(ship)) return;
+    auto it = settling.find(ship);
+    if (it != settling.end()) {                                              // another craft stood at this address: a loaded game comes with its ramp down, without lowerRamp
+        const Vec3 &now = ship->standPose.place, &then = it->second.start.place;
+        if (gameTime() < it->second.since || std::fabs(now.x - then.x) + std::fabs(now.z - then.z) > 1.0f) settling.erase(it), it = settling.end();
+    }
+    if (it == settling.end()) {
+        const int type = craftType(ship);
+        const auto* hull = hullOf(type);
+        if (!hull) return;
+        const Matrix start = ship->standPose;
+        auto* world = owners::game<Ref<Game>>()->world.get();
+        auto* land = thiscall<u8*, exe::fn::ocean::BSP_World_LandscapeAt>(world, &start.place);
+        if (!land) return;
+        auto ground = [land](float x, float z) {
+            return thiscall<float, exe::fn::ocean::BSP_Landscape_ForwardLocalHeight>(land, x, z)
+                - *reinterpret_cast<const float*>(land + 0xA8);
+        };
+        const Matrix end = beach::rest(start, *hull, ground);
+        it = settling.emplace(ship, Settlement{start, end, gameTime(), beach::gap(start,*hull,ground),
+                              beach::gap(end,*hull,ground), type, false}).first;
+    }
+    auto& state = it->second;
+    const float elapsed = gameTime() - state.since;
+    if (!state.finished) {
+        ship->standPose = beach::interpolate(state.start, state.end, elapsed);
+        if (elapsed >= 1.5f) {
+            state.finished = true;
+            x32::glog("landing id=%d class=%d gap_m=%.3f->%.3f roll_deg=%.2f->%.2f",
+                      int(ship->Unit::number), state.type, state.gapBefore, state.gapAfter,
+                      beach::angles(state.start).roll*180/kPi, beach::angles(state.end).roll*180/kPi);
+        }
+    }
+    const Matrix& m = ship->standPose;
+    if (ship->ramps) ship->rampPlace = transformed(ship->ramps->pose.place, m);
+    auto* controller = bodyOf(ship);
+    if (!controller || !controller->physics) return;
+    auto* body = static_cast<game::physics::Body*>(controller->physics.get());
+    body->pose = {{axis(m.right), axis(m.up), axis(m.forward)}, m.place};
+    if (body->motion && !body->is(game::physics::kFixed)) {
+        body->motion->before = body->pose;
+        body->motion->speed = body->motion->spin = {};
+    }
+}
 void lowerRamp(LandingShip* ship) {
     struct Node { union { FIELD(0x5C, u8, freshness); FIELD(0x120, Vec3, worldPlace); }; };
     ship->rampIsDown = ship->standsStill = 1;
@@ -63,10 +126,12 @@ void lowerRamp(LandingShip* ship) {
     if (!(node->freshness & 2)) thiscall<void, ::game::exe::fn::node::refreshWorld>(node);
     ship->rampPlace = node->worldPlace;
     ship->standPose = ship->placeInParent;
+    settling.erase(ship);
 }
 void showPlace(u8* vehiclePart, float seconds) {
     auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);
     if (!ship->standsStill) return thiscall<void, ::game::exe::fn::vehicle::showPlace>(vehiclePart, seconds);
+    settle(ship);
     ship->placeInParent = ship->standPose;                                   // the waves do not move it
     ship->worldIsFresh = ship->inverseIsFresh = 0;
     for (Unit* part = ship->firstPart.get(); part; part = part->nextPart.get()) forgetPose(part);
@@ -111,4 +176,15 @@ extern "C" const x32::Fn k3a_0074A990 = GAME_MEMBER(beginLanding); extern "C" vo
 extern "C" const x32::Fn k3a_0074AD90 = GAME_MEMBER(finishLanding); extern "C" void k3_0074AD90(x32::Cpu& c) { k3a_0074AD90(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
+
+float landingFootHeight(void* entity, float x, float z, float ground) {
+    auto* ship = static_cast<LandingShip*>(entity);
+    if (ship->kind != 12 || !ship->standsStill || !ship->rampIsDown || !ship->ramps || !intact(ship)) return ground;
+    const auto* hull = hullOf(craftType(ship));
+    if (!hull) return ground;
+    const auto& ramp = *ship->ramps.get();
+    const float hinge = ramp.pose.place.z > 0 ? ramp.pose.place.z : hull->hinge;
+    const float deck = valueAt<Vec3>(ship, 0x1220).y;
+    return beach::feet(ship->standPose,*hull,deck,hinge,ramp.angle,x,z,ground);
+}
 }  // namespace ships

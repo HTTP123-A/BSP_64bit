@@ -63,7 +63,7 @@ struct Localization {
     u32 field_4;
     s32 field_8;
     s32 field_C;
-    u8 unknown_10[0x4];
+    u32 tableNamesLimit;
     StringMap field_14;
     u8 unknown_18[0x3FFC];
     s32 field_4014;

@@ -163,14 +163,10 @@ struct CommandTarget {
 };
 static_assert(sizeof(CommandTarget) == 0x4);
 struct PlaneSquadronCommandBlock {
-    Ref<Entity> entity_0[22];
-    u8 items_58[2];
-    u8 unknown_5A[0x14A];
-    Ref<Object_30> field_1A4;
-    u8 unknown_1A8[0x7C];
+    Ref<Entity> entity_0[15];
+    u8 unknown_3C[0x1E8];
     Ref<EntityPose> entityPose_224;
-    u8 field_228;
-    u8 unknown_229[0x3];
+    u8 unknown_228[0x4];
 };
 static_assert(sizeof(PlaneSquadronCommandBlock) == 0x22C);
 struct Object_22 {

@@ -3,7 +3,7 @@
 #include "xnetwork75b200_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork75b200 {
+namespace game::xlayout75b200 {
 namespace {
 // 75B200
 SessionMessage65* SessionMessage65_ScalarDelete(SessionMessage65* self, u32 arg1) {
@@ -22,18 +22,6 @@ LuaBinding* function_75B280(LuaBinding* self, u32 arg1) {
 // 75B420
 void SessionMessageRoot_StoreVtable(SessionMessageRoot* self) {
     self->slots = kTable_SessionMessageRoot;
-}
-
-// 75B830
-Object_5* STL_UninitCopy8(Object_4* self, Object_4* object, Object_5* object2, u32, u32, u32) {
-    for (; self != object; ++self) {
-        if (object2) {
-            object2->field_0 = self->field_0;
-            object2->field_4 = self->field_4;
-        }
-        object2 = advance(object2, 8);
-    }
-    return object2;
 }
 
 // 75B880
@@ -189,11 +177,11 @@ void SessionMessage14_Write(Session* self, BitCursor* bitCursor) {
     exe::BitCursor_WriteBoolean(bitCursor, self->nonce268);
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage65_ScalarDelete), "lanec_network", "SessionMessage65_ScalarDelete", GAME_MEMBER(SessionMessage65_ScalarDelete)},
     {EXE_ROW(fn::network::function_75B280), "lanec_network", "function_75B280", GAME_MEMBER(function_75B280)},
     {EXE_ROW(fn::network::BSP_SessionMessageRoot_StoreVtable_0075b420), "lanec_network", "SessionMessageRoot_StoreVtable", GAME_MEMBER(SessionMessageRoot_StoreVtable)},
-    {EXE_ROW(fn::network::STL_UninitCopy8), "lanec_network", "STL_UninitCopy8", GAME_REGISTERS(STL_UninitCopy8)},
     {EXE_ROW(fn::network::SessionMessageModeZero_ScalarDelete), "lanec_network", "SessionMessageModeZero_ScalarDelete", GAME_MEMBER(SessionMessageModeZero_ScalarDelete)},
     {EXE_ROW(fn::network::function_75B900), "lanec_network", "function_75B900", GAME_MEMBER(function_75B900)},
     {EXE_ROW(fn::network::function_75BD30), "lanec_network", "function_75BD30", GAME_MEMBER(function_75BD30)},

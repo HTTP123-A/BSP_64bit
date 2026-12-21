@@ -1,6 +1,8 @@
 // xships81f980_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/wake.h"
 #include "own/auto/checked_iterators.h"
+#include "own/ships/repair_orders.h"
 #include "xships81f980_lc1g_calls.h"
 
 namespace game::xships81f980_lc1g {
@@ -70,19 +72,20 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
                 if (exe::LuaReader_HasKey(&local3.field_4, 0, kText_formaciosGenya)) {
                     exe::LuaReader_EnterKey(&local3.field_4, 0, kText_formaciosGenya);
                     exe::LuaReader_EnterKey(&local3.field_4, 0, kText_pathstuff);
-                    auto* string3 = &self->field_BE8;
-                    s32 value2 = 0;
-                    do {
-                        exe::LuaReader_EnterKey(&local3.field_4, 1, value2);
-                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_point, 5, advance(string3, -16));
-                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_dist, 2, string3);
-                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_dir, 2, advance(string3, -4));
+                    auto& wake = ::ships::vehicleWake(self);
+                    for (int i = 0; i < 40; ++i) {
+                        exe::LuaReader_EnterKey(&local3.field_4, 1, i);
+                        auto sample = wake.points[i];
+                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_point, 5, &sample.x);
+                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_dist, 2, &sample.distance);
+                        exe::LuaReader_ReadField(&local3.field_4, 0, kText_dir, 2, &sample.heading);
+                        wake.points[i] = sample;
                         exe::LuaReader_LeaveKeyThunk(&local3.field_4);
-                        ++value2;
-                        string3 += 3;
-                    } while (value2 < 40);
+                    }
                     exe::LuaReader_LeaveKeyThunk(&local3.field_4);
-                    exe::LuaReader_ReadField(&local3.field_4, 0, kText_actpoint, 1, &self->field_F98);
+                    int current = wake.current;
+                    exe::LuaReader_ReadField(&local3.field_4, 0, kText_actpoint, 1, &current);
+                    wake.current = current;
                     exe::LuaReader_LeaveKeyThunk(&local3.field_4);
                 }
                 auto* weaponDirector_738 = self->weaponDirector_738.get();
@@ -202,110 +205,38 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
         self->field_10C = 0;
     }
     exe::UnitPoseHistoryRing_Fill(&self->field_BD0, &self->field_FC, self->field_104C.characters);
-    self->field_A68 = local3.field_24.vtable;
-    self->field_A6C = local3.field_28;
-    self->field_A70 = local3.field_2C;
-    const float vtable = local3.field_24.vtable;
-    self->field_A74 = 0;
-    self->field_A78 = vtable;
-    self->field_A7C = local3.field_28;
-    self->field_A80 = local3.field_2C;
-    const float vtable2 = local3.field_24.vtable;
-    self->field_A84 = 0;
-    self->field_A88 = vtable2;
-    self->field_A8C = local3.field_28;
-    self->field_A90 = local3.field_2C;
-    self->field_A94 = 0;
-    auto* child_3602 = self->field_360.get();
-    if (child_3602) {
-        auto* child_160 = child_3602->field_160.get();
-        if (child_160) {
-            s32 value_4 = child_160->field_3C.field_4;
-            s32 length2 = addressOf(&child_160->field_3C);
-            local3.field_18.length = length2;
-            checked::checkIteratorRange(value_4, child_160->field_3C.field_8);
-            struct { LuaReader part; u8 rest[8]; } luaReader_{};
-            LuaReader& luaReader = luaReader_.part;
-            Object_21* child_C{};
-            Vec3* rootBoxCentre{};
-            Vec3* rootBoxCentre2{};
-            float y{};
-            Vec3* rootBoxCentre3{};
-            u32 value3{};
-            float z{};
-            Object_21* child_C2{};
-            float y2{};
-            float y3{};
-            float z2{};
-            s32 value5{};
-            float z3{};
-            for (;;) {
-                const s32 length3 = local3.field_18.length;
-                const s32 value_8 = pointer<Object_9>(length3)->field_8;
-                at<s32>(&local3, 32) = value_4;
-                checked::checkIteratorRange(at<u32>(u32(length3), 4), value_8);
-                checked::checkIteratorOwner(length2, length3);
-                if (value_4 == value_8) break;
-                checked::checkIterator(length2 != 0);
-                checked::checkIterator(u32(value_4) < at<u32>(u32(length2), 8));
-                Object_23* object2 = pointer<Object_23>(at<s32>(pointer<char>(value_4), 0));
-                if (object2) {
-                    u32 value6 = 0u;
-                    s32 value4 = 0;
-                    for (;;) {
-                        child_C = object2->field_C.get();
-                        if (!child_C) break;
-                        value3 = (object2->field_10 - s32(addressOf(child_C))) / 44;
-                        if (value6 >= value3) break;
-                        checked::checkIndex<44>(advance(object2, 8), value6);
-                        child_C2 = object2->field_C.get();
-                        value5 = at<s32>(child_C2, value4 + 4);
-                        if (value5 == 8) {
-                            checked::checkIndex<44>(advance(object2, 8), value6);
-                            rootBoxCentre3 = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &luaReader);
-                            y3 = rootBoxCentre3->y;
-                            z3 = rootBoxCentre3->z;
-                            ++value6;
-                            self->field_A68 = rootBoxCentre3->x;
-                            self->field_A6C = y3;
-                            self->field_A70 = z3;
-                            self->field_A74 = 1;
-                            value4 += 44;
-                        }
-                        else if (value5 == 5) {
-                            checked::checkIndex<44>(advance(object2, 8), value6);
-                            rootBoxCentre2 = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &local3.field_4);
-                            y2 = rootBoxCentre2->y;
-                            z2 = rootBoxCentre2->z;
-                            ++value6;
-                            self->field_A88 = rootBoxCentre2->x;
-                            self->field_A8C = y2;
-                            self->field_A90 = z2;
-                            self->field_A94 = 1;
-                            value4 += 44;
-                        }
-                        else {
-                            if (value5 == 6) {
-                                checked::checkIndex<44>(advance(object2, 8), value6);
-                                rootBoxCentre = exe::GeomMeshElement_RootBoxCentre(advance(object2->field_C.get(), value4), &local3.field_24);
-                                y = rootBoxCentre->y;
-                                z = rootBoxCentre->z;
-                                self->field_A78 = rootBoxCentre->x;
-                                self->field_A7C = y;
-                                self->field_A80 = z;
-                                self->field_A84 = 1;
-                            }
-                            ++value6;
-                            value4 += 44;
-                        }
-                    }
-                    value_4 = at<s32>(&local3, 32);
-                }
-                length2 = local3.field_18.length;
-                checked::checkIterator(u32(value_4) < at<u32>(u32(length2), 8));
-                value_4 += 8;
+    auto& crew = ::ships::vehicleRepair(self);
+    crew.resetSpots(local3.field_24.vtable, local3.field_28, local3.field_2C);
+    auto* node = self->field_360.get();
+    if (!node || !node->field_160) return;
+    auto& meshes = node->field_160->field_3C;
+    const u32 owner = addressOf(&meshes);
+    u32 cursor = meshes.field_4;
+    checked::checkIteratorRange(cursor, meshes.field_8);
+    for (;;) {
+        const u32 end = meshes.field_8;
+        checked::checkIteratorRange(meshes.field_4, end);
+        checked::checkIteratorOwner(owner, addressOf(&meshes));
+        if (cursor == end) break;
+        checked::checkIterator(owner != 0);
+        checked::checkIterator(cursor < u32(meshes.field_8));
+        auto* mesh = pointer<Object_23>(*pointer<u32>(cursor));
+        if (mesh) {
+            for (u32 i = 0; mesh->field_C; ++i) {
+                const u32 bytes = u32(mesh->field_10) - mesh->field_C.address;
+                if (i >= u32(s32(bytes) / 44)) break;
+                checked::checkIndex<44>(advance(mesh, 8), i);
+                const int kind = at<s32>(mesh->field_C.get(), i * 44 + 4);
+                auto* spot = crew.spotFor(kind);
+                if (!spot) continue;
+                checked::checkIndex<44>(advance(mesh, 8), i);
+                Vec3 centre{};
+                const auto* point = exe::GeomMeshElement_RootBoxCentre(advance(mesh->field_C.get(), i * 44), &centre);
+                *spot = {point->x, point->y, point->z, 1};
             }
         }
+        checked::checkIterator(cursor < u32(meshes.field_8));
+        cursor += 8;
     }
 }
 

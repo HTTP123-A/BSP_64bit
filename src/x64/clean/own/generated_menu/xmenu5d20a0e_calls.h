@@ -32,13 +32,9 @@ constexpr u32 kText_P = game::exe::var::rdata::rdata_CF1BE0;   // "P/]"
 constexpr u32 kText_Yes_Text = game::exe::var::text::Yes_Text;   // "Yes_Text"
 constexpr u32 kText_dialog_BG_FrameBox = game::exe::var::text::dialog_BG_FrameBox;   // "dialog_BG_FrameBox"
 constexpr u32 kText_globals_accept = game::exe::var::text::globals_accept;   // "globals.accept"
-constexpr u32 kText_globals_back = game::exe::var::text::globals_back;   // "globals.back"
 constexpr u32 kText_globals_dialog_accept = game::exe::var::text::globals_dialog_accept;   // "globals.dialog_accept"
-constexpr u32 kText_globals_dialog_back = game::exe::var::text::globals_dialog_back;   // "globals.dialog_back"
-constexpr u32 kText_globals_dialog_marketplace_pc = game::exe::var::text::globals_dialog_marketplace_pc;   // "globals.dialog_marketplace_pc"
 constexpr u32 kText_globals_dialog_no = game::exe::var::text::globals_dialog_no;   // "globals.dialog_no"
 constexpr u32 kText_globals_dialog_yes = game::exe::var::text::globals_dialog_yes;   // "globals.dialog_yes"
-constexpr u32 kText_globals_marketplace_pc = game::exe::var::text::globals_marketplace_pc;   // "globals.marketplace_pc"
 constexpr u32 kText_globals_no = game::exe::var::text::globals_no;   // "globals.no"
 constexpr u32 kText_globals_yes = game::exe::var::text::globals_yes;   // "globals.yes"
 constexpr u32 kText_ingame_multi_gameclosed_xbox = game::exe::var::text::ingame_multi_gameclosed_xbox;   // "ingame.multi_gameclosed_xbox"
@@ -50,10 +46,7 @@ inline Ref<FrontEndScreen>& g_E1930C = global<Ref<FrontEndScreen>>(game::exe::va
 inline s32& g_E198C4 = global<s32>(game::exe::var::view);
 inline u8& g_F88A30 = global<u8>(game::exe::var::data::gamepadPresent);
 inline Ref<Object_19>& g_F8A2FC = global<Ref<Object_19>>(game::exe::var::networkSession);
-inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline GuiWidget* function_A4D446(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<GuiWidget*>(k3_00A4D446, game::exe::fn::menu::fn_A4D446, 0, {a1, a2, a3, a4, a5}); }
 inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, game::exe::fn::hud::BSP_GuiListbox_SetListener, self, {a1}); }
 inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return callVia<s32>(k3_00A9AC70, game::exe::fn::camera::BSP_GuiListbox_SetInputFilter, self, {a1}); }
 inline s32 GuiListbox_ClearItems(Word self) { return callVia<s32>(k3_00A9BF90, game::exe::fn::hud::BSP_GuiListbox_ClearItems, self); }

@@ -1,6 +1,8 @@
 // xmission702bd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/director/state/progress.h"
 #include "xmission702bd0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -196,53 +198,27 @@ s32 GameUnitSetCommandMessage_IsKind(s32 category) {
     return 1;
 }
 
-// 71D480
-void CommandControllerBase_Destruct(CommandControllerBase* self) {
-    self->table = kTable_CommandControllerBase;
-    self->field_1C.field_0 = kTable_CommandControllerBase_;
-    auto* object = &self->field_1A4;
-    auto* object2 = pointer<Object_14>(0xA);
-    Object_14* object3{};
-    for (;;) {
-        auto* child_0 = object->field_0.get();
-        if (child_0) {
-            callVirtual(child_0, 0, {1});
-            object->field_0.address = 0;
-        }
-        object = advance(object, 4);
-        object3 = advance(object2, -1);
-        if (object2 == pointer<Object_14>(0x1)) break;
-        object2 = object3;
-    }
-    auto* child_38 = self->field_38.get();
-    if (child_38) {
-        callVirtual(child_38, 0, {1});
-        self->field_38.address = addressOf(object3);
-    }
-    exe::destroyArray(&self->field_54, 28, 10, kFunction_5F9640);
-    exe::CallbackOwner_Destroy(&self->field_1C);
-    exe::TickSubnode_BaseCleanup(self);
-}
-
 // 71F290
 Object_16* CommandControllerBase_Update(CommandControllerBase* self, float x1) {
     auto* child_34 = self->field_34.get();
     if (!child_34 || child_34->field_5C == 0 || child_34->field_5D != 0 || child_34->field_60 != 0 || child_34->field_5E != 0) {
         return child_34;
     }
-    auto* child_0 = self->field_1A4.field_0.get();
+    const auto& orders = ::weapons::director::ordersOf(self);
+    auto* child_0 = pointer<Object_15>(addressOf(orders.paths[0].get()));
     if (child_0) {
         child_0->field_30 = g_F87574;
         child_0->field_34 = g_F87578;
         child_0->field_38 = g_F8757C;
     }
-    const float x_40 = self->field_40;
-    if (x_40 >= 0.0f) self->field_40 = x_40 - x1;
-    if (self->field_30 == 0 && self->field_54 != 0) self->field_30 = 1;
-    if (self->field_4C == 0 && self->field_188 != 0 && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {0})) {
+    auto& progress = ::weapons::director::progressOf(self);
+    const float lock = progress.overrideLock;
+    if (lock >= 0.0f) progress.overrideLock = lock - x1;
+    if (progress.active == 0 && orders.slots[0].order) progress.active = 1;
+    if (progress.direct.runs == 0 && orders.override.order && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {0})) {
         exe::WeaponDirector_RaiseOverrideStage(self, 2);
     }
-    if (self->field_44 == 0 && self->field_54 != 0 && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {1})) {
+    if (progress.queue.runs == 0 && orders.slots[0].order && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {1})) {
         exe::WeaponDirector_RaiseCommandStage(self, 2);
     }
     auto* object_16 = g_E188A8.get();
@@ -305,7 +281,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::fn_7037B0), "auto_mission", "function_7037B0", GAME_CDECL(function_7037B0)},
     {EXE_ROW(fn::mission::MessageTimedKeys_Resize), "auto_mission", "MessageTimedKeys_Resize", GAME_MEMBER(MessageTimedKeys_Resize)},
     {EXE_ROW(fn::mission::GameUnitSetCommandMessage_IsKind), "auto_mission", "GameUnitSetCommandMessage_IsKind", GAME_STDCALL(GameUnitSetCommandMessage_IsKind)},
-    {EXE_ROW(fn::director::destructBase), "auto_mission", "CommandControllerBase_Destruct", GAME_MEMBER(CommandControllerBase_Destruct)},
     {EXE_ROW(fn::mission::CommandControllerBase_Update), "auto_mission", "CommandControllerBase_Update", GAME_MEMBER(CommandControllerBase_Update)},
     {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Init), "auto_mission", "CommandTargetDescriptor_Init", GAME_MEMBER(CommandTargetDescriptor_Init)},
     {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Build), "auto_mission", "CommandTargetDescriptor_Build", GAME_MEMBER(CommandTargetDescriptor_Build)},
@@ -315,7 +290,6 @@ extern "C" const x32::Fn k3a_00703170 = GAME_MEMBER(MessageTimedKey_CopyConstruc
 extern "C" const x32::Fn k3a_00703230 = enter_703230; extern "C" void k3_00703230(x32::Cpu& c) { k3a_00703230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00703710 = GAME_STDCALL(function_703710); extern "C" void k3_00703710(x32::Cpu& c) { k3a_00703710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007037B0 = GAME_CDECL(function_7037B0); extern "C" void k3_007037B0(x32::Cpu& c) { k3a_007037B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0071D480 = GAME_MEMBER(CommandControllerBase_Destruct); extern "C" void k3_0071D480(x32::Cpu& c) { k3a_0071D480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721090 = GAME_MEMBER(CommandTargetDescriptor_Build); extern "C" void k3_00721090(x32::Cpu& c) { k3a_00721090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721100 = GAME_MEMBER(CommandTargetDescriptor_Write); extern "C" void k3_00721100(x32::Cpu& c) { k3a_00721100(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721070 = GAME_MEMBER(CommandTargetDescriptor_Init); extern "C" void k3_00721070(x32::Cpu& c) { k3a_00721070(c); }   // K3 direct target

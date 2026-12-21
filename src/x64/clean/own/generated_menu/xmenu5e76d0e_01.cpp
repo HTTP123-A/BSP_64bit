@@ -6,47 +6,6 @@
 
 namespace game::xmenu5e76d0e {
 namespace {
-// 5E76D0
-// to polish: 9 places without a name
-bool MainMenu_CheckLiveSignIn() {
-    auto* xenonSystemManager = g_F8ABE8.get();
-    Object_2 local{};
-    if (!exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) || exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) != 2) {
-        exe::NativeString_Assign(&local.field_14, s32(game::exe::var::strings::empty));
-        exe::NativeString_Assign(&local.field_C, kText_FE_pc_xsm_requireslive);
-        struct { String part; u8 rest[4]; } string_{};
-        String& string = string_.part;
-        at<s32>(&string, 8) = 1;
-        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
-        auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
-        exe::MenuPromptScreen_Raise(singleton, 2, &local.field_C, 2, 0, 0, &local.field_14, 0, 0, string.length, string.characters, at<s32>(&string, 8));
-        local.field_C.destroy();
-        local.field_14.destroy();
-        return false;
-    }
-    callVirtual(g_F8A2FC.get(), 104, {0});
-    callVirtual(g_F8A2FC.get(), 54, {1});
-    callVirtual(g_F8A2FC.get(), 14);
-    auto* result = callVirtual<Object_5*>(g_F8A2FC.get(), 32);
-    auto* child_4 = result->field_4.get();
-    auto* child_42 = (*child_4).get();
-    checked::checkIterator(addressOf(child_42) != addressOf(child_4));
-    const s32 value_20 = child_42->field_C.field_20;
-    auto* object = as<Object_10>(advance(g_E188A8.get(), 1616));
-    object->field_48 = child_42->field_C.field_1C;
-    object->field_4C = value_20;
-    auto* object2 = child_42->field_C.field_14 < 16u ? &child_42->field_C : child_42->field_C.field_0.get();
-    exe::NativeString_Assign(advance(&local.field_3, 1), object2);
-    exe::PlayerProfile_SetDisplayName(advance(g_E188A8.get(), 1616), advance(&local.field_3, 1));
-    as<String>(advance(&local.field_3, 1))->destroy();
-    auto* object3 = as<Object_11>(advance(g_E188A8.get(), 1616));
-    object3->field_59 = exe::XenonSystemManager_GetCommunicationPrivilege(g_F8ABE8, &local.field_3);
-    g_E188A8->field_6A8 = child_42->field_C.field_2C;
-    exe::Game_RequestState(g_E188A8, 6);
-    exe::Game_RequestState(g_E188A8, 7);
-    return true;
-}
-
 // 5E97D0
 // to polish: 7 places without a name, block left with break
 Object_17* MultiMainMenuScreen_HandleGuiEvent(MultiMainMenuScreen* self, s32 extra, GuiWidget* guiWidget) {
@@ -690,7 +649,6 @@ void enter_5EBC90(Cpu& c) { enterPrivate(c, 2, [&] { return MultiModeSelectorScr
 void enter_5EC5B0(Cpu& c) { enterPrivate(c, 0, [&] { return MultiModeSelectorScreen_Enter(incoming<MultiModeSelectorScreen*>(c.ecx), incoming<u32>(c.ebx)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::MainMenu_CheckLiveSignIn), "auto_menu", "MainMenu_CheckLiveSignIn", GAME_STDCALL(MainMenu_CheckLiveSignIn)},
     {s32(game::exe::fn::hud::BSP_MultiMainMenuScreen_HandleGuiEvent), "auto_menu", "MultiMainMenuScreen_HandleGuiEvent", enter_5E97D0},
     {s32(game::exe::fn::hud::BSP_MultiMainMenuScreen_Update), "auto_menu", "MultiMainMenuScreen_Update", enter_5EA2D0},
     {EXE_ROW(fn::menu::MultiModeSelectorWidgetListener_Current0C), "auto_menu", "MultiModeSelectorWidgetListener_Current0C", GAME_MEMBER(MultiModeSelectorWidgetListener_Current0C)},

@@ -88,7 +88,7 @@ B="$M/_backup_game64/${O}_$T"; SB="$SV/$T"
 
 # free space: backup of what is replaced + saves, with 20% slack
 need=0
-while IFS= read -r -d '' f; do [ -f "$G/$f" ] && need=$((need + $(stat -c %s "$G/$f"))); done < "$TMPD/list"
+need=$(cd "$G" && xargs -0 -r stat -c %s < "$TMPD/list" 2>/dev/null | awk '{s+=$1} END{printf "%.0f", s}'); need=${need:-0}   # one process for all files (one each took 10 minutes)
 need=$((need + $(du -sb "$G/user" | cut -f1) * 2 + 1048576)); need=$((need + need / 5))
 for d in "$M/_backup_game64" "$SV"; do
   free=$(df -Pk "$d" | awk 'NR==2{print $4*1024}'); [ "$free" -ge "$need" ] || die "not enough free space on $d (need $need, free $free)"

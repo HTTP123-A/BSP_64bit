@@ -1,5 +1,6 @@
 // xsave437ea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/script/lua_handles.h"
 #include "xsave437ea0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -201,7 +202,7 @@ void MissionSave_EncodeEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 ar
     char* characters{};
     do {
         exe::LuaObject_GetByNativeString(&luaObject2, &luaObject, &missionSave);
-        auto* toUserdata = exe::LuaObject_ToUserdata(&luaObject);
+        auto* toUserdata = script::unitOnly(exe::LuaObject_ToUserdata(&luaObject));      // the exe took an effect for a unit, too, and saved a wrong number
         char* characters2{};
         s32 length2{};
         if (!toUserdata) {

@@ -1,5 +1,6 @@
 // xships9eb4d1_lc5_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/weapons/director/state/settings.h"
 #include "xships9eb4d1_lc5_calls.h"
 #include "../auto/plain_support.h"
 
@@ -968,7 +969,7 @@ at9F2AC9:
     ecx = memory<u32>(ebp);
     ecx = memory<u32>(ecx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0xF1F);  // UnitInstance_WeaponDirectorDirect
-    setLow(eax, memory<u8>(eax + 0x221));
+    setLow(eax, ::weapons::director::settingsOf(eax).antiAir);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(ebp + 0x12B8) = u8(u8(eax));
     if (zero) goto at9F2B0A;
@@ -982,7 +983,7 @@ at9F2B0A:
     ecx = memory<u32>(ebp);
     ecx = memory<u32>(ecx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0xF58);  // UnitInstance_WeaponDirectorDirect
-    setLow(eax, memory<u8>(eax + 0x220));
+    setLow(eax, ::weapons::director::settingsOf(eax).artillery);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(ebp + 0x12B9) = u8(u8(eax));
     if (zero) goto at9F2B43;
@@ -998,7 +999,7 @@ at9F2B43:
     ecx = memory<u32>(ebp);
     ecx = memory<u32>(ecx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0xF99);  // UnitInstance_WeaponDirectorDirect
-    if (memory<u8>(eax + 0x223) == 0) goto at9F2B69;
+    if (::weapons::director::settingsOf(eax).depthCharges == 0) goto at9F2B69;
     eax = 1;
     goto at9F2B6B;
 at9F2B69:
@@ -1021,7 +1022,7 @@ at9F2B90:
     ecx = memory<u32>(ebp);
     ecx = memory<u32>(ecx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0xFED);  // UnitInstance_WeaponDirectorDirect
-    if (memory<u8>(eax + 0x222) == 0) goto at9F2BBD;
+    if (::weapons::director::settingsOf(eax).torpedoes == 0) goto at9F2BBD;
     eax = 1;
     goto at9F2BBF;
 at9F2BBD:
@@ -1162,22 +1163,22 @@ at9F2DF7:
     edx = memory<u32>(ebp);
     ecx = memory<u32>(edx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0x1245);  // UnitInstance_WeaponDirectorDirect
-    eax = memory<u8>(eax + 0x221);
+    eax = ::weapons::director::settingsOf(eax).antiAir;
     ecx = memory<u32>(ebp);
     memory<u8>(ebp + 0x12B8) = u8(u8(eax));
     ecx = memory<u32>(ecx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0x1260);  // UnitInstance_WeaponDirectorDirect
-    setLow(edx, memory<u8>(eax + 0x220));
+    setLow(edx, ::weapons::director::settingsOf(eax).artillery);
     eax = memory<u32>(ebp);
     memory<u8>(ebp + 0x12B9) = u8(u8(edx));
     ecx = memory<u32>(eax + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0x127A);  // UnitInstance_WeaponDirectorDirect
-    setLow(ecx, memory<u8>(eax + 0x223));
+    setLow(ecx, ::weapons::director::settingsOf(eax).depthCharges);
     edx = memory<u32>(ebp);
     memory<u8>(ebp + 0x12BB) = u8(u8(ecx));
     ecx = memory<u32>(edx + 0xAA8);
     enter(c, esp, game::exe::fn::unitInstance::weaponDirectorDirect, game::exe::fn::shipAi::approachFrameState + 0x1294);  // UnitInstance_WeaponDirectorDirect
-    setLow(eax, memory<u8>(eax + 0x222));
+    setLow(eax, ::weapons::director::settingsOf(eax).torpedoes);
     { const u8 result = u8(u8(eax)); zero = result == 0; }
     memory<u8>(ebp + 0x12BA) = u8(u8(eax));
     if (zero) goto at9F2E6E;

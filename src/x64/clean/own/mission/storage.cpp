@@ -11,6 +11,7 @@ namespace mission {
 namespace {
 constexpr u8 kMask[] = {0xC7, 0x04, 0x0F, 0x48, 0xFE, 0x4C};
 constexpr u32 kLengthSize = 4;
+u8* blockBuffer(u32 size) { return static_cast<u8*>(game::allocate(size)); }
 void mask(u8* block) { for (size_t i = 0; i < sizeof kMask; ++i) block[i] ^= kMask[i]; }
 bool isPlainText(const files::Content& file) {
     const std::string start(static_cast<const char*>(file.data), 4);
@@ -73,10 +74,10 @@ void Storage::forgetFile() {
     fileText = {};
     call(exe::fn::mission::closeScripts, scripts);
 }
-void Storage::ask(const String& text, bool hasYes, bool hasNo, bool hasOk) {
+void Storage::ask(const String& text, u8 hasYes, u8 hasNo, u8 hasOk) {
     hasPrompt = 1;
     isPromptShown = 0;
-    prompt.assign(text.view());
+    prompt.assign(text);
     promptHasYes = hasYes;
     promptHasNo = hasNo;
     promptHasOk = hasOk;
@@ -89,17 +90,20 @@ void Storage::setAnswer(s32 to) {
 
 // ---- writing
 void Storage::openBlock() {
-    setRef(block, static_cast<u8*>(game::allocate(kBlockSize)));
+    setRef(block, blockBuffer(kBlockSize));
     blockUsed = 0;
     writeState = 1;
 }
 void Storage::packBlock() {
-    const s32 most = blockUsed + blockUsed / 1000 + 12;                   // what zlib may need
-    u32 size = static_cast<u32>(most);
-    auto* packed = static_cast<u8*>(game::allocate(size));
+    const s32 adjustment = static_cast<s32>(blockUsed * -0.0010000000474974513);
+    u32 size = static_cast<u32>(blockUsed) - adjustment + 12;
+    auto* packed = blockBuffer(size);
     game::callRegisters(exe::fn::mission::pack, packed, &size, {block.get(), blockUsed});
+    auto* exact = blockBuffer(size);
+    std::memcpy(exact, packed, size);
+    game::release(packed);
     Block item{{}, size};
-    setRef(item.data, packed);
+    setRef(item.data, exact);
     blocks.append(item);
     blockUsed = 0;
 }
@@ -108,7 +112,7 @@ void Storage::finishFile() {
     game::release(block.get());
     u32 size = 0;
     for (const Block& item : blocks) size += kLengthSize + item.size;
-    u8* at = static_cast<u8*>(game::allocate(size));
+    u8* at = blockBuffer(size);
     setRef(block, at);
     blockUsed = static_cast<s32>(size);
     for (const Block& item : blocks) {

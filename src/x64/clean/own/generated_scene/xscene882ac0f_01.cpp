@@ -1,5 +1,6 @@
 // xscene882ac0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "own/auto/checked_iterators.h"
 #include "xscene882ac0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -86,9 +87,9 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
     }
     if (!callVirtual<bool>(g_109CEEC.get(), 2, {advance(&string3, 200)})) {
         auto* object_7 = g_E188A8.get();
-        string3.length = bitsOf(object_7->field_7128 - object_7->field_711C);
+        string3.length = bitsOf(::map::edgeOf(object_7).east - ::map::edgeOf(object_7).west);
         const s32 length5 = string3.length;
-        string3.length = bitsOf(object_7->field_7124 - object_7->field_7130);
+        string3.length = bitsOf(::map::edgeOf(object_7).north - ::map::edgeOf(object_7).south);
         exe::TerrainHeightField_LoadTdt(landscape->terrainHeightField_3D0, advance(&string3, 208), advance(&string3, 48), advance(&string3, 224), string3.length, length5, 0, 255.0f);
     }
     else {
@@ -104,10 +105,10 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
         auto* result = callVirtual<Object_9*>(landscape->field_41C.get(), 2, {0, 1.0f});
         landscape->field_420.address = addressOf(result);
         auto* object_72 = g_E188A8.get();
-        at<float>(&string3, 8) = object_72->field_7128 - object_72->field_711C;
+        at<float>(&string3, 8) = ::map::edgeOf(object_72).east - ::map::edgeOf(object_72).west;
         const s32 value2 = at<s32>(&string3, 8);
         auto* terrainHeightField_3D0 = landscape->terrainHeightField_3D0.get();
-        at<float>(&string3, 8) = object_72->field_7124 - object_72->field_7130;
+        at<float>(&string3, 8) = ::map::edgeOf(object_72).north - ::map::edgeOf(object_72).south;
         exe::TerrainHeightField_AttachModel(terrainHeightField_3D0, string, result, at<s32>(&string3, 8), value2, &landscape->field_74);
         if (g_E188A8->field_19F0) {
             auto* result2 = callVirtual<Node*>(callVirtual<Object_11*>(landscape->terrainHeightField_3D0.get(), 16), 4, {6, 0});

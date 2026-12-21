@@ -1,3 +1,4 @@
+#include "own/scene/world_state.h"
 // xscene407a50_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
@@ -357,7 +358,7 @@ void Gun_SetupFromDescriptor(Gun* self) {
         }
     }
     auto* descriptor = self->descriptor.get();
-    if (descriptor->field_4A4 != 0) {
+    if (::world::stateOf(descriptor).chainMode != 0) {
         self->yawNode.address = 0;
         self->pitchNode.address = 0;
         self->node_3C4.address = 0;
@@ -794,6 +795,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::STL_SoundSampleTree_AllocateNode), "lanec_scene", "STL_SoundSampleTree_AllocateNode", GAME_STDCALL(STL_SoundSampleTree_AllocateNode)},
     {EXE_ROW(fn::effects::BSP_ParticleManagerPointers_RemoveSwapLast), "lanec_scene", "ParticleManagerPointers_RemoveSwapLast", GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast)},
 };
+extern "C" const x32::Fn k3a_0072E6D0 = GAME_MEMBER(Gun_SetupFromDescriptor); extern "C" void k3_0072E6D0(x32::Cpu& c) { k3a_0072E6D0(c); }   // K3 direct target (W1 fix: on at 72E6D0, the world's chainMode is in its owner)
 extern "C" const x32::Fn k3a_0043F8E0 = GAME_MEMBER(function_43F8E0); extern "C" void k3_0043F8E0(x32::Cpu& c) { k3a_0043F8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00553300 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00553300(x32::Cpu& c) { k3a_00553300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00556C20 = GAME_STDCALL(STL_xlen_throw_556C20); extern "C" void k3_00556C20(x32::Cpu& c) { k3a_00556C20(c); }   // K3 direct target

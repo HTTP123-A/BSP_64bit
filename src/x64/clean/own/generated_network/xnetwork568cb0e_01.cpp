@@ -3,7 +3,7 @@
 #include "xnetwork568cb0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork568cb0e {
+namespace game::xlayout568cb0e {
 namespace {
 // 568CB0
 void MultiSessionBrowserScreen_BackFromResults() {
@@ -78,20 +78,6 @@ void MultiSessionBrowserScreen_SelectToggle(MultiSessionBrowserScreen* self, s32
 void Singleton00F8894C_ClearBase(Singleton00F8894C* self) {
     g_F8894C = 0;
     self->field_0 = kText_A;
-}
-
-// 569F30
-Object_9* function_569F30(Object_9* self, u32 arg1, Object_10* object) {
-    self->field_0.address = 0;
-    if (object && arg1 != 0u) {
-        const u32 value_18 = object->field_18;
-        auto* child_0 = &object->field_4;
-        auto* object2 = value_18 < 8u ? child_0 : child_0->field_0.get();
-        if (addressOf(object2) <= arg1 && value_18 >= 8u) child_0 = child_0->field_0.get();
-    }
-    self->field_0.address = addressOf(object);
-    self->field_4 = arg1;
-    return self;
 }
 
 // 56A870
@@ -179,34 +165,6 @@ void function_56AC40(Object_20* self) {
     child_43->field_8.address = addressOf(child_43);
 }
 
-// 56B0F0
-// to polish: 3 places without a name
-Object_23* function_56B0F0(Object_22* self, u32 arg1, s32 arg2) {
-    u32 value = arg1 | 7;
-    if (value <= 0x7FFFFFFEu) {
-        const u32 value_18 = self->field_18;
-        const u32 value2 = value_18 >> 1;
-        if (highProductUnsigned(0xAAAAAAABu, value) >> 1 < value2 && value_18 <= u32(0x7ffffffe - s32(value2))) value = value2 + value_18;
-    }
-    else {
-        value = arg1;
-    }
-    auto* result = exe::function_567EE0(value + 1);
-    if (arg2 != 0) {
-        auto* object = self->field_18 < 8u ? &self->field_4 : pointer<Object_23>(at<s32>(&self->field_4, 0));
-        exe::function_BF672C(result, value * 2 + 2, object, arg2 * 2);
-    }
-    if (self->field_18 >= 8u) exe::free(at<s32>(&self->field_4, 0));
-    auto* object2 = &self->field_4;
-    object2->items_0[0] = 0;
-    at<s32>(object2, 0) = addressOf(result);
-    self->field_18 = value;
-    self->field_14 = arg2;
-    if (value < 8u) result = object2;
-    result->items_0[arg2] = 0;
-    return result;
-}
-
 // 56B610
 // to polish: block left with break
 void MultiSessionBrowserScreen_MoveSelection(MultiSessionBrowserScreen* self, GuiScroller* guiScroller, GuiListbox* guiListbox, GuiWidget* guiWidget, s32 arg4) {
@@ -286,31 +244,28 @@ void MultiSessionBrowserScreen_MoveSelection(MultiSessionBrowserScreen* self, Gu
     }
 }
 
+
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_BackFromResults), "auto_network", "MultiSessionBrowserScreen_BackFromResults", GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults)},
     {EXE_ROW(fn::network::BSP_SessionSearchResult_CopyConstruct), "auto_network", "SessionSearchResult_CopyConstruct", GAME_MEMBER(SessionSearchResult_CopyConstruct)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_GetSelectedXuid), "auto_network", "MultiSessionBrowserScreen_GetSelectedXuid", GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedXuid)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_SelectToggle), "auto_network", "MultiSessionBrowserScreen_SelectToggle", GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle)},
     {EXE_ROW(fn::network::Singleton00F8894C_ClearBase), "auto_network", "Singleton00F8894C_ClearBase", GAME_MEMBER(Singleton00F8894C_ClearBase)},
-    {EXE_ROW(fn::network::fn_569F30), "auto_network", "function_569F30", GAME_MEMBER(function_569F30)},
     {EXE_ROW(fn::network::BSP_SessionRecord_LessBySortKey), "auto_network", "SessionRecord_LessBySortKey", GAME_MEMBER(SessionRecord_LessBySortKey)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FocusList), "auto_network", "MultiSessionBrowserScreen_FocusList", GAME_MEMBER(MultiSessionBrowserScreen_FocusList)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_ReturnToList), "auto_network", "MultiSessionBrowserScreen_ReturnToList", GAME_MEMBER(MultiSessionBrowserScreen_ReturnToList)},
     {EXE_ROW(fn::network::fn_56AC40), "auto_network", "function_56AC40", GAME_MEMBER(function_56AC40)},
-    {EXE_ROW(fn::network::fn_56B0F0), "auto_network", "function_56B0F0", GAME_MEMBER(function_56B0F0)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_MoveSelection), "auto_network", "MultiSessionBrowserScreen_MoveSelection", GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection)},
 };
 extern "C" const x32::Fn k3a_00568D40 = GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedXuid); extern "C" void k3_00568D40(x32::Cpu& c) { k3a_00568D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568CB0 = GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults); extern "C" void k3_00568CB0(x32::Cpu& c) { k3a_00568CB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568DF0 = GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle); extern "C" void k3_00568DF0(x32::Cpu& c) { k3a_00568DF0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00569F30 = GAME_MEMBER(function_569F30); extern "C" void k3_00569F30(x32::Cpu& c) { k3a_00569F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056A870 = GAME_MEMBER(SessionRecord_LessBySortKey); extern "C" void k3_0056A870(x32::Cpu& c) { k3a_0056A870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056AA70 = GAME_MEMBER(MultiSessionBrowserScreen_FocusList); extern "C" void k3_0056AA70(x32::Cpu& c) { k3a_0056AA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056AAD0 = GAME_MEMBER(MultiSessionBrowserScreen_ReturnToList); extern "C" void k3_0056AAD0(x32::Cpu& c) { k3a_0056AAD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056AC40 = GAME_MEMBER(function_56AC40); extern "C" void k3_0056AC40(x32::Cpu& c) { k3a_0056AC40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056B610 = GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection); extern "C" void k3_0056B610(x32::Cpu& c) { k3a_0056B610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568CE0 = GAME_MEMBER(SessionSearchResult_CopyConstruct); extern "C" void k3_00568CE0(x32::Cpu& c) { k3a_00568CE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0056B0F0 = GAME_MEMBER(function_56B0F0); extern "C" void k3_0056B0F0(x32::Cpu& c) { k3a_0056B0F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

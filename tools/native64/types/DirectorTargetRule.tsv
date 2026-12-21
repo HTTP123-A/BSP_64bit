@@ -1,0 +1,17 @@
+type	DirectorTargetRule
+shell	GunDirector	0x240
+native	TargetRule
+field	0x0	23C	-	-	ignore(the base director and the watched target stay in the shell)
+field	0x23C	1	oldIsPrimary	isPrimary	copy
+field	0x23D	1	oldShowsTarget	showsTarget	copy
+field	0x23E	2	-	-	ignore(the base director and the watched target stay in the shell)
+row	8363E0	constructWithGuns	make
+row	8366D0	constructOfShip	make
+row	835F10	destruct	end
+row	8355F0	shownTarget	use
+row	835860	setFireTarget	use
+row	836240	storeFireTarget	use
+row	8360C0	showSettings	use
+row	836510	visitSettings	use
+row	836680	copyFrom	use
+row	9F5DA0	lookForTarget	use	through(autoTarget)

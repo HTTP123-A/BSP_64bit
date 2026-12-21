@@ -75,58 +75,6 @@ void ShipSystems_SinkSprayEffect(ShipSystems* self) {
     }
 }
 
-// 93AA90
-// to polish: 4 places without a name
-void RepairTask_SetSectionFailureEffect(RepairTask* self, s32 arg1, s32 arg2, s32 arg3) {
-    PointEffect pointEffect{};
-    pointEffect.field_0 = arg3;
-    if (part<u8>(pointEffect.field_0, 0) == 0) {
-        checked::checkIndex<4>(&self->fireTick30, arg1);
-        auto* child_4 = self->fireTick30.field_4.get();
-        const s32 value = s32(u32(arg1) * 4);
-        if (at<s32>(child_4, value) != 0) {
-            checked::checkIndex<4>(&self->fireTick30, arg1);
-            PointEffect* pointEffect2 = pointer<PointEffect>(at<s32>(self->fireTick30.field_4, value));
-            exe::PointEffect_StopChildren(pointEffect2);
-            pointEffect2->field_9 = 1;
-            checked::checkIndex<4>(&self->fireTick30, arg1);
-            exe::EffectReference_AdoptWithoutRetain(advance(self->fireTick30.field_4, value), 0);
-        }
-    }
-    else {
-        auto* object = &self->fireTick30;
-        checked::checkIndex<4>(&self->fireTick30, arg1);
-        const u32 value2 = at<s32>(object->field_4, s32(u32(arg1) * 4)) != 0 ? game::exe::var::data::data_E186EC : 0u;
-        if (value2 == 0u) {
-            auto* damageSection = exe::UnitTickableEntity_FindDamageSection(self->waterTick2c, arg1, arg2);
-            if (damageSection) {
-                auto* damageSection2 = (*damageSection).get();
-                if (damageSection2) {
-                    const s32 value3 = addressOf(&damageSection2->field_18.field_C);
-                    Object_4* object2 = pointer<Object_4>(bitsOf(damageSection2->field_18.field_C) != 0u ? -1 : 0);
-                    if (addressOf(object2) & 0xE17BF8u) {
-                        auto* waterTick2c = self->waterTick2c.get();
-                        if (waterTick2c->field_4A4 != 0) {
-                            const s32 value_4A4 = waterTick2c->field_4A4;
-                            Object_2 local{};
-                            local.field_10 = 0;
-                            local.field_C = 0;
-                            local.field_8 = 1;
-                            local.field_4.address = addressOf(&damageSection2->field_18);
-                            local.table = addressOf(object2);
-                            pointEffect.field_0 = addressOf(&local);
-                            exe::function_440490(&local, value3);
-                            auto* create = exe::PointEffect_Create(&pointEffect, value_4A4, local.table, local.field_4, local.field_8, local.field_C, local.field_10);
-                            exe::RetainedReference_Assign(exe::function_80E620(object, arg1), create);
-                            exe::RefPtrSlot_Release(&pointEffect);
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 // 94F9E0
 void SingleEffectEntity_Update(SingleEffectEntity* self, u32) {
     const u32 value = self->field_1E4 ? -1 : 0;
@@ -326,7 +274,6 @@ void function_95A680() {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::shipSystems::sinkSprayEffect), "auto_effects", "ShipSystems_SinkSprayEffect", GAME_MEMBER(ShipSystems_SinkSprayEffect)},
-    {EXE_ROW(fn::effects::RepairTask_SetSectionFailureEffect), "auto_effects", "RepairTask_SetSectionFailureEffect", GAME_MEMBER(RepairTask_SetSectionFailureEffect)},
     {EXE_ROW(fn::effects::SingleEffectEntity_Update), "auto_effects", "SingleEffectEntity_Update", GAME_MEMBER(SingleEffectEntity_Update)},
     {EXE_ROW(fn::effects::fn_952B60), "auto_effects", "function_952B60", GAME_MEMBER(function_952B60)},
     {EXE_ROW(fn::other::copy_44_00952df0), "auto_effects", "copy_44", GAME_CDECL(copy_44)},

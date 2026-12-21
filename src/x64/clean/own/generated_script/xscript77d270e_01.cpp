@@ -1,5 +1,6 @@
 // xscript77d270e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
 #include "xscript77d270e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -28,7 +29,7 @@ void UnitInstance_OnKilledLua(SpawnPoint* self) {
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     s32 value2{};
-    if (self->field_70 == 1 && self->field_2C8 != 0) {
+    if (self->field_70 == 1 && ::units::roleOf(self).lastHit.attackerId != 0) {
         auto* get = exe::MissionEntityLock_Get(spawnPoint);
         auto* child_4 = get->field_4.get();
         at<s32>(&string, 8) = kTable_WarningManager;
@@ -38,7 +39,9 @@ void UnitInstance_OnKilledLua(SpawnPoint* self) {
             ++child_4->field_18;
         }
         string.construct(pointer<char>(kText_LastBanto));
-        const s32 luaThisTableEntry = exe::Unit_LuaThisTableEntry(&self->field_2B0, &luaObject2);
+        OnGameStack<u8, 0x1C> watcher;                                   // the exe's watcher at +2B0, as a guest copy (DESIGN H1 12 B3): 77CD80 reads its id
+        ::units::attackerWatcherAt(watcher.get(), self);
+        const s32 luaThisTableEntry = exe::Unit_LuaThisTableEntry(watcher.get(), &luaObject2);
         exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_SetObject(exe::MissionEntity_LuaSelfObject(self, &luaObject), &string, luaThisTableEntry)));
         string.destroy();
         if (!child_4) {
@@ -62,7 +65,7 @@ void MissionEntity_AttachLuaSelfWithResourceUsage(MParatrooper* self, s32 extra)
     auto* child_C0 = self->field_C0.get();
     if (child_C0 && child_C0->field_4 == 1) {
         const float floatOrDefault = exe::ScenePropertyBag_GetFloatOrDefault(child_C0->scenePropertyBag_8, kText_ResourceUsage, 0);
-        self->field_304 = floatOrDefault;
+        ::units::roleOf(self).cost = floatOrDefault;
         if (floatOrDefault != 0.0f) exe::PropertyMap_EraseByName(self->field_C0->scenePropertyBag_8, extra, kText_ResourceUsage);
     }
 }

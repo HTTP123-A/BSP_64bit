@@ -2,24 +2,28 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa93750e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/input/binding_bridge.h"
+#include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa93750e {
 namespace {
 // A93750
-void InputManager_InstallActionBinding(InputManager* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, float x8) {
-    InputAction* inputAction = pointer<InputAction>(arg1 * 48 + self->field_4);
-    auto* inputBindingVector = &inputAction->currentDown;
-    if (inputAction->currentDown.field_4 <= arg2) exe::InputBindingVector_Resize(inputBindingVector, arg2 + 1);
-    auto* object = as<Object_5>(advance(inputBindingVector->field_0.get(), arg2 * 52));
-    object->field_4 = arg3;
-    object->field_8 = arg4;
-    object->field_C = arg5;
-    object->field_10 = arg6;
-    object->field_1 = arg3 == 2;
-    object->field_14 = arg7;
-    object->field_30 = x8;
-    exe::InputAction_RebindDeviceReferences(inputAction);
+void InputManager_InstallActionBinding(InputManager* self, s32 actionIndex, s32 index, s32 kind,
+                                       s32 number, u32 device, u32 control, u32 flags, float sensitivity) {
+    auto* action = pointer<::input::Action>(self->field_4 + u32(actionIndex) * 48u);
+    ::input::BindingEdit edit(&action->bindings);
+    if (edit.value.count <= index)
+        exe::InputBindingVector_Resize(&action->bindings, s32(u32(index) + 1u));
+    auto* item = edit.at(index);
+    item->deviceClass = kind;
+    item->deviceNumber = number;
+    item->device.address = device;
+    item->control = control;
+    item->isCurved = kind == 2;
+    std::memcpy(item->scaleFlags.data(), &flags, sizeof flags);
+    item->sensitivity = sensitivity;
+    exe::InputAction_RebindDeviceReferences(action);
 }
 
 // A93830
@@ -48,100 +52,31 @@ void InputManager_UnregisterAction(InputManager* self, s32 extra, s32 arg1) {
 }
 
 // A93940
-Object_8* NativeInputActionRecord_Construct(Object_8* self) {
-    self->field_0 = 0;
-    self->field_1 = 0;
-    self->field_4 = 0;
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    self->field_14 = 0;
-    self->field_18 = 0;
-    self->field_2C.address = 0;
-    auto* child_2C = self->field_2C.get();
-    self->field_1C = 0.0f;
-    self->field_20 = 0;
-    self->field_24 = 0.0f;
-    self->field_28 = 0;
-    if (!child_2C) return self;
-    child_2C->field_8 = 0;
-    child_2C->field_A = 0;
-    child_2C->field_B = 0;
-    child_2C->field_D = 0;
-    child_2C->field_E = 0;
-    child_2C->field_F = 0;
-    child_2C->field_10 = 0;
-    child_2C->field_9 = 0;
-    child_2C->field_C = 0;
-    child_2C->field_11 = 0;
-    child_2C->field_12 = 0;
-    child_2C->field_13 = 0;
-    child_2C->field_14 = 0.0f;
-    child_2C->field_18 = 0.0f;
-    child_2C->field_1C = 0.0f;
-    child_2C->field_20 = 0.0f;
-    return self;
+::input::Action* NativeInputActionRecord_Construct(::input::Action* action) {
+    action->unknown00 = 0;
+    action->isActive = false;
+    action->contexts = {};
+    action->bindings = {};
+    action->listener.address = 0;
+    action->valueBefore = action->value = 0.0f;
+    action->downBefore = action->down = false;
+    return action;
 }
 
 // A939C0
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
-void enter_A939C0(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
-    bool zero = false;
-    const u32 entry = c.esp;
-    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
-    word4 = 0xFFFFFFFFu;
-    word8 = game::exe::fn::eh::BSP_NativeInputActionRecord_Destroy;
-    eax = memory<u32>(x32::g_fs);
-    wordC = eax;
-    memory<u32>(x32::g_fs) = (entry - 0xC);
-    word10 = ecx;
-    word14 = esi;
-    esi = ecx;
-    word18 = edi;
-    word10 = esi;
-    edi = memory<u32>(esi + 0x2C);
-    { const u32 result = u32(edi); zero = result == 0; }
-    word4 = 1;
-    if (zero) goto atA93A0A;
-    eax = edi + 4;
-    word1C = eax;
-    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x37);
-    if (eax != 0) goto atA93A03;
-    edx = memory<u32>(edi);
-    eax = memory<u32>(edx);
-    ecx = edi;
-    enter(c, entry - 0x18, eax, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x43);
-atA93A03:
-    memory<u32>(esi + 0x2C) = 0;
-atA93A0A:
-    edi = esi + 0x10;
-    word1C = 0;
-    ecx = edi;
-    part<u8>(word4, 0) = u8(0);
-    enter(c, entry - 0x1C, game::exe::fn::camera::BSP_InputBindingVector_Resize, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x5B);  // InputBindingVector_Resize
-    edi = memory<u32>(edi);
-    word1C = edi;
-    enter(c, entry - 0x1C, game::exe::fn::crt::free, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x63);  // _free_00bf6989
-    esi += 4;
-    word1C = 0;
-    ecx = esi;
-    word4 = 0xFFFFFFFFu;
-    enter(c, entry - 0x1C, game::exe::fn::words::resize, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x7A);  // NativeDwordVector_Resize_00696E70
-    ecx = memory<u32>(esi);
-    word1C = ecx;
-    enter(c, entry - 0x1C, game::exe::fn::crt::free, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x82);  // _free_00bf6989
-    ecx = wordC;
-    edi = word18;
-    esi = word14;
-    memory<u32>(x32::g_fs) = ecx;
-    c.esp = entry + 4; return;
+void NativeInputActionRecord_Destroy(::input::Action* action) {
+    if (auto* listener = action->listener.get()) {
+        letGo(listener);
+        action->listener.address = 0;
+    }
+    {
+        ::input::BindingEdit edit(&action->bindings);
+        exe::InputBindingVector_Resize(&action->bindings, 0);
+        exe::free(edit.value.items);
+    }
+    exe::NativeDwordVector_Resize(&action->contexts, 0);
+    exe::free(action->contexts.items);
 }
-
-// A939C0 typed name kept for callers in this unit
-void NativeInputActionRecord_Destroy(Object_10* self) { callVia<u32>(enter_A939C0, ::game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy, self, {}); }   // lane F 17.12: forwards to the plain form at A939C0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // A93A80
 Object_12* NativeInputActionRecord_CopyConstruct(Object_12* self, Object_13* object) {
@@ -240,13 +175,14 @@ void InputAction_Configure(InputAction* self, s32 extra, u32 arg1, Object_14* ob
 void enter_A93920(Cpu& c) { enterPrivate(c, 1, [&] { return InputManager_UnregisterAction(incoming<InputManager*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
 void enter_A93C80(Cpu& c) { enterPrivate(c, 3, [&] { return InputAction_Configure(incoming<InputAction*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0), incomingArgument<Object_14*>(c, 1), incomingArgument<s32>(c, 2)); }); }
 
+extern "C" const x32::Fn k3a_00A93940 = GAME_MEMBER(NativeInputActionRecord_Construct); extern "C" void k3_00A93940(x32::Cpu& c) { k3a_00A93940(c); }   // K3 direct target
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_InputManager_InstallActionBinding), "auto_camera_and_input", "InputManager_InstallActionBinding", GAME_MEMBER(InputManager_InstallActionBinding)},
     {EXE_ROW(fn::camera_and_input::InputManager_AppendDescriptorBinding), "auto_camera_and_input", "InputManager_AppendDescriptorBinding", GAME_MEMBER(InputManager_AppendDescriptorBinding)},
     {EXE_ROW(fn::camera::BSP_InputAction_ClearRegistration), "auto_camera_and_input", "InputAction_ClearRegistration", GAME_MEMBER(InputAction_ClearRegistration)},
     {s32(game::exe::fn::camera::BSP_InputManager_UnregisterAction), "auto_camera_and_input", "InputManager_UnregisterAction", enter_A93920},
-    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Construct), "auto_camera_and_input", "NativeInputActionRecord_Construct", GAME_MEMBER(NativeInputActionRecord_Construct)},
-    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Destroy), "auto_camera_and_input", "NativeInputActionRecord_Destroy", enter_A939C0},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Construct), "auto_camera_and_input", "NativeInputActionRecord_Construct", k3a_00A93940},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Destroy), "auto_camera_and_input", "NativeInputActionRecord_Destroy", GAME_MEMBER(NativeInputActionRecord_Destroy)},
     {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_CopyConstruct), "auto_camera_and_input", "NativeInputActionRecord_CopyConstruct", GAME_MEMBER(NativeInputActionRecord_CopyConstruct)},
     {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Reserve), "auto_camera_and_input", "NativeInputActionVector_Reserve", GAME_MEMBER(NativeInputActionVector_Reserve)},
     {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Resize), "auto_camera_and_input", "NativeInputActionVector_Resize", GAME_MEMBER(NativeInputActionVector_Resize)},
@@ -255,7 +191,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00A93A80 = GAME_MEMBER(NativeInputActionRecord_CopyConstruct); extern "C" void k3_00A93A80(x32::Cpu& c) { k3a_00A93A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93B30 = GAME_MEMBER(NativeInputActionVector_Reserve); extern "C" void k3_00A93B30(x32::Cpu& c) { k3a_00A93B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93C10 = GAME_MEMBER(NativeInputActionVector_Resize); extern "C" void k3_00A93C10(x32::Cpu& c) { k3a_00A93C10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A93940 = GAME_MEMBER(NativeInputActionRecord_Construct); extern "C" void k3_00A93940(x32::Cpu& c) { k3a_00A93940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -6,8 +6,8 @@ namespace {
 constexpr s32 kMostPoints = 8;
 
 struct Ground { float height, slopeX, slopeZ; };                          // the slopes are those of the whole cell
-bool groundAt(const Terrain& t, Vec3 at, Ground& ground) {                // at in the axes of the terrain; false: beside the field
-    const float x = at.x / t.stepX, z = at.z / t.stepZ;
+bool groundAt(const Terrain& t, Vec3 at, Ground& ground) {                // at in cells along the terrain; false: beside the field
+    const float x = at.x, z = at.z;
     if (x < 0.0f || x > t.columns - 1 || z < 0.0f || z > t.rows - 1) return false;
     const s32 column = static_cast<s32>(x), row = static_cast<s32>(z);
     const float inX = x - static_cast<float>(column), inZ = z - static_cast<float>(row);
@@ -21,15 +21,23 @@ bool groundAt(const Terrain& t, Vec3 at, Ground& ground) {                // at 
 bool touchTerrain(const Solid& terrain, const Solid& solid, Touches& found) {
     const Terrain& field = *static_cast<const Terrain*>(terrain.shape);
     const Hull& hull = *static_cast<const HullShape*>(solid.shape)->hull.get();
+    const Pose terrainPose = field.local.then(*terrain.body), hullPose = solid.shape->local.then(*solid.body);
+    // Scale the transform before applying it to the corners.
+    const auto grid = [&](Vec3 v) {
+        const Vec3 local = terrainPose.turn.applyInverse(v);
+        return Vec3{local.x / field.stepX, local.y, local.z / field.stepZ};
+    };
+    const Pose toGrid{{grid(hullPose.turn.right), grid(hullPose.turn.up), grid(hullPose.turn.front)}, grid(hullPose.place - terrainPose.place)};
     found.count = 0;
     for (s32 i = 0; i < hull.count && found.count < kMostPoints; ++i) {
-        const Vec3 corner = solid.body->toWorld(solid.shape->local.toWorld(hull.points.get()[i].place));
-        const Vec3 at = field.local.toLocal(terrain.body->toLocal(corner));
+        const Vec3 corner = hull.points.get()[i].place;
+        const Vec3 at = toGrid.toWorld(corner);
         Ground ground;
         if (!groundAt(field, at, ground) || at.y > ground.height) continue;
         const Vec3 up = unit({-ground.slopeX, 1.0f, -ground.slopeZ});
-        const Vec3 surface = at + up * (ground.height - at.y);            // moved out along the normal by the height: deep corners are pushed harder on a slope
-        found.points[found.count++] = {field.local.toWorld(surface), solid.body->toLocal(corner), terrain.body->turn.apply(field.local.turn.apply(up))};
+        // The contact uses the column spacing for both horizontal coordinates.
+        const Vec3 surface = Vec3{at.x * field.stepX, at.y, at.z * field.stepX} + up * (ground.height - at.y);            // moved out along the normal by the height: deep corners are pushed harder on a slope
+        found.points[found.count++] = {surface, solid.shape->local.toWorld(corner), terrainPose.turn.apply(up)};
     }
     return found.count > 0;
 }

@@ -1,6 +1,8 @@
 // xscript95e5b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript95e5b0e_calls.h"
+#include "own/ships/unit_state.h"
+#include "own/ships/role_state.h"   // the visibility of a unit lives in the owner of the role owner layer
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript95e5b0e {
@@ -25,12 +27,15 @@ void Unit_ReadCommonLuaProperties(UnitGameObject* self) {
             exe::LuaReader_EnterKey(&local2.field_4, 0, kText_botLevelHandler);
             exe::SkillLevel_Read(skillLevel, &local2.field_4);
             exe::LuaReader_LeaveKeyThunk(&local2.field_4);
-            local.field_10 = bitsOf(9e+01f);
-            exe::LuaReader_ReadFieldOrDefault(&local2.field_4, 0, kText_exitTimer, 2, &self->field_6F0, 2, local.field_10);
-            local.field_10 = bitsOf(-1e+10f);
-            exe::LuaReader_ReadFieldOrDefault(&local2.field_4, 0, kText_lastFireTime, 2, &self->field_700, 2, local.field_10);
-            local.field_10 = bitsOf(-1e+10f);
-            exe::LuaReader_ReadFieldOrDefault(&local2.field_4, 0, kText_lastSmokeTime, 2, &self->field_704, 2, local.field_10);
+            const struct { u32 name; float otherwise; } saved[::units::kSavedTimes] = {{u32(kText_exitTimer), 9e+01f}, {u32(kText_lastFireTime), -1e+10f}, {u32(kText_lastSmokeTime), -1e+10f}};
+            auto& times = ::units::stateOf(self);
+            for (int i = 0; i < ::units::kSavedTimes; ++i) {
+                const OnGameStack<float, 4> value;                               // the reader writes to an address of the game
+                *value.get() = ::units::savedTime(times, i);
+                local.field_10 = bitsOf(saved[i].otherwise);
+                exe::LuaReader_ReadFieldOrDefault(&local2.field_4, 0, saved[i].name, 2, value.get(), 2, local.field_10);
+                ::units::savedTime(times, i) = *value.get();
+            }
             local.field_C = 3;
             local.field_10 = addressOf(&self->field_6C8);
             local2.field_0 = addressOf(&local.field_4);
@@ -68,8 +73,8 @@ void Unit_ReadCommonLuaProperties(UnitGameObject* self) {
     call(u32(self->field_310->field_C), &self->field_310);
     callVirtual(self, 54 /* RefreshSceneNodeMatrix */);
     float x_2F4{};
-    if (g_F87152 == 0 && self->field_2F0 == 0) {
-        x_2F4 = self->field_2F4;
+    if (g_F87152 == 0 && ::units::roleOf(self).forcedVisible == 0) {
+        x_2F4 = ::units::roleOf(self).visibility;
     }
     else {
         x_2F4 = 1.0f;

@@ -140,29 +140,6 @@ void NetworkConsoleSend_RemoveChannelByIpv4(NetworkConsoleSend* self, Object_10*
     call(imported(kImport_LeaveCriticalSection), 0, {child_148});
 }
 
-// A3BD20
-float NetworkConsoleSend_GetAverageLatencyByIpv4(NetworkConsoleSend* self, Object_7* object, s32 arg2) {
-    auto* child_148 = self->field_148.get();
-    if (child_148) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_148});
-        ++child_148->field_18;
-    }
-    const s32 channelByIpv4 = exe::NetworkConsoleSend_FindChannelByIpv4(self, object);
-    if (channelByIpv4 < 0) {
-        if (child_148) {
-            --child_148->field_18;
-            call(imported(kImport_LeaveCriticalSection), 0, {child_148});
-        }
-        return 1.0f;
-    }
-    const float averageLatency = exe::NetworkConsoleChannel_GetAverageLatency(advance(self, channelByIpv4 * 1180 + 412), arg2);
-    if (child_148) {
-        --child_148->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_148});
-    }
-    return averageLatency;
-}
-
 // A3BDA0
 float NetworkConsoleSend_EstimateLatencyByIpv4(NetworkConsoleSend* self, Object_7* object, s32 arg2) {
     auto* child_148 = self->field_148.get();
@@ -384,7 +361,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_FindChannelByIpv4), "auto_network", "NetworkConsoleSend_FindChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4), "auto_network", "NetworkConsoleSend_RequestDisconnectByIpv4", GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RemoveChannelByIpv4), "auto_network", "NetworkConsoleSend_RemoveChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4)},
-    {EXE_ROW(fn::network::NetworkConsoleSend_GetAverageLatencyByIpv4), "auto_network", "NetworkConsoleSend_GetAverageLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_GetAverageLatencyByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_EstimateLatencyByIpv4), "auto_network", "NetworkConsoleSend_EstimateLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetProfileValueByIpv4), "auto_network", "NetworkConsoleSend_GetProfileValueByIpv4", GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetPendingCountByIpv4), "auto_network", "NetworkConsoleSend_GetPendingCountByIpv4", GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4)},

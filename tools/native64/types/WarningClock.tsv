@@ -1,0 +1,8 @@
+type	WarningClock
+shell	WarningClockShell	B44
+native	WarningClock
+field	0	B3C	-	-	ignore(parent fields before this record)
+field	B3C	4	interval	interval	copy
+field	B40	4	left	left	copy
+row	9DA8D0	tickWarnings	use
+row	9F1160	constructBrain	make

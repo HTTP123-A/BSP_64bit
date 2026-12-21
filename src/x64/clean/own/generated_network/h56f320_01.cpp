@@ -55,6 +55,7 @@ void MultiSessionBrowserScreen_Register(MultiSessionBrowserScreen* self) {
     self->field_24C = g_E188A8->field_678;
     s32 count = 0;
     for (Choice* choice = g_E188A8->choices->next.get(); choice != g_E188A8->choices.get(); choice = choice->next.get()) {
+        if (count == sizeof self->wanted) break;
         self->wanted[count] = choice->value;
         self->shown[count++] = choice->value;
     }

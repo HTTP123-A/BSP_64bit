@@ -1,0 +1,9 @@
+type	RangeCurve
+shell	RangeCurve	F0
+native	DamageProfile
+field	0	F0	values	values	copy
+row	9523B0	clearDamageProfile	use
+row	9523C0	curvePeak	use
+row	952530	curveReach	use
+row	954940	clearCurve	use
+row	955A40	sampleCurve	use

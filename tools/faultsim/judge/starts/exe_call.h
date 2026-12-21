@@ -11,7 +11,7 @@ inline u32 exe_call(u32 va, u32 ecx, u32 edx, std::initializer_list<u32> a, bool
     Cpu c; std::memset((void*)&c, 0, sizeof c); c.df = 1; c.cw = 0x7F; c.ecx = ecx; c.edx = edx;
     c.esp = STACK + 0x60000; u32 k = c.esp; touch(STACK + 0x40000, 0x21000); *(u32*)(uintptr_t)k = STOP;
     for (u32 v : a) { k += 4; *(u32*)(uintptr_t)k = v; }
-    const int s = enter(x32::find(va), c, budget); if (ok) *ok = s == OK;
+    const u32 entry = g_entry; const int s = enter(x32::find(va), c, budget); g_entry = entry; if (ok) *ok = s == OK;   // arg() means the row's arguments again (20.12: after a call it wrote into the stack of the call)
     static const bool dbg = std::getenv("ORA_ZDEBUG") != nullptr; if (dbg) std::fprintf(stderr, "exe_call %X: status %d address %X eax %X note %s\n", va, s, g_fault, c.eax, g_note.c_str());
     return c.eax;
 }

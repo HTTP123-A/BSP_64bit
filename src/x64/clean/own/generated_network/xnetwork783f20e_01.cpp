@@ -1,5 +1,6 @@
 // xnetwork783f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/shared/containers.h"
 #include "own/auto/checked_iterators.h"
 #include "xnetwork783f20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -309,7 +310,6 @@ void SessionTransport_BroadcastMessage(SessionTransport* self, SessionMessage* s
 void SessionTransport_FlushPeerBuffers(SessionTransport* self) {
     auto* child_0 = self->field_8.field_4->field_0.get();
     u8* child_03{};
-    s32 value{};
     Object_9* child_02{};
     for (;;) {
         auto* child_4 = self->field_8.field_4.get();
@@ -322,8 +322,8 @@ void SessionTransport_FlushPeerBuffers(SessionTransport* self) {
         s32 value2 = 0;
         do {
             child_02 = object->field_0.get();
-            value = addressOf(child_02->field_8.get() + ((child_02->field_C & 7) != 0) - s32(child_02->field_0.address));
-            if (value != 0) {
+            const bool partialByte = (child_02->field_C & 7) != 0;
+            if (elementAt(child_02->field_8, partialByte) != child_02->field_0.get()) {
                 callVirtual(self, 8, {child_8, child_02, value2});
                 child_03 = child_02->field_0.get();
                 child_02->field_8.address = addressOf(child_03);

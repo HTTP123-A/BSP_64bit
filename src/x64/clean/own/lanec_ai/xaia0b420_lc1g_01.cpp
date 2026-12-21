@@ -8,15 +8,9 @@ namespace {
 // A0B420
 // to polish: block left with break, long
 s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
-    u8 local3[256]{};
-    const s32 value = s32(addressOf(local3) - addressOf(self));
-    s32 value_0{};
-    do {
-        value_0 = self->items_0[0];
-        at<u8>(self, value) = u8(value_0);
-        self = advance(self, 1);
-    } while (u8(value_0) != 0);
-    const s32 value2 = s32(std::strlen(as<char>(local3)));
+    OwnedString input{as<char>(self)};
+    const s32 value2 = input.length;
+    auto* local3 = as<u8>(input.characters.get());
     for (s32 i = 0; i < value2; ++i) {
         const s32 local32 = local3[i];
         if (u8(local32) == 40 || u8(local32) == 41 || u8(local32) == 44) local3[i] = 32;
@@ -92,13 +86,18 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
     Object_5& local2 = local2_.part;
     exe::LuaObject_Destruct(&local2.field_50, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &local2.field_50), &local2.field_64, kText_VehicleClass));
     Object_10* isTable = pointer<Object_10>(exe::LuaObject_IsTable(&local2.field_64));
-    struct { Object_7 part; u8 rest[254]; } local4_{};
-    Object_7& local4 = local4_.part;
+    OwnedString folded;
+    folded.resize(value2, false);
+    auto* local4 = as<u8>(folded.characters.get());
     struct { Object_8 part; u8 rest[116]; } local5_{};
     Object_8& local5 = local5_.part;
     if (u8(addressOf(isTable)) != 0) {
-        exe::sprintf(as<Object_6>(local2.items_78), kText_aiVStable__s_from__s_txt, vehicleClass, child_4);
-        const s32 fopen = exe::fopen(as<Object_6>(local2.items_78), kText_wt);
+        // Both names come from the command. Leave room for the path and suffix.
+        OwnedString heading;
+        heading.resize(value2 + 64, false);
+        auto* output = as<Object_6>(heading.characters.get());
+        exe::sprintf(output, kText_aiVStable__s_from__s_txt, vehicleClass, child_4);
+        const s32 fopen = exe::fopen(output, kText_wt);
         local2.field_2C = fopen;
         local2.field_20.address = 0;
         local2.field_24.address = 0;
@@ -108,17 +107,17 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
         local2.field_C = 0;
         string.length = 0;
         string.characters.address = 0;
-        exe::sprintf(as<Object_6>(local2.items_78), kText_s_VS_s, vehicleClass, child_4);
-        exe::function_BFB08B(as<Object_6>(local2.items_78), s32(std::strlen(as<char>(as<Object_6>(local2.items_78)))), 1, fopen);
+        exe::sprintf(output, kText_s_VS_s, vehicleClass, child_4);
+        exe::function_BFB08B(output, s32(std::strlen(as<char>(output))), 1, fopen);
         s32 value7{};
         if (!yes) {
             s32 value8 = s32(std::strlen(as<char>(vehicleClass)));
             if (s32(std::strlen(as<char>(vehicleClass))) >= 0) {
-                const s32 value9 = s32(addressOf(vehicleClass) - addressOf(&local4));
+                const s32 value9 = s32(addressOf(vehicleClass) - addressOf(local4));
                 for (;;) {
-                    const bool result2 = exe::function_BF924E(s8(at<u8>(&local4, value9 + value8)));
+                    const bool result2 = exe::function_BF924E(s8(at<u8>(local4, value9 + value8)));
                     const s32 value10 = value8 - 1;
-                    local4.items_1[value10] = result2;
+                    local4[value10 + 1] = result2;
                     if (value8 - 1 < 0) break;
                     value8 = value10;
                 }
@@ -127,7 +126,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
             bool leave2 = false;
             do {
                 const s32 entry_E0CD80 = table_E0CD80[value7];
-                const s32 strcmp = exe::strcmp(&local4, entry_E0CD80);
+                const s32 strcmp = exe::strcmp(local4, entry_E0CD80);
                 if (strcmp == 0) {
                     leave2 = true;
                     break;
@@ -192,11 +191,11 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
         if (at<u8>(&string, 11) == 0) {
             s32 value11 = s32(std::strlen(as<char>(child_4)));
             if (s32(std::strlen(as<char>(child_4))) >= 0) {
-                const s32 value12 = s32(addressOf(child_4) - addressOf(&local4));
+                const s32 value12 = s32(addressOf(child_4) - addressOf(local4));
                 for (;;) {
-                    const bool result3 = exe::function_BF924E(s8(at<u8>(&local4, value12 + value11)));
+                    const bool result3 = exe::function_BF924E(s8(at<u8>(local4, value12 + value11)));
                     const s32 value13 = value11 - 1;
-                    local4.items_1[value13] = result3;
+                    local4[value13 + 1] = result3;
                     if (value11 - 1 < 0) break;
                     value11 = value13;
                 }
@@ -205,7 +204,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
             bool leave3 = false;
             do {
                 const s32 entry_E0CD802 = table_E0CD80[length2];
-                const s32 strcmp2 = exe::strcmp(&local4, entry_E0CD802);
+                const s32 strcmp2 = exe::strcmp(local4, entry_E0CD802);
                 if (strcmp2 == 0) {
                     leave3 = true;
                     break;

@@ -1,0 +1,2 @@
+# void_rows.tsv - functions without a result: the judge compares eax, the game never reads it. address<TAB>why no caller reads it. Only after the callers were read (weigh.py).
+005ED450	a listener of a widget (slot 1 of the table CF2B10): reached through the table only; 00AA71E0 and the widget update do not read eax, the default entry 004FA100 is an empty ret 4 (21/12/2026)

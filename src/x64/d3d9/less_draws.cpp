@@ -4,6 +4,7 @@
 //     Both are drawn when the camera turned or moved much, the sun moved or frames were not consecutive.
 //   less_ab=60: off and on by turns, 60 frames each; frame time and draws of both at the end of the run.
 #define NOMINMAX
+#include "../d3d9/frame_audit.h"
 #include "../clean/own/scene/scene_walk.h"
 #include "facade.h"
 #include "ring.h"
@@ -30,6 +31,10 @@ bool tooSmall(Cpu& c, Camera& camera, const Sphere& sphere) {
     if (view.camera != addressOf(&camera) || view.frame != frame) {
         if (!(camera.state & kViewProjectionReady)) callGame(c, kMakeViewProjection, {}, addressOf(&camera));
         const u32 target = x32::m32(addressOf(&camera) + kTargetOfCamera);
+        if (frameaudit::enabled) {
+            const auto* size=target ? x32::gp<Target>(target) : nullptr;
+            frameaudit::target={&camera,size ? size->width : 0u,size ? size->height : 0u};
+        }
         const float height = target ? static_cast<float>(x32::gp<Target>(target)->height) : 0.0f;
         view = {addressOf(&camera), frame, camera.kind, std::sqrt(longestRowSquared(camera.viewProjection)) * height, camera.kind == kShadow ? leastShadow : camera.kind == kReflection ? leastReflection : leastMain};
         const Matrix& v = camera.viewProjection;
@@ -101,6 +106,7 @@ void dropRenderer(Cpu& c, u32 camera) {                                   // the
 void drawShadowPictures(Cpu& c) {
     ShadowMap& map = *self<ShadowMap>(c);
     Camera& eye = *map.eye.get();
+    if (frameaudit::enabled) for (int i=0;i<4;++i) frameaudit::tiles[i]=map.cameras[i].get();
     refreshWorld(eye);
     const u32 frame = x32::ring::frame();
     const int wait = active && steady(map, eye) ? kFirstFar + (frame & 1) : -1;

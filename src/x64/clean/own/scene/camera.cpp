@@ -3,7 +3,59 @@
 #include "camera.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
+#include "../shared/exe_frame.h"
 #include "../shared/geometry.h"
+
+#include "own/native64/marshal_camera_lens.h"
+#include "own/native64/marshal_lens_fog.h"
+
+namespace optics {
+using namespace game::native64;
+struct Link { std::uint32_t address; };
+struct CameraLensShell {
+    unsigned char node[376];
+    float draw;
+    unsigned char viewport[8];
+    Link fog;
+    unsigned char pose[60];
+    float angle;
+    unsigned char aspect[12];
+    float nearest, farthest;
+    unsigned char matrices[608];
+    Link depth;
+};
+struct LensFogShell {
+    unsigned char colours[104];
+    float density, start, end, height, verticalDensity, bottom, top, falloff, low, high, blend;
+};
+template<class T> game::Owners<T>& ownersOf() {
+    static game::Owners<T> owners;
+    return owners;
+}
+template<class T, class Shell, class Marshal> T& adopt(const void* shell) {
+    return *ownersOf<T>().adopt(shellAddress(shell), [shell](T& state) {
+        Check check;
+        if (!Marshal::importFrom(*static_cast<const Shell*>(shell), state, check))
+            game::ownerStop(check.why, shell);
+    });
+}
+CameraLens& camera(const void* shell) { return adopt<CameraLens, CameraLensShell, CameraLensMarshal>(shell); }
+CameraLens& atAddress(unsigned address) { return camera(x32::gp(address)); }
+LensFog& fog(const void* shell) { return adopt<LensFog, LensFogShell, LensFogMarshal>(shell); }
+unsigned fogAddress(const void* shell) { return shellAddress(camera(shell).fog); }
+unsigned depthAddress(const void* shell) { return shellAddress(camera(shell).depth); }
+void beginFog(void* shell) {
+    auto* state = ownersOf<LensFog>().make(shellAddress(shell));
+    LensFogMarshal::exportTo(*state, *static_cast<LensFogShell*>(shell));
+}
+void endFog(void* shell) { ownersOf<LensFog>().drop(shellAddress(shell)); }
+void setDepth(void* shell, void* depth) {
+    camera(shell).depth = depth;
+    static_cast<CameraLensShell*>(shell)->depth.address = shellAddress(depth);
+}
+const bool lensTwin = registerTwin<CameraLensShell, CameraLens, CameraLensMarshal, ownersOf<CameraLens>>();
+const bool fogTwin = registerTwin<LensFogShell, LensFog, LensFogMarshal, ownersOf<LensFog>>();
+}
 
 namespace game {
 namespace {
@@ -75,13 +127,15 @@ void setView(Camera* self, const Matrix* view) {
     call(::game::exe::fn::scene::cameraMoved, self);
 }
 void animateCamera(Camera* self, s32 movement, float time, u32 children) {
+    const u32 entry = cpu().esp;
+    ExeFrame frame(8);
     if (self->animator) {
         constexpr int kNumberAt = 7;                                      // of the animator's table
         call(::game::exe::fn::scene::applyAnimation, self, {movement, time, children});
-        float zoom = 0.0f;
+        float& zoom = frameWord<float>(entry, 12); // B70E1A reuses the children argument as the result slot
         if (callVirtual<bool>(self->animator.get(), kNumberAt, {&zoom, movement, kZoomFactor, time})) {
             self->known &= ~kAfterProjection;
-            self->angle = 2.0f * std::atan(1.0f / zoom);
+            self->angle = optics::camera(self).angle = 2.0f * std::atan(1.0f / zoom);
         }
     }
     if (SceneNode* target = self->follows.get()) {
@@ -92,8 +146,8 @@ void animateCamera(Camera* self, s32 movement, float time, u32 children) {
 }
 
 // ---- what it draws, and how
-void setFarthest(Camera* self, float to) { self->known &= ~kAfterProjection; self->farthest = to; }
-float angleAcross(Camera* self) { return self->ratio * self->angle; }
+void setFarthest(Camera* self, float to) { self->known &= ~kAfterProjection; self->farthest = optics::camera(self).farthest = to; }
+float angleAcross(Camera* self) { return self->ratio * optics::camera(self).angle; }
 void setProjection(Camera* self, const Matrix* to) {
     self->givenProjection = self->projection = *to;
     self->known = (self->known & ~kAfterGivenProjection) | kProjectionKnown;
@@ -105,9 +159,9 @@ void setClearWhat(Camera* self, u32 to) { self->clearWhat = to; }
 void setClearDepth(Camera* self, float to) { self->clearDepth = to; }
 void clearColourOf(Camera* self, u32* to) { *to = self->clearColour; }
 void setClearStencil(Camera* self, u32 to) { self->clearStencil = to; }
-u32 depthScaleOf(Camera* self) { return self->depthScale.address; }
-void setDepthScale(Camera* self, float* to) { setRef(self->depthScale, to); }
-void setFog(Camera* self, CountedObject* to) { if (self->fog.get() != to) self->fog.set(to); }
+u32 depthScaleOf(Camera* self) { return native64::shellAddress(optics::camera(self).depth); }
+void setDepthScale(Camera* self, float* to) { optics::setDepth(self, to); }
+void setFog(Camera* self, CountedObject* to) { if (optics::camera(self).fog != to) { self->fog.set(to); optics::camera(self).fog = to; } }
 void setViewport(Camera* self, CountedObject* to) { if (self->viewport.get() != to) self->viewport.set(to); }
 void drawBelowCamera(Camera* self, u32 context, float detail, float visibility, u32 inside) { call(::game::exe::fn::scene::drawChildren, self, {context, detail, visibility, inside}); }
 
@@ -143,12 +197,13 @@ Camera* constructCamera(Camera* self, const String* name) {
     call(::game::exe::fn::scene::viewportSetFarthest, viewport, {1.0f});
     const Vec3 eye{0, 100, 0}, target{0, 100, 100};
     lookAt(self, &eye, &target);
-    self->angle = 0.69813174f;                                            // 40 degrees
+    const auto& lens = *optics::ownersOf<optics::CameraLens>().make(native64::shellAddress(self));
+    self->angle = lens.angle;                                            // 40 degrees
     self->ratio = 4.0f / 3.0f;
     self->unused1CC[0] = self->unused1CC[1] = 0.0f;
-    self->nearest = 1.0f;
-    self->farthest = 50000.0f;
-    self->unused178 = 30000.0f;
+    self->nearest = lens.nearest;
+    self->farthest = lens.farthest;
+    self->unused178 = optics::initialDraw;
     self->known = 1;
     setKind(self, 0);
     self->clearWhat = self->clearColour = self->clearStencil = 0;
@@ -166,6 +221,7 @@ void destroyCamera(Camera* self) {
     letGo(self->viewport);
     letGo(self->fog);
     letGo(self->follows);
+    optics::ownersOf<optics::CameraLens>().drop(native64::shellAddress(self));
     call(::game::exe::fn::render::endNode, self);
 }
 

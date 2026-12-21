@@ -1,6 +1,8 @@
 // ship_test.cpp - the captain of the computer's ships (path_nodes, ship_steering, ship_neighbours) against the exe
 #include "stage.h"
 #include "../../own/ai/ship_navigation.h"
+#include "../../own/ai/neighbour.h"
+#include "../../own/scene/map_edge.h"
 using namespace stage;
 
 namespace {
@@ -13,8 +15,8 @@ std::string yes(const Run& go) { return say(" = %d", (go.result & 0xFF) != 0); }
 std::string point(const Point& p) { return "(" + number(p.x) + " " + number(p.y) + ")"; }
 
 struct Sea : Stage {
-    std::vector<PathNode*> nodes;
-    explicit Sea(Random& r) : Stage((prepare(), r)) { game->box = {-8000, 0, 8000, 9000, 0, -7000}; }
+    std::vector<PathNodeShell*> nodes;
+    explicit Sea(Random& r) : Stage((prepare(), r)) { map::edgeOf(game) = {-8000, 0, 8000, 9000, 0, -7000}; }
     static void prepare() {
         moreStubs = {
             {0x417610, [](Cpu& c) { leave(c, 1, c.ecx + 16 * argument(c, 1)); }},
@@ -42,14 +44,14 @@ struct Sea : Stage {
         reinterpret_cast<u8*>(s)[0x1800 + 0x240] = static_cast<u8>(random.below(2));
         return s;
     }
-    Point spot(float far) { return {random.number(-far, far), random.number(-far, far)}; }
-    PathNode* node(const Point& at) {
+    Point spot(float reach) { return {random.number(-reach, reach), random.number(-reach, reach)}; }
+    PathNodeShell* node(const Point& at) {
         static const x32::Fn gone = [](Cpu& c) { written += "delete " + now->name(c.ecx) + "\n"; x32::m32(c.ecx + 0x15) = 1; leave(c, 1); };
         static constexpr u32 kCode = 0x0FF13000;
         auto* table = fresh<u32>();
         *table = kCode;
         ori_put(kCode, gone);
-        auto* n = fresh<PathNode>();
+        auto* n = fresh<PathNodeShell>();
         n->table = addressOf(table);
         n->place = at;
         n->corner = static_cast<s16>(random.below(5) - 1);
@@ -61,13 +63,13 @@ struct Sea : Stage {
         names.push_back({addressOf(n), say("n%d", static_cast<int>(nodes.size()))});
         return n;
     }
-    void link(PathNode* a, PathNode* b, bool isOther) {
+    void link(PathNodeShell* a, PathNodeShell* b, bool isOther) {
         (isOther ? a->other : a->next).address = addressOf(b);
         (isOther ? b->beforeOther : b->before).address = addressOf(a);
         (isOther ? a->otherLength : a->nextLength) = std::hypot(a->place.x - b->place.x, a->place.y - b->place.y);
     }
-    PathNode* tree(int depth, Point at, int forks) {                         // a way to the east with forks, sometimes two points on one place
-        PathNode* n = node(at);
+    PathNodeShell* tree(int depth, Point at, int forks) {                         // a way to the east with forks, sometimes two points on one place
+        PathNodeShell* n = node(at);
         if (depth <= 0) return n;
         const Point ahead = random.chance(15) ? at : Point{at.x + random.number(1, 400), at.y + random.number(-60, 60)};
         const bool other = random.chance(forks), next = !other || random.chance(80);
@@ -77,7 +79,7 @@ struct Sea : Stage {
     }
     std::string show() const {
         std::string t = written;
-        for (const PathNode* n : nodes) {
+        for (const PathNodeShell* n : nodes) {
             if (n->unknown15[0]) continue;                                   // deleted
             t += name(addressOf(n)) + say(" %d %X %d ", n->choice, n->cornerRecord.address, n->side) + point(n->place) + " > " + name(n->next.address) + "/" + name(n->other.address) + " < " + name(n->before.address) + "/" +
                  name(n->beforeOther.address) + say(" %d%d ", n->isNextDone, n->isOtherDone) + number(n->nextLength) + " " + number(n->otherLength) + " " + number(n->nextPenalty) + " " + number(n->otherPenalty) + say(" %d\n", n->wasMoved);
@@ -87,21 +89,21 @@ struct Sea : Stage {
     Navigation* navigation() {
         auto* n = fresh<Navigation>();
         n->place = spot(3000);
-        n->steering.mode = random.below(5); n->steering.goal = spot(60); n->steering.plannedGoal = spot(90); n->steering.throttleMode = 7; n->steering.throttle = 0.5f;
+        steeringOf(n).mode = random.below(5); steeringOf(n).goal = spot(60); steeringOf(n).plannedGoal = spot(90); steeringOf(n).throttleMode = 7; steeringOf(n).throttle = 0.5f;
         n->gear = random.below(4);
-        for (PathPlan& p : n->plans) { if (random.chance(50)) setRef(p.first, node(spot(9))); p.state = 2; p.slack = 5; p.best = 3; }
-        auto* reached = fresh<PathPlan>(); reached->lastNode = spot(60); setRef(n->plan, reached);
-        n->isAtGoal = static_cast<u8>(random.below(2)); n->isAtNode = static_cast<u8>(random.below(2)); n->unknown2FC = 1; n->unknown314 = 4; n->unknown360 = 5; n->reversePause = 6;
+        for (PathPlanShell& p : n->shellPlans) { if (random.chance(50)) setRef(p.first, node(spot(9))); p.state = 2; p.slack = 5; p.best = 3; }
+        auto* reached = fresh<PathPlanShell>(); reached->goal = spot(60); setRef(n->shellPlan, reached);
+        n->isAtGoal = static_cast<u8>(random.below(2)); n->isAtNode = static_cast<u8>(random.below(2)); n->isReplanning = 1; n->unknown314 = 4; n->unknown360 = 5; n->reversePause = 6;
         n->avoidsTorpedoes = random.chance(70);
         setRef(n->ship, ship());
         return n;
     }
 };
 std::string show(const Navigation* n) {
-    const Steering& s = n->steering;
-    std::string t = written + say("mode %d %d %d ", s.mode, s.throttleMode, s.unknown08) + number(s.throttle) + " " + number(s.heading) + " " + point(s.goal) + say(" %d ", s.stopsThere) + point(s.plannedGoal) + " " + number(s.plannedLength);
-    for (const PathPlan& p : n->plans) t += say(" | %d %d %d %g %g %g %g", p.state, p.first.address, p.current.address, p.best, p.slack, p.unknown34, p.unknown38);
-    return t + say(" | %d%d%d %g %g %g", n->unknown2FC, n->isAtGoal, n->isAtNode, n->unknown314, n->unknown360, n->reversePause);
+    const Steering& s = steeringOf(n);
+    std::string t = written + say("mode %d %d %d ", s.mode, s.throttleMode, s.requestedGear) + number(s.throttle) + " " + number(s.heading) + " " + point(s.goal) + say(" %d ", s.stopsThere) + point(s.plannedGoal) + " " + number(s.plannedLength);
+    for (const PathPlanShell& p : n->shellPlans) t += say(" | %d %d %d %g %g %d %d", p.state, p.first.address, p.last.address, p.best, p.slack, p.depth, p.layer);
+    return t + say(" | %d%d%d %g %g %g", n->isReplanning, n->isAtGoal, n->isAtNode, n->unknown314, n->unknown360, n->reversePause);
 }
 std::string bytes(const void* p, size_t count) { std::string t; for (size_t i = 0; i < count; ++i) t += say("%02X", static_cast<const u8*>(p)[i]); return t; }
 
@@ -109,14 +111,14 @@ void paths() {
     for (auto [name, va] : {std::pair{"findCornerRecord", 0x9D58F0u}, {"choose", 0x9D5930u}, {"isComplete", 0x9D5A20u}, {"passesOnNegativeSide", 0x9D5B90u}, {"passesOnPositiveSide", 0x9D5AE0u}, {"keepBestWay", 0x9D9550u}}) compare(name, va, 600, [va](Run& go, Random& r) {
         Sea s(r); go(va, s.tree(r.below(6), {0, 0}, 40)); return s.show() + (va == 0x9D5A20 || va == 0x9D5B90 || va == 0x9D5AE0 ? yes(go) : ""); });
     compare("dropNeedless", 0x9D96A0, 600, [](Run& go, Random& r) { Sea s(r); go(0x9D96A0, s.tree(r.below(7), {0, 0}, 0)); return s.show() + yes(go); });
-    compare("constructNode", 0x9D9150, 50, [](Run& go, Random& r) { Sea s(r); auto* n = fresh<PathNode>(); auto* p = fresh<Point>(); *p = s.spot(99); const bool same = go(0x9D9150, n, {p, r.next()}) == addressOf(n); return bytes(n, sizeof *n) + say("%d", same); });
-    for (u32 va : {0x9D9230u, 0x9D92E0u}) compare(va == 0x9D9230 ? "linkNext" : "linkOther", va, 300, [va](Run& go, Random& r) { Sea s(r); PathNode* a = s.node(s.spot(5)); go(va, a, {r.chance(10) ? nullptr : s.node(r.chance(50) ? a->place : s.spot(5))}); return s.show(); });
+    compare("constructNode", 0x9D9150, 50, [](Run& go, Random& r) { Sea s(r); auto* n = fresh<PathNodeShell>(); auto* p = fresh<Point>(); *p = s.spot(99); const bool same = go(0x9D9150, n, {p, r.next()}) == addressOf(n); return bytes(n, sizeof *n) + say("%d", same); });
+    for (u32 va : {0x9D9230u, 0x9D92E0u}) compare(va == 0x9D9230 ? "linkNext" : "linkOther", va, 300, [va](Run& go, Random& r) { Sea s(r); PathNodeShell* a = s.node(s.spot(5)); go(va, a, {r.chance(10) ? nullptr : s.node(r.chance(50) ? a->place : s.spot(5))}); return s.show(); });
     compare("moveFromCorner", 0x9D9390, 600, [](Run& go, Random& r) {
-        Sea s(r); PathNode* n = s.node(s.spot(99)); if (r.chance(70)) s.link(s.node(s.spot(99)), n, false); if (r.chance(20)) s.link(s.node(s.spot(99)), n, true); if (r.chance(70)) s.link(n, s.node(s.spot(99)), false); if (r.chance(20)) s.link(n, s.node(s.spot(99)), true);
+        Sea s(r); PathNodeShell* n = s.node(s.spot(99)); if (r.chance(70)) s.link(s.node(s.spot(99)), n, false); if (r.chance(20)) s.link(s.node(s.spot(99)), n, true); if (r.chance(70)) s.link(n, s.node(s.spot(99)), false); if (r.chance(20)) s.link(n, s.node(s.spot(99)), true);
         n->wasMoved = r.chance(10); go(0x9D9390, n, {r.number(0, 50), r.number(0, 50)}); return s.show() + yes(go); });
     for (u32 va : {0x9D9D40u, 0x9D9DE0u}) compare(va == 0x9D9D40 ? "clearPlan" : "corridorChanged", va, 200, [va](Run& go, Random& r) {
-        Sea s(r); PathPlan* p = &s.navigation()->plans[0]; p->state = r.below(3) - 1; p->roomLeft = r.number(0, 60); p->roomRight = r.number(0, 60); if (va == 0x9D9D40) go(va, p); else go(va, p, {r.number(0, 60), r.number(0, 60)});
-        return written + say("%g %g %d %d %d %g %g", p->roomLeft, p->roomRight, p->state, p->first.address, p->current.address, p->best, p->unknown34) + (va == 0x9D9D40 ? "" : yes(go)); });
+        Sea s(r); PathPlanShell* p = &s.navigation()->shellPlans[0]; p->state = r.below(3) - 1; p->roomLeft = r.number(0, 60); p->roomRight = r.number(0, 60); if (va == 0x9D9D40) go(va, p); else go(va, p, {r.number(0, 60), r.number(0, 60)});
+        return written + say("%g %g %d %d %d %g %d", p->roomLeft, p->roomRight, p->state, p->first.address, p->last.address, p->best, p->depth) + (va == 0x9D9D40 ? "" : yes(go)); });
 }
 void steering() {
     struct Prices { u8 price[65]; u8 isEmpty; };
@@ -147,13 +149,13 @@ void steering() {
     compare("tickWarnings", 0x9DA8D0, 400, [=](Run& go, Random& r) { Sea s(r); auto* big = fresh<u8>(0x1000); auto* b = reinterpret_cast<ShipBrain*>(big); setRef(b->ship, s.ship()); b->warningInterval = r.number(0, 5); b->warningLeft = r.number(0, 2); big[0x3F1] = r.chance(50); big[0x3F2] = r.chance(50); go(0x9DA8D0, b, {r.number(0, 2)}); return written + number(b->warningLeft); });
 }
 void neighbours() {
-    const auto neighbour = [](Sea& s, Random& r) { auto* n = fresh<Neighbour>(); if (r.chance(90)) setRef(n->ship, s.ship()); if (n->ship) n->ship->removed = r.chance(10); const float a = r.number(-3, 3); n->axisAcross = {std::cos(a), std::sin(a)}; n->axisAlong = {-std::sin(a), std::cos(a)}; n->ahead = n->axisAlong; n->centre = s.spot(100); n->halfAcross = r.number(5, 60); n->halfAlong = r.number(20, 150); n->isObstacle = r.chance(15); n->isIgnored = r.chance(10); n->hasAgreed = 1; n->agreementLeft = r.number(-1, 2); n->passSide = 1 + r.below(2); return n; };
-    const auto show = [](const Neighbour* n) { return written + say("%d %.5g %d", n->hasAgreed, n->agreementLeft, n->passSide); };
-    compare("tickAgreement", 0x9D8010, 600, [=](Run& go, Random& r) { Sea s(r); Neighbour* n = neighbour(s, r); Ship* self = r.chance(80) ? s.ship() : nullptr; if (self && n->ship && r.chance(60)) self->formation = n->ship->formation; go(0x9D8010, n, {self, r.number(0, 0.5f)}); return show(n) + yes(go); });
+    const auto neighbour = [](Sea& s, Random& r) { auto* n = fresh<NeighbourShell>(); if (r.chance(90)) setRef(n->ship, s.ship()); if (n->ship) n->ship->removed = r.chance(10); const float a = r.number(-3, 3); n->soon.along = n->now.along = {std::cos(a), std::sin(a)}; n->now.across = {-std::sin(a), std::cos(a)}; n->soon.across = n->now.across; n->soon.centre = s.spot(100); n->soon.halfAlong = r.number(5, 60); n->soon.halfAcross = r.number(20, 150); n->isClear = r.chance(15); n->isIgnored = r.chance(10); n->isInWindow = 1; n->agreementLeft = r.number(-1, 2); n->passSide = 1 + r.below(2); return n; };
+    const auto show = [](const NeighbourShell* n) { return written + say("%d %.5g %d", n->isInWindow, n->agreementLeft, n->passSide); };
+    compare("tickAgreement", 0x9D8010, 600, [=](Run& go, Random& r) { Sea s(r); NeighbourShell* n = neighbour(s, r); Ship* self = r.chance(80) ? s.ship() : nullptr; if (self && n->ship && r.chance(60)) test::setGroup(self, x32::gp<void>(x32::m32(n->ship.address + 0x284))); go(0x9D8010, n, {self, r.number(0, 0.5f)}); return show(n) + yes(go); });
     compare("isInItsBox", 0x9D8160, 600, [=](Run& go, Random& r) { Sea s(r); auto* p = fresh<Point>(); *p = s.spot(100); go(0x9D8160, neighbour(s, r), {p}); return yes(go); });
     compare("speedPast", 0x9D8B90, 600, [=](Run& go, Random& r) { Sea s(r); auto* p = fresh<Point>(); *p = s.spot(100); go(0x9D8B90, neighbour(s, r), {p, r.below(3)}); return floating(go); });
-    compare("agreeOnSide", 0x9D8C60, 300, [=](Run& go, Random& r) { Sea s(r); Neighbour* n = neighbour(s, r); go(0x9D8C60, n, {r.chance(80) ? s.ship() : nullptr, r.below(3)}); return show(n); });
-    compare("neighbourOf", 0x9DA690, 200, [=](Run& go, Random& r) { Sea s(r); auto* l = fresh<u32>(0x200); std::vector<Neighbour*> all; for (s32 i = r.below(6); i > 0; --i) { all.push_back(neighbour(s, r)); l[0x182 + l[0x181]++] = addressOf(all.back()); } Ship* u = !all.empty() && r.chance(70) ? all[static_cast<size_t>(r.below(static_cast<s32>(all.size())))]->ship.get() : s.ship(); if (!u) return std::string("nobody"); go(0x9DA690, l, {u}); for (size_t i = 0; i < all.size(); ++i) if (addressOf(all[i]) == go.result) return say("%d", static_cast<int>(i)); return std::string("none"); });
+    compare("agreeOnSide", 0x9D8C60, 300, [=](Run& go, Random& r) { Sea s(r); NeighbourShell* n = neighbour(s, r); go(0x9D8C60, n, {r.chance(80) ? s.ship() : nullptr, r.below(3)}); return show(n); });
+    compare("neighbourOf", 0x9DA690, 200, [=](Run& go, Random& r) { Sea s(r); auto* l = fresh<u32>(0x200); std::vector<NeighbourShell*> all; for (s32 i = r.below(6); i > 0; --i) { all.push_back(neighbour(s, r)); l[0x182 + l[0x181]++] = addressOf(all.back()); } Ship* u = !all.empty() && r.chance(70) ? all[static_cast<size_t>(r.below(static_cast<s32>(all.size())))]->ship.get() : s.ship(); if (!u) return std::string("nobody"); go(0x9DA690, l, {u}); for (size_t i = 0; i < all.size(); ++i) if (addressOf(all[i]) == go.result) return say("%d", static_cast<int>(i)); return std::string("none"); });
     compare("nearestPoint", 0x4F4B50, 600, [](Run& go, Random& r) { Sea s(r); auto* p = fresh<Point>(4); p[0] = s.spot(100); p[1] = s.spot(100); p[2] = s.spot(150); go(0x4F4B50, p, {p + 3, p + 2}); return point(p[3]) + say(" %d", go.result == addressOf(p + 3)); });
     test::gameCaller = 0x41AEA0;
     compare("wayOutOfZone, calls nearestPoint", 0x41AEA0, 600, [](Run& go, Random& r) {          // the game's own caller: it reads the answer through the result

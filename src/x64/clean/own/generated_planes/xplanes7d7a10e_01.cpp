@@ -5,64 +5,6 @@
 
 namespace game::xplanes7d7a10e {
 namespace {
-// 7D7A10
-void OwnedPtrHolder_Destruct(OwnedPtrHolder* self) {
-    self->field_0 = kTable_PlaneFlightController;
-    auto* child_10 = self->field_10.get();
-    if (child_10) callVirtual(child_10, 0, {1});
-}
-
-// 7D7EA0
-PlaneFlightController* PlaneFlightController_Construct(PlaneFlightController* self, Object_4* plane) {
-    self->field_0 = kTable_PlaneFlightController;
-    self->field_4 = 0;
-    self->field_5 = 0;
-    self->field_8.address = addressOf(plane);
-    self->field_C = plane->field_538;
-    auto* allocate2 = as<Object_6>(allocate(208u));
-    if (!allocate2) {
-        allocate2 = nullptr;
-    }
-    else {
-        allocate2->table = kTable_PlaneFlightController_;
-        allocate2->field_A4 = 0;
-        allocate2->field_C0 = 0.0f;
-        allocate2->field_C4 = 0;
-        allocate2->field_88 = g_F87574;
-        allocate2->field_8C = g_F87578;
-        allocate2->field_90 = g_F8757C;
-        allocate2->field_CC = 0.0f;
-        allocate2->field_C8 = 0.0f;
-    }
-    self->field_90 = 99.0f;
-    self->field_10.address = addressOf(allocate2);
-    self->field_14 = 0;
-    self->field_8C = 0.0f;
-    self->field_98 = 1.0f;
-    self->field_9C = 1.0f;
-    self->field_AC = 0.0f;
-    const float uniformFloatRange = exe::Random_UniformFloatRange(1, g_F87330, g_F87334);
-    struct { Vector3f part; u8 rest[8]; } vector3f_{};
-    Vector3f& vector3f = vector3f_.part;
-    auto* setRandomUnitDirection = exe::Vector3f_SetRandomUnitDirection(&vector3f);
-    const float x = setRandomUnitDirection->y * uniformFloatRange;
-    const float x2 = setRandomUnitDirection->z * uniformFloatRange;
-    self->field_F0 = uniformFloatRange * setRandomUnitDirection->x;
-    self->field_F4 = x;
-    self->field_F8 = x2;
-    self->field_FC = 0;
-    return self;
-}
-
-// 7D7FF0
-PlaneFlightController* function_7D7FF0(PlaneFlightController* self, u32 arg1) {
-    auto* child_10 = self->field_10.get();
-    self->field_0 = kTable_PlaneFlightController;
-    if (child_10) callVirtual(child_10, 0, {1});
-    if (arg1 & 1) exe::free(self);
-    return self;
-}
-
 // 7DD9B0
 MPlaneFighter* MPlaneFighter_Construct(MPlaneFighter* self, s32 arg1) {
     exe::PlaneUnitInstance_Construct(self, arg1, 0);
@@ -270,9 +212,6 @@ PlaneActuatorBlock* PlaneActuatorBlock_Construct(PlaneActuatorBlock* self, Objec
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_OwnedPtrHolder_Destruct_00D06848), "auto_planes", "OwnedPtrHolder_Destruct", GAME_MEMBER(OwnedPtrHolder_Destruct)},
-    {EXE_ROW(fn::render::BSP_PlaneFlightController_Construct), "auto_planes", "PlaneFlightController_Construct", GAME_MEMBER(PlaneFlightController_Construct)},
-    {EXE_ROW(fn::planes::function_7D7FF0), "auto_planes", "function_7D7FF0", GAME_MEMBER(function_7D7FF0)},
     {EXE_ROW(fn::planes::BSP_MPlaneFighter_Construct), "auto_planes", "MPlaneFighter_Construct", GAME_MEMBER(MPlaneFighter_Construct)},
     {EXE_ROW(fn::planes::MPlaneFighterClass_Create), "auto_planes", "MPlaneFighterClass_Create", GAME_MEMBER(MPlaneFighterClass_Create)},
     {EXE_ROW(fn::planes::BSP_PlaneSubRecord_InitDefaults_007dde00), "auto_planes", "PlaneSubRecord_InitDefaults", GAME_MEMBER(PlaneSubRecord_InitDefaults)},
@@ -283,9 +222,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PlaneRecord_InitZero_007e2510), "auto_planes", "PlaneRecord_InitZero", GAME_MEMBER(PlaneRecord_InitZero)},
     {EXE_ROW(fn::models::BSP_PlaneActuatorBlock_Construct), "auto_planes", "PlaneActuatorBlock_Construct", GAME_MEMBER(PlaneActuatorBlock_Construct)},
 };
-extern "C" const x32::Fn k3a_007D7EA0 = GAME_MEMBER(PlaneFlightController_Construct); extern "C" void k3_007D7EA0(x32::Cpu& c) { k3a_007D7EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DDE00 = GAME_MEMBER(PlaneSubRecord_InitDefaults); extern "C" void k3_007DDE00(x32::Cpu& c) { k3a_007DDE00(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007D7A10 = GAME_MEMBER(OwnedPtrHolder_Destruct); extern "C" void k3_007D7A10(x32::Cpu& c) { k3a_007D7A10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DD9B0 = GAME_MEMBER(MPlaneFighter_Construct); extern "C" void k3_007DD9B0(x32::Cpu& c) { k3a_007DD9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007E2300 = GAME_MEMBER(PlaneEngineBase_Bind); extern "C" void k3_007E2300(x32::Cpu& c) { k3a_007E2300(c); }   // K3 direct target
 const bool installed = install(rows);

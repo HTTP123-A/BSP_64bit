@@ -946,7 +946,7 @@ def news(roots=(CLAUDE3, os.path.join(AGENTS, 'claude2')), session=USER_SESSION,
 
 # ------------------------------------------------------------------ data + outputs
 _SECRET = [re.compile(p, re.I) for p in (r'\b\d{1,3}(\.\d{1,3}){3}\b', r'[A-Z]:\\', r'\\\\', r'\bUsers[\\/]', r'@',
-                                          r'\bngqua\b', r'\bphuong\b', r'BEGIN [A-Z ]*KEY', r'/home/')]
+                                          r'\b%s\b' % re.escape(os.environ.get('USERNAME') or 'no-name'), r'BEGIN [A-Z ]*KEY', r'/home/')]
 
 
 def scrub(text):

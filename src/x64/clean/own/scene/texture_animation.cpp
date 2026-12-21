@@ -55,9 +55,14 @@ void clear(AnimatedTexture* self) {
     self->isLoaded = false;
 }
 void end(AnimatedTexture* self) {
-    letPicturesGo(self);
-    self->pictures.destroy();
-    self->table = ::game::exe::vtable::TextureAnimationBase;
+    self->table = ::game::exe::vtable::TextureAnimation;
+    auto& pictures = self->pictures;
+    while (pictures.count > 0) {
+        letGo(pictures[pictures.count - 1].get());
+        if (pictures.count > 0) --pictures.count;
+    }
+    pictures.destroy();
+    self->table = ::game::exe::vtable::CountedObject;
     call(::game::exe::fn::counted::end, self);
 }
 void setTime(AnimatedTexture* self, float seconds) {                      // thousandths of a second, in truth

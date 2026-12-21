@@ -1,6 +1,7 @@
 // xai9a5710e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9a5710e_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9a5710e {
@@ -250,7 +251,7 @@ s32 BotTaskDepthCharge_IsCommandStillValid(BotTaskDepthCharge* self) {
     if (!aimAltSpread34) return 2;
     auto* result = callVirtual<WeaponDirector*>(aimAltSpread34, 69);
     if (result && (exe::WeaponDirector_CurrentCommand(result) == game::exe::var::ai::captureAttack || exe::WeaponDirector_CurrentCommand(result) == game::exe::var::attackMoveOrder)) {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+        auto* resolveObject = as<Object_8>(::weapons::director::activeTarget(result).resolve());
         auto* child_94 = self->field_3F8.field_94.get();
         if (!child_94 || resolveObject == child_94) return 1;
     }

@@ -1,7 +1,9 @@
 // xai6cab40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/unit_state.h"   // the launches and locked guns of a unit live in its owner
 #include "own/auto/checked_iterators.h"
 #include "xai6cab40e_calls.h"
+#include "own/weapons/crews/state/target.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai6cab40e {
@@ -98,18 +100,14 @@ u8 ArtilleryGunnerBot_AcceptsTarget(GunBot* self, s32 arg1) {
 
 // 6DF170
 void GunBot_SetFireTarget(GunBot* self, Observer* observer) {
-    auto* commandTarget = &self->field_38;
-    if (exe::CommandTarget_ResolveObject(commandTarget) != observer) {
+    auto& target = ::weapons::crewTargetOf(self);
+    if (static_cast<void*>(target.resolve()) != observer) {
         callVirtual(self, 12 /* ClearFireTarget */);
         if (observer) {
-            commandTarget->place = g_F87574;
-            commandTarget->field_C = g_F87578;
-            commandTarget->field_10 = g_F8757C;
-            commandTarget->isUnit = 0;
-            commandTarget->unit.address = addressOf(observer);
-            part<u8>(commandTarget->isUnit, 0) = 1;
-            commandTarget->unitId = observer->field_174;
-            commandTarget->radius = 0.0f;
+            target = ::weapons::OrderTarget::none();
+            target.entity.address = addressOf(observer);
+            target.isEntity = 1;
+            target.id = observer->field_174;
             exe::Observer_RegisterPair(observer, &self->field_1C);
         }
     }
@@ -167,9 +165,9 @@ s32 GunBot_SetFireTargetArtilleryGunnerClass(GunBot* self, Observer* observer) {
 // 6DF520
 // to polish: 31 places without a name, long
 u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
-    auto* commandTarget = &self->field_38;
-    if (exe::CommandTarget_ResolveObject(commandTarget)) {
-        auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+    const auto& target = ::weapons::crewTargetOf(self);
+    if (target.resolve()) {
+        auto* resolveObject = target.resolve();
         if (!exe::Entity_IsLiveOtherParty(self->field_50, resolveObject)) {
             callVirtual(self, 14 /* SetFireTargetArtilleryGunnerClass */, {0});
         }
@@ -205,7 +203,8 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
     Object_20& local4 = local4_.part;
     s32 orDefault{};
     if (callVirtual<s32>(self, 17 /* GetFireTargetEntity */) == 0) {
-        orDefault = exe::OptionalVector3_GetOrDefault(commandTarget, &local4.field_18);
+        const ::weapons::LentTarget lent(::weapons::crewTargetOf(self));    // the answer may point into the copy
+        orDefault = exe::OptionalVector3_GetOrDefault(lent.get(), &local4.field_18);
         place.x = pointer<EntityPose>(orDefault)->field_0;
         place.y = pointer<EntityPose>(orDefault)->field_4;
         place.z = pointer<EntityPose>(orDefault)->field_8;
@@ -333,10 +332,10 @@ u8 GunBot_MuzzleSolutionAimTick(GunBot* self, float x1) {
         const s32 value6 = at<s32>(pointer<u8>(at<s32>(pointer<u8>(pointer<EntityPose>(value_586)->field_3F8), 52)), 8);
         u32 value7{};
         if (value6 == 11) {
-            value7 = u8(child_3F0->field_634) >> 3;
+            value7 = u8(::units::stateOf(child_3F0).lockedWeapons) >> 3;
         }
         else {
-            const u32 value8 = u8(child_3F0->field_634);
+            const u32 value8 = u8(::units::stateOf(child_3F0).lockedWeapons);
             value7 = value6 != 10 ? u8(value8 >> 1) : u8(value8 >> 2);
         }
         isAiHeld = value7 & 1;

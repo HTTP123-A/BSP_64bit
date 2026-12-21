@@ -6,12 +6,11 @@ namespace {
 // AF3960
 // "smoke000" -> "smoke": cuts at the third zero from behind; without three zeros the name stays whole
 String* ParticleTexture_ConstructPrefix(const char* name, String* result) {
-    char text[256];
-    std::strcpy(text, name);
+    std::string text(name);                                                  // a copy first: the name may lie where the result goes
     s32 zeros = 0;
-    for (s32 i = s32(std::strlen(text)) - 1; i > 0; --i) {
+    for (s32 i = s32(text.size()) - 1; i > 0; --i) {
         if (text[i] == '0' && ++zeros == 3) {
-            text[i] = 0;
+            text.resize(i);
             break;
         }
     }

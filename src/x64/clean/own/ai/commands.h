@@ -17,6 +17,6 @@ void standInBlock(Command* command);                                         // 
 void standInWedge(Command* command);                                         // in a wedge towards the greatest danger
 void landTroops(Command* command, const Group* target);
 void sellFinished(Unit* unit);                                                // the unit leaves the game, its party gets the money back
-Vec3 wayToStrongerEnemy(const Group* group);                                 // 750 m towards the place where the enemy is strongest compared with us
+Vec3 wayToStrongerEnemy(const Command* command);                                 // 750 m towards the place where the enemy is strongest compared with us
 void runRoute(Route* route, const Group* group, const Vec3* goal);           // on the safer side of the straight way
 }  // namespace game::ai

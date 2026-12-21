@@ -17,3 +17,4 @@ row	B5FC30	beginQuery	use
 row	B5FC60	endQuery	use
 row	B5FCA0	askQuery	use
 row	B5FCE0	seenOf	use
+row	B5FE40	deleteQuery	end	mask(10 4: the exe zeroes the card pointer of the dying query after Release (B5FDDA); the owner and its pointer end with the query)

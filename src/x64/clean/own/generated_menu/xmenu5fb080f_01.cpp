@@ -1,5 +1,6 @@
 // xmenu5fb080f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu5fb080f_calls.h"
 
 namespace game::xmenu5fb080f {
@@ -126,7 +127,7 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
                             if (!result) {
                                 if (!callVirtual<bool>(unit5, 23, {6})) return;
                                 auto* unit6 = g_E188D8.get();
-                                if (unit6->formation == 0) {
+                                if (::units::roleOf(unit6).group == 0) {
                                     if ((g_E188A8->sessionMode != 0 || self->field_8C != 0) && exe::Unit_WithinFriendlyCaptureRadius(unit6)) {
                                         callVirtual(self->field_28.get(), 13, {1});
                                     }
@@ -567,7 +568,7 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
         do {
             if (callVirtual<bool>(g_E188D8.get(), 23, {6})) {
                 unit7 = g_E188D8.get();
-                if (unit7->formation == 0) break;
+                if (::units::roleOf(unit7).group == 0) break;
                 if (callVirtual<bool>(self->field_18.get(), 14)) {
                     exe::HudOrderScreen_Close(self);
                     exe::HudOrder_OpenSubmenu();
@@ -580,7 +581,7 @@ void HudOrderScreen_Idle(HudOrderScreen* self, Math* math, Unit* unit2) {
         return;
     }
     if (mapPing_883 == pointer<MapPing>(0x4)) {
-        if (callVirtual<bool>(g_E188D8.get(), 23, {6}) && g_E188D8->formation != 0 && callVirtual<bool>(self->field_2C.get(), 14)) {
+        if (callVirtual<bool>(g_E188D8.get(), 23, {6}) && ::units::roleOf(g_E188D8.get()).group != 0 && callVirtual<bool>(self->field_2C.get(), 14)) {
             if (g_E198C4->field_5C->field_4 == 0) exe::HudOrder_LeaveOrDisband();
             return;
         }

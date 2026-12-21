@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "bot_state_torpedo_prepare_release_gated_calls.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai_bot_state_torpedo_prepare_release_gated {
@@ -30,6 +31,7 @@ void BotStateTorpedoPrepare_ReleaseGated(BotStateTorpedoPrepare* self, bool atOn
     const float error = turn > 0.0f ? turn : -turn;
     approach = self->botApproachTorpedo_4.get();
     const float time = exe::BotApproachTorpedo_TimeToTarget(approach);
+    if (attack_trace::listener) attack_trace::listener->torpedo(self, time, error, true);
     if (!(2.0f > time)) return;
     if (!(exe::Math_InterpolateClamped(1.0f, 1.0471976f, 2.0f, 0.5235988f, time) > error)) return;        // 60 degrees .. 30 degrees
     unit = approach->unit_4.get();

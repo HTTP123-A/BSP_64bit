@@ -236,11 +236,7 @@ struct ShipAi {
     Ref<EntityPose> entityPose_3FC;
     u32 items_400[1];
     u32 items_404[257];
-    Object_9 field_808;
-    u8 unknown_838[0x1E0];
-    s32 field_A18;
-    s32 field_A1C;
-    float field_A20;
+    u8 shellSectors[0x21C];
     u8 field_A24;
     u8 unknown_A25[0x13];
     s32 field_A38;

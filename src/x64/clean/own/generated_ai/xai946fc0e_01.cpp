@@ -1,5 +1,7 @@
 // xai946fc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
+#include "own/ai/ranges.h"
 #include "xai946fc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -22,7 +24,7 @@ float AiParty_AvailableResources(AiParty* self) {
                     if (!exe::Unit_IsSquadronFlightLeader(unit_8)) break;
                     unit_8 = unit_8->squadron.get();
                 }
-                cost = unit_8->cost;
+                cost = ::units::roleOf(unit_8).cost;
                 local.field_0 = float(cost);
                 if (cost != 0.0 && unit_8->side.get() == self) value = float(value - local.field_0);
             }
@@ -50,87 +52,6 @@ void spawn_manager_send_spawn_request(s32 value, s32 arg1, s32 arg2, s32 arg3, s
         exe::spawn_manager_handle_message(value, &sessionMessage66, arg8);
     }
     exe::SessionMessage66_Destroy(&sessionMessage66);
-}
-
-// 9523B0
-void function_9523B0(s32 value) {
-    std::memset(pointer<void>(value), 0, 240u);
-}
-
-// 9523C0
-// to polish: 4 places without a name
-float ShipAi_RangeCurvePeak(ShipAi* self) {
-    float turnBudget08 = self->turnBudget08[0];
-    auto* object = &self->value14c;
-    s32 value = 7;
-    for (;;) {
-        float x = at<float>(object, -8);
-        if (!(x > turnBudget08)) x = turnBudget08;
-        float x2 = at<float>(object, -4);
-        if (!(x2 > x)) x2 = x;
-        float x_0 = object->field_0;
-        if (!(x_0 > x2)) x_0 = x2;
-        float x_4 = object->field_4;
-        if (!(x_4 > x_0)) x_4 = x_0;
-        float x_8 = object->field_8;
-        if (!(x_8 > x_4)) x_8 = x_4;
-        float x_C = object->field_C;
-        if (!(x_C > x_8)) x_C = x_8;
-        float x_10 = object->field_10;
-        if (!(x_10 > x_C)) x_10 = x_C;
-        turnBudget08 = object->field_14;
-        if (!(turnBudget08 > x_10)) turnBudget08 = x_10;
-        object = advance(object, 32);
-        const s32 value2 = value - 1;
-        if (value == 1) break;
-        value = value2;
-    }
-    s32 value3 = 57;
-    for (;;) {
-        const float turnBudget082 = self->turnBudget08[value3];
-        if (turnBudget082 > turnBudget08) turnBudget08 = turnBudget082;
-        ++value3;
-        if (value3 >= 60) return turnBudget08;
-    }
-}
-
-// 952530
-// to polish: 3 places without a name
-float ShipAi_RangeCurveEffectiveRange(ShipAi* self) {
-    auto* object = &self->turnCircleCruise3cc;
-    s32 value = 59;
-    while (!(object->field_8 > 0.0f)) {
-        if (object->field_4 > 0.0f) {
-            --value;
-            break;
-        }
-        if (object->field_0 > 0.0f) {
-            value -= 2;
-            break;
-        }
-        if (at<float>(object, -4) > 0.0f) {
-            value -= 3;
-            break;
-        }
-        if (at<float>(object, -8) > 0.0f) {
-            value -= 4;
-            break;
-        }
-        if (at<float>(object, -12) > 0.0f) {
-            value -= 5;
-            break;
-        }
-        value -= 6;
-        object += -2;
-        if (value < 0) break;
-    }
-    return float(value + 1) * 5e+01f;
-}
-
-// 954940
-ShipAi* ShipAi_RangeCurveClear(ShipAi* self) {
-    std::memset(self, 0, 240u);
-    return self;
 }
 
 // 972B60
@@ -205,13 +126,19 @@ s32 BotConditionSimpleTimed_Test(BotCondition* self) {
     return 1;
 }
 
+// The curve entry points share the native gun ring implementation.
+using game::ai::clearDamageProfile;
+using game::ai::clearCurve;
+using game::ai::curvePeak;
+using game::ai::curveReach;
+
 x32::Rep rows[] = {
+    {EXE_ROW(fn::ships::BSP_ShipAi_RangeCurveClear), "ai_ships", "clearCurve", GAME_MEMBER(clearCurve)},
+    {EXE_ROW(fn::shipAi::rangeCurveEffectiveRange), "ai_ships", "curveReach", GAME_MEMBER(curveReach)},
+    {EXE_ROW(fn::shipAi::rangeCurvePeak), "ai_ships", "curvePeak", GAME_MEMBER(curvePeak)},
+    {EXE_ROW(fn::AI::fn_9523B0), "ai_ships", "clearDamageProfile", GAME_MEMBER(clearDamageProfile)},
     {EXE_ROW(fn::ai::AiParty_AvailableResources), "auto_ai", "AiParty_AvailableResources", GAME_MEMBER(AiParty_AvailableResources)},
     {EXE_ROW(fn::other::spawn_manager_send_spawn_request_0094c830), "auto_ai", "spawn_manager_send_spawn_request", GAME_MEMBER(spawn_manager_send_spawn_request)},
-    {EXE_ROW(fn::AI::fn_9523B0), "auto_ai", "function_9523B0", GAME_MEMBER(function_9523B0)},
-    {EXE_ROW(fn::shipAi::rangeCurvePeak), "auto_ai", "ShipAi_RangeCurvePeak", GAME_MEMBER(ShipAi_RangeCurvePeak)},
-    {EXE_ROW(fn::shipAi::rangeCurveEffectiveRange), "auto_ai", "ShipAi_RangeCurveEffectiveRange", GAME_MEMBER(ShipAi_RangeCurveEffectiveRange)},
-    {EXE_ROW(fn::ships::BSP_ShipAi_RangeCurveClear), "auto_ai", "ShipAi_RangeCurveClear", GAME_MEMBER(ShipAi_RangeCurveClear)},
     {EXE_ROW(fn::ai::TargetSubscription_Load), "auto_ai", "TargetSubscription_Load", GAME_MEMBER(TargetSubscription_Load)},
     {EXE_ROW(fn::ai::TargetSubscription_Construct), "auto_ai", "TargetSubscription_Construct", GAME_MEMBER(TargetSubscription_Construct)},
     {EXE_ROW(fn::ai::TargetSubscription_Destruct), "auto_ai", "TargetSubscription_Destruct", GAME_MEMBER(TargetSubscription_Destruct)},
@@ -219,9 +146,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotConditionSimpleTimed_Test), "auto_ai", "BotConditionSimpleTimed_Test", GAME_MEMBER(BotConditionSimpleTimed_Test)},
 };
 extern "C" const x32::Fn k3a_0094C830 = GAME_MEMBER(spawn_manager_send_spawn_request); extern "C" void k3_0094C830(x32::Cpu& c) { k3a_0094C830(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009523C0 = GAME_MEMBER(ShipAi_RangeCurvePeak); extern "C" void k3_009523C0(x32::Cpu& c) { k3a_009523C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00952530 = GAME_MEMBER(ShipAi_RangeCurveEffectiveRange); extern "C" void k3_00952530(x32::Cpu& c) { k3a_00952530(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00954940 = GAME_MEMBER(ShipAi_RangeCurveClear); extern "C" void k3_00954940(x32::Cpu& c) { k3a_00954940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009523C0 = GAME_MEMBER(curvePeak); extern "C" void k3_009523C0(x32::Cpu& c) { k3a_009523C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00952530 = GAME_MEMBER(curveReach); extern "C" void k3_00952530(x32::Cpu& c) { k3a_00952530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00954940 = GAME_MEMBER(clearCurve); extern "C" void k3_00954940(x32::Cpu& c) { k3a_00954940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

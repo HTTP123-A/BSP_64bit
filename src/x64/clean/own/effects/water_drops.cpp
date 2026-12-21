@@ -130,14 +130,24 @@ void WaterDrops::step(SceneNode* camera, Vec3 place, float seconds) {
 struct DropCorner { Point place; float depth; u32 colour; float u, v; };
 static_assert(sizeof(DropCorner) == 0x18);
 struct MeshPart { u8 unknown00[0x10]; s32 corners; u32 unknown14; s32 triangles; };
-DropCorner* writeDrop(DropCorner* corner, const Drop& drop, float pictureWidth) {
+DropCorner* writeDrop(DropCorner* corner, const Drop& drop, const float& pictureWidth) {
     constexpr float kMostOpacity = 204.0f;
     const Point up = unitOrNothing(drop.way * -1.0f), right{up.y, -up.x};
-    const u32 colour = static_cast<u32>(static_cast<u8>(static_cast<s32>(drop.left / drop.life * kMostOpacity))) << 24 | 0xFFFFFF;
-    const float u = static_cast<float>(drop.picture) * pictureWidth;
+    DropCorner* const first = corner;
     for (const float y : {1.0f, -1.0f})
-        for (const float x : {1.0f, -1.0f})
-            *corner++ = {drop.place + right * (x * drop.width) + up * (y * drop.height), 0.5f, colour, x > 0.0f ? u : u + pictureWidth, y > 0.0f ? 0.0f : 1.0f};
+        for (const float x : {1.0f, -1.0f}) {
+            corner->place = drop.place + (right * (x * drop.width) + up * (y * drop.height));
+            corner->depth = 0.5f;
+            ++corner;
+        }
+    const float width = pictureWidth;
+    const float u = static_cast<float>(static_cast<double>(drop.picture) * width);
+    for (int i = 0; i < 4; ++i) {
+        first[i].u = i & 1 ? u + width : u;
+        first[i].v = i < 2 ? 0.0f : 1.0f;
+    }
+    const u32 colour = static_cast<u32>(static_cast<u8>(static_cast<s32>(drop.left / drop.life * kMostOpacity))) << 24 | 0xFFFFFF;
+    for (int i = 0; i < 4; ++i) first[i].colour = colour;
     return corner;
 }
 void WaterDrops::draw() {
@@ -145,11 +155,16 @@ void WaterDrops::draw() {
     void* geometry = call<void*>(exe::fn::effects::geometry, this, {0});
     void* buffer = call<void*>(exe::fn::effects::vertexStream, geometry, {0});
     auto* corner = callVirtual<DropCorner*>(buffer, kOpen, {alive * 4, 0, 0});
+    geometry = call<void*>(exe::fn::effects::geometry, this, {0});
     auto& part = *call<MeshPart*>(exe::fn::effects::part, geometry, {0});
     part.corners = alive * 4;
     part.triangles = alive * 2;
-    if (corner)
-        for (const Drop& drop : drops) if (drop.left != 0.0f) corner = writeDrop(corner, drop, pictureWidth);
+    if (corner) {
+        for (u32 i = 0; i != static_cast<u32>(drops.count); ++i) {
+            const Drop& drop = *drops.place(static_cast<s32>(i));
+            if (drop.left != 0.0f) corner = writeDrop(corner, drop, pictureWidth);
+        }
+    }
     callVirtual(buffer, kClose);
 }
 

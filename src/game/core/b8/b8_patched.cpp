@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // b8_patched.cpp (big8 13/12, class 7): exe functions in whose middle one of OUR OWN changes sits. Each one is written as short plain C++ and
 // includes the change: what can differ (call target, constant, jump byte) is read from the patched instruction at RUN TIME, so the C++ does what
 // the exe bytes say now, patched or not. Table of the changes: agents/claude3/big8_rest_1312/NOTES_B.md. CHUA THU in game.
@@ -66,22 +69,6 @@ float __fastcall f64AAD0(u32 hud, u32) {   // HudShipScreen45_UpdateDirIcon -> S
 }
 
 // ---------------------------------------------------------------- binoculars ([scale] binoc_offset / binoc_zoom, scalecb.cpp)
-B8_FN(f42C610);
-u32 __fastcall f42C610(u32 cam, u32) {   // CameraMover_ApplyZoom
-    B8_IN(f42C610);
-    // binoc_offset=0 turns the je at 42C61D into a jmp: the camera never moves forward
-    const bool mayMove = B(0x42C61D) == 0x74;
-    const float target = B(cam + 0x3A0) && mayMove ? F(cam + 0x3A4) : 0.0f;
-    float& zoom = F(cam + 0x3A8);
-    const double step = M<double>(::game::exe::var::rdata::rdata_CE3CB8);
-    if (fabsf(static_cast<float>(static_cast<double>(zoom) - target)) < F(::game::exe::var::rdata::rdata_CE3CC0)) zoom = target;
-    else zoom = static_cast<float>(target > zoom ? zoom + step : zoom - step);
-    float dir[3] = {F(cam + 0x2D8), F(cam + 0x2DC), F(cam + 0x2E0)};
-    if (M<double>(::game::exe::var::rdata::rdata_CE3928) > dir[1]) dir[1] = F(::game::exe::var::rdata::rdata_CE3CB4);                     // look down at most -0.1
-    const u32 ret = This(::game::exe::fn::math::normalize, A(dir));                                    // normalize
-    for (u32 i = 0; i < 3; ++i) F(cam + 0x2E8 + 4 * i) += zoom * dir[i];
-    return ret;
-}
 u32 BinocUpdateZoom(u32 binoc) {   // raise / lower
     const float one = F(::game::exe::var::rdata::rdata_D7A24C), zoom = F(binoc + 0x38);
     const u32 state = M(binoc + 0x30), cam = M(binoc + 0x40) ? M(M(binoc + 0x40) + 0x1BC) : 0;
@@ -93,7 +80,11 @@ u32 BinocUpdateZoom(u32 binoc) {   // raise / lower
         if (F(::game::exe::var::data::nearPlaneBefore) != F(::game::exe::var::rdata::rdata_D7A218) && cam) This<void>(::game::exe::fn::camera::setValue1D4, cam, F(::game::exe::var::data::nearPlaneBefore));   // near plane back
     } else if (state == 0 && zoom == one) {                                     // raise
         M(binoc + 0x30) = 1; B(binoc + 0x34) = 1; F(binoc + 0x38) = one;
+#ifdef X64_PORT
+        if (cam) { const float nearPlane = F(::game::exe::var::rdata::rdata_CE380C); F(::game::exe::var::data::nearPlaneBefore) = optics::atAddress(cam).nearest; This<void>(::game::exe::fn::camera::setValue1D4, cam, nearPlane); }
+#else
         if (cam) { const float nearPlane = F(::game::exe::var::rdata::rdata_CE380C); F(::game::exe::var::data::nearPlaneBefore) = F(cam + 0x1D4); This<void>(::game::exe::fn::camera::setValue1D4, cam, nearPlane); }
+#endif
     }
     if (static_cast<u8>(Virt(M(::game::exe::var::playerObject), 0x5C, 6u))) This<void>(::game::exe::fn::menu::Unit_BroadcastControlledPartFlag, M(::game::exe::var::playerObject), M(binoc + 0x30) == 1 ? 1u : 0u);
     return This(::game::exe::fn::hud::BSP_HudBinoculars_ApplyFov, binoc);                                              // ApplyFov
@@ -574,7 +565,6 @@ u32 __cdecl fBECEE0(u32 platform, u32 title, u32 fullscreen, u32 bits, u32 x, u3
 const Row kRows[] = {
     {::game::exe::fn::ship::yawRateNow, 10, {0xE9, 0x6B, 0xD8, 0xA1, 0x00, 0x90, 0x90, 0x90, 0x90, 0x90}, B8_ENTRY(f811890), &n_f811890, "UnitInstance_ComputeYawRateFromRudder"},   // bytes of bsp_hybrid.exe (our jmp)
     {::game::exe::fn::ships::BSP_HudShipScreen45_UpdateDirIcon, 9, {0xE9, 0x99, 0x46, 0xBE, 0x00, 0x90, 0x90, 0x90, 0x90}, B8_ENTRY(f64AAD0), &n_f64AAD0, "HudShipScreen45_UpdateDirIcon"},                   // same
-    {::game::exe::fn::camera::BSP_CameraMover_ApplyZoom, 6, {0x83, 0xEC, 0x20, 0x56, 0x8B, 0xF1}, B8_ENTRY(f42C610), &n_f42C610, "CameraMover_ApplyZoom"},
     {::game::exe::fn::hud::BSP_HudBinoculars_UpdateZoom, 8, {0xF3, 0x0F, 0x10, 0x05, 0x4C, 0xA2, 0xD7, 0x00}, B8_ENTRY(f51E7E0), &n_f51E7E0, "HudBinoculars_UpdateZoom"},
     {::game::exe::fn::hud::BSP_HudBinoculars_UpdateRaise, 7, {0x56, 0x8B, 0xF1, 0x83, 0x7E, 0x30, 0x00}, B8_ENTRY(f51EF00), &n_f51EF00, "HudBinoculars_UpdateRaise"},
     {::game::exe::fn::ocean::BSP_OceanSpectrum_StepSlot, 5, {0x56, 0x8B, 0xF1, 0x8B, 0x06}, B8_ENTRY(fB96C80), &n_fB96C80, "OceanSpectrum_StepSlot"},

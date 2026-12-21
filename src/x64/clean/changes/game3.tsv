@@ -1,0 +1,2 @@
+00B960C0	ocean_spectrum	speed	Use float grid coordinates and truncate whole cells before clamping	own/ocean/spectrum.cpp	ocean_spectrum	closed	ocean/spectrum.cpp#sampleGrid#_mm_cvttss_si32(_mm_set_ss(cell))
+00B9CB80	ocean_field	speed	Compute four ring triangles together in stream order	own/ocean/field.cpp	ocean_field	closed	ocean/field.cpp#writeRings#_mm_sqrt_ps

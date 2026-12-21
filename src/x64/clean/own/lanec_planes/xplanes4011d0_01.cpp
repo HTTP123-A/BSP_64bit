@@ -1,5 +1,6 @@
 // xplanes4011d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/lever_rates.h"
 #include "own/auto/checked_iterators.h"
 #include "xplanes4011d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -103,7 +104,7 @@ s32 STL_LegacySboString_CompareSubstring(Object_23* self, u32 arg1, u32 arg2, s3
     const u32 value2 = value < arg2 ? value : arg2;
     const u32 value3 = value2 < arg4 ? value2 : arg4;
     auto* object = self->field_18 < 16u ? &self->field_4 : pointer<Object_24>(at<s32>(&self->field_4, 0));
-    const s32 compare = exe::STL_UnsignedByteSequence_Compare(&object->items_0[s32(arg1)], arg3, value3);
+    const s32 compare = exe::STL_UnsignedByteSequence_Compare(addressOf(object) + arg1, arg3, value3);
     if (compare != 0) return compare;
     if (value2 < arg4) return -1;
     const bool yes = value2 != arg4;
@@ -264,7 +265,7 @@ Object_25* STL_List_CopyConstruct(Object_25* self, Object_26* srcList) {
 // 902290
 // to polish: block left with break, long
 void GunBot_TurningShipLead_Provisional(GunBot* self, EntityPose* entityPose, float x1, Vec3* to, Vec3* to2, Matrix* matrix, float* to3) {
-    const float x = entityPose->field_9DC * entityPose->field_984;
+    const float x = entityPose->field_9DC * ::ships::controlsOf(entityPose).rudder;
     struct { Object_31 part; u8 rest[60]; } local2_{};
     Object_31& local2 = local2_.part;
     local2.gunBot_4C.address = addressOf(self);
@@ -344,7 +345,7 @@ void GunBot_TurningShipLead_Provisional(GunBot* self, EntityPose* entityPose, fl
             }
             if (x_10 > 0.0f) {
                 const float x12 = 0.05f + x_10;
-                const float rudderCurveDenominator = exe::ShipClass_ComputeRudderCurveDenominator(std::fabs(entityPose->field_980));
+                const float rudderCurveDenominator = exe::ShipClass_ComputeRudderCurveDenominator(std::fabs(::ships::controlsOf(entityPose).throttle));
                 const float x13 = entityPose->field_538->field_520 / local.field_0 * rudderCurveDenominator;
                 if (entityPose->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, 0);
                 auto* matrix2 = &entityPose->world;
@@ -423,21 +424,6 @@ void GunBot_TurningShipLead_Provisional(GunBot* self, EntityPose* entityPose, fl
     vector3.field_4 = to2->y - self->field_4;
     vector3.field_8 = to2->z - self->field_8;
     *to3 = exe::Vector3_LengthFloatThreshold(&vector3);
-}
-
-// 9E0040
-void ShipAi_SetDesiredHeading(ShipAi* self, float x1) {
-    ShipAi* shipAi = pointer<ShipAi>(self->turnBudget08 + 8);
-    if (shipAi->field_1C4 != 1) {
-        shipAi->field_368 = 0.0f;
-        shipAi->field_360 = 0.0f;
-        shipAi->field_1C4 = 1;
-    }
-    exe::ShipAi_ClearPathPlan(shipAi);
-    auto* math = &shipAi->field_1D8;
-    math->field_0 = x1;
-    exe::Math_WrapAngleInPlace_Provisional(math);
-    shipAi->field_1CC = 0;
 }
 
 // 9E2FB0
@@ -528,7 +514,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::Recon_EvaluateSensors), "lanec_planes", "Recon_EvaluateSensors", GAME_REGISTERS(Recon_EvaluateSensors)},
     {EXE_ROW(fn::planes::STL_List_CopyConstruct), "lanec_planes", "STL_List_CopyConstruct", GAME_MEMBER(STL_List_CopyConstruct)},
     {EXE_ROW(fn::planes::GunBot_TurningShipLead_Provisional), "lanec_planes", "GunBot_TurningShipLead_Provisional", GAME_REGISTERS(GunBot_TurningShipLead_Provisional)},
-    {EXE_ROW(fn::shipAi::setDesiredHeading), "lanec_planes", "ShipAi_SetDesiredHeading", GAME_MEMBER(ShipAi_SetDesiredHeading)},
     {EXE_ROW(fn::ships::BSP_ShipAi_LatchCommandTarget), "lanec_planes", "ShipAi_LatchCommandTarget", GAME_MEMBER(ShipAi_LatchCommandTarget)},
     {EXE_ROW(fn::ocean::BSP_Landscape_TickTerrainNoOp), "lanec_planes", "Landscape_TickTerrainNoOp", GAME_STDCALL(Landscape_TickTerrainNoOp)},
     {EXE_ROW(fn::scene::fn_ADEA70), "lanec_planes", "function_ADEA70", GAME_MEMBER(function_ADEA70)},

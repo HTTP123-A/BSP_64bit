@@ -1,24 +1,197 @@
 // repair.cpp - the crew against damage: hull, broken weapons, failures, fire and water; the points a player gives to each; the dock that fills the torpedo tubes.
 #include "../shared/owners.h"
 #include "ship_calls.h"
+#include "repair_orders.h"
+#include "own/guest_field.h"
+#include "own/native64/marshal_repair_orders.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
+struct FailureRow { Failure entry; u8 eligible, padding[3]; };
+static_assert(sizeof(FailureRow) == 20);
+struct FailureRules { union { FIELD(0x3E8, Ref<FailureRow>, rows); FIELD(0x3EC, Ref<FailureRow>, rowsEnd); }; };
+
+using game::native64::shellAddress;
+using game::native64::RepairOrdersMarshal;
+using game::entryOf;
+
+game::Owners<RepairOrders>& crews() {
+    static game::Owners<RepairOrders> table;
+    return table;
+}
+const bool twins = game::native64::registerTwin<Repair, RepairOrders, RepairOrdersMarshal, crews>();
+RepairOrders& orders(const Repair* r) {
+    return *crews().adopt(shellAddress(r), [=](RepairOrders& owner) {
+        game::native64::Check check;
+        if (!RepairOrdersMarshal::importFrom(*r, owner, check)) game::ownerStop(check.why, r);
+    });
+}
+
+auto failureList(const Repair* r) {
+    decltype(r->failures) list;
+    orders(r).damage.write(list);
+    return list;
+}
+
+u32 failureCount(const decltype(Repair::failures)& list) {
+    return u32(s32(list.last.address - list.first.address) >> 4);
+}
+void clearAllFailures(Repair* r) {
+    auto& crew = orders(r);
+    crew.water = crew.fire = 0;
+    auto list = failureList(r);
+    for (u32 i = 0; list.first && i < failureCount(list); ++i) {
+        game::checked::checkIndexShift<4>(&list, i);
+        game::elementAt(list.first, i)->secondsLeft = 0;
+    }
+}
+
+float engineJamSeconds(Repair* r) {
+    auto list = failureList(r);
+    float result = 0;
+    for (u32 i = 0; list.first && i < failureCount(list); ++i) {
+        game::checked::checkIndexShift<4>(&list, i);
+        const auto& failure = *game::elementAt(list.first, i);
+        if (failure.name.characters && !cdecl_<int, exe::fn::other::stricmp>(failure.name.characters.get(), "EngineJam"))
+            result = failure.secondsLeft;
+    }
+    return result;
+}
+
+void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
+    decltype(r->effects) effects;
+    orders(r).effects.write(effects);
+    auto* list = &effects;
+    const auto slot = [&] {
+        game::checked::checkIndex<4>(list, part);
+        return game::elementAt(effects.first, part);
+    };
+    if (!enabled) {
+        if (*slot()) {
+            auto* effect = slot()->get();
+            stopEffect(effect);
+            stateOf(effect).isOver = 1;
+            thiscall<void, exe::fn::other::BSP_EffectReference_AdoptWithoutRetain>(slot(), 0);
+        }
+        return;
+    }
+    if (*slot()) return;
+    auto* found = thiscall<Ref<DamageSection>*, exe::fn::failure::explosionNode>(orders(r).ship, part, section);
+    if (!found || !*found || !(*found)->effect || !orders(r).ship->modelNode) return;
+    auto* damage = found->get();
+    const u32 node = orders(r).ship->modelNode.address;
+    struct Description { u32 effect, place, relative, a, b; };
+    Description args{UINT32_MAX, shellAddress(&damage->effectPlace[0]), 1, 0, 0};
+    u32 temporary = shellAddress(&args);
+    thiscall<void, exe::fn::shared::fn_440490>(&args, &damage->effect);
+    auto* made = fastcall<void*, exe::fn::planes::effectOnPart>(&temporary, node, args.effect, args.place, args.relative, args.a, args.b);
+    auto* target = thiscall<void*, exe::fn::effects::fn_80E620>(list, part);
+    thiscall<void, exe::fn::effect::keepEffect>(target, made);
+    thiscall<void, exe::fn::planes::releaseEffect>(&temporary);
+}
+
+void recordFailure(Repair* r, Failure& failure) {
+    appendRepairFailure(r, &failure);
+    thiscall<void, exe::fn::other::BSP_WarningManager_FireFailure>(owners::missionEvents<Ref<void>>().get(),
+        orders(r).ship, &failure.name, failure.secondsLeft);
+}
+
+void pickFailure(Repair* r) {
+    const auto rules = [](const void* self) { return thiscall<FailureRules*, exe::fn::settings::get>(self); };
+    const auto count = [](const FailureRules* table) {
+        return table->rows ? s32(table->rowsEnd.address - table->rows.address) / 20 : 0;
+    };
+    const int size = count(rules(r));
+    int remaining = s32(randomBits(1) % u32(size));
+    const auto checkedRow = [&](u32 index) {
+        auto* table = rules(nullptr);
+        game::checked::checkIterator(table->rows && index < u32(count(table)));
+        return game::elementAt(table->rows, index);
+    };
+    int index = 0;
+    while (remaining > 0) {
+        index = (index + 1) % size;
+        if (checkedRow(index)->eligible) --remaining;
+    }
+    auto* row = checkedRow(index);
+    if (!row) return;
+    auto list = failureList(r);
+    const auto checkedEnd = [&] {
+        const u32 end = list.last.address;
+        game::checked::checkIteratorRange(list.first.address, end);
+        return end;
+    };
+    const u32 end = checkedEnd();
+    const u32 last = checkedEnd();
+    const u32 first = list.first.address;
+    game::checked::checkIteratorRange(first, list.last.address);
+    const u32 match = fastcall<u32, exe::fn::other::named_row_find_0093a8b0>(ptr<void>(first), last, &row->entry.name);
+    game::checked::checkIterator(shellAddress(&list) != 0);
+    if (match != end) return;
+    Failure failure{-2, {}, row->entry.secondsLeft};
+    failure.name.assign(row->entry.name);
+    recordFailure(r, failure);
+    vcall<void, 0x21C>(orders(r).ship, &row->entry.name, 0);
+    failure.name.destroy();
+}
+
+void rollFailure(Repair* r, Hit* hit, float amount) {
+    auto& gameState = owners::game<Ref<Game>>();
+    const int mode = gameState->sessionMode;
+    if ((mode != 0 && mode != 1) || hit->section == -1) return;
+    auto* found = thiscall<Ref<DamageSection>*, exe::fn::failure::explosionNode>(orders(r).ship, hit->part, hit->section);
+    if (!found) return;
+    const auto& section = *found->get();
+    float chance;
+    if (section.factor < 0 || section.threshold < 0) {
+        const Settings& first = settings();
+        const Settings& second = settings();
+        chance = RepairOrders::chance(first.failureFactor, amount, second.failureThreshold);
+    } else chance = RepairOrders::chance(section.factor, amount, section.threshold);
+    const float draw = fastcall<float, exe::fn::random::between>(ptr<void>(1), 0, 0.0f, 1.0f);
+    if (draw > chance) return;
+    const int kind = hit->part;
+    auto* row = thiscall<FailureRow*, exe::fn::ships::BSP_ShipGlobals_FindFailureRowByKind>(&settings(), kind);
+    if (!row) return;
+    struct Iterator { u32 owner, point; };
+    Iterator a{}, b{}, c{}, result{};
+    auto records = failureList(r);
+    auto* list = &records;
+    auto* last = thiscall<Iterator*, exe::fn::ships::fn_93A940>(list, &a);
+    auto* first = thiscall<Iterator*, exe::fn::ships::fn_93A910>(list, &b);
+    auto* end = thiscall<Iterator*, exe::fn::ships::fn_93A940>(list, &c);
+    auto* match = fastcall<Iterator*, exe::fn::other::named_row_find_iterator_0093a9e0>(&result,
+        shellAddress(&row->entry.name), first->owner, first->point, last->owner, last->point);
+    if (!thiscall<bool, exe::fn::ships::fn_93A5D0>(match, end)) return;
+    Failure failure{hit->part, {}, row->entry.secondsLeft};
+    thiscall<void, exe::fn::other::BSP_NativeString_AssignHeader>(&failure.name, &row->entry.name);
+    u32 storage[11]{};
+    auto* message = thiscall<Message*, exe::fn::network::BSP_SessionMessage9B_Construct>(storage, hit->part, hit->section, 1);
+    send(orders(r).ship, *message, kToAll);
+    storage[0] = exe::vtable::Message;
+    recordFailure(r, failure);
+    thiscall<void, exe::fn::script::BSP_MissionScoring_RecordComponentFailure>(gameState->scoring.get(), orders(r).ship, hit, failure.kind);
+    vcall<void, 0x21C>(orders(r).ship, &row->entry.name, hit);
+    orders(r).isReported = 0;
+    thiscall<void, exe::fn::other::BSP_NativeString_ReleaseStorage_0093ac30>(&failure);
+}
+
 // what the crew does first goes at the speed of the settings
-float repairSpeed(const Repair* r, float speed) { return speed * modifier(kRepairModifier, r->ship.get()); }
+float repairSpeed(const Repair* r, float speed) { return speed * modifier(kRepairModifier, orders(r).ship); }
 
 // ---- one step of every kind of work
 void repairHull(Repair* r, float seconds) {
-    Ship* const ship = r->ship.get();
-    const float speed = repairSpeed(r, !r->hullIsRepaired ? 0.0f : r->first == kRepairHull ? settings().hullFirst : 1.0f);
-    const float gain = r->hullRate * seconds * settings().hullRepair * ship->fullHealth * speed;
+    Ship* const ship = orders(r).ship;
+    const float speed = repairSpeed(r, !orders(r).hull ? 0.0f : orders(r).first == kRepairHull ? settings().hullFirst : 1.0f);
+    const float gain = orders(r).hullRate * seconds * settings().hullRepair * ship->fullHealth * speed;
     thiscall<void, ::game::exe::fn::ship::applyDamage>(ship, -gain);
     if (ship->fullHealth < ship->health) thiscall<void, ::game::exe::fn::fort::setMasterHealth>(ship, ship->fullHealth);
 }
 void repairWeapons(Repair* r, float seconds) {
-    const float speed = repairSpeed(r, r->first == kRepairWeapons ? settings().weaponsFirst : 1.0f);
-    for (Unit *part = r->ship->firstPart.get(), *next; part; part = next) {
+    const float speed = repairSpeed(r, orders(r).first == kRepairWeapons ? settings().weaponsFirst : 1.0f);
+    for (Unit *part = orders(r).ship->firstPart.get(), *next; part; part = next) {
         next = part->nextPart.get();                                         // a part may leave while it is mended
         auto* const weapon = static_cast<Living*>(part);
         if (!part->is(Kind{4}) || part->is(Kind::Plane) || !weapon->repairs) continue;
@@ -29,24 +202,22 @@ void repairWeapons(Repair* r, float seconds) {
     }
 }
 void repairFailures(Repair* r, float seconds) {                        // as 93C520: 32-bit places, the library's checks, the game's own vector resize 93BA80
-    const float speed = repairSpeed(r, !r->failuresAreRepaired ? 0.0f : r->first == kRepairFailures ? settings().failuresFirst : 1.0f);
-    auto& list = r->failures;
-    const auto count = [&] { return static_cast<u32>(static_cast<s32>(list.last.address - list.first.address) >> 4); };   // sar, then an unsigned compare
-    u32 at = 0;                                                              // the byte offset of element i; it stays when an element is taken out
+    const float speed = repairSpeed(r, !orders(r).failures ? 0.0f : orders(r).first == kRepairFailures ? settings().failuresFirst : 1.0f);
+    auto list = failureList(r);
+    const auto count = [&] { return failureCount(list); };   // sar, then an unsigned compare
     for (u32 i = 0; list.first && i < count();) {
-        Ref<Failure> place; place.address = list.first.address + at;
-        Failure& failure = *place.get();
+        Failure& failure = *game::elementAt(list.first, i);
         failure.secondsLeft -= speed * seconds;
-        if (!(failure.secondsLeft <= 0.0f)) { ++i; at += sizeof(Failure); continue; }
+        if (!(failure.secondsLeft <= 0.0f)) { ++i; continue; }
         struct Over : Note<s32> { s32 unknown24 = 0; u8 unknown28 = 0; using Note::Note; };
-        failureIsOver(r->ship.get(), failure.name);
+        failureIsOver(orders(r).ship, failure.name);
         const s32 kind = failure.kind;                                       // read after the call, as the exe
-        send(r->ship.get(), Over(155, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
-        if (list.first.address > list.last.address) ::game::call<void>(::game::exe::fn::crt::invalidParameter, 0);
+        send(orders(r).ship, Over(155, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
+        list = failureList(r);
+        game::checked::checkIteratorRange(list.first.address, list.last.address);
         const u32 lastAt = list.last.address - sizeof(Failure);
-        if (lastAt > list.last.address || lastAt < list.first.address) ::game::call<void>(::game::exe::fn::crt::invalidParameter, 0);
-        Ref<Failure> lastPlace; lastPlace.address = lastAt;
-        Failure& last = *lastPlace.get();
+        game::checked::checkIteratorPoint(&list, lastAt);
+        Failure& last = *ptr<Failure>(lastAt);
         failure.kind = last.kind;
         if (&failure.name != &last.name) {
             thiscall<void, ::game::exe::fn::other::BSP_NativeString_Resize>(&failure.name, last.name.length, 1);
@@ -55,6 +226,7 @@ void repairFailures(Repair* r, float seconds) {                        // as 93C
         failure.secondsLeft = last.secondsLeft;
         const u32 size = list.first ? count() : 0;
         ::game::call<void>(::game::exe::fn::ships::function_93BA80, &list, {size - 1, 0u, 0u, 0u, 0u});   // resize(size - 1, an empty Failure)
+        orders(r).damage.take(list);
     }
 }
 // fire and water cost health for a time; the crew makes every second of it cheaper, not shorter
@@ -62,92 +234,112 @@ void suffer(Repair* r, float seconds, float& left, float& sum, float rate, float
     const float before = left;
     left -= seconds;
     if (left < 0.0f) left = sum = 0.0f;
-    if (const float passed = before - left; passed > 0.0f) damage(r->ship.get(), passed * rate / speed);
+    if (const float passed = before - left; passed > 0.0f) damage(orders(r).ship, float(double(passed) * rate / speed));
 }
-void burn(Repair* r, float seconds) { suffer(r, seconds, r->fire, r->fireSum, r->fireRate, repairSpeed(r, r->first == kRepairFire ? settings().fireFirst : 1.0f)); }
-void flood(Repair* r, float seconds) { suffer(r, seconds, r->water, r->waterSum, r->waterRate, repairSpeed(r, r->first == kRepairWater ? settings().waterFirst : 1.0f)); }
+void burn(Repair* r, float seconds) {
+    auto& crew = orders(r);
+    suffer(r, seconds, crew.fire, crew.fireSum, crew.fireRate, repairSpeed(r, crew.first == kRepairFire ? settings().fireFirst : 1.0f));
+}
+void flood(Repair* r, float seconds) {
+    auto& crew = orders(r);
+    suffer(r, seconds, crew.water, crew.waterSum, crew.waterRate, repairSpeed(r, crew.first == kRepairWater ? settings().waterFirst : 1.0f));
+}
 void stepRepair(Repair* r, float seconds) {
     thiscall<void, ::game::exe::fn::ship::stepRepair>(r, seconds);
     thiscall<void, ::game::exe::fn::repairTask::repairSubObjects>(r, seconds);
     thiscall<void, ::game::exe::fn::repairTask::repairFailures>(r, seconds);
     thiscall<void, ::game::exe::fn::repairTask::applyWaterDamage>(r, seconds);
     thiscall<void, ::game::exe::fn::repairTask::applyFireDamage>(r, seconds);
-    const bool fightsDanger = r->first == kRepairWater || r->first == kRepairFire;
-    if (!fightsDanger || r->water != 0.0f || r->fire != 0.0f || r->isReported) return;
-    r->isReported = 1;                                                       // the crew saved the ship: that counts
-    countRepair(r->ship.get());
+    auto& crew = orders(r);
+    if (!RepairOrders::completed(crew.first, crew.water, crew.fire, crew.isReported)) return;
+    auto* ship = orders(r).ship;
+    const double stored = ship->health;
+    const double current = health(ship);
+    const auto name = vcall<u32, exe::slot::unit::name>(ship);
+    const auto before = std::bit_cast<std::uint64_t>(stored);
+    const auto after = std::bit_cast<std::uint64_t>(current);
+    cdecl_<void, exe::fn::planes::complain>("Ship Repaired Fire && Leak %s Hp %6f %f", name,
+        u32(before), u32(before >> 32), u32(after), u32(after >> 32));
+    crew.isReported = 1;                                                       // the crew saved the ship: that counts
+    countRepair(orders(r).ship);
 }
 void stepRepairOfShip(Ship* ship, float seconds) {
-    if (ship->shipClass->canRepair && isAlive(ship)) thiscall<void, ::game::exe::fn::repairTask::update>(&ship->repair, seconds);
+    if (ship->shipClass->canRepair && isAlive(ship)) {
+        const Ref<Repair> task{hot::guestField(shellAddress(ship), offsetof(Ship, repair))};
+        thiscall<void, ::game::exe::fn::repairTask::update>(task.get(), seconds);
+    }
 }
 
 // ---- dangers and orders
-void setFire(Repair* r, float seconds) { r->fire = seconds; }
-void setWater(Repair* r, float seconds) { r->water = seconds; }
-void startDanger(Repair* r) {
-    r->isReported = 0;
-    Ship* const ship = r->ship.get();
-    if (ship->health < r->water * r->waterRate + r->fire * r->fireRate) countDying(ship);
-}
+void setFire(Repair* r, float seconds) { orders(r).fire = seconds; }
+void setWater(Repair* r, float seconds) { orders(r).water = seconds; }
 void addFire(Repair* r, float seconds) {
-    reportFire(r->ship.get(), seconds);
-    r->fire += seconds;
-    r->fireSum += seconds;
-    startDanger(r);
+    reportFire(orders(r).ship, seconds);
+    auto& crew = orders(r);
+    crew.addFire(seconds);
+    if (crew.fatal(crew.ship->health, game::WorkingPrecision{})) countDying(crew.ship);
 }
 void addWater(Repair* r, float seconds) {
-    if (seconds > 0.0f) reportWater(r->ship.get(), seconds);
-    r->water += seconds;
-    r->waterSum = r->water;
-    startDanger(r);
+    if (seconds > 0.0f) reportWater(orders(r).ship, seconds);
+    auto& crew = orders(r);
+    crew.addWater(seconds);
+    if (crew.fatal(crew.ship->health, game::WorkingPrecision{})) countDying(crew.ship);
 }
-void allowHullRepair(Repair* r, u8 isAllowed) { r->hullIsRepaired = isAllowed; }
-void allowFailureRepair(Repair* r, u8 isAllowed) { r->failuresAreRepaired = isAllowed; }
+void allowHullRepair(Repair* r, u8 isAllowed) { orders(r).allowHull(isAllowed); }
+void allowFailureRepair(Repair* r, u8 isAllowed) { orders(r).allowFailures(isAllowed); }
 void setFirst(Repair* r, s32 choice) {
-    r->first = choice;
-    reportRepairChoice(r->ship.get(), choice);
+    orders(r).first = choice;
+    reportRepairChoice(orders(r).ship, choice);
 }
 bool hasFailure(const Repair* r, s32 kind) {
-    return std::any_of(r->failures.begin(), r->failures.end(), [kind](const Failure& f) { return f.kind == kind; });
+    auto list = failureList(r);
+    return std::any_of(list.begin(), list.end(), [kind](const Failure& f) { return f.kind == kind; });
 }
 // the chances of failures: a row of five words, the first is the kind
-struct FailureRow { s32 kind; u32 unknown04[4]; };
-struct FailureRules { union { FIELD(0x3E8, Ref<FailureRow>, rows); FIELD(0x3EC, Ref<FailureRow>, rowsEnd); }; };
 FailureRow* failureRow(const FailureRules* rules, s32 kind) {
     for (FailureRow* row = rules->rows.get(); row != rules->rowsEnd.get(); ++row)
-        if (row->kind == kind) return row;
+        if (row->entry.kind == kind) return row;
     return nullptr;
 }
 
 // ---- life of the object
 Repair* constructRepair(Repair* r, Ship* ship) {
-    setRef(r->ship, ship);
-    r->fires.address = r->firesEnd.address = r->firesLimit.address = 0;
-    r->failures.construct();
-    r->first = kRepairHull;
-    r->hullRate = 1.0f;
-    r->water = r->fire = r->fireSum = r->waterSum = 0.0f;
-    r->waterRate = settings().waterDamage;
-    r->fireRate = settings().fireDamage;
-    r->hullIsRepaired = r->failuresAreRepaired = 1;
+    const auto magazine = r->magazine, engine = r->engine, rudder = r->rudder;   // not set here: what the storage holds stays
+    auto& crew = *crews().make(shellAddress(r));
+    crew.ship = ship;
+    crew.effects = {nullptr, nullptr, nullptr, r->effects.allocator};
+    crew.damage = {nullptr, nullptr, nullptr, r->failures.allocator};
+    crew.first = kRepairHull;
+    crew.hullRate = 1.0f;
+    crew.water = crew.fire = crew.fireSum = crew.waterSum = 0.0f;
+    crew.waterRate = settings().waterDamage;
+    crew.fireRate = settings().fireDamage;
+    crew.magazine = {magazine.place.x, magazine.place.y, magazine.place.z, magazine.isKnown};
+    crew.engine = {engine.place.x, engine.place.y, engine.place.z, engine.isKnown};
+    crew.rudder = {rudder.place.x, rudder.place.y, rudder.place.z, rudder.isKnown};
+    crew.hull = crew.failures = 1;
     auto* const effects = game::allocateArray<Counted<CountedObject>>(kFireEffects);
     std::memset(static_cast<void*>(effects), 0, kFireEffects * sizeof *effects);
-    setRef(r->fires, effects);
-    setRef(r->firesEnd, effects + kFireEffects);
-    r->firesLimit = r->firesEnd;
-    r->isReported = 0;
+    crew.effects.first = effects;
+    crew.effects.last = crew.effects.limit = effects + kFireEffects;
+    crew.isReported = 0;
     return r;
 }
 void destructRepair(Repair* r) {
-    for (auto* effect = r->fires.get(); effect != r->firesEnd.get(); ++effect) {
+    auto& crew = orders(r);
+    decltype(r->effects) effects;
+    crew.effects.write(effects);
+    for (auto* effect = effects.first.get(); effect != effects.last.get(); ++effect) {
         if (!*effect) continue;
         stopEffect(effect->get());
         reinterpret_cast<u8*>(effect->get())[9] = 1;                         // it ends with its parts
         effect->set(nullptr);
     }
-    r->failures.destroy();
-    game::release(r->fires.get());
-    r->fires.address = r->firesEnd.address = r->firesLimit.address = 0;
+    failureList(r).destroy();
+    game::release(crew.effects.first);
+    crews().drop(shellAddress(r));
+    r->effects.construct();
+    r->failures.construct();
 }
 
 // ---- repair points of a player: level[0] are those without a task
@@ -192,11 +384,12 @@ s32 repairKindOf(u32 length, Ref<char> characters) {                         // 
     struct Entry { const char* name; s32 kind; };
     static constexpr Entry kNames[] = {{"all", 0}, {"hull", 1}, {"firefighting", 2}, {"engine and steering", 3}, {"engine", 3}, {"steering", 3}, {"weapons", 4}, {"spec", 5},
                                        {"runway", 5}, {"airsupply", 5}};
-    String name{static_cast<s32>(length), characters};
+    game::OwnedString name;
+    name.length = static_cast<s32>(length);
+    name.characters = characters;
     s32 kind = 0;
     for (const Entry& entry : kNames)
         if (!name.isEmpty() && game::sameName(name, entry.name)) { kind = entry.kind; break; }
-    name.destroy();
     return kind;
 }
 
@@ -221,7 +414,20 @@ void stepInDock(Ship* ship, float seconds) {
     ship->rearmSeconds += settings().dockRearmSeconds;
 }
 
+float readFire(Repair* r) { return orders(r).fire; }
+
+float readWater(Repair* r) { return orders(r).water; }
+
+float readWaterRate(Repair* r) { return orders(r).waterRate; }
+
+float readFireRate(Repair* r) { return orders(r).fireRate; }
+
 x32::Rep rows[] = {
+    {EXE_ROW(fn::script::clearAllFailuresCall), "auto_script", "clearAllFailures", entryOf<x32::CC_THISCALL, &clearAllFailures>()},
+    {EXE_ROW(fn::menu::fn_939FC0), "auto_menu", "readFireRate", entryOf<x32::CC_THISCALL, &readFireRate>()},
+    {EXE_ROW(fn::menu::fn_939FB0), "auto_menu", "readWaterRate", entryOf<x32::CC_THISCALL, &readWaterRate>()},
+    {EXE_ROW(fn::shared::fn_939F80), "auto_mixed", "readWater", entryOf<x32::CC_THISCALL, &readWater>()},
+    {EXE_ROW(fn::shared::fn_939F70), "auto_mixed", "readFire", entryOf<x32::CC_THISCALL, &readFire>()},
     {0x939F90, "ship_repair", "setFire", GAME_MEMBER(setFire)},
     {0x93A470, "ship_repair", "addFire", GAME_MEMBER(addFire)},
     {0x939FA0, "ship_repair", "setWater", GAME_MEMBER(setWater)},
@@ -238,7 +444,11 @@ x32::Rep rows[] = {
     {0x93C860, "ship_repair", "repairWeapons", GAME_MEMBER(repairWeapons)},
     {0x93C520, "ship_repair", "repairFailures", GAME_MEMBER(repairFailures)},
     {0x93C210, "ship_repair", "burn", GAME_MEMBER(burn)},
-    {0x93CA20, "ship_repair", "stepRepair", GAME_MEMBER(stepRepair)},
+    {EXE_ROW(fn::repairTask::update), "auto_ships", "stepRepair", GAME_MEMBER(stepRepair)},
+    {EXE_ROW(fn::planes::BSP_RepairTask_EngineJamSeconds), "ship_repair", "engineJamSeconds", entryOf<x32::CC_THISCALL, &engineJamSeconds>()},
+    {EXE_ROW(fn::shipSystems::rollComponentFailure), "ship_repair", "rollFailure", entryOf<x32::CC_THISCALL, &rollFailure>()},
+    {EXE_ROW(fn::mission::ShipSystems_PickRandomFailure), "ship_repair", "pickFailure", entryOf<x32::CC_THISCALL, &pickFailure>()},
+    {EXE_ROW(fn::effects::RepairTask_SetSectionFailureEffect), "ship_repair", "setSectionEffect", entryOf<x32::CC_THISCALL, &setSectionEffect>()},
     {0x8160B0, "ship_repair", "stepRepairOfShip", GAME_MEMBER(stepRepairOfShip)},
     {0x80FEC0, "ship_repair", "constructPointsMessage", GAME_MEMBER(constructPointsMessage)},
     {0x80DC10, "ship_repair", "takePoints", GAME_MEMBER(takePoints)},
@@ -256,6 +466,25 @@ extern "C" const x32::Fn k3a_0093AA00 = GAME_MEMBER(failureRow); extern "C" void
 extern "C" const x32::Fn k3a_0093C120 = GAME_MEMBER(flood); extern "C" void k3_0093C120(x32::Cpu& c) { k3a_0093C120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093C210 = GAME_MEMBER(burn); extern "C" void k3_0093C210(x32::Cpu& c) { k3a_0093C210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093C770 = GAME_MEMBER(repairHull); extern "C" void k3_0093C770(x32::Cpu& c) { k3a_0093C770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939F70 = entryOf<x32::CC_THISCALL, &readFire>(); extern "C" void k3_00939F70(x32::Cpu& c) { k3a_00939F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939F80 = entryOf<x32::CC_THISCALL, &readWater>(); extern "C" void k3_00939F80(x32::Cpu& c) { k3a_00939F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939FB0 = entryOf<x32::CC_THISCALL, &readWaterRate>(); extern "C" void k3_00939FB0(x32::Cpu& c) { k3a_00939FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939FC0 = entryOf<x32::CC_THISCALL, &readFireRate>(); extern "C" void k3_00939FC0(x32::Cpu& c) { k3a_00939FC0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
+
+void appendRepairFailure(void* shell, void* record) {
+    auto* r = static_cast<Repair*>(shell);
+    auto list = failureList(r);
+    thiscall<void, exe::fn::other::fn_93BC30>(&list, static_cast<Failure*>(record));
+    orders(r).damage.take(list);
+}
+void clearRepairSpots(const void* vehicle) {
+    auto& crew = vehicleRepair(vehicle);
+    crew.magazine.known = crew.engine.known = crew.rudder.known = 0;
+}
+
+RepairOrders& vehicleRepair(const void* vehicle) {
+    return orders(ptr<Repair>(hot::guestField(shellAddress(vehicle), offsetof(Ship, repair))));
+}
 }  // namespace ships

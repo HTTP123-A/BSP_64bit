@@ -1,0 +1,59 @@
+type	RepairOrders
+shell	Repair	0x78
+native	RepairOrders
+field	0x0	4	ship	ship	ptr->ptr
+field	0x4	10	effects	effects	Vector->range
+field	0x14	10	failures	damage	Vector->range
+field	0x24	4	first	first	copy
+field	0x28	4	hullRate	hullRate	copy
+field	0x2C	4	waterRate	waterRate	copy
+field	0x30	4	fireRate	fireRate	copy
+field	0x34	4	water	water	copy
+field	0x38	4	fire	fire	copy
+field	0x3C	4	fireSum	fireSum	copy
+field	0x40	4	waterSum	waterSum	copy
+field	0x44	1	isReported	isReported	copy
+field	0x45	1	oldHull	hull	copy
+field	0x46	1	oldFailures	failures	copy
+field	0x47	1	-	-	ignore(padding)
+field	0x48	4	magazine.place.x	magazine.x	copy
+field	0x4C	4	magazine.place.y	magazine.y	copy
+field	0x50	4	magazine.place.z	magazine.z	copy
+field	0x54	1	magazine.isKnown	magazine.known	copy
+field	0x55	3	-	-	ignore(padding)
+field	0x58	4	engine.place.x	engine.x	copy
+field	0x5C	4	engine.place.y	engine.y	copy
+field	0x60	4	engine.place.z	engine.z	copy
+field	0x64	1	engine.isKnown	engine.known	copy
+field	0x65	3	-	-	ignore(padding)
+field	0x68	4	rudder.place.x	rudder.x	copy
+field	0x6C	4	rudder.place.y	rudder.y	copy
+field	0x70	4	rudder.place.z	rudder.z	copy
+field	0x74	1	rudder.isKnown	rudder.known	copy
+field	0x75	3	-	-	ignore(padding)
+row	93BCC0	constructRepair	make
+row	93B920	destructRepair	end
+row	939FD0	allowHullRepair	use
+row	939FE0	allowFailureRepair	use
+row	93C770	repairHull	use
+row	93C520	repairFailures	use
+row	93CA20	stepRepair	use
+row	939F70	readFire	use
+row	939F80	readWater	use
+row	939F90	setFire	use
+row	939FA0	setWater	use
+row	939FB0	readWaterRate	use
+row	939FC0	readFireRate	use
+row	93A470	addFire	use
+row	93A4F0	addWater	use
+row	93C120	flood	use
+row	93C210	burn	use
+row	93BED0	rollFailure	use
+row	93A390	clearAllFailures	use
+row	64A270	setFirst	use
+row	93C860	repairWeapons	use
+row	93A3F0	engineJamSeconds	use
+row	93AA90	setSectionEffect	use
+row	93C300	pickFailure	use
+row	93A570	hasFailure	use
+row	93BD80	LuaBinding_AddEngineJamFailure	use

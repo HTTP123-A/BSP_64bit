@@ -1,11 +1,11 @@
-# run_lock.py : who may run and compile on this PC. Windows file locks in obj/locks: they vanish with the process that holds them.
+# run_lock.py : who may run and compile on this PC. Windows file locks in %LOCALAPPDATA%/bsp_locks: they vanish with the process that holds them.
 #   python -B boot/run_lock.py run ./boot.exe ...       a functional run (no picture or hidden): up to 3 at once. Every run needs its OWN folder: exe copy, boot/ files, overlay (= saves), logs: see new_run()
 #   python -B boot/run_lock.py alone ./boot.exe ...     a run with a visible window, real sound or input: one at a time, beside the others
 #   python -B boot/run_lock.py cl cl.exe ...            one of the 10 compiler slots for all lanes together (3 while missions are judged), idle priority
 #   in a script: sys.path.insert(0,'boot'); import run_lock;   with run_lock.run(): ...   with run_lock.alone(): ...   with run_lock.cl(): ...
 #   new_run('name', mission='IJN11', play=60, ...) makes obj/run/name with a copy of boot.exe and its settings; start boot.exe there (returns its path)
 import msvcrt,os,sys,time,subprocess,shutil
-G=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join(G,'obj','locks'); os.makedirs(D,exist_ok=True)
+G=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join(os.environ.get('LOCALAPPDATA') or G,'bsp_locks'); os.makedirs(D,exist_ok=True)   # one place for every lane and worktree of this PC (it was obj/locks of each tree: a lock dir in the source tree, and not shared)
 RUNS=3; CLS=10
 HOLD=os.path.join(G,'obj','HOLD.txt')
 def hold():

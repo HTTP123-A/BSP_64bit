@@ -326,70 +326,6 @@ u8 FrontEnd_IsIntroMovieActive() {
     return u8(value);
 }
 
-// 5853C0
-// to polish: 16 places without a name
-void MainMenu_BuildMultiplayerPage(MainMenu* self) {
-    String string{};
-    string.construct(pointer<char>(kText_FE_main_multiplayer_title));
-    exe::FrontEndFrame_Select(12, 0, 0, &string);
-    string.destroy();
-    exe::FrontEndFrame_SetFlag(2, 0);
-    g_E08874.address = addressOf(pointer<u8>(0x3));
-    callVirtual(self->field_2F0.get(), 13, {0});
-    callVirtual(self->field_3DC.get(), 13, {0});
-    callVirtual(self->guiWidget_1B8.get(), 13 /* SetVisible */, {0});
-    callVirtual(self->field_41C.get(), 13, {0});
-    exe::GuiListbox_SetListener(self->guiWidget_1B8, 0);
-    exe::GuiListbox_ClearRows(self->guiWidget_1B8);
-    s32 value = 0;
-    do {
-        auto* cloneSubtree = exe::GuiWidget_CloneSubtree(self->guiWidget_238, 0);
-        exe::GuiListbox_InsertRow(self->guiWidget_1B8, cloneSubtree, 0, 0);
-        exe::GuiText_SetLocalisedCString(cloneSubtree, 0, table_E08820[value], 1);
-        cloneSubtree->field_D8 = value;
-        ++value;
-    } while (value < 2);
-    exe::GuiListbox_SelectIndex(self->guiWidget_1B8, g_E194CC);
-    exe::GuiListbox_SetListener(self->guiWidget_1B8, &self->field_8);
-    callVirtual(self->guiWidget_1B8.get(), 32, {1});
-    callVirtual(self->guiWidget_1B8.get(), 13 /* SetVisible */, {1});
-    callVirtual(self->guiWidget_1B8.get(), 24 /* SetActive */, {1});
-    self->guiWidget_1B8->field_14A = 1;
-    exe::GuiListbox_ResetHighlight(self->guiWidget_1B8, 1, 1);
-    auto* guiWidget_1B8 = self->guiWidget_1B8.get();
-    const float x = self->field_558 + 0.0f;
-    const float x2 = self->field_55C + 0.0f;
-    string.length = bitsOf(0.0f + self->field_560);
-    struct { String part; u8 rest[44]; } string2_{};
-    String& string2 = string2_.part;
-    at<float>(&string2, 40) = x;
-    at<float>(&string2, 44) = x2;
-    at<float>(&string2, 48) = floatOf(string.length);
-    exe::GuiWidget_SetResolvedPosition(guiWidget_1B8, advance(&string2, 40));
-    exe::GuiWidget_SetListenerFields(self->guiWidget_1B8, &self->field_40, 0);
-    advance(&string2, 32)->construct(pointer<char>(game::exe::var::strings::empty));
-    advance(&string2, 24)->construct(pointer<char>(kText_globals_back));
-    advance(&string2, 16)->construct(pointer<char>(game::exe::var::strings::empty));
-    advance(&string2, 8)->construct(pointer<char>(kText_globals_navigate));
-    string2.construct(pointer<char>(kText_globals_select));
-    auto* mainMenuCommandBar = g_E1930C.get();
-    exe::MainMenuCommandBar_Rebuild(mainMenuCommandBar, -94, &string2, 0, -77, advance(&string2, 8), 1, 0, advance(&string2, 16), 1, -93, advance(&string2, 24), 2, 0, advance(&string2, 32), 1);
-    string2.destroy();
-    advance(&string2, 8)->destroy();
-    advance(&string2, 16)->destroy();
-    advance(&string2, 24)->destroy();
-    advance(&string2, 32)->destroy();
-    auto* object_27 = g_E198B4.get();
-    g_E08878 = -1;
-    if (object_27) {
-        if (object_27->multiMainMenu_44) {
-            exe::MultiMainMenu_ResetFlags(object_27->multiMainMenu_44);
-            object_27 = g_E198B4.get();
-        }
-        if (object_27 && object_27->field_40) object_27->field_40->field_F4 = 0;
-    }
-}
-
 // 585B40
 bool MainMenu_CheckConnectionGate() {
     if (callVirtual<bool>(g_F8A2FC.get(), 5)) return true;
@@ -506,7 +442,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mainMenu::clearObjectiveRows), "auto_menu", "MainMenu_ClearObjectiveRows", GAME_MEMBER(MainMenu_ClearObjectiveRows)},
     {s32(game::exe::fn::mainMenuScreen::advanceBackgroundMovie), "auto_menu", "MainMenuScreen_AdvanceBackgroundMovie", enter_5845D0},
     {EXE_ROW(fn::other::BSP_FrontEnd_IsIntroMovieActive), "auto_menu", "FrontEnd_IsIntroMovieActive", GAME_STDCALL(FrontEnd_IsIntroMovieActive)},
-    {EXE_ROW(fn::hud::BSP_MainMenu_BuildMultiplayerPage), "auto_menu", "MainMenu_BuildMultiplayerPage", GAME_MEMBER(MainMenu_BuildMultiplayerPage)},
     {EXE_ROW(fn::hud::BSP_MainMenu_CheckConnectionGate), "auto_menu", "MainMenu_CheckConnectionGate", GAME_STDCALL(MainMenu_CheckConnectionGate)},
     {EXE_ROW(fn::mainMenuScreen::playTestSpeech), "auto_menu", "MainMenuScreen_PlayTestSpeech", GAME_MEMBER(MainMenuScreen_PlayTestSpeech)},
     {EXE_ROW(fn::menu::MainMenuWidgetListener_Current1C), "auto_menu", "MainMenuWidgetListener_Current1C", GAME_MEMBER(MainMenuWidgetListener_Current1C)},
@@ -514,7 +449,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00583E50 = GAME_MEMBER(MainMenu_ClearObjectiveRows); extern "C" void k3_00583E50(x32::Cpu& c) { k3a_00583E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005830A0 = GAME_MEMBER(MainMenuScreen_ReleaseMissionPreview); extern "C" void k3_005830A0(x32::Cpu& c) { k3a_005830A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00584A30 = GAME_STDCALL(FrontEnd_IsIntroMovieActive); extern "C" void k3_00584A30(x32::Cpu& c) { k3a_00584A30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005853C0 = GAME_MEMBER(MainMenu_BuildMultiplayerPage); extern "C" void k3_005853C0(x32::Cpu& c) { k3a_005853C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00585C50 = GAME_MEMBER(MainMenuScreen_PlayTestSpeech); extern "C" void k3_00585C50(x32::Cpu& c) { k3a_00585C50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

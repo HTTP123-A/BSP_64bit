@@ -32,7 +32,7 @@ struct UnitGroup {
     u8 unknown_18[0x45];
     u8 field_5D;
     u8 unknown_5E[0x226];
-    Ref<UnitGroup> unitGroup_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
     u8 unknown_288[0x270];
     s32 memberCount;
 };
@@ -54,7 +54,7 @@ struct Session {
     u8 unknown_0[0x1AC];
     u32 field_1AC;
     u8 unknown_1B0[0xD4];
-    s32 field_284;
+    u8 unknown_284[0x4];                     // the unit group: units::RoleState::group (own/ships/role_state.h)
 };
 static_assert(sizeof(Session) == 0x288);
 struct Object_4 {

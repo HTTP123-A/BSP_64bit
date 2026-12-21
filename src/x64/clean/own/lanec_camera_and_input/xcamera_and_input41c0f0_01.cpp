@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "../auto/checked_iterators.h"
 #include "xcamera_and_input41c0f0_calls.h"
+#include "own/input/device_owner/state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -382,6 +383,8 @@ s32 function_A4D4AC(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 // A95E60
 void CG_adjustor_thunk(CG* self) {
     self->vtable = kTable_CG;
+    ::input::endKeyboard(self);
+    ::input::endHistory(self);
     exe::RefCounted_DestroyBase(self);
 }
 

@@ -17,7 +17,7 @@ inline s32 Vector3f_TransformAffinePointViaScratch(Word self, Word edx_, Word a1
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 EntityPose_GetDerivedAffineInverse(Word self) { return callVia<s32>(k3_00414E10, game::exe::fn::entity::inverseOf, self); }
 inline s32 ObserverRef_Set(Word self, Word a1) { return callVia<s32>(k3_0042ECA0, game::exe::fn::other::BSP_ObserverRef_Set_0042ECA0, self, {a1}); }
-inline s32 TorpedoViewCamera_SetTarget(Word self, Word a1) { return callVia<s32>(k3_0042FEE0, game::exe::fn::weapons::BSP_TorpedoViewCamera_SetTarget, self, {a1}); }
+inline s32 TorpedoViewCamera_SetTarget(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_TorpedoViewCamera_SetTarget, self, {a1}); }
 inline s32 BombViewCamera_SetTarget(Word self, Word a1, Word a2) { return callVia<s32>(k3_004307F0, game::exe::fn::weapons::BSP_BombViewCamera_SetTarget, self, {a1, a2}); }
 inline s32 CameraMover_SetTargetAndMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_00432E60, game::exe::fn::ai::BSP_CameraMover_SetTargetAndMode, self, {a1, a2}); }
 inline BSP* TorpedoViewCamera_Construct(Word self) { return callVia<BSP*>(k3_00435120, game::exe::fn::weapons::BSP_TorpedoViewCamera_Construct, self); }

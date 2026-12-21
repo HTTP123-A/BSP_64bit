@@ -1,7 +1,17 @@
 // ship_avoidance.cpp (module hot_ship_ai) - the ship AI's hot, small functions (Linux server profile 16.12: the ship AI's update cluster is the largest piece of the
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
+#include "own/ai/zone_search.h"
+#include "own/ai/ranges.h"
+#include "own/ai/driver_state.h"
+#include "own/ai/ship_navigation.h"
+#include "own/ai/ship_neighbours.h"
+#include "own/ai/neighbour.h"
+#include "own/ai/avoid_settings.h"
 #include "../shared/owners.h"
+#include "own/weapons/crews/state/target.h"
+#include "own/weapons/director/state/orders.h"
+#include "own/weapons/director/state/settings.h"
 #include "../hot_node.h"
 #include "../guest_field.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -36,7 +46,7 @@ struct UnitView {                                                         // a s
     u8 unknown108[0x48];
     float healthFloorShare;                                               // ? damage stops at this share of maxHealth (world_publish: armour)
     u8 unknown154[0x194];
-    s32 unknown2E8;                                                       // ? set to -1 when the health comes within 1 of maxHealth
+    u8 movedLastHit[4];                                                   // +2E8: units::RoleState::lastHit.credit
     u8 unknown2EC[0x80];
     float maxHealth, health;
     s32 sentHealthByte;                                                   // the health share 0..255 last sent to the host
@@ -55,41 +65,8 @@ struct UnitView {                                                         // a s
     u32 drive;                                                            // its body (axis speeds)
 };
 AT(UnitView, side, 0x54); AT(UnitView, isGone, 0x5E); AT(UnitView, worldIsFresh, 0xC8); AT(UnitView, x, 0xFC); AT(UnitView, z, 0x104);
-AT(UnitView, healthFloorShare, 0x150); AT(UnitView, unknown2E8, 0x2E8); AT(UnitView, maxHealth, 0x36C); AT(UnitView, health, 0x370); AT(UnitView, sentHealthByte, 0x374);
+AT(UnitView, healthFloorShare, 0x150); AT(UnitView, maxHealth, 0x36C); AT(UnitView, health, 0x370); AT(UnitView, sentHealthByte, 0x374);
 AT(UnitView, shapeRow, 0x390); AT(UnitView, unitClass, 0x538); AT(UnitView, controls, 0x73C); AT(UnitView, orderSlotTop, 0xAEC); AT(UnitView, orderDepth, 0xB40); AT(UnitView, width, 0x9C8); AT(UnitView, length, 0x9CC); AT(UnitView, drive, 0x1018);
-struct AvoidSettings {                                                    // the settings' block of the ship AI's avoidance (+180h)
-    float unknown00[5];
-    float obstacleMemorySeconds;                                          // an obstacle that cuts a sector is kept at least this long (+1)
-    float friendGap, friendSpeedScale;                                    // a friend is a neighbour within the half widths + max(gap, both top speeds x scale)
-    float shortestTime, timeScale;
-    float unknown28;
-    float roomScale, smallestSize, sizeScale, speedScale, driveScale, turnScale, mostSlowdown;
-    float unknown48[2];
-    float closingBias;
-    float unknown54;
-    float sectorSlack;                                                    // added to a sector's angle while it is blocked
-};
-AT(AvoidSettings, obstacleMemorySeconds, 0x14); AT(AvoidSettings, friendGap, 0x18); AT(AvoidSettings, friendSpeedScale, 0x1C); AT(AvoidSettings, shortestTime, 0x20); AT(AvoidSettings, roomScale, 0x2C); AT(AvoidSettings, speedScale, 0x38);
-AT(AvoidSettings, mostSlowdown, 0x44); AT(AvoidSettings, closingBias, 0x50); AT(AvoidSettings, sectorSlack, 0x58);
-struct SettingsView {
-    u8 unknown000[4];
-    u8 avoidFriends;
-    u8 unknown005[0x17B];
-    AvoidSettings avoid;
-};
-AT(SettingsView, avoidFriends, 0x4); AT(SettingsView, avoid, 0x180);
-struct CaptainView { u8 unknown000[0x241]; u8 avoidsFriends; };
-AT(CaptainView, avoidsFriends, 0x241);
-struct Probe {                                                            // 0x2C bytes
-    u8 isFirstSide, unknown01[3];
-    float weight;
-    u32 unknown08;
-    float across, along;                                                  // in the ship's frame, in its beams and lengths
-    u8 unknown14[0x18];
-};
-static_assert(sizeof(Probe) == 0x2C);
-struct PathPlanView { u8 unknown00[8]; float leastTurnRadius; u8 unknown0C[0x10]; s32 pointsLeft; };   // ? (+8 raises the turn radius on side 1)
-AT(PathPlanView, leastTurnRadius, 0x8); AT(PathPlanView, pointsLeft, 0x1C);
 struct ShipAi {
     u8 unknown000[4];
     u8 plan[0x41];                                                        // cleared once, with its flag at +45h
@@ -102,20 +79,8 @@ struct ShipAi {
     float axisA[2], axisB[2], axisC[2];                                   // the plan's directions (ahead, aside)
     u8 unknown1B4[8];
     u32 avoidAhead, avoidAside;                                           // float bits, passed on as words
-    s32 orderMode;                                                        // ? 2 and 3 follow the path plan (3: holding, no steering), 0 steers itself
-    s32 directionLatched;                                                 // ? 0: the ordered speed's sign picks the gear
-    s32 orderedDirection;                                                 // 1 ahead, 2 astern, 0 none
-    float orderedSpeed;                                                   // ? signed share; under 0.05 it counts as stop
-    u8 unknown1D4[4];
-    float orderedHeading;
-    float goal[2];                                                        // x, z
-    u8 stopsAtEnd;                                                        // ? slows to a stop at the last point of the path
-    u8 unknown1E5[0xB];
-    float longestPath;                                                    // the longest remaining path length seen (metres)
-    u8 unknown1F4[0x100];
-    Ref<PathPlanView> path;
-    u8 unknown2F8[4];
-    u8 unknown2FC, arrived, pathDone, unknown2FF;
+    u8 shellOrders[0x138];                                                // steeringOf (driver_state.h), its backup, the two plans and their choice (path_plan.h)
+    u8 isReplanning, arrived, pathDone, unknown2FF;
     float timer300;                                                       // ? counts down while not negative
     s32 turnSide;                                                         // from the path point: 1 or 2 limits the correction to one side
     u8 unknown308[4];
@@ -141,13 +106,7 @@ struct ShipAi {
     u8 unknown378[0xC];
     float unknown384;                                                     // ? 0 at a gear change
     u8 turnLeft, swinging, closeTurn, unknown38B;                         // formation: ? turn side, swinging round, the turn is tight
-    float formationAhead[2];                                              // the formation's direction (x, z)
-    float formationHeading;
-    float formationSpeed;
-    float throttle;
-    float alongOffset;                                                    // its place along the formation's direction
-    u8 offsetBehind, inFormation, formationLoose, unknown3A7;
-    u8 unknown3A8[0x1C];
+    u8 shellStation[0x38];                                                // stationOf (driver_state.h) and its backup
     float turnLimit;                                                      // the hull's reference speed (at least 1.4)
     float topSpeedWanted;
     float unknown3CC;
@@ -162,10 +121,8 @@ struct ShipAi {
     u8 unknown3F4, isStopped, unknown3F6[6];
     Ref<UnitView> ship;
     u8 unknown400[0x204];
-    u32 obstacleCount;
-    u32 obstacles[128];                                                   // the obstacles it keeps
-    Probe probes[2][6];                                                   // two sides of 0x108 bytes
-    u8 unknownA18[0xC];
+    u8 shellNeighbours[0x204];                                            // the live ones: neighboursOf (neighbour.h)
+    u8 shellSectors[0x21C];                                               // the live ones: DriveSectors (ship_neighbours.h)
     u8 terrainProbe[0x14];                                                // an object; its first byte: in use
     u32 terrainSide;
     u32 terrainLines;                                                     // first word of an object: lines of land it knows
@@ -174,35 +131,19 @@ struct ShipAi {
     float pathPoint[3];                                                   // x, y (0), z
 };
 AT(ShipAi, planCleared, 0x45); AT(ShipAi, shipKind, 0x168); AT(ShipAi, position, 0x184); AT(ShipAi, axisA, 0x19C); AT(ShipAi, axisC, 0x1AC);
-AT(ShipAi, avoidAhead, 0x1BC); AT(ShipAi, turnLimit, 0x3C4); AT(ShipAi, beam, 0x3E4); AT(ShipAi, planStarted, 0x3E8); AT(ShipAi, side, 0x3F0);
-AT(ShipAi, ship, 0x3FC); AT(ShipAi, obstacleCount, 0x604); AT(ShipAi, obstacles, 0x608); AT(ShipAi, probes, 0x808); AT(ShipAi, terrainProbe, 0xA24);
+AT(ShipAi, avoidAhead, 0x1BC); AT(ShipAi, shellOrders, 0x1C4); AT(ShipAi, shellStation, 0x38C); AT(ShipAi, turnLimit, 0x3C4); AT(ShipAi, beam, 0x3E4); AT(ShipAi, planStarted, 0x3E8); AT(ShipAi, side, 0x3F0);
+AT(ShipAi, ship, 0x3FC); AT(ShipAi, shellNeighbours, 0x604); AT(ShipAi, shellSectors, 0x808); AT(ShipAi, terrainProbe, 0xA24);
 AT(ShipAi, terrainSide, 0xA38); AT(ShipAi, terrainLines, 0xA3C);
-AT(ShipAi, orderMode, 0x1C4); AT(ShipAi, orderedSpeed, 0x1D0); AT(ShipAi, orderedHeading, 0x1D8); AT(ShipAi, goal, 0x1DC); AT(ShipAi, stopsAtEnd, 0x1E4);
-AT(ShipAi, longestPath, 0x1F0); AT(ShipAi, path, 0x2F4); AT(ShipAi, unknown2FC, 0x2FC); AT(ShipAi, timer300, 0x300); AT(ShipAi, pointCount, 0x30C);
+
+AT(ShipAi, isReplanning, 0x2FC); AT(ShipAi, timer300, 0x300); AT(ShipAi, pointCount, 0x30C);
 AT(ShipAi, headingWanted, 0x324); AT(ShipAi, nextHeading, 0x334); AT(ShipAi, speedLimit, 0x340); AT(ShipAi, unknown354, 0x354); AT(ShipAi, gear, 0x35C);
 AT(ShipAi, yawSubtracts, 0x364); AT(ShipAi, timer368, 0x368); AT(ShipAi, unknown374, 0x374); AT(ShipAi, unknown384, 0x384); AT(ShipAi, turnLeft, 0x388);
-AT(ShipAi, formationAhead, 0x38C); AT(ShipAi, throttle, 0x39C); AT(ShipAi, offsetBehind, 0x3A4); AT(ShipAi, slowTurnAngle, 0x3D0);
-AT(ShipAi, directionLatched, 0x1C8); AT(ShipAi, orderedDirection, 0x1CC); AT(ShipAi, arrived, 0x2FD); AT(ShipAi, turnSide, 0x304); AT(ShipAi, pointIndex, 0x310);
+AT(ShipAi, slowTurnAngle, 0x3D0);
+AT(ShipAi, arrived, 0x2FD); AT(ShipAi, turnSide, 0x304); AT(ShipAi, pointIndex, 0x310);
 AT(ShipAi, headingCorrection, 0x328); AT(ShipAi, distanceToPoint, 0x32C); AT(ShipAi, distanceLeft, 0x330); AT(ShipAi, hasNextHeading, 0x338); AT(ShipAi, throttleScale, 0x344);
-AT(ShipAi, unknown358, 0x358); AT(ShipAi, gearTimer, 0x360); AT(ShipAi, unknown36C, 0x36C); AT(ShipAi, closeTurn, 0x38A); AT(ShipAi, formationHeading, 0x394);
-AT(ShipAi, alongOffset, 0x3A0); AT(ShipAi, inFormation, 0x3A5); AT(ShipAi, topSpeedWanted, 0x3C8); AT(ShipAi, stopPadAhead, 0x3D4); AT(ShipAi, stopPadStopped, 0x3D8);
+AT(ShipAi, unknown358, 0x358); AT(ShipAi, gearTimer, 0x360); AT(ShipAi, unknown36C, 0x36C); AT(ShipAi, closeTurn, 0x38A); 
+AT(ShipAi, topSpeedWanted, 0x3C8); AT(ShipAi, stopPadAhead, 0x3D4); AT(ShipAi, stopPadStopped, 0x3D8);
 AT(ShipAi, holdDistance, 0x3E0); AT(ShipAi, isStopped, 0x3F5); AT(ShipAi, hasPathPoint, 0xA90); AT(ShipAi, pathPoint, 0xA94);
-struct ObstacleView {                                                     // one obstacle the AI keeps
-    u8 unknown00[0x14];
-    Ref<UnitView> other;                                                  // the thing in the way
-    u8 unknown18[8];
-    float plan[9];                                                        // x z, ahead x z, aside x z, radius, rudder scale, heading
-    float aim[9];                                                         // the same, as it asks for now; [6] throttle, [7] rudder, [8] heading
-    u8 isClear;                                                           // keep going: nothing to steer round
-    u8 notOurs;
-    u8 unknown6A[0xE];
-    float lifetime;                                                       // seconds
-    u8 unknown7C[4];
-    float top, bottom;                                                    // of the other's box
-    u32 passHint;
-};
-AT(ObstacleView, other, 0x14); AT(ObstacleView, plan, 0x20); AT(ObstacleView, aim, 0x44); AT(ObstacleView, isClear, 0x68); AT(ObstacleView, lifetime, 0x78);
-AT(ObstacleView, top, 0x80); AT(ObstacleView, passHint, 0x88);
 
 // ---- values
 constexpr float kQuarterTurnRadians = 1.57079637f, kHalfTurnRadians = 3.14159274f, kFullTurnRadians = 6.28318548f;
@@ -213,6 +154,7 @@ constexpr double kSlowTurn = static_cast<double>(0.05f), kLeastSideways = static
 constexpr float kMinimumTurnLimit = 1.4f;
 
 u32 slotOf(u32 object, u32 slotOffset) { return x32::m32(x32::m32(object) + slotOffset); }   // the function in a slot of the object's class table
+using game::ai::SettingsView;
 SettingsView& settings(Cpu& c) { return *x32::gp<SettingsView>(callGame(c, exe::fn::settings::get, {})); }
 struct X87 {                                                              // every operation rounded as the exe's x87 with this control word
     bool bits24;
@@ -231,6 +173,7 @@ void layOutProbes(Cpu& c, ShipAi& ai) {
     const float speed = callFloat(c, exe::fn::unit::turnCircleRadiusAtThrottle, {bitsOf(0.5f)}, shipAt);
     const float fast = static_cast<float>(speed * 2.5);
     const double kLength = 2.200000047683716, kBeamFar = 10.0, kQuarter = 0.25, kBeamNear = 5.0, kHalf = 0.5;
+    auto& sectors = game::ai::sectorsOf(&ai);
     for (int side = 0; side < 2; ++side) {
         const auto length = [&] { return static_cast<double>(ship.length); };   // read again for each probe, as the exe
         const double beam = ai.beam;
@@ -240,18 +183,15 @@ void layOutProbes(Cpu& c, ShipAi& ai) {
             {length() / kLength, beam * kHalf, -1.0f},       {-length() / kLength, beam * kHalf, -1.0f},
             {-length() * kQuarter, beam / kBeamNear, fast}, {-length() / kLength, beam / kBeamFar, speed}};
         for (int i = 0; i < 6; ++i) {
-            Probe& p = ai.probes[side][i];
-            p.isFirstSide = side == 0;
-            p.weight = layout[i].weight;
-            p.along = static_cast<float>(layout[i].along);
-            p.across = static_cast<float>(layout[i].across);
+            game::ai::DriveSector& way = sectors.ways[side][i];
+            way.isAhead = side == 0;
+            way.turnRadius = layout[i].weight;
+            way.along = static_cast<float>(layout[i].along);
+            way.nearest = static_cast<float>(layout[i].across);
         }
     }
     ai.planLeaving = ai.planTurning = ai.planStarted = 0;
-    if (!ai.planCleared) {
-        ai.planCleared = 1;
-        std::memset(ai.plan, 0, sizeof ai.plan);
-    }
+    game::ai::clearCosts(ai.plan);
 }
 void layOutProbesRow(Cpu& c) {                                            // thiscall, one word the exe does not read; eax = the plan, as the exe leaves it
     ShipAi& ai = *self<ShipAi>(c);
@@ -265,6 +205,7 @@ template <class T> float speedOf(float x, float z) {                      // x*x
     if constexpr (sizeof(T) == 4) return x * x + z * z;
     else return static_cast<float>(static_cast<double>(x) * x + static_cast<double>(z) * z);
 }
+const UnitView* unitOf(const game::ai::Neighbour& neighbour) { return reinterpret_cast<const UnitView*>(game::ai::shipOf(neighbour)); }
 constexpr s32 kAnySide = 3;                                               // a side that counts as everybody's
 u32 ageObstacles(Cpu& c, ShipAi& ai, float seconds) {
     UnitView& ship = *ai.ship.get();
@@ -285,34 +226,31 @@ u32 ageObstacles(Cpu& c, ShipAi& ai, float seconds) {
     if (0.001f > speed) { velocity[0] = velocity[1] = 0.0f; }
     else if (top > speed) { const float k = top / speed; velocity[0] = k * vx; velocity[1] = k * vz; }
     const float width = static_cast<float>(ship.width * 0.550000011920929), length = static_cast<float>(ship.length * 0.75);
-    s32 removed = 0;
-    for (s32 i = 0; i < static_cast<s32>(ai.obstacleCount); ++i) {
-        const u32 obstacleAt = ai.obstacles[i];
-        ObstacleView& o = *x32::gp<ObstacleView>(obstacleAt);
+    auto& nearby = game::ai::neighboursOf(&ai);
+    for (size_t i = 0; i < nearby.size(); ++i) {
+        game::ai::Neighbour& o = *nearby[i];
         o.lifetime = o.lifetime - seconds;
-        if (!(o.lifetime > 0.0f)) {                                       // gone: deleted, the list closes up over it
-            callGame(c, exe::fn::other::BSP_ObservedOwnerBase_Destroy, {}, obstacleAt);
-            enter(c, {obstacleAt}, 0, [&] { x32::call(c, exe::fn::ship::deleteSlot); });   // cdecl: the caller takes the word off
+        if (!(o.lifetime > 0.0f)) {                                       // gone: it ends at once and the list closes up over it
+            nearby.erase(nearby.begin() + static_cast<std::ptrdiff_t>(i--));
+            game::ai::endNeighbour(&o);
             eax = c.eax;
-            ++removed;
             continue;
         }
-        if (o.other && !o.other->isGone) {
-            callGame(c, exe::fn::ships::BSP_ShipAi_NeighbourNearBoxRefresh, {velocityAt}, obstacleAt);
-            const s32 kind = o.other->side, side = ai.side;
+        const UnitView* other = unitOf(o);
+        if (other && !other->isGone) {
+            game::ai::refreshBoxNow(o);
+            const s32 kind = other->side, side = ai.side;
             bool sameSide = false;
-            if (side >= 0 && x32::gp<CaptainView>(callGame(c, exe::fn::unitInstance::weaponDirectorDirect, {}, shipAt))->avoidsFriends && settings(c).avoidFriends)
+            if (side >= 0 && ::weapons::director::shipSettingsOf(callGame(c, exe::fn::unitInstance::weaponDirectorDirect, {}, shipAt)).avoidsShips && settings(c).avoidFriends)
                 sameSide = kind == kAnySide || side == kAnySide || kind == side;
             const u32 flagWord = (bitsOf(vz) & ~0xFFu) | (sameSide ? 1u : 0u);   // the exe pushes the whole word of its local, a byte of it set
             eax = callGame(c, exe::fn::ships::BSP_ShipAi_NeighbourAvoidBoxRefresh, {bitsOf(at[0]), bitsOf(at[1]), bitsOf(velocity[0]), bitsOf(velocity[1]),
-                                  bitsOf(width), bitsOf(length), ai.avoidAhead, ai.avoidAside, flagWord}, obstacleAt);
+                                  bitsOf(width), bitsOf(length), ai.avoidAhead, ai.avoidAside, flagWord}, addressOf(game::ai::shellOf(&o)));
         } else {
             o.isClear = 1;
             eax = 0;
         }
-        if (removed > 0) { ai.obstacles[i - removed] = obstacleAt; eax = static_cast<u32>(i - removed); }
     }
-    if (removed > 0) ai.obstacleCount -= removed;
     c.esp = stack;
     return eax;
 }
@@ -331,11 +269,11 @@ struct LookAtFrame {                                                      // the
     float arg[9];                                                         // the argument words, reused as locals
 };
 AT(LookAtFrame, toward, 0xC); AT(LookAtFrame, low, 0x14); AT(LookAtFrame, high, 0x20); AT(LookAtFrame, returnAddress, 0x2C); AT(LookAtFrame, arg, 0x30);
-void lookAt(Cpu& c, u32 self) {
+void lookAt(Cpu& c, game::ai::Neighbour& o) {
     const X87 p{(c.cw & 0x300) == 0};
     const u32 entry = c.esp;                                              // the return address
     LookAtFrame& fr = *x32::gp<LookAtFrame>(entry - 44);
-    ObstacleView& o = *x32::gp<ObstacleView>(self);
+    const auto& ship = game::ai::shellOf(&o)->ship;                       // asked again each time: the game empties it when the ship ends
     float* const A = fr.arg;
     float &d0 = fr.high[0], &d1 = fr.high[1], &u0 = fr.toward[0], &u1 = fr.toward[1], &w0 = fr.low[0], &w1 = fr.low[1];
     auto R = [](double x) { return static_cast<float>(x); };
@@ -343,47 +281,47 @@ void lookAt(Cpu& c, u32 self) {
     auto call = [&](u32 function, u32 ecx, u32 edx, std::initializer_list<u32> words = {}) { c.edx = edx; return callFloat(c, function, words, ecx); };
     const float one = 1.0f, minusZero = -0.0f;
     c.esp = entry - 36;
-    const u32 other = o.other.address;
+    const u32 other = ship.address;
     if (other) c.eax = 0;
-    if (!other || o.other->isGone) {                                      // nothing there (any more)
+    if (!other || unitOf(o)->isGone) {                                      // nothing there (any more)
         c.eax = (c.eax & ~0xFFu) | 1;
-        o.isClear = o.notOurs = 1;
+        o.isClear = o.isIgnored = 1;
         c.esp = entry;
         return;
     }
     if (callGame(c, slotOf(other, exe::slot::unit::collisionNode), {}, other)) {
-        const u32 node = callGame(c, slotOf(o.other.address, exe::slot::unit::collisionNode), {}, o.other.address);   // the exe asks again for the bounds (9EB005)
+        const u32 node = callGame(c, slotOf(ship.address, exe::slot::unit::collisionNode), {}, ship.address);   // the exe asks again for the bounds (9EB005)
         callGame(c, exe::fn::other::BSP_CollisionNode_CopyCachedWorldBounds, {at(fr.low), at(fr.high)}, node);
         o.top = fr.high[1];
         o.bottom = fr.low[1];
     }
     const bool flag = x32::m8(at(&A[8])) == 0;
     c.eax = (c.eax & ~0xFFu) | flag;
-    o.notOurs = flag;
+    o.isIgnored = flag;
     if (o.bottom > A[6] || A[7] > o.top) {                                // above or below the ship: nothing to steer round
         o.isClear = 1;
-        o.aim[0] = o.plan[0]; o.aim[1] = o.plan[1];
-        o.aim[7] = o.aim[6] = one;
+        o.soon.centre.x = o.now.centre.x; o.soon.centre.y = o.now.centre.y;
+        o.soon.halfAcross = o.soon.halfAlong = one;
         o.bottom = o.top = -1000.0f;
         c.esp = entry;
         return;
     }
     c.esp = at(&fr);
-    AvoidSettings& S = settings(c).avoid;
-    o.aim[7] = o.aim[6] = one;
+    game::ai::AvoidSettings& S = settings(c).avoid;
+    o.soon.halfAcross = o.soon.halfAlong = one;
     o.isClear = 0;
     const auto finish = [&] {                                             // 0x9EB2C9: the plan stays as it is
-        for (int i = 0; i < 9; ++i) o.aim[i] = o.plan[i];
+        o.soon = o.now;
         c.esp = entry;
     };
-    d0 = R(p(double(o.plan[0]) - A[0]));
-    d1 = R(p(double(o.plan[1]) - A[1]));
-    A[8] = R(p(double(call(exe::fn::other::BSP_Vector2f_LengthWithCutoff, at(&d0), c.edx)) - o.plan[6]));
+    d0 = R(p(double(o.now.centre.x) - A[0]));
+    d1 = R(p(double(o.now.centre.y) - A[1]));
+    A[8] = R(p(double(call(exe::fn::other::BSP_Vector2f_LengthWithCutoff, at(&d0), c.edx)) - o.now.halfAlong));
     A[8] = R(p(double(A[8]) - A[4]));
     A[6] = R(p(double(A[4]) * S.timeScale));
     if (!(A[8] > A[6])) return finish();
-    d0 = R(p(double(o.plan[0]) - A[0]));
-    d1 = R(p(double(o.plan[1]) - A[1]));
+    d0 = R(p(double(o.now.centre.x) - A[0]));
+    d1 = R(p(double(o.now.centre.y) - A[1]));
     A[7] = call(exe::fn::other::BSP_Vector2f_ReciprocalLength, at(&d0), c.edx);
     u0 = R(p(double(A[7]) * d0));
     u1 = R(p(double(A[7]) * d1));
@@ -405,7 +343,7 @@ void lookAt(Cpu& c, u32 self) {
         A[8] = R(p(gap - p(soonest * closing)));
     }
     if (!(A[6] > 0.0f) || !(A[8] > 0.0f)) return finish();
-    UnitView& otherUnit = *o.other.get();
+    const UnitView& otherUnit = *unitOf(o);
     A[7] = call(exe::fn::body::axisSpeed, otherUnit.drive, c.edx);
     A[7] = R(p(p(double(A[7]) * A[6]) * S.driveScale));
     A[0] = std::fabs(A[7]);
@@ -414,19 +352,19 @@ void lookAt(Cpu& c, u32 self) {
     u0 = R(p(double(call(exe::fn::hullBody::referenceSpeed, other, c.edx)) * kSlowTurn));
     A[2] = call(exe::fn::body::axisSpeed, otherUnit.drive, c.edx);
     w0 = std::fabs(A[2]);
-    A[2] = o.plan[6];
+    A[2] = o.now.halfAlong;
     w0 = R(p(p(double(call(exe::fn::other::BSP_Math_MaxFloatByRef, at(&w0), at(&u0))) / A[2]) * S.turnScale));
     w0 = R(p(1.0 - p(double(call(exe::fn::other::BSP_Math_MinFloatByRef, at(&S.mostSlowdown), at(&w0))) * A[6])));
     const double factor = w0;
     if (!(0.0 < factor)) {
-        o.aim[7] = o.aim[6] = one;
+        o.soon.halfAcross = o.soon.halfAlong = one;
         o.isClear = 1;
         return finish();
     }
-    o.aim[6] = R(p(factor * A[2]));
+    o.soon.halfAlong = R(p(factor * A[2]));
     w0 = one;
     A[2] = R(p(factor * 6.0));
-    o.aim[7] = R(p(double(call(exe::fn::other::BSP_Math_MinFloatByRef, at(&w0), at(&A[2]))) * o.plan[7]));
+    o.soon.halfAcross = R(p(double(call(exe::fn::other::BSP_Math_MinFloatByRef, at(&w0), at(&A[2]))) * o.now.halfAcross));
     A[8] = R(p(double(S.roomScale) * A[8]));
     A[2] = R(p(double(call(exe::fn::other::BSP_Math_MaxFloatByRef, at(&otherUnit.width), at(&S.smallestSize))) * S.sizeScale));
     if (A[8] > A[2]) A[8] = A[2];
@@ -448,65 +386,57 @@ void lookAt(Cpu& c, u32 self) {
     c.eax = bitsOf(A[6]);
     if (kSteerHardlyRadians > A[6]) {                                     // steering hardly at all: aim along the plan, the ahead distance scaled
         const float ahead = A[7];
-        A[0] = R(p(double(o.plan[2]) * ahead));
-        A[1] = R(p(double(ahead) * o.plan[3]));
-        A[2] = R(p(double(A[0]) + o.plan[0]));
-        A[3] = R(p(double(o.plan[1]) + A[1]));
-        o.aim[0] = A[2]; o.aim[1] = A[3];
-        for (int i = 0; i < 4; ++i) o.aim[2 + i] = o.plan[2 + i];
+        A[0] = R(p(double(o.now.along.x) * ahead));
+        A[1] = R(p(double(ahead) * o.now.along.y));
+        A[2] = R(p(double(A[0]) + o.now.centre.x));
+        A[3] = R(p(double(o.now.centre.y) + A[1]));
+        o.soon.centre.x = A[2]; o.soon.centre.y = A[3];
+        o.soon.along = o.now.along; o.soon.across = o.now.across;
         c.esp = entry;
         return;
     }
     c.esp = at(&fr);
-    A[6] = callFloat(c, exe::fn::math::addWrappedAngle, {bitsOf(o.plan[8]), bitsOf(steer)});   // the heading turned by the signed steer, wrapped
-    o.aim[8] = A[6];
+    A[6] = callFloat(c, exe::fn::math::addWrappedAngle, {bitsOf(o.now.heading), bitsOf(steer)});   // the heading turned by the signed steer, wrapped
+    o.soon.heading = A[6];
     const u32 direction = callGame(c, exe::fn::math::directionOf, {bitsOf(A[6])}, at(&A[0]));
-    o.aim[2] = x32::gp<float>(direction)[0];
-    o.aim[3] = x32::gp<float>(direction)[1];
-    o.aim[5] = minusZero - o.aim[2];
-    o.aim[4] = o.aim[3];
-    A[0] = o.plan[0];
-    A[1] = o.plan[1];
+    o.soon.along.x = x32::gp<float>(direction)[0];
+    o.soon.along.y = x32::gp<float>(direction)[1];
+    o.soon.across.y = minusZero - o.soon.along.x;
+    o.soon.across.x = o.soon.along.y;
+    A[0] = o.now.centre.x;
+    A[1] = o.now.centre.y;
     const double sideways = A[7];
     A[8] = R(p(sideways / steer));
     const bool sameWay = p(double(steer) * sideways) > 0.0;
     A[8] = std::fabs(A[8]);
     const double q = A[8];
-    A[2] = R(p(q * o.plan[4]));
-    A[3] = R(p(q * o.plan[5]));
+    A[2] = R(p(q * o.now.across.x));
+    A[3] = R(p(q * o.now.across.y));
     if (sameWay) {
         A[0] = R(p(double(A[2]) + A[0]));
         A[1] = R(p(double(A[3]) + A[1]));
-        A[2] = R(p(q * o.aim[4]));
-        A[3] = R(p(q * o.aim[5]));
+        A[2] = R(p(q * o.soon.across.x));
+        A[3] = R(p(q * o.soon.across.y));
         d0 = R(p(double(A[0]) - A[2]));
         d1 = R(p(double(A[1]) - A[3]));
     } else {
         A[0] = R(p(double(A[0]) - A[2]));
         A[1] = R(p(double(A[1]) - A[3]));
-        A[2] = R(p(q * o.aim[4]));
-        A[3] = R(p(q * o.aim[5]));
+        A[2] = R(p(q * o.soon.across.x));
+        A[3] = R(p(q * o.soon.across.y));
         d0 = R(p(double(A[2]) + A[0]));
         d1 = R(p(double(A[3]) + A[1]));
     }
-    o.aim[0] = d0; o.aim[1] = d1;
+    o.soon.centre.x = d0; o.soon.centre.y = d1;
     c.esp = entry;
 }
-void lookAtRow(Cpu& c) { lookAt(c, c.ecx); leave(c, 9); }
+void lookAtRow(Cpu& c) { lookAt(c, game::ai::neighbourAt(x32::gp<game::ai::NeighbourShell>(c.ecx))); leave(c, 9); }
 
 // ---- 0x9EB660: one obstacle-scan sector of the AI (thiscall, the AI as its one word, ret 4). A sector is a fan in front of (or beside) the
 // ship: with a negative reach it is a probe ahead along the plan, else an arc of the heading +- a sector angle. Every obstacle of the AI is
 // tested against it; the one that cuts it is kept, and the sector's aim, heading and side are set from it, or from the terrain probes when
 // only land is in the way. The exe's frame is used as it is (aligned to 8); callees take the locals by address. Arithmetic at the thread's
 // x87 precision, each stored value a float, as the exe.
-struct Sector {                                                           // 0x2C bytes
-    u8 isLeft, unknown01[3];
-    float reach, angle, minimumTime, width;                               // reach < 0: a probe ahead
-    u8 isBlocked, unknown15[3];
-    float aimX, aimZ, heading;
-    u32 obstacle, side;
-};
-AT(Sector, width, 0x10); AT(Sector, isBlocked, 0x14); AT(Sector, aimX, 0x18); AT(Sector, heading, 0x20); AT(Sector, obstacle, 0x24); AT(Sector, side, 0x28);
 struct TerrainQuery {                                                     // what 0x9DC2E0 searches along (+4Ch of the frame)
     float from[2], direction[2], limits[2], reach;
     float heading;                                                        // its answer
@@ -522,8 +452,8 @@ struct ScanFrame {                                                        // the
     s32 chosen;                                                           // index of the obstacle in the way, or -1
     union { s32 lineIndex; float arcLimit; float keptTime; };
     float tip[2];                                                         // also the right edge / turn to the hit (tip[0])
-    union { float from[2]; u32 arcCursor; };
-    union { float to[2]; u32 lineCursor; s32 arcIndex; u32 obstacleAt; };
+    float from[2];
+    union { float to[2]; s32 arcIndex; };
     float slack;                                                          // then the heading and the distance to the aim
     float chord[2];
     float direction[2];
@@ -540,11 +470,12 @@ double fpuCall(Cpu& c, u32 function, std::initializer_list<double> pushed) {
     c.top = (c.top + 1) & 7;
     return result;
 }
-void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
+void scanSector(Cpu& c, game::ai::DriveSector& s, ShipAi& ai) {
     const X87 p{(c.cw & 0x300) == 0};
     auto R = [](double x) { return static_cast<float>(x); };
     const u32 entry = c.esp, base = ((entry - 4) & ~7u) - 112;            // push ebp; and esp,-8; sub esp,64h; push ebx esi edi
     ScanFrame& f = *x32::gp<ScanFrame>(base);
+    const auto& zones = game::ai::zoneSearchOf(ai.terrainProbe);
     const u32 pos = addressOf(ai.position), ship = ai.ship.address;
     auto heading = [&] { return callFloat(c, slotOf(ship, exe::slot::unit::heading), {}, ship); };
     auto angle = [&](u32 function, float x, float y) { return callFloat(c, function, {bitsOf(x), bitsOf(y)}); };
@@ -554,14 +485,17 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
     f.groundInWay = 0;
     f.chosen = -1;
     f.slack = s.isBlocked ? settings(c).avoid.sectorSlack : 0.0f;
-    const bool probeAhead = 0.0f > s.reach;
+    const bool probeAhead = 0.0f > s.turnRadius;
     s.isBlocked = 0;
-    s.obstacle = 0;
+    s.neighbour = {};
+    auto& nearby = game::ai::neighboursOf(&ai);
+    const s32 count = static_cast<s32>(nearby.size());
+    const auto pointOf = [](const float* at) { return game::ai::Point{at[0], at[1]}; };
     if (probeAhead) {                                                     // 0x9EB6B4: a line ahead (or behind) along the plan
-        f.to[0] = s.width;
+        f.to[0] = s.along;
         f.from[0] = ai.position[0]; f.from[1] = ai.position[1];
         float dirX, dirZ;
-        if (s.isLeft) {
+        if (s.isAhead) {
             const double t = f.to[0];
             f.direction[0] = R(p(t * ai.axisA[0]));
             f.direction[1] = R(p(t * ai.axisA[1]));
@@ -580,56 +514,51 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
             f.from[1] = R(p(double(f.from[1]) - f.direction[1]));
         }
         f.direction[0] = dirX; f.direction[1] = dirZ;
-        f.hitTime = R(p(double(s.angle) + f.slack));
-        if (ai.terrainLines) {
-            f.to[0] = s.minimumTime;
+        f.hitTime = R(p(double(s.lookAhead) + f.slack));
+        if (zones.lines.first) {
+            f.to[0] = s.nearest;
             const double t = f.to[0];
             f.chord[0] = R(p(t * dirX)); f.chord[1] = R(p(t * dirZ));
             f.tip[0] = R(p(double(f.chord[0]) + f.from[0])); f.tip[1] = R(p(double(f.chord[1]) + f.from[1]));
             const double u = f.hitTime;
             f.chord[0] = R(p(double(dirX) * u)); f.chord[1] = R(p(double(dirZ) * u));
             f.to[0] = R(p(double(f.from[0]) + f.chord[0])); f.to[1] = R(p(double(f.from[1]) + f.chord[1]));
-            if (ai.terrainProbe[0] && callGame(c, exe::fn::ai::BSP_AvoidZoneSegmentList_NearestHit, {addressOf(f.tip), addressOf(f.to), addressOf(f.chord)}, addressOf(&ai.terrainLines))) {
+            if (zones.isOn && callGame(c, exe::fn::ai::BSP_AvoidZoneSegmentList_NearestHit, {addressOf(f.tip), addressOf(f.to), addressOf(f.chord)}, addressOf(&ai.terrainLines))) {
                 f.to[0] = R(p(double(f.chord[0]) - f.from[0]));
                 f.groundInWay = 1;
                 f.to[1] = R(p(double(f.chord[1]) - f.from[1]));
                 f.hitTime = callFloat(c, exe::fn::other::BSP_Vector2f_LengthWithCutoff, {}, addressOf(f.to));
             }
         }
-        f.to[0] = s.minimumTime;
+        f.to[0] = s.nearest;
         f.lineIndex = 0;
         const double t = f.to[0];
         f.chord[0] = R(p(t * f.direction[0])); f.chord[1] = R(p(t * f.direction[1]));
         f.tip[0] = R(p(double(f.chord[0]) + f.from[0])); f.tip[1] = R(p(double(f.chord[1]) + f.from[1]));
-        if (static_cast<s32>(ai.obstacleCount) > 0) {
-            f.lineCursor = addressOf(ai.obstacles);
-            do {
-                const u32 obstacle = x32::m32(f.lineCursor);
-                const float kept = f.hitTime;
-                if (callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodePointInAvoidBox, {addressOf(f.tip)}, obstacle) & 0xFF) { f.chosen = f.lineIndex; break; }
-                if (!(callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox, {pos}, obstacle) & 0xFF) && (callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodeClipRay, {addressOf(f.from), addressOf(f.direction), addressOf(&f.hitTime)}, obstacle) & 0xFF)) {
-                    if (f.hitTime > s.minimumTime) f.chosen = f.lineIndex;
-                    else f.hitTime = kept;
-                }
-                f.lineCursor += 4;
-                f.lineIndex += 1;
-            } while (f.lineIndex < static_cast<s32>(ai.obstacleCount));
+        for (; f.lineIndex < count; ++f.lineIndex) {
+            const game::ai::Neighbour& one = *nearby[static_cast<size_t>(f.lineIndex)];
+            const float kept = f.hitTime;
+            if (isInBoxSoon(one, pointOf(f.tip))) { f.chosen = f.lineIndex; break; }
+            if (!isInBoxNow(one, pointOf(ai.position)) && clipRay(one, pointOf(f.from), pointOf(f.direction), &f.hitTime)) {
+                if (f.hitTime > s.nearest) f.chosen = f.lineIndex;
+                else f.hitTime = kept;
+            }
         }
     } else {                                                              // 0x9EB92E: an arc from the heading, its sector angle wide
         f.to[0] = heading();
         f.tip[0] = angle(exe::fn::math::turnBetween, f.to[0], sideAngle);
         f.from[0] = angle(exe::fn::math::addWrappedAngle, f.to[0], sideAngle);
-        const float reach = s.reach;
+        const float reach = s.turnRadius;
         f.to[0] = reach;
         f.arcLimit = R(p(double(reach) + reach));
-        f.to[0] = R(p(double(s.angle) + f.slack));
+        f.to[0] = R(p(double(s.lookAhead) + f.slack));
         f.arcLimit = f.arcLimit > f.to[0] ? f.to[0] : f.arcLimit;
-        const float w = s.width;
+        const float w = s.along;
         f.arcFrom = w;
         f.to[0] = w;
         const bool wide = w >= 0.0f;
-        const double r = reach, ahead = s.minimumTime;
-        if (s.isLeft) {
+        const double r = reach, ahead = s.nearest;
+        if (s.isAhead) {
             if (wide) {                                                   // 0x9EB9EE
                 f.arcFrom = f.from[0];
                 f.chord[0] = R(p(double(w) * ai.axisA[0])); f.chord[1] = R(p(double(w) * ai.axisA[1]));
@@ -657,7 +586,7 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
                 f.from[0] = R(p(double(f.arcLimit) / r));
                 f.hitTime = angle(exe::fn::math::addWrappedAngle, f.tip[0], f.from[0]);
             }
-            f.from[0] = s.minimumTime;
+            f.from[0] = s.nearest;
             const double u = f.from[0];
             f.from[0] = R(p(u * ai.axisC[0])); f.from[1] = R(p(u * ai.axisC[1]));
             f.chord[0] = R(p(double(f.from[0]) + f.chord[0]));
@@ -690,39 +619,33 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
                 f.tip[0] = R(p(double(f.arcLimit) / r));
                 f.hitTime = angle(exe::fn::math::addWrappedAngle, f.from[0], f.tip[0]);
             }
-            f.from[0] = s.minimumTime;
+            f.from[0] = s.nearest;
             const double u = f.from[0];
             f.from[0] = R(p(u * ai.axisC[0])); f.from[1] = R(p(u * ai.axisC[1]));
             f.chord[0] = R(p(double(f.chord[0]) - f.from[0]));
             f.chord[1] = R(p(double(f.chord[1]) - f.from[1]));
         }
-        if (ai.terrainLines) {                                // 0x9EBD59
+        if (zones.lines.first) {                                // 0x9EBD59
             f.to[0] = angle(exe::fn::math::addWrappedAngle, f.arcFrom, f.to[0]);
-            f.from[0] = s.reach;
-            if (ai.terrainProbe[0] &&
+            f.from[0] = s.turnRadius;
+            if (zones.isOn &&
                 callGame(c, exe::fn::shipAi::refreshZones, {addressOf(f.direction), bitsOf(f.from[0]), bitsOf(f.to[0]), addressOf(&f.hitTime)}, addressOf(&ai.terrainLines)))
                 f.groundInWay = 1;
         }
         f.arcIndex = 0;
-        if (static_cast<s32>(ai.obstacleCount) > 0) {
-            f.arcCursor = addressOf(ai.obstacles);
-            do {
-                const u32 obstacle = x32::m32(f.arcCursor);
-                const u32 other = x32::gp<ObstacleView>(obstacle)->other.address;
-                f.arcLimit = f.hitTime;
-                if (other && !x32::gp<UnitView>(other)->isGone) {
-                    if (callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodePointInAvoidBox, {addressOf(f.chord)}, obstacle) & 0xFF) { f.chosen = f.arcIndex; break; }
-                    if (callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodeClipArc, {addressOf(f.direction), bitsOf(s.reach), bitsOf(f.arcFrom), addressOf(&f.hitTime)}, obstacle) & 0xFF) {
-                        f.tip[0] = angle(exe::fn::math::turnBetween, f.hitTime, f.arcFrom);
-                        f.tip[0] = std::fabs(f.tip[0]);
-                        f.tip[0] = R(p(double(f.tip[0]) * s.reach));
-                        if (f.tip[0] > s.minimumTime) f.chosen = f.arcIndex;
-                        else f.hitTime = f.arcLimit;
-                    }
-                }
-                f.arcCursor += 4;
-                f.arcIndex += 1;
-            } while (f.arcIndex < static_cast<s32>(ai.obstacleCount));
+        for (; f.arcIndex < count; ++f.arcIndex) {
+            const game::ai::Neighbour& one = *nearby[static_cast<size_t>(f.arcIndex)];
+            const UnitView* other = unitOf(one);
+            f.arcLimit = f.hitTime;
+            if (!other || other->isGone) continue;
+            if (isInBoxSoon(one, pointOf(f.chord))) { f.chosen = f.arcIndex; break; }
+            if (clipArc(one, pointOf(f.direction), s.turnRadius, f.arcFrom, &f.hitTime)) {
+                f.tip[0] = angle(exe::fn::math::turnBetween, f.hitTime, f.arcFrom);
+                f.tip[0] = std::fabs(f.tip[0]);
+                f.tip[0] = R(p(double(f.tip[0]) * s.turnRadius));
+                if (f.tip[0] > s.nearest) f.chosen = f.arcIndex;
+                else f.hitTime = f.arcLimit;
+            }
         }
     }
     // 0x9EBEBB: what is in the way
@@ -731,20 +654,20 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
     c.eax = static_cast<u32>(f.chosen);
     if (chosen >= 0) {                                                    // an obstacle: pass it on the side 0x9D84E0 picks
         s.isBlocked = 1;
-        const u32 obstacle = ai.obstacles[chosen];
-        f.obstacleAt = obstacle;
-        s.obstacle = obstacle;
+        game::ai::Neighbour& one = *nearby[static_cast<size_t>(chosen)];
+        s.neighbour = game::ai::neighbourOwners().handleOf(one.shellAddress);
         f.slack = R(p(double(settings(c).avoid.obstacleMemorySeconds) + 1.0));
-        if (f.slack > x32::gp<ObstacleView>(obstacle)->lifetime) x32::gp<ObstacleView>(obstacle)->lifetime = f.slack;
+        if (f.slack > one.lifetime) one.lifetime = f.slack;
         f.slack = heading();
-        if (!s.isLeft) f.slack = angle(exe::fn::math::addWrappedAngle, f.slack, wrapBack);
-        const u32 at = callGame(c, exe::fn::ships::BSP_ShipAi_ObstacleNodeChoosePassingSide, {addressOf(f.direction), pos, bitsOf(f.slack), x32::gp<ObstacleView>(obstacle)->passHint, addressOf(&f.passOnLeft)}, obstacle);
-        s.aimX = x32::gp<float>(at)[0];
-        s.aimZ = x32::gp<float>(at)[1];
-        s.side = (f.passOnLeft != 0) + 1u;
-        f.slack = R(p(double(s.aimZ) - ai.position[1]));
+        if (!s.isAhead) f.slack = angle(exe::fn::math::addWrappedAngle, f.slack, wrapBack);
+        bool onLeft = false;
+        const game::ai::Point aim = cornerToSteerFor(one, pointOf(ai.position), f.slack, one.passSide, &onLeft);
+        f.passOnLeft = onLeft;
+        s.aim = {aim.x, aim.y};
+        s.passSide = (f.passOnLeft != 0) + 1u;
+        f.slack = R(p(double(s.aim.z) - ai.position[1]));
         const double dz = f.slack;
-        f.slack = R(p(double(s.aimX) - ai.position[0]));
+        f.slack = R(p(double(s.aim.x) - ai.position[0]));
         f.slack = R(fpuCall(c, exe::fn::libcrt::atan2, {dz, double(f.slack)}));
         f.slack = R(p(kTurn - f.slack));
         if (0.0 > double(f.slack)) f.slack = R(p(double(f.slack) + kFull));
@@ -752,14 +675,14 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
     } else if (f.groundInWay) {                                                  // 0x9EBFEF: only land in the way: probe the terrain along the heading
         s.isBlocked = 1;
         f.tip[0] = heading();
-        if (!s.isLeft) f.tip[0] = angle(exe::fn::math::addWrappedAngle, f.tip[0], wrapBack);
-        f.query.terrainSide = ai.terrainSide;
+        if (!s.isAhead) f.tip[0] = angle(exe::fn::math::addWrappedAngle, f.tip[0], wrapBack);
+        f.query.terrainSide = zones.depth;
         f.to[0] = R(p(kTurn - f.tip[0]));
         if (0.0 > double(f.to[0])) f.to[0] = R(p(double(f.to[0]) + kFull));
         double v = f.to[0], w = v;
         x32::x87_cos(&v); f.from[0] = R(v);
         x32::x87_sin(&w); f.arcLimit = R(w);
-        f.query.reach = R(p(double(s.angle) + f.slack));
+        f.query.reach = R(p(double(s.lookAhead) + f.slack));
         f.query.direction[0] = f.from[0]; f.query.direction[1] = f.arcLimit;
         f.query.from[0] = ai.position[0]; f.query.from[1] = ai.position[1];
         f.query.limits[0] = f.query.limits[1] = kTerrainLimit;
@@ -779,12 +702,12 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
         }
         f.chord[0] = R(p(double(f.direction[0]) + f.query.from[0]));
         f.chord[1] = R(p(double(f.direction[1]) + f.query.from[1]));
-        s.aimX = f.chord[0];
-        s.aimZ = f.chord[1];
+        s.aim.x = f.chord[0];
+        s.aim.z = f.chord[1];
     }
     if (s.isBlocked) {                                                    // 0x9EC1B2: ease the heading by the distance to the aim
-        f.direction[0] = R(p(double(s.aimX) - ai.position[0]));
-        f.direction[1] = R(p(double(s.aimZ) - ai.position[1]));
+        f.direction[0] = R(p(double(s.aim.x) - ai.position[0]));
+        f.direction[1] = R(p(double(s.aim.z) - ai.position[1]));
         const double x = f.direction[0], z = f.direction[1];
         f.slack = R(p(p(x * x) + p(z * z)));
         f.slack = double(f.slack) > kShortestSquare ? R(x32::xsqrt(c.cw, f.slack))   /* _CIsqrt: the lifter makes it fsqrt in place (eax untouched) */ : 0.0f;
@@ -793,7 +716,11 @@ void scanSector(Cpu& c, Sector& s, ShipAi& ai) {
     }
     c.esp = entry;
 }
-void scanSectorRow(Cpu& c) { scanSector(c, *self<Sector>(c), *pointer<ShipAi>(c, 0)); leave(c, 1); }
+void scanSectorRow(Cpu& c) {
+    ShipAi& ai = *pointer<ShipAi>(c, 0);
+    scanSector(c, game::ai::sectorAt(&ai, c.ecx), ai);
+    leave(c, 1);
+}
 
 // ---- 0x9F1420: the brain's pass before its states (thiscall, seconds): latches the ordered target, then three timers: the goal place (when the
 // target is known or the goal is unset), the shots that come near (torpedo tracks) and the friends near; both lists under the brain's lock
@@ -850,9 +777,7 @@ AT(BrainLock, depth, 0x18);
 struct Brain {
     u32 table;
     u32 lock;                                                             // a BrainLock, or none
-    u8 neighbours[0x3A5];                                                 // +8: the ship AI's neighbour lists (NeighbourListAdd, AdmitTorpedoContactTrack)
-    u8 unknown3AD;                                                        // ? cleared each pass
-    u8 unknown3AE[0x46];
+    u8 neighbours[0x3EC];                                                 // +8: the navigation; the ship AI's neighbour lists (NeighbourListAdd, AdmitTorpedoContactTrack)
     u8 isOn;                                                              // ? set each pass
     u8 unknown3F5[3];
     s32 friendSide;                                                       // 3 when the settings avoid friends, else -1
@@ -860,7 +785,7 @@ struct Brain {
     u8 unknown3FE[0x6AA];
     Ref<UnitView> ship;
     u8 unknownAAC[0xC];
-    u32 orders;                                                           // its orders (planes::orderedTarget)
+    u32 orders;                                                           // its director
     u8 unknownABC[8];
     u32 periscope;                                                        // of a submarine, or none
     u8 unknownAC8[0x28];
@@ -877,7 +802,7 @@ struct Brain {
     u8 unknownB39[0xB];
     float shotPeriod, shotTimer, friendPeriod, friendTimer, goalPeriod, goalTimer;
 };
-AT(Brain, lock, 0x4); AT(Brain, neighbours, 0x8); AT(Brain, unknown3AD, 0x3AD); AT(Brain, isOn, 0x3F4); AT(Brain, friendSide, 0x3F8); AT(Brain, isReady, 0x3FC);
+AT(Brain, lock, 0x4); AT(Brain, neighbours, 0x8); AT(Brain, isOn, 0x3F4); AT(Brain, friendSide, 0x3F8); AT(Brain, isReady, 0x3FC);
 AT(Brain, ship, 0xAA8); AT(Brain, orders, 0xAB8); AT(Brain, periscope, 0xAC4); AT(Brain, targetWeight, 0xAF0); AT(Brain, command, 0xAF8);
 AT(Brain, commandTarget, 0xB0C); AT(Brain, target, 0xB20); AT(Brain, targetKnown, 0xB28); AT(Brain, goal, 0xB2C); AT(Brain, unknownB38, 0xB38);
 AT(Brain, shotPeriod, 0xB44); AT(Brain, goalTimer, 0xB58);
@@ -927,8 +852,11 @@ u32 prePass(Cpu& c, Brain& b, float seconds) {
     c.esp = base;
     b.targetWeight = kTargetWeight;
     b.unknownB38 = 0;
-    b.unknown3AD = 0;
-    callGame(c, exe::fn::ships::BSP_ShipAi_LatchCommandTarget, {callGame(c, exe::fn::planes::orderedTarget, {}, b.orders)}, commandAt);
+    game::ai::stationOf(b.neighbours).isKept = 0;
+    const ::weapons::OrderTarget& ordered = ::weapons::director::activeTarget(b.orders);
+    ordered.resolve();                                                    // the owner is the one that remembers the entity
+    ::weapons::OrderTarget latched = ordered;
+    callGame(c, exe::fn::ships::BSP_ShipAi_LatchCommandTarget, {::weapons::LentTarget(latched).address()}, commandAt);
     const u32 target = b.commandTarget;
     b.target = target;
     b.targetUnit = target && callGame(c, slotOf(target, exe::slot::entity::isKind), {kUnitKind}, target) & 0xFF ? target : 0;
@@ -1474,18 +1402,6 @@ void avoidTerrainRow(Cpu& c) { const u32 eax = avoidTerrain(c, *self<PilotBot>(c
 // next point, the heading to it eased by the turn, the speed limit from the turn ahead, ships in the way pushing the stop point back, the
 // stop and gear changes); last BSP_ShipAi_HeadingTargetFinalPass. al = 1 when a gear change was wanted (or when the AI is stopped).
 // The exe's frame is used as it is: callees take its locals by address. Arithmetic at the thread's x87 precision, each stored value a float.
-struct PathTurnView { u8 unknown00[0x20]; float radius; };               // ? the path point's turn (BSP_UnitAiOrder_PushTurnLimit)
-AT(PathTurnView, radius, 0x20);
-struct PathQuery {                                                        // what shipAiPathPlan::nextPathPoint fills (+78h of the frame)
-    float from[2];                                                        // the ship's position (in)
-    float point[2], after[2];                                             // the next point and the one after it
-    Ref<PathTurnView> turn;
-    s32 turnSide;
-    u8 isLast;                                                            // the point is the path's last
-    u8 approach;                                                          // ? the point is close enough to steer and stop by
-    u8 unknown22[2];
-};
-static_assert(sizeof(PathQuery) == 0x24);
 struct ControlsFrame {                                                    // the exe's frame from its esp after the prologue; slots reused as the exe does
     u32 savedEdi, savedEsi, savedEbp, savedEbx;
     union { float work; s32 workWhole; };
@@ -1510,7 +1426,7 @@ struct ControlsFrame {                                                    // the
     float direction[2];
     float fromOther[2];                                                   // also a double spilled by the exe (spill)
     float toGoal[2];
-    PathQuery query;
+    game::ai::PathLeg query;
     float toOther[2], offset[2], push[2], otherAt[2], step[2], slide[2];
 };
 AT(ControlsFrame, work, 0x10); AT(ControlsFrame, share, 0x18); AT(ControlsFrame, speedTerm, 0x1C); AT(ControlsFrame, delta, 0x24); AT(ControlsFrame, bound, 0x2C);
@@ -1531,28 +1447,25 @@ constexpr float kSwingEndRadians = 0.261799395f, kCloseTurnRadians = 0.174532935
 constexpr double kTenDegreesD = 0.1745329350233078, kRunOutOfLength = 2.5, kShareOfRunOut = 0.800000011920929;
 constexpr float kLeastAlongPad = 50.0f, kFarPointMetres = 1500.0f;
 constexpr float kSwingThrottle = 0.5f, kLeastThrottle = 0.25f, kMostThrottle = 1.0f, kTurnThrottle = 1.25f, kBackThrottle = -0.625f;
-constexpr double kNextLegSquare = 100.0, kNearPoint = 0.10000000149011612, kFarPoint = 1000.0, kLongestShare = 1.5;
-constexpr float kFarPointF = 1000.0f, kLeastShare = 0.001f, kRoomPad = 60.0f;
-constexpr double kStepMetresD = 20.0, kSlowRun = 2000.0, kIdlingRun = 2000.0, kLongestStop = 0.10000000149011612, kSpeedQuarter = 0.25;
+constexpr double kNextLegSquare = 100.0, kNearPoint = 0.10000000149011612, kFarPoint = game::ai::ranges::approachMetres, kLongestShare = 1.5;
+constexpr float kFarPointF = game::ai::ranges::approachMetres, kLeastShare = 0.001f, kRoomPad = 60.0f;
+constexpr double kStepMetresD = 20.0, kSlowRun = game::ai::ranges::nearMetres, kIdlingRun = game::ai::ranges::nearMetres, kLongestStop = 0.10000000149011612, kSpeedQuarter = 0.25;
 constexpr double kAsternPad = 80.0, kTurnWidths = 3.0;
 constexpr s32 kAsternLimitDegrees = 120, kAheadLimitDegrees = 130;
 constexpr double kTurnLimitOfRadius = 1.75;
 constexpr float kUnknown354Steering = 2.0f, kUnknown354Stopped = 1.0f;
-constexpr s32 kFewPoints = 3;                                             // ? more points left than this: the end is not near
 
 float magnitude(float x) { return std::bit_cast<float>(std::bit_cast<u32>(x) & 0x7FFFFFFFu); }   // the exe clears the sign bit
-struct ControlsCalls {                                                    // the exe's calls; eax = the last callee's
+float clamped(float value, float low, float high) { return low > value ? low : value > high ? high : value; }   // 0x415620; no number stays as it is
+float larger(float a, float b) { return a > b ? a : b; }                  // 0x415550
+float smaller(float a, float b) { return b > a ? a : b; }                 // 0x415510
+struct ControlsCalls {                                                    // the exe's calls; eax = the last callee's. With them the live orders, from their owners
     Cpu& c;
-    u32 eax = 0;
+    u32 eax;
+    game::ai::Steering& order;
+    game::ai::Station& station;
     double x87(u32 function, std::initializer_list<u32> words, u32 self) { const double r = callX87(c, function, words, self); eax = c.eax; return r; }
     u32 word(u32 function, std::initializer_list<u32> words, u32 self) { const u32 r = callGame(c, function, words, self); eax = r; return r; }
-    double byRef(u32 function, const void* first, const void* second, std::initializer_list<u32> words = {}) {   // ecx, edx (and a word)
-        c.edx = addressOf(second);
-        return x87(function, words, addressOf(first));
-    }
-    double clamp(const void* value, const void* low, const void* high) { return byRef(exe::fn::other::BSP_Math_ClampFloatByRef, value, low, {addressOf(high)}); }
-    double larger(const void* a, const void* b) { return byRef(exe::fn::other::BSP_Math_MaxFloatByRef, a, b); }
-    double smaller(const void* a, const void* b) { return byRef(exe::fn::other::BSP_Math_MinFloatByRef, a, b); }
     double addAngle(float a, float b) { return x87(exe::fn::math::addWrappedAngle, {bitsOf(a), bitsOf(b)}, 0); }
     double turnBetween(float a, float b) { return x87(exe::fn::math::turnBetween, {bitsOf(a), bitsOf(b)}, 0); }
     double heading(u32 unit) { return x87(slotOf(unit, exe::slot::unit::heading), {}, unit); }
@@ -1566,42 +1479,42 @@ void stopGear(ShipAi& ai) { ai.gear = kStop; ai.gearTimer = 0.0f; ai.unknown384 
 // throttle ahead from 0.25: within 0.5 .. 1 while the turn and the offset agree, else by the cosine of the turn within 0.5 .. 1.25
 void throttleAhead(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p) {
     auto R = [](double x) { return static_cast<float>(x); };
-    if (kLeastThrottle > ai.throttle) ai.throttle = kLeastThrottle;
+    if (kLeastThrottle > k.station.throttle) k.station.throttle = kLeastThrottle;
     if (0.0 > p(double(f.spot[0]) * f.across[0])) {
         f.work = kMostThrottle;
         f.delta[0] = kSwingThrottle;
-        ai.throttle = R(k.clamp(&ai.throttle, &f.delta[0], &f.work));
+        k.station.throttle = clamped(k.station.throttle, f.delta[0], f.work);
         return;
     }
     f.work = kTurnThrottle;
     f.delta[0] = kSwingThrottle;
     f.speedTerm = R(cosX87(f.share));
-    f.speedTerm = R(p(double(ai.throttle) / f.speedTerm));
-    ai.throttle = R(k.clamp(&f.speedTerm, &f.delta[0], &f.work));
+    f.speedTerm = R(p(double(k.station.throttle) / f.speedTerm));
+    k.station.throttle = clamped(f.speedTerm, f.delta[0], f.work);
 }
 // the same astern: at most -0.25, within `low` .. -0.25 (by the cosine when they disagree, from -0.625)
 void throttleAstern(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, float agreeLow) {
     auto R = [](double x) { return static_cast<float>(x); };
     constexpr float kAsternMost = -0.25f;
-    if (ai.throttle > kAsternMost) ai.throttle = kAsternMost;
+    if (k.station.throttle > kAsternMost) k.station.throttle = kAsternMost;
     f.work = kAsternMost;
     if (p(double(f.spot[0]) * f.across[0]) > 0.0) {
         f.delta[0] = agreeLow;
-        ai.throttle = R(k.clamp(&ai.throttle, &f.delta[0], &f.work));
+        k.station.throttle = clamped(k.station.throttle, f.delta[0], f.work);
         return;
     }
     f.delta[0] = kBackThrottle;
     f.speedTerm = R(cosX87(f.share));
-    f.speedTerm = R(p(double(ai.throttle) / f.speedTerm));
-    ai.throttle = R(k.clamp(&f.speedTerm, &f.delta[0], &f.work));
+    f.speedTerm = R(p(double(k.station.throttle) / f.speedTerm));
+    k.station.throttle = clamped(f.speedTerm, f.delta[0], f.work);
 }
 // the end of a swing: the throttle clamped, swinging cleared (or set) once the turn to the formation's heading is under 15 degrees
 void endSwing(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, float low, float high, u8 swingingAfter) {
     f.work = high;
     f.delta[0] = low;
-    const double throttle = k.clamp(&ai.throttle, &f.delta[0], &f.work);
+    const double throttle = clamped(k.station.throttle, f.delta[0], f.work);
     f.work = magnitude(f.spot[0]);
-    ai.throttle = static_cast<float>(throttle);
+    k.station.throttle = static_cast<float>(throttle);
     if (kSwingEndRadians > f.work) ai.swinging = swingingAfter;
 }
 void startSwing(ShipAi& ai, ControlsFrame& f) {
@@ -1616,29 +1529,29 @@ void keepFormation(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p)
     {
         f.speedTerm = ai.turnLimit;
         const UnitView& ship = *ai.ship.get();
-        f.bound = ai.formationAhead[0];
+        f.bound = k.station.ahead.x;
         const double x = f.speedTerm;
         f.speedTerm = R(p(p(p(x / ship.unitClass->turnSpeed) * x) * kHalfD));
     }
-    f.work = ai.goal[0];
-    f.goalZ = ai.goal[1];
-    f.aheadZ = ai.formationAhead[1];
+    f.work = k.order.goal.x;
+    f.goalZ = k.order.goal.y;
+    f.aheadZ = k.station.ahead.y;
     f.delta[0] = R(p(D(f.work) - ai.position[0]));
     f.delta[1] = R(p(D(f.goalZ) - ai.position[1]));
     f.along = R(p(p(D(f.delta[0]) * f.bound) + p(D(f.delta[1]) * f.aheadZ)));
     f.fromOther[0] = -f.aheadZ;
     f.across[0] = R(p(p(D(f.delta[0]) * f.fromOther[0]) + p(D(f.delta[1]) * f.bound)));
     const float heading = R(k.heading(ai.ship.address));
-    f.spot[0] = R(k.turnBetween(ai.formationHeading, heading));
+    f.spot[0] = R(k.turnBetween(k.station.heading, heading));
     f.bound = f.spot[0];
     f.turnSize = magnitude(f.bound);
-    const s32 wanted = ai.offsetBehind ? kAhead : kAstern;
+    const s32 wanted = k.station.goesAhead ? kAhead : kAstern;
     if (ai.gear != wanted && 0.0f > ai.gearTimer) changeGear(ai, wanted);
 
     f.bound = kMostThrottle;
     f.direction[0] = -kMostThrottle;
-    f.start[0] = R(p(D(ai.formationSpeed) / ai.turnLimit));
-    f.share = R(k.clamp(&f.start[0], &f.direction[0], &f.bound));
+    f.start[0] = R(p(D(k.station.speed) / ai.turnLimit));
+    f.share = clamped(f.start[0], f.direction[0], f.bound);
     {
         const double x = f.share;                                         // a dead zone of 0.1 each side
         if (x > kDeadShare) f.share = R(p(p(x - kDeadShare) / kLiveShare));
@@ -1651,7 +1564,7 @@ void keepFormation(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p)
         f.start[0] = R(p(p(run + run) + f.along));
     }
     f.bound = kLeastWayMetres;
-    f.share = R(k.larger(&f.bound, &ship.width));
+    f.share = larger(f.bound, ship.width);
     // tight: the turn is too large for the way to the place (astern: the other way round)
     const u8 swinging = ai.swinging;
     bool limitAbove;
@@ -1682,20 +1595,20 @@ void keepFormation(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p)
         f.start[0] = R(p(D(length) * kRunOutOfLength));
         f.delta[0] = R(p(kShareOfRunOut * gap));
         spill(f, gap);
-        const double least = k.smaller(&f.delta[0], &f.start[0]);
+        const double least = smaller(f.delta[0], f.start[0]);
         f.start[0] = R(p(D(gap) - least));
         if (f.work > f.start[0]) {
             f.work = R(p(p(D(f.work) - f.start[0]) / f.work));
             f.work = R(k.x87(exe::fn::network::fn_7789D0, {bitsOf(f.work)}, 0));
             f.work = magnitude(f.work);
-            f.share = R(k.smaller(&f.share, &f.work));
+            f.share = smaller(f.share, f.work);
         }
         f.work = magnitude(f.along);
         if (f.work > 1.0f) {
             f.work = R(p(D(f.direction[0]) / f.work));
             f.work = R(k.atan(f.work));
             f.work = R(p(D(f.work) + kTenDegreesD));
-            f.share = R(k.smaller(&f.share, &f.work));
+            f.share = smaller(f.share, f.work);
         }
     } else {
         f.share = 0.0f;
@@ -1706,23 +1619,23 @@ void keepFormation(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p)
     } else {
         if (kCloseTurnRadians > f.turnSize) close = p(D(f.bound) + f.bound) > f.direction[0];
     }
-    const u8 behind = ai.offsetBehind;
-    const double speedShare = p(D(ai.formationSpeed) / ai.turnLimit);
+    const u8 behind = k.station.goesAhead;
+    const double speedShare = p(D(k.station.speed) / ai.turnLimit);
     ai.closeTurn = close;
     f.work = R(speedShare);
-    ai.throttle = f.work;
-    f.along = R(behind ? p(D(f.along) - ai.alongOffset) : p(D(ai.alongOffset) + f.along));
+    k.station.throttle = f.work;
+    f.along = R(behind ? p(D(f.along) - k.station.behind) : p(D(k.station.behind) + f.along));
     f.bound = R(p(D(own.width) / kThirds));
     if (kLeastAlongPad > f.bound) f.bound = kLeastAlongPad;
     {
         const double pad = f.bound, along = f.along;
-        if (along > pad) ai.throttle = R(p(D(f.work) + p(p(along - pad) / f.speedTerm)));
-        else if (-pad > along) ai.throttle = R(p(D(f.work) + p(p(pad + along) / f.speedTerm)));
+        if (along > pad) k.station.throttle = R(p(D(f.work) + p(p(along - pad) / f.speedTerm)));
+        else if (-pad > along) k.station.throttle = R(p(D(f.work) + p(p(pad + along) / f.speedTerm)));
     }
     {
-        const float throttle = ai.throttle;
+        const float throttle = k.station.throttle;
         f.work = magnitude(throttle);
-        if (kStillShare > D(f.work)) ai.throttle = 0.0f;
+        if (kStillShare > D(f.work)) k.station.throttle = 0.0f;
         else if (ai.closeTurn) ai.turnLeft = behind ? 0.0f > throttle : throttle > 0.0f;
     }
     const u8 swing = ai.swinging;
@@ -1730,29 +1643,29 @@ void keepFormation(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p)
     ai.distanceToPoint = kFarPointMetres;
     if (ai.gear != kAstern) {
         if (!swing) {
-            if (flips) { ai.throttle = kSwingThrottle; ai.headingWanted = ai.formationHeading; startSwing(ai, f); return; }
-            ai.headingWanted = R(f.across[0] >= 0.0f ? k.turnBetween(ai.formationHeading, f.share) : k.addAngle(ai.formationHeading, f.share));
-            if (ai.closeTurn) { if (0.0f > ai.throttle) ai.throttle = 0.0f; return; }
+            if (flips) { k.station.throttle = kSwingThrottle; ai.headingWanted = k.station.heading; startSwing(ai, f); return; }
+            ai.headingWanted = R(f.across[0] >= 0.0f ? k.turnBetween(k.station.heading, f.share) : k.addAngle(k.station.heading, f.share));
+            if (ai.closeTurn) { if (0.0f > k.station.throttle) k.station.throttle = 0.0f; return; }
             throttleAhead(k, ai, f, p);
             return;
         }
-        if (flips) { ai.headingWanted = ai.formationHeading; endSwing(k, ai, f, -kSwingThrottle, -kLeastThrottle, 0); return; }
-        ai.headingWanted = R(f.across[0] >= 0.0f ? k.addAngle(ai.formationHeading, f.share) : k.turnBetween(ai.formationHeading, f.share));
-        if (ai.closeTurn) { if (ai.throttle > 0.0f) ai.throttle = 0.0f; return; }
+        if (flips) { ai.headingWanted = k.station.heading; endSwing(k, ai, f, -kSwingThrottle, -kLeastThrottle, 0); return; }
+        ai.headingWanted = R(f.across[0] >= 0.0f ? k.addAngle(k.station.heading, f.share) : k.turnBetween(k.station.heading, f.share));
+        if (ai.closeTurn) { if (k.station.throttle > 0.0f) k.station.throttle = 0.0f; return; }
         throttleAstern(k, ai, f, p, -kSwingThrottle);
         return;
     }
-    f.turnSize = R(k.addAngle(ai.formationHeading, kHalfTurnF));       // astern: the heading turned round
+    f.turnSize = R(k.addAngle(k.station.heading, kHalfTurnF));       // astern: the heading turned round
     if (!swing) {
-        if (flips) { ai.headingWanted = f.turnSize; ai.throttle = -kSwingThrottle; startSwing(ai, f); return; }
+        if (flips) { ai.headingWanted = f.turnSize; k.station.throttle = -kSwingThrottle; startSwing(ai, f); return; }
         ai.headingWanted = R(f.across[0] >= 0.0f ? k.addAngle(f.turnSize, f.share) : k.turnBetween(f.turnSize, f.share));
-        if (ai.closeTurn) { if (ai.throttle > 0.0f) ai.throttle = 0.0f; return; }
+        if (ai.closeTurn) { if (k.station.throttle > 0.0f) k.station.throttle = 0.0f; return; }
         throttleAstern(k, ai, f, p, kBackThrottle);
         return;
     }
     if (flips) { ai.headingWanted = f.turnSize; endSwing(k, ai, f, kSwingThrottle, kMostThrottle, 0); return; }
     ai.headingWanted = R(f.across[0] >= 0.0f ? k.turnBetween(f.turnSize, f.share) : k.addAngle(f.turnSize, f.share));
-    if (ai.closeTurn) { if (0.0f > ai.throttle) ai.throttle = 0.0f; return; }
+    if (ai.closeTurn) { if (0.0f > k.station.throttle) k.station.throttle = 0.0f; return; }
     throttleAhead(k, ai, f, p);
 }
 
@@ -1765,62 +1678,64 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
     ai.closeTurn = 0;
     ai.turnLeft = 0;
     ai.swinging = 0;
-    if (ai.orderMode != kSteerByPlan && !f.holding) return;
-    ai.throttle = kTurnThrottle;
-    k.word(exe::fn::ships::BSP_ShipAi_RefreshPathPlan, {bitsOf(seconds)}, aiAt);
-    f.query.from[0] = ai.position[0];
-    f.query.from[1] = ai.position[1];
-    k.word(exe::fn::shipAiPathPlan::nextPathPoint, {addressOf(&f.query)}, ai.path.address);
-    const u32 turnAt = f.query.turn.address;
+    if (k.order.mode != kSteerByPlan && !f.holding) return;
+    k.station.throttle = kTurnThrottle;
+    auto* navigation = reinterpret_cast<game::ai::Navigation*>(&ai);
+    const game::ai::Point ship{ai.position[0], ai.position[1]};
+    game::ai::refreshPath(navigation, seconds);
+    game::ai::PathPlan* plan = game::ai::planOf(navigation);
+    f.query.from = ship;
+    game::ai::nextPathPoint(plan, &f.query);
+    const u32 turnAt = f.query.cornerRecord.address;
     const s32 side = f.query.turnSide;
     if (turnAt) {
         f.speedTerm = global<float>(exe::var::data::data_E0E304);
-        if (side == 1) f.speedTerm = R(k.larger(&f.speedTerm, &ai.path->leastTurnRadius));
+        if (side == 1) f.speedTerm = larger(f.speedTerm, plan->roomRight);
         const u32 slot = orderSlotOf(*ai.ship.get());
-        f.work = R(p(D(x32::gp<PathTurnView>(turnAt)->radius) * kTurnLimitOfRadius));
+        f.work = R(p(D(f.query.cornerRecord->clearance) * kTurnLimitOfRadius));
         k.word(exe::fn::other::BSP_UnitAiOrder_PushTurnLimit, {turnAt, static_cast<u32>(side), bitsOf(f.speedTerm), bitsOf(f.work)}, slot);
     }
     ai.hasPathPoint = 1;
-    ai.pathPoint[0] = f.query.point[0];
+    ai.pathPoint[0] = f.query.to.x;
     ai.pathPoint[1] = 0.0f;
-    ai.pathPoint[2] = f.query.point[1];
-    f.bound = R(k.x87(exe::fn::ships::BSP_ShipAiPathPlan_RemainingLength, {addressOf(ai.position)}, ai.path.address));
-    if (f.bound > ai.longestPath) ai.longestPath = f.bound;
+    ai.pathPoint[2] = f.query.to.y;
+    f.bound = game::ai::remainingLength(plan, ship);
+    if (f.bound > k.order.plannedLength) k.order.plannedLength = f.bound;
     const u8 isLast = f.query.isLast;
-    f.stopsAtEnd = isLast && ai.stopsAtEnd;
-    f.speedTerm = R(p(D(f.query.point[0]) - ai.position[0]));
-    f.toPointZ = R(p(D(f.query.point[1]) - ai.position[1]));
-    if (ai.path->pointsLeft == 0) ai.arrived = 1;
+    f.stopsAtEnd = isLast && k.order.stopsThere;
+    f.speedTerm = R(p(D(f.query.to.x) - ai.position[0]));
+    f.toPointZ = R(p(D(f.query.to.y) - ai.position[1]));
+    if (plan->state == game::ai::kNoPlan) ai.arrived = 1;
     else {
         ai.arrived = ai.pointIndex >= ai.pointCount;
-        if (ai.arrived) ai.arrived = !ai.unknown2FC && isLast;
+        if (ai.arrived) ai.arrived = !ai.isReplanning && isLast;
     }
     if (f.holding) return;
     ai.turnSide = side;
     ai.distanceToPoint = R(k.x87(exe::fn::other::BSP_Vector2f_LengthWithCutoff, {}, addressOf(&f.speedTerm)));
     ai.hasNextHeading = f.query.isLast == 0;
     if (ai.hasNextHeading) {
-        f.delta[0] = R(p(D(f.query.after[0]) - f.query.point[0]));
-        f.delta[1] = R(p(D(f.query.after[1]) - f.query.point[1]));
+        f.delta[0] = R(p(D(f.query.corner.x) - f.query.to.x));
+        f.delta[1] = R(p(D(f.query.corner.y) - f.query.to.y));
         const double x = f.delta[0], z = f.delta[1];
         f.work = R(p(p(x * x) + p(z * z)));
         if (D(f.work) > kNextLegSquare) ai.nextHeading = R(k.x87(exe::fn::other::BSP_Geometry_HeadingAngle, {}, addressOf(f.delta)));
         else ai.hasNextHeading = 0;
     }
-    if (D(ai.distanceToPoint) > kNearPoint && f.query.approach) {         // 0x9EE80F: the heading to the point, the turn eased
+    if (D(ai.distanceToPoint) > kNearPoint && f.query.isPlanned) {         // 0x9EE80F: the heading to the point, the turn eased
         ai.headingWanted = R(k.x87(exe::fn::other::BSP_Geometry_HeadingAngle, {}, addressOf(&f.speedTerm)));
         f.speedTerm = ai.distanceToPoint;
         f.delta[0] = kFarPointF;
         const double distance = f.speedTerm;
         if (kFarPoint > distance) {
-            const double longest = p(D(ai.longestPath) * kLongestShare);
+            const double longest = p(D(k.order.plannedLength) * kLongestShare);
             f.speedTerm = 1.0f;
             f.work = R(longest);
             f.along = 0.0f;
             spill(f, distance);
-            const double least = k.smaller(&f.delta[0], &f.work);
+            const double least = smaller(f.delta[0], f.work);
             f.work = R(p(distance / least));
-            const double nearShare = k.clamp(&f.work, &f.along, &f.speedTerm);
+            const double nearShare = clamped(f.work, f.along, f.speedTerm);
             f.work = R(p(1.0 - nearShare));
             const double x = f.work;
             f.along = R(p(p(x * x) * p(kQuarterTurnRadiansD - ai.slowTurnAngle)));
@@ -1838,11 +1753,11 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
                 double eased;
                 if (turn > 0.0f) {
                     f.work = R(p(D(turn) - slow));
-                    eased = k.smaller(&f.work, &f.along);
+                    eased = smaller(f.work, f.along);
                 } else {
                     f.delta[0] = R(p(slow + turn));
                     f.work = -0.0f - f.along;
-                    eased = k.larger(&f.delta[0], &f.work);
+                    eased = larger(f.delta[0], f.work);
                 }
                 f.share = R(eased);
                 ai.headingWanted = R(k.addAngle(ai.headingWanted, f.share));
@@ -1861,20 +1776,20 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
             f.work = magnitude(f.speedTerm);
             spill(f, distance);
             f.delta[0] = kLeastShare;
-            const double share = k.larger(&f.delta[0], &f.work);
+            const double share = larger(f.delta[0], f.work);
             f.work = R(p(distance / p(share + share)));
-            ai.speedLimit = R(k.smaller(&ai.topSpeedWanted, &f.work));
+            ai.speedLimit = smaller(ai.topSpeedWanted, f.work);
         }
     }
     f.share = 0.0f;
-    if (ai.ship->controls->avoidsShips && f.query.isLast && static_cast<s32>(ai.obstacleCount) > 0) {   // 0x9EEAE2: ships near the path's end push the stop back
+    if (ai.ship->controls->avoidsShips && f.query.isLast && !game::ai::neighboursOf(&ai).empty()) {   // 0x9EEAE2: ships near the path's end push the stop back
         f.speedTerm = ai.distanceToPoint;
         const double toPoint = f.speedTerm;
         if (kSlowRun > toPoint) {
             f.work = magnitude(ai.headingCorrection);
             f.work = R(p(toPoint * f.work));
-            f.start[0] = ai.goal[0];
-            f.start[1] = ai.goal[1];
+            f.start[0] = k.order.goal.x;
+            f.start[1] = k.order.goal.y;
             f.delta[0] = ai.position[0];
             f.delta[1] = ai.position[1];
             f.toGoal[0] = R(p(D(f.start[0]) - f.delta[0]));
@@ -1897,8 +1812,8 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
                     f.bound = 0.0f;
                     f.speedTerm = R(reach);
                     f.delta[0] = R(p(D(f.work) - f.share));
-                    f.delta[0] = R(k.larger(&f.bound, &f.delta[0]));
-                    const double room = k.larger(&f.along, &f.speedTerm);
+                    f.delta[0] = larger(f.bound, f.delta[0]);
+                    const double room = larger(f.along, f.speedTerm);
                     f.speedTerm = R(p(room + f.delta[0]));
                     const float* at = x32::gp<float>(k.word(exe::fn::entity::worldPosition, {}, otherAt));
                     f.otherAt[0] = at[0];
@@ -1961,40 +1876,40 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
         f.bound = kLeastThrottle;
         f.work = R(p(p(v * p(v / shipClass.turnSpeed)) * kHalfD));
         f.work = R(p(left / f.work));
-        f.work = R(k.clamp(&f.work, &f.bound, &f.delta[0]));
+        f.work = clamped(f.work, f.bound, f.delta[0]);
         scale = f.work;
     }
     ai.throttleScale = scale;
     bool stopping = false;                                                // 0x9EEF00: stop, or change gear
     auto stopNow = [&] { if (0.0f > ai.gearTimer) stopGear(ai); f.answer = 1; };
     if (ai.gear == kStop) {
-        if (f.query.approach && D(ai.distanceLeft) > p(D(ai.stopPadStopped) + f.share)) { stopping = true; f.answer = 1; }
-    } else if (!ai.inFormation) {
+        if (f.query.isPlanned && D(ai.distanceLeft) > p(D(ai.stopPadStopped) + f.share)) { stopping = true; f.answer = 1; }
+    } else if (!k.station.isKept) {
         bool stop;
-        if (!f.query.approach || p(D(ai.stopPadAhead) + f.share) > ai.distanceLeft) stop = true;
+        if (!f.query.isPlanned || p(D(ai.stopPadAhead) + f.share) > ai.distanceLeft) stop = true;
         else if (!ai.arrived || !f.query.isLast) stop = false;
         else {
-            f.work = R(p(D(ai.longestPath) * kLongestStop));
+            f.work = R(p(D(k.order.plannedLength) * kLongestStop));
             f.delta[0] = R(p(D(ai.unknown3CC) * kSpeedQuarter));
             const double limit = ai.speedLimit;
             spill(f, limit);
-            stop = k.smaller(&f.delta[0], &f.work) > limit;
+            stop = smaller(f.delta[0], f.work) > limit;
         }
         if (stop) stopNow();
     }
     const s32 gear = ai.gear;                                             // 0x9EF007
     if (gear == kStop && !stopping) {
-        if (!f.query.approach || ai.unknown2FC) return;
+        if (!f.query.isPlanned || ai.isReplanning) return;
         ai.pathDone = 1;
-        if (ai.path->pointsLeft > kFewPoints) ai.arrived = 1;
+        if (game::ai::planOf(&ai)->state > game::ai::kWayFound) ai.arrived = 1;
         return;
     }
-    if (const s32 ordered = ai.orderedDirection; ordered != 0) {
+    if (const s32 ordered = k.order.requestedGear; ordered != 0) {
         const s32 wanted = ordered != kAhead ? kAstern : kAhead;
         if (wanted != gear && 0.0f > ai.gearTimer) changeGear(ai, wanted);
         return;
     }
-    if (ai.inFormation && !ai.formationLoose) return;
+    if (k.station.isKept && !k.station.isFar) return;
     if (!(0.0f > ai.gearTimer)) return;
     f.work = R(k.heading(ai.ship.address));                               // astern when the point is behind and near
     f.work = R(k.turnBetween(ai.headingWanted, f.work));
@@ -2004,7 +1919,7 @@ void followPath(ControlsCalls& k, ShipAi& ai, ControlsFrame& f, const X87& p, fl
         f.work = R(p(radius + radius));
     }
     f.delta[0] = R(p(D(ai.ship->width) * kTurnWidths));
-    f.speedTerm = R(k.larger(&f.delta[0], &f.work));
+    f.speedTerm = larger(f.delta[0], f.work);
     const s32 now = ai.gear;
     if (now == kAstern) f.speedTerm = R(p(D(f.speedTerm) + kAsternPad));
     if (f.speedTerm > ai.distanceLeft) {
@@ -2029,7 +1944,7 @@ u32 controlsStep(Cpu& c, ShipAi& ai, float seconds) {
     ControlsFrame& f = *x32::gp<ControlsFrame>(base);
     f.savedEbx = c.ebx; f.savedEbp = c.ebp; f.savedEsi = c.esi; f.savedEdi = c.edi;
     c.esp = base;
-    ControlsCalls k{c};
+    ControlsCalls k{c, 0, game::ai::steeringOf(&ai), game::ai::stationOf(&ai)};
     const u32 aiAt = addressOf(&ai);
     k.word(exe::fn::other::BSP_UnitAiOrderSlot_Step, {bitsOf(seconds)}, orderSlotOf(*ai.ship.get()));
     auto countDown = [&](float& timer) {                                  // while not negative
@@ -2046,7 +1961,7 @@ u32 controlsStep(Cpu& c, ShipAi& ai, float seconds) {
         f.speedTerm = left;
         if (left >= 0.0f) ai.timer300 = R(p(D(f.speedTerm) - seconds));
     }
-    if (ai.inFormation && !(k.word(exe::fn::unit::isFormationFollower, {}, ai.ship.address) & 0xFF)) ai.inFormation = 0;
+    if (k.station.isKept && !(k.word(exe::fn::unit::isFormationFollower, {}, ai.ship.address) & 0xFF)) k.station.isKept = 0;
     ai.speedLimit = ai.topSpeedWanted;
     ai.arrived = 0;
     ai.pathDone = 0;
@@ -2056,24 +1971,24 @@ u32 controlsStep(Cpu& c, ShipAi& ai, float seconds) {
     ai.hasNextHeading = 0;
     countDown(ai.timer368);
     countDown(ai.gearTimer);
-    const s32 mode = ai.orderMode;
+    const s32 mode = k.order.mode;
     k.eax = static_cast<u32>(mode);
     f.holding = mode == kHolding;
     if (mode != kSteerByPlan) {                                           // the gear from the order
         auto gearTo = [&](s32 gear) { if (ai.gear != gear) changeGear(ai, gear); };
-        if (ai.directionLatched == 0) {
-            const float speed = ai.orderedSpeed;
+        if (k.order.throttleMode == 0) {
+            const float speed = k.order.throttle;
             f.speedTerm = magnitude(speed);
             if (D(f.speedTerm) > kStillShare) {
-                ai.orderedDirection = speed > 0.0f ? kAhead : kAstern;
-                gearTo(ai.orderedDirection);
+                k.order.requestedGear = speed > 0.0f ? kAhead : kAstern;
+                gearTo(k.order.requestedGear);
             } else {
                 if (ai.gear != kStop) stopGear(ai);
-                ai.orderedSpeed = 0.0f;
+                k.order.throttle = 0.0f;
             }
         } else {
-            k.eax = static_cast<u32>(ai.orderedDirection);
-            if (ai.orderedDirection == kAhead || ai.orderedDirection == kAstern) gearTo(ai.orderedDirection);
+            k.eax = static_cast<u32>(k.order.requestedGear);
+            if (k.order.requestedGear == kAhead || k.order.requestedGear == kAstern) gearTo(k.order.requestedGear);
         }
         double left;                                                      // how far it runs on
         if (ai.gear == kStop) {
@@ -2091,7 +2006,7 @@ u32 controlsStep(Cpu& c, ShipAi& ai, float seconds) {
             ai.distanceToPoint = hold;
         }
         ai.distanceLeft = R(left);
-        if (ai.orderMode != 0) ai.headingWanted = ai.orderedHeading;
+        if (k.order.mode != 0) ai.headingWanted = k.order.heading;
         else {                                                            // steering itself: the heading it has, turned by the yaw it is told
             f.speedTerm = R(k.heading(ai.ship.address));
             if (kUnknown354Steering > ai.unknown354) ai.unknown354 = kUnknown354Steering;
@@ -2108,7 +2023,7 @@ u32 controlsStep(Cpu& c, ShipAi& ai, float seconds) {
         return (k.eax & ~0xFFu) | 1;
     }
     f.answer = 0;
-    if (ai.inFormation && !ai.formationLoose) keepFormation(k, ai, f, p);
+    if (k.station.isKept && !k.station.isFar) keepFormation(k, ai, f, p);
     else followPath(k, ai, f, p, seconds);
     const u32 eax = callGame(c, exe::fn::ships::BSP_ShipAi_HeadingTargetFinalPass, {bitsOf(seconds)}, aiAt);
     c.esp = entry;
@@ -2129,19 +2044,18 @@ struct GunBotView {
     u8 unknown00[0x30];
     Ref<GunBotClassView> botClass;
     u8 unknown34[4];
-    u8 unknown38, unknown39;                                              // ? either one keeps the timer at 0
-    u8 unknown3A[0x16];
+    u8 unknown38[0x18];                                                   // its target: in the owner (crewTargetOf); a place or an entity keeps the timer at 0
     Ref<GunOwnerView> owner;
     float idleSeconds;
 };
-AT(GunBotView, botClass, 0x30); AT(GunBotView, unknown38, 0x38); AT(GunBotView, owner, 0x50); AT(GunBotView, idleSeconds, 0x54);
+AT(GunBotView, botClass, 0x30); AT(GunBotView, owner, 0x50); AT(GunBotView, idleSeconds, 0x54);
 u32 crewRest(Cpu& c, GunBotView& bot, float& seconds, u32 turningGun) {
     constexpr s32 kComputerPlayer = 8;                                    // always the computer
     constexpr u32 kTurningGunKind = 34;
     constexpr double kRestedD = 3.4028234663852886e38;                    // FLT_MAX: gone to rest
     constexpr float kRested = 3.40282347e+38f;
     constexpr double kRestartShare = 0.25;
-    if (bot.unknown39 || bot.unknown38) { bot.idleSeconds = 0.0f; return c.eax; }
+    if (const ::weapons::OrderTarget& ordered = ::weapons::crewTargetOf(&bot); ordered.isPlace || ordered.isEntity) { bot.idleSeconds = 0.0f; return c.eax; }
     const X87 p{(c.cw & 0x300) == 0};
     const u32 entry = c.esp;
     bot.idleSeconds = static_cast<float>(p(static_cast<double>(bot.idleSeconds) + seconds));
@@ -2344,10 +2258,10 @@ float groundHeight(Cpu& c) {
     const double h10 = word1, h00 = word0, fx = f.fractionX;
     word0 = R(p(p(p(h10 - h00) * fx) + h00));
     word1 = R(p(p(fx * p(D(f.high11) - f.high01)) + f.high01));
-    const double near = word0, far = word1;
+    const double low = word0, high = word1;
     word1 = R(p(D(f.cell[1]) - f.row));
     const double fz = word1;
-    word1 = R(p(p(p(far - near) * fz) + near));
+    word1 = R(p(p(p(high - low) * fz) + low));
     c.esp = entry;
     c.eax = eax;
     return word1;

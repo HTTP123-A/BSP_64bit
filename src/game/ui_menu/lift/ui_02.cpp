@@ -4796,79 +4796,10 @@ void f_005635F0(Cpu& c) {
     ecx = esi + 0x34u;                                           // 005635FC lea ecx, [esi + 0x34]
     CALLD(0x00563604u, 0x00683320u, 0, 0);                       // 005635FF call 0x683320 BSP_GuiScroller_EndThumbDrag
 L_00563604: X32_TICK(0x00563604u);
-    eax = m32(0xe188a8u);                                        // 00563604 mov eax, dword ptr [0xe188a8]
-    { u32 a_ = (u32)(m32(eax + 0x7058u)), b_ = (u32)(0x0u); zf = a_ == b_; } // 00563609 cmp dword ptr [eax + 0x7058], 0
-    if (!zf) goto L_005636BD;                                    // 00563610 jne 0x5636bd
-    esp -= 4; m32(esp) = ebp;                                    // 00563616 push ebp
-    esp -= 4; m32(esp) = edi;                                    // 00563617 push edi
-    edi = m32(0xe19698u);                                        // 00563618 mov edi, dword ptr [0xe19698]
-    ecx = edi;                                                   // 0056361E mov ecx, edi
-    m8(edi + 0x4u) = (u8)(0x1u);                                 // 00563620 mov byte ptr [edi + 4], 1
-    m8(edi + 0x5u) = (u8)(0x1u);                                 // 00563624 mov byte ptr [edi + 5], 1
-    CALLD(0x0056362Du, 0x004F83B0u, 0, 0);                       // 00563628 call 0x4f83b0 BSP_FrontEndScreen_CommitVisibility
-    edx = m32(edi);                                              // 0056362D mov edx, dword ptr [edi]
-    eax = m32(edx + 0x18u);                                      // 0056362F mov eax, dword ptr [edx + 0x18]
-    ecx = edi;                                                   // 00563632 mov ecx, edi
-    CALLI(0x00563636u, eax, 0, 0);                               // 00563634 call eax
-    CALLD(0x0056363Bu, 0x0060D570u, 0, 0);                       // 00563636 call 0x60d570 BSP_PleaseWaitScreen_RenderFrameNow
-    ebp = m32(esi + 0x18u);                                      // 0056363B mov ebp, dword ptr [esi + 0x18]
-    { u32 a_ = (u32)(m32(esi + 0x14u)), b_ = (u32)(ebp); cf = a_ < b_; zf = a_ == b_; } // 0056363E cmp dword ptr [esi + 0x14], ebp
-    edi = esi + 0x10u;                                           // 00563641 lea edi, [esi + 0x10]
-    if (cf | zf) goto L_0056364B;                                // 00563644 jbe 0x56364b
-    CALLD(0x0056364Bu, 0x00BF6713u, 0, 0);                       // 00563646 call 0xbf6713 LIBCRT_unmatched_00bf6713
-L_0056364B: X32_TICK(0x0056364Bu);
-    esp -= 4; m32(esp) = ebx;                                    // 0056364B push ebx
-    ebx = m32(edi + 0x4u);                                       // 0056364C mov ebx, dword ptr [edi + 4]
-    { u32 a_ = (u32)(ebx), b_ = (u32)(m32(edi + 0x8u)); cf = a_ < b_; zf = a_ == b_; } // 0056364F cmp ebx, dword ptr [edi + 8]
-    if (cf | zf) goto L_00563659;                                // 00563652 jbe 0x563659
-    CALLD(0x00563659u, 0x00BF6713u, 0, 0);                       // 00563654 call 0xbf6713 LIBCRT_unmatched_00bf6713
-L_00563659: X32_TICK(0x00563659u);
-    esp -= 4; m32(esp) = ebp;                                    // 00563659 push ebp
-    esp -= 4; m32(esp) = edi;                                    // 0056365A push edi
-    esp -= 4; m32(esp) = ebx;                                    // 0056365B push ebx
-    esp -= 4; m32(esp) = edi;                                    // 0056365C push edi
-    ecx = esp + 0x20u;                                           // 0056365D lea ecx, [esp + 0x20]
-    esp -= 4; m32(esp) = ecx;                                    // 00563661 push ecx
-    ecx = edi;                                                   // 00563662 mov ecx, edi
-    CALLD(0x00563669u, 0x004D6EA0u, 20, 0);                      // 00563664 call 0x4d6ea0 STL_LocalisedEntryVector_EraseRange_004d6ea0
-    edx = m32(esp + 0x1cu);                                      // 00563669 mov edx, dword ptr [esp + 0x1c]
-    ecx = m32(esi + 0x2cu);                                      // 0056366D mov ecx, dword ptr [esi + 0x2c]
-    m32(esi + 0x20u) = (u32)(edx);                               // 00563670 mov dword ptr [esi + 0x20], edx
-    edi = m32(0xe19430u);                                        // 00563673 mov edi, dword ptr [0xe19430]
-    { u32 a_ = (u32)(edi), b_ = (u32)(0x2u); zf = a_ == b_; }    // 00563679 cmp edi, 2
-    m32(esi + 0x28u) = (u32)(ecx);                               // 0056367C mov dword ptr [esi + 0x28], ecx
-    ebx = m32(esp); esp += 4;                                    // 0056367F pop ebx
-    if (!zf) goto L_005636C4;                                    // 00563680 jne 0x5636c4
-    ecx = m32(0xf8abe8u);                                        // 00563682 mov ecx, dword ptr [0xf8abe8]
-    CALLD(0x0056368Du, 0x00A3EB00u, 0, 0);                       // 00563688 call 0xa3eb00 BSP_XenonSystemManager_GetActiveXuid
-    ebp = edx;                                                   // 0056368D mov ebp, edx
-    ecx = 0;                                                     // 0056368F xor ecx, ecx
-L_00563691: X32_TICK(0x00563691u);
-    { u32 a_ = (u32)(edi), b_ = (u32)(0x1u); zf = a_ == b_; }    // 00563691 cmp edi, 1
-    edx = (edx & 0xffffff00u) | (u8)((zf) ? 1 : 0);              // 00563694 sete dl
-    esp -= 4; m32(esp) = edx;                                    // 00563697 push edx
-    edx = m32(esi + 0x24u);                                      // 00563698 mov edx, dword ptr [esi + 0x24]
-    esp -= 4; m32(esp) = 0x0u;                                   // 0056369B push 0
-    esp -= 4; m32(esp) = edx;                                    // 0056369D push edx
-    edx = m32(esi + 0x20u);                                      // 0056369E mov edx, dword ptr [esi + 0x20]
-    esp -= 4; m32(esp) = edx;                                    // 005636A1 push edx
-    esp -= 4; m32(esp) = ebp;                                    // 005636A2 push ebp
-    esp -= 4; m32(esp) = eax;                                    // 005636A3 push eax
-    esp -= 4; m32(esp) = ecx;                                    // 005636A4 push ecx
-    ecx = m32(0xe188a8u);                                        // 005636A5 mov ecx, dword ptr [0xe188a8]
-    CALLD(0x005636B0u, 0x004BC6D0u, 28, 0);                      // 005636AB call 0x4bc6d0 BSP_Game_BeginLeaderboardRead
-    memset(&c.x[0], 0, 16);                                      // 005636B0 xorps xmm0, xmm0
-    edi = m32(esp); esp += 4;                                    // 005636B3 pop edi
-    m32(esi + 0x15cu) = c.x[0].u[0];                             // 005636B4 movss dword ptr [esi + 0x15c], xmm0
-    ebp = m32(esp); esp += 4;                                    // 005636BC pop ebp
-L_005636BD: X32_TICK(0x005636BDu);
-    esi = m32(esp); esp += 4;                                    // 005636BD pop esi
-    esp = esp + 0x8u;                                            // 005636BE add esp, 8
-    RET(4);                                                      // 005636C1 ret 4
-L_005636C4: X32_TICK(0x005636C4u);
-    eax = 0;                                                     // 005636C4 xor eax, eax
-    ebp = 0;                                                     // 005636C6 xor ebp, ebp
-    goto L_00563691;                                             // 005636C8 jmp 0x563691
+    mf(esi + 0x15cu) = 0.0f;
+    esi = m32(esp); esp += 4;
+    esp += 8;
+    RET(4);
 }
 
 // 00565FB0 BSP_HudLimboScreen_SetState

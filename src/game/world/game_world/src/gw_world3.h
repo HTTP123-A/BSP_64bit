@@ -1,3 +1,6 @@
+#ifdef X64_PORT
+#include "own/camera_input/lens.h"
+#endif
 // gw_world3.h - game_world port, luot 3 (port_game_world_1211, claude3, 11/12/2026). CHUA THU trong game.
 //
 // Same rules as gw_world2.h (capstone listings in MOD\agents\claude3\port_game_world_1211\asm, template<class E> over the
@@ -226,7 +229,11 @@ u32 entity_view_fade_481090(E& e, u32 b) {
     const float dx = st(rnd((double)e.rf(ent + 0xFC) - (double)e.rf(cam + 0xFC)));
     const float dy = st(rnd((double)e.rf(ent + 0x100) - (double)e.rf(cam + 0x100)));
     const float dz = st(rnd((double)e.rf(ent + 0x104) - (double)e.rf(cam + 0x104)));
+#ifdef X64_PORT
+    const float k = st(rnd(300.0 / (double)optics::atAddress(e.r32(g + 0x19FC)).angle));
+#else
     const float k = st(rnd(300.0 / (double)e.rf(e.r32(g + 0x19FC) + 0x1C4)));
+#endif
     const double xx = rnd((double)dx * dx), yy = rnd((double)dy * dy), zz = rnd((double)dz * dz);
     const float d2 = st(rnd(rnd(yy + xx) + zz));
     const float k2 = st(rnd((double)k * k));
@@ -836,7 +843,6 @@ void game_on_move_4e4a40(E& e, u32 s, u32 dt0) {
         }
     }
     call_v(e, ::game::exe::fn::network::BSP_Game_PollPlatformSessionEvents, s, {});                                              // Game_PollPlatformSessionEvents
-    call_v(e, ::game::exe::fn::other::BSP_OnlineStats_UpdateWrite, s, {});                                              // OnlineStats_UpdateWrite
     u32 stt = e.r32(s + 0x5D4);
     if (stt == 1 || stt == 2 || stt == 4) {
         if (retention()) {

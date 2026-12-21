@@ -37,6 +37,25 @@ flowchart LR
     Chk -->|"Lua C API"| VM
 ```
 
+## Script handles (step 2b)
+
+A script never holds the address of a game object. The light userdata in `unit.Ptr` and `effect.Pointer` is a handle: slot << 12 | generation (`own/script/handle_table.h`), always below the guest heap.
+
+What a script may do with the bare value (all scripts and src/shared read 20.12; tests: `effect_rows_test.cpp`):
+
+- pass it: `StopEffect(p)` and `DestroyEffect(p)` reach that one effect. `DestroyEffect` with a table, with nil or without an argument ends all effects, as in the game. `StopEffect(table)` does nothing.
+- keep a copy (`unit.SmExhaust = effect and effect.Pointer`, also read by `msl_sam.h`): when the effect has ended, the copy reaches nothing, also when a new effect lies at the same address.
+- compare it or use it as a key: one life of one object has one number, and no number is used twice.
+- save it: a checkpoint knows units only. An effect comes back as the empty pointer (type `userdata`, true in a condition), and both functions do nothing with it.
+
+- Write: `lua_values.cpp` `pushValue(void*)` (LuaObject_SetLightUserdata, by name and by index). Read: `objectAt` (LuaObject_ToUserdata, LuaStack_ToUserdata). The bindings and their callers are unchanged: they get the object, or null when it has ended.
+- End: the last line of the base destructor of all units (`ue_game32.cpp`, Entity_DestructBase) and of the effects (`point_effect.h`, `destroyEffect`). Not at the kill: `Ptr` = 0 is written there as before.
+- `DestroyEffect()` without an argument means all effects, so an ended effect is told apart from "no argument" in the binding.
+- A new place that gives an object to scripts must use `LuaObject_SetLightUserdata`. An object class of its own needs a call of `x64_script_object_ended` in its destructor.
+- Offline proof: `tools/checks/lua_handles.py --selftest`. In the game: the heap scan below. In the judge: `docs/arch/test_tools.md`, "Lua heap twin".
+
+**Heap scan (test instrument, not in a release).** `own/script/lua_scan.cpp` is in `modules.json` with `"instrument": true`: it is compiled only with `BSP_INSTRUMENTS=lua_scan` in the environment of `player.py`, and `pack_player.py` packs such a build only with `--instruments`. It scans at the first step of a mission, 60 s later, and the same again after each load. Result: `boot\lua_scan.txt`. `faults 0` is the goal; every fault names the table and the key.
+
 ## How it is tested
 
 - **VM byte-for-byte oracle**: `src/x64/clean/tests/lua64.sh` builds and runs `src/x64/clean/tests/lua64test.cpp` against jobs from `lua64_jobs.py`. Both the translated exe Lua and `lua64.cpp` run in the same process from an identical empty pool at 24-bit and 53-bit x87 precision, comparing output traces, errors, allocation logs, SEH unwind across guest frames, and live Lua heap words.

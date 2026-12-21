@@ -1,6 +1,7 @@
 // xshared9b33d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared9b33d0_calls.h"
+#include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -105,9 +106,9 @@ Object_13* BotStateLevelBombAttackRun_Tick(BotStateLevelBombAttackRun* self, flo
                 auto* bot_8 = child_13C->bot_8.get();
                 auto* child_02 = pilotBot->field_0.get();
                 if (bot_8 != child_02->bot_C.get() && bot_8->field_54 == child_02->bot_C->field_54 && exe::PlaneSquadron_AnyCanDropOrdnance(bot_8, 0) && callVirtual<s32>(bot_8, 69) != 0) {
-                    auto* activeTargetDescriptor = exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(bot_8, 69));
-                    if (activeTargetDescriptor->hasEntity != 0 || activeTargetDescriptor->kind != 0) {
-                        exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(bot_8, 69)), &place);
+                    const auto& activeTarget = ::weapons::director::activeTarget(callVirtual<EntityCommand*>(bot_8, 69));
+                    if (activeTarget.isPlace != 0 || activeTarget.isEntity != 0) {
+                        place = ::weapons::director::activeTarget(callVirtual<EntityCommand*>(bot_8, 69)).position();
                         place.y = float(0.0);
                         place.x = float(double(place.x) - local.field_0);
                         place.z = float(double(place.z) - local.field_8);
@@ -325,9 +326,9 @@ void BotStateLevelBombMoveTo_Tick(BotStateLevelBombMoveTo* self, float x1) {
                 auto* bot_8 = child_13C->bot_8.get();
                 auto* child_4 = self->field_4.get();
                 if (bot_8 != child_4->bot_C.get() && bot_8->field_54 == child_4->bot_C->field_54 && exe::PlaneSquadron_AnyCanDropOrdnance(bot_8, 0) && callVirtual<s32>(bot_8, 69) != 0) {
-                    auto* activeTargetDescriptor = exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(bot_8, 69));
-                    if (activeTargetDescriptor->hasEntity != 0 || activeTargetDescriptor->kind != 0) {
-                        exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(callVirtual<EntityCommand*>(bot_8, 69)), &place);
+                    const auto& activeTarget = ::weapons::director::activeTarget(callVirtual<EntityCommand*>(bot_8, 69));
+                    if (activeTarget.isPlace != 0 || activeTarget.isEntity != 0) {
+                        place = ::weapons::director::activeTarget(callVirtual<EntityCommand*>(bot_8, 69)).position();
                         place.y = float(0.0);
                         place.x = float(double(place.x) - local.field_0);
                         place.z = float(double(place.z) - local.field_8);

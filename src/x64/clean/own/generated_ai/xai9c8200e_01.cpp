@@ -1,5 +1,6 @@
 // xai9c8200e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/scene/map_edge.h"
 #include "xai9c8200e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -264,20 +265,20 @@ at9C9333:
     fpu.push(memory<float>(edi + 0x104));
     ecx = memory<u32>(esi);
     part<float>(word5C, 0) = float(fpu.pop());
-    fpu.push(memory<float>(eax + 0x7124));
+    fpu.push(::map::edgeOf(eax).north);
     { const u32 bits = memory<u32>(edi + 0xFC); x0 = {}; x0.u[0] = bits; }
     part<float>(word54, 0) = float(fpu.pop());
     fpu.push(memory<float>(ecx + 0x30));
     word60 = x0.u[0];
     part<float>(word78, 0) = float(fpu.pop());
-    { const u32 bits = memory<u32>(eax + 0x711C); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(::map::edgeOf(eax).west); x0 = {}; x0.u[0] = bits; }
     fpu.push(part<float>(word5C, 0));
     word58 = x0.u[0];
-    { const u32 bits = memory<u32>(eax + 0x7128); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(::map::edgeOf(eax).east); x0 = {}; x0.u[0] = bits; }
     part<float>(word88, 0) = float(fpu.pop());
     fpu.push(0.0);
     word68 = x0.u[0];
-    { const u32 bits = memory<u32>(eax + 0x7130); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(::map::edgeOf(eax).south); x0 = {}; x0.u[0] = bits; }
     part<float>(word8C, 0) = float(fpu.pop());
     fpu.push(part<float>(word54, 0));
     word64 = x0.u[0];

@@ -1,6 +1,8 @@
 // xai70ecf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xai70ecf0e_calls.h"
+#include "own/weapons/crews/state/target.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -106,7 +108,7 @@ void UnitGroup_ProduceMemberSlots(UnitGroup* self, s32 arg1) {
 // 70EF30
 // to polish: 4 places without a name
 void UnitGroup_AddMember(UnitGroup* self, Observer* observer) {
-    observer->unitGroup_284.address = addressOf(self);
+    ::units::roleOf(observer).group = addressOf(self);
     const s32 memberCount = self->memberCount;
     if (memberCount <= 0) {
         at<s32>(&self->field_18, memberCount * 52) = addressOf(observer);
@@ -210,6 +212,7 @@ void TickSubnodeOwner_DestructBase(TickSubnodeOwner* self) {
     auto* callbackOwner = !self ? nullptr : &self->field_1C;
     exe::CallbackOwner_Destroy(callbackOwner);
     exe::TickSubnode_BaseCleanup(self);
+    ::weapons::endCrewTarget(self);                                       // the base of every gun crew: its target ends with it
 }
 
 // 729F40

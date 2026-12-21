@@ -1,5 +1,7 @@
 // equipment.cpp - a new unit gets its guns, racks and boats; questions about what it carries.
 #include "units.h"
+#include "own/planes/airframe.h"
+#include "own/shared/attack_trace.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
@@ -21,14 +23,14 @@ bool allows(const DevicePlace& place, s32 deviceClass) {
         if (allowed == deviceClass) return true;
     return false;
 }
-Device* makeDevice(const Unit* unit, s32 deviceClass, s32 place) {
+Device* makeDevice(s32 deviceClass) {
     auto* type = callRegisters<void*>(::game::exe::fn::gun::loadedClass, deviceClass, 0);
-    auto* device = type ? callVirtual<Device*>(type, kCreate, {0}) : nullptr;
-    if (!device) return nullptr;
+    return type ? callVirtual<Device*>(type, kCreate, {0}) : nullptr;
+}
+void setPlace(Device* device, const Unit* unit, s32 place) {
     device->nation = unit->nation;
     device->side = unit->side;
     device->place = place;
-    return device;
 }
 void attach(Device* device, Unit* unit) {
     const Matrix place = kOnItsPlace;
@@ -37,12 +39,16 @@ void attach(Device* device, Unit* unit) {
 void mountOrdered(Unit* unit, const OrderNode* node) {                    // ends at the first order that does not fit
     for (; node; node = node->next.get()) {
         const Order& order = *node->order.get();
-        const auto& places = unit->type->places;
-        if (order.place < 0 || order.place >= places.count || !places[order.place]) return;
+        auto& places = unit->type->places;
+        const s32 index = order.place;
+        if (index >= places.count)
+            places.resize(static_cast<s32>(static_cast<u32>(index) + 1u));
+        if (index < 0 || index >= places.count || !places[index]) return;
         if (order.deviceClass == 0) continue;
-        if (!allows(*places[order.place].get(), order.deviceClass)) return;
-        Device* device = makeDevice(unit, order.deviceClass, order.place);
+        if (!allows(*places[index].get(), order.deviceClass)) return;
+        Device* device = makeDevice(order.deviceClass);
         if (!device) return;
+        setPlace(device, unit, order.place);
         callVirtual(device, kSetWord, {order.unknown08});
         callVirtual(device, kSetFloat, {order.unknown0C});
         attach(device, unit);
@@ -61,8 +67,15 @@ void mountUsual(Unit* unit, const YesNoList* wanted) {                    // on 
         if (!place) continue;
         const bool isWanted = !wanted || wanted->at(counted);
         ++counted;
-        if (!isWanted || place->usual < 0 || isTaken(unit, place->number)) continue;
-        if (Device* device = makeDevice(unit, place->usual, place->number)) attach(device, unit);
+        if (isTaken(unit, place->number) || !isWanted || place->usual < 0) continue;
+        if (Device* device = makeDevice(place->usual)) {
+            // Both class queries precede the assignment of the default mount.
+            constexpr Kind kDefaultMountQuery{31};
+            device->is(kDefaultMountQuery);
+            device->is(kDefaultMountQuery);
+            setPlace(device, unit, place->number);
+            attach(device, unit);
+        }
     }
 }
 // node: in front of the first order
@@ -103,15 +116,26 @@ s32 roundsLeft(const Unit* unit) {
 }
 void askToRelease(Bomber* plane) {
     ReleaseButton* button = plane->button.get();
-    if (button && button->isConnected && button->value != 1.0f && plane->halves[global<u16>(::game::exe::var::pictureParity)].mayRelease) {
+    const bool accepted = button && button->isConnected && button->value != 1.0f && ::game::planes::insideBay(plane, global<u16>(::game::exe::var::pictureParity));
+    if (attack_trace::listener) {
+        attack_trace::listener->event(reinterpret_cast<uintptr_t>(plane), "event=request");
+        const char* reason = !button ? "missing_button" : !button->isConnected ? "disconnected" :
+            button->value == 1.0f ? "already_down" : !accepted ? "mayRelease" : "set";
+        attack_trace::listener->event(reinterpret_cast<uintptr_t>(plane), "event=pending result=%s", reason);
+    }
+    if (accepted) {
         button->value = 1.0f;
         button->isDown = button->hasChanged = button->wasUsed = 1;
     }
-    ++plane->releases;
+    ++::game::planes::bayOf(plane).queue.pending;
+    ::game::planes::publishQueue(plane);
 }
 bool hasBombs(const Bomber* plane, u32 unknown) {
     if (plane->is(Kind::SuicidePlane)) return true;                       // it is the bomb
-    return std::any_of(plane->racks, plane->racks + std::clamp(plane->rackCount, 0, 8), [unknown](Ref<Entity> rack) { return rack && callVirtual<bool>(rack.get(), kCarries, {Kind::Bomb, unknown}); });
+    const auto& bay = ::game::planes::bayOf(plane);
+    for (int i = 0; i < bay.count; ++i)
+        if (auto* rack = bay.rack<Entity>(i); rack && callVirtual<bool>(rack, kCarries, {Kind::Bomb, unknown})) return true;
+    return false;
 }
 struct Loadout;                                                           // ? what can hang under a plane of a class
 struct LoadoutNode { u32 unknown00; Ref<LoadoutNode> next; Ref<Loadout> loadout; };

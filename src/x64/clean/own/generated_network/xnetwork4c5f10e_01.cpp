@@ -4,7 +4,7 @@
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
-namespace game::xnetwork4c5f10e {
+namespace game::xlayout4c5f10e {
 namespace {
 // 4C5F10
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
@@ -35,17 +35,6 @@ void SessionMessageE4_Destruct(SessionMessageE4* self) { callVia<u32>(enter_4C5F
 // 4C5F40
 bool SessionMessageE4_IsId(s32 id) {
     return id == 228;
-}
-
-// 4C6090
-Object_3* function_4C6090(s32 arg1, s32 arg2, s32 arg3) {
-    auto* allocate2 = as<Object_3>(allocate(64u));
-    if (allocate2) allocate2->field_0 = arg1;
-    auto* p = &allocate2->field_4;
-    if (p) *p = arg2;
-    void* p2 = &allocate2->field_8;
-    if (p2) std::memcpy(p2, pointer<void>(arg3), 56u);
-    return allocate2;
 }
 
 // 4C60E0
@@ -87,80 +76,6 @@ SessionMessageE4* SessionMessageE4_BuildSessionManager(SessionMessageE4* self, s
     object->field_4.address = addressOf(exe::function_4C1F50());
     object->field_8 = 0;
     return self;
-}
-
-// 4CAA90
-// to polish: block left with break
-void OnlineStats_UpdateWrite(OnlineStats* self) {
-    if (self->field_22DD != 0) {
-        auto* p = &self->field_7038;
-        if (self->field_7038 != 997) {
-            struct { Object_8 part; u8 rest[4]; } local_{};
-            Object_8& local = local_.part;
-            Object_9* object_9{};
-            do {
-                exe::function_A4D42E(p, &local, 0);
-                const s32 result = exe::function_A4D422(p);
-                exe::function_4254B0(result, kText_ONLINE_Update_Stats_Write_Status_code_x, local.field_0, result);
-                const s32 value_0 = local.field_0;
-                self->field_22DD = 0;
-                object_9 = g_F8A2FC.get();
-                if (value_0 == 0) {
-                    if (object_9->field_2208 == 0) break;
-                    auto* object = &object_9->field_2200;
-                    exe::function_4C4CC0(object, &local.field_4, object, object->field_4->field_0);
-                    object_9 = g_F8A2FC.get();
-                }
-                if (object_9->field_2208 != 0) {
-                    auto* child_4 = object_9->field_2200.field_4.get();
-                    auto* child_0 = child_4->field_0.get();
-                    if (child_0 == child_4) object_9 = g_F8A2FC.get();
-                    const s32 value_2208 = object_9->field_2208;
-                    std::memcpy(&local.field_34, &child_0->field_8, 56u);
-                    exe::function_4254B0_2(object_9, kText_ONLINE_WriteStats_userleft_d, value_2208);
-                    const s32 value_50 = local.field_50;
-                    const s32 value_54 = local.field_54;
-                    const s32 value_5C = local.field_5C;
-                    const s32 value_4C = local.field_4C;
-                    const s32 value_48 = local.field_48;
-                    const s32 value_44 = local.field_44;
-                    const s32 value_40 = local.field_40;
-                    const s32 value_3C = local.field_3C;
-                    const s32 value_34 = local.field_34;
-                    exe::OnlineStats_WriteSessionStats(self, value_34, value_3C, value_40, value_44, value_48, value_4C, value_5C, value_54, value_50, local.field_58, local.field_60, local.field_64);
-                    return;
-                }
-            } while (false);
-            exe::function_4254B0_1(object_9, kText_ONLINE_WriteStats_kaput);
-            if (self->field_1FE4 == 2) {
-                exe::Session_SendMessageToSecondaryFirstPeer(&self->field_1EF0, exe::SessionMessageE4_BuildSessionManager(&local.field_C, g_E188A8->field_18C8, 4));
-                exe::SessionMessageE4_Destruct(&local.field_C);
-            }
-        }
-    }
-}
-
-// 4CC390
-LocalisedEntry* LocalisedEntry_CopyConstruct(LocalisedEntry* self, Object_15* object) {
-    self->flag00 = object->field_0;
-    self->field_4 = object->field_4;
-    exe::WideString_CopyConstruct(&self->length, &object->field_8);
-    self->values = object->field_10;
-    self->field_14 = object->field_14;
-    std::memcpy(&self->field_18, &object->field_18, 32u);
-    std::memcpy(&self->field_38, &object->field_38, 32u);
-    self->field_58 = object->field_58;
-    self->field_5C = object->field_5C;
-    return self;
-}
-
-// 4CC7A0
-s32 function_4CC7A0(s32 i, s32 arg2, s32 arg3) {
-    const s32 value = (arg2 - i) / 96;
-    const s32 value2 = value * 96 + arg3;
-    const s32 value3 = arg3 - i;
-    for (; i != arg2; i += 96) exe::LocalisedEntry_Assign(i + value3, i);
-    return value2;
 }
 
 // 4CCCC0
@@ -237,33 +152,19 @@ void function_4CE1E0(s32 arg1, s32 arg2, s32 arg3) {
     exe::function_4CC7A0(arg1, arg2, arg3);
 }
 
-// 4CE210
-void function_4CE210(LocalisedEntry* localisedEntry, LocalisedEntry* localisedEntry2, s32 arg3) {
-    for (; localisedEntry != localisedEntry2; ++localisedEntry) exe::LocalisedEntry_Assign(localisedEntry, arg3);
-}
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessageE4_Destruct), "auto_network", "SessionMessageE4_Destruct", enter_4C5F10},
     {EXE_ROW(fn::network::SessionMessageE4_IsId), "auto_network", "SessionMessageE4_IsId", GAME_STDCALL(SessionMessageE4_IsId)},
-    {EXE_ROW(fn::network::fn_4C6090), "auto_network", "function_4C6090", GAME_STDCALL(function_4C6090)},
     {EXE_ROW(fn::network::SessionMessageE4_Write), "auto_network", "SessionMessageE4_Write", GAME_MEMBER(SessionMessageE4_Write)},
     {EXE_ROW(fn::network::BSP_SessionMessageE4_BuildSessionManager), "auto_network", "SessionMessageE4_BuildSessionManager", GAME_MEMBER(SessionMessageE4_BuildSessionManager)},
-    {EXE_ROW(fn::other::BSP_OnlineStats_UpdateWrite), "auto_network", "OnlineStats_UpdateWrite", GAME_MEMBER(OnlineStats_UpdateWrite)},
-    {EXE_ROW(fn::other::BSP_LocalisedEntry_CopyConstruct), "auto_network", "LocalisedEntry_CopyConstruct", GAME_MEMBER(LocalisedEntry_CopyConstruct)},
-    {EXE_ROW(fn::network::fn_4CC7A0), "auto_network", "function_4CC7A0", GAME_CDECL(function_4CC7A0)},
     {EXE_ROW(fn::mission::leaveSession), "auto_network", "Game_LeaveSession", GAME_MEMBER(Game_LeaveSession)},
     {EXE_ROW(fn::network::fn_4CE1E0), "auto_network", "function_4CE1E0", GAME_CDECL(function_4CE1E0)},
-    {EXE_ROW(fn::network::fn_4CE210), "auto_network", "function_4CE210", GAME_CDECL(function_4CE210)},
 };
 extern "C" const x32::Fn k3a_004C5F10 = enter_4C5F10; extern "C" void k3_004C5F10(x32::Cpu& c) { k3a_004C5F10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C6090 = GAME_STDCALL(function_4C6090); extern "C" void k3_004C6090(x32::Cpu& c) { k3a_004C6090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C9780 = GAME_MEMBER(SessionMessageE4_BuildSessionManager); extern "C" void k3_004C9780(x32::Cpu& c) { k3a_004C9780(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CAA90 = GAME_MEMBER(OnlineStats_UpdateWrite); extern "C" void k3_004CAA90(x32::Cpu& c) { k3a_004CAA90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CC390 = GAME_MEMBER(LocalisedEntry_CopyConstruct); extern "C" void k3_004CC390(x32::Cpu& c) { k3a_004CC390(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CC7A0 = GAME_CDECL(function_4CC7A0); extern "C" void k3_004CC7A0(x32::Cpu& c) { k3a_004CC7A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CCCC0 = GAME_MEMBER(Game_LeaveSession); extern "C" void k3_004CCCC0(x32::Cpu& c) { k3a_004CCCC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE1E0 = GAME_CDECL(function_4CE1E0); extern "C" void k3_004CE1E0(x32::Cpu& c) { k3a_004CE1E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004CE210 = GAME_CDECL(function_4CE210); extern "C" void k3_004CE210(x32::Cpu& c) { k3a_004CE210(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

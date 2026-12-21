@@ -1,6 +1,7 @@
 // turning.cpp - how fast a class of ships turns: the radius grows with the speed along a curve of three points from the settings;
 // and the speed it turns with: how fast its physics body goes along its own front axis.
 #include "ship_calls.h"
+#include "../hot_node.h"
 #include "../shared/geometry.h"
 #include "../physics/physics_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -35,8 +36,16 @@ struct ProfilePoint { float unknown00, height, distance; };                  // 
 float heightOfKeel(const void*, const ProfilePoint* first, const void*, const ProfilePoint* end, float distance) {
     if (first == end) return 0.0f;
     if (first->distance > distance) return first->height;
-    for (const ProfilePoint* next = first + 1; next != end; ++next)
-        if (next->distance > distance) return std::lerp(next[-1].height, next->height, (distance - next[-1].distance) / (next->distance - next[-1].distance));
+    for (const ProfilePoint* next = first + 1; next != end; ++next) {
+        if (!(next->distance > distance)) continue;
+        const bool single = (game::cpu().cw & 0x300) == 0;
+        const auto rounded = [single](double v) { return single ? hot::roundTo24Bits(v) : v; };
+        const ProfilePoint& prev = next[-1];
+        // Only the fraction and the final height spill to floats.
+        const double span = rounded(double(next->distance) - prev.distance);
+        const float t = float(rounded(rounded(double(distance) - prev.distance) / span));
+        return float(rounded(rounded(rounded(1.0 - t) * prev.height) + rounded(double(t) * next->height)));
+    }
     return end[-1].height;
 }
 

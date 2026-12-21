@@ -2,6 +2,7 @@
 #pragma once
 #include "recorded.h"
 #include "../../own/units/units.h"
+#include "../../own/scene/world_state.h"
 
 namespace test::stage_of_units {
 using units::Entity; using units::Unit; using units::UnitClass; using units::Game; using units::Player; using units::World; using units::DevicePlace; using units::Matrix;
@@ -52,7 +53,7 @@ inline Stage stage(Random& r, u32 unitBytes = 0x1100) {
     s.game->localPlayer = r.below(8);
     s.game->localSlot = r.below(8);
     s.game->sessionMode = r.below(3);
-    s.world->isRunning = r.chance(80);
+    ::world::stateOf(s.world).active = r.chance(80);                   // World +4AC lives in world::State
     s.scene->state = r.below(2);
     s.game->effectRoot.address = addressOf(s.world);
     s.game->scoring.address = addressOf(s.world);

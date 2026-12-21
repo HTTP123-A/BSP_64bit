@@ -15,10 +15,8 @@ struct Object_9;
 struct Object_10;
 
 struct EntityPose {
-    u8 unknown_0[0x288];
-    u8 field_288;
-    u8 unknown_289[0x63];
-    s32 field_2EC;
+    u8 unknown_0[0x2EC];
+    u8 unknown_2EC[0x4];                     // the quick sync step: units::RoleState::quickSyncUntil (own/ships/role_state.h)
 };
 static_assert(sizeof(EntityPose) == 0x2F0);
 struct Object_2 {

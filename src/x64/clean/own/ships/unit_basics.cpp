@@ -6,7 +6,7 @@
 namespace ships {
 namespace {
 bool isAliveAndHere(Unit* unit) { return isAlive(unit); }
-bool leads(const Unit* unit) { return unit->formation && unit->formation->leader.get() == unit; }
+bool leads(const Unit* unit) { return formationOf(unit) && formationOf(unit)->leader.get() == unit; }
 
 // ---- places
 void poseIsOld(Unit* unit) {                                                 // of it and all that is on it

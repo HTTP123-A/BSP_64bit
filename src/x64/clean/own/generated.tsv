@@ -89,7 +89,7 @@
 00411EB0	proven	auto_mixed	shared	15	2/2	350	known	ScopedCriticalSection_Construct	997fd84a90e5	546dc80443f7
 00411EE0	proven	auto_mixed	shared	8	2/2	350	known	SystemSingletonGuard_Destroy	9cb3c51b771d	b5422855756a
 00411F00	proven	auto_mixed	shared	17	4/4	350	known	CG_scalar_deleting_dtor	c5a9a0c9164e	4b02043d8883
-00412010	proven	auto_network	ocean	20	2/2	350	known	Grid_StepDirection8	e568697b0371	0358b39fa232
+00412010	proven	auto_shared_math	math	20	2/2	350	known	Grid_StepDirection8	e568697b0371	0358b39fa232
 00412070	proven	auto_save	scene	36	8/8	350	known	ByteGrid_SampleNeighbor	9a421ff023ea	d18b7dbd205a
 004120D0	proven	auto_ai	AI	32	6/6	350	known	AvoidZoneManager_GroupForLayerOrBelow_4120D0	c255e207bdca	8f8931107a12
 00412120	proven	auto_ai	AI	31	8/8	350	known	AvoidZoneManager_GroupForLayerOrBelow_412120	ad15111bda25	ef90b12b36ad
@@ -175,7 +175,7 @@
 0041F870	proven	auto_scene	scene	24	0/0	350	known	function_41F870	0b086e3c1d08	3224b390af05
 0041F8E0	proven	auto_ai	AI	24	0/0	350	known	function_41F8E0	c382134f6522	e9ac0a18b879
 0041F980	proven	auto_ai	AI	44	2/2	150	known	AvoidZoneManager_Destruct	a36643987840	d61e267b1732
-0041FCF0	proven	auto_network	ocean	24	0/0	350	known	function_41FCF0	cc4a2993adc4	3c3cd62d681c
+0041FCF0	proven	auto_shared_containers	containers	24	0/0	350	known	FloatVector_ThrowLengthError	cc4a2993adc4	3c3cd62d681c
 0041FD60	proven	auto_scene	scene	24	0/0	350	known	function_41FD60	3732d4133d70	45544b3d82ff
 004200D0	proven	auto_scene	scene	24	0/0	350	known	function_4200D0	e83e7644e4f8	de1c442a67a4
 004201E0	proven	auto_script	script	24	0/0	350	by hand	function_4201E0	6cc3ecb3ae5a	d6e3e9cb47c4
@@ -234,26 +234,26 @@
 00428D10	proven	auto_mixed	shared	4	0/0	350	known	BitCursor_ReadUnsignedDword	1a0579495a75	4f9a9d9433f3
 00428D70	proven	auto_mixed	shared	12	0/0	350	known	BitCursor_ReadBoolean	0db6a55b2ddd	95d6d88706e6
 00428DA0	proven	auto_mission	network	29	0/0	350	known	BitCursor_AllocateByteLengthString	dffd7ed9ced3	fce6ab4ebc6a
-00428DF0	proven	auto_network	network	23	0/0	350	known	BitCursor_ReadByteLengthString	c7b23955ffb5	2fd9a1cdd618
-00428E50	proven	auto_network	network	23	4/4	217	known	BitCursor_ReadWordArray	088cd1ece824	8d0db92812c4
-00428E90	proven	auto_network	network	12	0/0	350	known	BitCursor_ReadQword	d9333cab50b8	318d95529438
-00428EC0	proven	auto_network	network	53	12/12	350	known	BitCursor_CopyAbsoluteMsbSlice	38938c5f54eb	591c53121177
+00428DF0	proven	auto_shared_bits	bits	23	0/0	350	known	BitCursor_ReadByteLengthString	c7b23955ffb5	2fd9a1cdd618
+00428E50	proven	auto_shared_bits	bits	23	4/4	217	known	BitCursor_ReadWordArray	088cd1ece824	8d0db92812c4
+00428E90	proven	auto_shared_bits	bits	12	0/0	350	known	BitCursor_ReadQword	d9333cab50b8	318d95529438
+00428EC0	proven	auto_shared_bits	bits	53	12/12	350	known	BitCursor_CopyAbsoluteMsbSlice	38938c5f54eb	591c53121177
 00428F50	proven	auto_weapons	weapons	58	8/8	350	known	BitCursor_WriteBits	4fd7c7b2cf07	ca77b94d2c98
-00428FF0	proven	auto_network	network	6	0/0	350	known	BitCursor_WriteByteBits	076ef5b6d9de	d14db11c77fc
+00428FF0	proven	auto_shared_bits	bits	6	0/0	350	known	BitCursor_WriteByteBits	076ef5b6d9de	d14db11c77fc
 004290B0	proven	auto_physics	shared	8	0/0	350	known	BitCursor_WriteBoolean	3098295f394d	ea61a6386d85
-004290D0	proven	auto_network	network	32	2/2	350	known	BitCursor_WriteByteLengthString	987298dbf829	a1dde1465d5d
-00429140	proven	auto_network	network	26	4/4	219	known	BitCursor_WriteWordArray	b78100ff79b0	e0f2cf9892b3
-00429180	proven	auto_network	network	11	0/0	350	known	BitCursor_WriteQword	b4c90c8dc5d4	5d20433849bb
-00429390	weak	auto_network	network	27	3/4	1406	known	function_429390	8f772be88518	5262d0fcc7b3
+004290D0	proven	auto_shared_bits	bits	32	2/2	350	known	BitCursor_WriteByteLengthString	987298dbf829	a1dde1465d5d
+00429140	proven	auto_shared_bits	bits	26	4/4	219	known	BitCursor_WriteWordArray	b78100ff79b0	e0f2cf9892b3
+00429180	proven	auto_shared_bits	bits	11	0/0	350	known	BitCursor_WriteQword	b4c90c8dc5d4	5d20433849bb
+00429390	weak	auto_shared_containers	containers	27	3/4	1406	known	Pod10Range_Allocate	8f772be88518	5262d0fcc7b3
 004294F0	proven	auto_mixed	shared	32	4/4	219	by hand	BitCursor_ReadNumericFloatArray	95a175d95531	434b5b1e7508
-00429540	proven	auto_network	network	52	8/8	350	known	BitCursor_AppendMsbPackedBits	b2baeb787a67	44a0ed9fb6c5
+00429540	proven	auto_shared_bits	bits	52	8/8	350	known	BitCursor_AppendMsbPackedBits	b2baeb787a67	44a0ed9fb6c5
 00429790	proven	auto_mixed	shared	32	4/4	214	by hand	BitCursor_WriteNumericFloatArray	ea12ec2a77f9	a4cf6b55a69e
-00429AC0	proven	auto_network	network	27	2/2	350	known	BitCursor_WriteOwnedString	73892d7eb035	88976bd04d43
+00429AC0	proven	auto_shared_bits	bits	27	2/2	350	known	BitCursor_WriteOwnedString	73892d7eb035	88976bd04d43
 00429B00	proven	auto_weapons	weapons	72	10/10	954	known	VoiceDataPayload_WriteBits	b8dd090e766a	9af22c7b84a7
 00429E50	proven	auto_weapons	weapons	35	6/6	167	known	function_429E50	4a82f15a9ec9	7dc8124a4e6e
 00429EB0	proven	auto_weapons	weapons	22	0/0	350	known	function_429EB0	1e1089135c2c	c3bc7f4d7e79
-00429F20	proven	auto_network	network	43	4/4	350	known	BitCursor_ReadOwnedString	6c5be3d7bb4a	aeebe8e9acea
-0042A000	proven	auto_network	network	24	0/0	350	known	function_42A000	901e6e832d23	9fa2e8ec8b77
+00429F20	proven	auto_shared_bits	bits	43	4/4	350	known	BitCursor_ReadOwnedString	6c5be3d7bb4a	aeebe8e9acea
+0042A000	proven	auto_shared_containers	containers	24	0/0	350	known	Pod10Vector_ThrowLengthError	901e6e832d23	9fa2e8ec8b77
 0042A380	proven	auto_weapons	weapons	91	14/14	956	known	function_42A380	548b825d7348	368230e85826
 0042A480	proven	auto_weapons	weapons	75	7/8	1408	known	VoiceDataPayload_ReadBits	349f572678d2	8f3e9ebb92a5
 0042A7E0	proven	auto_physics	planes	9	4/4	350	known	Plane_IsOnGround	831ef61a375a	372b5fbc183c
@@ -370,7 +370,7 @@
 0043B2C0	proven	auto_mixed	shared	14	2/2	350	known	scoped_byte_override_scalar_delete	f0eed9e232d9	9c0d64ea3068
 0043B760	proven	auto_scene	scene	39	6/6	350	by hand	PropertyKey_ComputeBucket	63fbda58795c	c0f1767ba1a7
 0043B8B0	proven	auto_scene	scene	48	15/16	830	known	PropertyMap_FindBorrowedKeyNode	9c1d45d85ff2	f1cfd5425b0f
-0043B9C0	weak	auto_network	ocean	67	1/4	1135	known	SurfaceProbe_Kind6AboveWater	86f298dff427	d3b5b82a3783
+0043B9C0	weak	auto_shared_scene	scene	67	1/4	1135	known	SurfaceProbe_Kind6AboveWater	86f298dff427	d3b5b82a3783
 0043BBF0	proven	auto_planes	render	23	2/2	350	known	NativeString_ResizeAndFill	4a8977f7aa11	2387bbe1e716
 0043BC30	proven	auto_menu	menu	122	12/12	953	known	MainMenu_BuildLocalizedDate	5ba6b3bcc4bc	f5f7792773cc
 0043BDF0	proven	auto_mixed	shared	82	0/-1	350	known	NativeString_ConstructFromFloat	cc95401d521f	d2875df8cb05
@@ -438,7 +438,7 @@
 00445790	proven	auto_camera_and_input	camera and input	86	4/4	346	known	WeatherConfig_ApplyCameraShake	c8f9da196d7c	ce234f0a65cc
 00445940	proven	auto_planes	render	86	2/2	350	known	WeatherConfig_Destroy	0465902540d7	d8f734005036
 00445A30	proven	auto_planes	render	59	5/6	752	known	WeatherConfig_SetCurrentWeather	285fb30734c5	d024b14ae1a8
-00445B10	proven	auto_network	ocean	65	0/0	350	known	WeatherConfig_Construct	2ce714936c8c	a0012fb68135
+00445B10	proven	auto_shared_scene	scene	65	0/0	350	known	WeatherConfig_Construct	2ce714936c8c	a0012fb68135
 00446EF0	proven	auto_physics	physics	42	9/10	443	known	function_446EF0	32228a2883a1	246d3c3c0a68
 00448340	proven	auto_mixed	shared	11	2/2	350	known	function_448340	40020415ac19	f055661b6f19
 004483A0	proven	auto_mixed	shared	2	0/0	350	known	function_4483A0	50aa65a428da	81ae2740a0c6
@@ -1003,7 +1003,7 @@
 004B4940	proven	auto_planes	planes	8	2/2	350	known	Game_SetCameraNearPlane	98773716aa37	0915d4856682
 004B4A40	proven	auto_mixed	shared	1	0/-1	350	known	function_4B4A40	4a329a00a66f	b61a7ddb806e
 004B4E20	proven	auto_mixed	shared	3	0/0	350	known	Singleton00F8A71C_DestructBase	075c73f2ef64	c3bbbf1d0178
-004B4E60	proven	auto_network	network	24	4/4	951	known	function_4B4E60	f926f557c964	c6608aa3f1d2
+004B4E60	proven	auto_shared_containers	containers	24	4/4	951	known	MenuRecordVector_ElementAddress	f926f557c964	c6608aa3f1d2
 004B4EB0	proven	auto_mixed	shared	3	0/0	350	known	Singleton00E19A64_DestructBase	a93198a03226	45594badf92a
 004B4ED0	proven	auto_mixed	shared	3	0/0	350	known	Singleton00F8998C_DestructBase	b7a1451af5c9	b25135fd689b
 004B4FE0	proven	auto_mixed	shared	2	0/0	350	known	function_4B4FE0	df8adebdcfde	91c7efdf785a
@@ -1038,7 +1038,7 @@
 004B7F50	proven	auto_effects	effects	3	0/0	350	known	LiveEffectManager_UnwindBase	32f707b8296b	0378084fff36
 004B7F70	proven	auto_mixed	menu	10	0/0	350	known	FormatString512	12fde0ec8ca9	37ae8ac65a58
 004B8490	proven	auto_mixed	shared	10	0/0	350	known	FormatString256	c0a4835c9f9a	0424c46ac774
-004B8B00	weak	auto_network	network	27	3/4	1406	known	function_4B8B00	d30132911098	a4694d9dfadb
+004B8B00	weak	auto_shared_containers	containers	27	3/4	1406	known	LocalisedEntryRange_Allocate	d30132911098	a4694d9dfadb
 004B9FF0	proven	auto_render	render	16	0/0	350	known	RenderAliasIterator_Next	a538c0bd8c5e	7caa511e65d2
 004BA870	proven	auto_effects	effects	247	22/24	1410	known	SceneRecord_ScatterClouds	ba3ef86c94ce	d231ba558a61
 004BAC20	proven	auto_menu	menu	46	4/4	951	known	Game_RaiseOptionsMenu	5c4efa001e55	54d3edce6c1c
@@ -1057,16 +1057,12 @@
 004BC120	proven	auto_scene	scene	182	8/8	350	known	World_FirstBoxEdgeCrossing	6b0f27e0241a	ef34340fc330
 004BC410	proven	auto_camera_and_input	camera and input	43	10/10	350	known	Game_SetCameraMover	f6205ad3f698	901bf5233e9e
 004BC4E0	proven	auto_mission	mission	15	2/2	350	known	Game_SetPresenceContext	a0e32a290f18	10b38b7c8f34
-004BC520	proven	auto_mission	mission	32	4/4	150	known	Game_CreateFriendsEnumerator	00b278090981	d9f2c15e67de
-004BC580	proven	auto_network	network	83	8/8	150	by hand	Game_BeginFriendsLeaderboardRead	22134f90c61e	eeee636a253e
-004BC6D0	proven	auto_network	network	83	6/6	978	known	Game_BeginLeaderboardRead	05dd5858311f	a29a1cd65a31
-004BC7F0	proven	auto_network	network	15	2/2	350	known	Game_CancelLeaderboardRead	6233f0c407e4	dd2bd9419156
 004BC830	proven	auto_menu	menu	35	8/10	1410	known	function_4BC830	97e633005828	9ac1a11bea48
 004BCA50	proven	auto_effects	effects	11	8/8	350	known	Game_GetEffectiveGameMode	d2d7886b10d8	4407bfbf659b
 004BCA80	proven	auto_mixed	shared	5	0/0	216	known	ControlledListener_Publish	d074deda33de	77b1b12d6198
 004BCAA0	proven	auto_mission	mission	31	8/8	350	known	Game_AdjustMissionStartCounters	a03ecfc098aa	908fb10f3316
 004BCB10	proven	auto_mission	mission	18	2/2	350	known	function_4BCB10	8966194c111f	81caf4f55d21
-004BCD20	proven	auto_network	network	24	4/4	951	known	function_4BCD20	df34787ffbd3	eea7b46a2a9f
+004BCD20	proven	auto_shared_containers	containers	24	4/4	951	known	LocalisedEntryVector_ElementAddress	df34787ffbd3	eea7b46a2a9f
 004BCDF0	proven	auto_menu	menu	16	2/2	951	known	function_4BCDF0	06d37b3e1d52	848a013a9913
 004BCE50	proven	auto_mission	mission	14	0/0	350	known	function_4BCE50	8363add2f2bb	72bf9fbdf72f
 004BCE80	proven	auto_menu	menu	21	0/0	350	known	function_4BCE80	a13020171034	2310c187e480
@@ -1092,13 +1088,12 @@
 004BFD70	proven	auto_network	network	39	8/8	350	known	Game_ReleaseSessionRenderResources	24184f02575f	5f97a2ec845f
 004BFE50	proven	auto_mission	mission	34	20/20	960	known	Game_IsMultiplayerSpectatorActive	083e528f43cf	722423d19610
 004BFED0	proven	auto_planes	planes	73	27/28	1358	by hand	Unit_IsViewedByPlayer	292ae3bf80b6	c3e91ba4dc08
-004C04C0	weak	auto_network	network	211	13/34	1407	known	OnlineStats_WriteSessionStats	01cbb4d19205	52e03ac245ad
 004C0C30	proven	auto_mission	mission	45	8/10	1408	known	GameSingleton_Delete_E18E6C	1e133db61804	07d2f7d8765e
 004C0CE0	proven	auto_mission	mission	45	8/10	1408	known	GameSingleton_Delete_E18D80	a15163168402	5263ecbd6c6c
 004C0D90	proven	auto_mission	mission	44	8/10	1407	known	GameSingleton_Delete_F89B34	d46766729440	f2ee1f83d8a8
 004C0E40	proven	auto_network	network	44	8/10	1408	known	GameSingleton_00f87440_Destroy	fd95167e0098	89db75b66219
 004C0EF0	proven	auto_network	network	44	8/10	1408	known	Singleton_Destroy	ad9c71b47e60	b519b67243c5
-004C0FD0	proven	auto_network	network	22	4/4	204	known	function_4C0FD0	1fd334e9ffdf	db3e313e2d39
+004C0FD0	proven	auto_shared_containers	containers	22	4/4	204	known	List_ClearNodes	1fd334e9ffdf	db3e313e2d39
 004C14C0	proven	auto_ships	ships	47	7/8	1408	known	DiagnosticSink_GetOrCreate	80a64a5cc871	321bddf592a3
 004C1AC0	proven	auto_menu	menu	56	9/10	1409	known	FrontEndFrame_GetOrCreate	243dc66cb902	46b843172f38
 004C2BE0	proven	auto_mission	mission	41	6/6	320	known	UnitList_AppendAll	98547aa5cdda	09c6884f5eff
@@ -1107,7 +1102,7 @@
 004C2E30	proven	auto_camera_and_input	camera and input	21	4/4	292	known	function_4C2E30	725ccf2a38b2	da04c3b178f8
 004C3230	proven	auto_camera_and_input	camera and input	15	6/6	350	known	function_4C3230	7894703fb901	b61f8f8969f3
 004C32E0	proven	auto_script	script	38	12/12	956	known	TMPL_RefPtrRange_Fill	d602c63e5236	1959bf772434
-004C3430	proven	auto_network	network	44	11/12	1409	known	TMPL_RefPtrRange_Copy	21863c77eea5	3e0462b621b0
+004C3430	proven	auto_shared_containers	containers	44	11/12	1409	known	TMPL_RefPtrRange_Copy	21863c77eea5	3e0462b621b0
 004C35C0	proven	auto_script	script	44	12/12	851	known	TMPL_RefPtrRange_CopyBackward	f05c2b7d5189	54d85c14aca3
 004C3840	weak	auto_mission	mission	157	28/38	558	known	Game_AssignPartyPlayerSlots	d720598ba6b3	db80555d5b44
 004C3A80	proven	auto_mission	mission	159	42/46	2628	known	Game_UpdatePlayerSlotUnitFlags	8e978339f7ee	8ab515772f94
@@ -1120,11 +1115,11 @@
 004C5620	proven	auto_camera_and_input	camera and input	24	4/4	350	known	function_4C5620	5b236dcdf753	8c76ec2c041f
 004C5820	proven	auto_scene	scene	17	0/0	350	known	Library_CaseInsensitiveStringIntMapLowerBound	7b6ad68f5ee4	1fd137650a71
 004C5E00	proven	auto_mission	mission	12	0/0	350	known	StorageManager_GetNewestSlotName	fe0b422cc295	d9d39fff22d7
-004C5E20	proven	auto_network	network	24	6/6	804	known	WideString_Assign	5b2f47a389df	55b98f3698c8
+004C5E20	proven	auto_shared_strings	strings	24	6/6	804	known	WideString_Assign	5b2f47a389df	55b98f3698c8
 004C5EF0	proven	auto_mixed	shared	9	0/0	350	passed	ProfilerScope_End	4b4058b388a4	2e9207adcc36
 004C5F10	proven	auto_network	network	12	2/2	214	known	SessionMessageE4_Destruct	60e21a3a01a3	3c3bbb262645
 004C5F40	proven	auto_network	network	4	0/0	350	known	SessionMessageE4_IsId	a07a10a34dad	14b5f0dda1c6
-004C6090	weak	auto_network	network	23	2/4	1402	known	function_4C6090	6a3de661cc04	f1ff6ce16ae9
+004C6090	weak	auto_shared_containers	containers	23	2/4	1402	known	Pod56List_AllocateNode	6a3de661cc04	f1ff6ce16ae9
 004C60E0	weak	auto_network	network	137	6/8	1405	passed	SessionMessageE4_Write	9822ac5d30f0	a27ff906f2dd
 004C6260	proven	auto_mixed	shared	18	4/4	216	known	function_4C6260	1501693ab1bb	d4ccc3ceca35
 004C6880	proven	auto_mixed	shared	3	0/0	350	known	function_4C6880	7170a4ce562f	53b774badc57
@@ -1163,7 +1158,6 @@
 004CA1F0	proven	auto_render	render	74	8/8	1410	known	Game_FinishRenderFrame	5d61a6bee35c	8417966621c9
 004CA440	proven	auto_render	render	221	67/76	1422	known	Game_Render	7cb019c3d310	d7e21156ae9a
 004CA760	proven	auto_scene	scene	77	8/8	350	by hand	World_ReplaceBorderBounds	46b817473c43	ff5ca0785296
-004CAA90	proven	auto_network	network	117	14/14	1606	known	OnlineStats_UpdateWrite	16ee66854a49	51261e93d5a9
 004CAC30	proven	auto_menu	menu	31	4/4	951	known	Game_PumpFrontEndFrame	a37a00b53e83	2e043cded220
 004CAD40	proven	auto_mixed	shared	165	0/-1	340	known	String_ReplaceSubstrings	b9862e2ed757	2f19a0efe5de
 004CAF50	proven	auto_effects	effects	37	8/8	350	known	EffectHandleVector_PushBack	df57aa8335f5	5dc76810877a
@@ -1171,15 +1165,15 @@
 004CB160	proven	auto_effects	effects	50	16/16	952	known	EffectHandleVector_Resize	7cb5a236720f	3b9a35d5529b
 004CB1E0	proven	auto_camera_and_input	camera and input	26	0/0	350	known	function_4CB1E0	82ea0af3b846	75a00cbd40fb
 004CB220	proven	auto_scene	scene	50	16/16	956	known	GameReferenceSlots_ResizeActualStorage	c61fd4878a3c	16ac57135e94
-004CC390	proven	auto_network	network	36	0/0	336	known	LocalisedEntry_CopyConstruct	3b7cc5211efd	32d75ae0b957
+004CC390	proven	auto_shared_strings	strings	36	0/0	336	known	LocalisedEntry_CopyConstruct	3b7cc5211efd	32d75ae0b957
 004CC3F0	proven	auto_menu	menu	44	4/4	803	known	EndOfMissionMovie_Construct	6ab2fea3c2a6	f813e1c630e8
 004CC460	proven	auto_menu	menu	50	10/10	805	known	FrontEndManager_PushInterfaceRequest	f220d9e30daf	17130a9a014b
 004CC5A0	proven	auto_script	script	32	0/0	191	known	function_4CC5A0	ea818805be23	3c723e9aab4c
 004CC650	proven	auto_menu	menu	29	2/2	350	known	LocalisedEntryVector_Destruct	986246cc19b9	6835790a50f1
 004CC6F0	proven	auto_script	script	39	6/6	350	known	function_4CC6F0	b5855890dd45	f40fa73a5d57
 004CC760	proven	auto_mixed	shared	30	8/8	350	by hand	ReferencePointerRange_Release	fc8d2e24cb36	3e53a6f2de77
-004CC7A0	proven	auto_network	network	33	4/4	74	known	function_4CC7A0	11a35b7966a1	791289ae98e6
-004CC920	proven	auto_network	network	34	4/4	27	known	sub_4CC920	ae7894f253d2	d0798b4f28c8
+004CC7A0	proven	auto_shared_containers	containers	33	4/4	74	known	LocalisedEntryRange_Copy	11a35b7966a1	791289ae98e6
+004CC920	proven	auto_shared_containers	containers	34	4/4	27	known	LocalisedEntryRange_CopyBackward	ae7894f253d2	d0798b4f28c8
 004CC970	proven	auto_mixed	shared	43	0/0	350	known	function_4CC970	32653a0b793a	959fda9cf0cf
 004CCB00	proven	auto_scene	scene	29	0/0	350	known	function_4CCB00	df5c1d974dc1	8f56917b2f7a
 004CCB70	proven	auto_scene	scene	27	0/0	350	known	Unknown_Dtor	cf94810bcf31	3694d73d7b8b
@@ -1190,9 +1184,9 @@
 004CD7F0	weak	auto_scene	scene	338	43/64	1099	known	Scene_DeriveShortName	fdb831488a6c	dee0785392e4
 004CDC20	proven	auto_mixed	shared	62	9/10	1412	known	NativeStringVector_Append	68d926875278	5fa473c75098
 004CE1E0	proven	auto_network	network	17	0/0	220	known	function_4CE1E0	3630ed092487	adfa772e1406
-004CE210	proven	auto_network	network	18	4/4	38	known	function_4CE210	212e6faade0c	d6d22b6fc951
+004CE210	proven	auto_shared_containers	containers	18	4/4	38	known	LocalisedEntryRange_Fill	212e6faade0c	d6d22b6fc951
 004CE6F0	weak	auto_render	render	39	1/2	1402	known	NativeRenderResourceAliasNode_AllocateCopy	acc1bb3d989d	a5e29022ee02
-004CE860	weak	auto_network	network	83	1/10	914	known	function_4CE860	6b12c3b8a884	434d3dbb7cf4
+004CE860	weak	auto_shared_containers	containers	83	1/10	914	known	LocalisedEntryRange_UninitializedCopy	6b12c3b8a884	434d3dbb7cf4
 004CEAD0	proven	auto_mission	mission	25	2/2	350	known	function_4CEAD0	3e60f97cb6e8	bb658fcc5d6f
 004CECF0	proven	auto_mission	mission	46	4/4	952	known	function_4CECF0	c81ad56e58df	9a3993b627da
 004CEDC0	proven	auto_menu	menu	24	0/0	350	known	function_4CEDC0	051e148ccd7e	45b58a28b038
@@ -1203,7 +1197,7 @@
 004CF620	proven	auto_planes	planes	24	0/0	350	known	function_4CF620	bdf221cd60cd	c2918567ed74
 004CF690	proven	auto_effects	effects	24	0/0	350	by hand	function_4CF690	122f9e6e0d76	c91227e70e3c
 004CF700	proven	auto_effects	effects	33	0/0	350	known	EffectManager_Construct	b3c12a98a9eb	105ac6fa1912
-004CF790	proven	auto_network	network	24	0/0	350	known	function_4CF790	d975ea2911e8	a984da4ef543
+004CF790	proven	auto_shared_containers	containers	24	0/0	350	known	LocalisedEntryVector_ThrowLengthError	d975ea2911e8	a984da4ef543
 004D0490	proven	auto_scene	scene	24	0/0	350	known	function_4D0490	fa1cef3e1721	f83782cbd381
 004D0500	proven	auto_scene	scene	24	0/0	350	known	function_4D0500	e35da9a38c3f	cce2154dd180
 004D0570	proven	auto_scene	scene	24	0/0	350	known	function_4D0570	609e73e732f0	b82217888b26
@@ -1213,14 +1207,14 @@
 004D0990	weak	auto_render	render	48	3/4	1406	known	RenderAliasList_EraseNode	d18a36335001	759afc7cf1a9
 004D0A10	proven	auto_mixed	shared	10	0/0	215	known	PooledStringList_DestroyStorage	018e2adc4824	a9a7d7d7476f
 004D0A90	proven	auto_mixed	shared	31	6/6	350	known	function_4D0A90	4c3b09cc2679	245d18f20752
-004D0B80	proven	auto_network	network	28	6/6	158	known	function_4D0B80	3751a20c4b4a	23bd61fd0512
-004D0BC0	proven	auto_network	network	85	10/10	1425	known	function_4D0BC0	8e2c53f3bea3	b0c27888f654
+004D0B80	proven	auto_shared_containers	containers	28	6/6	158	known	LocalisedEntryRange_Destroy	3751a20c4b4a	23bd61fd0512
+004D0BC0	proven	auto_shared_containers	containers	85	10/10	1425	known	LocalisedEntryRange_UninitializedFillN	8e2c53f3bea3	b0c27888f654
 004D0E10	weak	auto_mission	mission	43	1/2	1402	known	function_4D0E10	23a79c27d2fb	89bec72f1364
 004D0EA0	read	auto_mixed	shared	2	0/0	0	by hand	CG_adjustor_thunk	ca8515d06fa1	cf8000911f17
 004D0EB0	proven	auto_mixed	shared	12	2/2	150	known	CG_scalar_deleting_dtor	7966e515a505	e78453ae8773
 004D0EE0	proven	auto_effects	effects	53	8/8	150	by hand	SceneRecord_PreloadEffects	ba70b93cb919	8184c30ad807
 004D1630	weak	auto_camera_and_input	camera and input	28	3/4	1406	known	function_4D1630	104dc9a08446	2a96d7d1a7bf
-004D17C0	proven	auto_network	network	50	6/6	160	known	function_4D17C0	06200941078f	26fd2bb93c45
+004D17C0	proven	auto_shared_containers	containers	50	6/6	160	known	RefPtrVector_EraseRange	06200941078f	26fd2bb93c45
 004D1840	weak	auto_ships	ships	28	3/4	1405	known	function_4D1840	532772b70376	eb502e339b16
 004D19C0	weak	auto_network	network	30	3/4	1406	known	function_4D19C0	39ed96424531	bf354a348bca
 004D1CE0	proven	auto_ships	ships	7	0/0	185	known	function_4D1CE0	9a4ef5e2ea33	7512ceabda60
@@ -1241,9 +1235,9 @@
 004D3A30	proven	auto_mixed	shared	21	2/2	350	known	ReferencePointerVector_Tidy	9082be7fa96d	aa573ad345dc
 004D3A70	proven	auto_ships	ships	26	0/0	182	known	function_4D3A70	ee8998fb8360	fa5dc540cfb2
 004D4270	proven	auto_script	script	238	31/32	1416	known	function_4D4270	9ed0989cea02	b5a3580d6c0d
-004D4580	proven	auto_network	network	7	0/0	211	known	function_4D4580	38d6c33781dd	2152163dd171
+004D4580	proven	auto_shared_containers	containers	7	0/0	211	known	LocalisedEntryVector_DestroyRange	38d6c33781dd	2152163dd171
 004D45A0	proven	auto_scene	scene	37	2/2	224	known	StringAliasRecord_Destroy	4ef6d35c07d2	f4a801fac0bd
-004D46E0	proven	auto_network	network	23	0/0	303	known	function_4D46E0	831014b1f069	68242b981e17
+004D46E0	proven	auto_shared_containers	containers	23	0/0	303	known	LocalisedEntryVector_FillAndAdvance	831014b1f069	68242b981e17
 004D48A0	proven	auto_mixed	shared	41	0/0	350	known	PooledStringList_CopyConstruct	d5ea96433a05	a08b58560b73
 004D4A20	proven	auto_mission	mission	44	0/0	150	known	GameRecord_00ce78fc_Construct	07a6d608dd07	d24a69eadec6
 004D4AB0	proven	auto_mixed	shared	81	16/16	350	known	GameRecord_00ce78fc_Destruct	a38f4e304204	a2456b3734ab
@@ -1274,10 +1268,10 @@
 004D8C00	proven	auto_camera_and_input	camera and input	61	11/12	606	by hand	GameInputContexts_SetLevel4Set	8cf560a8a603	2b0bbba1d8a0
 004D8FC3	untested	auto_mixed	shared	0	0/-1	0	known	sub_4D8FC3	c0bb3244e5da	329367c81312
 004D9480	proven	auto_camera_and_input	camera and input	39	6/6	1039	known	InputRepeat_ActionFired	912ce5209df1	fd0cc9bce9b2
-004D9CA0	proven	auto_network	network	21	2/2	350	known	function_4D9CA0	e50a2ec16818	4e49b85d4d06
+004D9CA0	proven	auto_shared_containers	containers	21	2/2	350	known	LocalisedEntryVector_ReleaseStorage	e50a2ec16818	4e49b85d4d06
 004D9D10	proven	auto_mission	mission	22	0/0	350	known	GameRecord_00ce7aac_Construct	d4fda30b3a1d	2ac952e447f9
 004D9D60	proven	auto_mixed	shared	72	6/6	236	known	GameRecord_00ce7aac_Destruct	e9628a7eff20	3af1408b2807
-004D9E80	proven	auto_network	network	259	25/26	1158	known	function_4D9E80	1d923c2282e7	c788d0301adb
+004D9E80	proven	auto_shared_containers	containers	259	25/26	1158	known	LocalisedEntryVector_InsertN	1d923c2282e7	c788d0301adb
 004DA180	proven	auto_scene	scene	73	13/14	944	known	NativeResourceRecordVector_Reserve	654b7bccf642	ac46e29078e9
 004DA2A0	weak	auto_scene	scene	182	3/4	1406	known	SceneRecord_Construct	47408983fa80	123bdfd44d68
 004DA650	proven	auto_menu	menu	38	8/8	350	known	FrontEnd_DestroyManagers	d48562cabd24	26141dfc7550
@@ -1357,13 +1351,13 @@
 004E9C10	weak	auto_menu	menu	88	6/8	3806	known	MovieCamLookat_CreateNamed	132b531101ec	e4cf5dc7d81c
 004E9D40	weak	auto_ships	ships	82	6/8	1407	known	LandingPoint_CreateFromScene	c70f123677b7	67ba9311a6b4
 004E9E40	proven	auto_effects	effects	93	10/10	656	known	SceneCloud_Instantiate	6ffd475a9435	f862bb7286d9
-004E9F80	proven	auto_network	ocean	85	10/10	150	known	SceneWaterMine_Instantiate	ffa8205ef358	646bc8e0a9e1
+004E9F80	proven	auto_shared_scene	scene	85	10/10	150	known	SceneWaterMine_Instantiate	ffa8205ef358	646bc8e0a9e1
 004EA080	proven	auto_scene	scene	415	41/50	629	known	SceneClass_ReadStockLists	e8d41fe259ec	5ab687f7f1c4
 004EA650	weak	auto_scene	scene	88	6/8	1406	known	SceneDatabase_CreatePath	4ba72387c015	8217373ec778
 004EA760	weak	auto_camera_and_input	camera and input	88	6/8	1404	known	CameraPath_CreateFromScene	3cb32c509b06	b318ca674d8c
 004EA870	proven	auto_render	render	583	96/102	618	known	SceneRecord_ReadSunLightProperties	c67e5e6b4f9b	c658d5d04b74
 004EB180	proven	auto_render	render	279	49/50	616	known	SceneRecord_ReadAnimatedTextureFrames	472a754b9900	8b6c8cc417a5
-004EB5A0	proven	auto_network	ocean	271	49/50	616	known	SceneRecord_ReadWaterBeamParticles	a7804bc5211c	bf22bcdc5c54
+004EB5A0	proven	auto_shared_scene	scene	271	49/50	616	known	SceneRecord_ReadWaterBeamParticles	a7804bc5211c	bf22bcdc5c54
 004EB9B0	weak	auto_ocean	ocean	1090	81/244	643	known	SceneRecord_ReadWaterProperties	10e06d3e44a3	e6d6d985759a
 004EC0EA	untested	auto_mixed	shared	0	0/-1	0	known	sub_4EC0EA	5ff2c2ea8377	be3aaf0c8cf5
 004ECA30	proven	auto_effects	effects	571	114/124	623	known	SceneRecord_ReadWeatherFogAndCloudLights	c14761579558	143b45f0c2f3
@@ -1375,7 +1369,7 @@
 004EE250	proven	auto_scene	scene	51	2/2	282	known	SceneClassMap_RegisterClass	eb3d242d1743	8e8450c22d3d
 004EE450	weak	auto_render	render	424	54/74	614	known	SceneRecord_ReadSkyAndLights	ae1011e9740d	584e9aed2fa0
 004EE9E0	weak	auto_render	render	1533	261/348	649	known	SceneRecord_ReadStaticShadowAndShaderTextures	699b765041c7	3f3bf5df6fad
-004EFED0	proven	auto_network	network	24	0/0	350	known	function_4EFED0	cc3020e5854c	1175179211d7
+004EFED0	proven	auto_shared_containers	containers	24	0/0	350	known	PropertyVector_ThrowLengthError	cc3020e5854c	1175179211d7
 004F01F0	proven	auto_scene	scene	62	12/14	69	known	ScenePropertyBag_RemoveRecord	44024f22ea02	2a2413d13016
 004F03C0	proven	auto_scene	scene	81	11/12	606	known	SceneUnit_DeferHierarchyToProperties	9d99d32b288f	afcad77f778d
 004F04C0	proven	auto_scene	scene	31	2/2	150	known	SceneUnit_PlaceOrDefer	3916e706eda5	1ff5fee88e05
@@ -1697,7 +1691,7 @@
 00529620	proven	auto_menu	menu	19	4/4	350	known	TMPL_PtrArray_EraseAt	2c676296a373	66460cd77ed4
 00529650	proven	auto_menu	menu	26	6/6	350	known	TMPL_PtrArray_IndexOf	067966904107	228dd71b0041
 005296A0	proven	auto_mixed	shared	39	9/10	1408	known	WordArray_Reserve	070fd44672e8	d9e3273e4f9f
-00529980	proven	auto_network	network	31	12/12	350	known	WordArray_Resize	719b4e2750e4	ed520faf4f97
+00529980	proven	auto_shared_containers	containers	31	12/12	350	known	WordArray_Resize	719b4e2750e4	ed520faf4f97
 00529A30	proven	auto_menu	menu	151	44/46	1439	known	HudCounters_Relayout	1aca8af3ed31	27b818627067
 00529C70	proven	auto_menu	menu	82	13/14	1042	known	TMPL_Rec18Array_Reserve	bbd2e70dd9d0	2456affca205
 0052A100	proven	auto_menu	menu	271	14/16	184	by hand	HudCounter_LayoutValue	03543c1520a3	cb167fa2e1fe
@@ -1943,8 +1937,7 @@
 0055FA80	weak	auto_menu	menu	170	8/12	604	passed	ControlBindingScreen_Enter	88264217cb0c	4c8784598cea
 00560210	weak	auto_menu	menu	151	7/12	603	known	ControlBindingScreen_ConfirmOrNextDevice	ae902d22f6f1	bec5ed158ba2
 00560BF0	weak	auto_menu	menu	306	49/68	1439	known	ControlBindingScreen_HandleGuiEvent	97d7d632a322	c75b7757947d
-00560FE0	proven	auto_network	network	2	0/0	150	passed	LeaderboardsScreen_Exit	b11082bb097e	01e8fb01edf5
-00561250	weak	auto_network	network	26	3/4	1406	known	function_561250	8fcd7b2a3266	494fdc12d0de
+00561250	weak	auto_shared_containers	containers	26	3/4	1406	known	LeaderboardRowRange_Allocate	8fcd7b2a3266	494fdc12d0de
 00561300	proven	auto_network	network	7	2/2	951	known	LeaderboardsScreen_GetSelectedRow	7e4d486b5580	de93ede709e5
 00561510	proven	auto_network	network	19	4/4	951	known	function_561510	729f3021c259	934b0f81cd4f
 00561660	proven	auto_network	network	32	6/6	150	known	LeaderboardsScreen_ShowSelectedBoardName	8249742214f2	752c0abb147a
@@ -1957,14 +1950,13 @@
 00562490	weak	auto_network	network	96	9/12	1410	known	LeaderboardRow_CopyConstruct	e58a2fcee08b	e776551d49f7
 005625A0	weak	auto_network	network	89	9/12	799	known	LeaderboardRow_Assign	9f359513c11a	5e827926fe72
 00562750	weak	auto_network	network	173	10/14	604	passed	LeaderboardsScreen_Enter	1ad2282d6e91	9130cfa27a98
-00562BA0	proven	auto_network	network	24	0/0	350	known	function_562BA0	db91c2cdd333	2d4b79bf52b7
-00562C10	proven	auto_network	network	27	4/4	202	known	function_562C10	8776f8ea470f	52832a0fcf02
-00562C50	proven	auto_network	network	18	4/4	244	known	function_562C50	701c5aaf9cf7	739bf25dfd57
-00562E60	proven	auto_network	network	28	4/4	27	known	TMPL_LeaderboardRow_CopyBackward	ffba97d8b0c0	12e1256a53d5
-00562EE0	proven	auto_network	network	23	0/0	230	known	function_562EE0	55df88d9682c	0f24c6ac0518
-00562F20	proven	auto_network	network	15	4/4	177	known	function_562F20	5b66c6eeeda2	1b1b511d26f0
+00562BA0	proven	auto_shared_containers	containers	24	0/0	350	known	LeaderboardRowVector_ThrowLengthError	db91c2cdd333	2d4b79bf52b7
+00562C10	proven	auto_shared_containers	containers	27	4/4	202	known	LeaderboardRowRange_Copy	8776f8ea470f	52832a0fcf02
+00562C50	proven	auto_shared_containers	containers	18	4/4	244	known	LeaderboardRowRange_Fill	701c5aaf9cf7	739bf25dfd57
+00562E60	proven	auto_shared_containers	containers	28	4/4	27	known	TMPL_LeaderboardRow_CopyBackward	ffba97d8b0c0	12e1256a53d5
+00562EE0	proven	auto_shared_containers	containers	23	0/0	230	known	LeaderboardRowVector_FillAndAdvance	55df88d9682c	0f24c6ac0518
+00562F20	proven	auto_shared_containers	containers	15	4/4	177	known	LeaderboardRowRange_Destroy	5b66c6eeeda2	1b1b511d26f0
 005630F0	proven	auto_network	network	218	25/26	1416	known	LeaderboardRowVector_InsertN	39e21c4b4b13	c53100d8fde1
-00563370	proven	auto_network	network	31	0/0	350	known	LeaderboardsScreen_Construct	bb49d5393411	ca36cf827b1d
 005633F0	proven	auto_network	network	2	0/0	350	known	LeaderboardsScreen_GetScreenId	1823e6814d13	183a311b4072
 00563400	proven	auto_network	network	7	0/0	150	known	LeaderboardsWidgetListener_Current1C	663261fe66e5	f050ec01d044
 00563430	proven	auto_network	network	5	0/0	350	known	LeaderboardsScreen_CollectChildren	485c70cd60e0	9c3870ce7bf7
@@ -1977,15 +1969,14 @@
 00564F60	weak	auto_network	network	107	13/30	1412	known	LeaderboardsScreen_OnReadComplete	7e22032b7abf	bf69327ba011
 005650C0	weak	auto_network	network	51	3/4	603	known	LeaderboardsScreen_CycleFilter	b9441a5cce8e	306cd64d2943
 00565190	proven	auto_network	network	267	54/66	5958	passed	LeaderboardsWidgetListener_Current04	f3a0f62d00e2	17ce3e60c93c
-00565540	proven	auto_network	network	552	92/108	630	passed	LeaderboardsScreen_Update	83751a0eb9ae	c92f582f6499
 00565D80	proven	auto_menu	menu	31	12/12	953	known	HudLimboScreen_PollRespawnInput	d6d6f3a52757	fbec6024734d
 00565EE0	weak	auto_menu	menu	51	1/2	601	passed	HudLimboScreen_Register	6344396b80ef	0c7ade8565a6
 00566080	weak	auto_menu	menu	98	2/4	601	passed	HudLimboScreen_Enter	a584edc7c1fa	5b5a010c5799
 005661C0	proven	auto_network	network	13	2/2	350	known	MultiSessionBrowserScreen_GetSelectedSessionIndex	8dd793f3e083	a9eeec472917
 005662F0	proven	auto_network	network	2	0/0	350	known	function_5662F0	8039730dba92	fe097ca53ee2
 00566370	proven	auto_network	network	24	4/4	951	known	function_566370	4687be54ff14	d5c8c1308454
-00567BA0	weak	auto_network	network	27	3/4	1406	known	function_567BA0	b52075462bb5	eed6e4fc50b5
-00567EE0	weak	auto_network	network	26	3/4	1406	known	function_567EE0	32a67d69ee7c	bbff44f21d47
+00567BA0	weak	auto_shared_containers	containers	27	3/4	1406	known	Pod160Range_Allocate	b52075462bb5	eed6e4fc50b5
+00567EE0	weak	auto_shared_containers	containers	26	3/4	1406	known	WideString_AllocateCharacters	32a67d69ee7c	bbff44f21d47
 00568220	proven	auto_menu	menu	12	2/2	350	known	GuiColour_StaticRed	a0ac4b231762	24de59fd91ad
 00568330	proven	auto_mixed	shared	11	2/2	350	known	CG_scalar_deleting_dtor	fa3318a0721f	233679a5eaa4
 00568490	proven	auto_network	network	18	4/4	350	known	SessionRecord_HasRequiredContent	61831fb4e2ea	1f8844813d04
@@ -1997,12 +1988,12 @@
 00568D40	proven	auto_network	network	61	11/12	1412	known	MultiSessionBrowserScreen_GetSelectedXuid	dc25c1ac92f5	214bd7c220e1
 00568DF0	proven	auto_network	network	55	12/12	350	known	MultiSessionBrowserScreen_SelectToggle	b6125658dba1	c0f876771ed4
 00568EB0	proven	auto_network	network	3	0/0	350	known	Singleton00F8894C_ClearBase	ad76dbcf5713	3b069c9d5f93
-00569F30	proven	auto_network	network	35	12/12	1069	known	function_569F30	ea3e61e64166	8f4ee7927bc2
+00569F30	proven	auto_shared_containers	containers	35	12/12	1069	known	WideStringIterator_Construct	ea3e61e64166	8f4ee7927bc2
 0056A870	proven	auto_network	network	71	6/6	350	known	SessionRecord_LessBySortKey	916e656c664a	1abc7c44bac2
 0056AA70	proven	auto_network	network	31	6/6	499	known	MultiSessionBrowserScreen_FocusList	034da06171e0	23bb2cf9fe03
 0056AAD0	proven	auto_network	network	45	8/8	350	known	MultiSessionBrowserScreen_ReturnToList	3f9736731331	521e2c68a118
 0056AC40	proven	auto_network	network	16	0/0	350	known	function_56AC40	af7b30e5a990	61d2ee4c1c22
-0056B0F0	proven	auto_network	network	81	14/14	304	known	function_56B0F0	01b61fee5c52	04d509cc39ed
+0056B0F0	proven	auto_shared_containers	containers	81	14/14	304	known	WideString_Reallocate	01b61fee5c52	04d509cc39ed
 0056B610	proven	auto_network	network	181	31/36	613	known	MultiSessionBrowserScreen_MoveSelection	3f9a3ed70ff3	c88625dc1894
 0056B850	proven	auto_network	network	39	0/-1	350	known	SessionBrowser_FindSessionById	e5642592c533	21ed5b821cdb
 0056B8C0	proven	auto_network	network	39	10/10	350	known	function_56B8C0	86bc0337c9fc	c216ce742362
@@ -2020,7 +2011,7 @@
 00570300	weak	auto_network	network	324	13/18	603	known	MultiSessionBrowserScreen_PrepareEnter	d33fa0d298a7	01a37723897a
 005707A0	proven	auto_network	network	36	0/0	350	known	SessionRecord_Reset	31e2592c0f6d	7ed488965dc0
 00570A30	proven	auto_network	network	64	0/0	290	known	SessionRecord_CopyConstruct	0f1413ff472c	e41a4b305d32
-00570B10	proven	auto_network	network	24	0/0	350	known	function_570B10	b9b60fa1ec46	5143bfa4b4ef
+00570B10	proven	auto_shared_containers	containers	24	0/0	350	known	RecordVector_ThrowLengthError	b9b60fa1ec46	5143bfa4b4ef
 00571A20	proven	auto_network	network	63	2/2	341	known	SessionRecord_Assign	103c38683b63	b5160dc15a76
 00571AF0	proven	auto_network	network	28	5/6	202	known	SessionRecord_DestroyRange	c72802ff1acb	a77bbefac4ab
 00571B70	proven	auto_network	network	24	4/4	32	known	TMPL_SessionRecord_Copy	f7e8105c2a7b	a6d9533990f7
@@ -2039,8 +2030,8 @@
 00573030	proven	auto_network	network	69	2/2	350	known	TMPL_SessionRecord_Median	6fc5a1ccd3d9	0b603c931eac
 005730E0	proven	auto_network	network	45	4/4	951	known	TMPL_SessionRecordHeap_MakeHeap	9550c07c200a	0ae0946cbd22
 00573220	proven	auto_network	network	34	0/0	150	known	SessionRecordVector_Erase	ff927845e4f3	ece701634005
-005732C0	proven	auto_network	network	49	10/10	350	known	function_5732C0	1e5f578a0e4a	ccedecde67f3
-00573410	proven	auto_network	network	49	10/10	350	known	function_573410	1464b2fd0110	4f6d43ccfc71
+005732C0	proven	auto_shared_containers	containers	49	10/10	350	known	IntMap_FindOrInsertZero	1e5f578a0e4a	ccedecde67f3
+00573410	proven	auto_shared_containers	containers	49	10/10	350	known	IntTree_FindOrInsertZero	1464b2fd0110	4f6d43ccfc71
 00573490	proven	auto_network	network	44	6/6	173	known	function_573490	00e4d172bd71	53b30ed2295d
 005736A0	proven	auto_network	network	163	38/42	33	known	TMPL_SessionRecord_UnguardedPartition	cee3b6e03c31	bda6a78a5338
 005738C0	weak	auto_network	network	69	7/20	75	known	TMPL_SessionRecord_InsertionSort	fdb279830f74	859539265403
@@ -2053,15 +2044,14 @@
 00573FD0	weak	auto_network	network	48	1/6	1402	known	TMPL_SessionRecordHeap_SortHeap	2c698a8a3e0f	b257e39d2def
 00574050	weak	auto_network	network	51	1/2	1402	known	SessionFilter_ReadRankSetting	c14f0b5cb5c9	f85de2d1c442
 00574100	proven	auto_network	network	94	22/22	1418	known	SessionRecord_IsJoinable	371e5af11658	31934957b6cd
-00574240	proven	auto_network	network	73	0/0	350	known	MultiSessionBrowserScreen_Construct	5f4130a25beb	2c266f824b80
 00574550	proven	auto_network	network	253	25/26	1530	by hand	SessionRecordVector_InsertN	b2e511a6b860	d91bd95fa82b
 00574A50	proven	auto_network	network	125	12/14	1410	known	TMPL_SessionRecord_IntroSortLoop	da44ae85bccd	fb7cefc74cb5
 00574BA0	proven	auto_network	network	69	11/12	647	known	function_574BA0	fbd0acd45da0	f559193c16e9
-00575940	proven	auto_network	network	44	4/4	953	known	function_575940	b0a0dc5b27a9	517175ef0a1c
-005759B0	proven	auto_network	network	44	4/4	1289	known	function_5759B0	77a32a307a4e	aabdbd6c9083
-00575A20	proven	auto_network	network	23	0/0	350	known	function_575A20	7a4db932991e	2dedbe31029a
-00575E80	proven	auto_network	network	113	10/10	350	known	function_575E80	e30cfc4a4d1a	71e3fb116f46
-00575FD0	proven	auto_network	network	113	10/10	381	known	function_575FD0	c4c62654447c	73ea32995f2c
+00575940	proven	auto_shared_containers	containers	44	4/4	953	known	NestedMap_DestroySubtree	b0a0dc5b27a9	517175ef0a1c
+005759B0	proven	auto_shared_containers	containers	44	4/4	1289	known	NestedTree_DestroySubtree	77a32a307a4e	aabdbd6c9083
+00575A20	proven	auto_shared_containers	containers	23	0/0	350	known	NestedMap_DestroyValues	7a4db932991e	2dedbe31029a
+00575E80	proven	auto_shared_containers	containers	113	10/10	350	known	NestedMap_FindOrInsert	e30cfc4a4d1a	71e3fb116f46
+00575FD0	proven	auto_shared_containers	containers	113	10/10	381	known	NestedTree_FindOrInsert	c4c62654447c	73ea32995f2c
 005765A0	proven	auto_script	script	44	4/4	350	known	function_5765A0	283937d5e8c6	ab8b0ab51490
 005769E0	proven	auto_network	network	89	0/0	350	known	MultiLobbyOptionRegistry_Construct	3670587bab4f	79f6bef74e3f
 00576BE0	proven	auto_network	network	89	54/54	1049	known	MultiSessionBrowserScreen_RecordPassesFilters	8a7234f0c9d0	d6253deda6dc
@@ -2071,7 +2061,6 @@
 00578580	weak	auto_network	network	198	22/28	604	known	SessionBrowserRow_UpdatePingIcons	818b1207106a	56745b922797
 005787E0	weak	auto_network	network	153	5/14	1407	passed	MultiSessionBrowserScreen_OnListboxSelectionChanged	8712b1800b72	bb9b2681db85
 005789C0	weak	auto_network	network	1136	1/164	1402	known	MultiSessionBrowserScreen_BuildRows	9dd7123fbf82	c83b2fd8eb55
-00579980	weak	auto_network	network	489	3/44	1410	known	MultiSessionBrowserScreen_AppendRecordRows	786fb97315c7	ea1b451ecfab
 0057A0F0	proven	auto_network	network	397	45/48	1428	by hand	MultiSessionBrowserScreen_SetPage	39c2bdbba207	52a7fbf66212
 0057A680	proven	auto_network	network	202	26/28	613	known	MultiSessionBrowserScreen_Enter	96a0ec8e5511	c18dd774bae2
 0057A910	proven	auto_network	network	48	0/0	150	known	MultiSessionBrowserScreen_ApplyFilterEdit	5034ded585e3	1d61dccc8701
@@ -2110,7 +2099,6 @@
 00583E50	weak	auto_menu	menu	198	3/34	31	known	MainMenu_ClearObjectiveRows	8d7e3155c827	d1ce7e1627b6
 005845D0	weak	auto_menu	menu	111	5/8	602	passed	MainMenuScreen_AdvanceBackgroundMovie	be94793d422c	b0699574b70c
 00584A30	weak	auto_menu	menu	47	1/2	1402	known	FrontEnd_IsIntroMovieActive	4f126675440e	8b56d9e09d0b
-005853C0	weak	auto_menu	menu	339	17/26	605	known	MainMenu_BuildMultiplayerPage	b28800063067	1b8a738f2c48
 00585810	weak	auto_menu	menu	238	18/24	614	by hand	MainMenu_CheckAccountGate	1d459953ae32	f5ce5d4989ab
 00585B40	weak	auto_menu	menu	77	4/6	1404	known	MainMenu_CheckConnectionGate	70933b0ee0e9	a0983122743a
 00585C50	proven	auto_menu	menu	174	27/30	613	known	MainMenuScreen_PlayTestSpeech	74f9eebff33f	8e9326677885
@@ -2143,7 +2131,7 @@
 00594740	proven	auto_scene	scene	111	16/16	395	known	function_594740	e9f773fb9ccd	d0ea266a6391
 00594860	proven	auto_scene	scene	210	32/32	150	known	function_594860	615df15c81dc	3f86c241e768
 00594B60	proven	auto_menu	menu	46	4/4	155	known	MainMenu_UpdateMissionMedal	4363c56d4781	6c54938580c2
-00594BF0	untested	auto_network	menu	1892	0/164	0	known	MainMenu_BuildObjectiveRows	34823748b667	463ce3a2bfd8
+00594BF0	untested	auto_shared_hud	hud	1892	0/164	0	known	MainMenu_BuildObjectiveRows	34823748b667	463ce3a2bfd8
 005966F0	weak	auto_menu	menu	1245	16/168	606	known	MainMenuListboxListener_Current08	f3d5155e95cf	93d2e420e6a2
 005987F0	weak	auto_menu	menu	259	31/40	612	known	MainMenuScreen_Enter	056728c769d7	5aa67e75f476
 00599340	weak	auto_menu	menu	34	1/8	1402	known	MainMenuScreen_ReturnToSelectedMissionList	44823b6460e1	df4a0a422677
@@ -2291,7 +2279,7 @@
 005C5B40	weak	auto_menu	menu	122	6/22	24	known	MissionTree_AppendBriefingLayerNames	84459cfcc1fa	c739f875f192
 005C5CD0	proven	auto_mission	mission	47	0/0	350	known	function_5C5CD0	78265b61a868	e9061b6011dd
 005C5DA0	proven	auto_script	script	485	68/68	317	known	MissionTree_ReadSideBlockFromLua	b14a5977de1b	99b205d6ff68
-005C6850	proven	auto_network	network	113	10/10	326	known	sub_5C6850	89d9afee3603	67ec96046a72
+005C6850	proven	auto_shared_mission	mission	113	10/10	326	known	MissionTree_FindOrInsert	89d9afee3603	67ec96046a72
 005C6A70	weak	auto_script	script	1144	27/42	940	known	MissionTree_ReadMissionFromLua	aa9dc5d4699a	c54860e0866c
 005C7B80	proven	auto_mission	mission	438	64/64	951	by hand	MissionRecord_Assign_Provisional	df5ff67b5b6d	90b7e4195e10
 005C8170	weak	auto_script	script	24	1/4	34	known	function_5C8170	70bb8e3ee509	3db9baee7b98
@@ -2460,15 +2448,15 @@
 005DA000	weak	auto_network	network	165	13/28	1412	passed	MultiGameLobbyScreen_OnListSelect	f9f3c648a89f	2b7b3b32b6af
 005DA210	proven	auto_network	network	161	16/20	1409	known	MultiGameLobby_ConfirmLeave	537b0bfe1052	dd5d9fa6bf54
 005DA450	proven	auto_menu	menu	24	0/0	350	known	function_5DA450	aed7c9f0b3e1	27daa92199b1
-005DA4C0	proven	auto_network	network	24	0/0	350	known	function_5DA4C0	05dcad002f0f	b597589f613d
+005DA4C0	proven	auto_shared_containers	containers	24	0/0	350	known	AliasVector_ThrowLengthError	05dcad002f0f	b597589f613d
 005DA530	proven	auto_network	network	89	17/18	608	known	MultiGameLobby_ApplySelectedMap	9b0d2096f5ec	68bc75d6c199
-005DA670	proven	auto_network	network	86	13/16	811	known	function_5DA670	c87244f860a0	ebe5028c8deb
+005DA670	proven	auto_shared_containers	containers	86	13/16	811	known	RenderAliasList_RemoveAdjacentDuplicates	c87244f860a0	ebe5028c8deb
 005DACA0	proven	auto_network	network	53	4/4	347	known	LobbyMapEntry_Destruct	61fbf0b609aa	e49faebd9335
-005DADB0	weak	auto_network	network	27	1/2	1402	known	function_5DADB0	8f3ff4a6e976	5eae2bfdfadc
+005DADB0	weak	auto_shared_containers	containers	27	1/2	1402	known	RenderAliasList_SpliceRange	8f3ff4a6e976	5eae2bfdfadc
 005DAF10	proven	auto_network	network	29	0/0	163	known	LobbyMapEntry_CopyConstruct	40b04c525747	50f5bd4bead0
 005DB050	weak	auto_network	network	4159	68/328	603	known	MultiGameLobbyScreen_BindWidgets	24e80ab72f45	64cdb79de5c7
 005DECA0	proven	auto_network	network	83	14/14	956	known	MultiGameLobby_RefreshMapIfChanged	d721106e2566	11ce70205544
-005DEE40	weak	auto_network	network	112	17/22	676	known	function_5DEE40	92bd733be685	2d61a1841544
+005DEE40	weak	auto_shared_containers	containers	112	17/22	676	known	RenderAliasList_Merge	92bd733be685	2d61a1841544
 005DEF80	weak	auto_network	network	26	1/4	801	known	function_5DEF80	cc33184cb2af	a526573f6cbc
 005DF0F0	weak	auto_network	network	50	1/4	338	known	function_5DF0F0	7842fb5bfd9e	1770180f6538
 005DF400	proven	auto_network	network	49	4/4	210	known	function_5DF400	8e53340e4360	2ab0693b9044
@@ -2508,14 +2496,11 @@
 005E70B0	proven	auto_menu	menu	32	0/0	350	known	MultiMainMenuScreen_Destruct	25626766d062	04f0a6cfd00f
 005E7160	proven	auto_menu	menu	167	17/20	609	known	MultiMainMenuScreen_OnListboxActivate	21fd155bbd4e	b0eee0b6b1fd
 005E73A0	proven	auto_menu	menu	73	11/12	1411	passed	MultiMainMenuScreen_OnListboxSelectionChanged	4372771c396e	618f79125ab8
-005E74B0	weak	auto_menu	menu	147	5/8	803	by hand	MainMenu_CheckLiveConnection	84495b1b64cc	b16ca4f5e27c
-005E76D0	proven	auto_menu	menu	157	10/12	607	known	MainMenu_CheckLiveSignIn	bd2c49190675	46d9c1c868e8
 005E7B10	weak	auto_menu	menu	1206	35/68	603	passed	MultiMainMenuScreen_BindLayout	7545940557e9	cdd092d7defa
 005E8B20	weak	auto_menu	menu	1028	74/130	50	known	MultiMainMenuScreen_Enter	da34d40552ff	859bc08e73e8
 005E97D0	weak	auto_menu	menu	281	29/38	1592	passed	MultiMainMenuScreen_HandleGuiEvent	728e87c00bb5	7c32401ab5a7
 005E9BE0	proven	auto_network	network	297	26/28	610	known	MultiMainMenuScreen_UpdateSessionList	6d0aad859d6f	e9c4161a65e0
 005EA2D0	proven	auto_menu	menu	329	43/50	616	passed	MultiMainMenuScreen_Update	ab26921d97a9	57e216619a42
-005EA810	proven	auto_network	network	34	8/8	979	known	MultiSessionBrowser_ReleaseQos	c424f7a9ed4a	a66d1a7940ed
 005EA990	proven	auto_menu	menu	98	27/28	2191	known	MultiModeSelectorWidgetListener_Current0C	9c3f305daa43	1cc3b53c6f45
 005EAAC0	proven	auto_menu	menu	85	24/24	350	known	MultiModeSelectorWidgetListener_Current18	561d6bef6b27	70aa278da01b
 005EABC0	proven	auto_menu	menu	37	0/0	350	known	MultiModeSelectorScreen_Destruct	864601dac82a	7e28bfdc607d
@@ -3025,10 +3010,8 @@
 0067C8F0	proven	auto_mission	mission	25	4/4	350	known	Game_IsSignInStateValid	57bf57279b97	20083da2c963
 0067CA80	weak	auto_menu	menu	51	1/2	601	passed	PressStartScreen_LoadLayout	c7c048c29f5e	06b009bf2cc9
 0067CB40	weak	auto_menu	menu	88	3/6	689	known	PressStartScreen_Enter	240cf55925c8	5cd1ab7dc082
-0067CF50	proven	auto_menu	menu	38	8/8	956	known	PressStartScreen_RunInviteFastPath	a1b106196c68	5c5aae18659d
 0067CFB0	weak	auto_menu	menu	445	42/66	6404	passed	PressStartScreen_Update	c59312c6b52e	e9106b4ed23f
-0067D6B0	proven	auto_network	network	18	2/2	350	known	WideString_AssignZ	c6924ec826e5	461f60e55056
-0067D6E0	proven	auto_mission	mission	106	13/16	1411	known	Game_AcceptPendingInvite	ff3b3a81bd8a	bcf26d806a7b
+0067D6B0	proven	auto_shared_strings	strings	18	2/2	350	known	WideString_AssignZ	c6924ec826e5	461f60e55056
 0067D870	proven	auto_menu	menu	69	4/4	150	known	GuiText_SetSourceRange	a3675987007d	19a4b95db856
 0067D940	proven	auto_menu	menu	64	10/12	26	known	GuiText_FitRangeToOneLine	444c27572558	92fefd5ee6f8
 0067E4B6	untested	auto_mixed	shared	0	0/-1	0	known	sub_67E4B6	a4f9fad7558b	50c62759e5a7
@@ -3049,7 +3032,7 @@
 00682990	weak	auto_menu	menu	192	4/8	601	known	HudWarningScreen_ShowSecondText	6dadb01b9f35	98401a64c377
 00682BD0	weak	auto_menu	menu	68	3/4	602	known	HudWarningScreen_SetWarning2Text	a3e83f797928	1415a27a035f
 00682CB0	proven	auto_menu	menu	54	0/0	150	known	HudWarningScreen_ShowOxygen	c9418164d7df	2039f7c8439f
-00682D60	proven	auto_network	ocean	54	0/0	150	known	HudWarningScreen_ShowShallowWater	d82f04fa67e9	c1ec4c5e1853
+00682D60	proven	auto_shared_hud	hud	54	0/0	150	known	HudWarningScreen_ShowShallowWater	d82f04fa67e9	c1ec4c5e1853
 00682E10	proven	auto_menu	menu	54	0/0	150	known	HudWarningScreen_ShowExitZone	4386b2a43d5c	214f9a236816
 00682ED0	weak	auto_menu	menu	98	1/2	601	known	HudWarningScreen_ShowStall	408a69d36bce	ee31e3e607ac
 00683300	proven	auto_menu	menu	7	0/0	350	known	GuiScroller_SetAutoScroll	3238b3ea9f50	1b67c07a69df
@@ -3085,7 +3068,7 @@
 00687C00	proven	auto_network	network	44	8/10	1408	known	Singleton_Destroy	58f34b968dda	1de81f02c71f
 006881F0	proven	auto_scene	network	62	10/12	337	known	MultiMenu_PopRequestInterface	e35de77598af	aec8c2573fbc
 006882A0	proven	auto_network	network	17	0/0	150	known	MultiMenu_ClosePauseInterface	463159ead575	0c125d95bc05
-00688310	proven	auto_network	network	24	0/0	350	known	function_688310	e7bd631d3e22	23a46e693d2b
+00688310	proven	auto_shared_containers	containers	24	0/0	350	known	InterfaceVector_ThrowLengthError	e7bd631d3e22	23a46e693d2b
 006883B0	proven	auto_network	network	38	0/0	320	known	OnlinePlayerInfo_Assign	98eebb3f1995	8cd51b6f76c6
 006887E0	proven	auto_network	network	20	0/0	150	known	MultiMenu_Construct	363fea38abc2	359498d5701b
 006888E0	weak	auto_network	network	155	22/30	1406	by hand	MultiMenu_Destroy	a2d17c18d490	9b46aa7e6382
@@ -3151,8 +3134,8 @@
 00695830	proven	auto_planes	planes	28	6/6	1405	known	CallbackOwner_DetachAllIfBound	fb18f64c8e5d	036c32397352
 00695870	proven	auto_mixed	shared	61	0/-1	201	known	CallbackOwner_Destroy	172f7b15072b	ccead7367fe7
 00695940	proven	auto_scene	scene	24	0/0	350	known	function_695940	1e302acb59f8	c9b3e7895ab4
-00695C50	proven	auto_network	network	64	11/12	1410	known	function_695C50	3fdc18fb96f2	7b8a971e0a64
-00695E40	proven	auto_network	network	30	4/4	801	known	Observer_PurgeLocked	8a04e3de47dc	1ca6d70fdcb2
+00695C50	proven	auto_shared_containers	containers	64	11/12	1410	known	DwordVector_Reserve	3fdc18fb96f2	7b8a971e0a64
+00695E40	proven	auto_shared_memory	memory	30	4/4	801	known	Observer_ReserveLocked	8a04e3de47dc	1ca6d70fdcb2
 00695ED0	proven	auto_mixed	shared	16	0/0	350	known	ObserverDispatchOwner_Construct	a4d593992773	df9159cc4959
 00695F40	proven	auto_mixed	shared	24	4/4	350	known	CG_scalar_deleting_dtor_695F40	eb4731679597	3b2937a34a17
 00696120	proven	auto_scene	scene	143	24/28	468	known	ObserverDispatch_Slot0C	72468ddb2e4c	a4a6ec0f7dec
@@ -3318,7 +3301,7 @@
 006BDB30	proven	auto_network	network	18	0/0	350	passed	airbase_type86_write	1f4dacee16ed	cee06a8d6c0b
 006BDB60	proven	auto_network	network	19	0/0	350	passed	airbase_type86_read	9fa259631323	bbd7ac6ed4ff
 006BDB90	proven	auto_network	network	22	2/2	350	known	airbase_type86_has_entity_bits	8fd916e5cd07	97223f05aafe
-006BDBF0	proven	auto_network	network	14	2/2	350	known	UnitHandle_Resolve20	b8fdc9bbc002	7734da43b42a
+006BDBF0	proven	auto_shared_units	units	14	2/2	350	known	UnitHandle_Resolve20	b8fdc9bbc002	7734da43b42a
 006BDCB0	proven	auto_network	network	11	6/6	350	known	SessionMessage_AIRBASE_SETORDERS_IsType	1f6a50f6449b	a0a274898cd5
 006BDCE0	proven	auto_mixed	shared	26	0/0	350	passed	airbase_set_orders_write	de4ed5e162c1	a9bbc4772dab
 006BDD30	proven	auto_mixed	shared	27	0/0	350	passed	airbase_set_orders_read	ccb561ba6007	a38fbca0db43
@@ -3432,7 +3415,7 @@
 006DA460	proven	auto_mission	mission	43	0/0	204	known	function_6DA460	d311bfbe4164	c01b74bc202f
 006DA4F0	proven	auto_mission	mission	43	0/0	350	known	function_6DA4F0	c8c20dd15052	7bd00aa2b8e9
 006DAE20	proven	auto_menu	menu	29	4/4	350	known	MarkerManager_AddGuiHighlight	5aa462de9371	9c16c44dcc89
-006DB2F0	weak	auto_network	network	54	6/8	1404	known	MarkerClasses_Clear	2f7586372c2e	0786d8493e5c
+006DB2F0	weak	auto_shared_scene	scene	54	6/8	1404	known	MarkerClasses_Clear	2f7586372c2e	0786d8493e5c
 006DBAC0	proven	auto_menu	menu	98	11/12	1412	known	GuiElement_ApplyHighlightPulse	6bc4078fb49e	c166e739e53a
 006DC5A0	proven	auto_menu	menu	118	18/18	1411	known	MarkerManager_RemoveGuiHighlight	393ebf312de5	34f3cc8bd438
 006DCB50	proven	auto_mission	mission	47	0/0	350	known	function_6DCB50	df1ffa606b61	e5df1d824035
@@ -4122,7 +4105,7 @@
 00742210	proven	auto_scene	scene	47	5/6	32	known	EntityGroup_KillMembersVector	e925a533df8c	285794fca16f
 00742400	weak	auto_ships	ships	338	30/42	1413	known	LandConvoy_PlaceMembers	fbb2b8be88b3	b5b6c4000033
 00742A70	weak	auto_script	script	133	11/16	1406	known	LandConvoy_BuildMemberName	3230307d13e1	f89913f95c58
-00743450	weak	auto_network	network	522	3/82	603	passed	LandConvoy_AttachAndBuildRoster	8c212e3c25f6	d246a1936238
+00743450	weak	auto_shared_units	units	522	3/82	603	passed	LandConvoy_AttachAndBuildRoster	8c212e3c25f6	d246a1936238
 00743B70	proven	auto_network	network	137	17/18	1014	known	SessionMessage_LANDCONVOY_CREATE_CreateEntity	fdee94b71d33	eda2f17f2f5d
 00743D80	proven	auto_network	network	2	0/0	350	known	Vt00CFF354_Destruct	42e4bad80aff	d082591450f0
 00743D90	proven	auto_network	network	11	2/2	350	known	function_743D90	2c502b16de56	749734627376
@@ -4267,12 +4250,10 @@
 0074E6C0	proven	auto_planes	planes	20	5/6	564	known	ReconPlane_DetachFromWorldLists	4063d6d4d177	4ee50701dbed
 0074E700	proven	auto_planes	planes	25	0/0	350	known	LargeReconPlane_RegisterInWorldLists	ec8acab3965c	efc8cd3b88a3
 0074E750	proven	auto_planes	planes	20	6/6	235	known	LargeReconPlane_DetachFromWorldLists	180b3d6f3c20	a044e219618a
-0074E8F0	proven	auto_ocean	ocean	51	4/4	350	known	LeakManager_SumWaterZones	d66d1f5b0afe	c20014f9ff6d
 0074EB00	proven	auto_network	network	9	4/4	350	known	SessionMessage_SHIP_SINK_IsType	dfb48b5599a5	57f679c3ceae
 0074EB20	proven	auto_ships	ships	37	4/4	232	known	ship_sink_write	19a46c73b6e4	9a4e4de5d732
 0074EB80	proven	auto_ships	ships	40	4/4	224	known	ship_sink_read	74a640619c28	bbb9af2a5b69
 0074EC00	proven	auto_mixed	shared	29	8/8	350	known	function_74EC00	e577d4a58613	75eadd64ea47
-0074EC50	weak	auto_effects	effects	92	14/14	200	known	LeakManager_ResetForWreck	c57322e18cb7	a1e5384e9794
 0074FB30	proven	auto_script	script	6	0/0	350	known	MissionLuaVariant_InitTag6	7896c77f7847	6c6dddc41218
 0074FBB0	proven	auto_ships	script	39	10/10	21	known	LuaTriggerList_InvokeByName	e226cf633924	0312da2832a1
 0074FC40	proven	auto_script	script	42	4/4	350	known	LuaTrigger_Destruct	c5b901e3134a	fb9a97beb661
@@ -4804,12 +4785,12 @@
 00766660	proven	auto_network	network	27	4/4	350	known	SessionMessage_COMMANDBUILDING_INFERIORLIST_Construct	f00c64246d28	9b21bcd44a47
 007666C0	proven	auto_network	network	43	4/4	350	known	SessionMessage_SESSION_MANAGER_Construct	1ce5a5b9dd1b	d85ae2f1394a
 007668E0	proven	auto_network	network	21	4/4	350	known	NetEntityCreateMessage_Destruct	3fadd4813d92	61c6a4dda941
-00766930	proven	auto_network	network	24	0/0	350	by hand	function_766930	a0dc1840a30a	e276b673f112
+00766930	proven	shared_containers_pairvector_throwlengtherror	containers	24	0/0	350	by hand	PairVector_ThrowLengthError	a0dc1840a30a	e276b673f112
 007669F0	proven	auto_network	network	27	6/6	350	known	function_7669F0	81e542ee8277	08da455d2cd3
 00766D00	proven	auto_network	network	40	4/4	350	known	SessionMessage66_Construct	43345a198c4b	76969d8f0ff3
 00766D90	proven	auto_network	network	4	0/0	350	known	SessionMessage66_MatchesType	cecc6e93b36a	7e06d6127834
 00766DA0	proven	auto_network	network	36	6/6	350	known	SessionMessage66_Destroy	dd662f95c5c4	778b87b0e97b
-00766E30	proven	auto_network	network	75	14/14	956	known	function_766E30	85d88e0b6933	3ba30f426885
+00766E30	proven	auto_shared_containers	containers	75	14/14	956	known	PairVector_Resize	85d88e0b6933	3ba30f426885
 00766EF0	proven	auto_network	network	24	0/0	350	known	SessionMessage_MOTHERSHIP_CREATE_ConstructForRead	c86b4767b41c	35124b5d9031
 00766F60	proven	auto_network	network	24	0/0	350	known	NetEntityCreateMessage_ConstructForRead	50c1936105a1	4e219b783541
 007673B0	proven	auto_network	network	34	4/4	350	known	SessionMessage_VOICEDATA_Construct	a42274d6d28c	cff13446d6a2
@@ -4851,8 +4832,6 @@
 0076AA00	proven	auto_network	network	22	4/4	350	known	Session_UpdateTransport	b48f34a248d5	a9cad97960c0
 0076B200	proven	auto_mixed	shared	8	2/2	350	known	OptionalBuffer_Destruct	28e63f4869d9	c82d5db9e4a5
 0076B220	proven	auto_network	network	17	4/4	350	known	function_76B220	7528c506fc9c	35d1ced4cdaf
-0076B320	proven	auto_network	network	11	0/0	350	known	MNetwork_LockIncomingPeers	2f452b2cf625	8e729922492b
-0076B350	proven	auto_network	network	11	0/0	350	known	MNetwork_LockRemovalQueue	c94f1462497c	ad4380a31412
 0076B400	proven	auto_network	network	9	2/2	350	known	SessionStartGate_TickCounter	b33dfc0ecb2c	2ef27f72b802
 0076B670	proven	auto_network	network	48	2/2	350	known	SessionMessage05_BuildServerInfo	cbcc370761a1	4e187bcc2ef3
 0076B760	proven	auto_network	network	81	4/4	350	by hand	SessionMessage04_BuildAddPlayer	6c8a04e5adc9	3599f918c536
@@ -4871,7 +4850,7 @@
 0076C500	weak	auto_network	network	32	1/6	801	known	Session_BroadcastQueuedMessages	0f67c2d1b6a2	deff6490d088
 0076C560	proven	auto_network	network	23	10/10	350	known	Session_AllRemotePlayersInState	4f7e673c3a3c	9691a9814274
 0076C5A0	proven	auto_network	network	27	6/6	150	known	Session_ClearReceiveQueue	3854e4179d5d	15763336a1ff
-0076C600	proven	auto_network	network	94	23/24	2116	known	Session_DrainMessageQueue	1b50685a9315	bc6230769e3a
+0076C600	proven	auto_network	network	94	23/24	2116	by hand	Session_DrainMessageQueue	1b50685a9315	bc6230769e3a
 0076C740	proven	auto_network	network	27	4/4	350	known	SessionHostInfo_Classify	c9ef8e844767	54943681e68d
 0076C790	proven	auto_network	network	7	0/0	224	known	Session_KickPlayerPeer	feb131982450	8d8e732ca97b
 0076C840	proven	auto_network	network	94	20/20	1005	known	Session_HostSelectPlayer	18dfa79c16ce	270820444861
@@ -4923,12 +4902,12 @@
 0076E710	proven	auto_network	network	16	4/4	350	known	Session_ReceiveSceneName	d0e876f9ede7	0c12ddf6c2b3
 0076E750	proven	auto_network	network	35	0/0	194	known	Session_BroadcastMovCamAddInterpolator	06845fe64801	85c58a62ae02
 0076E7F0	proven	auto_network	network	37	15/16	1418	known	WideString_MatchesAt	90aa35a59f6f	320498167456
-0076EB40	proven	auto_network	network	19	5/6	172	known	function_76EB40	76327a3f6401	51773d9d6e0e
+0076EB40	proven	auto_shared_containers	containers	19	5/6	172	known	Pod10Range_UninitializedCopy	76327a3f6401	51773d9d6e0e
 0076EDE0	weak	auto_mission	mission	111	2/8	1402	known	GameEmbeddedState_Construct	df661532320f	63f78e177156
 0076F000	proven	auto_mission	mission	61	10/10	224	known	GameEmbedded_DestroyActualStorage	13a50a9747d8	055485865ae9
 0076F0E0	proven	auto_network	network	78	14/14	305	known	Session_RefreshFromOnlineSession	38c852ebb96e	1453075208e2
 0076F210	proven	auto_network	network	25	12/12	975	known	Session_StepEntityReplication	60637ca1b293	5d85b833b4a7
-0076F280	proven	auto_network	network	14	2/2	350	known	function_76F280	8417fe5a0d04	63a78e16055e
+0076F280	proven	auto_shared_containers	containers	14	2/2	350	known	SboStringRecord_Destroy	8417fe5a0d04	63a78e16055e
 0076F2B0	proven	auto_network	network	61	18/20	800	known	Session_ReassignPeerUnits	cffb3cb2349b	b542cd93efa0
 0076F360	proven	auto_network	network	44	4/4	925	known	Session_CollectIncompatibleClients	2bc387d9148f	78c4c99865e9
 0076F400	proven	auto_network	network	65	9/10	1542	known	Session_AllPeersSceneChecked	2d372e05f45d	5ebbaa42310a
@@ -4958,7 +4937,7 @@
 00770C50	proven	auto_network	network	70	20/20	1418	known	Session_SendToUnmutedPlayers	704e1f41c2d3	4b4ae1bcefdc
 00770D40	proven	auto_network	network	78	22/26	1412	known	Session_SendToTeamUnmuted	182b8b358cbc	102d73a5984e
 00770E40	proven	auto_network	network	3	0/0	206	known	Session_SetModeHost	cf9e739b0208	aeed135cead5
-00770E50	proven	auto_network	network	90	16/16	808	by hand	WideString_Substring	d0e52935dc8a	c6468997dfa2
+00770E50	proven	shared_strings_wide_string_substring	strings	90	16/16	808	by hand	WideString_Substring	d0e52935dc8a	c6468997dfa2
 00770FF0	proven	auto_network	network	75	7/8	1407	known	SessionMessage08_BuildSceneName	46c2db37eed4	50372eb09ec1
 007710E0	weak	auto_network	network	53	3/4	1405	known	SessionMessage18_BuildSubScene	96c730c2cf8b	ac8b897531c4
 00771190	weak	auto_network	network	51	3/4	1405	known	SessionMessage09_BuildSceneIndex	c10664005332	e4997f16b514
@@ -4999,20 +4978,20 @@
 007735B0	proven	auto_network	network	27	4/4	350	passed	Session_HostClearAllSelections	af6a8b1fb022	8ba549f84136
 00773860	proven	auto_network	network	539	114/138	1448	by hand	Session_SendGameSetupMessage	2a8dde12ee1c	873f3b261ee1
 007740B0	weak	auto_network	network	45	2/4	1402	known	function_7740B0	28dccf281b8e	ff8ab8a40adc
-00774150	proven	auto_network	network	77	7/8	1409	known	function_774150	4110fe4fe2fd	5752a25a7ad9
+00774150	proven	auto_shared_containers	containers	77	7/8	1409	known	Pod10Vector_CopyConstruct	4110fe4fe2fd	5752a25a7ad9
 00774280	proven	auto_network	network	92	17/20	769	known	function_774280	fe0f89f27317	dceaf6999507
 007746F0	proven	auto_network	network	255	28/34	1418	known	Session_ReceiveSessionManager	677bd1d72f80	6d5140bf7f68
 00774AB0	weak	auto_ocean	network	171	18/26	4128	known	Session_OnPeerAdded	4e0dfcc17ff7	b76686e44f62
 00774DC0	proven	auto_network	network	29	0/0	266	known	SessionMessage_VOICEDATA_ConstructFromPacket	bf78870091d4	1642f247c2fa
 00774E30	proven	auto_network	network	86	10/10	1411	known	Session_SendLocalVoice	164d6b1337c8	59de1c00e986
 00774F40	weak	auto_network	network	27	1/2	1402	known	function_774F40	7ae0b2f1c572	4745766cffd6
-007750E0	proven	auto_network	network	41	0/0	232	known	function_7750E0	3b7cce11ccc3	14267dcbd536
+007750E0	proven	auto_shared_containers	containers	41	0/0	232	known	NativeStringList_CopyConstruct	3b7cce11ccc3	14267dcbd536
 00775160	proven	auto_network	network	101	8/8	150	known	SessionHostInfo_BuildBlob	a179df957e8b	8c2e998695b4
 007752D0	weak	auto_network	network	838	55/80	611	by hand	MMultiPlayer_ServerAddPlayer	22c81d49de90	b71ead73ea92
 00776050	proven	auto_network	network	135	28/34	1539	known	function_776050	35d8dbee3798	ccd3e4b25c90
 00776230	weak	auto_network	network	187	25/40	1095	known	PeerManager_PumpMessageQueues	25ca415da957	2ade11bf0fbd
-00776540	weak	auto_network	network	33	1/4	459	known	function_776540	4b05773ff9b8	65ed6ecdd48a
-007767F0	weak	auto_network	network	45	2/4	1402	known	function_7767F0	5bbfc5a5f282	50f209642558
+00776540	weak	auto_shared_containers	containers	33	1/4	459	known	NestedStringList_Clear	4b05773ff9b8	65ed6ecdd48a
+007767F0	weak	auto_shared_containers	containers	45	2/4	1402	known	NestedStringList_AllocateNode	5bbfc5a5f282	50f209642558
 00776930	weak	auto_network	network	1125	38/144	299	known	SessionHostInfo_CheckDlc	c3099f6dbb4a	7ede9eb77ffa
 00777820	proven	auto_network	network	10	2/2	350	known	Session_ReceiveHint	b0d20d7a157f	bb847d97b6c8
 00777850	weak	auto_network	network	1071	189/200	191	by hand	Session_PumpReceiveQueue	a68baa81262d	50bc0ac46145
@@ -5028,7 +5007,7 @@
 00778780	proven	auto_sound	sound	20	4/4	953	known	VoiceMuteTable_SetMuted	6f15b226f398	fb275fcc2d07
 007787C0	proven	auto_sound	sound	20	4/4	350	known	VoiceMuteTable_ClearMuted	282438be2246	d5aeb3bddc69
 00778860	proven	auto_scene	scene	11	2/2	350	by hand	Unit_DirectorPathObject0	d24141bdd401	d84166f4924d
-007789D0	proven	auto_network	network	15	4/4	350	known	function_7789D0	bf39e6b70fdd	ec1e12b939fa
+007789D0	proven	auto_shared_math	math	15	4/4	350	known	Math_ClampedAcos	bf39e6b70fdd	ec1e12b939fa
 007796F0	proven	auto_network	network	22	0/0	350	known	SessionMessage_ROLEOWNER_Construct	efe4af4e5d99	0d9e006ae047
 00779780	proven	auto_network	network	15	0/0	350	known	SessionMessage_ConstructEntityRelease	e01d611c44f9	4c07c1bdde70
 00779820	proven	auto_ai	AI	12	6/6	350	known	Entity_SharesUnitGroup	38292bc366f1	7c703cf3dafd
@@ -5049,7 +5028,7 @@
 0077A080	proven	auto_network	network	93	4/4	350	known	SessionMessage_FORMATION_SET_Construct	d0bccf9f90da	574b98487627
 0077A1A0	proven	auto_network	network	51	0/0	350	by hand	SessionMessage_FORMATION_SET_Write	57192c4cdc15	8dcc060cfad5
 0077A220	proven	auto_network	network	79	0/0	350	known	SessionMessage_FORMATION_SET_Read	abc40933c273	835c9b16d543
-0077A5D0	proven	auto_network	network	42	12/12	350	known	Unit_ApplyRoleOwnerSlots	5ab391cb9956	2d6c703895ec
+0077A5D0	proven	auto_shared_units	units	42	12/12	350	known	Unit_ApplyRoleOwnerSlots	5ab391cb9956	2d6c703895ec
 0077B030	proven	auto_mixed	shared	11	2/2	350	passed	FreeVectorC	2bdf4d8d931e	fd8d60ca66dc
 0077B050	proven	auto_scene	scene	40	4/4	350	known	Entity_UpdateCommandTargetPosition	b9975fc7dad2	dc2bb940c4f3
 0077B280	proven	auto_network	network	301	52/52	200	by hand	Replication_BuildSyncDelta	fbfe2a265cef	7993abc9741c
@@ -5082,7 +5061,7 @@
 0077EB50	proven	auto_network	network	60	0/0	350	known	NetEntity_AddPeerHolder	f2dec0fcad20	017ecc268d1d
 0077F090	proven	auto_network	network	25	10/10	953	known	Replication_FlagRemotePlayers	5d16cf581f23	af53a7e51015
 0077F0E0	proven	auto_ships	ships	114	14/14	955	known	UnitOwnerEntity_ActivateAndRegister	830b99acae58	1b290b8fb509
-0077F2D0	proven	auto_network	network	46	12/12	1027	known	Unit_AssignSingleDeviceRole	6f2bf72f4db9	279b37affe55
+0077F2D0	proven	auto_shared_units	units	46	12/12	1027	known	Unit_AssignSingleDeviceRole	6f2bf72f4db9	279b37affe55
 0077F5E0	weak	auto_network	network	140	3/22	1404	known	Replication_DrainChildQueues	ac71f2d6ccf3	137e3fbd1aa3
 0077F7B0	weak	auto_scene	scene	95	5/10	1413	known	Unit_ApplyDelayedEntityMessage	a807bd28c20c	9639e70329fa
 0077F940	weak	auto_ai	AI	126	22/40	1708	known	UnitGroup_JoinOrMerge	cb1d3ac939ac	7a5cfe7979d2
@@ -5101,8 +5080,8 @@
 007810E0	proven	auto_mixed	shared	2	0/0	150	known	function_7810E0	e5787572f331	5a3f583aabd1
 00781350	proven	auto_mixed	shared	24	2/2	150	known	function_781350	1b3b48e82db0	b24ee1b667c7
 007813B0	weak	auto_network	network	38	1/2	681	known	NetTableSyncCreate_CreateEntity	ce994d7de5de	17e4cb4baacc
-00781430	proven	auto_network	network	54	5/6	1406	known	NetTableKey_SetString	e893f30d2cd2	1260379b1e7c
-00781540	weak	auto_network	network	30	3/4	1405	known	NetTableSyncEntity_CopyName	b3e5fca8295b	12013af215d0
+00781430	proven	auto_shared_lua	lua	54	5/6	1406	known	TableKey_SetString	e893f30d2cd2	1260379b1e7c
+00781540	weak	auto_shared_lua	lua	30	3/4	1405	known	TableEntry_CopyName	b3e5fca8295b	12013af215d0
 00781590	proven	auto_network	network	136	10/12	741	known	NetTableSyncMessage_Write	89d35a20a129	319cc6c2196b
 00781F20	proven	auto_script	script	25	2/2	678	known	function_781F20	1af978c3916b	714916093683
 00782020	weak	auto_network	network	438	7/58	2315	passed	MultiScore_SyncToPeer	a31405b4ca44	b9f82c0b8c07
@@ -5144,7 +5123,7 @@
 007850E0	proven	auto_network	network	41	12/12	350	known	MNetworkClient_CheckServerSilence	5a80af9f3810	9c9e121ad20a
 00785170	weak	auto_network	network	139	18/24	127	known	MNetworkClient_ClearHostLists	4c34ebc0f4ab	218ac25de792
 00785330	proven	auto_network	network	13	0/0	150	known	MNetworkClient_ClearHostsAndBeginLanSearch	f07734791005	07389241ee52
-007853F0	proven	auto_network	network	24	0/0	350	known	function_7853F0	487a3192e1c9	320255b04308
+007853F0	proven	auto_shared_containers	containers	24	0/0	350	known	ScalarVector_ThrowLengthError	487a3192e1c9	320255b04308
 00785790	proven	auto_network	network	34	0/0	350	known	MNetwork_QueueIncomingPeer	32d0c2863bd8	a4bcfb4605b2
 007857F0	proven	auto_network	network	73	10/12	286	known	MNetwork_QueuePeerRemoval	799cce1f8952	dbe14b0627ae
 007858C0	weak	auto_network	network	222	12/38	222	passed	MNetwork_ReceivePacket	33ec889d1122	dfd761fb420b
@@ -5157,7 +5136,7 @@
 00786010	proven	auto_network	network	5	0/0	350	known	GamePeerRows_GetRowQuality	a016939ccfad	927ec885000b
 00786030	proven	auto_network	network	67	15/16	1414	known	Session_AveragePeerQuality	039745ff926d	875ccd30b0cb
 00786150	proven	auto_network	network	98	14/14	865	known	GamePeerRow_SendConnTestProbes	820a99a4535e	ca79427b4730
-007862C0	proven	auto_network	network	58	12/12	350	known	SmoothedRemainderTriplet_Update	e77e537014d0	4611bcc0e40b
+007862C0	proven	auto_shared_math	math	58	12/12	350	known	SmoothedRemainderTriplet_Update	e77e537014d0	4611bcc0e40b
 00786390	proven	auto_network	network	85	0/0	350	known	SessionMessage_CONNSTATE_ConstructFromRows	8d7726033f39	83856f65344b
 007864E0	proven	auto_network	network	50	17/18	1415	known	GamePeerRows_AddPeer	3e3740071b25	6beb43a8c14d
 007865D0	proven	auto_network	network	61	6/6	350	known	GamePeerRow_UpdateQuality	d29a608db504	7df2474768db
@@ -5169,11 +5148,11 @@
 00788380	proven	auto_network	network	81	8/8	1408	known	NetworkPacketStatistics_FormatField	3c41e5edb49e	3236190bdbdf
 007884D0	weak	auto_network	network	1179	83/108	255	by hand	NetworkPacketStatistics_WriteCsvRow	afa3cd2445d0	e05d69a6c8a6
 00789560	proven	auto_network	network	928	85/104	257	by hand	NetworkPacketStatistics_StartCsvLog	b782f28766c1	d49d39d392d4
-0078A360	proven	auto_network	network	24	0/0	350	known	function_78A360	2c35faeae144	f70b05996d82
-0078B090	proven	auto_network	network	216	25/26	1415	known	function_78B090	ab8403f8dc71	b9ccb47911bb
-0078B400	proven	auto_network	network	70	7/8	1420	known	function_78B400	d0870bdbd17a	050f564b4abc
-0078B6B0	proven	auto_network	network	241	60/64	2051	known	function_78B6B0	166874477d93	1425e67a8fba
-0078B980	proven	auto_network	network	47	0/0	331	known	function_78B980	16e5513bf16f	7c5b1fff5082
+0078A360	proven	auto_shared_containers	containers	24	0/0	350	known	DwordVector_ThrowLengthError	2c35faeae144	f70b05996d82
+0078B090	proven	auto_shared_containers	containers	216	25/26	1415	known	DwordVector_InsertN	ab8403f8dc71	b9ccb47911bb
+0078B400	proven	auto_shared_containers	containers	70	7/8	1420	known	DwordVector_CopyConstruct	d0870bdbd17a	050f564b4abc
+0078B6B0	proven	auto_shared_containers	containers	241	60/64	2051	known	VectorMap_EraseNode	166874477d93	1425e67a8fba
+0078B980	proven	auto_shared_containers	containers	47	0/0	331	known	VectorMap_AllocateNode	16e5513bf16f	7c5b1fff5082
 0078C0E0	proven	auto_network	network	78	12/14	1410	known	function_78C0E0	0b2d73bf4265	835330c693d3
 0078C280	proven	auto_network	network	103	12/12	260	by hand	NetworkPacketStatistics_Destruct	1ee883b01fe1	6930ece25a37
 0078C400	weak	auto_network	network	216	8/12	194	by hand	NetworkPacketStatistics_Construct	400a9f2b3459	db4f37fd1a4d
@@ -5441,21 +5420,21 @@
 007B2D80	proven	auto_scene	scene	18	0/0	350	known	OwnedPointsPathSource_ConstructEmpty	ce8e11b8be8a	97a7b35e56b1
 007B2DD0	proven	auto_scene	scene	42	2/2	350	known	OwnedPointsPathSource_Load	8a6afbd67e03	1c5d68ae0e45
 007B2EC0	weak	auto_save	save	103	3/8	601	known	PathSource_CreateFromArchiveKind	ea7c269226c4	291397b0c1c8
-007B3200	proven	auto_network	network	34	0/0	350	known	NetPath_Construct	aef6675dcb03	17ce07da5926
-007B32B0	proven	auto_network	network	2	0/0	350	known	NetPath_GetClassName	81302b863e6d	23af61e1892a
+007B3200	proven	auto_shared_scene	scene	34	0/0	350	known	NetPath_Construct	aef6675dcb03	17ce07da5926
+007B32B0	proven	auto_shared_scene	scene	2	0/0	350	known	NetPath_GetClassName	81302b863e6d	23af61e1892a
 007B32F0	proven	auto_mixed	shared	2	0/0	150	known	function_7B32F0	1e19c5677862	bfc2540e2fdd
 007B3300	proven	auto_mixed	shared	2	0/0	150	known	function_7B3300	e08cabe74031	cf0e266a5f81
 007B3310	proven	auto_mixed	shared	2	0/0	150	known	function_7B3310	438432f8e05e	7f25e551995c
 007B3360	proven	auto_mixed	shared	2	0/0	150	known	function_7B3360	8cebf4b433d4	c89b236a07b8
-007B3370	proven	auto_network	network	13	0/0	350	known	NetPath_RegisterInWorldLists	08f7d720240c	75a7fbb40acb
-007B33A0	proven	auto_network	network	33	10/12	455	known	NetPath_UnregisterFromWorldLists	d809aff72955	75fafeb78aa2
+007B3370	proven	auto_shared_scene	scene	13	0/0	350	known	NetPath_RegisterInWorldLists	08f7d720240c	75a7fbb40acb
+007B33A0	proven	auto_shared_scene	scene	33	10/12	455	known	NetPath_UnregisterFromWorldLists	d809aff72955	75fafeb78aa2
 007B3450	proven	auto_mixed	shared	21	2/2	150	known	function_7B3450	d2b569cf3e4a	7c1d4f2a2011
 007B34B0	proven	auto_mixed	shared	21	0/0	350	known	Point3PtrArray_AddPoint	c48c2683e8e8	9878729adced
 007B34F0	proven	auto_scene	scene	164	21/26	210	known	ScenePath_LoadSourceHolder	9c45963836f2	e79051164495
 007B3730	proven	auto_camera_and_input	camera and input	113	13/14	606	known	CameraPath_LoadPathPoints	83a18c3717ac	d81f10cb4989
 007B38D0	proven	auto_scene	scene	21	4/4	953	passed	ScenePathEntity_LoadHolderProperties	d45f4f0af52f	ee6c0457d1b0
 007B3920	proven	auto_scene	scene	9	0/0	350	passed	EntityPath_ActivateLoadPoints	4b414d815156	871d4cb5f35c
-007B3940	proven	auto_network	network	9	0/0	350	passed	NetPath_ActivateLoadPoints	555a5071ebdf	a1bd5d446c8e
+007B3940	proven	auto_shared_scene	scene	9	0/0	350	passed	NetPath_ActivateLoadPoints	555a5071ebdf	a1bd5d446c8e
 007B3960	weak	auto_network	network	38	1/2	1144	passed	NetPath_SendCreateMessage	bd3e443fcf4c	795a3d79db3f
 007B3A00	weak	auto_network	network	38	1/2	1402	known	SessionMessage_PATH_CREATE_CreateEntity	bf423239de25	7294057e1dc5
 007B3A80	proven	auto_camera_and_input	camera and input	9	0/0	150	passed	CameraPath_Activate	55d06b86e80d	1e566cd4276c
@@ -5520,7 +5499,7 @@
 007B7E70	proven	auto_ai	AI	55	4/4	802	known	BotTask_BuildDebugString	91ea089883d8	b19c7591a98e
 007B7F20	proven	auto_ai	AI	38	2/2	951	known	BotTaskRocket_DebugName	4863184b0446	a1ecf03d9d0d
 007B80A0	proven	auto_ai	AI	8	4/4	350	known	Target_FlagE4SetOrGlobalF874FD	f626a9c29275	daa2bece2f24
-007B8550	proven	auto_network	network	76	28/28	350	known	IndexBlock_DecrementAll	a7b08e75ff74	4511c5501726
+007B8550	proven	auto_shared_containers	containers	76	28/28	350	known	IndexBlock_DecrementAll	a7b08e75ff74	4511c5501726
 007B8A80	weak	auto_mixed	shared	2	0/0	6	known	VehicleClass_GetOrCreateThunk	c4b57d225a77	3c156573c81d
 007B8EE0	proven	auto_ai	AI	2	0/0	350	known	function_7B8EE0	8182dae29a8c	509f14552535
 007B9000	proven	auto_ai	AI	2	0/0	350	known	function_7B9000	8a85be2308a4	ae2140c1ad5a
@@ -5567,7 +5546,6 @@
 007C9290	proven	auto_effects	effects	76	15/16	1623	known	PlaneEngineEffectVector_Resize	c439d368e482	e933c50bc2ed
 007C93B0	proven	auto_planes	planes	31	0/0	350	known	function_7C93B0	aa4b6618a5f9	7ea9b14b087e
 007C95A0	weak	auto_planes	planes	138	18/24	1425	known	Plane_SEntityInitPassCHelper	e7553016556a	87f791e23eed
-007C9860	proven	auto_save	save	813	4/4	166	known	Plane_SaveToArchive	4f078ef080d8	696e80dc707e
 007CAAD0	proven	auto_effects	effects	254	16/20	849	known	Plane_SpawnDebrisParts	27e90cefba66	e147c578bb72
 007CB7F0	proven	auto_ocean	ocean	139	37/38	2146	known	Plane_OnWaterContact	a5ba29a4fe1a	f4526cc651be
 007CBA50	proven	auto_ocean	ocean	361	67/72	685	known	Plane_WaterSurfaceStep	c5d5fcc1517e	be461fb5044b
@@ -5580,7 +5558,6 @@
 007CCD80	proven	auto_ocean	ocean	31	0/0	196	known	function_7CCD80	d9543091d0d0	788769ab14d8
 007CD2E0	proven	auto_effects	effects	1	0/-1	286	passed	PlaneEngineEffectVector_DestroyRecords_7CD2E0	7a1c6e585e40	1bcac04a2b81
 007CD2F0	proven	auto_ocean	ocean	44	6/6	350	known	PlaneBowWaveDefinition_FillRetainedCopies	bcf09cdb08cd	e7a7b0535054
-007CD520	proven	auto_planes	planes	41	0/0	350	known	PlaneFxComponent_Construct	c0dc1c5581c4	03ca7ed1cac9
 007CD5E0	weak	auto_planes	planes	202	14/30	3810	known	Plane_ScanModelPartRecords	7484f0d9f31f	142a2641aeeb
 007CDA90	proven	auto_ocean	ocean	24	0/0	350	by hand	function_7CDA90	59a87874d9ae	2a3c61d75068
 007CDB00	proven	auto_planes	planes	24	0/0	350	by hand	function_7CDB00	5dd530b75fd8	ab9978bc141c
@@ -5606,12 +5583,7 @@
 007D5890	proven	auto_ocean	ocean	148	16/20	677	known	Plane_CreateBowWaveEffects	90e8ba364925	c86f39576f41
 007D5D20	untested	auto_mixed	planes	1634	2/160	0	known	Plane_ReadPropertyBag	4b80e31fafbc	1f0d2457b84c
 007D79F0	proven	auto_mixed	shared	11	2/2	350	known	Vt00D06844_ScalarDeletingDestruct	6928598f50c5	98f9079c8e0b
-007D7A10	proven	auto_planes	planes	9	2/2	350	known	OwnedPtrHolder_Destruct	5d41a14f70f5	4fb25605448a
 007D7A80	proven	auto_mixed	shared	2	0/0	350	by hand	function_7D7A80	e147301ce2f0	f6a3af892395
-007D7EA0	proven	auto_planes	planes	72	0/0	350	known	PlaneFlightController_Construct	73a9c18d62e5	372f7236830e
-007D7FF0	proven	auto_planes	planes	18	4/4	350	known	function_7D7FF0	555521de4905	6376ebb052de
-007D9B70	proven	auto_save	save	46	0/0	350	known	PlaneFlightController_SaveToArchive	7bfc82aeaf87	0745a2252def
-007DB430	proven	auto_save	save	50	0/0	350	known	PlaneFlightController_LoadFromArchive	a7a3a0a0f1f6	25ad73ceb807
 007DCDD0	proven	auto_ocean	ocean	800	81/84	2044	by hand	PlaneFlight_WaterSurfaceLaw	c09914c139e2	b759f6ea76c9
 007DD9B0	proven	auto_planes	planes	19	0/0	150	known	MPlaneFighter_Construct	492b5122f3c9	2f5fd78ef3bd
 007DDAE0	weak	auto_planes	planes	40	1/2	601	known	MPlaneFighterClass_Create	e9532d5ba7e2	0903cfdc5a79
@@ -5648,8 +5620,6 @@
 007EAE30	weak	auto_effects	effects	137	17/22	1413	known	EffectHolder_EnsureStarted	1827003d3ef1	e765b8195750
 007EB0E0	proven	auto_effects	effects	38	10/10	958	known	PlaneFxComponent_StopAllEffects	ba48a12b9fae	8b7411c2f650
 007EB380	proven	auto_planes	planes	833	110/118	2624	by hand	PlaneFxComponent_Step	bd0e1e952b8b	a1526d4111aa
-007EC490	proven	auto_planes	planes	81	10/10	150	known	PlaneFxComponent_Destruct	ee7cf7879bc4	70a718619bce
-007EC5A0	weak	auto_planes	planes	541	72/96	856	known	PlaneFxComponent_LoadFromClass	2db97394b505	03d9e607353f
 007ECFD0	proven	auto_ai	AI	2	0/0	350	known	PlaneSquadron_GetAiCommandBlock	8871f71b9d93	6c487327d717
 007ED000	proven	auto_mixed	shared	1	0/-1	350	known	plane_squadron_noop	86cf5783da5c	f037a67973fa
 007ED260	proven	auto_ai	AI	83	27/28	1421	by hand	PlaneSquadron_AssignFormationIndices	d081aa79a890	81a7c461f865
@@ -5669,7 +5639,6 @@
 007EF6F0	proven	auto_mixed	shared	14	0/0	350	passed	LeaderPromotionMessage_Write	74732f17491a	344b66b7a00e
 007EF8B0	proven	auto_mission	mission	19	0/0	350	known	CommandRecord_InitWithTarget	7a5f7fe158f5	626ea3dad8d9
 007EF8F0	proven	auto_scene	scene	67	8/8	350	known	World_ClampPointToMapBounds	60dc7ce61507	5ea83a4f7c8c
-007EF9D0	proven	auto_planes	planes	32	0/0	150	known	PlaneSquadron_Destruct	2dbcd02d19dc	1a70d4c51396
 007EFA90	proven	auto_planes	planes	2	0/0	350	known	PlaneSquadron_GetField1E4	ac713483135f	db4998b250cf
 007EFAD0	proven	auto_planes	planes	2	0/0	150	known	function_7EFAD0	473bd9ed485a	88d78486b246
 007EFAE0	proven	auto_planes	planes	2	0/0	150	known	function_7EFAE0	9b703c4ddf5d	3b14482ec28f
@@ -5684,7 +5653,6 @@
 007F1FE0	proven	auto_planes	planes	189	25/28	1923	by hand	PlaneSquadron_BeginOrderSpeed	547b2f8e8d69	1ee6d238fa70
 007F23A0	proven	auto_ai	AI	345	28/28	1006	by hand	PlaneSquadron_FormationStationPoint	443a45217a6a	b0e8a4487c63
 007F2BD0	proven	auto_ai	AI	35	0/0	350	known	PilotBotSettings_Init	eab03b758e41	4e97321eebd0
-007F2C60	proven	auto_planes	planes	87	0/0	150	known	PlaneSquadronTickableEntity_Construct	eb650a8ae41a	9e6332340294
 007F3500	proven	auto_planes	planes	67	0/-1	150	known	PlaneSquadron_CloneFrom	0f358602ad97	bd56d46650c1
 007F3A60	proven	auto_planes	planes	52	0/-1	215	known	PlaneSquadron_ReleaseControlledUnit	e7537a74a712	657eb6ee19f1
 007F4580	weak	auto_script	script	415	5/54	604	passed	PlaneSquadron_AttachLuaSelfAndSpawnPlanes	5cbab46d68cb	c2a5a45bf471
@@ -5700,7 +5668,7 @@
 007F7CF0	proven	auto_network	network	31	2/2	350	passed	SessionMessageByteVec3Word_WriteBits	630347abad96	1c965274d8fd
 007F7D40	proven	auto_network	network	31	2/2	350	passed	SessionMessageByteVec3Word_ReadBits	72c29a77fe33	2e4ee69bbdd9
 007F8180	proven	auto_mission	mission	28	6/6	350	known	GameParticipant_ReleaseReferences	3391122dc9b5	a223c447af4d
-007F81C0	proven	auto_network	network	33	8/8	350	known	NoseArt_SetSelection	3708e9930e05	1edf18b2dac6
+007F81C0	proven	auto_shared_units	units	33	8/8	350	known	NoseArt_SetSelection	3708e9930e05	1edf18b2dac6
 007F8210	proven	auto_network	network	29	4/4	350	known	Session_ReceiveMessageE3	ee9d2f61ba4c	12d74a99eb8e
 007F8390	weak	auto_scene	scene	19	2/4	1402	known	AllocateNativeFileblockGateNode	7e54c6cb0f4c	76c5c6a7c46f
 007F8650	weak	auto_scene	scene	23	6/6	16	known	function_7F8650	99ff2fcfe1bb	49d53a915d82
@@ -5719,7 +5687,7 @@
 007FAE60	proven	auto_menu	menu	2	0/0	150	passed	function_7FAE60	887f8074ccc1	b9af62bc1af7
 007FB340	weak	auto_save	save	26	3/6	776	known	ProfileBonusVector_DestroyStorage	c10acb0b1835	a6be1965d2f8
 007FB990	weak	auto_weapons	weapons	56	4/6	362	known	Profile_FlushPendingUnlocks	203d837dc25d	3cad75eef47d
-007FBA30	proven	auto_network	network	67	8/8	136	known	ByteListRecord_Assign	8c71aa97c167	81f84382efdb
+007FBA30	proven	auto_shared_containers	containers	67	8/8	136	known	ByteListRecord_Assign	8c71aa97c167	81f84382efdb
 007FBE20	proven	auto_menu	menu	47	8/8	834	known	AwardTracker_RecordAtLeast	50579f1abea9	6a1f2f5cd217
 007FC370	proven	auto_save	save	87	8/8	1406	known	PlayerProfile_CheckpointVehicleClassValid	941ffc91babb	8e0ae0c25f7f
 007FC4C0	proven	auto_scene	scene	264	50/56	1095	by hand	Profile_IsUnlockSatisfied	b2902a762e1e	71af9541f3dd
@@ -5791,9 +5759,7 @@
 0080ACF0	proven	auto_weapons	weapons	20	0/0	150	known	RocketProjectile_Destruct	48f7df2f9e67	5e18adde02b2
 0080D690	proven	auto_scene	scene	28	0/0	350	known	EntityPath_Construct	1878674fbb47	d97ea5e0df5d
 0080D700	proven	auto_scene	scene	24	0/0	150	known	EntityPath_Destruct	f24dffd85369	9c65f5e295b9
-0080D9B0	proven	auto_planes	planes	17	6/6	350	known	UnitOrderRing_SetThrottleImmediate	44bf6bbbfecd	e856f7ba215b
 0080E0F0	proven	auto_ships	ships	2	0/0	350	known	UnitInstance_GetBodyAxisSpeed	bfe9460db46a	e30161d09625
-0080E190	proven	auto_ai	AI	5	0/0	350	known	UnitOrderRing_SetWriteSlotParamB	868041865fdf	7459ba8856dd
 0080E240	proven	auto_ships	ships	28	4/4	350	known	ShipSyncState_GetOrCreate	5dc6f58cb287	69f5aba62a05
 0080E2C0	proven	auto_network	network	44	0/0	350	known	SessionMessage_SHIP_CREATE_ConstructForRead	0b4a6562044e	cc0da1992c5f
 0080E380	proven	auto_network	network	11	0/0	350	known	SessionMessage_SHIP_CREATE_Destruct	45d788acac13	6c7319133faf
@@ -5808,8 +5774,6 @@
 0080FCF0	proven	auto_network	network	45	4/4	350	known	SessionMessage_SHIP_GUNS_SYNC_Construct	b0272260e94f	c0a42645af39
 0080FF80	proven	auto_effects	effects	21	0/0	350	known	UnitMessage_HullImpactEffect_Construct	3e229a06d5ef	ea6e2eb89686
 00810010	proven	auto_ships	ships	2	0/0	350	known	ship_motion_word_4f8	41df6f3d678c	7385e3994cb1
-00810160	proven	auto_render	render	15	0/0	350	known	UnitWake_CopySample24_Provisional	17fe03bf9710	6474f9e506cf
-00810190	proven	auto_render	render	303	30/30	847	known	UnitWake_AppendSample	a47f973a4135	8a7723cea951
 00810630	proven	auto_render	render	198	16/16	350	by hand	UnitWake_SampleAtDistance	c04b7f7691d7	7de3261af559
 00810DD0	proven	auto_ai	AI	49	6/6	1068	known	Ship_EnsureAiOwners	e8e2edc9b232	5b065bc0ec1c
 00811150	proven	auto_render	render	12	0/0	350	known	Unit_WakePointAtDistance	a91d4de25617	0c518d2a584b
@@ -5833,16 +5797,12 @@
 00814960	proven	auto_mixed	shared	36	6/6	350	known	LIBINST_find_float_equal	ee559363ad28	e2c3d7ec9baa
 008153E0	proven	auto_mixed	shared	38	9/10	1409	known	FloatArray_Reserve	d1cb2215e11e	64e5421dfb7b
 00815520	proven	auto_mission	mission	32	0/0	350	known	HelmCommand_WriteThrustAndTurn	6e1d84a0e470	6cdae5eaa04c
-00815600	proven	auto_ships	ships	28	2/2	350	known	UnitPoseHistoryRing_Construct	6effcdbd0cb3	194bbe5047f5
-00815680	proven	auto_ocean	ocean	135	2/2	350	known	UnitWake_CopySamples	0fb8a5386259	684bff9877fe
 00815AA0	proven	auto_effects	effects	191	40/40	641	known	UnitInstance_PublishEffectIntensity	a353bebdac44	0d1e4c9229d0
-00815E20	proven	auto_ocean	ocean	42	4/4	350	known	UnitWake_HandoffPoseAndTrail	aa6225151998	f4e587507b70
 00816990	proven	auto_ships	ships	35	0/0	190	passed	ShipUnit_SendCreateMessageToPeer	66ba146f2cdd	d616be55fe87
 00816B00	proven	auto_network	network	117	28/28	423	known	UnitInstance_SendShipSyncMessage	736093e7c1e0	97b78612d620
 00816C80	weak	auto_network	network	114	12/12	630	passed	UnitInstance_ApplyShipSyncMessage	8692a85f5732	20d347d6a10f
 00817380	proven	auto_menu	menu	29	6/6	41	known	Unit_BroadcastControlledPartFlag	6d759cfa91b0	202a21fde95e
 00818030	proven	auto_mixed	shared	61	20/24	1413	known	FloatArray_Resize	ff31f754ae32	426d03051d12
-00818100	proven	auto_effects	effects	3	0/0	350	known	UnitPoseHistoryRing_Destruct	adf2aa2f17c1	92a274ab4178
 00818110	weak	auto_effects	effects	118	15/22	1126	known	ShipExplosionFailureTask_Construct	eb9498b70ac0	8443c006d81e
 00818290	proven	auto_effects	effects	33	4/4	350	known	ShipExplosionFailureTask_Destruct	40aac23e55f6	80892a947993
 00818340	proven	auto_ships	ships	482	16/16	150	known	ShipUnit_DescribeState	0b8c383f9a54	ce37d73cfa90
@@ -6073,7 +6033,7 @@
 00859410	proven	auto_network	network	44	0/0	350	known	SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun	13915d768b05	cdb864ade74c
 00859950	proven	auto_weapons	weapons	68	6/6	956	known	gun_build_sync_delta	b8ba9295acbe	9750e41d20a0
 00859A20	proven	auto_weapons	weapons	65	8/8	955	known	TurningGun_WriteAimSnapshotFields	32cf5e6a057f	bdbc004e6933
-00859C60	proven	auto_network	network	9	2/2	350	known	Unit_IsDamaged	3342c1b7522a	2c360d236d3a
+00859C60	proven	auto_shared_units	units	9	2/2	350	known	Unit_IsDamaged	3342c1b7522a	2c360d236d3a
 00859C80	proven	auto_network	network	22	0/0	350	known	SessionMessage_T_GUN_TURN_SYNC_Write	a992efde82ea	8ae5e55b1df8
 00859FA0	proven	auto_network	network	25	0/0	350	known	SessionMessage_T_GUN_TURN_SYNC_Read	b043ffd7d77b	f0f95073add0
 0085A130	proven	auto_weapons	weapons	92	0/0	150	known	TurningGun_DebugDumpFields	53ab1f8c7ea4	11dab5e9bfd0
@@ -6338,7 +6298,7 @@
 00886900	proven	auto_script	script	11	0/0	209	known	MissionLua_RunGlobalScriptFolders	a2414765cc10	2692d8429d9c
 00886920	proven	auto_script	script	59	10/10	350	known	variant_clear	be8c9c5e2aa4	aa51b572dada
 008869D0	proven	auto_script	script	8	0/0	350	known	variant_set_number	853b6db18a05	32069bd916d4
-008869F0	proven	auto_network	network	8	0/0	350	known	variant_set_int	d80dd9d779a2	f0da906690c7
+008869F0	proven	auto_shared_lua	lua	8	0/0	350	known	variant_set_int	d80dd9d779a2	f0da906690c7
 00886A10	weak	auto_script	script	56	3/4	1406	known	variant_set_string	ebb4d12983ad	4c9dd28db56b
 00886B30	proven	auto_script	script	8	0/0	350	known	variant_set_pointer	e0ae0b16daaa	082c1e8462ad
 00886B50	weak	auto_script	script	56	1/2	1400	known	variant_set_map	c371a2e2c6e1	2a76743ad3eb
@@ -6591,7 +6551,7 @@
 008DD970	weak	auto_network	network	52	3/4	1405	known	SessionMessage60_ConstructObjRemovePosition	97da8bb549b4	776af039d273
 008DDA20	weak	auto_network	network	79	6/8	1408	known	SessionMessage61_ConstructObjCompleted	3cfdf9a70de4	c65a00a055df
 008DDB00	weak	auto_network	network	79	6/8	1410	known	SessionMessage62_ConstructObjFailed	00b8e2bba8a8	d1adf9ce07be
-008DE5F0	proven	auto_network	network	24	0/0	350	known	function_8DE5F0	ea358ff47748	263d7292998f
+008DE5F0	proven	auto_shared_containers	containers	24	0/0	350	known	ReceiveVector_ThrowLengthError	ea358ff47748	263d7292998f
 008DEBC0	proven	auto_mixed	shared	7	0/0	185	passed	Receive28Range_Destroy_Forward	60ab08967dbb	6168dc751205
 008DEC10	proven	auto_network	network	182	2/2	350	known	SessionMessage55Entry_ReadProperties	e8986ad32c1a	a76b1c61ccfa
 008DF8A0	weak	auto_mission	mission	38	4/4	4	known	function_8DF8A0	e7d45c977b66	055a86557b69
@@ -6603,16 +6563,16 @@
 008E0320	proven	auto_network	network	12	6/6	350	known	SessionMessage55_MatchesType	a4c9f3db0bc5	a17073887ee6
 008E0350	proven	auto_network	network	75	16/18	1414	known	SessionMessage55_ResolveReceivedHandles	b6c77e727fde	5e8ddeabf9c6
 008E0600	weak	auto_network	network	120	3/6	83	passed	SessionMessage55_Write	b854893301fd	15bed65530d2
-008E07D0	weak	auto_network	network	54	1/8	502	known	function_8E07D0	3d9265ce61fb	d5c2707e8abb
-008E0860	weak	auto_network	network	55	1/8	1402	known	function_8E0860	b8a8c3e1f011	f921bcdaf787
+008E07D0	weak	auto_shared_containers	containers	54	1/8	502	known	Receive28Range_Copy	3d9265ce61fb	d5c2707e8abb
+008E0860	weak	auto_shared_containers	containers	55	1/8	1402	known	Receive28Range_CopyBackward	b8a8c3e1f011	f921bcdaf787
 008E08F0	proven	auto_network	network	32	0/0	350	known	SessionMessage55Entry_Construct	71eeaf0e538b	ec5ed4120e5d
 008E0950	weak	auto_network	network	38	3/4	1406	known	SessionMessage55Receive_CopyConstruct	b2e04830a332	2faff1380767
-008E09C0	proven	auto_network	network	37	0/0	177	known	function_8E09C0	cc6f47d12b23	00d0d2b62040
-008E0A20	weak	auto_network	network	48	1/8	463	known	function_8E0A20	9f31e54b64a6	b3b482402594
-008E0AA0	proven	auto_network	network	40	0/0	173	known	function_8E0AA0	68bce2aaf5c0	9c7c20d09a1b
-008E0DA0	proven	auto_network	network	44	2/2	350	passed	function_8E0DA0	b2eaf64985fc	5cb04d6f0205
-008E0F40	proven	auto_network	network	23	0/0	230	known	function_8E0F40	422159bab455	eb8e091ade04
-008E0FC0	proven	auto_network	network	44	6/6	158	known	function_8E0FC0	5227582d71d4	7f8f3ebfb16d
+008E09C0	proven	auto_shared_containers	containers	37	0/0	177	known	Receive28Range_CopyAndAdvance	cc6f47d12b23	00d0d2b62040
+008E0A20	weak	auto_shared_containers	containers	48	1/8	463	known	Receive28Range_Fill	9f31e54b64a6	b3b482402594
+008E0AA0	proven	auto_shared_containers	containers	40	0/0	173	known	Receive28Range_CopyAndRetreat	68bce2aaf5c0	9c7c20d09a1b
+008E0DA0	proven	auto_shared_containers	containers	44	2/2	350	passed	DwordList_InsertN	b2eaf64985fc	5cb04d6f0205
+008E0F40	proven	auto_shared_containers	containers	23	0/0	230	known	Receive28Range_FillAndAdvance	422159bab455	eb8e091ade04
+008E0FC0	proven	auto_shared_containers	containers	44	6/6	158	known	Receive28Vector_EraseRange	5227582d71d4	7f8f3ebfb16d
 008E1380	proven	auto_network	network	81	4/4	151	known	SessionMessage55_ConstructObjCreateSnapshot	7fa53c42444a	4245a3d1de54
 008E1480	proven	auto_network	network	37	2/2	183	known	SessionMessage55_Destroy	6afbac66cba0	67f3ded2f2d3
 008E1530	weak	auto_network	network	119	1/2	1402	known	SessionMessage_CreateTypes55To62	1431c468838b	4f194003625f
@@ -6873,7 +6833,7 @@
 00908500	proven	auto_mission	mission	19	6/6	350	known	function_908500	40176632d4a3	ff0fd2dc5dd3
 009085D0	proven	auto_mission	mission	338	67/82	2709	known	function_9085D0	70c96277177d	ea54599c083d
 0090ABB0	weak	auto_mission	mission	1231	3/200	1406	known	MissionScoreRecord_SendSync	34af1ab5556a	ff640d38755c
-0090BF50	weak	auto_network	network	40	4/6	645	known	MissionProgress_SumMultiScores	1bf436bba1bf	6d52166846f5
+0090BF50	weak	auto_shared_mission	mission	40	4/6	645	known	MissionProgress_SumMultiScores	1bf436bba1bf	6d52166846f5
 0090C000	proven	auto_menu	menu	42	10/10	953	known	ScoreTable_IsBadgeEarned	903b818d2702	5122bbc8b7ed
 0090C090	proven	auto_mission	mission	39	10/10	350	known	function_90C090	624dcf86ea22	6c79779d7f23
 0090C100	proven	auto_mission	mission	39	4/4	350	known	function_90C100	208ba6306484	132f95877864
@@ -6973,8 +6933,8 @@
 00926E80	proven	auto_scene	scene	84	8/8	955	known	DeferredEntityEventQueue_Push	a2da3530f56d	737f4942b50e
 00927610	weak	auto_script	script	121	9/18	1405	by hand	SentityInitNow	18d32d453c1a	821792d49693
 009277E0	proven	auto_scene	scene	1	0/-1	350	known	Entity_InheritRaceAndActivateThunk	6ca13b15c3c6	a2f6a33c6803
-00927850	proven	auto_network	network	14	4/4	350	known	UnitHasRoleSlotValue	4a5f8c76b9ed	d3bab75093bd
-009278A0	proven	auto_network	network	8	0/0	350	known	UnitSetRole	e88c7816f25c	43f1d6db5f6e
+00927850	proven	auto_shared_units	units	14	4/4	350	known	UnitHasRoleSlotValue	4a5f8c76b9ed	d3bab75093bd
+009278A0	proven	auto_shared_units	units	8	0/0	350	known	UnitSetRole	e88c7816f25c	43f1d6db5f6e
 00927BF0	proven	auto_script	script	29	0/0	150	known	Unit_PushLuaSelfSlot	cfbe75909640	76ccf729b27c
 00927C90	proven	auto_planes	planes	15	6/6	350	known	UnitRoleWordIsPlayerOrOpen	4782f66a8796	4f4c99573939
 00927CC0	proven	auto_menu	menu	36	14/14	350	known	UnitRoleMaskFor	452ed746f4b4	c10b29aa80cb
@@ -7009,7 +6969,7 @@
 0092CD30	proven	auto_ships	ships	22	4/4	135	known	function_92CD30	f275716b8fac	a5317fde8aed
 0092CED0	proven	auto_ships	ships	15	0/0	350	known	UnitMessage_PartDestroyed_Construct	4dab1f8fe436	8a83a468d8ca
 0092D620	proven	auto_scene	scene	14	0/0	350	known	MotionProxySyncTransform	75a611845716	75d5278ac10f
-0092D700	proven	auto_network	network	15	0/0	350	known	MotionProxyAngularVelocity	610cda340105	46c6600be7bb
+0092D700	proven	auto_shared_units	units	15	0/0	350	known	MotionProxyAngularVelocity	610cda340105	46c6600be7bb
 0092E250	proven	auto_ships	ships	185	18/18	350	known	transform_box	aebd89313891	2dbfbd8a20ce
 0092E5B0	proven	auto_ships	ships	199	4/4	803	known	UnitController_ApplyNetworkCorrection	9f421ca12dc4	917bea7bdc61
 0092F180	proven	auto_ships	ships	23	5/6	1374	known	function_92F180	7435ba1bc09c	c67eb4683cb3
@@ -7047,15 +7007,9 @@
 00939CB0	proven	auto_ships	ships	85	0/0	150	known	UnitController_Construct	d78d3b956c9b	131b5134ca15
 00939F20	proven	auto_ships	ships	9	0/0	150	known	UnitController_ConstructVariantC	9e12aa6cc60d	2a8abd6fe63c
 00939F40	proven	auto_ships	ships	9	0/0	150	known	UnitController_ConstructVariantD	7ef44cd52d6d	4a23eb1063db
-00939F70	proven	auto_mixed	shared	2	0/0	350	known	function_939F70	dc38020d5b6c	12baeb460217
-00939F80	proven	auto_mixed	shared	2	0/0	350	known	function_939F80	94dbfa6a7b04	c971c42ff6ac
-00939FB0	proven	auto_menu	menu	2	0/0	350	known	function_939FB0	f4a84ed38aec	efd57a8ec481
-00939FC0	proven	auto_menu	menu	2	0/0	350	known	function_939FC0	eed20e385000	167360d3cebe
 0093A2C0	proven	auto_network	network	19	0/0	350	known	SessionMessage9B_Construct	a2190aa04a4f	a5be9feecbbf
-0093A390	weak	auto_script	script	35	6/8	688	known	function_93A390	7c706cb61321	f26add1edc53
 0093A8B0	proven	auto_ships	ships	44	11/12	1113	known	named_row_find	7f84fe9f6d97	cc8368df173a
 0093A9E0	proven	auto_ships	ships	12	0/0	335	known	named_row_find_iterator	5fefebce1249	6a8a2c8316e6
-0093AA90	proven	auto_effects	effects	131	28/30	1424	known	RepairTask_SetSectionFailureEffect	0d15b666d601	e1b6915ce748
 0093AD30	weak	auto_ships	ships	37	3/4	1405	known	named_row_copy_construct	b0da107faf50	4bb29ee63a38
 0093AD90	weak	auto_ships	ships	40	6/8	1406	known	named_row_fill	4292d146ce93	de77330a913a
 0093ADF0	weak	auto_ships	ships	46	1/8	776	known	named_row_copy	77e61b41ee98	775a42614189
@@ -7071,7 +7025,6 @@
 0093B690	proven	auto_ships	ships	227	27/28	1414	known	insert_n_named_row	13ef52c4b8b3	f2538aae510f
 0093BA80	proven	auto_ships	ships	93	16/16	955	known	function_93BA80	6b40c5970c99	4600a4da30a2
 0093BD80	proven	auto_script	script	98	9/10	1407	known	LuaBinding_AddEngineJamFailure	943af2e255d9	326cbf239076
-0093CA20	proven	auto_ships	ships	73	0/-1	150	known	RepairTask_Update	255479070cd7	f065178ed111
 0093CB10	proven	auto_scene	scene	9	0/0	350	known	Simple3dScene_Construct	e944b4bbbf72	cc96368d816c
 0093CC20	proven	auto_scene	scene	37	10/10	350	known	Simple3dScene_Release	52dc05a304fc	0f5e3f28f00e
 0093CCC0	weak	auto_scene	scene	396	24/32	634	known	Simple3dScene_Init	39aa8d1dd6a4	d605e009b64c
@@ -7239,9 +7192,6 @@
 00951F80	proven	auto_mission	planes	20	6/6	350	known	devices_kind20_call_1ec	6a778545d7c9	fdd3a5b1fa11
 00951FB0	proven	auto_ships	ships	2	0/0	170	passed	UnitGameObject_OnKilledClearSceneHandle	e32e4a03187e	e742187729dd
 00952140	proven	auto_weapons	weapons	5	0/0	350	known	function_952140	2d6eff043c4e	b1d10f26fff9
-009523B0	proven	auto_ai	AI	7	0/0	350	known	function_9523B0	5ca52e33a2b7	a8638d58d1ee
-009523C0	proven	auto_ai	AI	101	22/22	350	known	ShipAi_RangeCurvePeak	15860bce5a61	fef76fca1357
-00952530	proven	auto_ai	AI	45	13/14	1416	known	ShipAi_RangeCurveEffectiveRange	e7cec4c14a42	2301fa73ec2d
 00952B60	weak	auto_effects	effects	30	3/4	1406	known	function_952B60	098943045c82	69c481b62483
 00952DF0	weak	auto_effects	effects	55	1/4	534	known	copy_44	641df688663f	01a03e0e4d0a
 00952F30	proven	auto_effects	effects	55	4/4	53	known	copy_backward_44	0071d9124d51	19a7c392a706
@@ -7263,7 +7213,6 @@
 009540D0	weak	auto_ships	ships	59	8/12	603	known	Unit_AssignRoleOwnerCollectionA	251780e56e59	1d1fd7d9e446
 00954170	weak	auto_ships	ships	59	9/12	28	known	Unit_AssignRoleOwnerCollectionB	7eb864bc2478	a8fd0911349e
 00954650	proven	auto_planes	planes	209	10/10	955	known	Plane_PredictPositionAfter	564b243cfddb	04ac07dc395b
-00954940	proven	auto_ai	AI	9	0/0	350	known	ShipAi_RangeCurveClear	041676103e9e	d9572007751d
 00954990	proven	auto_sound	sound	44	10/10	149	known	Unit_BroadcastControlledAudioFlag	dd6fc9ef25f2	a70efd1acf9c
 00955030	proven	auto_effects	effects	37	0/0	190	known	function_955030	bdcc54e0ac61	4900a5e8038a
 00955090	weak	auto_effects	effects	49	3/4	797	known	fill_44	c7760555058b	bb2538bbe345
@@ -7538,7 +7487,7 @@
 0098E1B0	proven	auto_menu	menu	29	6/6	350	known	function_98E1B0	459185885ea0	730e68a74852
 0098E210	proven	auto_scene	scene	23	2/2	350	known	function_98E210	3149d6a2b369	1a75c1fe858b
 0098E250	proven	auto_scene	scene	24	0/0	350	known	function_98E250	d2a7129a8f52	8130fe42c025
-0098E340	proven	auto_network	network	35	12/12	774	known	function_98E340	bb65d7ae27a0	df4c3a9f5266
+0098E340	proven	auto_shared_containers	containers	35	12/12	774	known	ByteStringIterator_Construct	bb65d7ae27a0	df4c3a9f5266
 0098E4E0	proven	auto_scene	scene	57	10/10	350	known	sub_98E4E0	a5978444a031	ef7e951d7ec0
 0098E560	proven	auto_scene	scene	2	0/0	350	known	function_98E560	3a74c8367a1a	b6ef7e047706
 0098E5A0	proven	auto_scene	scene	9	0/0	350	known	function_98E5A0	f04dacb58a94	3fc776ba3a48
@@ -7614,24 +7563,24 @@
 00992A50	proven	auto_mission	mission	28	2/2	350	known	OnlineSystem_Create	b90bc54b829d	e59b2c7b4d90
 00992AC0	proven	auto_mission	mission	12	2/2	350	known	OnlineSystem_Destroy	9afbdaa08fa0	41cd2ee26fa5
 00992B30	proven	auto_network	network	24	4/4	951	known	function_992B30	ca4959a9cdb3	71bbb9fae9ee
-00992F60	weak	auto_network	network	41	3/4	1406	known	XLiveStatRecord_Assign	ae55e077ebb3	fa1980d1b4f2
-00992FC0	weak	auto_network	network	54	1/8	1402	known	function_992FC0	0172a5eb168e	87e1741b6362
-009930A0	proven	auto_network	network	55	8/8	1408	known	function_9930A0	ee58126acd02	f5b95bebf576
-00993140	proven	auto_network	network	74	5/6	1408	known	XLiveStatsField_Construct	0226b43ed00a	0b7566eaf61f
+00992F60	weak	auto_shared_containers	containers	41	3/4	1406	known	XLiveStatRecord_Assign	ae55e077ebb3	fa1980d1b4f2
+00992FC0	weak	auto_shared_containers	containers	54	1/8	1402	known	StatRecordRange_Copy	0172a5eb168e	87e1741b6362
+009930A0	proven	auto_shared_containers	containers	55	8/8	1408	known	StatRecordRange_CopyBackward	ee58126acd02	f5b95bebf576
+00993140	proven	auto_shared_mission	mission	74	5/6	1408	known	MissionStatField_Construct	0226b43ed00a	0b7566eaf61f
 00993220	weak	auto_network	network	214	30/46	511	known	XLiveStatsBlock_FillFromGame	f5119db41a00	d7a352aff554
-009934D0	weak	auto_network	network	43	3/4	1406	known	XLiveStatRecord_CopyConstruct	a79d060752ec	c81369736f50
-00993540	proven	auto_network	network	36	0/0	220	known	function_993540	3a0f03dfbbae	9355550bde65
-009935A0	weak	auto_network	network	46	1/8	995	known	function_9935A0	df4ce1b3a11e	3b1b1133e0c6
+009934D0	weak	auto_shared_containers	containers	43	3/4	1406	known	XLiveStatRecord_CopyConstruct	a79d060752ec	c81369736f50
+00993540	proven	auto_shared_containers	containers	36	0/0	220	known	StatRecordRange_CopyAndAdvance	3a0f03dfbbae	9355550bde65
+009935A0	weak	auto_shared_containers	containers	46	1/8	995	known	StatRecordRange_Fill	df4ce1b3a11e	3b1b1133e0c6
 009936D0	proven	auto_network	network	17	0/0	220	known	function_9936D0	2797febf7674	ce2f5ddf92df
-00993850	proven	auto_network	network	24	0/0	350	known	function_993850	80bd1d89f597	82ea4625aeb5
-00993990	proven	auto_network	network	28	6/6	350	by hand	function_993990	7e0c88717c63	0c74190869e1
+00993850	proven	auto_shared_containers	containers	24	0/0	350	known	StatRecordVector_ThrowLengthError	80bd1d89f597	82ea4625aeb5
+00993990	proven	shared_containers_statrecordrange_destroy	containers	28	6/6	350	by hand	StatRecordRange_Destroy	7e0c88717c63	0c74190869e1
 00993A00	weak	auto_network	network	30	3/4	1406	known	function_993A00	2c15df95767c	001586ea805b
-00993AE0	proven	auto_network	network	23	0/0	230	known	function_993AE0	98f6eabe0f84	8891cefd85a6
-00993B20	proven	auto_network	network	7	0/0	195	known	function_993B20	5b071b2307cb	49ad5343283a
-00993B70	proven	auto_network	network	44	6/6	173	known	function_993B70	9191f2b378cb	a3a880d3791a
+00993AE0	proven	auto_shared_containers	containers	23	0/0	230	known	StatRecordRange_FillAndAdvance	98f6eabe0f84	8891cefd85a6
+00993B20	proven	auto_shared_containers	containers	7	0/0	195	known	StatRecordVector_DestroyRange	5b071b2307cb	49ad5343283a
+00993B70	proven	auto_shared_containers	containers	44	6/6	173	known	StatRecordVector_EraseRange	9191f2b378cb	a3a880d3791a
 00993C90	proven	auto_network	network	26	0/0	233	known	function_993C90	46b0b817a905	8558571b3dab
-00993CD0	proven	auto_network	network	259	25/26	1129	known	function_993CD0	bc559e30c1c2	ea6de740f77b
-00993FD0	proven	auto_network	network	69	12/12	243	known	function_993FD0	56380dac74ee	5277e272c92f
+00993CD0	proven	auto_shared_containers	containers	259	25/26	1129	known	StatRecordVector_InsertN	bc559e30c1c2	ea6de740f77b
+00993FD0	proven	auto_shared_containers	containers	69	12/12	243	known	StatRecordVector_Insert	56380dac74ee	5277e272c92f
 00994080	proven	auto_network	network	31	0/0	350	known	XLiveStatsBlock_Construct	767d866ea80c	442cd000bc49
 00994100	proven	auto_network	network	3	0/0	350	known	XLiveSystem_IsLiveMode	d6cbaf432e18	be560ce51184
 00994110	proven	auto_network	network	3	0/0	350	known	XLiveSystem_IsSystemLinkMode	2e272cd33f84	738ab49bdace
@@ -8323,15 +8272,7 @@
 009D6650	proven	auto_network	network	22	0/0	350	known	SessionMessage9D_Construct	ee205cd2d88e	2e949acd3dc6
 009D66B0	proven	auto_ai	AI	17	0/0	350	known	PassSideMessage_Construct	5476482eab88	615325166e2a
 009D7040	proven	auto_ai	AI	1	0/-1	195	passed	ShipAiPathNode_ObserverDestructBody2	e78dcd362645	b4377c2ee3db
-009D7AF0	proven	auto_ai	AI	378	32/32	350	known	ShipAi_ObstacleNodePassCorner	dd6daca9e420	41b6bfd96866
-009D8210	proven	auto_ai	AI	214	18/18	350	by hand	ShipAi_ObstacleNodeEdgeRayClip	b6026d1664d4	841e9a7332bb
-009D84E0	proven	auto_ai	AI	250	16/16	350	by hand	ShipAi_ObstacleNodeChoosePassingSide	56f4b3116773	6ddd8cfa1ab8
-009D8860	proven	auto_ai	AI	140	8/8	350	known	ShipAi_ObstacleNodeSupportPoint	56106323e1dc	d235b30a1d1b
-009D8A30	proven	auto_ai	AI	109	10/10	350	known	ShipAi_ObstacleNodeClosestPoint	fedf348ab590	148eacf4ead2
-009D91D0	proven	auto_ai	AI	38	10/10	350	known	function_9D91D0	108bd23f226f	5842af57f2b2
 009D98C0	proven	auto_ai	AI	218	20/24	654	known	ShipAiDebug_DrawPathTree	24b6ae826c55	15baf094dfd2
-009D9CC0	proven	auto_ai	AI	25	0/0	350	known	ShipAiPathPlan_Init	e1d48d300eba	01741cd176bc
-009DA6E0	proven	auto_ai	AI	89	30/30	313	known	ShipAi_RefreshAvoidZoneSearchers	d8487c963aee	bf002e722747
 009DA880	proven	auto_ai	AI	20	0/0	157	known	ShipAiPathNode_Destroy	5174ac7c81d7	d81ab7af2174
 009DAB10	proven	auto_ai	AI	3	0/0	350	known	ShipAiState_GoalReachedThunk	96fc137d6e45	57f782fea6dc
 009DAC20	proven	auto_ai	AI	2	0/0	350	known	Static00E08F70_Get	438d5d74f57f	4fe913c71949
@@ -8347,36 +8288,21 @@
 009DB420	proven	auto_ai	AI	18	0/0	211	passed	ShipAiObserverMember_DestructC	0b4d6f58e373	e670e6baeac2
 009DB470	weak	auto_ai	AI	47	3/4	604	known	ShipAiBrain_DestructMembers	96b4be9ceef6	ded7613f2d60
 009DBBC0	proven	auto_ai	AI	24	11/12	1412	known	LinkedList_ElementAt	94e85d24a97e	1c8e421640a9
-009DBDB0	proven	auto_ai	AI	22	2/2	350	known	ShipAiPathPlan_DestructBody	733c9e4b27c3	d66abc8b9b99
-009DBDF0	proven	auto_ai	AI	31	0/0	350	known	function_9DBDF0	8418eb4071ae	aed493e83b62
-009DBEF0	proven	auto_ai	AI	28	4/4	350	known	function_9DBEF0	b1678a859ef8	f633e68f2bff
 009DBFE0	proven	auto_mission	mission	34	0/0	350	known	create_navigator_robot_config	9ae645918141	be24b6fa1795
 009DC060	proven	auto_ai	AI	175	14/14	1426	known	ShipAi_RefreshContactTrack_Provisional	a18b4c27ad7b	0b565043614a
 009DC2E0	proven	auto_ai	AI	836	98/100	1445	known	ShipAiAvoidZoneSearcher_FreeBearing	50d9025cbfbb	8bf7aa02a2c8
-009DD010	proven	auto_ai	AI	374	32/34	1437	by hand	ShipAi_ObstacleNodeClipArc	7d57815b6b6b	b200b0f15fa9
-009DD540	proven	auto_ai	AI	331	16/16	807	known	ShipAi_ObstacleNodeClipRay	e485d4ee1453	323a5872ec50
 009DD9C0	proven	auto_ai	AI	101	10/12	605	known	ShipAiDebug_DrawPlan	93e694d57ddd	6f383ba6c0c8
 009DDCC0	proven	auto_ai	AI	181	23/26	60	known	ShipAiDebug_Draw	ee83d69d823d	9ce26f0963aa
 009DE2F0	proven	auto_ai	AI	150	8/8	954	known	ShipAi_RebuildHullGeometry	cb943f40e43c	712f4b62a342
 009DFBE0	proven	auto_ships	ships	15	6/6	350	known	Recon_FindTargetInUnionList	11ed063f3780	e7dccf25f715
-009DFCB0	proven	auto_ai	AI	84	0/0	350	known	ShipAi_NavigationBlockSeedDefaults	79a95522f73e	7d11e2b71636
-009E0130	proven	auto_ai	AI	87	14/14	913	known	Unknown_Dtor	acb5b5a6c2b0	cef0f30f5f4f
-009E0270	proven	auto_ai	AI	148	6/6	150	known	ShipAi_HullPreStep	eb3b00d5ae41	5ee2721e4040
 009E04E0	weak	auto_ai	AI	824	102/128	1487	known	ShipAi_BuildThrottleCostProfile	9929c146d571	83f01022ea9c
 009E2F10	proven	auto_ai	AI	37	4/4	350	known	ShipAiGoalMember_OnObservedReleased	8de74f0dbe70	8cc8c240634c
-009E3040	proven	auto_ai	AI	238	32/32	361	by hand	ShipAiPathSearch_ProbeEdge	a9f600380833	bd9ba2eded96
-009E3330	weak	auto_ai	AI	406	16/70	369	known	ShipAiPathSearch_ExpandEdge	87a96c6963b9	118e2a4357a3
-009E3780	weak	auto_ai	AI	365	26/38	4168	known	ShipAi_RequestPathPlan	c4fa402ccf7d	9a8188b69a21
-009E3C00	proven	auto_ai	AI	544	88/92	1443	known	ShipAiPathPlan_NextPathPoint	207141b81662	7b944690ad1b
-009E4330	proven	auto_ai	AI	206	11/12	605	known	ShipAi_NavigationBlockConstruct	4d4af0a4941f	a783f22dce6d
 009E4920	proven	auto_ai	AI	24	2/2	206	known	function_9E4920	653f46ec075b	ba78cde44d5f
 009E4A00	proven	auto_ai	AI	24	2/2	196	known	function_9E4A00	28c8eedbcd0c	538a91aa1556
 009E4DF0	proven	auto_ai	AI	24	2/2	196	known	function_9E4DF0	73f2057cb330	c45e45924abe
 009E50E0	proven	auto_ai	AI	2	0/0	153	known	function_9E50E0	b007aaa12480	ef0bb7b714ea
 009E5110	proven	auto_ai	AI	7	0/0	185	known	ShipAiListOwner_Destruct	2fdc2e678f90	b9519683e699
 009E5130	proven	auto_ai	AI	33	2/2	233	known	ShipAiPlanner_Destruct	81c236a84796	a4f05b185e08
-009E52E0	proven	auto_ai	AI	55	4/4	350	known	ShipAi_ObstacleNodeConstruct	513297809a6e	ff53d49bfa41
-009E5460	proven	auto_ai	AI	51	6/6	150	known	ShipAi_DestructBase	ecfbbeb7ccea	4af3f703dba4
 009E5530	proven	auto_ai	AI	136	9/10	1402	known	ShipAi_AttackMoveRingConstruct	9808724d761e	6647f22aedec
 009E5CA0	proven	auto_ai	AI	22	0/0	350	known	ShipAi_AttackMoveApproachConstruct	28f799e44497	cb507acc0a80
 009E5DA0	proven	auto_ai	AI	24	0/0	150	known	ShipAi_ApproachRateSlotBearing	aa3153b8db4d	ee94365848cf
@@ -8387,27 +8313,12 @@
 009E8C10	proven	auto_ai	AI	41	0/0	150	known	ShipAiBrain_Destruct	f8a173f8ff03	0e450afdd47a
 009E8CD0	proven	auto_ai	AI	2	0/0	150	known	function_9E8CD0	9b8c4971786c	5b05d174d7da
 009E8D50	proven	auto_ai	AI	24	0/0	350	known	function_9E8D50	5bf797eff11c	ed6231f2e7cc
-009E9EB0	proven	auto_ai	AI	757	0/-1	150	passed	ShipAiSubAttack_FireStep	bad6842fd16a	e37b3301784a
 009EAAD0	weak	auto_ai	AI	85	1/4	601	passed	ShipAiSubAttack_DebugText	f164bd14b05e	98d056962379
 009EACA0	weak	auto_ai	AI	95	12/16	1409	known	ShipAi_ContactTrackConstruct_Provisional	78aef167ae32	3e26a2d87ac2
-009EAE20	proven	auto_ai	AI	106	10/10	1651	known	ShipAi_NeighbourNearBoxRefresh	de1a7740b6a2	132c9e8f2d74
-009EAFC0	weak	auto_ai	AI	375	20/32	7067	known	ShipAi_NeighbourAvoidBoxRefresh	09cc144933f3	8451fdbb6351
-009EB660	proven	auto_ai	AI	809	76/76	312	known	ShipAi_ScanObstacleSector	dc1ad62b2fc5	5d2e25175a12
-009EC280	proven	auto_ai	AI	299	36/36	1057	known	ShipAiPathSearch_CostGraph	6cc1763f2b28	95d6900b2825
-009EC680	proven	auto_ai	AI	59	12/12	957	known	ShipAiPathSearch_Tick	462d680d02b8	6e58c513b75c
 009EC770	proven	auto_ai	AI	25	12/12	350	known	ShipAi_ObstacleSideAccepted	59215f8bb917	bcb1b8e10cf3
 009EC7C0	proven	auto_ai	AI	156	18/18	346	known	UnitBot_ComputeThrottleCeiling	74eb069b9d79	82d4516c4bd5
 009ECA20	proven	auto_ai	AI	641	69/86	1470	known	ShipAi_SelectNavigationLayer	3d4d97c89f76	f6803d6c0a4e
-009ED3E0	proven	auto_ai	AI	186	32/32	981	known	ShipAi_RefreshPathPlan	f954c97cab47	0a475fb3da34
-009ED6B0	proven	auto_ai	AI	1628	250/304	3975	by hand	ShipAi_ControlsStep	f4aaedde5953	e4424f5c38dd
-009EF230	proven	auto_ai	AI	80	9/10	734	known	ShipAi_RefreshObstacleSectors	3bc5e1dce844	c6111d71dd7b
-009EF350	proven	auto_ai	AI	398	104/114	2609	by hand	ShipAi_NeighbourPassSideWindow	6220d44741eb	cf6e5ea6d662
-009EF910	proven	auto_ai	AI	508	89/92	1101	by hand	ShipAi_RefreshTurnClearance	5301d7cd565d	518dc01fa9ae
-009F0100	proven	auto_ai	AI	628	64/70	1099	known	ShipAi_OrderTailNeighbourPass	b543edf53f15	962d2d9e4e8d
 009F0AD0	proven	auto_ai	AI	154	16/16	951	known	ShipAi_AdmitTorpedoContactTrack_Provisional	4f66a0798650	2239177086cf
-009F0D20	proven	auto_ai	AI	109	28/28	1002	known	ShipAi_NeighbourListAdd	d7debc682227	5316a719c324
-009F0EA0	proven	auto_ai	AI	188	34/34	402	known	ShipAi_NeighbourListRefresh	6b5d5b5fd0a4	309d68db0a03
-009F1160	proven	auto_ai	AI	157	2/2	150	known	ShipAi_BrainRecordConstruct	fcb2500731f2	8329c9346651
 009F1420	weak	auto_ai	AI	494	56/90	256	known	ShipAi_BrainPrePass	fb58c170f8d2	95d43870101f
 009F39C0	proven	auto_ai	AI	109	0/0	150	known	ShipAi_BrainConstruct	1609ae85d4ec	5143f89ef122
 009F3BA0	proven	auto_ai	AI	53	2/2	150	known	ShipAiGunBot_Construct	c23f1d5bdddd	ad186cc9457e
@@ -8626,7 +8537,6 @@
 00A39CC0	proven	auto_network	network	26	2/2	150	known	cNetworkClient_LeaveLocalPlayer	3d46ca1d47ba	3defd576f8a4
 00A39D10	proven	auto_network	network	12	6/6	350	known	cNetworkClient_Update	40926807ffdb	4c19170fa448
 00A39D40	proven	auto_network	network	19	0/0	350	known	cNetworkClient_SetServerAddress	97e026b811ce	1460d5cc9dc8
-00A39D90	proven	auto_network	network	12	2/2	951	known	cNetworkClient_Close	9eb6215dbdde	e11b86f8b324
 00A39DC0	proven	auto_network	network	27	4/4	350	known	cNetworkClient_DisconnectFromServer	e48d7dedca11	86f566b303b3
 00A39E30	proven	auto_network	network	52	6/6	269	known	cNetworkClient_Destruct	91ddecb39bde	5e0d0f1f93ef
 00A39F00	weak	auto_network	network	40	4/6	573	known	cNetworkClient_RemoveRemotePlayer	8fcb17d5cd58	b752c51cf1f5
@@ -8648,22 +8558,18 @@
 00A3AC80	proven	auto_network	network	4	0/0	350	known	NetworkConsoleSend_SetOption150	0c9cb25aee21	cf7fa795abf2
 00A3AD10	proven	auto_network	network	65	2/2	350	known	NetworkConsoleChannel_Reset	4ca8e7dba6a3	3c2a8c09fcfc
 00A3ADF0	proven	auto_network	network	52	4/4	350	known	NetworkConsoleChannel_RequestDisconnect	cbdf59ad88d2	36dfef1c2036
-00A3AEA0	proven	auto_network	network	28	4/4	350	known	NetworkConsoleTimer_IsDue	4cce81198d12	da44c3217b6b
 00A3AEF0	proven	auto_network	network	155	28/30	1418	known	NetworkConsoleChannel_EstimateLatency	cd3c73b9b534	fe03265a75fb
-00A3B0F0	proven	auto_network	network	25	6/6	350	known	NetworkConsoleChannel_GetAverageLatency	985394eb68c6	c13d1fd0229c
 00A3B150	proven	auto_network	network	63	12/12	350	known	NetworkConsoleChannel_ReturnQueuesAndReset	3f8f7bf8cbf4	a461a230ee3f
 00A3B210	proven	auto_network	network	145	21/22	760	known	NetworkConsoleChannel_QueuePacket	b1e3fab42ae3	df71261b230f
 00A3B420	proven	auto_network	network	148	31/32	1424	known	NetworkConsoleChannel_ProcessAcks	b7ec62c70f52	c5f7ba6a5b2c
 00A3B5F0	proven	auto_network	network	85	11/12	1358	known	NetworkConsoleChannel_ClassifyReceived	294040538f5e	7f186a0131de
 00A3B6E0	weak	auto_network	network	52	11/14	1405	known	NetworkClient_StopThreads	175f0993ae87	1f53abf170f3
-00A3B780	proven	auto_network	network	38	6/6	809	known	NetworkConsoleSend_TickLatencyEstimates	08f33f3f32a1	db79445f4d1c
 00A3B7F0	proven	auto_network	network	36	10/10	350	known	NetworkConsoleSend_RegisterSocket	099b71972043	5ebb9a1f44b6
 00A3B870	wrong	auto_network	network	147	23/48	3843	known	NetworkConsoleSend_ResetForSocket	11451c773ccb	8e933764e894
 00A3BAA0	proven	auto_network	network	41	8/8	350	known	NetworkConsoleSend_ActivateFirstFreeChannel	ab96d37c4d80	4001a81847a8
 00A3BB30	proven	auto_network	network	45	12/12	350	known	NetworkConsoleSend_FindChannelByIpv4	bc862cc28678	0a943034f77c
 00A3BBB0	proven	auto_network	network	52	11/12	1408	known	NetworkConsoleSend_RequestDisconnectByIpv4	6a0af4b8e254	a41025416203
 00A3BC60	proven	auto_network	network	53	11/12	1407	known	NetworkConsoleSend_RemoveChannelByIpv4	54aee631b054	5ba03d4ba39b
-00A3BD20	proven	auto_network	network	39	8/8	350	known	NetworkConsoleSend_GetAverageLatencyByIpv4	1e0ef870ca3b	456e53a5bbb7
 00A3BDA0	proven	auto_network	network	54	8/8	167	known	NetworkConsoleSend_EstimateLatencyByIpv4	cbaa3a79be08	74b25f3e2284
 00A3BE60	proven	auto_network	network	38	8/8	309	known	NetworkConsoleSend_GetProfileValueByIpv4	25385b3b1fe3	8b81fe5fb152
 00A3BEE0	proven	auto_network	network	37	8/8	350	known	NetworkConsoleSend_GetPendingCountByIpv4	0e42386b1ee4	5c7145adb199
@@ -8679,11 +8585,9 @@
 00A3CEE0	proven	auto_network	network	6	0/0	150	known	NetworkConsoleSend_ReceiveThreadEntry	64c0b065c6a3	b6dc5998bb65
 00A3D060	untested	auto_network	network	87	0/0	0	known	NetworkConsoleSend_Construct	f2c734063713	ee9a570f6a8d
 00A3D1A0	proven	auto_network	network	43	0/0	260	known	NetworkConsoleSend_Destroy	b623313933a4	eb3c20d81af5
-00A3D280	proven	auto_network	network	17	4/4	293	passed	cNetworkServer_CloseSystemLink	024f8a83d6ff	25ecb906c5bd
 00A3D480	proven	auto_network	network	53	8/8	150	known	cNetworkServer_Open	f9a73b7aa223	97827b0d34b1
 00A3D540	weak	auto_network	network	101	6/10	1413	known	cNetworkServer_AnswerLanProbes	98b006ee4ba4	0e19ee915845
 00A3D6F0	proven	auto_network	network	23	6/6	350	known	cNetworkServer_Update	5d01186dcf2d	8772e73803da
-00A3D740	proven	auto_network	network	28	6/6	954	known	cNetworkServer_SetKey	5dd461fa7164	eb2c15f7a553
 00A3DB10	proven	auto_network	network	86	10/12	394	known	cNetworkServer_ResolvePacketSource	3e74d9a3ee42	5546da85e47b
 00A3DC80	proven	auto_network	network	31	0/0	350	known	cNetworkServer_Construct	4882566ebe60	adb3ffc42535
 00A3DCF0	proven	auto_network	network	123	13/16	43	known	cNetworkServer_Destruct	8a7610097608	baf9d927f6f2
@@ -8693,9 +8597,7 @@
 00A3E3B0	proven	auto_network	network	11	4/4	350	known	XenonSystemManager_IsProfileChangePending	f7517def7f47	764c75eab655
 00A3E420	proven	auto_network	network	5	2/2	350	known	XenonSystemManager_TakeStorageRemoved	3586395f6a0a	299916cfac33
 00A3E440	proven	auto_network	network	5	2/2	350	known	XenonSystemManager_TakeInviteAccepted	1a4e99813e57	920d1e77e9a6
-00A3E460	proven	auto_network	network	2	0/0	350	known	XenonSystemManager_GetAcceptedInviteInfo	9e606f275d4f	3a17ff2943b7
 00A3E470	proven	auto_network	network	22	7/8	1410	known	XenonSystemManager_FindSlotForInvitee	d8019540027e	d64046cb3bc3
-00A3E4B0	proven	auto_network	network	22	7/8	1410	known	XenonSystemManager_FindSlotForInviter	c75df5dfa94a	84813f25e6a4
 00A3E510	proven	auto_network	network	2	0/0	350	known	XenonSystemManager_HasSelectedUser	2751426c992b	a66eca3fc63e
 00A3E520	proven	auto_network	network	2	0/0	350	known	XenonSystemManager_IsLiveEnabledAccount	7647fbb5e273	9bbb17d37fc0
 00A3E530	proven	auto_network	network	3	0/0	350	known	XenonSystemManager_GetSlotState8C	e943f22b76e1	92ec73e1faa6
@@ -8781,7 +8683,6 @@
 00A42870	proven	auto_network	network	10	4/4	350	known	XLiveSystem_GetSlotFlag1C02	d37faa1ff3fd	b3074101a5c8
 00A428A0	proven	auto_network	network	2	0/0	350	known	XLiveSystem_GetBlock1F1C	ef5fba515e1d	e43ea5ff56bd
 00A428B0	proven	auto_network	network	5	0/0	350	known	XLiveSystem_GetVoiceMaskRecord	bebb96d77c94	e89d5d628137
-00A428D0	proven	auto_network	network	14	2/2	350	known	XLiveSystem_HasPlayersDispatch_Unreferenced	1a9b89ac7fe8	99bf5651d6d5
 00A428F0	proven	auto_network	network	3	0/0	350	known	XLiveSystem_GetFlag2060	30c056c3c939	803d2fc311e5
 00A42900	proven	auto_network	network	3	0/0	350	known	XLiveSystem_GetFlag205C	1a67d9162ad5	1b9cb5314ab0
 00A42910	proven	auto_network	network	3	0/0	350	known	XLiveSystem_ClearFlag2060	d9e51adddc0b	b131ac65af2c
@@ -8793,7 +8694,6 @@
 00A429E0	proven	auto_network	network	18	0/0	150	passed	XLiveSystem_SetSessionUserProperties	c5caad6c1b58	ecb490812fb2
 00A42A30	proven	auto_network	network	5	2/2	150	known	XLiveSystem_ShutdownVoice	a85425fac8ec	8640c2495005
 00A42A50	proven	auto_network	network	21	6/6	350	known	XLiveSystem_StepCountdown	db8e8c28fb6e	a1b8caf01e88
-00A42F90	proven	auto_network	network	8	2/2	350	known	XLiveStatsBlock_EnsureLoaded	239e79752c4f	fd3d0400159e
 00A42FB0	proven	auto_network	network	15	0/0	350	known	VoiceChangeMessage_Construct	bc73453101d6	6b33227a9de0
 00A43030	read	auto_network	network	2	0/-1	0	known	function_A43030	6d4bbaf67fb3	89f29523dd17
 00A43040	proven	auto_network	network	12	2/2	350	known	function_A43040	60fc798922ff	686381dff3f7
@@ -8808,7 +8708,6 @@
 00A43330	proven	auto_network	network	57	12/12	970	known	XLiveSystem_HostCreateSession	2835d7592c94	b179e6fb6db2
 00A433F0	proven	auto_network	network	42	9/10	1945	known	XLiveSystem_HostRefreshSessionInfo	76f5d0bef9ca	a47cdadd4b67
 00A434D0	proven	auto_network	network	26	10/10	956	known	XLiveSystem_HostFlagSession	9dc5aa73bef7	2b8b05753b29
-00A43520	proven	auto_network	network	13	2/2	150	known	XLiveSystem_RestartVoiceEngine_Unreferenced	9dd977e0064a	00fb512ac5bd
 00A43560	proven	auto_network	network	21	8/8	350	known	XLiveSystem_GetCurrentSessionInfo	2561ab430594	d69e01c53ed6
 00A435B0	proven	auto_network	network	11	2/2	150	known	XLiveSystem_RestartVoiceEngine	9e3f6f024eaa	b5fa374bd30b
 00A435E0	proven	auto_network	network	29	12/12	350	known	XLiveSystem_OnCountdownExpired	ac64843e7b82	44b0d41843b3
@@ -8824,36 +8723,35 @@
 00A44490	proven	auto_network	network	46	6/6	350	by hand	XLiveSystem_Startup	e7a43958f2b0	417db7d71ff8
 00A44540	proven	auto_network	network	105	15/16	382	known	XLiveSystem_AddRemoteTalker	a5cd4f0fe640	2a5bd7f3a433
 00A446E0	proven	auto_network	network	8	0/0	350	known	function_A446E0	ed7b38ad1645	66499d10b15f
-00A44700	weak	auto_network	network	81	22/30	1413	by hand	function_A44700	d0c86b50be47	c4a86b72720e
+00A44700	weak	auto_shared_containers	containers	81	22/30	1413	by hand	LegacySboString_EraseRange	d0c86b50be47	c4a86b72720e
 00A44800	proven	auto_network	network	7	2/2	350	known	XLiveSystem_IgnoreString_Slot98	91e0af92073a	cf21e33ec231
-00A44840	proven	auto_network	network	70	22/24	1408	known	function_A44840	498c8a74d27a	54d59310da07
-00A44920	proven	auto_network	network	39	2/2	669	passed	function_A44920	21a7404fc2e2	21e96452f5e3
-00A44B60	proven	auto_network	network	28	2/2	350	known	function_A44B60	2d417a5b4519	b044c97c56be
-00A44C20	proven	auto_network	network	163	19/22	1437	by hand	Heap_Adjust	7a9fb4de2c17	66bd290f6807
-00A44E20	proven	auto_network	network	48	2/2	343	known	function_A44E20	aa951babbd9a	5d47eb7534d0
+00A44840	proven	auto_shared_containers	containers	70	22/24	1408	known	LegacySboString_Clear	498c8a74d27a	54d59310da07
+00A44920	proven	auto_shared_containers	containers	39	2/2	669	passed	StatRecord_Swap	21a7404fc2e2	21e96452f5e3
+00A44B60	proven	auto_shared_containers	containers	28	2/2	350	known	StringRecord_CopyConstruct	2d417a5b4519	b044c97c56be
+00A44C20	proven	shared_containers_heap_adjust	containers	163	19/22	1437	by hand	Heap_Adjust	7a9fb4de2c17	66bd290f6807
+00A44E20	proven	auto_shared_containers	containers	48	2/2	343	known	StatRecordHeap_Pop	aa951babbd9a	5d47eb7534d0
 00A45010	proven	auto_network	network	43	8/8	952	known	XLiveSystem_SetVoiceMaskByName	0c7159039673	215f0db66b96
 00A45240	proven	auto_network	network	136	32/32	350	known	function_A45240	b23d37f219db	c290c01980d5
 00A453C0	weak	auto_network	network	72	1/8	1402	known	function_A453C0	a99051e51536	41abcfe17491
 00A454F0	proven	auto_network	network	12	0/0	150	known	XLiveSystem_SetStringAndRefresh_Slot1C	98232405c796	d1164707f368
-00A45510	proven	auto_network	network	36	6/6	219	known	function_A45510	74dc13b3d3da	4deadd694fd9
-00A45620	proven	auto_network	network	46	4/4	1403	known	function_A45620	52b46f40fa17	6f36de5f4d8e
-00A456D0	weak	auto_network	network	39	1/2	1402	known	function_A456D0	e5c9b193a608	572132e603de
+00A45510	proven	auto_shared_containers	containers	36	6/6	219	known	StringRecordList_Clear	74dc13b3d3da	4deadd694fd9
+00A45620	proven	auto_shared_containers	containers	46	4/4	1403	known	StringRecordList_EraseNode	52b46f40fa17	6f36de5f4d8e
+00A456D0	weak	auto_shared_containers	containers	39	1/2	1402	known	StringRecordList_AllocateNode	e5c9b193a608	572132e603de
 00A45840	proven	auto_network	network	129	40/42	959	known	sub_A45840	98ef8f5c0bf6	f5d71601ab79
-00A459D0	proven	auto_network	network	143	20/22	1423	by hand	XLiveStatRecords_InsertionSort	2182cd45a68c	5586712b28b3
-00A45C20	proven	auto_network	network	23	0/0	350	passed	XLiveSystem_AddFriend	1eade65ea5e9	b0b67b37b487
+00A459D0	proven	shared_containers_x_live_stat_records_insertion_sort	containers	143	20/22	1423	by hand	XLiveStatRecords_InsertionSort	2182cd45a68c	5586712b28b3
 00A45C60	weak	auto_network	network	90	10/14	625	known	XLiveSystem_RefreshFriends	354a2353b9cc	168b18e0c813
 00A45D90	proven	auto_network	network	2	0/0	65	passed	XLiveSystem_ClearList168	800c2d4bdb4a	7a5d62db486e
 00A45E70	weak	auto_network	network	68	9/12	125	known	function_A45E70	85169099a31a	3b229905e41c
-00A45F70	weak	auto_network	network	45	2/4	1402	known	function_A45F70	06254dc74db9	09212b9871eb
-00A46010	proven	auto_network	network	44	2/2	350	passed	function_A46010	4e736b64c249	c37fc1e03bdf
-00A460E0	proven	auto_network	network	46	5/6	836	known	function_A460E0	f0a751461409	692bb6ebbbc9
+00A45F70	weak	auto_shared_containers	containers	45	2/4	1402	known	StringPairList_AllocateNode	06254dc74db9	09212b9871eb
+00A46010	proven	auto_shared_containers	containers	44	2/2	350	passed	StringRecordList_InsertN	4e736b64c249	c37fc1e03bdf
+00A460E0	proven	auto_shared_containers	containers	46	5/6	836	known	StatRecordHeap_Sort	f0a751461409	692bb6ebbbc9
 00A46150	weak	auto_network	network	76	4/6	613	known	StatsListMessage_Construct	5c97dec2ba8a	d6fd1ec4af9e
 00A46240	proven	auto_network	network	11	2/2	150	known	XLiveSystem_StopVoice	da22a70c3d82	5e164354ca88
 00A46270	proven	auto_network	network	58	11/12	606	known	XLiveSystem_RemovePlayer	779afe130a53	76ac26d5317b
 00A46330	weak	auto_network	network	95	14/14	1257	known	XLiveSystem_SendLocalVoice	48baa0e7b989	3dee6137bcc3
 00A46480	proven	auto_network	network	105	18/20	608	known	XLiveSystem_UpdateFriendsAndVoice	4bcc083dabe6	822385d6f120
 00A46620	weak	auto_network	network	54	5/14	29	known	XLiveSystem_ResetVoice	d52bafa324ab	b1decc8df6cc
-00A46760	proven	auto_network	network	31	0/0	259	known	function_A46760	a441fb121927	38060ce3dbe4
+00A46760	proven	auto_shared_containers	containers	31	0/0	259	known	StringRecordList_PrependN	a441fb121927	38060ce3dbe4
 00A46930	weak	auto_network	network	167	29/46	33	known	XLiveSystem_JoinPlayer	d835f24187eb	b4810d24d64d
 00A46B80	weak	auto_network	network	34	1/2	1402	known	function_A46B80	107ca7e70ed1	ff63b3c5b252
 00A46C30	weak	auto_network	network	113	11/14	1407	known	function_A46C30	ed69a63a352c	5ccc07fd6c26
@@ -8918,7 +8816,6 @@
 00A49D20	proven	auto_network	network	62	11/12	1416	known	XLiveMatchmaking_ReleaseQosAndRelinkResults	188429efb229	fd834a49b151
 00A49DF0	weak	auto_network	network	413	72/110	1442	known	XLiveMatchmaking_PollSearch	919620cb1781	a65f1b93af4a
 00A4A380	proven	auto_network	network	7	0/0	350	known	XLiveHostQos_Construct	7ea08ce68484	1310ccda08b3
-00A4A3A0	proven	auto_network	network	11	2/2	350	known	XLiveHostQos_ReleaseLookup	f1becb9fdba3	e6e901345cc5
 00A4A3D0	proven	auto_network	network	18	4/4	350	known	XLiveHostQos_FinishIfComplete	20388de12833	e5ab236797dd
 00A4A420	proven	auto_network	network	65	11/12	1417	known	XLiveHostQos_ReleaseAndRelinkEntries	45e39ea50f41	dcc2448c64e8
 00A4A4E0	weak	auto_network	network	203	31/40	3834	known	XLiveHostQos_Poll	bde05e7eceef	cd59a0ed3727
@@ -8945,10 +8842,8 @@
 00A4BC80	weak	auto_network	network	5	1/2	1402	known	XLiveIpc_LastError	6afef2b8f80f	811854746558
 00A4BD40	proven	auto_network	network	15	2/2	350	known	XLiveIpc_EncodeProbe	95489ea4080c	7f9f69d009e2
 00A4BD80	proven	auto_network	network	15	6/6	350	known	XLiveIpc_DecodeProbe	192192ed2615	352e55864d7f
-00A4BDE0	proven	auto_network	network	42	2/2	350	known	XLiveIpc_Destroy	1fd05366fa97	864a4a894794
 00A4BE50	proven	auto_network	network	138	19/20	3871	known	XLiveIpc_RunLoop	da201c5344d3	dfc594e53daf
 00A4C030	weak	auto_network	network	182	1/40	615	known	XLiveIpc_Create	62941c6f178d	25fd42a6af70
-00A4C280	proven	auto_network	network	6	4/4	350	known	XLiveIpc_CloseHandle	380e2d9015e1	c7419d23301e
 00A4C5A0	proven	auto_menu	menu	26	0/0	350	known	function_A4C5A0	dc4713e9d731	d506f3fffc56
 00A4C620	proven	auto_menu	menu	14	2/2	224	known	CG_scalar_deleting_dtor	f9b82757001e	8b58519d8d54
 00A4C660	proven	auto_menu	menu	38	2/2	951	known	MovieDecoder_Construct	ee8e1a636539	91cea584027b
@@ -9336,7 +9231,7 @@
 00AA6720	proven	auto_menu	menu	6	2/2	350	known	GuiWidget_SetSceneNode	d2893b4a115d	b619eccfd104
 00AA6A40	proven	auto_menu	menu	66	8/8	310	known	GuiWidget_ContainsPointer	c5fc7d08f4db	ec0804abdbe4
 00AA6BC0	proven	auto_menu	menu	5	0/0	350	known	GuiWidget_SetListenerFields	0a9ddde32f7f	937febfbdfcf
-00AA83F0	weak	auto_network	network	35	4/4	17	known	function_AA83F0	8795696c6eff	fd4dcb557922
+00AA83F0	weak	auto_shared_menu	menu	35	4/4	17	known	GuiWidget_DestroyMarkedChildren	8795696c6eff	fd4dcb557922
 00AA85B0	proven	auto_mixed	shared	36	2/2	57	known	function_AA85B0	78be7f89c4c8	92fca0e565d4
 00AA9390	proven	auto_menu	menu	83	0/0	350	known	UIContext_Construct	38401f599c09	a131c31843ad
 00AAA0F0	proven	auto_menu	menu	121	7/8	1308	known	GuiWidget_VisitChildPaths	124b414ca337	ff706895992a

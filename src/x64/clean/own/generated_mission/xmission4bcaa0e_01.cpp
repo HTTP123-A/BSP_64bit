@@ -1,5 +1,6 @@
 // xmission4bcaa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/ships/role_state.h"   // the cost of a unit lives in the owner of the role owner layer
 #include "own/auto/checked_iterators.h"
 #include "xmission4bcaa0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -233,7 +234,7 @@ at4C38E1:
     { const u8 left = memory<u8>(esp + 0xCC), right = 0, result = u8(left - right); zero = result == 0; }
     esi = memory<u32>(edi + 8);
     if (zero) goto at4C3931;
-    { const u32 bits = memory<u32>(esi + 0x304); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = bitsOf(::units::roleOf(esi).cost); x0 = {}; x0.u[0] = bits; }
     { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
     setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
     if (even((high(eax) & 0x44u))) goto at4C3931;

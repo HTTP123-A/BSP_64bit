@@ -1,6 +1,7 @@
 // xai411940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/ai/bot_states.h"
 #include "xai411940e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -42,6 +43,8 @@ BotStateRegistry* BotStateRegistry_Construct(BotStateRegistry* self) {
     botStateVector->field_8 = 0;
     botStateVector->field_C = 0;
     exe::BotStateVector_Reserve(botStateVector, 16);
+    auto& names = ai::Registries::owners().make(ai::Registries::key(self))->entries;
+    names.rememberBlock(ai::stateVectorOf(self));
     return self;
 }
 
@@ -50,7 +53,13 @@ BotStateRegistry* BotStateRegistry_Add(BotStateRegistry* self, s32 arg1, s32 arg
     Object_5 local{};
     local.field_4 = arg2;
     local.field_0 = arg1;
+    auto& names = ai::statesOf(self);
+    auto& vector = ai::stateVectorOf(self);
+    names.write(vector);
+    // Keep the game's allocation and growth rules for translated readers.
     exe::BotStateVector_PushBack(&self->field_4, &local);
+    names.rememberBlock(vector);
+    names.append(arg1, arg2);
     return self;
 }
 

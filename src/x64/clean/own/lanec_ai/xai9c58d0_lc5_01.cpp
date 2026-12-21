@@ -1,6 +1,7 @@
 // xai9c58d0_lc5_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9c58d0_lc5_calls.h"
+#include "own/shared/attack_trace.h"
 #include "../auto/plain_support.h"
 
 namespace game::xai9c58d0_lc5 {
@@ -9,6 +10,7 @@ namespace {
 // to be polished: plain form, because: plain form asked for
 void enter_9C58D0(Cpu& c) {
     using namespace plain;
+    constexpr auto aimLimit = game::exe::var::rdata::rdata_CE3880;
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
     x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2], &x3 = c.x[3];
     const Fpu fpu{c};
@@ -567,6 +569,12 @@ at9C606A:
     x0 = {};
 at9C60A6:
     ecx = memory<u32>(esi + 4);
+    if (attack_trace::listener) {
+        const float local = part<float>(arg1, 0), ceiling = memory<float>(ecx + 0xA8), timer = memory<float>(esi + 0x1C);
+        attack_trace::listener->event(edi, "event=gate gate=dive A8=%.9g delay1C=%.9g local=%.9g flag18=%d test.height=%d test.delay=%d test.aim=%d",
+            ceiling, timer, local, memory<u8>(esi + 0x18), memory<float>(edi + 0x100) < ceiling, timer <= 0,
+            std::fabs(local) < memory<double>(aimLimit));
+    }
     fpu.push(memory<float>(edi + 0x100));
     fpu.push(memory<float>(ecx + 0xA8));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
@@ -582,7 +590,7 @@ at9C60D4:
     arg1 = x2.u[0];
 at9C60DE:
     fpu.push(part<float>(arg1, 0));
-    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3880));
+    fpu.push(memory<double>(aimLimit));
     { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
      fpu.drop();
     if (carry || zero) goto at9C611C;
