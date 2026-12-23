@@ -141,9 +141,10 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
     local2.field_94 = 1e+04f;
     local2.field_84 = 2e+03f;
     local2.field_98 = 4e+06f;
-    LuaObject luaObject{};
+    OnGameStack<LuaObject, 20> luaObject_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+    LuaObject& luaObject = *luaObject_.get();
     exe::LuaObject_GetByName(&local2.field_58, &luaObject, kText_excludeRadiusOverride);
-    exe::SpawnRequest_ReadExcludeRadius(&local2.field_80, luaObject.words, luaObject.kind, luaObject.index, luaObject.accuracy20percentRange, luaObject.tracked);
+    exe::SpawnRequest_ReadExcludeRadius_placed(&local2.field_80, &luaObject);
     exe::LuaObject_Destruct(&matrix.field_40, exe::LuaObject_ConstructStringOrDefault(exe::LuaObject_GetByName(&local2.field_58, &matrix.field_40, kText_id), extra, &local2.field_38, s32(game::exe::var::strings::empty)));
     exe::LuaObject_GetByName(&local2.field_58, &local2.field_B0, kText_groupMembers);
     local2.field_4 = 0;

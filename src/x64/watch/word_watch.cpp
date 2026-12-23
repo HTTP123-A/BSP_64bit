@@ -177,7 +177,7 @@ wchar_t* __asan_wrap_wcscat(wchar_t* to, const wchar_t* from) { many(from, 2 * w
 #define STRINGS(letter, type) \
     void word_watch_movs##letter(type* to, const type* from, size_t n) { many(from, n * sizeof(type), false, _ReturnAddress(), _AddressOfReturnAddress()); many(to, n * sizeof(type), true, _ReturnAddress(), _AddressOfReturnAddress()); __movs##letter(to, from, n); } \
     void word_watch_stos##letter(type* to, type value, size_t n) { many(to, n * sizeof(type), true, _ReturnAddress(), _AddressOfReturnAddress()); __stos##letter(to, value, n); }
-STRINGS(b, unsigned char) STRINGS(w, unsigned short) STRINGS(d, unsigned long) STRINGS(q, unsigned long long)
+STRINGS(b, unsigned char) STRINGS(w, unsigned short) STRINGS(d, unsigned long) STRINGS(q, unsigned long long)   // lp64-ok: Windows only (MSVC __stosd takes its 4-byte unsigned long)
 void __asan_set_shadow_00(void*, size_t) {}
 void __asan_set_shadow_f5(void*, size_t) {}
 void __asan_set_shadow_f8(void*, size_t) {}

@@ -274,7 +274,7 @@ static void event(Res* bb, int slot, const uint32_t* u, double frac, double fill
     // set and gui_textures.tsv / gui_consts.tsv were never written. They are code again.
     if (!isSmall && g_texReports < 4 && !g_recTex) {
         g_recTex = true; g_texArmFrame = g_frame; g_texUse.clear(); g_constUse.clear(); g_texDraws = 0;
-        if (g_lastDir.empty()) { char ts[40]; SYSTEMTIME t; GetLocalTime(&t); snprintf(ts, sizeof ts, "%04u%02u%02u_%02u%02u%02u_f%u_tex", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, stFrame[slot]); g_lastDir = g_analysis / "whiterect" / ts; } }
+        if (g_lastDir.empty()) { char ts[40]; SYSTEMTIME t; GetLocalTime(&t); snprintf(ts, sizeof ts, "%04u%02u%02u_%02u%02u%02u_f%u_tex", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, stFrame[slot]); g_lastDir = g_out / "whiterect" / ts; } }   // B20.9: g_out, as the dumps above (not the package folder)
     if (g_heal && !g_healed && !isSmall && g_recTex) { g_pendingHeal = true; return; }
     if (g_heal && !g_healed && !isSmall) {
         g_healed = true; std::string gs;

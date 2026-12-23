@@ -1,9 +1,15 @@
 // xplanes4011d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/ships/lever_rates.h"
+#include "own/weapons/director/state/settings.h"
+#include "own/weapons/clock.h"
 #include "own/auto/checked_iterators.h"
 #include "xplanes4011d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/weapons/realism.h"    // ours: [realism] sensor_env (Recon_EvaluateSensors)
+#include "own/ships/sub_realism.h"     // ours: [realism] sub_sensors (Recon_EvaluateSensors; the observer and the boat are read in ships/motion.cpp)
+#include "own/ships/sonar_arc.h"       // ours: [realism] sonar_arc (Recon_EvaluateSensors: sweep, hold, baffles, blind of a ship's sonar)
+#include "own/fx/night_light.h"        // ours: [night] star shells / searchlights (Recon_EvaluateSensors: lit targets, light users, the crews' choice)
 
 namespace game::xplanes4011d0 {
 namespace {
@@ -183,7 +189,8 @@ void ActuatorBlock_PushPartAnimFrame(ActuatorBlock* self) {
 u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float* to) {
     auto* child_538 = self->field_538.get();
     if (child_538->field_B4 == 0) return 0;
-    auto* entity2 = callVirtual<bool>(entity, 23 /* IsKindOf */, {5}) ? entity : nullptr;
+    const auto kindResult = [entity](s32 kind) { return callVirtual<s32>(entity, 23, {kind}); };
+    auto* entity2 = u8(kindResult(5)) ? entity : nullptr;
     const float x = !entity2 ? 1.0f : entity2->unitClass->field_B8;
     float productForUnit{};
     do {
@@ -196,13 +203,15 @@ u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float*
         }
         productForUnit = 1.0f;
     } while (false);
-    const float x_74 = g_E188A8->field_21C4->field_74;
+    const auto* clock = g_E188A8->field_21C4.get();
+    const float x_74 = clock->field_74;
     float x3 = productForUnit * productForUnit * x * x_74 * x_74;
-    s32 result = callVirtual<s32>(entity, 23 /* IsKindOf */, {8});
+    s32 result = kindResult(8);
+    const bool isBoat = u8(result) != 0;                                    // ours [realism] sub_sensors
     if (u8(result) != 0) {
         result = exe::Entity_IsSurfaceTargetThunk(entity);
         if (u8(result) == 0) {
-            const float x_78 = g_E188A8->field_21C4->field_78;
+            const float x_78 = clock->field_78;
             x3 = x_78 * x_78 * x3;
         }
     }
@@ -214,9 +223,52 @@ u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float*
     const float x4 = worldPosition - self->field_FC;
     const float x5 = x_104 - self->field_104;
     const float x6 = (x4 * x4 + x5 * x5) / x3;
+    // ours [realism] sensor_env: night and weather of the day clock shorten vision entries only (realism.h sensorRangeFactor); off = 1
+    float rangeSq[3] = {1.0f, 1.0f, 1.0f};
+    const auto& options = ::realism::settings();
+    if (options.radarSize && entity2)
+        rangeSq[::realism::kRadar] = ::realism::radarRatioSq(entity2->unitClass->classId, x);
+    float visionNow = 1.0f;                                                 // ours: the vision range factor of this pair (1 = the day range)
+    if (options.sensorEnv || options.nightLookout || options.gunFlash) {
+        const auto day = ::realism::dayOf(*clock);
+        for (int raw = 0; raw < 3; ++raw) { const float f = ::realism::sensorRangeFactor(raw, day); rangeSq[raw] *= f * f; }
+        float visual = ::realism::lookoutFactor(child_538->classId, day);
+        if (options.gunFlash && ::realism::atNight(day) && entity2 && u8(kindResult(6))) {
+            const u32 director = callVirtual<u32>(entity, 69);
+            if (director) visual *= ::realism::flashFactor(day, clock->fireMax, ::weapons::gameTime(),
+                                                          ::weapons::director::settingsOf(director).lastMainShot);
+        }
+        rangeSq[::realism::kVision] *= visual * visual;
+        visionNow = ::realism::sensorRangeFactor(::realism::kVision, day) * visual;
+    }
+    // ours [night] star shells / searchlights (fx/night_light.h): a target under a flare or in a beam, or with its own searchlight on, is seen
+    // farther (never past the day range); the observer's crew then chooses a star shell or its searchlight (after the entries below)
+    const bool nightLights = ::night_light::active();
+    ::night_light::Pair nightPair{};
+    if (nightLights) {
+        nightPair = {self, entity, self->field_FC, at<float>(self, 0x100), self->field_104, worldPosition, at<float>(entity, 0x100), x_104};
+        const float bonus = ::night_light::reconVision(nightPair, visionNow);
+        rangeSq[::realism::kVision] *= bonus * bonus;
+    }
+    u32 nightPassed = 0u;                                                   // ours: raw sensor types that hold the target (night_light)
     const s32 result2 = call<s32>(u32(entity->field_1E4->field_4), &entity->field_1E4);
     Object_42* object = pointer<Object_42>(value_B4 + (result2 + callVirtual<s32>(&self->field_1E4, 1) * 8) * 12 + 8);
     auto* child_0 = object->field_0.get();
+    // ours [realism] sub_sensors: against a submerged boat its entries keep another Dist^2 (sub_realism.h boatDistSq); off or any other target = the game's
+    const bool hunts = ::sub_realism::settings().sensors && isBoat && result2 != ::sub_realism::kBoatSurfaced && object->field_4 != 0;
+    const ::sub_realism::Hunt hunt = hunts ? ::sub_realism::huntOf(self, entity, result2, x4 * x4 + x5 * x5, x) : ::sub_realism::Hunt{};
+    // ours [realism] sonar_arc: a surface ship's sonar against a submerged boat (sonar_arc.h); the bearing off the bow and the depth, once
+    const bool sweeps = hunts && hunt.byShip && ::sonar_arc::settings().on;
+    ::sonar_arc::Look look{};
+    // the bearing of the target off the observer's heading (the game's arc test below asks the same; ours asks it once more for the sweep)
+    const auto offTheBow = [&] { return exe::Math_SubtractWrappedAngle(float(std::atan2(double(x4), double(x5))), callVirtualFloat(self, 20)); };
+    if (sweeps) {
+        look.now = ::weapons::gameTime();
+        look.rel = offTheBow();
+        look.metres = std::sqrt(x4 * x4 + x5 * x5);
+        look.depth = -at<float>(entity, 0x100);                             // world place y (+FC x, +104 z)
+        look.deep = result2 == ::sub_realism::kBoatUnder;
+    }
     u32 value{};
     float x7{};
     if (child_0 == advance(child_0, object->field_4 * 28)) {
@@ -232,13 +284,24 @@ u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float*
         float x9{};
         do {
             do {
-                if (!(x6 > child_0->field_4) && arg1 & (1u << s32(child_0->field_10 & 0x1Fu))) {
-                    if (child_0->field_18 != 0) {
-                        subtractWrappedAngle = exe::Math_SubtractWrappedAngle(float(std::atan2(double(x4), double(x5))), callVirtualFloat(self, 20));
+                const float distSq = hunts ? ::sub_realism::boatDistSq(s32(child_0->field_10), child_0->field_4, hunt, ::sub_realism::numbers()) : child_0->field_4;
+                if (hunts) ::sub_realism::tellSonar(s32(child_0->field_10), distSq, distSq >= 0.0f && !(x6 > distSq * (child_0->field_10 < 3u ? rangeSq[child_0->field_10] : 1.0f)),
+                                                    hunt, ::sub_realism::numbers());   // ours: event lines (B20.8)
+                if ((!hunts || distSq >= 0.0f) && !(x6 > distSq * (child_0->field_10 < 3u ? rangeSq[child_0->field_10] : 1.0f)) && arg1 & (1u << s32(child_0->field_10 & 0x1Fu))) {
+                    ::sonar_arc::Heard heard = ::sonar_arc::kHeard;
+                    if (sweeps && child_0->field_10 == u32(::sub_realism::kSound)) {
+                        look.arcHalf = child_0->field_18 != 0 ? child_0->field_14 : 0.0f;
+                        look.tableDist = std::sqrt(child_0->field_4);
+                        heard = ::sonar_arc::hear(self, entity, look);
+                        if (heard == ::sonar_arc::kDeaf) break;
+                    }
+                    if (child_0->field_18 != 0 && heard != ::sonar_arc::kHeld) {
+                        subtractWrappedAngle = offTheBow();
                         if (std::fabs(subtractWrappedAngle) > child_0->field_14) break;
                     }
                     x9 = child_0->field_8 * x2;
                     value = (value & 0xFFFFFFu) | 0x1000000u;
+                    nightPassed |= 1u << (child_0->field_10 & 0x1Fu);
                     x_C = child_0->field_C;
                     x8 = at<float>(entity, self->field_54 * 52 + 500) + x9;
                     if (x8 > x_C) x9 = x9 - (x8 - x_C);
@@ -248,6 +311,7 @@ u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float*
             child_0 = advance(child_0, 28);
         } while (child_0 != advance(object->field_0.get(), object->field_4 * 28));
     }
+    if (nightLights) ::night_light::reconSeen(nightPair, nightPassed, std::sqrt(x4 * x4 + x5 * x5));   // ours [night]: the crew's choice
     if (to) *to = x7;
     return u8(value >> 24);
 }

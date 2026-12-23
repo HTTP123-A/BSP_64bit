@@ -22,7 +22,7 @@ struct LsCore {
     bool done = false, busy = false;
     void* mainF = nullptr;
     void* kF = nullptr;
-    unsigned long fault = 0;   // exception code of the fiber
+    uint32_t fault = 0;   // exception code of the fiber (DWORD)
     uint64_t sessions = 0, abandoned = 0;
     void Park() { SwitchToFiber(mainF); }
 };

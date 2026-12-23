@@ -526,8 +526,9 @@ public:
         BadMark& b = bad_[m];
         if (!b.until) { b.until = c.frames + (120ull << (b.strikes < 4 ? b.strikes : 4)); b.strikes++; marked_.push_back(m); }
         // (interlocked: the DLL takes a mark off once its objects bring every register, DRAFT_7)
-        volatile long& w = reinterpret_cast<volatile long&>(pv.hdr()->materialBad[m >> 5]);
-        const long bit = static_cast<long>(1u << (m & 31));
+        // LONG: the 32-bit word of the mark (a long was 8 bytes on Linux: the And below cleared the next 32 marks too)
+        volatile LONG& w = reinterpret_cast<volatile LONG&>(pv.hdr()->materialBad[m >> 5]);
+        const LONG bit = static_cast<LONG>(1u << (m & 31));
         if (!(w & bit)) { _InterlockedOr(&w, bit); c.materialsMarked++; }
     }
 
@@ -566,7 +567,7 @@ private:
             const uint32_t m = marked_[i];
             if (bad_[m].until > c.frames) { i++; continue; }
             bad_[m].until = 0; c.materialsForgiven++;
-            _InterlockedAnd(reinterpret_cast<volatile long*>(&pv.hdr()->materialBad[m >> 5]), static_cast<long>(~(1u << (m & 31))));
+            _InterlockedAnd(reinterpret_cast<volatile LONG*>(&pv.hdr()->materialBad[m >> 5]), static_cast<LONG>(~(1u << (m & 31))));
             marked_[i] = marked_.back(); marked_.pop_back();
         }
     }

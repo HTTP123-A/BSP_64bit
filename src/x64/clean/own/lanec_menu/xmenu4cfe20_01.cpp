@@ -173,18 +173,6 @@ void NetworkPacketStatistics_AccumulatePacket(NetworkPacketStatistics* self, s32
     local.field_18.vtable = kTable_Session;
 }
 
-// 787B00
-void NetworkPacketStatistics_RecordSent(NetworkPacketStatistics* self, u32, s32 arg2, s32 arg3) {
-    if (self->field_762900 == 0 || arg2 == 0) return;
-    auto* child_7628FC = self->field_7628FC.get();
-    call(imported(kImport_EnterCriticalSection), 0, {child_7628FC});
-    ++child_7628FC->field_18;
-    exe::NetworkPacketStatistics_AccumulatePacket(self, arg2 + 8, arg3 - 8, 0, 1);
-    auto* child_7628FC2 = self->field_7628FC.get();
-    --child_7628FC2->field_18;
-    call(imported(kImport_LeaveCriticalSection), 0, {child_7628FC2});
-}
-
 // 839960
 s32 STL_UncheckedCopySettingsRecords30(s32 i, s32 arg2, s32 arg3) {
     const s32 value = (arg2 - i) / 48;
@@ -415,7 +403,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_Tree_Find_IntKey_N1C_0069dfe0), "lanec_menu", "STL_Tree_Find_IntKey_N1C", GAME_MEMBER(STL_Tree_Find_IntKey_N1C)},
     {EXE_ROW(fn::other::BSP_CommandList_Append), "lanec_menu", "CommandList_Append", GAME_MEMBER(CommandList_Append)},
     {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_AccumulatePacket), "lanec_menu", "NetworkPacketStatistics_AccumulatePacket", GAME_MEMBER(NetworkPacketStatistics_AccumulatePacket)},
-    {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_RecordSent), "lanec_menu", "NetworkPacketStatistics_RecordSent", GAME_MEMBER(NetworkPacketStatistics_RecordSent)},
     {EXE_ROW(fn::other::STL_UncheckedCopySettingsRecords30_00839960), "lanec_menu", "STL_UncheckedCopySettingsRecords30", GAME_CDECL(STL_UncheckedCopySettingsRecords30)},
     {EXE_ROW(fn::other::STL_RefPtrRange_Copy_008F8F30), "lanec_menu", "STL_RefPtrRange_Copy_8F8F30", GAME_CDECL(STL_RefPtrRange_Copy_8F8F30)},
     {EXE_ROW(fn::other::STL_RefPtrRange_Copy_008F8F90), "lanec_menu", "STL_RefPtrRange_Copy_8F8F90", GAME_CDECL(STL_RefPtrRange_Copy_8F8F90)},
@@ -434,7 +421,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_8FA220), "lanec_menu", "function_8FA220", GAME_MEMBER(function_8FA220)},
     {EXE_ROW(fn::menu::SubmarineClass_Destruct), "lanec_menu", "SubmarineClass_Destruct", GAME_MEMBER(SubmarineClass_Destruct)},
 };
-extern "C" const x32::Fn k3a_00787B00 = GAME_MEMBER(NetworkPacketStatistics_RecordSent); extern "C" void k3_00787B00(x32::Cpu& c) { k3a_00787B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CFE20 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_004CFE20(x32::Cpu& c) { k3a_004CFE20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F7D40 = GAME_MEMBER(CommandList_Append); extern "C" void k3_006F7D40(x32::Cpu& c) { k3a_006F7D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00839960 = GAME_CDECL(STL_UncheckedCopySettingsRecords30); extern "C" void k3_00839960(x32::Cpu& c) { k3a_00839960(c); }   // K3 direct target

@@ -22,7 +22,7 @@ struct Known {                                                     // what the p
         for (int s = 0; s < kStages; ++s) { memset(r + lay::rSSValid + s * lay::rSSBank, 0, 14); put(lay::rTex + s * lay::rTexStride, kUnknown); }
         for (int s = 0; s < 4; ++s) { put(lay::rStream + 16 * s, kUnknown); put(lay::rStream + 16 * s + 12, kUnknown); }
         for (W f : {lay::rRSBlock, lay::rSSBlock, lay::rPS, lay::rVS, lay::rLayout, lay::rIndex, lay::rBase, lay::rClipCount}) put(f, kUnknown);
-        __stosd((unsigned long*)vs, kHole, 1024); __stosd((unsigned long*)ps, kHole, 1024); last = kUnknown;
+        __stosd((DWORD*)vs, kHole, 1024); __stosd((DWORD*)ps, kHole, 1024); last = kUnknown;
     }
     void put(W at, W v) { memcpy(r + at, &v, 4); }
     W get(W at) const { W v; memcpy(&v, r + at, 4); return v; }
@@ -177,8 +177,14 @@ void check_batch(const W* entries, int count, int pieces, unsigned char* R) {
 int g_many; bool g_check; alignas(64) unsigned char g_before[lay::kRendererBytes];   // the renderer's notes before the batch: the helpers read them while the game's thread goes on
 // What a helper may still touch when nobody waits for it: g_work, g_before, g_state, g_pieces. They are left alone until it has gone; the game's thread has g_own meanwhile.
 struct Work { const W* entries; int count; } g_work; bool g_lateNow; u32 g_lateTimes; int g_testLate; std::atomic<u32> g_helperPieces;
+#ifdef _WIN32
 int fault_of(const EXCEPTION_POINTERS*) { return g_leave.load() ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH; }   // late: the game may have given the memory back
+#endif
+#ifdef _WIN32
 void help_one(int i) { __try { read_piece(g_pieces[i], g_work.entries + i * kPiece, std::min(kPiece, g_work.count - i * kPiece), g_before); } __except (fault_of(GetExceptionInformation())) {} }
+#else
+void help_one(int i) { read_piece(g_pieces[i], g_work.entries + i * kPiece, std::min(kPiece, g_work.count - i * kPiece), g_before); }   // Linux: no __try; a late helper reads memory the game still has (L1's SIGSEGV path may guard it later)
+#endif
 void help(void*, int from, int to) {
     for (int i = from; i < to; ++i) { u8 nobody = 0; if (g_leave.load() || !g_state[i].compare_exchange_strong(nobody, 1)) continue; if (g_testLate && ++g_helperPieces % g_testLate == 0) Sleep(500); help_one(i); if (!g_leave.load()) g_state[i].store(2, std::memory_order_release); }
 }

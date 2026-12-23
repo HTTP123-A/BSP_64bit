@@ -40,7 +40,7 @@ def _check_args(av):
         if x in ('--jobs', '--check-jobs', '--only', '--max-wait', '--changed'):
             if i + 1 >= len(av): sys.exit('player.py: %s needs a value (try --help)' % x)
             i += 2; continue
-        if x in ('--experiment', '--fresh', '--word-watch', '--selftest-freeze', '--no-checks') or x == OVERRIDE_FLAG: i += 1; continue
+        if x in ('--experiment', '--fresh', '--word-watch', '--selftest-freeze', '--selftest-yield', '--no-checks') or x == OVERRIDE_FLAG: i += 1; continue
         if x.startswith('-'): sys.exit('player.py: unknown flag %s (try --help); nothing was built' % x)
         if x not in ALL_STEPS: sys.exit('player.py: unknown step %s (try --help); nothing was built' % x)
         i += 1
@@ -83,8 +83,11 @@ def wait_owner_stops(steps, max_wait_min=None, override=False, poll=60, say=prin
 # does not take the lock while a product build waits, and yields it at the next unit boundary when one starts waiting (in-flight cl runs finish,
 # the lock is released, it waits until no product build waits, then goes on). Waiters announce themselves in .git/bsp_heavy_build.wait/<pid>.txt
 # (locked while they live: a dead waiter does not count); the lock text and player.log say who waits since when.
+# B20.9: the long one-program steps (core_c.py, renderer, bink64, link) yield too (heavy_run: the step's processes are suspended, not lost), and
+# every step start is a boundary. Test: python -B tools/build/player.py --selftest-yield (a 12 s step vs a fake product waiter; plant: no looking).
 KIND = 'experiment' if '--experiment' in args else 'product'
-WAITDIR = COMMON + '/bsp_heavy_build.wait'
+WAITDIR = COMMON + '/bsp_heavy_build.wait'; LOCKFILE = COMMON + '/bsp_heavy_build.lock'
+YIELD_POLL, YIELD_GRACE = 2.0, 15.0               # heavy_run: s between looks at the waiters; s the yielded lock is left free for the product build
 _lockf, _gate, _count, _active, _paused = [None], threading.Lock(), threading.Lock(), [0], [False]
 def _try(f):
     import msvcrt
@@ -99,14 +102,52 @@ def _text(f, b):
     if os.fstat(f.fileno()).st_size: f.truncate(1)
     else: f.write(b'#')
     f.write(b); f.flush()
+def _alive(pid):
+    """the process pid runs (Windows: OpenProcess + exit code STILL_ACTIVE)"""
+    import ctypes
+    k = ctypes.windll.kernel32; k.OpenProcess.restype = ctypes.c_void_p; h = k.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h: return False
+    code = ctypes.c_ulong(); ok = k.GetExitCodeProcess(ctypes.c_void_p(h), ctypes.byref(code)); k.CloseHandle(ctypes.c_void_p(h))
+    return bool(ok) and code.value == 259
+def _tree(pid):
+    """pid and every process below it (toolhelp snapshot)"""
+    import ctypes, ctypes.wintypes as w
+    class PE(ctypes.Structure):
+        _fields_ = [('dwSize', w.DWORD), ('cntUsage', w.DWORD), ('pid', w.DWORD), ('heap', ctypes.c_size_t), ('module', w.DWORD), ('threads', w.DWORD),
+                    ('parent', w.DWORD), ('prio', ctypes.c_long), ('flags', w.DWORD), ('exe', ctypes.c_char * 260)]
+    k = ctypes.windll.kernel32; k.CreateToolhelp32Snapshot.restype = ctypes.c_void_p
+    snap = k.CreateToolhelp32Snapshot(2, 0); e = PE(); e.dwSize = ctypes.sizeof(PE); kids = {}
+    ok = k.Process32First(ctypes.c_void_p(snap), ctypes.byref(e))
+    while ok: kids.setdefault(e.parent, []).append(e.pid); ok = k.Process32Next(ctypes.c_void_p(snap), ctypes.byref(e))
+    k.CloseHandle(ctypes.c_void_p(snap)); out = [pid]; i = 0
+    while i < len(out): out += [c for c in kids.get(out[i], []) if c not in out and c != out[i]]; i += 1
+    return out
+def _pause(pids, on):
+    import ctypes
+    k = ctypes.windll.kernel32; k.OpenProcess.restype = ctypes.c_void_p; nt = ctypes.windll.ntdll
+    for p in pids:
+        h = k.OpenProcess(0x0800, False, p)                                # PROCESS_SUSPEND_RESUME
+        if h: (nt.NtSuspendProcess if on else nt.NtResumeProcess)(ctypes.c_void_p(h)); k.CloseHandle(ctypes.c_void_p(h))
+def _pause_tree(pid):
+    """suspend pid and all below it; a child started meanwhile is caught by the second look. Returns the pids to resume"""
+    done = []
+    for _ in range(3):
+        new = [p for p in _tree(pid) if p not in done]
+        if not new: break
+        _pause(new, True); done += new
+    return done
 def waiters():
     """live waiters [(kind, text)] of the heavy-build lock, not this process"""
     out = []
     for n in os.listdir(WAITDIR) if os.path.isdir(WAITDIR) else []:
-        if n == '%d.txt' % os.getpid(): continue
+        if n == '%d.txt' % os.getpid() or not re.fullmatch(r'\d+\.txt', n) or not _alive(int(n[:-4])): continue   # done_<pid>.txt, a dead pid's file
         try:
             with open(WAITDIR + '/' + n, 'a+b') as f:
-                if _try(f): _unlock(f); continue                         # nobody holds it: a dead waiter's file
+                free = False
+                for _ in range(3):                                         # B20.9: another process's waiters() holds byte 0 for a moment while it looks:
+                    if _try(f): _unlock(f); free = True; break             # only a file locked on three looks is a live waiter (stale files of 17.12 had
+                    time.sleep(0.05)                                       # counted as product builds, 22.12)
+                if free: continue                                          # nobody holds it: a dead waiter's file
                 f.seek(1); text = f.read(400).decode('utf-8', 'replace').strip(' \0\n'); m = re.search(r'\b(product|experiment)\b', text)   # byte 0 = the lock
                 out.append((m[1] if m else 'product', text))                   # unknown text counts as product (fail safe)
         except OSError: pass
@@ -115,7 +156,7 @@ def heavy_lock():
     os.makedirs(WAITDIR, exist_ok=True); since = time.time(); said = ''
     me = open(WAITDIR + '/%d.txt' % os.getpid(), 'a+b'); _try(me); _text(me,
               ('%s %s pid %d waiting since %s\n' % (KIND, REPO, os.getpid(), time.strftime('%d.%m %H:%M:%S'))).encode()); me.flush()
-    f = open(COMMON + '/bsp_heavy_build.lock', 'a+b')
+    f = open(LOCKFILE, 'a+b')
     while True:
         blocked = KIND == 'experiment' and any(k == 'product' for k, _ in waiters())
         if not blocked and _try(f): break
@@ -139,6 +180,28 @@ def unit_boundary():
         drop_helpers('yielded to a product build')                         # 18/12: the product build gets the helper too (it found it busy)
         log('heavy-build lock: experiment yields to a product build'); _unlock(_lockf[0]); _lockf[0].close(); _lockf[0] = None
         time.sleep(15); heavy_lock(); _paused[0] = False                    # the product build takes it; we wait until it is done and nobody waits
+def heavy_run(cmd, text=False, **kw):
+    """subprocess.run(cmd, capture_output=True) of a long step that runs in one program (core_c.py, renderer/build.py, bink64, link).
+    B20.9: unit_boundary() sits only between the modules' cl runs, so an experiment build in its core step (core_c.py: gen, k2, compile, lib, 10-15 min)
+    kept the lock while the B20.8 product build waited 808 s (22.12 23:25). Here an experiment build looks every YIELD_POLL s: when a product build waits,
+    the step's process tree is suspended, the lock is given up, and when the lock is ours again the tree goes on where it stopped (no work lost)"""
+    if KIND != 'experiment' or _lockf[0] is None: return subprocess.run(cmd, capture_output=True, text=text, **kw)
+    import tempfile
+    with tempfile.TemporaryFile() as o, tempfile.TemporaryFile() as e:
+        p = subprocess.Popen(cmd, stdout=o, stderr=e, **kw)
+        while True:
+            try: p.wait(timeout=YIELD_POLL); break
+            except subprocess.TimeoutExpired: pass
+            if _lockf[0] is None or not any(k == 'product' for k, _ in waiters()): continue
+            tree = _pause_tree(p.pid)
+            log('heavy-build lock: experiment yields to a product build in the middle of %s (%d processes paused)' % (os.path.basename(cmd[2] if len(cmd) > 2 and cmd[1] == '-B' else cmd[0]), len(tree)))
+            _unlock(_lockf[0]); _lockf[0].close(); _lockf[0] = None
+            try: time.sleep(YIELD_GRACE); heavy_lock()
+            finally: _pause(tree, False)
+            log('heavy-build lock: experiment goes on')
+        o.seek(0); e.seek(0); out, err = o.read(), e.read()
+    if text: out, err = out.decode('utf-8', 'replace'), err.decode('utf-8', 'replace')
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
 def log(*a):
     s = time.strftime('%H:%M:%S ') + ' '.join(map(str, a)); print(s, flush=True); open(OUT + '/player.log', 'a').write(s + '\n')
 
@@ -203,7 +266,7 @@ def kept_step(name, inputs, extra, outputs=()):
 def save_step(name, inputs, extra, outputs=()):
     open(OUT + '/stamp_' + name + '.txt', 'w').write(stamp(inputs, extra + '|' + '|'.join(o + '=' + stat_sha(o) for o in outputs)))
 
-CORE_IN = lambda: [REPO + '/tools/checks/retired_network.tsv', REPO + '/tools/lifter', REPO + '/src/x64/k2', REPO + '/src/runtime/x32lift.h', REPO + '/docs/proposals/step10/unreachable_lifted.txt', REPO + '/out/bsp_guest.exe',
+CORE_IN = lambda: [REPO + '/tools/checks/retired_network.tsv', REPO + '/tools/checks/retired_network_sites.tsv', REPO + '/tools/lifter', REPO + '/src/x64/k2', REPO + '/src/runtime/x32lift.h', REPO + '/docs/proposals/step10/unreachable_lifted.txt', REPO + '/out/bsp_guest.exe',
                    REPO + '/out/prebuilt', REPO + '/tools/build/core_c.py', REPO + '/tools/build/core_d16f.py']
 def core():
     """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged.
@@ -212,7 +275,7 @@ def core():
     extra = repr(J) + repr(sorted((k, v) for k, v in os.environ.items() if k.startswith(('X32', 'K2_', 'NP', 'GUEST64', 'REF_K2', 'BSP_WORD_WATCH'))))
     skip, _ = kept_step('core', CORE_IN(), extra, [_cc.LIB])
     if skip: log('core kept: inputs and game_core.lib unchanged since its last run'); return
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'k2', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    r = heavy_run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'k2', 'compile', 'lib', 'compare'], cwd=REPO, creationflags=HIDDEN | IDLE)
     log('core', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-900:]); r.returncode and sys.exit('core_c.py failed')
     save_step('core', CORE_IN(), extra, [_cc.LIB])
 
@@ -610,14 +673,12 @@ def link():
     line = [re.sub(r'^/(OUT|PDB|MAP):.*', lambda m: '/%s:%s/boot.%s' % (m[1], F_, {'OUT': 'exe', 'PDB': 'pdb', 'MAP': 'map'}[m[1]]), x) for x in s['L'][2:]] + pch + ['/PDBALTPATH:' + ref_pdb()]
     if WATCH: line += watch_library(s)
     open(OUT + '/link.rsp', 'w').write('\n'.join('"%s"' % x for x in line)); t = time.time()
-    r = subprocess.run([s['L'][0], '/nologo', '@' + OUT + '/link.rsp'], cwd=T, env=s['env'], capture_output=True, creationflags=HIDDEN | LOW)
+    r = heavy_run([s['L'][0], '/nologo', '@' + OUT + '/link.rsp'], cwd=T, env=s['env'], creationflags=HIDDEN | LOW)
     text = '\n'.join(l for l in (r.stdout + r.stderr).decode('mbcs', 'replace').split('\n') if 'LNK4281' not in l and 'LNK4254' not in l)
     log('link %d s, code %d' % (time.time() - t, r.returncode), text[-1500:]); r.returncode and sys.exit('link failed')
     if WATCH: word_watch.fits(FREEZE + '/boot.exe')
     shutil.copy2(T + '/obj/bsp_guest.exe', FREEZE + '/bsp_guest.exe')
-    LINKED.append({'checks': 'skipped: --no-checks (owner decision 22.12)' if NO_CHECKS else 'run', 'failed': [], 'instruments': mj.get('instruments', []) + ['word watch'] * WATCH, 'units': len(json.load(open(T + '/clean/modules.json'))), 'linked': time.strftime('%d.%m %H:%M'),
-                   'commit': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip(),
-                   'modules_mtime': os.path.getmtime(OUT + '/modules.json')})   # build.json: written when the whole run ended well (finish)
+    LINKED.append({'checks': 'skipped: --no-checks (owner decision 22.12)' if NO_CHECKS else 'run', 'failed': [], 'instruments': mj.get('instruments', []) + ['word watch'] * WATCH, 'units': len(json.load(open(T + '/clean/modules.json'))), 'linked': time.strftime('%d.%m %H:%M'), 'commit': subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip(), 'modules_mtime': os.path.getmtime(OUT + '/modules.json')})   # build.json (commit + modules time: pack_player.py refuses a stale freeze, attack_ctl 22.12): written when the whole run ended well (finish)
 LINKED = []
 def finish():
     """at the end of every run (atexit): build.json (pack_player.py packs only with it) only when this run linked and nothing after it failed; else the freeze is void"""
@@ -625,7 +686,7 @@ def finish():
     elif LINKED: void_freeze(FREEZE, 'linked, but the run of %s did not end well' % ' '.join(STEPS))
 
 def renderer():
-    os.chdir(T); r = subprocess.run([sys.executable, '-B', 'renderer/build.py'], cwd=T, env=dict(os.environ, BSP_SRC32=OUT + '/src32'), capture_output=True, creationflags=HIDDEN | IDLE)
+    os.chdir(T); r = heavy_run([sys.executable, '-B', 'renderer/build.py'], cwd=T, env=dict(os.environ, BSP_SRC32=OUT + '/src32'), creationflags=HIDDEN | IDLE)
     log('renderer code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-600:])
     if r.returncode: sys.exit('renderer failed')
     os.makedirs(FREEZE, exist_ok=True); shutil.copy2(T + '/renderer/bsp_r4.dll', FREEZE + '/bsp_r4.dll')
@@ -654,13 +715,14 @@ BUILD_GUARDS = ('privacy',)
 # checks (BOOKKEEPING: counts, baselines, ratchets, tables up to date) only WARN in this mode: they never found a crash or a behaviour change.
 CHANGED = args[args.index('--changed') + 1] if '--changed' in args else None
 DEFAULT_SCOPE = ('src/', 'vendor/', 'assets/ref/', 'tools/checks/', 'tools/native64/', 'tools/lifter/', 'tools/faultsim/abi/')
-SCOPE = {'privacy': ('',), 'ocean_ps_check': ('src/x64/renderer/', 'vendor/src32/', 'src/x64/clean/own/ocean'),
+SCOPE = {'privacy': ('',), 'sea_presets': ('src/x64/renderer/src/host_dx11/ocean_v5/', 'tools/checks/sea_shore/'), 'ocean_ps_check': ('src/x64/renderer/', 'vendor/src32/', 'src/x64/clean/own/ocean'),
          'attack_dive_gate': ('tools/attack/',), 'attack_ctl_table': ('tools/attack_ctl/', 'src/x64/clean/own/attack'),
-         'mission_scripts': ('tools/checks/mission_counts.py', 'src/game/script'), 'hud_group_dots': ('src/x64/clean/own/hud',), 'hud_group_dots_selftest': ('src/x64/clean/own/hud',),
-         'unit_key': ('tools/build/',), 'pch_key': ('tools/build/',), 'inputs': ('tools/build/', 'src/x64/clean/modules.json'), 'k3_names': ('tools/build/', 'src/x64/k3/'),
-         'table_cache': ('tools/checks/table_cache/', 'src/x64/clean/own/exe/', 'src/game/exe/'), 'grade_retarget': ('tools/checks/grade_retarget.py',),
+         'mission_scripts': ('tools/checks/mission_counts.py', 'src/game/script'), 'hud_group_dots': ('src/x64/clean/own/hud',), 'hud_group_dots_selftest': ('src/x64/clean/own/hud',), 'fire_fx': ('src/x64/clean/own/fx/fire_fx', 'src/x64/clean/tests/fx/fire_fx'), 'fire_layer': ('tools/fx/fire/', 'src/x64/clean/own/fx/fire_fx', 'src/x64/clean/own/effects/kept_effects.h'),
+         'unit_key': ('tools/build/',), 'pch_key': ('tools/build/',), 'inputs': ('tools/build/', 'src/x64/clean/modules.json'), 'keys': ('tools/keys/', 'tools/msl_groups/inputs_patch.lua'), 'night_light': ('src/x64/clean/own/fx/night_light', 'src/x64/clean/tests/fx/night_light'), 'video_menu': ('src/x64/clean/own/menu/', 'src/x64/clean/tests/video_menu/', 'src/x64/renderer/src/host_dx11/bsp_r4host.cpp', 'src/x64/d3d9/ring.cpp', 'config/game/bsp_ultra.ini', 'src/game/features/settings.cpp', 'src/game/ui/gui/pause_options/'), 'dispersion': ('src/x64/clean/own/weapons/dispersion.h', 'src/x64/clean/own/weapons/gun_fire.h', 'src/x64/clean/tests/dispersion/'), 'k3_names': ('tools/build/', 'src/x64/k3/'),
+         'table_cache': ('tools/checks/table_cache/', 'src/x64/clean/own/exe/', 'src/game/exe/'), 'grade_retarget': ('tools/checks/grade_retarget.py',), 'arrest': ('tools/checks/arrest_check.py', 'src/x64/clean/own/planes/arrest', 'src/x64/clean/tests/arrest/'),
          'names': ('src/game/exe/', 'src/x64/clean/own/exe/', 'tools/build/exe_names.py', 'tools/lifter/names/')}
-BOOKKEEPING = {'native64_ratchet', 'names', 'tree_drift', 'inputs', 'k3_names', 'table_cache', 'mission_scripts', 'msl_rule_drift', 'guest_field_addr', 'host_locals', 'retired_ranges'}
+TIDY_CHECKS = ('ini_keys', 'tracked_but_ignored', 'dup_files', 'tidy_markers', 'doc_age', 'retired_readers')
+BOOKKEEPING = set(TIDY_CHECKS) | {'native64_ratchet', 'names', 'tree_drift', 'inputs', 'k3_names', 'table_cache', 'mission_scripts', 'msl_rule_drift', 'guest_field_addr', 'host_locals', 'retired_ranges'}
 def changed_files(base):
     """repo paths changed since base: commits base..HEAD, staged and unstaged edits, untracked files"""
     run = lambda *a: subprocess.run(['git', *a], cwd=REPO, capture_output=True, text=True)
@@ -689,17 +751,29 @@ def checks(steps, missions, strict):
         jobs.append(('host_locals', [REPO + '/tools/checks/host_locals.py']))
         jobs.append(('retired_network', [REPO + '/tools/checks/retired_network.py', '--selftest']))
         jobs.append(('native64_ratchet', [REPO + '/tools/checks/native64_ratchet.py']))
+        for _t in TIDY_CHECKS:   # tidy1 22.12: bookkeeping, WARN only (exit 0); each has a baseline and a --selftest with plants
+            jobs.append((_t + '_selftest', [REPO + '/tools/checks/' + _t + '.py', '--selftest']))
+            jobs.append((_t, [REPO + '/tools/checks/' + _t + '.py']))
         jobs.append(('twin_rows', [REPO + '/tools/checks/twin_rows.py']))
         jobs.append(('late_writes', [REPO + '/tools/checks/late_writes.py', '--selftest']))
         jobs.append(('fixed_limits', [REPO + '/tools/checks/fixed_limits.py']))
         jobs.append(('utf8_widen', [REPO + '/tools/checks/test_utf8_widen.py']))
         jobs.append(('kept_effects', [REPO + '/tools/checks/kept_effects.py', '--selftest']))
-        jobs.append(('sea_motion', [REPO + '/src/x64/clean/tests/ships/sea_motion.py']))   # [heel] sea=1: hull, heading and sea bands of the war; plant: every hull the bare slope
+        jobs.append(('sea_presets', [REPO + '/tools/checks/sea_presets.py', '--selftest']))   # J3: every scene has a sea preset; shallow tint only over a bed 0 .. 20 m (WARP); 6 plants
+        jobs.append(('ring_ids', [REPO + '/tools/checks/ring_ids.py', '--selftest']))   # every OP_* record op and kHostCap* bit of the game/renderer ring unique, one bit each; 3 plants (B20.8: 0x1B3 and 256 were taken twice)
+        jobs.append(('runtime_writes', [REPO + '/tools/checks/runtime_writes.py', '--plant']))   # B20.9: the renderer host writes no file under g_analysis (the installed package; Linux self-test 'not in the manifest'); 4 plants
+        jobs.append(('mesh_streams', [REPO + '/tools/build/mesh_streams_check.py']))   # B20.9 (usn05fix): no .mmod mesh past kMaxVertexStreams (USN05 crash, d3a_val_enemy 7 streams) in assets/models + the model overlays here
+        jobs.append(('ini_sections', [REPO + '/tools/checks/ini_sections.py', '--selftest']))   # bsp_ultra.ini: whole headers, no section twice, every key C++ reads in its section; plants: the broken comment of 22.12, a section twice, a key moved
+        jobs.append(('sea_motion', [REPO + '/src/x64/clean/tests/ships/sea_motion.py']))   # [heel] sea=1: hull, heading and sea bands of the war; plants: every hull the bare slope, spray without heading, every plunge as the sine
+        jobs.append(('sea_table', [REPO + '/src/x64/clean/tests/ocean/sea_table.py']))   # [ocean] sea_match=1: the ships feel the Hs the picture shows (within 25 %, WMO 2-6) in every scene; plants: amplitude x3 after the match, ships by F1
         jobs.append(('effect_null_kind', [REPO + '/src/x64/clean/tests/limits/run.py', 'effect_null_kind']))
         jobs.append(('guard_proofs', [REPO + '/tools/checks/guard_proofs.py', '--selftest']))
         jobs.append(('guards', [REPO + '/src/x64/clean/tests/limits/run.py', 'effect_list_guards', 'curve_guards', 'gunnery_candidates', 'network_limits']))
-        jobs.append(('local_queue', [REPO + '/src/x64/clean/tests/local_queue/run.py']))   # N1 step 5: the one queue of the local session (nested sends, outcomes, early drop, purge); 6 plants
+        jobs.append(('local_queue', [REPO + '/src/x64/clean/tests/local_queue/run.py']))   # N1 step 5: the one queue of the local session (nested sends, outcomes, early drop, purge, lock across job threads); 13 plants
         jobs.append(('observers', [REPO + '/src/x64/clean/tests/observers/run.py']))   # H1 B2 observer registry offline (B20.3 crash: find() read a null list for a one-sided pair); 3 plants
+        jobs.append(('no_client_role', [REPO + '/tools/checks/no_client_role.py', '--selftest']))   # N1 5c: nothing asks for a client session (role 2); 3 plants
+        jobs.append(('host_no_sockets', [REPO + '/tools/checks/host_no_sockets.py', '--selftest']))   # N1 5d: the host of a game alone has no network I/O; 4 plants
+        jobs.append(('no_network_console', [REPO + '/tools/checks/no_network_console.py', '--selftest']))   # N1 5d part 3: no network console, statistics, XLive network startup or online members alone; 6 plants
         jobs.append(('adapter_check', [REPO + '/tools/checks/adapter_check.py']))
         jobs.append(('direct_targets', [REPO + '/tools/checks/direct_targets.py', '--selftest']))
         jobs.append(('exe_receivers', [REPO + '/tools/checks/exe_receivers.py', '--selftest']))   # a model-holder exe function (71AD50) never gets a scene node (B20.0 Gun_Fire C000000D)
@@ -708,8 +782,15 @@ def checks(steps, missions, strict):
         jobs.append(('retired_ranges', [REPO + '/tools/checks/retired_ranges.py', '--selftest']))
         jobs.append(('native64_unit', [REPO + '/tools/checks/native64_unit.py', '--selftest']))
         jobs.append(('lua_handles', [REPO + '/tools/checks/lua_handles.py', '--selftest']))
+        jobs.append(('lua_value_init', [REPO + '/tools/checks/lua_value_init.py', '--selftest']))   # a type ended by LuaObject_Destruct starts empty (B20.5: unfilled racks LuaValue, every mission C0000005 in releaseTracked); 4 plants
+        jobs.append(('lua_arg_slot', [REPO + '/src/x64/clean/lua_arg_slot_check.py', '--plant']))   # B20.9 (usn06fix): a LuaObject handed over by value is built in its argument slot (USN06 B66DE0 fault; Windows had the same stale slot entry); plant
+        jobs.append(('lua_arg_slot_tree', [REPO + '/src/x64/clean/lua_arg_slot_check.py']))
+        jobs.append(('lp64', [REPO + '/src/x64/clean/lp64_check.py']))   # B20.9 (usn06fix): no bare long / guest wchar_t in the code Windows and Linux share
+        jobs.append(('lp64_plant', [REPO + '/src/x64/clean/lp64_check.py', '--plant']))
+        jobs.append(('shot_class_finish', [REPO + '/tools/checks/shot_class_finish.py', '--selftest']))   # our C++ keeps shot classes finished via 6EAFE0 (B20.8: long torpedo setting via classOfId, no look at +A8h, USNAS C0000005 in BombProjectile_Activate); 4 plants
         jobs.append(('attack_dive_gate', [REPO + '/tools/attack/dive_gate.py', '--selftest']))   # dive release gate replayed on the recorded attack flights; plant: ship moved
         jobs.append(('attack_ctl_table', [REPO + '/tools/attack_ctl/table_check.py', '--selftest']))   # attack_ctl table: in its historical box, flies better than the exe in sim, sim still reproduces ATK_REF2; plants: box, hand edit, empty window
+        jobs.append(('arrest', [REPO + '/tools/checks/arrest_check.py', '--selftest']))   # carrier wires: catch only low and on the deck, 2.0-3.5 g within 90 m per class, N landings all stop (not fewer than the old wire), pendant pays back; 6 plants
         if missions:
             jobs.append(('mission_scripts', [REPO + '/tools/checks/mission_counts.py', '--selftest']))
         jobs.append(('word_watch', [REPO + '/tools/checks/word_watch_check.py']))
@@ -718,12 +799,44 @@ def checks(steps, missions, strict):
         jobs.append(('hit_types', [REPO + '/tools/native64/hit_types.py', '--check']))
         jobs.append(('port_copies', [REPO + '/tools/checks/port_copies.py', '--selftest']))
         jobs.append(('ocean_ps_check', [REPO + '/tools/checks/ocean_ps_check.py']))
+        jobs.append(('fire_fx', [REPO + '/src/x64/clean/tests/fx/fire_fx.py']))   # [fire_fx]: patch cap, smoke only with fire, bend with the wind, fill budget 0.4 ms (GTX 1650, 5 ships), LOD, burn out, handles; 6 plants
+        jobs.append(('fire_layer', [REPO + '/tools/fx/fire/fire_layer.py', 'plants']))   # [fire_fx] data: Effects 1120-1130 = fire_fx.h kLooks, soft, LOD, textures, kept; 9 plants
+        jobs.append(('splash_foam_check', [REPO + '/tools/checks/splash_foam_check.py']))   # V6: splash foam packet = CS buffer, CS bound 32 seeds, early-out on 0 seeds; plants: --plant (7)
+        jobs.append(('flak_splash', [REPO + '/src/x64/clean/tests/fx/flak_splash.py']))   # V6 [flak_splash]: caps 96 puffs / 24 columns, oldest-first recycle, LOD cull, stale slots, dye; 5 plants
+        jobs.append(('night_light', [REPO + '/src/x64/clean/tests/fx/night_light.py']))   # [night] star shells only at night, flares burn out, flare / light caps, searchlight user penalty; 5 plants
         jobs.append(('inputs', [REPO + '/tools/build/inputs_check.py']))
+        jobs.append(('scale_fire', [REPO + '/src/x64/clean/tests/scale_fire/run.py', '--plant']))   # flat fire, shell kinds, big-map limits on the staged gun and mount tables, 11 plants
+        jobs.append(('spatial_grid', [REPO + '/src/x64/clean/tests/spatial_grid/run.py']))   # the grid's cell follows the scene's border (B20.51 IJN12 STOP: a unit at 47 km wrote outside the 150 x 150 x 400 m grid); 7 plants
+        jobs.append(('scene_grid', [REPO + '/tools/checks/scene_grid.py', '--selftest']))   # scene_grid.py's rule = gw_world.h's; plants: unit beyond, border left out, border too small
+        jobs.append(('menu_mouse_png', [REPO + '/tools/win4060/flights/menu_mouse.py', '--selftest']))   # a menu shot is judged only when whole (B20.51: 'image file is truncated'); 4 plants
+        jobs.append(('realism', [REPO + '/src/x64/clean/tests/realism/run.py', '--plant']))   # open fire, torpedo lead and settings, submerged speed, sensors, night hold (realism.h), 6 plants
+        jobs.append(('torpedo_sight', [REPO + '/src/x64/clean/tests/torpedo_sight/run.py', '--plant']))   # [realism] torpedo_wake / torpedo_detect (weapons/torpedo_sight.h): drives, ranges, tracking; 4 plants
+        jobs.append(('plane_flaps', [REPO + '/src/x64/clean/tests/plane_flaps/run.py', '--plant']))   # [realism] plane_flaps / flap_flight (planes/flap_rules.h): flaps with the gear, dive brakes in the dive, travel, angles, flight; 6 plants
+        jobs.append(('sub_realism', [REPO + '/src/x64/clean/tests/sub_realism/run.py', '--plant']))   # submarine battery by speed (ships/sub_realism.h), 3 plants
+        jobs.append(('accel_power', [REPO + '/src/x64/clean/tests/accel_power/run.py', '--plant']))   # [realism] accel_power (ships/accel_power.h, J3): speed curves of 222 classes vs history, AI stop plan, astern, coasting; 6 plants
+        jobs.append(('island_life', [REPO + '/src/x64/clean/tests/island_life/run.py', '--plant']))   # J8 island life (fx/birds.h, shaders/island_life): birds within 1.2 km of land, birds_max, scatter on bursts, sway 0 when calm; 4 plants
+        jobs.append(('sinking', [REPO + '/src/x64/clean/tests/sinking/run.py', '--plant']))   # [sinking] physics: list to the flooded side, monotone, no capsize from a small flood, counter-flooding, fates; 9 plants
+        jobs.append(('fire_team', [REPO + '/src/x64/clean/tests/fire_team/run.py', '--plant']))   # [crew] fire_teams (ships/fire_team.h): stations, hoses, spray, fades; 9 plants + 3 site plants
+        jobs.append(('fireteam_layer', [REPO + '/tools/fx/fireteam/fireteam_layer.py', 'plants']))   # fire hose Effects 1170-1171 = fire_team.h, kept, textures; 8 plants
+        jobs.append(('damage_model', [REPO + '/src/x64/clean/tests/damage_model/run.py', '--plant']))   # shell vs armour by place, angle, fuse: the simulator's 3000 cases, 12 plants
+        jobs.append(('hull_decals', [REPO + '/src/x64/clean/tests/hull_decals/run.py']))   # [damage_fx] hull_decals: marks stay in the ship frame, cap, only where hit, soot, PS builds + layout; 5 plants
+        jobs.append(('under_keel', [REPO + '/src/x64/clean/tests/under_keel/run.py', '--plant']))   # smart torpedoes fuzed under the keel: factors, run depth, launchers, 5 plants
+        jobs.append(('msl_terrain', [REPO + '/src/x64/clean/tests/msl_terrain/run.py', '--plant']))   # missiles over the Palawan island (bsm_03): terrain following + launch gate, 6 plants
+        jobs.append(('hud_readouts', [REPO + '/src/x64/clean/tests/hud_readouts/run.py', '--plant']))   # per-vehicle HUD readouts + submarine O2 (hud_readouts.h, sub_oxygen.h), 13 plants
+        jobs.append(('hud_layout', [REPO + '/tools/hud/hud_layout_check.py', '--plant']))   # HUD readout plates (hud_stage layouts) inside their frame, off the game's HUD, on screen at 4:3..21:9; 9 plants
+        jobs.append(('airgroup', [REPO + '/src/x64/clean/tests/airgroup/run.py', '--plant']))   # carrier air group presets (planes/airgroup.h): squadrons within the hangar, rearm time, launch-all order, profile per class, defaults for every carrier (airgroup_data.py); 5 + 2 plants
+        jobs.append(('aa_rules', [REPO + '/src/x64/clean/tests/weapons/aa_rules.py']))   # [aa]: tracers, puffs, danger, spread, CIWS, merge; 4 plants
+        jobs.append(('assault', [REPO + '/src/x64/clean/tests/assault/run.py', '--plant']))   # [assault] landing craft guns aim at the shore, run-in losses 11/22/38 %, 7 plants
+        jobs.append(('keys', [REPO + '/tools/keys/keys_patch.py', 'check', '--selftest']))   # mod keys are Controls menu rows; defaults: no key twice in one context (plants: T on X, row gone)
+        jobs.append(('sub_keys', [REPO + '/tools/msl_groups/sub_keys_patch.py', 'check', '--selftest']))   # key 5 = one missile of a missile submarine, key 1 no more (msl groups 23.12); 2 plants
+        jobs.append(('dispersion', [REPO + '/src/x64/clean/tests/dispersion/run.py']))   # [realism] range dispersion: shells (V0 error) and unguided torpedoes (gyro); plants: no error, flat error
+        jobs.append(('video_menu', [REPO + '/src/x64/clean/tests/video_menu/run.py']))   # Options > Graphics and effects / Realism: rows write real keys, defaults = shipped, presets never pick a missing feature, round trip, Low = laptop config; 5 plants
         jobs.append(('unit_key', [REPO + '/tools/build/test_unit_key.py']))
         jobs.append(('pch_key', [REPO + '/tools/build/test_pch_key.py']))
         jobs.append(('k3_names', [REPO + '/tools/build/k3_names_check.py']))
         jobs.append(('table_cache', [REPO + '/tools/checks/table_cache/run.py']))
         jobs.append(('lua64_natives', [REPO + '/tools/build/lua64_natives_check.py']))
+        jobs.append(('release_kit', [REPO + '/tools/release/test_release.py', '--quick']))
         jobs.append(('privacy', [REPO + '/tools/checks/privacy_check.py']))
     if 'abi' in steps:
         jobs.append(('abi', [REPO + '/tools/faultsim/abi/abi_check.py', '--out', REPO + '/out/abi_check.tsv'] + (['--strict'] if strict else [])))
@@ -734,7 +847,7 @@ def films():
     d = T + '/imports/films/bink64'; dll = FREEZE + '/bink64.dll'
     src = [f for f in glob.glob(d + '/**/*', recursive=True) if os.path.isfile(f) and not f.endswith('.dll')]
     if os.path.exists(dll) and os.path.getmtime(dll) > max(os.path.getmtime(f) for f in src): log('films: bink64.dll up to date'); return
-    r = subprocess.run([sys.executable, '-B', d + '/build_bink64.py'], cwd=T, capture_output=True, creationflags=HIDDEN | IDLE)
+    r = heavy_run([sys.executable, '-B', d + '/build_bink64.py'], cwd=T, creationflags=HIDDEN | IDLE)
     log('films code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-400:])
     if r.returncode: sys.exit('bink64 failed')
     os.makedirs(FREEZE, exist_ok=True); shutil.copy2(d + '/bink64.dll', dll)
@@ -783,6 +896,55 @@ FINISHED = []
 if __name__ == '__main__' and '--selftest-freeze' in sys.argv:
     bad = freeze_problems(); bad += [] if freeze_problems(lambda d, why: None) else ['plant not caught: a void_freeze that leaves build.json']
     print('\n'.join(bad) or 'player.py freeze selftest: ok (a failed run leaves no build.json, pack_player refuses it; 1 plant caught)'); sys.exit(1 if bad else 0)
+_PRODUCT = r"""
+import msvcrt, os, sys, time
+wait, lock, out = sys.argv[1:4]
+me = open(wait + '/%d.txt' % os.getpid(), 'a+b'); me.seek(0); msvcrt.locking(me.fileno(), msvcrt.LK_NBLCK, 1); me.write(b'#product selftest pid %d\n' % os.getpid()); me.flush()
+f = open(lock, 'a+b'); t = time.time()
+while True:
+    f.seek(0)
+    try: msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); break
+    except OSError: time.sleep(0.2)
+    if time.time() - t > 60: open(out, 'w').write('timeout'); sys.exit(1)
+open(out, 'w').write('%f' % time.time())
+me.seek(0); msvcrt.locking(me.fileno(), msvcrt.LK_UNLCK, 1); me.close()
+try: os.replace(wait + '/%d.txt' % os.getpid(), wait + '/done_%d.txt' % os.getpid())   # as heavy_lock: moved (a reader may hold it open)
+except OSError: pass
+time.sleep(3); open(out, 'a').write(' %f' % time.time())
+"""
+def selftest_yield(plant=False):
+    """B20.9: an experiment build that holds the heavy-build lock in a long one-program step (here: a ticker of 12 s) gives the lock to a product build
+    that starts waiting, and its step ends complete after it. plant: the step run as before (subprocess.run, no looking) must FAIL the test"""
+    import tempfile
+    global KIND, WAITDIR, LOCKFILE, YIELD_GRACE, log
+    d = tempfile.mkdtemp(prefix='bsp_yield_'); KIND, WAITDIR, LOCKFILE, YIELD_GRACE = 'experiment', d + '/wait', d + '/lock', 1.0
+    said = []; log = lambda *a: said.append(' '.join(map(str, a)))
+    heavy_lock()
+    ticks = d + '/ticks.txt'
+    ticker = [sys.executable, '-c', 'import time\nfor i in range(48):\n    open(%r, "a").write("%%f\\n" %% time.time()); time.sleep(0.25)' % ticks]
+    res = {}
+    run = (lambda: subprocess.run(ticker, capture_output=True)) if plant else (lambda: heavy_run(ticker))
+    th = threading.Thread(target=lambda: res.setdefault('r', run())); th.start(); time.sleep(2)
+    got = d + '/product.txt'; pr = subprocess.Popen([sys.executable, '-c', _PRODUCT, WAITDIR, LOCKFILE, got], creationflags=HIDDEN)
+    th.join(90); bad = []
+    if _lockf[0] is not None: _unlock(_lockf[0]); _lockf[0].close(); _lockf[0] = None
+    pr.wait(90)
+    t = [float(x) for x in open(ticks).read().split()]; ended = t[-1] if t else 0
+    p = open(got).read().split() if os.path.exists(got) else []
+    if len(t) != 48 or 'r' not in res or res['r'].returncode: bad.append('the experiment step did not finish whole (%d of 48 ticks)' % len(t))
+    if len(p) != 2: bad.append('the product build never got the lock (%s)' % (p or 'no file'))
+    else:
+        a, b = float(p[0]), float(p[1])
+        if a >= ended: bad.append('the product build got the lock only after the experiment step had ended (%.1f s later)' % (a - ended))
+        elif any(a + 0.3 < x < b - 0.3 for x in t): bad.append('the experiment step went on while the product build held the lock')
+    shutil.rmtree(d, ignore_errors=True)
+    return bad, said
+if __name__ == '__main__' and '--selftest-yield' in sys.argv:
+    bad, said = selftest_yield(); print('\n'.join(said))
+    pbad, _ = selftest_yield(plant=True)
+    if not pbad: bad.append('plant not caught: a step run without looking at the waiters passed')
+    print('\n'.join(bad) or 'player.py yield selftest: ok (an experiment build paused its 12 s step for a waiting product build and finished it after; plant (no looking) caught: %s)' % pbad[0])
+    sys.exit(1 if bad else 0)
 if __name__ == '__main__':
     import atexit; atexit.register(finish)
     if any(s in STEPS for s in ('renderer', 'films', 'link')): void_freeze(FREEZE, 'a run that writes into the freeze started: %s' % ' '.join(STEPS))
@@ -811,13 +973,13 @@ if __name__ == '__main__':
         try:
             for step, run in [('guest', guest), ('core', core), ('stage', stage)]:
                 if step in STEPS:
-                    batch.checkpoint()
+                    batch.checkpoint(); unit_boundary()                    # B20.9: steps are boundaries too
                     run()
             batch.checkpoint()
             port = port_module() if any(s in STEPS for s in ('overlay', 'modules', 'lib')) else None
             for step in ('overlay', 'modules', 'runtime', 'lib', 'renderer', 'films'):
                 if step not in STEPS: continue
-                batch.checkpoint()
+                batch.checkpoint(); unit_boundary()
                 if step == 'overlay': port.overlay()
                 elif step == 'modules': modules(port)
                 elif step == 'runtime': runtime()
@@ -826,6 +988,6 @@ if __name__ == '__main__':
                 elif step == 'films': films()
         finally:
             if HELPERS: drop_helpers('build stopped')
-    if 'link' in STEPS: link()
+    if 'link' in STEPS: unit_boundary(); link()
     if 'compare' in STEPS: compare()
     FINISHED.append(True)

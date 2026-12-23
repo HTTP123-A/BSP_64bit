@@ -152,7 +152,7 @@ void beginObject(ObjectKind* kind, Particle* p, FlyingEmitter* from) {
 bool endObject(ObjectKind*, Particle* p, u32) {
     const Guard guard(sceneLock());
     if (auto* object = reinterpret_cast<CountedObject*>(p->object.get()))
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0);
+        if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&object->users)) == 0) callVirtual(object, 0);
     release(p->turnAtStart.get());
     p->object.address = p->turnAtStart.address = 0;
     return true;

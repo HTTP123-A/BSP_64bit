@@ -68,6 +68,7 @@ struct lua_State;
 // when it is set: the Lua bridge (gen_src dll/features/luabridge.cpp RegisterHook, set by subst_own.py) registers the library itself, adds the table
 // Ultra after "math" and the sandbox stubs to os / io / package, as the 32-bit DLL's hook on 0xA6AA00 did. Pointers are guest addresses (< 4 GB).
 extern "C" void (*lua64_register_hook)(void* L, const char* libname, const void* l);
+namespace x32 { void glog(const char* format, ...); }
 namespace lua64 {
 using x32::Cpu; using x32::u32; using x32::m32;
 struct lua_State; struct lua_Debug;
@@ -76,6 +77,11 @@ static void lua64_callhook(lua_State* L, u32 hook, lua_Debug* ar);
 static void* lua64_alloc(u32 f, void* ud, void* p, unsigned osize, unsigned nsize);
 [[noreturn]] static void lua64_stop(const char* why) { x32::gstop(x32::cur(), "lua64: %s", why); }
 [[noreturn]] static void lua64_throw(lua_State* L, int code);
+// B20.9 (23.12): an error outside every pcall (lua_call of a chunk run by the engine) stopped the game with only "Lua error outside of a
+// protected call": no message, no script line (B20.9 data: deviceclasses.lua indexed nil, every machine stopped at the main menu, nothing logged).
+// luaD_throw now calls lua64_unprotected first: the error message and the Lua call list go to guest64.log, the message into the STOP line.
+static void lua64_unprotected(lua_State* L, int code);
+static char lua64_unprotected_text[1024] = "Lua error outside of a protected call";
 #define LUA_CORE
 #define LUA_LIB
 #if !defined(_MSC_VER)
@@ -154,6 +160,24 @@ static int luaD_rawrunprotected(lua_State* L, Pfunc f, void* ud) {
         c.ebp = j->ebp; c.ebx = j->ebx; c.esi = j->esi; c.edi = j->edi; c.top = j->top; c.df = j->df; c.cw = j->cw; vm64_pc = pc;
     }
     const int status = j->status; L->errorJmp = j->previous; c.esp = sp; return status;
+}
+static void lua64_unprotected(lua_State* L, int code) {
+    char number[64]; const char* msg = "(no message)";
+    if (code == LUA_ERRMEM) msg = "not enough memory";
+    else if (code == LUA_ERRERR) msg = "error in error handling";
+    else if ((const TValue*)L->top > (const TValue*)L->base) {
+        const TValue* o = (const TValue*)L->top - 1;
+        if (ttisstring(o)) msg = svalue(o);
+        else if (ttisnumber(o)) { snprintf(number, sizeof number, "%.14g", nvalue(o)); msg = number; }
+        else msg = luaT_typenames[ttype(o)];
+    }
+    snprintf(lua64_unprotected_text, sizeof lua64_unprotected_text, "Lua error outside of a protected call: %s", msg);
+    x32::glog("lua64: %s", lua64_unprotected_text);
+    lua_Debug ar;
+    for (int level = 0; level < 24 && lua_getstack(L, level, &ar); ++level) {
+        if (!lua_getinfo(L, "Sln", &ar)) break;
+        x32::glog("lua64:   %d: %s:%d %s %s", level, ar.short_src, ar.currentline, ((const char*)ar.namewhat)[0] ? (const char*)ar.namewhat : (const char*)ar.what, ar.name ? (const char*)ar.name : "?");
+    }
 }
 
 // ---- calls out: a C function of the game (int __fastcall f(L)), the game's memory pool

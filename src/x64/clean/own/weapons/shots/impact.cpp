@@ -2,6 +2,13 @@
 #include "../own_functions.h"
 #include "../../shared/owners.h"
 #include "shots_types.h"
+#include "../shell_visuals.h"
+#include "../scale_fire.h"
+namespace weapons::missile::aam { bool playEffect(::game::s32, const ::game::Vec3&, const ::game::Vec3&); }
+namespace flak_splash { bool showSplash(uint32_t cls, const float* place, const float* along); }   // own/fx/flak_splash.cpp
+#include "../aa/aa_settings.h"
+#include "own/ships/sub_realism.h"
+#include "own/fx/water_rounds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::shots {
@@ -117,6 +124,16 @@ const Counted<Effect>* impactEffect(s32 surface, const ShotClass* cls, s32 moves
     }
 }
 void showImpact(s32 surface, const ShotClass* cls, s32 moves, const Vec3* place, const Vec3* along) {
+    if (surface == kUnitHit && moves == Flight::kInAir && cls && cls->kind >= kArtilleryShell && cls->kind <= kHeavyShell && ::scale_fire::settings().shells) {
+        const int id = shell_visuals::hitEffect(shell_visuals::firedKind(cls));
+        if (id && place && along && missile::aam::playEffect(id, *place, *along)) return;
+    }
+    // ours ([flak_splash] enabled=1, fx/flak_splash.h): the column of Splashes[id] by calibre (dye, foam), LOD and the live-column pool; a class
+    // without a row keeps ExplWaterEfx below
+    if (surface == kWater && cls && cls->kind >= kArtilleryShell && cls->kind <= kHeavyShell && place) {
+        const float way[3] = {along ? along->x : 0.0f, along ? along->y : 0.0f, along ? along->z : 0.0f};
+        if (::flak_splash::showSplash(addressOf(cls), &place->x, way)) return;
+    }
     if (const Counted<Effect>* effect = impactEffect(surface, cls, moves)) callRegisters(exe::fn::shot::endEffect, effect, place, {along});
 }
 struct HitMessage { u32 words[0x10]; };
@@ -135,7 +152,20 @@ void explode(Impact* impact) {
     const bool isFlak = cls->kind == kFlakShot;
     callRegisters(exe::fn::shot::burstDamage, &place, &cls->burst, {&strength, isFlak, impact->shooter, impact->hit.shot});
 }
+// ours ([aa], aa/aa_rules.h): an AA round that was not drawn (no tracer) makes no splash where it falls into the sea; hits on planes count
+// for the balance line (log_s)
+bool isQuietSplash(const Flight* flight, s32 surface) {
+    const ShotClass* cls = flight->cls.get();
+    if (cls->kind == kMachineGunShotAgainstPlanes || cls->kind == kFlakShot) {
+        if (surface == kPlaneHit) aafire::count(aafire::state().planeHits, cls->kind == kFlakShot ? aafire::kHeavy : aafire::bandOfClass(cls, cls->name ? cls->name.get() : nullptr));
+        if (surface == kWater && cls->kind == kMachineGunShotAgainstPlanes && aafire::settings().visuals) return !flight->airTrail;
+    }
+    return false;
+}
+s32 finishBelow(bool damages, bool ends, const Impact* above, const Vec3* along);
 s32 finish(Flight*, bool damages, bool ends, Impact* impact, s32 surface, const Vec3* along) {
+    if (surface == kWater && sub_realism::settings().shells)                                                              // ours [realism] sub_shells
+        if (const s32 below = finishBelow(damages, ends, impact, along); below != kNothing) return below;
     if (surface == kUnitHit) surface = isKind(impact->hit.entity.get(), kPlatformKind) ? kPlatform : isKind(impact->hit.entity.get(), kPlaneKind) ? kPlaneHit : kUnitHit;
     Flight* flight = impact->flight.get();
     Entity* shot = flight->entity.get();
@@ -144,12 +174,41 @@ s32 finish(Flight*, bool damages, bool ends, Impact* impact, s32 surface, const 
     shot->worldIsFresh = 1;
     shot->inverseIsFresh = 0;
     if (sessionMode() == kHost) if (Entity* bomb = bombOf(shot)) tellGuests(bomb, surface, place, along);
-    if (flight->showsImpact) showImpact(surface, impact->cls.get(), flight->moves(), &place, along);
+    if (flight->showsImpact && !isQuietSplash(flight, surface)) showImpact(surface, impact->cls.get(), flight->moves(), &place, along);
+    if (sub_realism::settings().flinch && ends && impact->cls && sub_realism::shakes(impact->cls->kind)) sub_realism::shakeNear(place.x, place.y, place.z);   // ours [realism] sub_flinch
     if (ends) call(exe::fn::entity::remove, shot, {1});
     if (!damages) return surface;
     if (impact->hit.entity) callRegisters(exe::fn::entity::queueHit, &impact->hit, &impact->direction);
     if (impact->cls->bursts) explode(impact);
     return surface;
+}
+// ours [realism] sub_shells (sub_realism.h 2.): a gun shell that ends at the water may still meet a submerged boat below its splash. The host (or a
+// game alone) looks along its way with the game's sweep (ships/hits.cpp boatBelow); met: the splash where it went in, the news of the hit as the
+// step gives it, then the game's end of a unit hit at the hull (finish; its effect is the one of a shot in the air: the shell never dove).
+// kNothing: nothing met, the game's water end follows
+struct HitNews { s32 kind; u32 shot, unknown08; };                        // kind 1: shot is known (the step 84BF00 before a unit hit)
+s32 finishBelow(bool damages, bool ends, const Impact* above, const Vec3* along) {
+    const ShotClass* cls = above->cls.get();
+    Flight* flight = above->flight.get();
+    Entity* shot = flight ? flight->entity.get() : nullptr;
+    if (!damages || !cls || !shot || !sub_realism::isGunShell(cls->kind) || sessionMode() == kGuest) return kNothing;
+    const float way = sub_realism::wayBelow(-above->direction.y, fx::water_rounds::shellStopMetres(cls->damageMax), sub_realism::numbers());
+    if (!(way > 0.0f)) return kNothing;
+    const Vec3 from = above->hit.place, to = from + above->direction * way;
+    Impact impact{};                                                      // as the step makes it: zeroed, the shot set by the sweep's caller
+    impact.flight = above->flight;
+    impact.shooter = above->shooter;
+    impact.cls = above->cls;
+    impact.direction = above->direction;
+    s32 result = kNothing;
+    if (sub_realism::boatBelow(&from.x, &to.x, above->shooter.get(), shot, &impact.hit) && impact.hit.entity) {
+        if (flight->showsImpact) showImpact(kWater, cls, flight->moves(), &from, along);
+        const HitNews news{1, flight->entity.address, 0};
+        tellOwners(impact.hit.entity.get(), &news);
+        result = finish(flight, damages, ends, &impact, kUnitHit, along);
+    }
+    sub_realism::letGoHit(&impact.hit);
+    return result;
 }
 
 x32::Rep rows[] = {

@@ -49,7 +49,7 @@ struct Session {
     u8 unknown_190[0xBC];
     Ref<Ref<SessionMessage>> queue;
     s32 queueLength;
-    u8 unknown_254[0x4];
+    u32 queueRoom;
     Ref<Ref<SessionMessage>> nextInQueue;
     u8 unknown_25C[0x18];
     u8 field_274;

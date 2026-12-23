@@ -13,7 +13,7 @@ using weapon_groups::u8;
 using weapon_groups::u32;
 using weapon_groups::s32;
 
-constexpr u32 kPickAction = weapon_groups::kPickTargetAction;   // key X (KC_X = 45: bound to nothing else, checked 16/12)
+constexpr u32 kPickAction = weapon_groups::kPickTargetAction;   // default key T (22/12; X was also stock jump-in = switch ship). Rebindable: Controls menu
 
 namespace calls {
 namespace fn = game::exe::fn;

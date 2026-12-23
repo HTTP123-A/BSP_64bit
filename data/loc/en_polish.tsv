@@ -1,0 +1,410 @@
+id	en	reason
+FE.error_while_reading_leaderboard	An error has occurred while reading leaderboards.	typo occured->occurred
+FE.achievement_pumpfyl_name	Repair for Your Life:	title case
+FE.achievement_submarinehk_name	Submarine Hunter-Killer:	title case
+FE.achievement_weansy_name	We're Not Finished Yet!	title case like siblings
+FE.lb_desc_multihugeicwon	Greatest number of Huge Island Capture battles won in non-ranked matches.	match sibling wording
+FE.lb_desc_multihugeicwon_ranked	Greatest number of Huge Island Capture battles won in ranked matches.	match sibling wording
+FE.mtree_ijn01_background	It has come to this: the Imperial Japanese Navy face the mightiest foe in the Pacific. And to ensure our expansion into Malaysia and the Dutch East Indies we will deliver a pre-emptive strike immediately. Commander-in-Chief Yamamoto's plan to paralyze the US fleet at Pearl Harbor by sinking their warships is ready to be put into action. The finest planes in the Imperial Navy are to take part and the damage inflicted will be great. Glory awaits all who contribute to this daring attack.	missing be
+FE.mtree_ijn03_name	Battle of the Java Sea	missing article
+FE.mtree_ijn07_bonus_reached	You have unlocked a bonus for this mission - A Type B submarine is at your disposal.	missing article
+FE.mtree_ijn10_background	Our southern perimeter now completely isolates Australia. Our control of the sea is overwhelming and Australia is effectively neutralized as a force. To drive this home to them, a raid on a vessel in Sydney Harbour is planned. An 'invisible' mini submarine will be used and the selected target will be sunk right on their doorstep.	match mission name Harbour
+FE.mtree_ijn11_bonus_reached	You have unlocked a bonus for this mission - An I-400 submarine is at your disposal.	missing article
+FE.mtree_ijn11_name	Seizing the Fijis	apostrophe misuse Fiji's->Fijis
+FE.mtree_ijn13_name	The Road to Hawaii	title case like siblings
+FE.mtree_usn02_background	Guadalcanal is at the center of a bitterly-fought battle. The US Marines are battling to defend their foothold on the island and the Japanese are increasingly determined to drive them back into the sea. Both sides are being reinforced, but the situation remains a stalemate. Under cover of night the Japanese use their warships to shell Henderson airfield and to ship in reinforcements via the so-called 'Tokyo Express'. Reports of an unguarded convoy inbound have proven to be unfounded. Nevertheless the US is hoping for their first victory in a surface night battle.	agreement US is
+FE.mtree_usn05_background	Henderson Field survived the onslaught. But the enemy aren't giving up easily. A Japanese convoy of large troopships is on the way and they've dispatched a battlegroup to attack the airfield again while the forces come ashore. We plan to hit their ships en route, at Savo Island.	battlegroup as in usn06
+FE.mtree_usn07_background	Betio Island in the Tarawa Atoll. According to its defenders, this, the southernmost Japanese stronghold, can withstand a hundred years' siege by a million men. The US forces plan to prove them wrong. Air support is vital during the landing, and F4U Corsairs will be doing the job. These aircraft will need to be flown by the best, and will be responding to threats at sea and on land.	missing comma
+FE.mtree_usn10_bonus_reached	You have unlocked a bonus for this mission - A Northampton-class heavy cruiser is at your disposal.	missing article
+FE.mtree_usn14_bonus_reached	You have unlocked a bonus for this mission - An Iowa-class super battleship is at your disposal.	missing article
+FE.multi_browser_settings	Settings	capitalisation like siblings
+FE.multi_playerinfo	Player Information	Informations->Information
+FE.multi_pre_any	Select from any of the game modes: Duel, Siege, Escort, Competitive, or Island Capture.	space before colon
+FE.multi_pre_duel	Duel mode allows you to fight against other players or the AI in a chosen unit class. A game session is built up of many rounds. A round ends if a team is completely eliminated. The team which wins the most rounds wins the session. This mode offers simple and quick, action-oriented gameplay. A single round takes only a couple of minutes.	hyphen; gameplay
+FE.multi_pre_ic	In this strategic game mode two teams are fighting for the control of a huge area with different bases and outposts. Players have access to a wide range of naval and aerial units, and every captured base grants them new units and improvements. Island Capture sessions offer 30 minutes to 2 hours of game play.	scale->range
+FE.opt_acceptchanges	Do you accept the changes?	missing article
+FE.rewards_nextmission	Next Mission	title case like Restart Mission
+FE.scoring_description	Action Score - You earn Action Score for the damage you cause and each kill while directly controlling units. #### Tactical Score - You earn Tactical Score for the damage and kills caused by your AI controlled units. While you are in direct control of a unit, armaments under AI control will also provide you Tactical Score. #### Strategic Score - You can earn Strategic Score in different ways: the use of the map, the badges you get, the completion of mission specific tasks and the state of your force at the end of the battle all contribute to Strategic Score. #### In Single Player raising difficulty levels will also raise the score you gain for completing missions. #### In Multiplayer you will receive points for both completing and failing objectives. Success means more score gained, but you won't leave empty-handed even from a lost battle.	double space; missing words; wonࢀ™t -> won't
+FE.scoring_multi_page1	Multiplayer Scoring	Multi Player->Multiplayer
+FE.taclib_unlockchange	Do you really want to change your unlock?	random capitals
+FE.tutoriallib_47_title	Reconnaissance	typo Reconnasaince
+FE.weaponlib_aarocket	Japanese carrier-based rocket launcher	stray capital
+FE.weaponlib_repulse_turret	15"/42 Gun	gun->Gun like siblings
+FE.mtree_ijn04_helpline	BATTLE 04 - SEA & AIR COMBAT #### Escort the Shoho. Protect her from the enemy air attacks. #### Achieving a Silver medal unlocks the Akizuki Class anti-air destroyer.	anti air->anti-air
+FE.mtree_ijn05_helpline	BATTLE 05 - COMBINED FLEET OPERATION #### Lead an amphibious ship group and send your marines to capture the shores. #### Achieving a Silver medal unlocks the J7W Shinden fighter plane.	awkward Take the lead of
+FE.mtree_ijn08_helpline	BATTLE 08 - COMBINED FLEET OPERATION #### Repel the American advance towards Guadalcanal's shores.	grammar advancement->advance
+FE.mtree_ijn14_helpline	BATTLE 14 - COMBINED FLEET COMBAT #### Crush the American resistance in this decisive battle! #### Achieving a Gold medal unlocks the deadly Ohka suicide rocket plane.	missing space after ####
+FE.mtree_usn02_helpline	BATTLE 02 - SEA COMBAT #### Stop the Japanese attacking under the cover of night. #### Completing this mission unlocks the Atlanta Class anti-air light cruiser.	anti air->anti-air
+FE.mtree_usn03_helpline	BATTLE 03 - COMBINED FLEET COMBAT #### Hold the enemy carrier forces back. #### Completing this mission unlocks the Allen M. Sumner Class advanced destroyer.	missing space after ####
+FE.mtree_usn04_helpline	BATTLE 04 - COMBINED FLEET OPERATION #### Help to reinforce Guadalcanal's American base. #### Completing this mission unlocks the Gato Class attack submarine.	typo Gudalcanal
+FE.mtree_usn07_helpline	BATTLE 07 - AIR COMBAT #### Provide air support in the Battle of Tarawa.	The->the mid-sentence
+FE.mtree_usn08_helpline	BATTLE 08 - COMBINED FLEET OPERATION #### Join the dogfight at the Marianas Turkey Shoot.	stray apostrophe (match achievement)
+FE_pc.cs_launchlandingships	Launch Landing Ships	Landingships->Landing Ships
+FE_pc.cs_lobbyready	Start / Ready in Lobby	capitalisation/spacing like siblings
+ingame.demohint_destroyers_2	Strong against: Submarines, PT boats, Fighters	case like siblings
+ingame.demohint_fighter_1	Fast, agile planes usable against airborne targets and for strafing.	fire strafing->strafing
+ingame.demohint_para_2	Strong against: Island bases	case like siblings
+ingame.demohint_submarine_3	Vulnerable to: Depth charges	case like siblings
+ingame.demohint_torpedoboat_3	Vulnerable to: Fighters, Artillery fire	case like siblings
+ingame.formation_areyousure	Disband this formation. Are you sure?	grammar Are you sure to
+ingame.multi_ijnsurrendered	The Japanese forces have surrendered!	typo Tha->The
+ingame.warning_airsupply_low_dispatcher2	Our air supply is running low, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_attack_cmd_1_randomship	Target acquired, sir. We're moving out to attack.	Sir->sir mid-sentence like siblings
+ingame.warning_attack_cmd_2_randomship	Going against the designated target, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_attack_cmd_3_randomship	Yes, sir. We are starting an attack maneuver.	typo manouver; sir
+ingame.warning_depth_2_randomsub	Periscope depth reached, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_depth_3_randomsub	We're at travel depth, sir.	on->at travel depth; sir
+ingame.warning_depth_4_randomsub_jap	Sir, we're at maximum depth!	missing comma
+ingame.warning_emerge_cmd_randomsub	We're emerging, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_failure_in_our_fueltank_dispatcher	Oh my God, our fuel tank just went up!	fueltank->fuel tank
+ingame.warning_failure_in_our_magazine_dispatcher2	Sweet mother of God! Magazine's blown, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_failure_on_our_runway_dispatcher	Runway's SNAFU, sir! Launch operations have stopped.	Sir->sir mid-sentence like siblings
+ingame.warning_formation_change_randomship	We're taking our new position, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_formation_disband_randomship	Formation has been disbanded, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_formation_join_randomship	Formation formed, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_formation_join_randomship_jap	Formation ready, sir.	missing comma
+ingame.warning_formation_leave_randomship	We've left the formation, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_formation_new_leader_randomship	A new formation leader has been assigned, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_incoming_torpedoes_dispatcher2	Torpedoes incoming, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_landingboat_spwn_dispatcher	The enemy has launched a landing operation, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_land_cmd_1_randomplane_jap	Landing orders confirmed, sir.	missing comma
+ingame.warning_multi_allies_win	Allied forces have won the battle!	case like sibling
+ingame.warning_multi_japanese_win	Japanese forces have won the battle!	case like sibling
+ingame.warning_multi_own_hq_under_att	One of our headquarters is under attack!	text said being captured; id/siblings = under attack
+ingame.warning_neut_cmd_building_conq_dispatcher	We've secured a command building, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_neut_cmd_building_nmy_conq_dispatcher	The enemy has secured a command building, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_airfield_disabled	An enemy airfield has been disabled, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_cmd_building_conq_dispatcher	We've gained control over an enemy command building, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_cmd_building_conq_dispatcher2	We took over an enemy command building, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_cv_dest_dispatcher2	Enemy flattop is going down, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_cv_ident_dispatcher2	Enemy carrier in range, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_cv_ident_dispatcher_jap	Sir, we have an enemy carrier in visual range.	missing article
+ingame.warning_nmy_plane_ident_dispatcher2	Enemy air forces are inbound.	missing period
+ingame.warning_nmy_plane_sq_dest_dispatcher4	Target aircraft have been neutralized, sir.	missing period; -ise->-ize
+ingame.warning_nmy_plane_sq_dest_dispatcher4_jap	Target aircraft have been shot down, sir.	missing period
+ingame.warning_nmy_ship_dest_kamikaze_dispatcher	Glorious results, sir. A kamikaze has destroyed an enemy ship.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_ship_dest_kamikaze_dispatcher2	A brave pilot blew up an enemy ship, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_ship_dest_suicboat_dispatcher	A special boat took an enemy ship down, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_ship_dest_suicboat_dispatcher2	Successful Kikusui attack, sir. Enemy ship is going down.	Sir->sir mid-sentence like siblings
+ingame.warning_nmy_ship_ship_dest_2_randomship	We have neutralized an enemy vessel.	missing period; -ise->-ize
+ingame.warning_nmy_submarine_ship_dest_1_randomship	Enemy sub has been neutralized, sir.	-ise->-ize like rest
+ingame.warning_nmy_submarine_ship_dest_dispatcher2	Sonar reports the sub is sinking, sir.	missing period
+ingame.warning_plane_dest_4_ambient_randomplane	Enemy bogey has been neutralized, sir.	-ise->-ize like rest
+ingame.warning_powerup_rdy_dispatcher	A naval supply has been recharged and is ready to use.	missing verb
+ingame.warning_repair_body_cmd_randomship	Repairing structural damage on our hull, sir.	damages->damage; sir
+ingame.warning_repair_device_cmd_randomship	Repairing damaged devices, sir!	awkward Mending device conditions
+ingame.warning_repair_engine_cmd_randomship	We are working on the propulsion system, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_repair_fire_cmd_randomship	Firefighting teams mobilized, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_repair_periscope_cmd_randomsub	Periscope repair is under way, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_repair_periscope_done_randomsub	Periscope is fully operational, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_repair_periscope_done_randomsub_jap	Periscope repair is complete, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_repair_pump_cmd_randomship	Ordering all men to the pumps, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_retreat_cmd_2_randomplane	We're finished here, returning to base.	recalling->returning
+ingame.warning_ship_lost_dispatcher4	Launch the lifeboats, we're going down!	life-boats->lifeboats
+ingame.warning_ship_lost_suicboat_randomship	A kamikaze boat hit us! Damage is beyond repair, we're going down.	Damages are->Damage is
+ingame.warning_stance_aggr_cmd_randomplane	Free fire acknowledged, sir. We're looking for bandits.	Sir->sir mid-sentence like siblings
+ingame.warning_stance_aggr_cmd_randomship	Moving out and searching for targets, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_stance_def_cmd_randomplane	Understood, sir. Waiting for direct target designations.	Sir->sir mid-sentence like siblings
+ingame.warning_stance_def_cmd_randomship	Yes, sir. We're taking a guarding stance.	Sir->sir mid-sentence like siblings
+ingame.warning_submerge_cmd_randomsub	Starting diving maneuver, sir.	typo manouver; sir
+ingame.warning_supman_plane_sq_launched_dispatcher	A new squadron has been launched, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_supman_plane_sq_launched_randomplane	We're taking off, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_supman_plane_sq_queued_dispatcher	A squadron has been added to the queue, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_supman_plane_sq_queued_randomplane	Warming our engines up, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_supman_plane_sq_queued_randomplane_jap	Preparing for takeoff.	take off->takeoff (noun)
+ingame.warning_under_att_cmd_building_dispatcher	A command building is under attack, sir.	Sir->sir mid-sentence like siblings
+ingame.warning_under_att_kamikaze_2_randomship	Kamikaze attack, sir!	Sir->sir mid-sentence like siblings
+ingame.warning_under_att_suicboat_1_randomship	A suicide boat is trying to ram us, sir!	awkward looking for collision
+ingame.warning_under_att_suicboat_2_randomship	A kamikaze boat is closing on us, sir!	Sir->sir mid-sentence like siblings
+globals.some_clients_incompatible	Session cannot be launched - some of the clients do not meet the Downloadable Content requirements!	can not->cannot
+globals.error_message_id_videocard_lack	Your video card does not meet the minimum requirements.	typo minimun
+globals.gamemode_islandcapture_help	Capture islands in this strategy-based game mode	hyphen strategy-based
+globals.powerup_active_fearless_defense_desc	Your land-based troops will protect the base at all costs, making capturing it harder.	hyphen land-based
+globals.powerup_active_radar_sweep_desc	Aerial intelligence provides you with the latest recon information about the whole area.	informations->information
+globals.powerup_passive_veteran_pilots_desc	Veteran pilots have arrived as reinforcements; all planes are now quicker and more agile.	more quick->quicker
+globals.unitclass_adminoffice	Office Building	title case like siblings
+globals.unitclass_barakk	Barracks	Barrack->Barracks
+globals.unitclass_clemson	Clemson class	'-class' unlike all siblings
+globals.unitclass_deruyter	De Ruyter class	'-class' unlike all siblings
+globals.unitclass_oiltankbig	Large Oil Tank	Oiltank->Oil Tank
+globals.unitclass_olajtartaly	Small Oil Tank	Oiltank->Oil Tank
+globals.unitclass_spawnpoint	Reinforcement Point	title case like siblings
+ijn01.obj_p5_comp	Fighter squadron is retreating!	missing ! like siblings
+ijn04.obj_p2_comp	Squadrons have been launched successfully!	typo succesfully
+ijn04.obj_s2	Shoho's status must not drop below 50%!	awkward reduced under
+ijn05.obj_event5_desc	Destroy the enemy supply convoy before it reaches the main base!	agreement convoy/they
+ijn05.obj_event7_desc	Don't let the enemy patrol boats reach the shores!	grammar let ... to
+ijn05.obj_event7_name	Destroy the Allied patrol boats!	allied->Allied
+ijn10.obj_missionfailed	Mission failed - You have no more strike-capable midget submarines!	hyphen
+ijn13.obj_h1	Destroy the radio station and its defenses!	stray capital
+ijn13.obj_p2	Prevent the landing at all costs - sink the transport ships!	at all cost->costs
+ijn14.obj_h1	Send a recon plane to spot enemy submarines before the attack!	missing article
+mp04.obj_siege_jap_p1_text	Help the kamikaze planes cause devastation among the anchored US fleet!	grammar Aid ... to cause
+mp08.obj_siege_jap_p1_text	Assist the battleships in overcoming the US fleet!	grammar assist ... to
+mp08.obj_siege_us_p1_text	Assist the battleships in overcoming the Japanese fleet!	grammar assist ... to
+usn02.obj_cargorem	Remaining cargo ship(s): #Mission.CargoRem#/5	cargoship->cargo ship
+usn02.obj_h1	Eliminate the escaping southern convoy!	word order
+usn03.obj_p5_success	Targeting successful!	typo successfull
+usn03.obj_p6	Order an attack on the cruiser!	awkward; ! like siblings
+usn08.obj_p2	At least one of your carriers has to survive!	agreement have->has
+usn09.obj_h1	All fortresses have been bombed into the ground!	stray capital
+usn10.obj_s1_compl	Loss of US ships has been prevented!	agreement have->has
+mp09.obj_comp_s1_comp	You have eliminated the cargoes and their escort!	cargos->cargoes
+mp09.obj_comp_s1_fail	You have failed to eliminate the cargoes and their escort!	cargos->cargoes
+mp09.obj_comp_s1_text	Eliminate the cargoes and their escort!	cargos->cargoes
+mp12.obj_escort_s2_fail	You have failed to destroy all the enemy repair ships before they reached the harbour!	stray word to the destroy
+L.4fa5d65a78df3a6c	Kongo must survive!	missing ! like siblings
+L.f280ce363a4d19dc	Eliminate every Allied wave!	missing ! like twin row
+L.f4cbda82a8aa0d07	Eliminate every Allied wave!	allied->Allied
+L.ba8b3a7f117b3679	RV with the reconnaissance plane!	typo reconaissance
+L.2aeb776df1cc7cf6	Locate the Allied carrier group near the island to the north before they escape!	allied->Allied
+L.018aaea0e9541cf7	Protect the hangars!	missing ! like twin row
+L.4cc0db1a044aef2f	Protect the destroyers!	stray capital; missing !
+L.5405f59b386229cb	Protect the Jetty hangars!	missing ! like twin row
+L.69345eeeb806570f	Eliminate the landing fleet!	. -> ! like twin row
+L.f4ee373f8933bf23	Identify and report the two important cargo ships!	typo Indentify
+L.7252f7f650db0373	Destroy the convoy's warship escort!	awkward noun stack
+L.32c27e182dfaed8d	Destroy the other DDs!	missing !
+L.0a1bea026643e4ff	Wipe out all of Force Z!	. -> ! like siblings
+L.130ae84528bd59f3	Destroy the enemy aircraft carrier!	stray capitals
+L.f5efe7e9aea5d725	Destroy the radar station and its vessels!	stray capitals
+L.e92c420533a72f26	Retrieve secret plans from the hidden radar station by capturing it!	stray capitals
+L.fbe6ec9a905d17e6	Escape and rendezvous with the Tirpitz!	stray capital
+L.2f1bb3f71fe4a5d9	Assist in the invasion of the American base!	american->American
+L.10ac0ecd62f9a5b4	Repel the American bomber ambush!	stray capitals
+L.2d8b84c81cf2e926	Reach the evac point to escape the area!	. -> ! like twin row
+L.8ba023a3124881f6	Destroy all Allied forces!	allied->Allied
+L.a86ff771e303d8ca	Escape and rendezvous with the Siegfried!	stray capital
+L.c9c531dd9e1fd7e9	Don't lose more than 7 ships in the first phase!	typo loose->lose
+L.efe3e04e7013504d	Don't lose more than 4 carriers!	typo loose->lose; Don't
+L.4bd0b925d7aab8b5	Do not lose more than 2 of your capital ships!	typo loose->lose
+L.514829389fdbed56	Don't lose your battleships!	typo loose->lose; Don't
+L.21bf183a7702813b	Destroy the harbor attackers!	stray capital
+L.035b74d6297e947d	Do not lose a single PT boat!	typo loose->lose
+L.b16089055f678e91	Protect Task Forces 58 and 54 from incoming enemy planes!	Task Force->Task Forces (two)
+L.f9b95275bda70398	Destroy the Japanese submarine!	japanese->Japanese
+L.5417bbc1e2c2f925	Find and stop the IJN Carrier Strike Force!	stray capital
+L.ffcf290613499f5a	Destroy the IJN 2nd Assault Unit!	double !!
+L.482c17ad6d4e7927	The USS Trout must survive the battle!	double !!
+L.4ac870d2e414dd58	Reach the evac zone!	missing ! like siblings
+L.86ff240db783a0dc	Sink the remaining cargo ships!	Sinking->Sink (imperative)
+L.423aa401944aa219	Sink the IJN cruiser Tama!	stray capital
+L.e25199ea0f1baf97	Take out those damn PT boats!	PT Boats->PT boats
+L.9fc2b4a4e55eca1a	Destroy the highlighted installations!	highlight->highlighted
+L.ed7e8f7b93a2e513	Sink at least 5 of the Yamato's escorts!	double !!
+L.fadfd4c6c216414f	Destroy the Nagara before the IJN 8th Cruiser Force arrives!	double !!
+L.b36f7a663973c8ff	Protect your carriers!	stray capital
+L.f4c727f3d250ca96	Destroy the port's storage facility!	stray capitals
+L.31a893f9f8bfb2a0	Destroy the train before IJN reinforcements arrive!	stray capital
+L.701f7d677115197c	Stop the kamikaze assault.	stray capitals
+L.640f945a1857e659	Sink the enemy vanguard units attacking your carriers!	typo vangaurd
+L.d09871a32fe0a976	Sink the spotted capital ships!	stray capitals
+L.477ccd5b056b24e2	Keep at least 6 of our capital ships operational!	missing ! like siblings
+L.867b0c6f8252a677	Sink the Japanese battleship fleet!	stray capitals
+L.93a9532983e6002e	Repel the Japanese air raid!	stray capitals
+L.3196013f67a24a9c	At least 4 capital ships must survive!	typo surive; capitals
+L.e62e8de9408d7933	Destroy the spotted Japanese task force!	stray capitals
+L.0629b0b913216a5c	Destroy the Japanese fleet!	stray capital
+L.d5b59bb4ff7a4967	3 of our cruisers must survive!	typo surive; capital
+L.59b062c849c933e7	Destroy the airfield!	typo Destory; capital
+L.6927d4c26f4adc28	Sink all of the Japanese submarines!	stray capital
+L.81762a3d7bc7b574	Reach the other side of the sea	Reach to->Reach
+L.1f15616c3a3ad760	Strike the San Jose beachhead	stray capital
+L.6d888e73d1ba65b8	Don't lose a single transport!	typo loose->lose
+L.7fb3db4b06401f34	Don't lose the Baltimore!	typo loose->lose
+L.47429bc68b4cd1a0	Don't lose I-400!	typo loose->lose
+L.3578327dcb994b38	Don't lose the Yamato!	typo loose->lose
+L.dd3a9a3db75cc588	Destroy the enemy reinforcements!	typo they->the
+L.3c215b374b1fb462	Don't lose more than 10 ships!	typo loose->lose
+L.b8cc897dd8f6772c	Protect Yamamoto aboard the Hakuryu!	typo Yammamoto
+L.572a213af961380d	Reach the nav point!	missing word point
+L.c4aefeb4aaaa45ff	Wait 10 minutes or reach the escape point!	missing word point
+L.0ce05b6c262c67b6	Keep at least 2 land installations running!	typo isntallations
+L.945f98f6e40ecd47	Don't lose a single installation!	typo loose->lose
+L.a231626f43f707b3	Take out the B-17s!	B17->B-17
+L.c9a48eeb12690105	Don't lose more than 1 capital ship!	typo loose->lose
+L.cce4cd49eb053624	Don't lose more than 3 battleships total!	typo loose->lose
+L.018e2374f1c741e3	Do not lose Ise and Yamashiro!	typo loose->lose
+L.e43fc422802efdb9	Sink all enemy patrol boats!	stray capitals
+L.6d5dec8f97aeb649	Don't lose more than two fleet carriers!	typo loose->lose
+L.fa133f675e1fca55	Don't lose a single ship!	typo loose->lose
+L.d72764d2f3ec5221	Sink the enemy cargo ships!	stray capitals
+L.12cf59811c17fa2b	Don't lose more than 3 transports!	typo loose->lose
+L.221e8382ee0b042d	Sink the first ABDACOM wave!	missing article
+L.12444bef949a282d	Find and sink the USS Enterprise and its escorting carriers!	it's->its
+L.2aae73ecde126de0	Find and sink the rest of the American capital ships!	capitals->capital
+L.1143d6616152ff0d	Do not lose any carriers!	typo loose->lose
+L.d7749ef0660db657	Do not lose a single battleship!	typo loose->lose
+L.0c3657432583cb6d	Annihilate the Allied fleet!	typo Annihalate; Allied
+L.21f0e0e147226a38	Don't lose a single capital ship!	typo loose->lose; Don't
+L.7ff587dd056ba23e	Destroy the American surface fleet!	stray capitals
+L.9df4fd05cfe5ad90	Destroy the enemy convoy and its escorts!	it's->its
+L.3cd6053dd4eea357	Destroy the Hermes and Sitting Duck so the Express can continue!	typo Destory
+L.ba103adcb70bb7fb	Destroy the Japanese battleships!	stray capital
+L.70608a5953e0879a	Sink 20 rocket ships!	missile->rocket (term used elsewhere)
+L.3e0a0bcb219c8ab4	Help the kamikaze planes destroy more than half of the ships!	grammar Aid ... to
+L.4396642180e6c6e6	At least 30 bombers must be destroyed before they release their payload!	equipment->payload (game term)
+L.4170b3b107e295d3	At least one of the carriers should survive!	missing article
+L.33db95617b0e9fc2	Win the race!	stray capital
+L.3fec9410a9ec809b	Shoot down the parachutes!	Shot->Shoot; capital
+L.68bb48799ee7c307	Shoot down the targets!	typos Shot dowh
+L.a6dd77ddbfe6a207	Repel the air strike without losing a single plane.	typos Repell/ar/loosing/plain
+L.f4e95329c39384b6	One of your dreadnoughts must survive	typo dreadnaughts
+L.c5ac46336d0bf23c	Avoid losing one of the dreadnoughts	typo dreadnaughts
+L.2d80fc7017b63ffd	Sink the Vanguard Force's battleships	Vanguard Force as elsewhere
+L.1de11c60cfb13197	Defend the fleet against the kamikaze attack	stray capital
+L.cfd447c2aee77f9e	The HQ's integrity must not fall below 75%	stray capital; under->below
+L.3fdeb1c3c899ddf2	Don't lose more than one carrier!	typo loose->lose
+L.f679a8840957be7c	Destroy enemy land-based aircraft!	hyphen land-based
+L.5ceae82e1ec7c9bc	Sink Shokaku with the USS Cavalla!	Kill->Sink (ship)
+L.169894a2eea50d5b	Sink the entire escaping convoy!	grammar all the convoy
+L.e60c9711b638e76e	Ensure the survival of both your carriers!	Assure->Ensure
+L.d8dd0ad0768078cc	Do not lose a single squadron!	typo loose->lose
+L.88e13542f3ab2448	Enterprise and Hornet must not be hit!	match USS Cabot phrasing
+L.e711e97090b62447	Destroy the enemy Nells!	nells->Nells
+L.d7a0dc8e5fb46763	Defend the USS Nevada!	U.S.S.->USS as elsewhere
+ingame.shipnames_dashiell	USS Dashiell	typo: Dashiel -> Dashiell (the key)
+ingame.shipnames_missiouri	USS Missouri	typo: Missiouri
+ingame.shipnames_lousiana	USS Louisiana	typo: Lousiana
+mp13.hint_comp_desc_title	Competitive - Map 13 - Japanese	map 13, not 11
+FE.mtree_ijn12_helpline	BATTLE 12 - UNDERSEA COMBAT #### Contact the German submarine off East Africa and exchange war technologies.	matches the briefing (FE.mtree_ijn12_background) and the map: off East Africa, not the Atlantic
+L.86a7f23810e7fd01	MISSION 18 - SURFACE OPERATION\n\nRepel an American ambush in the Solomon Islands.	article typo
+L.82d07aba8197110d	MISSION 14 - AIR OPERATION\n\nTake part in the preliminary air battle over Midway.	grammar
+L.bee4c82833b27a3d	MISSION 16 - COMBINED OPERATION\n\nSeize the Aleutian Islands.	typo
+L.bf80babba58b22fa	MISSION 28 - COMBINED OPERATION\n\nDefeat the remaining US fleet and clear the road for the invasion of Hawaii.\nPlayer decisions DO AFFECT what the opponents do in this mission!	typo
+L.9f02277a3ca3fc5e	MISSION 27 - COMBINED OPERATION\n\nSecure a key island near Hawaii.	capitalization
+L.bb0d8de685e4eac6	After our victory at Kota Bharu, we are poised to take the Philippines, one of the biggest territories held by the United States. Because of our strike on Pearl Harbor, the Americans have no ability to counter our surface vessels with their own, allowing our heavy cruisers to do their work. Our carriers will be instrumental in countering American airstrikes, so we must keep them operational at all costs! Manila is dead in sight.	typo
+L.608587326b3f8929	Another resounding victory for our Navy. While the Army may deal with fierce resistance, our shore bombardment and airstrikes will be enough to ensure that Manila is taken with haste. We also found General MacArthur attempting to escape the battle via submarine, and quickly sent him to the bottom of the sea. There was a notable patrol boat protecting him, PT-109, that we destroyed as well. With their Pacific general dead, our Army will face uncoordinated American and Filipino defense. Now that the Philippines is under our control, we have gained an incredibly valuable base in the Pacific. Java is next.	typo
+L.7dc44334c38abb01	It has come to this. We are back in Hawaii to finish what was started here years ago. After our prelude was successful, we have amassed as much as we can afford to be the final assault wave. It is all or nothing, victory or utter defeat. Our carriers are stocked with ammunition for the coming ordeal, and our surface vessels, both old and new, are moving towards the mouth of Pearl at flank speed. Two additional battlecruisers of the new Adatara-class will be joining us, their modern rangefinders sure to help in taking out long range threats. They were designed to counter the new American battlecruisers, the Louisiana-class, and we are sure to see their presence today. With our assault coming from all sides, we can be sure that the Americans will be overwhelmed by our firepower. However, the airfields on Hawaii are still operational, and they will use every opportunity possible to burn us down. Any unit that has escaped us in the past will be here as well, and any units they have long placed in reserve. We must let nothing phase us as we progress into their home territories. Tora! Tora! Tora! The Emperor wills our victory over Hawaii once again!	typo (Adatara)
+L.c6fe99841ad822ea	The mission, while successful in luring the Americans away from the southern Pacific, could have gone better. Battlecruiser Yoshino took heavy damage, and will need to return home. Additionally, some of our ASW destroyers were sunk, and a few planes were lost from Kaga and Zuikaku's flight wings. We are currently in a position where these losses are not so great, but we must minimize them in the future.	apostrophe
+L.ccd4ec71040ad5e2	With the unfortunate loss of decoy Zuikaku and the two hundred and fifty six men on board, we have successfully sunk the Yorktown and its escorts. We may be able to count ourselves lucky, however. After Yamato left the area, recon planes launched by Takao spotted a mid-sized American fleet headed by a modern battleship steaming towards the aftermath of the battle. If they had arrived a few minutes earlier, there may have been trouble. With this resounding victory, we have neutralized any potential picket carrier threats for Operation MI.	grammar
+L.bf793b02c6e8493e	The defense was a failure. Kongo and Ishizuki were both sunk, as well as many of our old destroyers and light cruisers. Many of our other units sustained massive damage as well, but thanks to our airfields, they managed to escape just as the Americans sent their biggest ships into our harbors. The Fijis were a total loss, and we can only hope to stall out the Americans long enough to prepare our own counterattack. Our shipyards are working overtime, and we will be able to set sail anew in a matter of weeks.	agreement
+L.8ac1f1b00b8d4c98	This was an arduous battle, perhaps even more than Midway. We have successfully captured all airfields and headquarters of Guadalcanal, and massively damaged the numbers of allied pilots, many of whom were stationed on Tulagi. We also sank two American fleet carriers, and damaged many of their surface ships, forcing them to retreat. Yamamoto has also been kept safe despite many attempts on his life. However, we have taken lots of damage to our main assault fleet. One of our Hakuryu-class carriers has been crippled by American torpedo attacks, and is limping home for repairs. Despite our consistent victories, we are witnessing the rise of American strength.	sunk -> sank
+L.0e452f04ff369f42	Despite many threats to our invasion, we have accomplished our goal nearly unharmed. The predictable waves of B-25s were easy to take down, and we even sank a convoy that was trying to reinforce Hawaii. Our transports were saved by quick air support from our carriers, halting an attempt on their lives by what looks like new American cruisers. We have noted them as Buffalo-class - a dangerous enemy to all forces thanks to its many guns, AA, and torpedoes. But their counterattack was what nearly took us all out. With quick thinking, Amagi and her escorts threw themselves at the sudden appearance of Alaska-class cruisers, sinking all with their superior firepower. That engagement gave our carriers time to launch strikes on the few American carriers that appeared with them, although neither of them were sunk and were able to flee after sustaining moderate damage from our bombs. Despite returning as Essex-class, it seems as though Enterprise and Hornet have been given a second chance at life - although only as a name. What struck as the biggest surprise was the appearance of the Tillman battleship. We knew of their existence, but did not know that the Americans had held onto them, let alone kept them in working condition. We had thought the Americans scrapped them for being too slow and too vulnerable to air attack, but it seems that they have upgraded their boilers and greatly boosted their AA. If it was not for our Kikkas and Funryus, we would have had no answer. Even the gargantuan Tillman could not take the intensity of the airstrike, and sank alongside its transports. However, this means that they are desperate. Despite the tremendous firepower of the Tillman, relying on such old units shows their weakness. We have finally outpaced their production, and we must pounce on this opportunity to finish the Americans once and for all.	sunk -> sank
+L.66543a5446642097	Our forces are in the process of retreating from the Tarawa area. While Yamato and Musashi have made it safely into secured waters, Zuiryu has been incapacitated by submarine torpedoes, her elevators jammed and her flight deck ablaze. She will not be able to launch aircraft to defend herself for a while now, and with planes detected heading towards her, we can only hope her AA gunnery is enough. Zuiryu has sent out a distress signal to anyone nearby, but the only allied ships in the area are a convoy led by Kitakami and a few destroyers. Its goal is to reinforce bases close to Tarawa as a preventative action, but it is hopelessly vulnerable from air and underwater threats. We must mitigate any further damage, and get Zuiryu to safety.	agreement
+L.9bedbaa7b750cec8	It is time. This is the apex of Operation MI, our invasion of the Midway Atoll. Our force will be massive, and anything short of total victory will be treated as failure. Yamato and Musashi are here to lead the invasion fleet, and to the north, our brand new Hakuryu-class aircraft carriers will provide air cover. MI is a trial-by-fire for them, and we expect total domination over the inferior American carriers. Once Midway is ours, we can use the islands as a checkpoint for our distant operations. The Americans will defend Midway with everything they have, so we must decimate everything they throw at us. We will defeat Admiral Nimitz here and now.	missing period
+L.18704b6e954ddb4b	The Andaman Islands are our next step towards finally eliminating the British. Their final meaningful outpost is at Ceylon, and with the Andamans captured, we will be able to make an easy step into their waters. Our landings will be the best protected yet: battleship Yamato is here and ready to destroy anything in her path.	punctuation
+L.171be7da7dd466f7	Vengeance at Luzon	typo/grammar fix
+L.15877a0fb23291a0	After the Battle of the Philippine Sea, the Imperial Japanese Navy now relies on its battleships and cruisers to threaten any American landings in the Philippines. When the US 3rd Fleet began air raids across Leyte Gulf on October 12 and now with the U.S. 7th Fleet beginning land operations in the gulf shortly after, the Imperial Japanese Navy sends three naval task forces to stop the landing operations. On October 24, Vice Admiral Takeo Kurita leads his IJN Center Force through the Sibuyan Sea in order to reach the American landings at Leyte. Just a day before, the task force was spotted by submarines USS Darter and USS Dace, revealing their location to the U.S. 3rd Fleet. Despite their great strength, the 3rd Fleet was not well-placed to deal with this incoming threat. In a means to halt Kurita's Center Force,  U.S. Admiral William F. Halsey detached two of his carrier groups to deal with the incoming threat. With several air groups coming towards Kurita and his Center Force, it was now certain that advancing the force was going to be tough.	typo/grammar fix
+L.71699b68a1b4dfc4	With the sinking of the battleship Musashi, the loss of 2 heavy cruisers, and along several other ships damaged in the attack, the airstrike was a heavy blow to Kurita's Center Force. As a victory for the 3rd Fleet, Admiral Halsey believes it was safe to conclude the threat and begins to focus on Vice Admiral Jisaburo Ozawa's Northern Force which unknowingly, was acting as a decoy to distract the 3rd Fleet. Despite the losses in Sibuyan Sea, Kurita takes this opportunity to rendezvous his vessels and proceed through the San Bernardino Strait during the night on the 24th. On the following morning, Kurita's Center Force makes an unexpected and dramatic appearance off the coast of Samar...	typo/grammar fix
+L.05fca20dcd4cc376	Nishimura's Southern Force fought bravely, but they were heavily outnumbered and outgunned in this battle. Using the 'Crossing the T' strategy against this force proved efficient in this fight and Nishimura did not stand a chance against our ships. Without Rear Admiral Jesse Oldendorf's ragtag fleet, the IJN Southern Force could have swiftly made it through the Surigao Strait. Not only that, but it was a chance for our Pearl Harbor battleships to receive revenge for what they endured against this foe. Overall, this was a great tactical victory in the Battle of Leyte Gulf. 	typo/grammar fix
+L.6720e064e4434fd3	With the span of 4 days of constant bombings, 20 Japanese warships have been sunk or damaged in the heart of Kure. Here lies the death of the once mighty Imperial Japanese Navy. With their navy dismantled, we are at the blink of ending the war in the Pacific. Through our men's sweat, blood, and tears, we have stood against such a powerful foe for 4 years. We were once on the defensive, but we pushed back and took the enemy to their own homes. War is finally coming to an end. 	typo/grammar fix
+L.8890b5837e598afe	Bonus Finale - STEALTH MISSION\n\nThe Dutch minelayer Abraham Crijnssen is stuck in East Java as Japan invades! Help her escape undetected!	typo/grammar fix
+L.9eb0a057a2536342	The Americans were always famous for their rather impressive intelligence and decoding abilities, and here it is of no exception. The Americans learned of a Japanese carrier force that would be transiting the Coral Sea in preparations of their Invasion of Guadalcanal. Eager to get revenge for their previous defeats and to inflict as much damage as possible on the Japanese, the Americans sent a carrier force to the Coral Sea in order to destroy the Japanese force. Unbeknownst to the Americans, their force had been spotted earlier in the day by a Japanese recon plane, and the Japanese sent the largest submarine the world had yet seen to intercept and sink the American carriers.	typo/grammar fix
+L.754527e14b7537aa	Following the destruction of Force Z, the United Kingdom permanently retreated all their remaining forces from their Southeast Asian ports, and recuperated all their available forces in the area to Ceylon (today's Sri Lanka). The British Raj (today's India), aptly named the ''Jewel in the Crown'', was perhaps the most important British colony, and the last thing the UK wanted was to lose that to the Japanese. However, despite the relative large distance of Ceylon compared to other Pacific islands relative to the Japanese mainland, the Japanese deemed it appropriate to launch an invasion of Ceylon, in order to destroy the last remnants of the British resistance in the greater region. Destruction of the British forces here would ensure the UK's absence during the rest of the Pacific war, and would surely make things easier for Japan later down the line.	typo/grammar fix
+L.0497ae89bea285d1	Having had their entire Ceylon fleet wiped out, the British could no longer offer meaningful naval resistance to the Imperial Japanese Navy. As a result, the British surrendered Ceylon to the Japanese, ensuring Japan's dominance of the northern Indian Ocean.	typo/grammar fix
+L.c91891e533f9fc77	PRCP - Defense of Guadalcanal	typo/grammar fix
+L.78c8690af4827225	We are almost ready to begin our invasion to the Fiji Islands. Most of our ships are making the rendezvous to a nearby port as we speak. According to our intelligence, the US has located one of our battleships, the Nagato, on the open seas. The Nagato is one of the capital ships that will be leading the invasion force on the Fijis the next day. The US plans to strike her with an ambush. We have lost communications with the Nagato since we received the intel. Our best chance is to send the Mutsu to assist her sister before it's too late.	typo/grammar fix
+L.5a8b68445d8bbb37	Luckily, the Mutsu showed up in the nick of time. The Nagato was already in combat with other US warships when she arrived. Based on the naval actions on the Mutsu, it seems the US was expecting enemy reinforcements as they sent a destroyer flotilla after her. The two sisters fought bravely alongside each other. According to the Mutsu, it seems that the US have also created a new class of a battleship that was unknown to us. The US are desperate and with our future invasion on the Fijis the next day, it would be much harder for the US to regain ground.	typo/grammar fix
+L.deb16fdf3d0a2a9f	Original by Mr. Bullseye II (Some changes made by the KK Team in current version)\nMISSION 11 - BASE DEFENSE COMBAT\n\n Command the defenses of Wake Island as they get ambushed from an incoming Allied Invasion!	typo/grammar fix
+L.945277093c2819db	After our successful invasion of the Fiji Islands, the Americans no longer have any naval bases around the Pacific. We are one step closer to being on the doorstep of Hawaii. Our intelligence suggests that the Allied forces are planning a desperate offensive attack on one of our naval bases near Hawaii. With the loss of the Fijis, it seems likely that we can face a possible attack on one of our bases. The problem is that we do not know when or where this invasion may occur. With a possible threat on our way, we must be on our guard at all times.	typo/grammar fix
+L.b1643d0723b17f9b	The Allies tried one last offensive on Wake Island. Just like every other Allied offensive, they failed. Despite the lack of defenses around this island, we still remain victorious over the enemy. This victory pushes the Americans to have no choice but to remain on the defensive. We have them on the run. It is time to start making preparations for the final assault towards Hawaii.	typo/grammar fix
+L.ca05675130fd65c0	Even after the loss of almost all their remaining fleet carriers, the US still did not show any signs of surrendering. There was now only a single American base left in the Pacific, where it all started, the island of Hawaii. Being the single largest American naval base in the Pacific, very heavy resistance is expected, so the Japanese have prepared the largest invasion fleet the world had ever seen before in order to break the last remnants of the American resistance, and take over the last American holding in the Pacific. The Americans have sent a huge force, and unlike their previous encounter at the harbor, have fortified their island to extreme measures and are prepared to face the oncoming Japanese juggernaut.	typo/grammar fix
+L.708e1a67a00a99b8	BONUS 1 - SURFACE OPERATION\n\nTake part in an alternate universe's Battle of the Sibuyan Sea.	spelling/grammar
+L.072e518eccebc6b7	Once again, it was an unmitigated disaster. From the moment the first carrier and battleship were lost, it was clear to the Americans that they had no chance at winning. However, while they were retreating, they got counter-attacked by the Japanese forces, and had lost all their fleet carriers. The US can now no longer effectively challenge the Japanese at the open sea, and instead resorted to the last option they had; desperate protection of their only remaining stronghold. Remarkably however, they have not shown any signs of surrender so far.	spelling/grammar
+L.20938404fee23856	Since the Battle of Leyte Gulf, the United States Navy has taken control of the Philippine Islands. As the Allies crawl their way to mainland Japan, the Imperial Japanese Navy has made desperate attempts to retake the islands, or at least critically damage them. With their heavier warships in drydock, it seemed unlikely of a threatening attack on the Philippines. But just only a day after Christmas, a large Japanese bombardment force begins their approach on targeting Philippine bases.	spelling/grammar
+L.7ef2c656b8b13ff0	The Japanese Intrusion Force managed to begin their attacks on the San Jose Beachhead. Despite failing to stop the incoming force, the damage to the beachheads from the attack was minor. When comparing the casualties, the Japanese suffered more damage than the actual beachhead. It was a marginal victory for the Allies but it was not over yet. Even though the US is conquering the Philippines, the Imperial Japanese Navy are not even close to offering the white flag.	spelling/grammar
+L.4d7dffb813873030	In a coordinated assault, over 350 Japanese aircraft, taking off from six of their main fleet carriers targeted our battleships, destroyers, and airfields, sinking or damaging a significant number of vessels and killing over 2,400 American sailors, including over 1,100 on the U.S.S Arizona alone.\n\nHowever, one critical mistake by the Japanese was their decision not to attack the oil storage and fuel depots at Pearl. These depots are vital for our Navy's operations, as they hold the fuel necessary to support any large-scale fleet movements in the Pacific. By leaving these facilities intact, The Japanese have allowed us to recover more quickly than anticipated. Had the oil and fuel reserves been destroyed, we would have been severely handicapped in our ability to project naval power across the Pacific, potentially delaying our inevitable retaliation and providing Japan with more time to consolidate its territorial gains.	spelling/grammar
+L.ca8f7ddd97eb2e34	After the devastating attack on the American base of Pearl Harbor, Japan continues to expand their empire far across the Pacific. During December of 1941, Japan launched its invasion on Singapore, a crucial territory for natural resources owned by the British and Australian Royal Navy. With threats of this invasion, the Royal Navy proposed a task force capable of repelling the invasion. This specific task force was the newly-redesigned Force Z in which included the modern battleship Prince of Wales and the World War 1 era battlecruiser Repulse. With the announcement of this task force on December 2 1941, Admiral Isoroku Yamamoto sends several G4M and G3M air groups to stop the opposing task force. With the lack of aircraft in the area of Force Z, it would be an easy attack against the slow moving warships ahead.	spelling/grammar
+L.b9a8762ea24ead36	With the unpreparedness of Force Z and the lack of aircraft providing combat air patrol for the taskforce, the Japanese aircraft decimated the 2 dreadnoughts in a matter of a few hours. The destruction of Force Z marked an example for the Japanese Empire, showing that future of warfare at sea belongs to aircraft. With the loss of the two dreadnoughts, this meant that the Allies only had 4 capital ships operational in the Pacific. The Allies now knew the true might of the Imperial Japanese Empire.	spelling/grammar
+L.2595bdebbed45a5d	The Japanese want to prevent Australia from getting involved at the start of the war so that they can dedicate their forces to the US Navy. The Japanese have assembled a force to raid Sydney Harbor to cripple Australia's will to fight as well as port services out of Sydney.	spelling/grammar
+L.40fd7b1d80ac6a2a	While carrying out operation MI, the Japanese navy staged an attack on the western Aleutian islands. The westernmost of the targeted islands installations has been knocked out and captured, with two more bases being disabled. The American cruisers stationed have taken serious losses while fighting, however a group of the newly completed Essex class carriers are heading east quickly to support. We must hold our final airfield in the North and take the islands back afterwards.	spelling/grammar
+L.1b0018d915c0c098	While the majority of the Japanese surface forces were at Midway, they put considerable carrier power towards the Aleutians which was a fatal mistake, after the Japanese invasion fleet was defeated and aerial landing efforts crippled, our carriers made quick work of the remaining portion of the Kido Butai, leading to a swift recapture of the western Aleutians.	spelling/grammar
+L.0fb151899605356f	We have successfully repelled Japans final effort to control the Marshall and Gilbert islands. The battle was close however our minimal forces held their own!	spelling/grammar
+L.70873908adc6967b	The invasion of Rabaul has been successful insofar however our troops need reinforcements. We have sent a supply convoy to reinforce our invasion. While we control the skies the Japanese seek to attack this convoy not from the air but from undersea, thankfully our new anti submarine warfare Fletcher variants will defend this convoy.	spelling/grammar
+L.153c46c2528e2f12	Our convoy has successfully reinforced our troops on Rabaul. We have also sent one more enemy carrier to lay at the bottom, however their usage of suicide attacks was surprising. Are the Japanese testing out a new kind of warfare?	spelling/grammar
+L.d5c1e05901d56a40	Admiral Yamamoto was the main architect of the attack on Pearl Harbor. We recently learned that he is in the Solomon Islands inspecting the Japanese garrisons. He will be flying from Rabaul to Balalae Airfield in a flight consisting of 2 Betty bombers escorted by 6 Zero fighters. We'll be sending P-38 Lightnings to intercept his flight as it is the only aircraft with the necessary range for this mission. Timing and surprise will be critical to this mission's success.	spelling/grammar
+L.e6efadbf3a8eab89	Bonus 07 - Retake the Fijis from Japan.	spelling/grammar
+L.ce2d7718f1060c4c	Not only was South Dakota retaken but the Japanese were caught completely off guard by the raid and we destroyed two unsuspecting Japanese aircraft carriers, eliminating aerial threats from the South Pacific!	spelling/grammar
+L.d5c9b2f49c409666	The Japanese still barely hold onto Rabaul and the surrounding islands, but they use these locations as a forward staging grounds for their night raids. Come dawn however, we will clear the road to the invasion of the Philippines and eliminate the Japanese South Pacific threats entirely. The US Navy has assembled a task force of its modern fast heavy cruisers backed by two fleet carriers to secure various locations on and around Rabaul.	spelling/grammar
+L.470531da0ae46afd	We successfully hit back and finished off every carrier in the Kido Butai except for their last Hakuryu class carriers. Japan's Kantai Kessen doctrine has failed and we shall next prove the island hopping strategy by taking the Osumi Islands right on Japan's doorstep!	spelling/grammar
+L.2984fe8fbd2363b8	The Japanese navy put up surprisingly little resistance in the Philippines and Philippine Sea. Intelligence believes they are planning something big instead for Iwo Jima as the island hopping campaign nears its conclusion. There are reports of a new wing of the Kido Butai being ready to fight as well as the dedication of several battleships to serve as shore batteries. No matter the Japanese will receive the bloodbath they desire, but not against us!	spelling/grammar
+L.2d8cf539275f6b7b	Task Force 58 has successfully destroyed and damaged multiple of the Japanese carrier force, with USS Midway's armored flight deck proving highly useful. The battle in the air was a good old fashion turkey shoot with the Japanese paying for the damage they did inflict. However the modern Hakuryu class aircraft carriers were an incredibly formidable opponent, and all ships of the class escaped the battle to fight another day. Iwo Jima fell completely after the loss of air support as USS New Hampshires task force aided by aircraft, destroyed all ships and gunnery!	spelling/grammar
+ijn04.dlg_8c_frag1	Perhaps it's not too early to think about a quick, overwhelming victory and an end to this war.	typo: to -> too
+ijn05.dlg_12b_frag1	Dive bomber squadron is now returning to land and re-equip.	typo: re equip
+ijn06.dlg_3_frag1	Enemy carrier sighted. Heading east. Destroyers for escort.	awkward ellipsis
+ijn10.dlg_14c_frag1	There is a Japanese wreck on the bottom. Looks like a recon plane.	typo: reconplane
+ijn10.dlg_14a_frag1	Sir, we've found something.	capital W
+usn01.dlg_01a_frag1	KING leader's flight deck has been penetrated. We've got emergency firefighters in place but we're listing.	missing period
+usn02.dlg_3g_frag2	We're going to change all that. Tonight we turn the enemy back.	comma splice
+usn02.dlg_intro_1d_frag1	Goddammit!	typo: Goddamit
+ijn02.dlg_intro_1d_frag1	Your old ships are no match for the Imperial Japanese Navy. Let's see how quickly we can sink you.	typo: Lets
+usn05.dlg_03d_frag1	Good. Then we have our primary target.	comma/capital
+usn10.dlg_49_frag1	Still afloat, sir. Only just, though.	missing period
+usn11.dlg_13b_frag1	We've got to make this quick. I'm allergic to getting bombed.	trailing comma
+usn12.dlg_22b_frag1	Cut the crowing, bomber. The train got through.	typo crowin
+usn12.dlg_23a_frag1	Cut the chatter at once, boys. Fighters. Get after that train.	garbled "Can this yack"
+usn14.dlg_10d_frag1	All right. That's a good start.	missing period
+usn14.dlg_intro_2_frag1	And thanks to our submarines, the Ryukyus are now isolated from both Japan's mainland and Formosa.	Ryukus spelling
+L.3991fe607daca901	Keep your speed up, and maintain altitude. The last thing you want is to stall in a dogfight.	typo
+L.45bd1213dedf00ec	Lieutenant Walker; the enemy troop ships have deployed landing craft. Destroying these is your new priority. Get in close, and counter-attack with machine gun fire.	typo
+L.a714e462ca3572d5	Negative, Sir. Intelligence suggests the Japs moved in some hours ago, but it looks quieter than Macy's on Christmas morning.	typo
+L.6ca1ce52d70a58ad	Sure seem to be a lot of them. They must be a base around here somewhere.	typo
+L.3b26788280a5c0f0	All ordnance has been deployed, let's get outta here. Head for the navpoint.	typo
+L.b630ac853296a48b	Cargo ships are at anchor, dead ahead of our position, Sir.	typo
+L.dee123a062f50305	Sir, CINCPAC advised against unnecessary engagement with the enemy. Do you want to order a retreat?	typo
+L.91183bd5cb28c416	Attention all base personnel: this is Commander Walker. Be advised that we have reports of a Japanese Invasion Force closing on our position. All units General Quarters!	typo
+L.6d6147e815545321	This the USS Walker: message received and understood, over.	typo
+L.771a52a23140928e	Sir, lookouts report a small wake to the northeast, could be a periscope.	typo
+L.f0e84fca321238ff	I'll say, Commander. This is just vanguard of a Japanese battle group, led by the Haruna, a Kongo-class battleship. She's been gaining bearing since we passed the Sunda Strait.	grammar
+L.094d0619962c8401	Houston receiving, over.	typo
+L.34bb1b17b2fbc8cf	Admiral Nimitz sends his regards, Captain Walker. First Marine Raider Battalion is on its way in landing crafts, and we're here to help you handle the airfield.	its
+L.b41d66a3e6a07ec2	Looks like the welcoming committee has arrived. All hands Battlestations!	typo
+L.e65f89bed16c1f78	Sir, Tulagi airfield is now out of commission.	typo
+L.e9d8bbd33a3f52ec	This is Major Bailey. I've lost too many ships; there's no way we can take the beach.	typo
+L.8c55bcd2ac947002	Captain Walker: this is Lexington. We've taken multiple hits, our flight deck is out of commission, and we have fires in our fuel bunkers. We're outta the fight, deploying damage control.	typo
+L.e9e6f5025b0a6a2c	This is Scout One, I have visual. Many planes headed Midway. Bearing 320, distance 150. Repeat: many planes headed Midway.	typo
+L.b1a26da0b892a2e9	The Shipyard's taken a hit, Sir. It's out of commission.	typo
+L.44c38e4b7bd2f051	We have a lock on their location now. It's time to counter-attack!	typo
+L.e71d3fa069e3c1c4	Sir, recon reports a cruiser detachment moving up to reinforce the Japanese Carrier Group.	typos
+L.fc682e78389d326c	Sir, Pacific command has received direct word from congress that we are to pull back immediately!	typo
+L.407c6d38357bccc6	We have just received a broadcast from Tokyo directed to Hawaii, the Americans have accepted our terms for a truce!	typo
+L.d5944327d40ed4bf	Sir, Japanese forces have landed in strength! The coastal garrison reports heavy fighting.	typos
+L.6290e364036a9124	The coastal garrison reports they're at breaking point. They can't hold out much longer.	typo
+FE.badge_bu_km_desc	Kill 10 enemy units in a game with kamikazes.	extra word
+FE.badge_bu_ptm_desc	Destroy 10 enemy units in a game with patrol boats.	grammar
+FE.badge_bu_vdb_desc	Kill 20 enemy units in a game with dive bombers.	missing period
+FE.badge_bu_vlb_desc	Destroy 10 enemy units in a game with level bombers.	missing period
+FE.achievement_heroom_desc	Play Battlestations Midway.	tense
+FE.tutoriallib_05	The ship's helm displays the setting of your engine, your rudder direction and your current speed. To change speed move the #Control.MoveStick# up or down. Use the 'rudder controls' by pressing left or right to steer the ship. Once set your ship will continue turning until you straighten it. You can look and aim your weapons independent of the direction of travel by using the #Control.CameraStick#. To change weapons push #ICON_TRIGGER_LEFT#. Press #ICON_TRIGGER_RIGHT# to fire.	typo
+FE.tutoriallib_05_pc	The ship's helm displays the setting of your engine, your rudder direction and your current speed. To change speed push #Control.NarrativeParam# or #Control.NarrativeParam2#. Use the 'rudder controls' by pressing #Control.NarrativeParam3# or #Control.NarrativeParam4# to steer the ship. Once set your ship will continue turning until you straighten it. You can look and aim your weapons independent of the direction of travel by using the mouse. To change weapons push #Control.NarrativeParam6#. Press #Control.NarrativeParam7# to fire.	typo
+FE.tutoriallib_12	The Hedgehog is a special type of depth charge mounted on some US destroyers. With this launcher you can depth charge a submarine from a few hundred meters away. However, unlike the K-Gun, you won't switch to the underwater camera and, as it is positioned on the front of your ship, you're only able to fire within a limited angle.	typo, grammar
+FE.tutoriallib_10	The most dangerous weapon in a ship's arsenal. They travel underwater and hit below the waterline. Torpedoes can only be aimed manually and head straight towards the point you were aiming at when you fired them, so try to predict enemy movement and fire ahead of them or fire them in a spread.	spelling
+FE.tutoriallib_16	When your ship suffers from a specific failure, an icon pops up beside the Unit Information panel to tell you about it. Press and hold #Control.MoveStick# to enter the repair menu. You can set your repair team with the #Control.MoveStick# to:##- Water Repair (North)##- Armament Repair (West)##- Device Failure Repair (South)##- Fire Fighting (East)##- Leaving the stick centered lets you select Body Repair, which slowly fills your ship's health bar back to maximum. Tilt the #Control.MoveStick# in the desired direction (or leave it centered) then stop holding #Control.MoveStickClick# to set the repair crew to fix that failure.##On the menu you can see the selected repair type (gold outline) as well as active failures (red panels).	grammar
+FE.tutoriallib_16_pc	When your ship suffers from a specific failure, an icon pops up beside the Unit Information panel to tell you about it. Press and hold #Control.NarrativeParam# to enter the repair menu. You can set your repair team with #Control.NarrativeParam2# #Control.NarrativeParam3# #Control.NarrativeParam4# #Control.NarrativeParam5# to:##- Water Repair (North)##- Armament Repair (West)##- Device Failure Repair (South)##- Fire Fighting (East)##- Leaving it centered lets you select Body Repair, which slowly fills your ship's health bar back to maximum. Press the desired direction (or leave it centered) then stop holding the #Control.NarrativeParam# in to set the repair crew to fix that failure.##On the menu you can see the selected repair type (gold outline) as well as active failures (red panels).	grammar
+FE.tutoriallib_17	While your ship is on fire, there is a chance it will cause further damage and/or failures. To minimize the chances of further problems, set your team to Fire Fighting. This also means your ship will lose less health when fires occur.	wording
+FE.tutoriallib_26	Dive bombers carry only a single bomb, but they can dive down onto a target before they drop it resulting in far higher accuracy. This makes them particularly useful against moving targets such as ships. Try to get as close as you can to the target before releasing, as this will maximize your chances of a hit.	typo
+FE.tutoriallib_27	Torpedoes are the best weapons against ships, as they cause damage below the waterline. However, torpedoes must be dropped when you fly in level and your crosshair shows a single line. Otherwise they will detonate when they hit the water. ## Against submarines there is a special torpedo called Fido available on the US side. After dropping, it is able to follow the submarine even if its depth changes.	spelling
+FE.tutoriallib_30	There are three sorts of plane-mounted rockets:##Japanese planes equip 'air-to-air' rockets to take down enemy planes.##US planes mount 'air-to-ground' rockets to be more effective when attacking land targets.## There is also a special rocket called Tiny Tim. A huge rocket carried by US torpedo bombers to be used against surface targets, mainly ships and bunkers. Its great advantage is that you can launch it outside AA range.	spacing, spelling
+FE.tutoriallib_36	A submarine can have all the failures that a normal ship can. They can be more serious, though. In addition it's possible to break your periscope, so watch out while maneuvering under ships. After breaking your periscope you should set Device Failure Repair in the Repair menu.	spelling
+FE.tutoriallib_38	With only one gun, a submarine has a limited capability to fend off aerial attacks. It's usually better to avoid direct surface contact with the enemy.	typo
+FE.tutoriallib_39	You have to be in a really desperate situation if you defend yourself with submarine artillery. On rare occasions it could be useful against very lightly armored enemies.	spelling
+FE.tutoriallib_41	Some Type B Japanese submarines have mini-subs attached to their hull. These small submarines are ready to be launched anytime on your command. Although faster and more easily maneuverable than her "carrier", a mini-sub has a very limited number of torpedoes (2). Only available on the Japanese side.	spelling
+FE.tutoriallib_46	It is possible to use #ICON_A# successively to give a friendly unit a more complex sequence of movements to follow. With #ICON_B# you can clear path waypoints one by one, press and hold #ICON_B# to clear all orders.	typo
+FE.tutoriallib_08	Anti Air or AA guns are used to face airborne threats. Some ships also mount Flak guns firing shells that explode. When you pull the trigger every gun that can see the cross-hair will fire. To aim you can use one of two ways of prediction; one manual, the other automatic. For manual you should aim at a spot in the sky where you think the target will be upon impact. To trigger the automatic targeting system you should simply aim directly at the enemy.	missing period
+FE.tutoriallib_35	Submarines have four depth levels (including surface) they can operate at, shown on the depth indicator in the bottom right-hand corner of the screen:##At periscope depth you can raise your periscope #Control.CameraStickClick#, which is used to aim torpedoes and observe your surroundings, and according to your aim fire torpedoes from the forward or rear torpedo tubes.##Once you are deeper than periscope level, you cannot use your periscope, and you cannot fire torpedoes. Depth Level 3 is useful for skulking around, making it harder for units to hit you with depth charges. ##The lowest depth level is below safe level of operation. Stay down there too long, and your hull will implode. The good thing, though, is that at this level you become invisible to sonar, giving you a chance to escape from enemy detection. Be careful, though, it's a risky tactic.	spelling
+FE.tutoriallib_35_pc	Submarines have four depth levels (including surface) they can operate at, shown on the depth indicator in the bottom right-hand corner of the screen:##At periscope depth you can raise your periscope #Control.NarrativeParam#, which is used to aim torpedoes and observe your surroundings, and according to your aim fire torpedoes from the forward or rear torpedo tubes.##Once you are deeper than periscope level, you cannot use your periscope, and you cannot fire torpedoes. Depth Level 3 is useful for skulking around, making it harder for units to hit you with depth charges. ##The lowest depth level is below safe level of operation. Stay down there too long, and your hull will implode. The good thing, though, is that at this level you become invisible to sonar, giving you a chance to escape from enemy detection. Be careful, though, it's a risky tactic.	spelling
+FE.tutoriallib_48	Your options to give orders from an aircraft are as follows: Attack, toggle behavior, regroup and land/decommission. ##- Attack (north) - AI takes full control to attack the selected target, i.e. it starts and executes the attack move.##- Toggle Behaviour (west) - You can switch between aggressive and defensive behavior. ##For fighters, aggressive means the squadron will move to attack the enemy aircraft on sight and will follow the enemy aircraft until they are out of recon range. If set to defensive when the units are defending a ship, the squad will circle above the ship and will only engage enemy aircraft that are perceived as threatening, and will return after destroying them.##For bombers, aggressive/defensive represents if they will select targets on their own to bomb or not.##- Regroup (south) - Your squadron regroups to its original formation. ##- Land / Decommission  (east) - Lands the aircraft on the nearest friendly airfield or aircraft carrier. The Decommission option is only available in multiplayer and skirmish mode, and allows you to get back the Command Point cost of your unit.	abbreviation
+FE.tutoriallib_49	The orders you can issue through the orders menu are as follows: Attack, toggle behavior, formation and leave formation/decommission.##- Attack (north) - AI takes full control and attacks the primary target, i.e. starts an attack manoeuvre.##- Toggle Behaviour (west) - Enables you to switch between aggressive and defensive behavior. Aggressive means that the ship will attack enemies on sight, even if they are outside of the designated path and will continue to chase enemies while they are on your radar. Your ships will also use their torpedoes in aggressive behavior. Defensive behavior means that your ships will proceed according to their set course but will fire at enemy ships in range. Ships set to defensive will not fire torpedoes.##- Formation (south) - See the next screen for more information.##- Leave Formation / Decommission  (east) - The ship leaves her current formation. Also this option will allow you to retire her from the field of play and get back the Command Point cost. You can do this only in multiplayer and skirmish mode.	typo
+FE.tutoriallib_51	Your order options in a submarine are as follows: Attack, toggle behavior and decommission.##- Attack (north) -  The AI will take full control to attack the primary target, i.e. will start an attack movement.##- Toggle Behavior (west) - It will allow you to switch between aggressive and defensive behavior. Aggressive means the submarine will move to attack enemies on sight, even if the submarine has to leave a designated path and will continue to chase the enemy while it remains on the radar screen. The submarine will use torpedoes in aggressive mode. Defensive mode means the submarine will proceed according to its targeted location and will not attack any enemies that it locates.##- Decommission  (east) - It is only available in multiplayer and skirmish mode, and allows you to get back the Command Point cost of your unit.	typo/grammar: even is the->even if the; IE will->i.e. will; Behaviour->Behavior
+FE.tutoriallib_58	In multiplayer mode you have one additional method for capturing islands; the paratrooper attack. Unlike ships' continuous capturing, paratroopers dropped from C-47 Dakotas will give a one-time boost to the capture bar.	typo/grammar: continous->continuous
+FE.tutoriallib_59	In both single player and multiplayer modes you can obtain naval supplies. In single player mode you receive them through completing secondary objectives or other tasks, in multiplayer mode you receive them for capturing bases or other tasks.##When acquired you can access the naval supplies menu by pressing and holding #ICON_BUMPER_LEFT#. Passive naval supplies are always in effect and are displayed on the left, other supplies need to be manually triggered. Use #ICON_DPAD# to select the naval supply you want to use and confirm your selection with #ICON_A#. Once triggered the naval supply will be in effect for a certain duration (this varies with each type of naval supply). After use there is a cool-down period before the supply is ready for use again. Earning multiple versions of the same naval supply will decrease this cool down time.	typo/grammar: recieve->receive; always in effects->always in effect
+FE.tutoriallib_59_pc	In both single player and multiplayer modes you can obtain naval supplies. In single player mode you receive them through completing secondary objectives or other tasks, in multiplayer mode you receive them for capturing bases or other tasks.##When acquired you can access the naval supplies menu by pressing and holding #Control.NarrativeParam#. Passive naval supplies are always in effect and are displayed on the left, other supplies need to be manually triggered. Use #Control.NarrativeParam2# and #Control.NarrativeParam3# to select the naval supply you want to use and confirm your selection with #Control.NarrativeParam4#. Once triggered the naval supply will be in effect for a certain duration (this varies with each type of naval supply). After use there is a cool-down period before the supply is ready for use again. Earning multiple versions of the same naval supply will decrease this cool down time.	typo/grammar: recieve->receive; always in effects->always in effect
+FE.unitlib_agano_d3	The Agano Class was originally designed to be an agile and lightly armored destroyer squadron leader. This class was intended to replace the old and obsolete Kuma Class cruisers. The Agano Class wasn't able to match the original specifications in terms of armor and weight, so the final ship had reduced armor protection which was only able to defeat 5" projectiles. One of the turrets was also removed to save costs, and torpedo batteries were installed instead. Compared to their Allied counterparts, these ships are lightly armored and undergunned, but their additional torpedo weaponry could turn the tide of a battle against stronger opponents.	typo/grammar: under gunned->undergunned; against stronger opponent->against stronger opponents
+FE.unitlib_akizuki_d3	The Akizuki Class is one of the newest inventions of the Imperial Japanese Navy, along with the destroyer Shimakaze. The first ship of the class was commissioned in 1942, right in the middle of the war, and is regarded as one of the best destroyers of the Japanese Navy. Akizuki Class destroyers had excellent speed, maneuverability, and advanced weapon systems. Uniquely for Japanese destroyers, instead of the standard 5" guns these ships have dual 3.9" mounts in four turrets, and the guns had a very fast rate of fire along with extreme fire angles - they are able to fire from +90 to -10 degrees. This makes them a very good anti-air destroyer, capable of defending fleets from aerial attacks. Their only drawback is the inclusion of only four torpedo tubes.	typo/grammar: comissioned->commissioned; 5" inch guns->5" guns; these ships has->these ships have
+FE.unitlib_bettyohka_d3	This version of the G4M is specifically designed to carry the Ohka suicide plane. The plane itself is very similar to the standard version of the G4M, and one Ohka is carried underneath its fuselage. The main goal for this plane is to carry the Ohka within the range of enemy ships and release it. The suicide pilot is locked within the small plane from the outside, and upon release, he has to glide his plane towards enemy targets before starting the rocket engine. The additional weight of the Ohka makes this Betty even slower and more vulnerable to enemy fighters, although if the launching of the Ohka is successful, the effects can be devastating.	typo/grammar: succesful->successful
+FE.unitlib_bogue_d3	The hull of the Bogue Class carriers was based on the C3 class merchant ship hull. The major factor in the C3 type conversions was the speed and ease of construction; building on ship hulls which could host the most necessary aviation facilities. For defense, the Bogue carries 5" dual-purpose batteries and a number of 40mm and 20mm guns. The ship had low cost and could be produced in huge numbers.	typo/grammar: 5" inch dual->5" dual
+FE.unitlib_helldiver_d3	The SB2C Helldiver, sometimes called 'Big-Tailed Beast' by its crew came to service in 1943, replacing the aging SBD Dauntless dive-bombers. Dive bomber pilots disliked the  handling characteristics of the bigger and heavier Helldiver, and wanted to stay with the Dauntless, but the extra striking power of the Helldiver was required by the US Navy. The Helldiver carries twice the amount of bombs as the Dauntless, is much faster and better armored, and also has heavier armament; two 20mm cannons in the wings and a .50cal for the tailgunner.	typo/grammar: SDB Dauntless->SBD Dauntless
+FE.unitlib_kaiten_d3	The Kaiten manned human suicide torpedo is a Long Lance torpedo modified to house a single pilot. Once inside the Kaiten, the pilot is locked in from the outside, and cannot get out. Kaitens are carrying a 3000lb (1600kg) explosive charge in their bow. With limited fuel capacity and slow speed, they can only make a few attack runs on their targets until the fuel runs out. They are extremely vulnerable, and even a near miss from a large caliber gun can fatally damage them. They are carried to the battlefield by modified Type B submarines.	typo/grammar: extremly->extremely
+FE.unitlib_lsmr_d3	The name, LSM comes from Landing Ship, Medium. Originally these amphibious assault ships could land infantry, vehicles or even tanks to the enemy beaches. LSM(R) is a modified version of the original LSM, specialized for a shore bombardment role. The ship has a large number of rocket launcher racks installed on it, while keeping the LSM's original 5" gun and AA armament. With these rockets, the LSM(R) is able to support landing operations and knock out strong-points, by firing hundreds of rockets over a very long range.	typo/grammar: 5" inch gun->5" gun
+FE.unitlib_shimakaze_d3	The Shimakaze was one of the largest and most powerful destroyers in the Japanese arsenal. In addition to its heavy weaponry and large number of torpedoes, the ship had a large, high-temperature and high-pressure steam engine, capable of reaching extremely high speeds. The ship lacks armor, similar to the other destroyers, but it can quickly chase down all other combatants.	typo/spacing
+FE.unitlib_superfortress_d3	The B-29 was a four-engined, strategic bomber built as a direct successor to the B-17 Flying Fortress. As one of the largest airplanes of the war the Superfortress was able to carry almost four times more bombs than the average load of the B-17, making it a very deadly bomber. With its high speed and high service altitude, only a few aircraft could engage the Superfortress, and those who did engage would only go on to face the eight .50cal machine guns, controlled by a central fire control system. The B-29, with its excellent performance, poses a real threat to the Japanese homeland.	typo/spacing
+FE.unitlib_p80_d3	The P-80 was the first operational US jet fighter in the war; though it never saw use, a few were sent to Europe before the war ended. The P-80 was a revolutionary new turbojet design, flown first in 1944, the excellent characteristics and the very high speed were considered sensational by officials. Equipped with the standard fighter armament of six .50caliber machine guns, the Shooting Star was also able to carry non-guided rockets and bombs to the battlefield. This is the fastest plane in the Pacific period, beating out the Japanese Kikka.	typo/spacing
+FE.unitlib_zuiho_d3	Originally designed with the adaptability to be completed as a high-speed oiler, submarine tender or a smaller aircraft carrier. The Shoho, along with her sister ship, the Zuiho were both completed as aircraft carriers, and they immediately joined the Combined Fleet. Armed with only a few guns and minor anti-air armament, they rely on their air wings and escorts as defense. Not completely designed as frontline warships, they are vulnerable and could be easily taken out with air or naval power.	typo/spacing
+L.1b46c6222828f946	Destroy all enemy installations!	typo
+L.13dc84e86eb75932	Neutralize all ships and command bases in Pearl Harbor!	typo
+L.13b6d7c6ca3aa363	Don't lose Yamato!	typo
+L.94daf25bf9fc90d8	Don't lose the Amagi!	typo
+L.3f24233da9eb66be	Do not lose any battleship!	typo
+L.49af6f717f558987	Repel the Japanese Air Raid!	wrong word
+L.bc08d97ba4ccc9bd	Reach the evac point to escape the area.	grammar

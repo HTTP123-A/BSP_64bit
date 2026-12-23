@@ -1644,7 +1644,6 @@ own/generated_mixed/xshared73d410f_calls.h	142	00737C40	Application_CreateFileAc
 own/generated_mixed/xshared73d410f_calls.h	146	0073BF80	ShaderCache_PreloadFromScript	GAME_MEMBER	own/generated_script/xscript733d50e_01.cpp
 own/generated_mixed/xshared73d410f_calls.h	147	0073C3B0	SystemOptions_ProbeHardware	GAME_STDCALL	own/generated_menu/xmenu734e50e_01.cpp
 own/generated_mixed/xshared73d410f_calls.h	151	00740840	DecalSystem_LoadDefinitions	GAME_MEMBER	own/generated_effects/xeffects729420e_01.cpp
-own/generated_mixed/xshared73d410f_calls.h	153	0078C400	NetworkPacketStatistics_Construct	GAME_MEMBER	own/generated_network/h78c400_01.cpp
 own/generated_mixed/xshared7416b0e_calls.h	24	00766FC0	gw32_netcreate_construct_766fc0	WRAP	wrap/game_world
 own/generated_mixed/xshared7416b0e_calls.h	25	00767E30	gw32_netcreate_read_767e30	WRAP	wrap/game_world
 own/generated_mixed/xshared7416b0e_calls.h	27	0081F3A0	ue32_l3c_vehicle_base_destruct_81f3a0	WRAP	wrap/unit_entity
@@ -1947,7 +1946,6 @@ own/generated_network/xnetworka3c3c0e_calls.h	41	00A3ADF0	NetworkConsoleChannel_
 own/generated_network/xnetworka3c3c0e_calls.h	43	00A3B7F0	NetworkConsoleSend_RegisterSocket	GAME_MEMBER	own/generated_network/xnetworka3ad10e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	44	00A3BAA0	NetworkConsoleSend_ActivateFirstFreeChannel	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	49	00A3C1A0	NetworkConsoleSend_EnqueuePacket	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
-own/generated_network/xnetworka3c3c0e_calls.h	64	00787B00	NetworkPacketStatistics_RecordSent	GAME_MEMBER	own/lanec_menu/xmenu4cfe20_01.cpp
 own/generated_network/xnetworka3d740e_calls.h	17	00A3C1A0	NetworkConsoleSend_EnqueuePacket	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
 own/generated_network/xnetworka3d740e_calls.h	21	00A3E000	cNetworkServer_HandlePacket	GAME_MEMBER	own/generated_network/ha3e000_01.cpp
 own/generated_network/xnetworka3eb20e_calls.h	32	00A3ED60	XLiveSystem_DownloadStorage	GAME_MEMBER	own/generated_network/xnetworka3eb20e_01.cpp

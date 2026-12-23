@@ -87,8 +87,8 @@ struct Squadron : Unit {
 };
 AT(Squadron, type, 0x35C); AT(Squadron, isLeaving, 0x361); AT(Squadron, hasDropped, 0x369); AT(Squadron, unknown370, 0x370); AT(Squadron, isLanding, 0x3B0); AT(Squadron, planeCount, 0x3CC); AT(Squadron, planes, 0x3D0);
 
-struct ShipClass { u32 table; u8 unknown004[0x9C]; float length; u8 unknown0A4[0x45C]; float topSpeed; u8 unknown504[4]; float braking; u8 unknown50C[0x18]; float turnAngle; u8 unknown528[0x2DC]; float repairGoods; };          // ? the last one
-AT(ShipClass, length, 0xA0); AT(ShipClass, topSpeed, 0x500); AT(ShipClass, braking, 0x508); AT(ShipClass, turnAngle, 0x524); AT(ShipClass, repairGoods, 0x804);
+struct ShipClass { u32 table; u8 unknown004[0x6C]; s32 id; u8 unknown074[0x2C]; float length; u8 unknown0A4[0x45C]; float topSpeed; u8 unknown504[4]; float braking; u8 unknown50C[0x18]; float turnAngle; u8 unknown528[0x2DC]; float repairGoods; };          // ? the last one
+AT(ShipClass, id, 0x70); AT(ShipClass, length, 0xA0); AT(ShipClass, topSpeed, 0x500); AT(ShipClass, braking, 0x508); AT(ShipClass, turnAngle, 0x524); AT(ShipClass, repairGoods, 0x804);
 struct SpeedOrder { u8 unknown00[0x24]; float speed, isSet; };                // ? isSet: below 0 = no order
 struct Bridge { u8 unknown0000[0x50]; Ref<Unit> unit; u8 unknown0054[0x2210]; Ref<void> bot; };        // ? who steers; bot = the computer, may be null
 // the helm: what the captain wants, one order per step, in a ring (own/ships/ship_types.h has all of it)

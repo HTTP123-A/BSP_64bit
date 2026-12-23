@@ -2,7 +2,7 @@
 // Run by hand only (it makes a Direct3D 11 device on a hidden window): r4test.exe <analysis folder> <absolute log path> -> init, close, r4_reset, init, close, DONE.
 #include <windows.h>
 #include <cstdio>
-extern "C" { int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); int r4_close(); int r4_reset(); unsigned r4_lost(); }
+extern "C" { int r4_shader_dump(const wchar_t*, const wchar_t*); int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); int r4_close(); int r4_reset(); unsigned r4_lost(); }
 static LONG WINAPI seh(EXCEPTION_POINTERS* e) {
     HMODULE m = nullptr; GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCWSTR)e->ExceptionRecord->ExceptionAddress, &m);
     printf("EXCEPTION %08lX at %p (module base %p, rva %llX) info %llX %llX\n", e->ExceptionRecord->ExceptionCode, e->ExceptionRecord->ExceptionAddress, m,
@@ -10,6 +10,8 @@ static LONG WINAPI seh(EXCEPTION_POINTERS* e) {
     fflush(stdout); TerminateProcess(GetCurrentProcess(), 9); return 0;
 }
 int wmain(int argc, wchar_t** argv) {
+    // linux_native R2: r4test.exe --shader-dump <analysis> <absolute log>: no device; with BSP_SHADER_CACHE=dump (+ BSP_SHADER_CACHE_DIR) writes the Linux shader cache
+    if (argc > 3 && !wcscmp(argv[1], L"--shader-dump")) { const int r = r4_shader_dump(argv[2], argv[3]); printf("shader dump: %d\n", r); return r == 0 ? 0 : 1; }
     SetUnhandledExceptionFilter(seh); AddVectoredExceptionHandler(1, [](EXCEPTION_POINTERS* e) -> LONG { if (e->ExceptionRecord->ExceptionCode == 0xC0000005) seh(e); return EXCEPTION_CONTINUE_SEARCH; });
     WNDCLASSW wc{}; wc.lpfnWndProc = DefWindowProcW; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"r4test"; RegisterClassW(&wc);
     HWND w = CreateWindowExW(0, L"r4test", L"r4test", WS_POPUP, -2000, -2000, 640, 480, nullptr, nullptr, wc.hInstance, nullptr);   // never shown

@@ -269,7 +269,7 @@ Squadron* makeOneLike(const u8* description) {                               // 
 
 // ---- losses. The mission scripts find the reasons in the table PlaneKillReasons of the squadron
 struct LuaValue {                                                            // a value of the script language; held until it is destroyed
-    u32 room[5];
+    u32 room[5] = {};                                                     // empty until filled: ending an unfilled one does nothing
     LuaValue() = default;
     LuaValue(const LuaValue&) = delete;
     ~LuaValue() { call(::game::exe::fn::lua::end, room); }

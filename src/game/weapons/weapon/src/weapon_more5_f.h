@@ -6,7 +6,19 @@
 #pragma once
 #include "weapon_more4.h"
 
+// ours (scale plan 21.12): config/game/bsp_ultra.ini [scale_fire] big_map=1 lifts the fixed limits that end at 50 km for maps above 80 km
+// (MOD WORLD_PLAN.md "Nav grid v2"). A missing key = the game's numbers. Read once.
+namespace ultra { int IniInt(const char*, const char*, int); }
+extern "C" inline int scale_fire_no_int(const char*, const char*, int value) { return value; }   // builds without the settings reader: the default
+#pragma comment(linker, "/alternatename:?IniInt@ultra@@YAHPEBD0H@Z=scale_fire_no_int")
+
 namespace weapon { namespace w5f {
+// a torpedo is started where it stands only inside +-50 km (exe 0x8577D4; the shared constant 0xD0C5F8 stays: camera and sea read it too)
+inline float torpedo_world_bound() {
+    static const float bound = [] { int (*volatile keep)(const char*, const char*, int) = &scale_fire_no_int; (void)keep;
+        return ::ultra::IniInt("scale_fire", "big_map", 0) != 0 ? 250000.0f : 50000.0f; }();
+    return bound;
+}
 
 enum : u32 {
     // Lua / chuoi / pool
@@ -750,7 +762,7 @@ template <class E> inline void torpedo_projectile_activate_857780(E& e, u32 s) {
     call_v(e, F_BOMB_ACTIVATE, s, {});
     pose_refresh(e, s);
     for (u32 i = 0; i < 0xC; i += 4) fcopy(e, s + 0x48C + i, s + 0xFC + i);
-    const u32 ok = call_i(e, F_VEC3_ALL_ABS_LESS, s + 0x48C, {bitsf(50000.0f)}) & 0xFF;
+    const u32 ok = call_i(e, F_VEC3_ALL_ABS_LESS, s + 0x48C, {bitsf(torpedo_world_bound())}) & 0xFF;   // ours [scale_fire] big_map: 250 km
     const float ay = fbits(e.r32(s + 0x490) & 0x7FFFFFFFu);
     const u32 lt = (1700.0 > (double)ay) ? 1u : 0u;
     if ((ok & lt) == 0) call_v(e, F_BOMB_ACTIVATE, s, {});

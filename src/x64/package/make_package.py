@@ -30,7 +30,9 @@ if FZ and os.path.isdir(FZ+'/analysis'): shutil.copytree(FZ+'/analysis',P+'/bin/
 else: shutil.copytree('renderer/analysis',P+'/bin/renderer/analysis')
 for n in('bink64.dll','COPYING.LGPLv2.1','README.txt'): put('imports/films/bink64/'+n,'bin/imports/films/bink64/'+n)
 shutil.make_archive(P+'/bin/imports/films/bink64/source','zip','imports/films/bink64',None)   # LGPL: the source goes with the library
-b=max((d for d in glob.glob(r'D:\BSP_backup\saves\*') if os.path.isdir(d+r'\documents\save')),key=os.path.basename); shutil.copytree(b+r'\documents',P+'/user/user_folders/csidl_5/Battlestations-Pacific'); print('saves from',b)
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','tools','build')); import test_save   # 22.12: D: or E: backup, BSP_TEST_SAVE=all_unlocked
+ok,b=test_save.copy(P+'/user/user_folders/csidl_5/Battlestations-Pacific'); print('saves from',b)
+if not ok: sys.exit('PLAYERCHECK FAIL: '+b)
 x=open(next(f for f in(r'C:\BSP\BSP_Source\out\game\xlive_stub.ini',r'C:\BSP\BSP_Source\out\game\user\xlive_stub.ini') if os.path.exists(f)),'rb').read(); open(P+'/user/xlive_stub.ini','wb').write(re.sub(rb'(?m)^log=\d',b'log=1',x))
 print('package %.0f MB'%(sum(os.path.getsize(os.path.join(d,f)) for d,_,x in os.walk(P) for f in x)/1e6))
 if TO:

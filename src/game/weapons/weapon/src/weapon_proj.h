@@ -395,6 +395,14 @@ enum : u32 {
     X_REFPTR_RELEASE = ::game::exe::fn::planes::releaseEffect,              // thiscall(slot)
     X_EFFECT_UPDATE_CHILDREN = ::game::exe::fn::other::BSP_Effect_UpdateChildren,      // thiscall(fx, float, x), ret 8
 };
+// MOD [shell_trails] (own/weapons/shell_trails.h): the trail by kind and calibre of the round; builds without own/ code take the class's trail.
+extern "C" unsigned shell_trail_kind(unsigned flight);
+extern "C" inline unsigned shell_trail_none(unsigned) { return 0; }
+#if defined(_M_X64)
+#pragma comment(linker, "/alternatename:shell_trail_kind=shell_trail_none")
+#else
+#pragma comment(linker, "/alternatename:_shell_trail_kind=_shell_trail_none")
+#endif
 // 0x6E7250 BSP_bullet_update_effects (thiscall b, x; ret 4).
 //  - (b+170h)->vt[2Ch]() != 0 (dan da trung?): effect diem [194h] dat tai diem local [19Ch] qua ma tran the gioi cua
 //    entity [23Ch], [fx+54h] = ent->vt[38h](), [fx+68h..70h] = huong ent (+ECh), [fx+2Ch] = 0.
@@ -462,12 +470,16 @@ inline void bullet_update_effects_6e7250(E& e, u32 b, u32 x) {
     } else if (e.r32(cls + 0x44) == 0) {
         return;
     }
+    { unsigned (*volatile keep)(unsigned) = &shell_trail_none; (void)keep; }   // the fallback must exist for the linker
+    const u32 own = shell_trail_kind(st);                     // MOD: 0 the class's trail, 1 none (flag cleared), else a counted description
+    if (own == 1) { e.w8(b + 0x278, 0); return; }
     const u32 mgr = e.r32(e.r32(G_GAME) + 0x19EC);
     const u32 by = e.r8(b + 0x1B4);
     const u32 mat = e.r32(b + 0x23C) + 0x74;
     const u32 mk = e.local_mark();
     const u32 arg = e.local(4), tmp = e.local(16);
-    call_v(e, X_REFPTR_COPY, arg, {cls + (alt ? 0x44u : 0x40u)});
+    if (own) e.w32(arg, own);                                  // MOD: its user is the one the copy would have taken
+    else call_v(e, X_REFPTR_COPY, arg, {cls + (alt ? 0x44u : 0x40u)});
     const u32 r = call_fc(e, X_POINTFX_CREATE_FROM_MATRIX, tmp, mgr, {e.r32(arg), mat, by, 0u}, RET_EAX);
     call_v(e, X_REFPTR_ASSIGN, slot, {r});
     call_v(e, X_REFPTR_RELEASE, tmp, {});

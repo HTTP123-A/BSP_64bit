@@ -1,6 +1,7 @@
 // director_settings.cpp - what a unit may do: permissions, stances, switches of its weapons, and the target its guns shall fire at.
 #include "../own_functions.h"
 #include "director_types.h"
+#include "../realism.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -78,26 +79,35 @@ bool allowsOrders(u32 kinds, const Entity* unit) {
 }
 
 // A shot leaves: it belongs to the shooter from now on, and the shooter's director (or the one of the ship it stands on) keeps the time.
-struct ShotClass { u8 unknown00[8]; u32 weaponGroup; };
+struct ShotClass { u8 unknown00[8]; u32 weaponGroup; u8 unknown0C[0x60 - 0xC]; float range; };
+FIELD_AT(ShotClass, range, 0x60);
 struct Shot { u32 table; Ref<ShotClass> shotClass; u8 unknown08[12]; u32 shooterKind; s32 side; };
 struct Carried : Entity { u32 unknown9CC[2]; Ref<Entity> carrier; };
 static_assert(offsetof(Shot, shooterKind) == 0x14 && offsetof(Carried, carrier) == 0x9D4);
 void addShot(Entity* shooter, Shot* shot) {
     constexpr int kindOnDeck = 15, directorSlot = 69;                     // ?
-    if (shooter) callVirtual(shooter, 23, {kindOnDeck});                  // the answer is not used
+    const auto isKind = [shooter](int kind) { return callVirtual<bool>(shooter, 23, {kind}); };
+    if (shooter) isKind(kindOnDeck);                  // the answer is not used
     call(exe::fn::shot::setOwner, shot, {shooter});
     shot->shooterKind = callVirtual(reinterpret_cast<const u8*>(shooter) + 368, 0);
     shot->side = shooter->side;
     u32 d = callVirtual(shooter, directorSlot);
     if (!d) {
-        if (!callVirtual<bool>(shooter, 23, {kindOnDeck})) return;
+        if (!isKind(kindOnDeck)) return;
         const Entity* carrier = static_cast<const Carried*>(shooter)->carrier.get();
         if (!carrier) return;
         d = callVirtual(carrier, directorSlot);
         if (!d) return;
     }
     const u32 group = shot->shotClass->weaponGroup;                       // the game names twenty groups
-    if (group < static_cast<u32>(weaponGroups)) settingsOf(d).lastShot[group] = gameTime();
+    if (group < static_cast<u32>(weaponGroups)) {
+        auto& state = settingsOf(d);
+        const float now = gameTime();
+        state.lastShot[group] = now;
+        constexpr int kindShip = 6;
+        if (::realism::settings().gunFlash && group >= 4 && group <= 7 && isKind(kindShip) &&
+            ::realism::mainBattery(shot->shotClass->range, shooter->artilleryRange)) state.lastMainShot = now;
+    }
 }
 
 // ---- stances: 0 holds fire and place, 1 may fire, 2 may fire and move, 3 may move

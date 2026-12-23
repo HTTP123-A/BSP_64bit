@@ -138,7 +138,7 @@ void unlinkRoot(Scene* self, SceneNode* node) {
     if (node->previous) node->previous->next = node->next;
     else self->first = node->next;
 }
-void letSceneGo(Scene* self) { if (_InterlockedDecrement(reinterpret_cast<long*>(&self->users)) == 0) callVirtual(self, 0); }
+void letSceneGo(Scene* self) { if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&self->users)) == 0) callVirtual(self, 0); }
 SceneNode* findInScene(Scene* self, const String* name, bool everywhere) { return findBelow(self->first.get(), *name, everywhere); }
 SceneNode* findInSceneExcept(Scene* self, const String* name, const String* notBelow) {           // does not look below roots of the second name
     if (SceneNode* root = findBelow(self->first.get(), *name, false)) return root;

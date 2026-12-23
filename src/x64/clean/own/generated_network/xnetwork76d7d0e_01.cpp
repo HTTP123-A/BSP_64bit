@@ -219,148 +219,6 @@ s32 Session_AppendOutgoingMessagePointer(GameEmbeddedState* self, s32 arg1) {
     return arg1;
 }
 
-// 76E520
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
-void enter_76E520(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    bool carry = false, zero = false, overflow = false;
-    push(c, 0xFFFFFFFFu);
-    push(c, game::exe::fn::eh::BSP_Session_EnqueueIncomingMessage);
-    eax = memory<u32>(x32::g_fs);
-    push(c, eax);
-    memory<u32>(x32::g_fs) = esp;
-    esp -= 0x428u;
-    push(c, ebx);
-    push(c, ebp);
-    push(c, esi);
-    push(c, edi);
-    edi = memory<u32>(esp + 0x448);
-    edx = memory<u32>(edi);
-    edx = memory<u32>(edx + 4);
-    eax = esp + 0x38;
-    esi = ecx;
-    ecx = eax;
-    memory<u32>(esp + 0x28) = eax;
-    eax = esp + 0x28;
-    ebx = 0;
-    memory<u32>(esp + 0x30) = ecx;
-    ebp = 0x400u;
-    push(c, eax);
-    ecx = edi;
-    memory<u32>(esp + 0x30) = ebp;
-    memory<u32>(esp + 0x38) = ebx;
-    memory<u8>(esp + 0x3C) = u8(u8(ebx));
-    enter(c, esp, edx, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x57);
-    eax = esp + 0x38;
-    ecx = eax;
-    memory<u32>(esp + 0x14) = eax;
-    memory<u32>(esp + 0x18) = ebp;
-    memory<u32>(esp + 0x20) = ebx;
-    memory<u32>(esp + 0x1C) = ecx;
-    memory<u32>(esp + 0x10) = game::exe::var::rdata::rdata_D0385C;
-    memory<u8>(esp + 0x24) = u8(u8(ebx));
-    ecx = esp + 0x10;
-    memory<u32>(esp + 0x440) = ebx;
-    enter(c, esp, game::exe::fn::files::BSP_SessionMessage_CreateFromBitStream, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x89);  // SessionMessage_CreateFromBitStream
-    edx = memory<u32>(esp + 0x44C);
-    ebp = eax;
-    setWord(eax, memory<u16>(edx + 0x174));
-    memory<u16>(ebp + 0x18) = u16(u16(eax));
-    ecx = memory<u32>(game::exe::var::stepNumber);
-    push(c, ecx);
-    ecx = ebp;
-    enter(c, esp, game::exe::fn::network::fn_782790, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0xAB);
-    edx = memory<u32>(edi + 0x14);
-    memory<u32>(ebp + 0x14) = edx;
-    if (memory<u32>(esi + 0x258) != ebx) goto at76E5F5;
-    eax = esi + 0x250;
-    push(c, eax);
-    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0xC6);
-    ecx = memory<u32>(esi + 0x24C);
-    memory<u32>(ecx + eax * 4 - 4) = ebp;
-    goto at76E6D6;
-at76E5F5:
-    edi = memory<u32>(esi + 0x258);
-    edi -= memory<u32>(esi + 0x24C);
-    eax = memory<u32>(esi + 0x254);
-    edx = memory<u32>(esi + 0x250);
-    edi = u32(s32(edi) >> 2);
-    if (edx != eax) goto at76E68E;
-    eax = memory<u32>(esi + 0x254);
-    eax = eax + eax + 2;
-    if (eax <= memory<u32>(esi + 0x254)) goto at76E68E;
-    ecx = 0;
-    memory<u32>(esi + 0x254) = eax;
-    edx = 4;
-    { const u64 product = u64(eax) * edx; eax = u32(product); edx = u32(product >> 32); overflow = edx != 0; }
-    setLow(ecx, (overflow) ? 1 : 0);
-    ecx = 0 - ecx;
-    ecx |= eax;
-    push(c, ecx);
-    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x122);  // operator_new
-    esp += 4;
-    { const u32 left = memory<u32>(esi + 0x24C), right = 0, result = u32(left - right); zero = result == 0; }
-    ebx = eax;
-    if (zero) goto at76E688;
-    ecx = memory<u32>(esi + 0x250);
-    eax = 0;
-    { const u32 result = u32(ecx); carry = false; zero = result == 0; }
-    if (carry || zero) goto at76E679;
-    esp = esp;
-at76E660:
-    edx = memory<u32>(esi + 0x24C);
-    ecx = memory<u32>(edx + eax * 4);
-    memory<u32>(ebx + eax * 4) = ecx;
-    edx = memory<u32>(esi + 0x250);
-    eax += 1;
-    if (eax < edx) goto at76E660;
-at76E679:
-    eax = memory<u32>(esi + 0x24C);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x165);  // _free_00bf6989
-    esp += 4;
-at76E688:
-    memory<u32>(esi + 0x24C) = ebx;
-at76E68E:
-    eax = memory<u32>(esi + 0x250);
-    if (eax <= edi) goto at76E6B6;
-    goto at76E6A0;
-at76E6A0:
-    ecx = memory<u32>(esi + 0x24C);
-    edx = memory<u32>(ecx + eax * 4 - 4);
-    ecx = ecx + eax * 4;
-    eax -= 1;
-    { const u32 left = eax, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
-    memory<u32>(ecx) = edx;
-    if (!carry && !zero) goto at76E6A0;
-at76E6B6:
-    eax = memory<u32>(esi + 0x24C);
-    memory<u32>(eax + edi * 4) = ebp;
-    memory<u32>(esi + 0x250) += 1;
-    ecx = memory<u32>(esi + 0x24C);
-    edx = ecx + edi * 4 + 4;
-    memory<u32>(esi + 0x258) = edx;
-at76E6D6:
-    { const u8 left = memory<u8>(esp + 0x24), right = 0, result = u8(left - right); zero = result == 0; }
-    edi = pop(c);
-    esi = pop(c);
-    ebp = pop(c);
-    memory<u32>(esp + 4) = game::exe::var::rdata::rdata_D0385C;
-    ebx = pop(c);
-    if (zero) goto at76E6F6;
-    eax = memory<u32>(esp + 4);
-    push(c, eax);
-    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x1D3);  // _free
-    esp += 4;
-at76E6F6:
-    ecx = memory<u32>(esp + 0x428);
-    memory<u32>(x32::g_fs) = ecx;
-    esp += 0x434u;
-    c.esp = esp + 0xC; return;
-}
-
 // ---- functions whose arguments come in registers
 void enter_76D840(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ClientReceiveAddRemoteVoice(incoming<s32>(c.eax), incomingArgument<Object_7*>(c, 0), incomingArgument<u32>(c, 1)); }); }
 void enter_76D890(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ClientReceiveRemoveRemoteVoice(incoming<s32>(c.eax), incomingArgument<Object_8*>(c, 0), incomingArgument<u32>(c, 1)); }); }
@@ -377,10 +235,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::Session_ResetAllSlots), "auto_network", "Session_ResetAllSlots", GAME_MEMBER(Session_ResetAllSlots)},
     {EXE_ROW(fn::network::SessionHostInfo_AppendBlob), "auto_network", "SessionHostInfo_AppendBlob", GAME_MEMBER(SessionHostInfo_AppendBlob)},
     {EXE_ROW(fn::network::Session_AppendOutgoingMessagePointer), "auto_network", "Session_AppendOutgoingMessagePointer", GAME_MEMBER(Session_AppendOutgoingMessagePointer)},
-    {EXE_ROW(fn::network::BSP_Session_EnqueueIncomingMessage), "auto_network", "Session_EnqueueIncomingMessage", enter_76E520},
 };
 extern "C" const x32::Fn k3a_0076DBE0 = GAME_MEMBER(SessionInfo_RecountSlots); extern "C" void k3_0076DBE0(x32::Cpu& c) { k3a_0076DBE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0076E520 = enter_76E520; extern "C" void k3_0076E520(x32::Cpu& c) { k3a_0076E520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D8E0 = GAME_MEMBER(Session_ReceiveMuteRemoteVoice); extern "C" void k3_0076D8E0(x32::Cpu& c) { k3a_0076D8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D9C0 = GAME_STDCALL(Session_ReceiveVoiceData); extern "C" void k3_0076D9C0(x32::Cpu& c) { k3a_0076D9C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076DA10 = GAME_MEMBER(Session_ReceiveVoiceChange); extern "C" void k3_0076DA10(x32::Cpu& c) { k3a_0076DA10(c); }   // K3 direct target

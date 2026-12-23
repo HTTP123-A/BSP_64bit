@@ -60,6 +60,17 @@ float engineJamSeconds(Repair* r) {
     return result;
 }
 
+}  // namespace
+}  // namespace ships
+// fire teams ([crew] fire_teams, ships/deck_crew.cpp): the section fire effects of a ship and where they hang on its model. Without the
+// module ship_deckcrew in the build nothing is noted (the empty stand-in below).
+namespace fire_team {
+void noteSection(std::uint32_t ship, std::uint32_t part, const float* place, bool on);
+void noteSectionNone(std::uint32_t, std::uint32_t, const float*, bool) {}
+}  // namespace fire_team
+#pragma comment(linker, "/alternatename:?noteSection@fire_team@@YAXIIPEBM_N@Z=?noteSectionNone@fire_team@@YAXIIPEBM_N@Z")
+namespace ships {
+namespace {
 void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
     decltype(r->effects) effects;
     orders(r).effects.write(effects);
@@ -74,6 +85,7 @@ void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
             stopEffect(effect);
             stateOf(effect).isOver = 1;
             thiscall<void, exe::fn::other::BSP_EffectReference_AdoptWithoutRetain>(slot(), 0);
+            fire_team::noteSection(shellAddress(orders(r).ship), part, nullptr, false);
         }
         return;
     }
@@ -90,6 +102,9 @@ void setSectionEffect(Repair* r, u32 part, s32 section, u8 enabled) {
     auto* target = thiscall<void*, exe::fn::effects::fn_80E620>(list, part);
     thiscall<void, exe::fn::effect::keepEffect>(target, made);
     thiscall<void, exe::fn::planes::releaseEffect>(&temporary);
+    float place[3];                                                         // where the fire hangs on the model node (the model frame)
+    std::memcpy(place, damage->effectPlace, sizeof place);
+    fire_team::noteSection(shellAddress(orders(r).ship), part, place, made != nullptr);
 }
 
 void recordFailure(Repair* r, Failure& failure) {
@@ -486,5 +501,14 @@ void clearRepairSpots(const void* vehicle) {
 
 RepairOrders& vehicleRepair(const void* vehicle) {
     return orders(ptr<Repair>(hot::guestField(shellAddress(vehicle), offsetof(Ship, repair))));
+}
+
+// [sinking] physics=1 (hydro.cpp): how fast the crew counter-floods and pumps. The crew the player puts on water first works at full speed, otherwise
+// at half; a ship that cannot repair, or is dead, has nobody for it. The same crew as stepRepairOfShip (the Repair inside the ship)
+float waterCrewSpeed(Ship* ship) {
+    if (!ship->shipClass->canRepair || !isAlive(ship)) return 0.0f;
+    const Ref<Repair> task{hot::guestField(shellAddress(ship), offsetof(Ship, repair))};
+    if (!task) return 0.0f;
+    return orders(task.get()).first == kRepairWater ? 1.0f : 0.5f;
 }
 }  // namespace ships

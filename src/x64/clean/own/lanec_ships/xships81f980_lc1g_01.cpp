@@ -25,7 +25,8 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
     local3.field_0 = child_50->field_3C;
     const float x2 = !(local3.field_0 > floatOf(local3.field_18.length)) ? floatOf(local3.field_18.length) : local3.field_0;
     Object_9 local{};
-    Object_9 local2{};
+    OnGameStack<Object_9, 20> local2_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+    Object_9& local2 = *local2_.get();
     String string{};
     do {
         auto* child_C0 = self->field_C0.get();
@@ -35,7 +36,7 @@ void ShipUnit_BindSectionPoints_Provisional(ShipUnit* self) {
             if (child_C0->field_4 == 3) {
                 local3.field_18.characters.address = addressOf(&local2);
                 exe::SEntity_GetSavedEntityLuaData(self, &local2);
-                exe::LuaReader_Construct(&local3.field_4, local2.field_0, local2.field_4, local2.field_8, local2.field_C, local2.field_10);
+                exe::LuaReader_Construct_placed(&local3.field_4, &local2);
                 exe::LuaReader_EnterKey(&local3.field_4, 0, kText_ship);
                 exe::LuaReader_ReadFieldOrDefault(&local3.field_4, 0, kText_sinkTime, 2, &self->field_828, 2, 0);
                 exe::LuaReader_ReadFieldOrDefault(&local3.field_4, 0, kText_steeringJam, 3, &self->field_9E4, 3, 0);

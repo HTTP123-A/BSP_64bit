@@ -208,3 +208,24 @@ Emily with torpedoes).
 validate.py check 5 now gates: e. >= 60 % of the dives release, f. the flight line passes the gate's aim point within 15 m, g. at most
 25 % of the dives see the pitch leave its command before the release / end, and the onset fits sim.AVOID_T (ATK_B22: within 0.5 s).
 ATK_B22 is a known-bad flight: it must fail c, e, f, g (table_check --selftest plants: ATK_B22 taken as good; no avoidance in the sim).
+
+### B20.4: flown on the game (ATK_B24-B27, win4060 / Lenovo, USN05 and the REF scene)
+
+- ATK_B23 was a stale freeze (B20.1 table): build.json carries commit + modules time, pack_player refuses a stale or foreign freeze,
+  the trace logs the table hash (event=table), validate refuses a flight whose rows / hash are not its entry's.
+- Push-over fitted to 18 real push-overs (slow nose-down onset); predictive push in sim and C++; the dive may steepen while 5.3 s of
+  sink stays under h_rel; last-chance release at 1.5 x tol. ATK_B24a: D3A 9/9 released at 374-381 m (miss 3-12 m).
+- Kates never dived: the exe's transition rule (9C83E0) takes any attacking state back to the formation while the approach's attack
+  flag (+4C8) is off, beyond ~1100 m, and it runs before the state's tick. B20.4d runs the task's tick itself for our glide with the
+  flag held. ATK_B26: D3A 9/9, Kate 7/9 (2 shot down), the sim's release height within 4 m median / 11 m max of the game's.
+- Torpedo: the run was gated on approach+2C (the exe's pending drops, always 0) and never ran; now on the stores. The land test read
+  the pilots' avoid-zone map (62-76 m over water off Midway): now the world's ground. Our run replaced the state's tick, so the
+  pilot's gain / cruise height / flags were never set and the pilot's avoidance held a Kate at 86 m: now the state's tick runs first.
+  ATK_B27b: TBF 1/1, Kate 1/1 torpedo releases.
+- Flying boats (B20.4f-h): the pilot's own avoidance (99F1C0 / avoid flags) held them over the drop height: its avoid-zone map reads
+  60-80 m over the water off Midway (PBY level at 90 m), it climbed over the target ship (H8K), and its ground margin grows with the
+  plane (H6K 35-58 m over a 34 m drop). The run gives the pilot the world's ground (task+268 = 1) over water, and on the final run
+  clears the vehicle and (over the sea, above 10 m) the ground flags; descent may steepen to 0.2 rad 20 m above the slope. The sim
+  models the pilot's floor and climb (PILOT_GROUND / PILOT_MARGIN / PILOT_SHIP_AVOID); check 4 adds the ATK_B27b run starts;
+  three selftest plants. ATK_B30b (038466f99, 420 s): TBF, PBY, Kate, H6K, H8K torpedo 1/1 each, released at 21-47 m, lowest
+  21 m, none into the sea.

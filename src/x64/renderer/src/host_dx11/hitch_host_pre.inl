@@ -47,10 +47,7 @@ static bool buildPre(const std::string& name, Pre& p) {
     if (!p.blob) return false;
     if (!ps) {
         if (FAILED(dev->CreateVertexShader(p.blob->GetBufferPointer(), p.blob->GetBufferSize(), nullptr, &p.vs))) return false;
-        ComPtr<ID3D11ShaderReflection> rf;
-        if (FAILED(D3DReflect(p.blob->GetBufferPointer(), p.blob->GetBufferSize(), IID_PPV_ARGS(&rf)))) return false;
-        D3D11_SHADER_DESC sd; rf->GetDesc(&sd);
-        for (UINT i = 0; i < sd.InputParameters; i++) { D3D11_SIGNATURE_PARAMETER_DESC d; rf->GetInputParameterDesc(i, &d); p.inputs.push_back({d.SemanticName, (int)d.SemanticIndex}); }
+        if (!shaderInputs(p.blob.Get(), p.inputs, name)) return false;
     } else if (FAILED(dev->CreatePixelShader(p.blob->GetBufferPointer(), p.blob->GetBufferSize(), nullptr, &p.ps))) return false;
     p.cmpMask = cmpMaskFast(readText(g_analysis / "shaders_sm5" / file));
     p.ok = true;
@@ -110,7 +107,9 @@ static bool dxbcValid(ID3DBlob* b) {
 static ComPtr<ID3DBlob> variantLoad(const std::string& name, const std::string& key) {
     const fs::path c = variantCachePath(name, key), src = g_analysis / "shaders_sm5" / (name + ".hlsl");
     std::error_code ec; ComPtr<ID3DBlob> b;
-    if (fs::exists(c, ec) && fs::last_write_time(c, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(D3DReadFileToBlob(c.c_str(), &b)) && dxbcValid(b.Get())) return b;
+    if (fs::exists(c, ec) && fs::last_write_time(c, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(bspReadBlob(c, &b)) && dxbcValid(b.Get())) return b;
+    const fs::path mine = userCache(c);   // B20.9: variants made while playing live in the user's cache
+    if (fs::exists(mine, ec) && fs::last_write_time(mine, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(bspReadBlob(mine, &b)) && dxbcValid(b.Get())) return b;
     return nullptr;
 }
 // DX11 13/12: the variants saved by earlier sessions (cso_int) are created on the prewarm thread too, first (a handful of files).
@@ -119,16 +118,18 @@ static std::unordered_map<std::string, PreVar> g_preVar;     // key: cache file 
 static int variantPrewarm() {
     int n = 0; std::error_code ec;
     const fs::path dir = g_analysis / "shaders_sm5";
-    for (fs::directory_iterator it(dir / "cso_int", ec), end; !ec && it != end; it.increment(ec)) {
+    for (const fs::path& from : {dir / "cso_int", userCache(dir / "cso_int")})   // shipped, then this user's (B20.9)
+    for (fs::directory_iterator it(from, ec), end; !ec && it != end; it.increment(ec)) {
         if (g_preStop) break;
         const std::string f = it->path().filename().string(); const size_t u = f.rfind("__");
         if (u == std::string::npos || it->path().extension() != ".cso") continue;
         std::error_code e1, e2; PreVar v;
         const auto tc = fs::last_write_time(it->path(), e1), ts = fs::last_write_time(dir / (f.substr(0, u) + ".hlsl"), e2);
-        if (e1 || e2 || tc < ts || FAILED(D3DReadFileToBlob(it->path().c_str(), &v.blob)) || !dxbcValid(v.blob.Get())) continue;
+        if (e1 || e2 || tc < ts || FAILED(bspReadBlob(it->path(), &v.blob)) || !dxbcValid(v.blob.Get())) continue;
         if (FAILED(dev->CreateVertexShader(v.blob->GetBufferPointer(), v.blob->GetBufferSize(), nullptr, &v.vs))) continue;
         std::lock_guard<std::mutex> l(g_preMu); g_preVar.emplace(f, std::move(v)); ++n;
     }
+    ec.clear();
     return n;
 }
 static bool variantTake(const std::string& name, const std::string& key, ComPtr<ID3DBlob>& b, ComPtr<ID3D11VertexShader>& v) {
@@ -141,10 +142,10 @@ static bool variantTake(const std::string& name, const std::string& key, ComPtr<
 }
 static void variantSave(const std::string& name, const std::string& key, ID3DBlob* b) {
     if (!b || !dxbcValid(b)) return;
-    const fs::path c = variantCachePath(name, key); std::error_code ec;
+    const fs::path c = userCache(variantCachePath(name, key)); std::error_code ec;
     fs::create_directories(c.parent_path(), ec);
     fs::path tmp = c; tmp += L".tmp" + std::to_wstring(GetCurrentProcessId());
-    if (FAILED(D3DWriteBlobToFile(b, tmp.c_str(), TRUE))) { fs::remove(tmp, ec); return; }
+    if (FAILED(bspWriteBlob(b, tmp))) { fs::remove(tmp, ec); return; }
     fs::rename(tmp, c, ec);                  // Windows: thay the file cu nguyen tu (MoveFileEx REPLACE_EXISTING)
     if (ec) fs::remove(tmp, ec);
 }

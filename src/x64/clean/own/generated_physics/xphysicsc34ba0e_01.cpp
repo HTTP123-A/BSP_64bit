@@ -248,7 +248,7 @@ atC37600:
     ecx = memory<u32>(edi + 4);
     edx = esi + ecx * 4 + 0x30;
     eax |= 0xFFFFFFFFu;
-    { const u32 old = u32(_InterlockedExchangeAdd(&memory<long>(edx), long(eax))); eax = old; }
+    { const u32 old = u32(_InterlockedExchangeAdd(&memory<WinLong>(edx), WinLong(eax))); eax = old; }
     --eax;
     if (eax != 0) goto atC37600;
     ecx = memory<u32>(edi + 4);

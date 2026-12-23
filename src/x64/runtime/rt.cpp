@@ -4,6 +4,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include <dbghelp.h>
+#include <atomic>
 #include <cstdarg>
 #include <cstdio>
 #include <map>
@@ -28,12 +29,12 @@ void glog(const char* fmt, ...) {
     char b[4096]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
     LARGE_INTEGER t; QueryPerformanceCounter(&t); std::lock_guard l(g_mx);
     if (!g_log) { g_log = _fsopen("guest64.log", "w", 0x20); QueryPerformanceFrequency(&g_tf); g_t0 = t; }
-    for (FILE* f : {g_log, stdout}) if (f) { fprintf(f, "[%9.3f t%lu] %s\n", double(t.QuadPart - g_t0.QuadPart) / g_tf.QuadPart, GetCurrentThreadId(), b); fflush(f); }
+    for (FILE* f : {g_log, stdout}) if (f) { fprintf(f, "[%9.3f t%u] %s\n", double(t.QuadPart - g_t0.QuadPart) / g_tf.QuadPart, (unsigned)GetCurrentThreadId(), b); fflush(f); }
 }
 void (*g_stop_note)(void** pc, u32 n) = nullptr;                          // clean/replace.cpp: names our own functions on the host stack
 static bool text(u32 v) { return v - T0 < 0x8E1000u; }
 static bool readable(u32 a) { MEMORY_BASIC_INFORMATION m; return VirtualQuery(gp(a), &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }
-volatile long g_saves_off;
+volatile xlong32 g_saves_off;
 void saves_off(const char* why) { if (!InterlockedExchange(&g_saves_off, 1)) glog("saves: no profile or save is written from now on (%s)", why); }
 [[noreturn]] void gstop(Cpu* c, const char* fmt, ...) {
     char b[2048]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); saves_off("STOP"); glog("STOP: %s", b);
@@ -89,7 +90,24 @@ u32 import_address(const char* dll, const char* name) { std::lock_guard l(g_mx);
 static void missing(Cpu& c);                                         // a called import nobody wrote
 static std::map<u32, std::string> g_missing;
 static void missing(Cpu& c) { gstop(&c, "import without shim, called from %08X (name: see the lines 'import open' and [iat])", m32(c.esp)); }
-template <u32 N> struct Miss { static std::string name; static void f(Cpu& c) { gstop(&c, "import without shim: %s, called from %08X", name.c_str(), m32(c.esp)); } };
+// Import order (plan L1, docs/proposals/linux_native_plan.md): G64_IMPORT_ORDER=1 logs the first call of every import ("IMPORT ORDER <k> <dll!name> from <VA>"),
+// on Windows (the real order, all shims there) and on Linux. G64_IMPORT_SURVEY=1 (Linux boot): an import without a shim logs the same line with "(no shim)", pops its
+// stack words (g_import_words: clean/linux/boot/import_args.inc) and returns 0 instead of stopping; the run may then go another way than with real answers.
+int (*g_import_words)(const char* key, bool& is_cdecl) = nullptr;
+static std::atomic<u32> g_order_n{0};
+static bool env_on(const char* n) { const char* v = getenv(n); return v && *v && *v != '0'; }
+static void order_note(const std::string& name, bool& seen, Cpu& c, const char* how) { if (!seen) { seen = true; glog("IMPORT ORDER %u %s from %08X%s", ++g_order_n, name.c_str(), m32(c.esp), how); } }
+template <u32 N> struct Miss { static std::string name; static bool seen; static void f(Cpu& c) {
+    static const bool survey = env_on("G64_IMPORT_SURVEY"); bool cd = false; const int w = survey && g_import_words ? g_import_words(name.c_str(), cd) : -1;
+    if (w < 0) gstop(&c, "import without shim: %s, called from %08X", name.c_str(), m32(c.esp));
+    order_note(name, seen, c, " (no shim)"); c.eax = 0; c.esp += cd ? 4u : 4u + 4u * (u32)w; } };
+template <u32 N> bool Miss<N>::seen;
+template <u32 N> struct Order { static std::string name; static Fn next; static bool seen; static void f(Cpu& c) { order_note(name, seen, c, ""); next(c); } };
+template <u32 N> std::string Order<N>::name; template <u32 N> Fn Order<N>::next; template <u32 N> bool Order<N>::seen;
+template <u32... I> static u32 order(u32 k, const std::string& s, u32 shim, std::integer_sequence<u32, I...>) {   // a shim with the order note round it
+    static Fn const t[] = {Order<I>::f...}; static std::string* const q[] = {&Order<I>::name...}; static Fn* const x[] = {&Order<I>::next...};
+    if (k >= sizeof...(I)) return shim; *q[k] = s; *x[k] = find(shim); return host_fn(_strdup(("order " + s).c_str()), t[k]);
+}
 template <u32 N> std::string Miss<N>::name;
 template <u32... I> static u32 miss(u32 k, const std::string& s, std::integer_sequence<u32, I...>) { static Fn const t[] = {Miss<I>::f...}; static std::string* const q[] = {&Miss<I>::name...}; if (k >= sizeof...(I)) return host_fn("missing", missing); *q[k] = s; return host_fn(_strdup(s.c_str()), t[k]); }
 void bind_imports() {
@@ -97,7 +115,9 @@ void bind_imports() {
     for (u32 o = 0x400000 + m32(h + 24 + 104); m32(o + 12); o += 20) { const char* dll = gp<char>(0x400000 + m32(o + 12));
         for (u32 k = 0;; ++k) { const u32 th = m32(0x400000 + (m32(o) ? m32(o) : m32(o + 16)) + 4 * k); if (!th) break;
             const std::string n = th >> 31 ? "#" + std::to_string(th & 0xFFFF) : std::string(gp<char>(0x400002 + th)), q = key(dll, n.c_str()); auto i = g_imp.find(q);
-            m32(0x400000 + m32(o + 16) + 4 * k) = i != g_imp.end() ? (++ok, i->second) : miss(open++, q, std::make_integer_sequence<u32, 450>{}); } }
+            static const bool ord = env_on("G64_IMPORT_ORDER"); static const char* const unbind = getenv("G64_UNBIND");   // G64_UNBIND=dll!name (lower case): a plant, this import is left open
+            if (unbind && q == unbind) i = g_imp.end();
+            m32(0x400000 + m32(o + 16) + 4 * k) = i != g_imp.end() ? (++ok, ord ? order(ok - 1, q, i->second, std::make_integer_sequence<u32, 450>{}) : i->second) : miss(open++, q, std::make_integer_sequence<u32, 450>{}); } }
     glog("imports: %u with a shim, %u open", ok, open);
 }
 // ---- 64-bit objects behind guest tokens
@@ -120,11 +140,20 @@ void run_resume(Cpu& c, u32 owner, void (*body)(Cpu&, u32)) {
 }
 extern "C" x32::u8 guest_space;
 namespace x32 {
+const std::string& home();
 void load_image(const char* path) {
     const u64 lo = (u64)&guest_space; if (lo > 0x400000 || lo + 0xE80000 < 0x400000 + 0xE70000) gstop(nullptr, "space.asm lies at %llX, not around 0x400000", lo);
+#if !defined(_WIN32)   // Linux boot: guest_space is the address 0x400000 (clean/linux/boot/space_linux.S), the range is mapped here; the program is linked at 0x70000000
+    if (mmap(gp(0x400000), 0xE80000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0) != gp(0x400000)) gstop(nullptr, "guest image range 0x400000: taken (errno %d)", errno);
+#endif
     DWORD old; if (!VirtualProtect(gp(0x400000), 0xE70000, PAGE_READWRITE, &old)) gstop(nullptr, "guest image range: error %lu", GetLastError());
     std::vector<u8> file; const u8* pe = nullptr;                   // "" = resource BSP_GUEST of boot.exe (boot/guest.rc: the game); a file: the test programs (clean/tests, tests/d3d9)
+#if !defined(_WIN32)   // Linux: no resources in an ELF file; the image is a file next to the program (or G64_GUEST)
+    std::string guest_file; if (!*path) { const char* g = getenv("G64_GUEST"); guest_file = g && *g ? g : home() + "bsp_guest.exe"; path = guest_file.c_str(); }
+    if (!*path) gstop(nullptr, "exe image: none");   // (never: the else below reads the file)
+#else
     if (!*path) { HRSRC r = FindResourceW(nullptr, L"BSP_GUEST", MAKEINTRESOURCEW(10)); HGLOBAL g = r ? LoadResource(nullptr, r) : nullptr; pe = g ? (const u8*)LockResource(g) : nullptr; if (!pe || SizeofResource(nullptr, r) < 0x400) gstop(nullptr, "exe image: no resource BSP_GUEST in boot.exe"); path = "<resource BSP_GUEST>"; }
+#endif
     else { FILE* f = _fsopen(path, "rb", 0x40); if (!f) gstop(nullptr, "exe image %s?", path); fseek(f, 0, SEEK_END); file.resize(ftell(f)); rewind(f); fread(file.data(), 1, file.size(), f); fclose(f); pe = file.data(); }
     auto d = [&](u32 o) { return *(const u32*)&pe[o]; }; const u32 h = d(60), ns = *(const u16*)&pe[h + 6], opt = h + 24, tab = opt + *(const u16*)&pe[h + 20];
     if (d(opt + 28) != 0x400000 || d(opt + 56) > 0xE70000) gstop(nullptr, "unexpected image size %X", d(opt + 56));

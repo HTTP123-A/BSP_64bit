@@ -11,6 +11,7 @@
 #include "../shared/mesh_levels.h"
 #include <intrin.h>
 #include "../exe/addresses.h"
+#include "own/weapons/scale_fire.h"
 
 namespace hot { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace hot {
@@ -84,12 +85,23 @@ void append(Cpu& c, EntryList& list, DrawEntry& entry, u32 reserve, s32 least) {
     }
     list.entries[list.count++].address = addressOf(&entry);
 }
-float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare) {
+// [scale_fire] unit_clip=0: is this a ship or gun material (asked once per shader, kept per thread)
+bool unitShader(const Shader& shader) {
+    struct Seen { const Shader* shader; bool unit; };
+    static thread_local Seen seen[256]{};
+    Seen& slot = seen[(reinterpret_cast<uintptr_t>(&shader) >> 4) & 255];
+    if (slot.shader != &shader) slot = {&shader, shader.name && ::scale_fire::unitMaterial(shader.name.get(), shader.nameLength)};
+    return slot.unit;
+}
+float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare, const Shader& shader) {
     Node& node = *entry.node.get();
     refreshWorld(camera);
     refreshWorld(node);
     float byDistance = 1.0f;
-    if ((1u << (camera.kind & 31)) & kFadesInViewBits) byDistance = limit((camera.farPlane - distance(node.place(), camera.place())) / optics::fadeDistance);
+    if ((1u << (camera.kind & 31)) & kFadesInViewBits) {   // view kinds 0 (the main view), 1, 2, 4: the game camera is kind 0 (camera.cpp setKind)
+        const bool unitClip = ::scale_fire::settings().unitClip;
+        byDistance = ::scale_fire::clipShare(camera.farPlane, distance(node.place(), camera.place()), optics::fadeDistance, !unitClip && unitShader(shader), unitClip);
+    }
     return fadeBySize(*entry.mesh.get(), entry.size, zoneShare) * byDistance;
 }
 void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
@@ -101,7 +113,7 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
         if (!group) { callReplaced(c, exe::fn::hotScene::collect, {addressOf(&entry)}, addressOf(&renderer)); return; }   // makes the group
     }
     if (parameters.fades) {
-        entry.opacity *= fadeOf(entry, *renderer.walk->camera.get(), parameters.fadeZone);
+        entry.opacity *= fadeOf(entry, *renderer.walk->camera.get(), parameters.fadeZone, shader);
         if (entry.opacity < kInvisible) return;
     }
     const bool solid = entry.opacity >= 1.0f;
@@ -111,7 +123,7 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
 }
 DrawEntry& newEntry() {
     EntryPool& pool = *owners::renderEntries<Ref<EntryPool>>().get();
-    const u32 number = _InterlockedIncrement(reinterpret_cast<volatile long*>(&pool.count));
+    const u32 number = _InterlockedIncrement(reinterpret_cast<volatile WinLong*>(&pool.count));
     return pool.entries[number - 1];
 }
 }  // namespace

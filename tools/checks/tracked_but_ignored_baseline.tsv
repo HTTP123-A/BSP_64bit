@@ -1,0 +1,2 @@
+# tracked files that .gitignore ignores (baseline 0)
+# key<TAB>count; counts may only go down (python -B tools/checks/tracked_but_ignored.py --update)

@@ -300,16 +300,7 @@ uint32_t texUse(uint32_t id) {
     auto m = g_texUse.find(id); if (m != g_texUse.end()) return m->second;
     uint32_t mask = 0xFFFFFFFFu;   // unknown shader: compare every slot
     auto it = g_shaders.find(id);
-    if (it != g_shaders.end() && it->second.blob) {
-        ComPtr<ID3D11ShaderReflection> rf;
-        if (SUCCEEDED(D3DReflect(it->second.blob->GetBufferPointer(), it->second.blob->GetBufferSize(), IID_PPV_ARGS(&rf)))) {
-            D3D11_SHADER_DESC d{}; rf->GetDesc(&d); mask = 0;
-            for (UINT i = 0; i < d.BoundResources; i++) {
-                D3D11_SHADER_INPUT_BIND_DESC b{}; if (FAILED(rf->GetResourceBindingDesc(i, &b)) || b.Type != D3D_SIT_TEXTURE) continue;
-                for (UINT k = 0; k < std::max(1u, b.BindCount); k++) if (b.BindPoint + k < 32) mask |= 1u << (b.BindPoint + k);
-            }
-        }
-    }
+    if (it != g_shaders.end() && it->second.blob) mask = shaderTexMask(it->second.blob.Get(), it->second.name);   // linux_native R2: D3DReflect on Windows, dxbc_lite on Linux
     g_texUse[id] = mask; return mask;
 }
 int g_strict = 0, g_useTail = 1;   // [v] r7_strict (1 = refuse on a difference), r7_tail (use the GD_STATE pass-state tail)

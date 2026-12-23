@@ -17,12 +17,42 @@ void capture_calls_install();                                             // cap
 void ship_wake_install();                                                 // own/fx/ship_wake.cpp: wraps 0x4C40A0 (ship list for the wake), off unless [ship_wake] enabled=1
 void ship_wake_none() {}
 #pragma comment(linker, "/alternatename:?ship_wake_install@x32@@YAXXZ=?ship_wake_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void island_life_install();                                             // own/fx/birds.cpp: wraps 0x8687C0 / 0x84B6F0 (bursts that scatter the birds), with [island_life] birds=1
+void island_life_none() {}
+#pragma comment(linker, "/alternatename:?island_life_install@x32@@YAXXZ=?island_life_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void splash_foam_install();                                               // own/fx/splash_foam.cpp: wraps 0x4C40A0 (splash foam seeds of the update to the renderer)
+void splash_foam_none() {}
+#pragma comment(linker, "/alternatename:?splash_foam_install@x32@@YAXXZ=?splash_foam_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void hull_decals_install();                                               // own/fx/hull_decals.cpp: wraps 0x4C40A0 (hull damage decals to the renderer), off unless [damage_fx] hull_decals=1
+void hull_decals_none() {}
+#pragma comment(linker, "/alternatename:?hull_decals_install@x32@@YAXXZ=?hull_decals_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void night_light_install();                                               // own/fx/night_light.cpp: wraps 0x4C40A0 (star shells, searchlights, lights to the renderer), off unless [night] star_shells / searchlights
+void night_light_none() {}
+#pragma comment(linker, "/alternatename:?night_light_install@x32@@YAXXZ=?night_light_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void flags_install();                                                     // own/fx/flags.cpp: GPU flags (wraps 0x70AA70 / 0x70A710 / 0x70AC00), [flags] in replace.ini
+void flags_none() {}
+#pragma comment(linker, "/alternatename:?flags_install@x32@@YAXXZ=?flags_none@x32@@YAXXZ")
 void missile_map_install();                                               // own/weapons/missiles/missile_map.cpp: wraps the map screen updates (missile symbols), with missile_flight
 void missile_map_none() {}
 #pragma comment(linker, "/alternatename:?missile_map_install@x32@@YAXXZ=?missile_map_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void aam_lock_install();                                                  // own/weapons/missiles/aam_lock.cpp: wraps the HUD of the plane (AAM lock), with missile_flight
 void aam_lock_none() {}
 #pragma comment(linker, "/alternatename:?aam_lock_install@x32@@YAXXZ=?aam_lock_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void hud_readouts_install();                                              // own/menu/hud_readouts.cpp: wraps the HUD of the submarine, plane and ship ([hud] readouts=1)
+void hud_readouts_none() {}
+#pragma comment(linker, "/alternatename:?hud_readouts_install@x32@@YAXXZ=?hud_readouts_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void airgroup_install();                                                  // own/planes/airgroup.cpp: carrier air group presets, rearm time ([airgroup] on=1)
+void airgroup_none() {}
+#pragma comment(linker, "/alternatename:?airgroup_install@x32@@YAXXZ=?airgroup_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void airgroup_panel_install();                                            // own/menu/airgroup_panel.cpp: the air group lines and keys of the Support Manager
+void airgroup_panel_none() {}
+#pragma comment(linker, "/alternatename:?airgroup_panel_install@x32@@YAXXZ=?airgroup_panel_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void torpedo_sight_install();                                             // own/weapons/torpedo_sight.cpp: wraps 0x4C40A0 (who detects a torpedo), with [realism] torpedo_detect=1
+void torpedo_sight_none() {}
+#pragma comment(linker, "/alternatename:?torpedo_sight_install@x32@@YAXXZ=?torpedo_sight_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void deck_crew_install();                                                 // own/ships/deck_crew.cpp: wraps 0x497B80 / 0x480C60 (deck figures in peace and at battle stations, [crew] deck)
+void deck_crew_none() {}
+#pragma comment(linker, "/alternatename:?deck_crew_install@x32@@YAXXZ=?deck_crew_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void lua_scan_install();                                                  // own/script/lua_scan.cpp: a test instrument (modules.json "instrument"), not in a release
 void lua_scan_none() {}
 #pragma comment(linker, "/alternatename:?lua_scan_install@x32@@YAXXZ=?lua_scan_none@x32@@YAXXZ")   // a clean.lib without the module still links
@@ -52,11 +82,15 @@ bool rep_on(const char* module, u32 va) {
 extern void (*g_stop_note)(void** pc, u32 n);
 static void stop_note(void** pc, u32 n) {
     std::string s; char b[200];
+#if !defined(_WIN32)   // Linux boot: no x64 unwind table to find a function's start; the stop's host lines name the functions (dbghelp.h of the boot)
+    (void)pc; (void)n; (void)b;
+#else
     for (u32 i = 0; i < n; ++i) {
         DWORD64 base; auto* f = RtlLookupFunctionEntry((DWORD64)pc[i], &base, nullptr);
         while (f) { auto* u = (const BYTE*)(base + f->UnwindData); if (!(u[0] >> 3 & UNW_FLAG_CHAININFO)) break; f = (RUNTIME_FUNCTION*)(u + 4 + 2 * ((u[2] + 1) & ~1)); }   // a part of a split function: its head
         if (f) for (Rep* r = g_rep; r; r = r->next) if ((DWORD64)r->fn == base + f->BeginAddress && rep_on(r->module, r->va)) { snprintf(b, sizeof b, " %08X=%s/%s", r->va, r->module, r->name); s += b; break; }
     }
+#endif
     glog("  clean:%s", s.empty() ? " none" : s.c_str());
 }
 void replace_install() {
@@ -91,6 +125,8 @@ void replace_install() {
         glog("clean C++: %u addresses with more than one row on, %u of them with two own rows on", (u32)lost.size(), twice_own);
     }
     for (auto& [va, s] : seen) off += s == 1;
+    // G64_ROWS_LIST=<file>: the address and module of every row that runs, as the Linux host's ROWS_LIST (clean/linux/boot/rows_check.py compares them)
+    if (const char* p = getenv("G64_ROWS_LIST")) if (FILE* f = fopen(p, "w")) { for (auto& [va, r] : used) fprintf(f, "%08X %s\n", va, r->module); fclose(f); }
     std::string l; for (auto& [m, k] : per) l += m + " " + std::to_string(k) + "  ";
     if (on) glog("clean C++ on: %s", l.c_str());
     k3_check();                                                           // after every row and hook is in, before time/count wraps
@@ -98,8 +134,18 @@ void replace_install() {
     count_calls_install();
     capture_calls_install();
     ship_wake_install();
+    island_life_install();
+    splash_foam_install();
+    hull_decals_install();
+    night_light_install();
+    flags_install();
     missile_map_install();
     aam_lock_install();
+    hud_readouts_install();
+    airgroup_install();
+    airgroup_panel_install();
+    torpedo_sight_install();
+    deck_crew_install();
     lua_scan_install();
     glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
 }

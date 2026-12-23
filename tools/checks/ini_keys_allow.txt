@@ -1,0 +1,1 @@
+# ini keys that code builds from a prefix or that only the options menu text mentions: one key or prefix* per line (read by ini_keys.py)

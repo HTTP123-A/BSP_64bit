@@ -68,8 +68,48 @@ def device_lines():
     return '\n'.join(out)
 
 # ---------------------------------------------------------------- reading the tables
+def lua_code(text):
+    """the text with every Lua comment blanked (block comments --[[ ]] / --[==[ ]==] and line comments; strings kept), same length and lines.
+    B20.9 (23.12): the readers below were comment-blind: ArcadeTable[352]'s Bullet[1] is commented out (--[[[1] = {...},]]), the parser still saw
+    it, so sfx_layer.py appended ArcadeTable[352]["Bullet"][1]["FireEfx"] = 790 -> index of nil while the class table loads -> the game stopped."""
+    out, i, n = [], 0, len(text)
+    def blank(s): return re.sub(r'[^\n]', ' ', s)
+    def long_end(i, sep):      # as the game's llex.c (LUA_COMPAT_LSTR 2): in a level-0 bracket [[ nests, ]] closes the nested level first
+        cont, close, open_ = 0, ']%s]' % ('=' * sep), '[%s[' % ('=' * sep)
+        while i < n:
+            if text.startswith(open_, i): cont += 1; i += len(open_); continue
+            if text.startswith(close, i):
+                i += len(close)
+                if sep == 0:
+                    cont -= 1
+                    if cont >= 0: continue
+                return i
+            i += 1
+        return n
+    while i < n:
+        c = text[i]
+        if c in '"\'':
+            j = i + 1
+            while j < n and text[j] != c and text[j] != '\n': j += 2 if text[j] == '\\' else 1
+            out.append(text[i:j + 1]); i = j + 1; continue
+        if c == '[':
+            m = re.match(r'\[(=*)\[', text[i:i + 64])
+            if m:
+                j = long_end(i + len(m.group(0)), len(m.group(1)))
+                out.append(text[i:j]); i = j; continue
+        if text.startswith('--', i):
+            m = re.match(r'--\[(=*)\[', text[i:i + 64])
+            if m:
+                j = long_end(i + len(m.group(0)), len(m.group(1)))
+            else:
+                j = text.find('\n', i); j = n if j < 0 else j
+            out.append(blank(text[i:j])); i = j; continue
+        out.append(c); i += 1
+    return ''.join(out)
+
 def blocks(text, table):
     out = {}
+    text = lua_code(text)
     for part in re.split(r'\n(?=%s\[\d+\]\s*=)' % table, text):
         m = re.match(r'%s\[(\d+)\]\s*=' % table, part)
         if m: out[int(m.group(1))] = part
@@ -82,7 +122,7 @@ def overrides(text, table):
         nums = re.findall(r'-?[\d.]+', v)
         if v.startswith('{'): return tuple(float(x) for x in nums)
         return int(v) if re.fullmatch(r'\d+', v) else float(v)
-    return {(int(d), f): value(v) for d, f, v in re.findall(r'^%s\[(\d+)\]\["Bullet"\]\[1\]\["(\w+)"\]\s*=\s*(\{[^}\n]*\}|[-\d.]+|nil)' % table, text, re.M)}
+    return {(int(d), f): value(v) for d, f, v in re.findall(r'^%s\[(\d+)\]\["Bullet"\]\[1\]\["(\w+)"\]\s*=\s*(\{[^}\n]*\}|[-\d.]+|nil)' % table, lua_code(text), re.M)}
 
 def seconds_of(v, default):
     """a ReloadTime / BarrelDelayTime as written: a number, {min, max} (the mean), or something else (a Lua call: default)"""

@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include "msl_terrain.h"
 // MSL_MATH (LOGIC64, 08/12, agreed with native-logic): namespace of pow/tan/acos/sin. Default std = each build's CRT, which
 // differs by 1 ulp between MSVC x86, x64 and glibc. -DMSL_MATH=lgm with MOD/native/logic64/include/lg_math.h included
 // first gives the same bits on x86 (also under PC24), x64 and gcc. sqrt is IEEE everywhere and stays std.
@@ -99,7 +100,8 @@ static_assert(sizeof(GuideOut) == 40, "GuideOut layout");
 constexpr double kRadPerDeg = 3.14159265358979323846 / 180.0;   // Lua 5.1 math.rad: x * (PI / 180.0)
 
 // One call of luaMissileGuide. Same order of operations as the Lua (x ^ 2 = pow(x, 2) as Lua 5.1 does).
-inline void GuideStep(GuideState& s, const GuideIn& in, const GuideCfg& cfg, GuideOut& out) {
+// terrain (msl_terrain.h, [realism] missile_terrain): the least slope that clears the ground ahead; nullptr / !has = the Lua law exactly.
+inline void GuideStep(GuideState& s, const GuideIn& in, const GuideCfg& cfg, GuideOut& out, const Terrain* terrain = nullptr) {
     out.steer = 0; out.ax = out.ay = out.az = 0; out.dot = 0; out._pad = 0;
     const double now = in.now;
     const double dt = now - (s.hasT ? s.t : now);
@@ -145,7 +147,13 @@ inline void GuideStep(GuideState& s, const GuideIn& in, const GuideCfg& cfg, Gui
         dy = (glideY < in.py ? glideY : in.py) - in.py;   // math.min(glideY, p.y) - p.y
         if (ah < 400) dy = deck - in.py;
     }
-    const double maxUp = MSL_MATH::tan(cfg.climb * kRadPerDeg) * ah, maxDn = MSL_MATH::tan(cfg.dive * kRadPerDeg) * ah;
+    double maxUp = MSL_MATH::tan(cfg.climb * kRadPerDeg) * ah;
+    const double maxDn = MSL_MATH::tan(cfg.dive * kRadPerDeg) * ah;
+    if (terrain && terrain->has && dy < terrain->slope * ah) {   // the ground ahead: never flatter than the slope that clears it (pop-up)
+        dy = terrain->slope * ah;
+        const double up = MSL_MATH::tan(terrain->climbDeg * kRadPerDeg) * ah;
+        if (up > maxUp) maxUp = up;
+    }
     if (dy > maxUp) dy = maxUp;
     else if (dy < -maxDn && ah >= 400) dy = -maxDn;
     const double dl = std::sqrt(hx * hx + dy * dy + hz * hz);

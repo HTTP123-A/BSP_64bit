@@ -2,6 +2,7 @@
 // The exe keeps them on its stack: order[80] and right behind it candidate[80], without a test. Target 81 writes a number of the order over the pointer
 // of candidate 0, and the next comparison reads address number + C4 (USN05 20/12: 2E + C4 = F2). Here both lists grow.
 #pragma once
+#include <algorithm>
 #include <cstdint>
 #include <vector>
 
@@ -30,6 +31,20 @@ public:
         }
         order.insert(order.begin() + place, count());
         candidates.push_back({target, distance});
+    }
+    // ours ([aa] spread, weapons/aa/aa_rules.h): the first n places again in the order of addRanked, but inside a rank by key (greater = tried
+    // later, as the farther one before) instead of the distance; the places from n on (the director's target and its neighbours) stay
+    template <class RankOf, class Key> void reorderFront(int32_t n, RankOf rankOf, Key key) {
+        if (n > count()) n = count();
+        if (n < 2) return;
+        std::vector<int32_t> rank(candidates.size());
+        std::vector<float> later(candidates.size());
+        for (int32_t p = 0; p < n; ++p) {
+            const int32_t c = order[p];
+            rank[c] = rankOf(candidates[c].target);
+            later[c] = key(candidates[c].target);
+        }
+        std::stable_sort(order.begin(), order.begin() + n, [&](int32_t a, int32_t b) { return rank[a] != rank[b] ? rank[a] > rank[b] : later[a] > later[b]; });
     }
 };
 }

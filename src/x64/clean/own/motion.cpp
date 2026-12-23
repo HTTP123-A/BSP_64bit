@@ -10,6 +10,7 @@
 #include <atomic>
 #include <vector>
 #include "exe/addresses.h"
+#include "own/planes/arrest_core.h"   // [carrier] arrest: the wire's deceleration in the ground roll (plk::G_ARREST)
 namespace {
 using x32::Cpu; using x32::u32; using x32::u8; using plaw::M; using x64::Keep;
 // the translated original, with a reason in the log (40 lines in all)
@@ -39,6 +40,7 @@ void plane(Cpu& c) {
     const u32 ctl = c.ecx, pc = plaw::PcFlag(); if (pc == ~0u) return old_way(c, ::game::exe::fn::planes::coreLaw, kPrecision);
     const Keep keep(c, 16); plk::Tuning t; plk::Rec r; plaw::GatherTuning(t);
     plaw::Gather(r, ctl, arg(c, 0), arg(c, 1), arg(c, 2), x32::m32(c.esp + 16), M<u8>(::game::exe::fn::motion::back) == 0xE9, pc);   // patch CEILJET of the exe file
+    if (const arrest::LawHand& wire = arrest::lawHand(); wire.ctl == ctl) { r.flags |= plk::G_ARREST; r.tun518 = wire.decel; }
     const plk::Rec before = r; plk::Compute(r, t); plaw::Apply(r, before, ctl);
 }
 // ---- bodies: own/physics/integrate.cpp (0xC41550 speeds, 0xC5B1B0 positions, both precisions; same switch motion_bodies)

@@ -1,7 +1,9 @@
 // imp_kernel32.cpp - process, heap, locks, modules, environment, code pages, console. Files, pipes, events, time: imp_kernel32_file.cpp.
 // Not here: Tls*/Fls*, CreateThread/ExitThread/ResumeThread/priority/affinity, RaiseException, RtlUnwind (eh/).
 #include "imp.h"
+#ifndef __linux__
 #include "../runtime/quit.h"
+#endif
 #include <map>
 #include <mutex>
 #pragma comment(lib, "synchronization.lib")
@@ -27,19 +29,19 @@ u32 module_token(const char* name, bool load) {
 const char* module_name(u32 t) { return (const char*)obj_get(t, "module"); }
 
 // ---- critical section inside the 24 guest bytes. The lock is OwningThread (0 = free); LockSemaphore counts sleepers. Zeroed memory is a valid free lock.
-struct G_CS { u32 debug; volatile long lock; long rec; volatile long owner; volatile long waiters; u32 spin; };
+struct G_CS { u32 debug; volatile LONG lock; LONG rec; volatile LONG owner; volatile LONG waiters; u32 spin; };
 static_assert(sizeof(G_CS) == 24);
 static void cs_init(G_CS* s, u32 spin) { s->debug = 0xFFFFFFFFu; s->lock = -1; s->rec = 0; s->owner = 0; s->waiters = 0; s->spin = spin; }
-static bool cs_try(G_CS* s, long me) {
+static bool cs_try(G_CS* s, LONG me) {
     if (s->owner == me) { ++s->rec; return true; }
     if (_InterlockedCompareExchange(&s->owner, me, 0)) return false;
     s->rec = 1; s->lock = -2; return true;
 }
 static void cs_enter(G_CS* s) {
-    const long me = (long)GetCurrentThreadId(); if (cs_try(s, me)) return;
+    const LONG me = (LONG)GetCurrentThreadId(); if (cs_try(s, me)) return;
     for (u32 k = 0; k < 200; ++k) { if (!s->owner && cs_try(s, me)) return; YieldProcessor(); }
     _InterlockedIncrement(&s->waiters);
-    for (;;) { if (cs_try(s, me)) break; long v = s->owner; if (v) WaitOnAddress(&s->owner, &v, 4, t_low ? 200 : INFINITE); if (g_quit && t_low) { _InterlockedDecrement(&s->waiters); quit_park(); } }
+    for (;;) { if (cs_try(s, me)) break; LONG v = s->owner; if (v) WaitOnAddress(&s->owner, &v, 4, t_low ? 200 : INFINITE); if (g_quit && t_low) { _InterlockedDecrement(&s->waiters); quit_park(); } }
     _InterlockedDecrement(&s->waiters);
 }
 static void cs_leave(G_CS* s) {
@@ -53,11 +55,14 @@ static u32 g_filter;   // SetUnhandledExceptionFilter
     quit_all(code, how);
 }
 template <class T> static u32 env_copy(const T* e) { const T* p = e; while (*p || p[1]) ++p; const u32 n = u32(p + 2 - e) * sizeof(T), g = gmalloc(n); memcpy(gp(g), e, n); return g; }
-static __declspec(thread) u32 t_enum;
+static thread_local u32 t_enum;
 static BOOL CALLBACK locale_cb(char* s) { const u32 g = gstr(s); const u32 r = gcall(*cur(), t_enum, {g}); gfree(g); return (BOOL)r; }
 struct G_MBI { u32 base, alloc, alloc_protect, size, state, protect, type; };
 }
 using namespace x32;
+#ifndef __linux__
+using GuestWide = wchar_t;
+#endif
 
 // ---- heap. Every HeapCreate heap lies in the one guest heap
 IMP(kernel32, GetProcessHeap, 0) { static const u32 h = gmalloc(64, true); RET32(h); }
@@ -110,12 +115,12 @@ IMP(kernel32, InitializeCriticalSection, 1) { cs_init(AP(G_CS, 0), 0x020007D0); 
 IMP(kernel32, InitializeCriticalSectionAndSpinCount, 2) { cs_init(AP(G_CS, 0), A(1) & 0xFFFFFF); RET32(1); }
 IMP(kernel32, DeleteCriticalSection, 1) { memset(AP(void, 0), 0, sizeof(G_CS)); }
 IMP(kernel32, EnterCriticalSection, 1) { cs_enter(AP(G_CS, 0)); }
-IMP(kernel32, TryEnterCriticalSection, 1) { RET32(cs_try(AP(G_CS, 0), (long)GetCurrentThreadId())); }
+IMP(kernel32, TryEnterCriticalSection, 1) { RET32(cs_try(AP(G_CS, 0), (LONG)GetCurrentThreadId())); }
 IMP(kernel32, LeaveCriticalSection, 1) { cs_leave(AP(G_CS, 0)); }
-IMP(kernel32, InterlockedIncrement, 1) { RET32(_InterlockedIncrement(AP(long, 0))); }
-IMP(kernel32, InterlockedDecrement, 1) { RET32(_InterlockedDecrement(AP(long, 0))); }
-IMP(kernel32, InterlockedExchange, 2) { RET32(_InterlockedExchange(AP(long, 0), (long)A(1))); }
-IMP(kernel32, InterlockedExchangeAdd, 2) { RET32(_InterlockedExchangeAdd(AP(long, 0), (long)A(1))); }
+IMP(kernel32, InterlockedIncrement, 1) { RET32(_InterlockedIncrement(AP(LONG, 0))); }
+IMP(kernel32, InterlockedDecrement, 1) { RET32(_InterlockedDecrement(AP(LONG, 0))); }
+IMP(kernel32, InterlockedExchange, 2) { RET32(_InterlockedExchange(AP(LONG, 0), (LONG)A(1))); }
+IMP(kernel32, InterlockedExchangeAdd, 2) { RET32(_InterlockedExchangeAdd(AP(LONG, 0), (LONG)A(1))); }
 
 // ---- last error, process, thread identity
 IMP(kernel32, GetLastError, 0) { RET32(get_err()); }
@@ -170,7 +175,7 @@ IMP(kernel32, GetStartupInfoA, 1) {   // 68 bytes: cb, reserved, desktop, title,
     static const u32 d = gstr("WinSta0\\Default"), t = gstr(exe_path().c_str()); u32* g = AP(u32, 0); memset(g, 0, 68); g[0] = 68; g[2] = d; g[3] = t;
 }
 IMP(kernel32, GetEnvironmentStrings, 0) { char* e = GetEnvironmentStringsA(); const u32 g = env_copy(e); FreeEnvironmentStringsA(e); RET32(g); }
-IMP(kernel32, GetEnvironmentStringsW, 0) { wchar_t* e = GetEnvironmentStringsW(); const u32 g = env_copy(e); FreeEnvironmentStringsW(e); RET32(g); }
+IMP(kernel32, GetEnvironmentStringsW, 0) { auto* e = GetEnvironmentStringsW(); const u32 g = env_copy(e); FreeEnvironmentStringsW(e); RET32(g); }
 IMP(kernel32, FreeEnvironmentStringsA, 1) { gfree(A(0)); RET32(1); }
 IMP(kernel32, FreeEnvironmentStringsW, 1) { gfree(A(0)); RET32(1); }
 IMP(kernel32, SetEnvironmentVariableA, 2) { RETW(SetEnvironmentVariableA(AP(char, 0), AP(char, 1))); }
@@ -192,16 +197,16 @@ IMP(kernel32, GetACP, 0) { RET32(GetACP()); }
 IMP(kernel32, GetOEMCP, 0) { RET32(GetOEMCP()); }
 IMP(kernel32, IsValidCodePage, 1) { RETW(IsValidCodePage(A(0))); }
 IMP(kernel32, GetCPInfo, 2) { RETW(GetCPInfo(A(0), AP(CPINFO, 1))); }
-IMP(kernel32, MultiByteToWideChar, 6) { RETW(MultiByteToWideChar(A(0), A(1), AP(char, 2), (int)A(3), AP(wchar_t, 4), (int)A(5))); }
-IMP(kernel32, WideCharToMultiByte, 8) { RETW(WideCharToMultiByte(A(0), A(1), AP(wchar_t, 2), (int)A(3), AP(char, 4), (int)A(5), AP(char, 6), AP(BOOL, 7))); }
+IMP(kernel32, MultiByteToWideChar, 6) { RETW(MultiByteToWideChar(A(0), A(1), AP(char, 2), (int)A(3), AP(GuestWide, 4), (int)A(5))); }
+IMP(kernel32, WideCharToMultiByte, 8) { RETW(WideCharToMultiByte(A(0), A(1), AP(GuestWide, 2), (int)A(3), AP(char, 4), (int)A(5), AP(char, 6), AP(BOOL, 7))); }
 IMP(kernel32, LCMapStringA, 6) { RETW(LCMapStringA(A(0), A(1), AP(char, 2), (int)A(3), AP(char, 4), (int)A(5))); }
-IMP(kernel32, LCMapStringW, 6) { RETW(LCMapStringW(A(0), A(1), AP(wchar_t, 2), (int)A(3), AP(wchar_t, 4), (int)A(5))); }
+IMP(kernel32, LCMapStringW, 6) { RETW(LCMapStringW(A(0), A(1), AP(GuestWide, 2), (int)A(3), AP(GuestWide, 4), (int)A(5))); }
 IMP(kernel32, GetStringTypeA, 5) { RETW(GetStringTypeA(A(0), A(1), AP(char, 2), (int)A(3), AP(WORD, 4))); }
-IMP(kernel32, GetStringTypeW, 4) { RETW(GetStringTypeW(A(0), AP(wchar_t, 1), (int)A(2), AP(WORD, 3))); }
+IMP(kernel32, GetStringTypeW, 4) { RETW(GetStringTypeW(A(0), AP(GuestWide, 1), (int)A(2), AP(WORD, 3))); }
 IMP(kernel32, CompareStringA, 6) { RETW(CompareStringA(A(0), A(1), AP(char, 2), (int)A(3), AP(char, 4), (int)A(5))); }
-IMP(kernel32, CompareStringW, 6) { RETW(CompareStringW(A(0), A(1), AP(wchar_t, 2), (int)A(3), AP(wchar_t, 4), (int)A(5))); }
+IMP(kernel32, CompareStringW, 6) { RETW(CompareStringW(A(0), A(1), AP(GuestWide, 2), (int)A(3), AP(GuestWide, 4), (int)A(5))); }
 IMP(kernel32, GetLocaleInfoA, 4) { RETW(GetLocaleInfoA(A(0), A(1), AP(char, 2), (int)A(3))); }
-IMP(kernel32, GetLocaleInfoW, 4) { RETW(GetLocaleInfoW(A(0), A(1), AP(wchar_t, 2), (int)A(3))); }
+IMP(kernel32, GetLocaleInfoW, 4) { RETW(GetLocaleInfoW(A(0), A(1), AP(GuestWide, 2), (int)A(3))); }
 IMP(kernel32, GetUserDefaultLCID, 0) { RET32(GetUserDefaultLCID()); }
 IMP(kernel32, GetUserDefaultLangID, 0) { RET32(GetUserDefaultLangID()); }
 IMP(kernel32, IsValidLocale, 2) { RETW(IsValidLocale(A(0), A(1))); }
@@ -211,7 +216,7 @@ IMP(kernel32, EnumSystemLocalesA, 2) { t_enum = A(0); RETW(EnumSystemLocalesA(lo
 IMP(kernel32, GetDateFormatA, 6) { RETW(GetDateFormatA(A(0), A(1), AP(SYSTEMTIME, 2), AP(char, 3), AP(char, 4), (int)A(5))); }
 IMP(kernel32, GetTimeFormatA, 6) { RETW(GetTimeFormatA(A(0), A(1), AP(SYSTEMTIME, 2), AP(char, 3), AP(char, 4), (int)A(5))); }
 IMP(kernel32, lstrcmpiA, 2) { RET32(lstrcmpiA(AP(char, 0), AP(char, 1))); }
-IMP(kernel32, lstrcpynW, 3) { if (!A(0) || !A(1)) RET32(0); lstrcpynW(AP(wchar_t, 0), AP(wchar_t, 1), (int)A(2)); RET32(A(0)); }
+IMP(kernel32, lstrcpynW, 3) { if (!A(0) || !A(1)) RET32(0); lstrcpynW(AP(GuestWide, 0), AP(GuestWide, 1), (int)A(2)); RET32(A(0)); }
 IMP(kernel32, FormatMessageA, 7) {
     const u32 f = A(0); u32 fl = f;
     if (f & FORMAT_MESSAGE_FROM_HMODULE) { ONCE_LOG("FormatMessage from a module: system text used"); fl = (fl & ~FORMAT_MESSAGE_FROM_HMODULE) | FORMAT_MESSAGE_FROM_SYSTEM; }

@@ -1,5 +1,6 @@
 // xmenu5adda0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../weapons/scale_fire.h"
 #include "own/ships/lever_rates.h"
 #include "own/ships/role_state.h"   // the unit group of a unit lives in the owner of the role owner layer
 #include "xmenu5adda0f_calls.h"
@@ -3799,10 +3800,10 @@ at5B1274:
     setLow(ecx, memory<u8>(game::exe::var::script::miles));
     memory<float>(esp + 0x10) = float(fpu.pop());
     if (u8(ecx) == 0) goto at5B130A;
-    fpu.push(memory<double>(game::exe::var::text::fffff_g));
+    fpu.push(memory<double>(game::exe::var::text::fffff_g) * (::scale_fire::settings().shownMetresPerKm / 1000.0));   // ours [scale_fire]: 1 km shown = 500 m (writeDistance)
     goto at5B1310;
 at5B130A:
-    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220) * (::scale_fire::settings().shownMetresPerKm / 1000.0));
 at5B1310:
     fpu[0] = fpu.div(memory<float>(esp + 0x10), fpu[0]);
     eax = 0x66666667u;

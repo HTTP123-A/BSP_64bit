@@ -405,9 +405,11 @@ static void verblib_mute ( verblib* verb )
 
 static int verblib_get_verblib_scaled_buffer_size ( unsigned long sample_rate, unsigned long value )
 {
-    long double result = ( long double ) sample_rate;
+    /* BSP (linux_p P3): double, not long double. MSVC's long double is a double; gcc's on x86-64 is 80 bits, and at 48 kHz the
+       allpass size 441 * 48000 / 44100 is 479.99999999999994 in double but 480 in 80 bits: a one-frame longer allpass on Linux. */
+    double result = ( double ) sample_rate;
     result /= 44100.0;
-    result = ( ( long double ) value ) * result;
+    result = ( ( double ) value ) * result;
     if ( result < 1.0 )
     {
         result = 1.0;

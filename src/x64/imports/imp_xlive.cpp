@@ -2,8 +2,10 @@
 // Changes: handles / pointers written to the guest are 4 bytes, log = guest64.log, AlterBSP's exe patches are not here (patches/).
 #include "imp.h"
 #include "online_service.h"
+#ifndef __linux__
 #include "picker.h"
 #include <shlobj.h>
+#endif
 #include <algorithm>
 #include <ctime>
 #include <vector>
@@ -29,9 +31,11 @@ namespace x32 { bool (*g_ui_layer)(const void* frame, size_t bytes) = nullptr; s
 //     this DLL's import table, so bsp_ultra speed.cpp ([speed] xlive=1) scales it like it scales AlterBSP's clock.
 // Rules kept: no x87 / floating point at all (control word untouched, PC24 and PC53 callers see no change), per-thread
 // state (socket error, limiter deadline, timer) is thread_local, every pointer argument may be NULL.
+#ifndef __linux__
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <bcrypt.h>
+#endif
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
@@ -45,7 +49,7 @@ namespace x32 { bool (*g_ui_layer)(const void* frame, size_t bytes) = nullptr; s
 
 using x32::u32; using x32::Cpu;
 #undef A      // guest.h: A(i) is not used here
-typedef ULONGLONG XUID;
+typedef uint64_t XUID;
 // 4-byte cells of the guest that receive a handle / a pointer / a pointer-sized number
 struct GHandle { u32 v; void operator=(HANDLE h) { v = x32::h32(h); } };
 struct GPtr { u32 v; void operator=(const void* p) { v = x32::ga(p); } };
@@ -110,7 +114,12 @@ void StubIniPath(char* ini) {   // XLIVE_STUB_INI (tests) or <folder of this DLL
     ini[0] = 0;
     const DWORD e = GetEnvironmentVariableA("XLIVE_STUB_INI", ini, MAX_PATH);
     if (e && e < MAX_PATH) return;
-    const std::wstring w = ::x32::path_map(std::wstring(L"xlive_stub.ini"), false); WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, ini, MAX_PATH, nullptr, nullptr);
+    const std::wstring w = ::x32::path_map(std::wstring(L"xlive_stub.ini"), false);
+#ifdef __linux__
+    strcpy_s(ini, MAX_PATH, std::filesystem::path(w).c_str());
+#else
+    WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, ini, MAX_PATH, nullptr, nullptr);
+#endif
 }
 static bool g_log = false;
 static CRITICAL_SECTION g_cs;     // log + notification queues + handle table
@@ -118,7 +127,7 @@ static const bool g_csReady = (InitializeCriticalSection(&g_cs), true);
 
 static void LogLine(const char* fmt, ...) {
     if (!g_log) return;
-    char b[600]; va_list a; va_start(a, fmt); _vsnprintf_s(b, sizeof b, _TRUNCATE, fmt, a); va_end(a); x32::glog("xlive: %s", b);
+    char b[600]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); x32::glog("xlive: %s", b);
 }
 // Detail lines for the calls the title screen depends on (XEnumerate, XGetOverlappedResult, XNotifyGetNext with a
 // message, content enumerators, XCloseHandle): every call up to 200 per function, then every 1000th. Needs [stub] log>=1.
@@ -162,8 +171,8 @@ static BOOL CALLBACK LoadConfig(PINIT_ONCE, PVOID, PVOID*) {
         g_log = true;
         EnterCriticalSection(&g_cs);
         LogLine("%s, ini %s", kVersion, ini);
-        LogLine("signin mode=%s name=%s xuid=%016llX limiter fps=%d profile=%ld,%ld,%ld,%ld", c.autoSignin ? "auto" : "alter",
-                c.name, c.xuid, c.fps, c.profile[0], c.profile[1], c.profile[2], c.profile[3]);
+        LogLine("signin mode=%s name=%s xuid=%016llX limiter fps=%d profile=%d,%d,%d,%d", c.autoSignin ? "auto" : "alter",
+                c.name, (unsigned long long)c.xuid, c.fps, (int)c.profile[0], (int)c.profile[1], (int)c.profile[2], (int)c.profile[3]);
         LeaveCriticalSection(&g_cs);
     }
     ServiceConfig config{};
@@ -211,7 +220,7 @@ static LONG Trace(int f) {
     const bool perFrame = f == F_XLiveRender || f == F_XNotifyGetNext || f == F_XLivePreTranslateMessage;
     if (n == 1 || (c.logLevel >= 2 && !perFrame)) {
         EnterCriticalSection(&g_cs);
-        LogLine("%s (ordinal %d) call %ld", kNames[f], kOrds[f], n);
+        LogLine("%s (ordinal %d) call %d", kNames[f], kOrds[f], (int)n);
         LeaveCriticalSection(&g_cs);
     }
     return n;
@@ -221,7 +230,7 @@ static LONG Trace(int f) {
 static void LogSummary(const char* why) {
     if (!g_log) return;
     LogLine("call counts (%s):", why);
-    for (int i = 0; i < F_COUNT; ++i) if (g_calls[i]) LogLine("  %-40s %ld", kNames[i], g_calls[i]);
+    for (int i = 0; i < F_COUNT; ++i) if (g_calls[i]) LogLine("  %-40s %d", kNames[i], (int)g_calls[i]);
 }
 
 // ---------------------------------------------------------------- XOVERLAPPED completion (everything completes at once)
@@ -275,7 +284,7 @@ static void Notify(DWORD id, ULONG_PTR param) {   // to every listener whose are
         s.q[i] = id; s.p[i] = param; ++s.count;
         SetEvent(s.h);
     }
-    if (g_cfg.logLevel > 0) LogLine("notify %08lX param %lu", id, static_cast<unsigned long>(param));
+    if (g_cfg.logLevel > 0) LogLine("notify %08X param %u", (unsigned)id, static_cast<unsigned>(param));
     LeaveCriticalSection(&g_cs);
 }
 
@@ -288,6 +297,14 @@ static LONGLONG g_qpf;
 static const DWORD XFAIL = ERROR_FUNCTION_FAILED;   // Live-only operation while offline (1627, as xliveless-family DLLs)
 
 // ---------------------------------------------------------------- frame limiter (integer only)
+// fpscap 22/12: the Video options' cap (d3d9/video_pace.cpp, [video] fps_cap) set live. [limiter] fps=0 in xlive_stub.ini is the
+// test switch "no cap" and wins: then nothing changes and false comes back. fps 0 = no cap, else 1..1000.
+bool BspXliveStub_SetFpsLimit(int fps) {
+    if (Cfg().fps == 0) return false;
+    if (fps < 0) fps = 0; if (fps > 1000) fps = 1000;
+    InterlockedExchange(&g_fps, fps);
+    return true;
+}
 static void LimitFrame() {
     const LONG fps = g_fps;
     if (fps <= 0) { t_next = 0; return; }
@@ -304,6 +321,9 @@ static void LimitFrame() {
     } else {
         t_next += period;
     }
+#ifdef __linux__
+    std::this_thread::sleep_until(std::chrono::steady_clock::time_point(std::chrono::nanoseconds(t_next)));
+#else
     if (!t_timer) t_timer = CreateWaitableTimerExW(nullptr, nullptr, 0x00000002 /*CREATE_WAITABLE_TIMER_HIGH_RESOLUTION*/, TIMER_ALL_ACCESS);
     // Wait in slices of at most 1 ms and re-read the (possibly speed-scaled) clock after each slice.
     for (;;) {
@@ -326,6 +346,7 @@ static void LimitFrame() {
             YieldProcessor();
         }
     }
+#endif
 }
 
 namespace {
@@ -367,7 +388,7 @@ int __stdcall XSocketShutdown(u32 socket, int how) {
     if (result != OnlineResult::ok) t_wsaError = ToError(result);
     return static_cast<int>(valueOut);
 }
-int __stdcall XSocketIOCTLSocket(u32 socket, long command, ULONG* value) {
+int __stdcall XSocketIOCTLSocket(u32 socket, LONG command, ULONG* value) {
     T(XSocketIOCTLSocket);
     OnlineTicket ticket{};
     int32_t valueOut{};
@@ -652,8 +673,8 @@ BOOL __stdcall XNotifyGetNext(HANDLE hNotification, DWORD dwMsgFilter, DWORD* pd
         left = s->count;
     }
     LeaveCriticalSection(&g_cs);
-    if (got) DLOG(InterlockedIncrement(&delivered), "XNotifyGetNext(%p, filter %08lX) -> id %08lX param %lu (%d left)", hNotification,
-                  dwMsgFilter, gotId, static_cast<unsigned long>(gotParam), left);
+    if (got) DLOG(InterlockedIncrement(&delivered), "XNotifyGetNext(%p, filter %08X) -> id %08X param %u (%d left)", hNotification,
+                  (unsigned)dwMsgFilter, (unsigned)gotId, static_cast<unsigned>(gotParam), left);
     else if (left < 0) DLOG(InterlockedIncrement(&delivered), "XNotifyGetNext(%p) -> unknown listener handle", hNotification);
     return got;
 }
@@ -678,8 +699,8 @@ DWORD __stdcall XGetOverlappedResult(XOVERLAPPED* ov, DWORD* pdwResult, BOOL bWa
         if (ov->InternalLow == ERROR_IO_PENDING) { DLOG(n, "XGetOverlappedResult(%p, wait 1) -> 996 (still pending)", ov); return ERROR_IO_INCOMPLETE; }
     }
     if (pdwResult) *pdwResult = static_cast<DWORD>(ov->InternalHigh);
-    DLOG(n, "XGetOverlappedResult(%p, wait %d) -> %lu, result %lu, ext %08lX", ov, bWait, static_cast<unsigned long>(ov->InternalLow),
-         static_cast<unsigned long>(ov->InternalHigh), ov->dwExtendedError);
+    DLOG(n, "XGetOverlappedResult(%p, wait %d) -> %u, result %u, ext %08X", ov, bWait, static_cast<unsigned>(ov->InternalLow),
+         static_cast<unsigned>(ov->InternalHigh), (unsigned)ov->dwExtendedError);
     return static_cast<DWORD>(ov->InternalLow);
 }
 DWORD __stdcall XCancelOverlapped(XOVERLAPPED*) { T(XCancelOverlapped); return 0; }
@@ -689,6 +710,20 @@ DWORD __stdcall XCancelOverlapped(XOVERLAPPED*) { T(XCancelOverlapped); return 0
 // Drawn by the renderer as a 2D layer (ring::ui), fed by the game window's messages (XLivePreTranslateMessage); the game's own input is held meanwhile.
 // No renderer layer or no game pictures: no screen, the last profile (or a first one named as [signin] name) signs in at once, as before.
 namespace prof {
+#ifdef __linux__
+struct G_MSG;
+static void Frame() {}
+static BOOL Message(const G_MSG*) { return FALSE; }
+static void SignInWithoutScreen() {
+    Identity who{};
+    who.offlineXuid = Cfg().xuid;
+    strcpy_s(who.name, Cfg().name);
+    OnlineTicket ticket{};
+    Service().signIn(who, ticket);
+    OnlineEvent event{};
+    while (Service().nextEvent(event, ticket) == OnlineResult::ok) Notify(event.id, event.param);
+}
+#else
 static picker::Store g_store; static picker::Art g_art; static picker::Ui g_ui;
 static bool g_loaded, g_artTried, g_artOk, g_open, g_holding, g_cleared = true; static int g_click, g_wheel, g_quiet; static HWND g_wnd;
 static std::wstring g_saveRoot;   // <folder 5>\Battlestations-Pacific\save as the game names it
@@ -773,12 +808,13 @@ static BOOL Message(const G_MSG* m) {   // XLivePreTranslateMessage: TRUE = the 
     }
     return FALSE;
 }
+#endif
 }  // namespace prof
 
 // ================================================================ XLive core / render
 HRESULT __stdcall XLiveInitializeEx(void* pPii, DWORD dwVersion) {
     T(XLiveInitializeEx);
-    if (Cfg().logLevel > 0) { EnterCriticalSection(&g_cs); LogLine("XLiveInitializeEx info %p version %08lX", pPii, dwVersion); LeaveCriticalSection(&g_cs); }
+    if (Cfg().logLevel > 0) { EnterCriticalSection(&g_cs); LogLine("XLiveInitializeEx info %p version %08X", pPii, (unsigned)dwVersion); LeaveCriticalSection(&g_cs); }
     return S_OK;
 }
 void __stdcall XLiveUninitialize() {
@@ -796,7 +832,7 @@ HRESULT __stdcall XHVCreateEngine(void*, GHandle* phWorkerThread, GPtr* ppEngine
     return E_FAIL;   // no voice; game tests "jl" and skips voice
 }
 HRESULT __stdcall XLiveGetUpdateInformation(void*) { T(XLiveGetUpdateInformation); return HrFromWin32(ERROR_NOT_FOUND); }
-HRESULT __stdcall XLiveUpdateSystem(const wchar_t*) { T(XLiveUpdateSystem); return S_FALSE; }
+HRESULT __stdcall XLiveUpdateSystem(const wchar_t*) { T(XLiveUpdateSystem); return S_FALSE; }   // lp64-ok: the text is never read
 BOOL __stdcall XLivePreTranslateMessage(const prof::G_MSG* m) { T(XLivePreTranslateMessage); return prof::Message(m); }
 BOOL __stdcall XCloseHandle(HANDLE h) {
     const LONG n = T(XCloseHandle);
@@ -817,7 +853,7 @@ DWORD __stdcall XEnumerate(HANDLE hEnum, void* buffer, DWORD cbBuffer, DWORD* pc
     LeaveCriticalSection(&g_cs);
     if (!ok) {
         const DWORD r = Complete(ov, ERROR_INVALID_HANDLE);
-        DLOG(n, "XEnumerate(%p, buf %p/%lu, ov %p) -> %lu: unknown enumerator", hEnum, buffer, cbBuffer, ov, r);
+        DLOG(n, "XEnumerate(%p, buf %p/%u, ov %p) -> %u: unknown enumerator", hEnum, buffer, (unsigned)cbBuffer, ov, (unsigned)r);
         return r;
     }
     OnlineTicket ticket{};
@@ -827,15 +863,19 @@ DWORD __stdcall XEnumerate(HANDLE hEnum, void* buffer, DWORD cbBuffer, DWORD* pc
     // With an XOVERLAPPED: completed before returning (event set, InternalLow = 18 when empty), returns 997.
     // Without: 0x80070012 (HRESULT of ERROR_NO_MORE_FILES), the value BSP_DownloadManager_* compare against.
     const DWORD r = ov ? Complete(ov, result, count) : HrFromWin32(result);
-    DLOG(n, "XEnumerate(%p, buf %p/%lu, ov %p) -> %08lX, %lu items, completion %lu", hEnum, buffer, cbBuffer, ov, r,
-         static_cast<unsigned long>(count), static_cast<unsigned long>(result));
+    DLOG(n, "XEnumerate(%p, buf %p/%u, ov %p) -> %08X, %u items, completion %u", hEnum, buffer, (unsigned)cbBuffer, ov, (unsigned)r,
+         static_cast<unsigned>(count), static_cast<unsigned>(result));
     return r;
 }
 
 // ================================================================ UI (no Guide: complete at once)
 DWORD __stdcall XShowSigninUI(DWORD, DWORD) {
     T(XShowSigninUI);
+#ifdef __linux__
+    prof::SignInWithoutScreen();
+#else
     if (!prof::g_open && !prof::Open(UserOk(0))) prof::SignInWithoutScreen();   // the screen ends with XN_SYS_SIGNINCHANGED (prof::SignInAs), as AlterBSP's login did
+#endif
     return 0;
 }
 DWORD __stdcall XShowMessageBoxUI(DWORD, const wchar_t*, const wchar_t*, DWORD, const wchar_t**, DWORD, DWORD, DWORD* pResult,
@@ -847,7 +887,7 @@ DWORD __stdcall XShowMessageBoxUI(DWORD, const wchar_t*, const wchar_t*, DWORD, 
 DWORD __stdcall XShowKeyboardUI(DWORD, DWORD, const wchar_t*, const wchar_t*, const wchar_t*, wchar_t* pwchResult, DWORD cchResultText,
                                 XOVERLAPPED* ov) {
     T(XShowKeyboardUI);
-    if (pwchResult && cchResultText) pwchResult[0] = 0;
+    if (pwchResult && cchResultText) memset(pwchResult, 0, 2);
     return Complete(ov, ERROR_CANCELLED);
 }
 DWORD __stdcall XShowGuideUI(DWORD) { T(XShowGuideUI); return XFAIL; }
@@ -897,7 +937,7 @@ DWORD __stdcall XUserCheckPrivilege(DWORD idx, DWORD privilege, BOOL* pfResult) 
     uint32_t allowed{};
     auto result = Service().privilege(idx, privilege, allowed, ticket);
     if (pfResult) *pfResult = allowed != 0;
-    DLOG(n, "XUserCheckPrivilege(user %lu, privilege %lu) -> %lu, allowed %u", idx, privilege, ToError(result), allowed);
+    DLOG(n, "XUserCheckPrivilege(user %u, privilege %u) -> %u, allowed %u", (unsigned)idx, (unsigned)privilege, (unsigned)ToError(result), allowed);
     return ToError(result);
 }
 DWORD __stdcall XUserAreUsersFriends(DWORD user, const XUID* peers, DWORD count, BOOL* pfResult, XOVERLAPPED* ov) {

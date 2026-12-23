@@ -1,6 +1,8 @@
 // shells.h - bullets and shells in the air and in the water, and flak that bursts near planes.
 #pragma once
 #include "game_calls.h"
+#include "aa/aa_settings.h"
+namespace flak_splash { bool showBurst(uint32_t cls, const float* place); }   // own/fx/flak_splash.cpp
 
 namespace weapon_cpp::shells {
 // what one step of any shot ends with: did it hit something since the last step?
@@ -91,9 +93,17 @@ inline void __fastcall burst(FlakShell* shell, Edx, bool) {
     const ShotClass* const cls = shell->shot.cls;
     refresh(shell);
     const Vec3* const place = &shell->world.place;
-    const float damage = randomBetween(cls->burstDamageMin, cls->burstDamageMax);
+    const aafire::Settings& aa = aafire::settings();
+    const float damage = randomBetween(cls->burstDamageMin, cls->burstDamageMax) * aa.damageHeavy;   // ours: [aa] damage_heavy (1 = the game's)
     burstDamage(place, &cls->burstRadius, &damage, shell->shot.owner.object, shell);
-    if (cls->burstEffect != nullptr) {
+    // ours ([aa] visuals, aa/aa_rules.h): one drawn puff per mount and salvo, at most puffs_per_s; the damage above is the same for every burst
+    const bool drawn = !aa.visuals || aafire::takePuff(shell->shot.body != nullptr ? shell->shot.body->id : 0u, gameTime());
+    aafire::count(aafire::state().bursts, aafire::kHeavy);
+    if (drawn) aafire::count(aafire::state().burstsDrawn, aafire::kHeavy);
+    // ours ([flak_splash] enabled=1, fx/flak_splash.h): the puff of FlakBursts[id] by calibre, LOD and the live-puff pool; a class without a row
+    // keeps ExplAirEfx below
+    if (drawn && ::flak_splash::showBurst(addressOf(cls), &place->x)) {
+    } else if (cls->burstEffect != nullptr && drawn) {
         Effect* const effect = startEffect(cls->burstEffect, place);
         if (effect != nullptr) effect->startedHere = 1;
         letGo(effect);

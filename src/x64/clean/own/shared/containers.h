@@ -43,9 +43,9 @@ template <class T> struct Counted : Ref<T> {
     void set(T* to) {
         T* before = this->get();
         if (to == before) return;                                         // the users may be 0: up and down again would delete it
-        if (to) _InterlockedIncrement(reinterpret_cast<long*>(&to->users));
+        if (to) _InterlockedIncrement(reinterpret_cast<WinLong*>(&to->users));
         this->address = addressOf(to);
-        if (before && _InterlockedDecrement(reinterpret_cast<long*>(&before->users)) == 0) callVirtual(before, 0);
+        if (before && _InterlockedDecrement(reinterpret_cast<WinLong*>(&before->users)) == 0) callVirtual(before, 0);
     }
 };
 template <class T> struct Element<Counted<T>> {

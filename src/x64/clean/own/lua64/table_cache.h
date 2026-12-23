@@ -72,8 +72,8 @@ static bool readTableChunk(lua_State* L, const wchar_t* path, const TableKey& ke
     FILE* file = _wfopen(path, L"rb");
     if (!file) return false;
     unsigned char stored[32], actual[32];
-    long length = fseek(file, 0, SEEK_END) ? -1 : ftell(file);
-    char* data = length > (long)(32 + sizeof key) && length <= maxTableBytes + 32 ?
+    const int64_t length = fseek(file, 0, SEEK_END) ? -1 : (int64_t)ftell(file);
+    char* data = length > (int64_t)(32 + sizeof key) && length <= maxTableBytes + 32 ?
                  (char*)malloc(length) : nullptr;
     bool ok = data && !fseek(file, 0, SEEK_SET) && fread(stored, 1, 32, file) == 32 &&
               fread(data, 1, length - 32, file) == length - 32 && !memcmp(data, &key, sizeof key) &&

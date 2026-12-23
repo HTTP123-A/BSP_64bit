@@ -233,15 +233,87 @@ void entity_list_clear_928330(E& e, u32 s) {
 // (FISTP QWORD, EAX = low dword; probed in Unicorn 11/12: 1e18 -> A000004Bh, +-inf -> 4Bh) replaced by std::floor + an
 // int64 conversion; out of int64 range / inf -> 0x8000000000000000 (low dword 0). NaN: the exe CRT floor goes to
 // ___libm_error_support (not runnable in Unicorn); the port gives 4Bh (low dword of the integer indefinite).
+// ---- the grid's cell size follows the scene (22.12, B20.51 smoke IJN12 STOP in 98A310). The exe's grid: 150 x 150 cells of 400 m around 0
+// (+-30 km), cell = floor(p / 400) + 75, never clamped when a node is registered (98A310 writes grid + 84h + 4 * (150 x + z); 98B450 reads
+// unclamped). Maps of the scale plan reach 99 km (IJN12, border 80000 x 99000) and 200 km: a unit at z -47 km wrote cell -44 far outside
+// the grid. Every position -> cell of the game goes through 0x98AD60 (its 12 calls all sit in 98ADD0 98B130 98B450 98BA10 98BC70 98C630;
+// 0x98A3D0 unregisters by the stored cell bytes): so the cell SIZE is chosen here from the scene's border (Map BorderSizeX/Y, full widths
+// around 0, E0826C / E08270 written by 0x4E6C00): size = 400 m, or the border * 1.1 / 150 rounded up to 100 m when that is more. The
+// grid keeps its 150 x 150 lists (the array is the exe's). Nodes registered before the size changed are moved to their new cells at once
+// (grid_rebin). A point still beyond the grid is clamped to the edge cell and counted (grid_outside): a safety, not the way big maps work.
+constexpr i32 kGridCells = 150;
+constexpr float kGridCell = 400.0f;                                // the exe's cell (double 400.0 at 0xCE3D90)
+inline float grid_cell_for(float borderX, float borderY) {        // the cell size the border needs (pure: tests/spatial_grid)
+    float b = borderX > borderY ? borderX : borderY;
+    if (!(b > 0.0f) || b > 1.0e7f) return kGridCell;              // no border / NaN / nonsense: the exe's grid
+    const float need = std::ceil(b * 1.1f / static_cast<float>(kGridCells) / 100.0f) * 100.0f;
+    return need > kGridCell ? need : kGridCell;
+}
+struct GridState { float cell = kGridCell; u32 borderX = 0, borderY = 0; u32 outside = 0, rebins = 0, moved = 0; };
+inline GridState g_grid;
+inline void (*grid_log)(const char* fmt, ...) = nullptr;          // ultra::Log in the game (gw_game32.cpp), none in the harness
+inline u32 cell_in_grid(i32 c, float p) {
+    if (c >= 0 && c < kGridCells) return static_cast<u32>(c);
+    if (++g_grid.outside <= 8 && grid_log) grid_log("spatial grid: point %.0f m lies outside the grid (cell %.0f m, %d cells): put in the edge cell", p, g_grid.cell, kGridCells);
+    return c < 0 ? 0u : static_cast<u32>(kGridCells - 1);
+}
 inline u32 cell_coord(u32 bits) {
-    const float q = fbits(x87copy(bits)) / 400.0f;
-    const double f = (double)(float)std::floor((double)q);
-    const uint64_t v = (f >= -9223372036854775808.0 && f < 9223372036854775808.0) ? (uint64_t)(int64_t)f
-                                                                                  : 0x8000000000000000ull;
-    return (u32)v + 0x4Bu;
+    const float p = fbits(x87copy(bits));
+    if (g_grid.cell == kGridCell) {                                // the exe's own numbers: p / 400.0 as float, CRT floor, _ftol low dword
+        const float q = p / 400.0f;
+        const double f = (double)(float)std::floor((double)q);
+        const uint64_t v = (f >= -9223372036854775808.0 && f < 9223372036854775808.0) ? (uint64_t)(int64_t)f
+                                                                                      : 0x8000000000000000ull;
+        if (p != p) return (u32)v + 0x4Bu;                         // NaN: the exe's 4Bh (see above), no count
+        return cell_in_grid(static_cast<i32>((u32)v + 0x4Bu), p);
+    }
+    if (p != p) return 0x4Bu;
+    const float f = std::floor(p / g_grid.cell);
+    const i32 c = f < -1.0e6f ? -1 : f > 1.0e6f ? kGridCells : static_cast<i32>(f) + kGridCells / 2;
+    return cell_in_grid(c, p);
+}
+// the nodes in the cell lists move to the cells of the new size (records: node + Ch + 12 i {prev, next, node}; heads grid + 84h)
+template <class E>
+void grid_rebin(E& e) {
+    const u32 si = call_i(e, ::game::exe::fn::hit::space, 0, {});
+    if (!si) return;
+    static u32 nodes[8192];
+    u32 n = 0, lost = 0;
+    for (u32 c = 0; c < static_cast<u32>(kGridCells * kGridCells); ++c)
+        for (u32 r = e.r32(si + 0x84 + 4 * c), guard = 0; r && guard < 100000; r = e.r32(r + 4), ++guard) {
+            const u32 node = e.r32(r + 8);
+            bool seen = false;
+            for (u32 i = 0; i < n && !seen; ++i) seen = nodes[i] == node;
+            if (!seen) { if (n < 8192) nodes[n++] = node; else ++lost; }
+        }
+    for (u32 i = 0; i < n; ++i) {
+        const u32 s = nodes[i], mk = e.local_mark(), lo = e.local(8), hi = e.local(8);
+        e.call(::game::exe::fn::other::BSP_SpatialIndex_UnregisterNodeCells, si, nullptr, 0, RET_VOID, s);
+        e.w32(lo, cell_coord(e.r32(s + 0x13C))); e.w32(lo + 4, cell_coord(e.r32(s + 0x144)));
+        e.w32(hi, cell_coord(e.r32(s + 0x148))); e.w32(hi + 4, cell_coord(e.r32(s + 0x150)));
+        const u32 a[2] = {lo, hi};
+        e.call(::game::exe::fn::other::BSP_SpatialIndex_RegisterNodeCells, si, a, 2, RET_VOID, s);
+        e.local_release(mk);
+    }
+    g_grid.moved += n;
+    if (grid_log) grid_log("spatial grid: %u nodes moved to cells of %.0f m%s", n, g_grid.cell, lost ? " (MORE THAN 8192: some not moved)" : "");
+}
+// the size for the scene's border: read on every cell (two loads), changed only when the border changes
+template <class E>
+void grid_follow_border(E& e) {
+    const u32 bx = e.r32(::game::exe::var::data::data_E0826C), by = e.r32(::game::exe::var::data::data_E08270);
+    if (bx == g_grid.borderX && by == g_grid.borderY) return;
+    g_grid.borderX = bx; g_grid.borderY = by;
+    const float cell = grid_cell_for(fbits(bx), fbits(by));
+    if (cell == g_grid.cell) return;
+    const float was = g_grid.cell;
+    g_grid.cell = cell; ++g_grid.rebins;
+    if (grid_log) grid_log("spatial grid: border %.0f x %.0f m -> cell %.0f m (was %.0f), grid +-%.0f km", fbits(bx), fbits(by), cell, was, cell * kGridCells / 2000.0f);
+    grid_rebin(e);
 }
 template <class E>
 void spatial_cell_of_point_98ad60(E& e, u32 out, u32 pt) {
+    grid_follow_border(e);
     e.w32(out, cell_coord(e.r32(pt)));
     e.w32(out + 4, cell_coord(e.r32(pt + 8)));
 }

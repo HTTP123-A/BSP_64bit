@@ -1,0 +1,103 @@
+Battlestations Pacific x64 - third-party notices
+================================================
+This build contains the following third-party software. Their licences are reproduced below as they require.
+The names of AMD, FidelityFX and of the other projects are used here only to give credit; they do not endorse this build.
+
+--------------------------------------------------------------------------------
+AMD FidelityFX Super Resolution 2 (FSR2) 2.2.1 - renderer upscaler (upscaler=fsr2)
+--------------------------------------------------------------------------------
+FidelityFX Super Resolution 2.2
+=================================
+Copyright (c) 2022-2023 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+AMD FidelityFX Super Resolution 1 (FSR1: EASU / RCAS) - renderer upscaler and sharpening
+--------------------------------------------------------------------------------
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+AMD FidelityFX Contrast Adaptive Sharpening (CAS)
+--------------------------------------------------------------------------------
+Copyright (c) 2020 Advanced Micro Devices, Inc. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+bink64 (LGPL 2.1) - film playback: licence and source in bin/imports/films/bink64/
+--------------------------------------------------------------------------------
+Linux package: lib/libbink64.so is the same bink64 (GNU LGPL 2.1 or later), built with gcc from the same files:
+  licence text   licenses/bink64/COPYING.LGPLv2.1
+  README         licenses/bink64/README.txt
+  whole source   licenses/bink64/bink64_source.tar.gz (glue/: bink64.h, bink64.c; ffmpeg/: unmodified files of FFmpeg 8.1;
+                 BUILD_LINUX.sh: the gcc lines that built lib/libbink64.so)
+This software uses code of FFmpeg (http://ffmpeg.org) licensed under the LGPLv2.1. bsp_native loads lib/libbink64.so at run time
+(dlopen); anyone may replace it by an own build with the same functions (glue/bink64.h): unpack the archive, run
+bink64/BUILD_LINUX.sh and put the new libbink64.so into lib/.
+
+--------------------------------------------------------------------------------
+NVIDIA DLSS (Deep Learning Super Sampling) - renderer upscaler (upscaler=dlss), builds made with the NVIDIA DLSS SDK only
+--------------------------------------------------------------------------------
+This software contains the NVIDIA DLSS runtime (nvngx_dlss.dll on Windows, libnvidia-ngx-dlss.so on Linux), redistributed in object code
+form under the NVIDIA RTX SDKs licence. Copyright (c) NVIDIA Corporation. All rights reserved.
+NVIDIA, the NVIDIA logo, DLSS and GeForce RTX are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other
+countries. This build is not sponsored or endorsed by NVIDIA Corporation.
+
+DXVK 3.2.1 (zlib licence) - Linux package only: lib/libdxvk_d3d11.so.0, lib/libdxvk_dxgi.so.0 (Direct3D 11 on Vulkan)
+==============================================================================================================Copyright (c) 2017 Philip Rebohle, (c) 2019 Joshua Ashton, (c) 2019 Robin Kertels, (c) 2023 Jeffrey Ellison. This is an ALTERED version: two small patches by the BSP project
+(src/x64/renderer/linux/dxvk_bsp: ray-query extensions only with DXVK_BSP_RT=1, VK_NVX extensions kept only with DXVK_NATIVE_NVX=1);
+without those variables it behaves as the original. zlib licence: this software is provided 'as-is', without any express or implied warranty;
+the origin of this software must not be misrepresented; altered source versions must be plainly marked as such; this notice may not be removed
+or altered from any source distribution.
+=======

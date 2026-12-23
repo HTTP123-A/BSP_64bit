@@ -19,6 +19,44 @@ static const char* IniPath() {
     }
     return path;
 }
+// 22.12: the player's own values (x64 Options > Graphics / Sea and weather / Realism, clean/own/menu/options/video_page.cpp writes them): read once, at
+// the first ini read; a key there wins over bsp_ultra.ini and over preset=release (the player chose it in the menu). The file holds only what the
+// menu writes. x64: <home>\boot\bsp_user.ini (subst_weapons.py -> PortUserIniPath); here: G64_USER_INI, else bsp_user.ini beside bsp_ultra.ini.
+static const char* UserIniPath() {
+    static char path[MAX_PATH];
+    if (!path[0] && !GetEnvironmentVariableA("G64_USER_INI", path, MAX_PATH)) {
+        strcpy_s(path, IniPath());
+        if (char* slash = strrchr(path, '\\')) slash[1] = 0;
+        strcat_s(path, "bsp_user.ini");
+    }
+    return path;
+}
+struct UserKey { char section[48]; char key[48]; char value[64]; };
+static const char* UserValue(const char* s, const char* k) {
+    static UserKey keys[64];
+    static const int count = [] {
+        int n = 0;
+        static char names[4096], pairs[8192];
+        const DWORD got = GetPrivateProfileSectionNamesA(names, sizeof names, UserIniPath());
+        for (const char* sec = names; sec < names + got && *sec && n < 64; sec += strlen(sec) + 1) {
+            const DWORD len = GetPrivateProfileSectionA(sec, pairs, sizeof pairs, UserIniPath());
+            for (const char* p = pairs; p < pairs + len && *p && n < 64; p += strlen(p) + 1) {
+                const char* eq = strchr(p, '=');
+                if (!eq || *p == ';') continue;
+                UserKey& u = keys[n++];
+                strncpy_s(u.section, sec, _TRUNCATE);
+                strncpy_s(u.key, p, eq - p < 47 ? eq - p : 47);
+                strncpy_s(u.value, eq + 1, _TRUNCATE);
+            }
+        }
+        if (n) Log("settings: %d values of the player from %s (Options menu)", n, UserIniPath());
+        return n;
+    }();
+    if (!s || !k) return nullptr;
+    for (int i = 0; i < count; ++i)
+        if (_stricmp(keys[i].section, s) == 0 && _stricmp(keys[i].key, k) == 0) return keys[i].value;
+    return nullptr;
+}
 
 // [replace_all] enabled=1 (L 09/12, milestone REPLACE_ALL, MOD\SPRINT_64BIT_2026-12-08.md): every ported module runs its
 // C++ replace. A key written in bsp_ultra.ini always wins, so one module can be turned back to the exe for a bisect, for
@@ -176,6 +214,7 @@ void IniAudit() {
 
 int IniInt(const char* s, const char* k, int def) {
     Seen(s, k);
+    if (const char* v = UserValue(s, k)) return static_cast<int>(strtol(v, nullptr, 0));   // 22.12: the player's choice in the Options menu
     if (const char* v = RelValue(s, k)) return static_cast<int>(strtol(v, nullptr, 0));   // preset=release: wins over the ini
     if (const char* v = RaValue(s, k); v && !InIni(s, k)) return static_cast<int>(strtol(v, nullptr, 0));
     if (def > 0 && s && k && _stricmp(k, "report_s") == 0 && _stricmp(s, "ultra") != 0 && !InIni(s, k)) {   // 09/12: see ultra.h
@@ -318,6 +357,7 @@ void FlushReports(const char* why) {   // at exit the other threads are gone: Lo
 }
 void IniString(const char* s, const char* k, const char* def, char* out, unsigned size) {   // 07/12 L session ([ocean] mode)
     Seen(s, k);
+    if (const char* v = UserValue(s, k)) { strncpy_s(out, size, v, _TRUNCATE); return; }       // 22.12: the player's choice (IniFloat too)
     if (const char* v = RelValue(s, k)) { strncpy_s(out, size, v, _TRUNCATE); return; }        // preset=release (IniFloat too)
     if (const char* v = RaValue(s, k); v && !InIni(s, k)) { strncpy_s(out, size, v, _TRUNCATE); return; }
     GetPrivateProfileStringA(s, k, def, out, size, IniPath());

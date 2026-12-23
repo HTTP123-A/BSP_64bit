@@ -1,0 +1,1 @@
+005A9DB0	auto_menu	feature	Map vision rings follow daylight, weather and the observer lookout bonus	own/generated_menu/h5a9db0_01.cpp HudMapScreen_BuildUnitOrderOverlays	[realism] sensor_env, night_lookout	open	generated_menu/h5a9db0_01.cpp#HudMapScreen_BuildUnitOrderOverlays#::realism::visionRing(float(value9)

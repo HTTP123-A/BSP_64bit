@@ -360,74 +360,6 @@ s32 NetworkConsoleChannel_ProcessAcks(NetworkConsoleChannel* self, Object_18* ob
     return 0;
 }
 
-// A3B5F0
-s32 NetworkConsoleChannel_ClassifyReceived(NetworkConsoleChannel* self, Object_18* object, s32* to, u32* to2) {
-    u32 local[4]{};
-    auto* result = callVirtual<Object_20*>(g_1090AB0.get(), 8, {local});
-    self->field_20 = float(double(std::int64_t(result->field_0)) / double(std::int64_t(result->field_8)));
-    const s32 processAcks = exe::NetworkConsoleChannel_ProcessAcks(self, object);
-    *to2 = 0u;
-    Object_21* object2 = pointer<Object_21>(object->field_2 & 0xFu);
-    if (object2->field_E0E360 == 0) {
-        if (object2 == pointer<Object_21>(0x8)) {
-            *to = -1;
-            return processAcks;
-        }
-        *to = 2;
-        return processAcks;
-    }
-    const s32 entry_E0E370 = table_E0E370[s32(addressOf(object2))];
-    const u32 extendSequence = exe::NetworkConsoleHeader_ExtendSequence(object, self->items_2C[entry_E0E370]);
-    *to2 = extendSequence;
-    if (extendSequence <= self->items_2C[entry_E0E370]) {
-        *to = -1;
-        return processAcks;
-    }
-    Object_22* child_0 = pointer<Object_22>(at<s32>(self, entry_E0E370 * 4 + 68));
-    while (child_0) {
-        if (extendSequence == child_0->field_1C) {
-            *to = -1;
-            return processAcks;
-        }
-        child_0 = child_0->field_0.get();
-    }
-    self->items_28[entry_E0E370] = 0;
-    *to = entry_E0E370;
-    return processAcks;
-}
-
-// A3B6E0
-void NetworkClient_StopThreads(NetworkClient* self) {
-    auto* child_14C = self->field_14C.get();
-    if (child_14C) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_14C});
-        ++child_14C->field_18;
-    }
-    g_F8ABE0 = 1;
-    if (child_14C) {
-        --child_14C->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_14C});
-    }
-    const s32 global_CE2230 = g_CE2230;
-    bool yes{};
-    do {
-        call(u32(global_CE2230), 0, {10});
-        auto* child_14C2 = self->field_14C.get();
-        if (child_14C2) {
-            call(imported(kImport_EnterCriticalSection), 0, {child_14C2});
-            ++child_14C2->field_18;
-        }
-        yes = g_F8ABE1 != 0 || g_F8ABE2 != 0;
-        if (child_14C2) {
-            --child_14C2->field_18;
-            call(imported(kImport_LeaveCriticalSection), 0, {child_14C2});
-        }
-    } while (yes);
-    const s32 global_CE225C = g_CE225C;
-    call(u32(global_CE225C), 0, {self->field_154});
-    call(u32(global_CE225C), 0, {self->field_158});
-}
-
 // A3B7F0
 void NetworkConsoleSend_RegisterSocket(NetworkConsoleSend* self, s32 arg1, s32 arg2) {
     auto* child_148 = self->field_148.get();
@@ -474,8 +406,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset), "auto_network", "NetworkConsoleChannel_ReturnQueuesAndReset", GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_QueuePacket), "auto_network", "NetworkConsoleChannel_QueuePacket", GAME_MEMBER(NetworkConsoleChannel_QueuePacket)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ProcessAcks), "auto_network", "NetworkConsoleChannel_ProcessAcks", GAME_MEMBER(NetworkConsoleChannel_ProcessAcks)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_ClassifyReceived), "auto_network", "NetworkConsoleChannel_ClassifyReceived", GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived)},
-    {EXE_ROW(fn::network::BSP_NetworkClient_StopThreads), "auto_network", "NetworkClient_StopThreads", GAME_MEMBER(NetworkClient_StopThreads)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RegisterSocket), "auto_network", "NetworkConsoleSend_RegisterSocket", GAME_MEMBER(NetworkConsoleSend_RegisterSocket)},
 };
 extern "C" const x32::Fn k3a_00A3ADF0 = GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect); extern "C" void k3_00A3ADF0(x32::Cpu& c) { k3a_00A3ADF0(c); }   // K3 direct target
@@ -485,8 +415,6 @@ extern "C" const x32::Fn k3a_00A3B7F0 = GAME_MEMBER(NetworkConsoleSend_RegisterS
 extern "C" const x32::Fn k3a_00A3AD10 = GAME_MEMBER(NetworkConsoleChannel_Reset); extern "C" void k3_00A3AD10(x32::Cpu& c) { k3a_00A3AD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B150 = GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset); extern "C" void k3_00A3B150(x32::Cpu& c) { k3a_00A3B150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B210 = GAME_MEMBER(NetworkConsoleChannel_QueuePacket); extern "C" void k3_00A3B210(x32::Cpu& c) { k3a_00A3B210(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3B5F0 = GAME_MEMBER(NetworkConsoleChannel_ClassifyReceived); extern "C" void k3_00A3B5F0(x32::Cpu& c) { k3a_00A3B5F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3B6E0 = GAME_MEMBER(NetworkClient_StopThreads); extern "C" void k3_00A3B6E0(x32::Cpu& c) { k3a_00A3B6E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

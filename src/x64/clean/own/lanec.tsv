@@ -2011,8 +2011,6 @@
 00787790	proven	lanec_scene	network	15	0/-1	305	known	function_787790
 00787810	proven	lanec_scene	network	15	0/-1	350	known	function_787810
 00787850	untested	lanec_menu	network	154	0/-1	0	known	NetworkPacketStatistics_AccumulatePacket
-00787AA0	proven	lanec_network	network	30	0/-1	64	known	NetworkPacketStatistics_RecordReceived
-00787B00	untested	lanec_menu	network	30	0/-1	0	known	NetworkPacketStatistics_RecordSent
 00787E90	proven	lanec_ships	network	15	0/-1	274	known	function_787E90
 007880A0	proven	lanec_shared_containers	containers	24	0/-1	101	known	ScalarRange_CopyBackward
 0078A430	untested	lanec_weapons	network	729	0/-1	0	known	NetworkPacketStatistics_FrameUpdate

@@ -3,6 +3,7 @@
 #pragma once
 #include "../shared/owners.h"
 #include "game_types.h"
+#include "clock.h"
 #include "../exe/addresses.h"
 #include "../shared/limits.h"
 #include "own/weapons/crews/state/target.h"
@@ -14,7 +15,7 @@ namespace exe = ::game::exe;                                                  //
 // ---- the game
 
 inline bool isGuest() { return static_cast<Game*>(owners::game<Ptr32<Game>>())->sessionMode == kGuest; }              // the host decides what is hit
-inline float gameTime() { return global<float>(exe::var::gameTime); }
+inline float gameTime() { return ::weapons::gameTime(); }                 // clock.h: one reader of the clock
 
 inline Settings* settings() { return cdecl_<Settings*, exe::fn::settings::get>(); }
 inline Input* input() { return cdecl_<Input*, exe::fn::input::get>(); }

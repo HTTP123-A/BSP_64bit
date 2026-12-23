@@ -20,7 +20,7 @@
 extern const FFCodec ff_bink_decoder, ff_binkaudio_rdft_decoder, ff_binkaudio_dct_decoder;
 
 /* ---- what the decoders ask for. frame->opaque = counted block of memory that holds all planes */
-typedef struct Block { long refs; long pad[15]; } Block;
+typedef struct Block { int32_t refs; int32_t pad[15]; } Block;   /* 64 bytes as on Windows */
 static void block_free(void* p) { Block* b = p; if (b && --b->refs == 0) av_free(b); }
 void av_log(void* a, int level, const char* fmt, ...) { (void)a; (void)level; (void)fmt; }
 void avpriv_request_sample(void* a, const char* fmt, ...) { (void)a; (void)fmt; }

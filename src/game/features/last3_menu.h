@@ -45,7 +45,7 @@ __forceinline int SelectCampaignPage(u32 self) {
         M<u32>(self + 0x110) = page;
         return 4;
     }
-    default:
+    default:                                                  // 0 Challenges, 5 Training (B20.9 trainrow): mode 8 plays at once, no detail page
         return -1;
     }
 }

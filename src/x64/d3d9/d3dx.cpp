@@ -1,59 +1,11 @@
-// d3dx.cpp - the 14 functions the exe imports from d3dx9_40.dll, written by us. Pictures: DDS (copied as it is), TGA, PNG / JPG / BMP through the Windows codec.
+// d3dx.cpp - the 14 functions the exe imports from d3dx9_40.dll, written by us. Pictures: DDS (copied as it is), TGA, PNG / JPG / BMP through the Windows codec (Linux: libpng / libjpeg / own BMP); the decoding is in picture.h.
 // Difference to d3dx9: a picture whose size is no power of two keeps its size (d3dx9 stretches it to the next one); the exe only uses the size from the image info.
 #include "facade.h"
-#include <wincodec.h>
+#include "picture.h"
 #include <algorithm>
-#pragma comment(lib, "windowscodecs.lib")
-#pragma comment(lib, "ole32.lib")
 namespace x32::gfx {
 static const HRESULT BAD_DATA = (HRESULT)0x88760B59;               // D3DXERR_INVALIDDATA
-struct Image { u32 w = 0, h = 0, d = 1, mips = 1, faces = 1, fmt = 0, said = 0, type = D3DRTYPE_TEXTURE, file = 0; std::vector<const u8*> lv; std::vector<std::vector<u8>> own; };   // lv[face * mips + level]: rows packed, slices one after another. said = format in the image info, where it differs from what we make
-struct Size { u32 row, rows, bytes; };
-static Size size_of(u32 f, u32 w, u32 h, u32 d) { u32 n, k; format_size((D3DFORMAT)f, n, k); const u32 row = (w + k - 1) / k * n, rows = (h + k - 1) / k; return {row, rows, row * rows * d}; }
-static u32 sub(u32 v, u32 l) { return std::max(1u, v >> l); }
-// any RGB layout -> A8R8G8B8, alpha 255 where the picture has none
-static std::vector<u8> to_argb(const u8* p, u32 count, u32 bpp, const u32 m[4]) {
-    std::vector<u8> o(count * 4); u32 sh[4]{}, mx[4]{}; for (u32 i = 0; i < 4; ++i) if (m[i]) { unsigned long b; _BitScanForward(&b, m[i]); sh[i] = b; mx[i] = m[i] >> b; } static const u32 AT[4] = {2, 1, 0, 3};
-    for (u32 k = 0; k < count; ++k, p += bpp / 8) { u32 v = 0; memcpy(&v, p, bpp / 8); for (u32 i = 0; i < 4; ++i) o[k * 4 + AT[i]] = m[i] ? (u8)(((v & m[i]) >> sh[i]) * 255ull / mx[i]) : i == 3 ? 255 : 0; } return o;
-}
-static bool dds(const u8* p, u32 n, Image& im, bool argb) {         // argb = the caller wants A8R8G8B8
-    if (n < 128) return false; const u32* h = (const u32*)p; const u32 flags = h[20], four = h[21], bpp = h[22], *m = h + 23, caps2 = h[28]; im.file = 4; im.h = h[3]; im.w = h[4]; im.mips = std::max(1u, h[7]); if (!im.w || !im.h || im.w > 16384 || im.h > 16384 || im.mips > 15) return false;
-    if (caps2 & 0x200) { im.faces = 6; im.type = D3DRTYPE_CUBETEXTURE; } else if (caps2 & 0x200000) { im.d = std::max(1u, h[6]); im.type = D3DRTYPE_VOLUMETEXTURE; }
-    const u32 am = flags & 1 ? m[3] : 0; auto is = [&](u32 b, u32 r, u32 g, u32 bl, u32 a) { return bpp == b && m[0] == r && m[1] == g && m[2] == bl && am == a; }; u32 raw = 0; bool conv = false;
-    if (flags & 4) im.fmt = four; else if (flags & 0x20000) im.fmt = bpp == 8 ? D3DFMT_L8 : flags & 1 ? D3DFMT_A8L8 : D3DFMT_L16; else if (flags & 2 && !(flags & 0x40)) im.fmt = D3DFMT_A8;
-    else if (flags & 0x40) { im.fmt = is(32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000) ? D3DFMT_A8R8G8B8 : is(32, 0xFF0000, 0xFF00, 0xFF, 0) ? D3DFMT_X8R8G8B8 : is(16, 0xF800, 0x7E0, 0x1F, 0) ? D3DFMT_R5G6B5 : is(16, 0x7C00, 0x3E0, 0x1F, 0x8000) ? D3DFMT_A1R5G5B5 : is(16, 0x7C00, 0x3E0, 0x1F, 0) ? D3DFMT_X1R5G5B5 :
-            is(16, 0xF00, 0xF0, 0xF, 0xF000) ? D3DFMT_A4R4G4B4 : is(24, 0xFF0000, 0xFF00, 0xFF, 0) ? D3DFMT_R8G8B8 : is(32, 0xFF, 0xFF00, 0xFF0000, 0xFF000000) ? D3DFMT_A8B8G8R8 : is(32, 0xFF, 0xFF00, 0xFF0000, 0) ? D3DFMT_X8B8G8R8 : 0; if (im.fmt == 0 && bpp != 16 && bpp != 24 && bpp != 32) return false;
-        raw = bpp; conv = argb ? im.fmt != D3DFMT_A8R8G8B8 : !im.fmt || im.fmt == D3DFMT_R8G8B8 || im.fmt == D3DFMT_A8B8G8R8 || im.fmt == D3DFMT_X8B8G8R8; }
-    if (!im.fmt && !raw) return false; if (four == MAKEFOURCC('D', 'X', '1', '0') && flags & 4) return false;
-    const u32 masks[4] = {m[0], m[1], m[2], am}; u32 at = 128; for (u32 f = 0; f < im.faces; ++f) for (u32 l = 0; l < im.mips; ++l) {
-        const u32 w = sub(im.w, l), hh = sub(im.h, l), d = sub(im.d, l), b = conv ? w * hh * d * (raw / 8) : size_of(im.fmt, w, hh, d).bytes;
-        if (b > n - at) { if (f || !l) return false; im.mips = l; glog("d3dx: DDS %ux%u is cut off after %u levels", im.w, im.h, l); break; }      // a file that ends early keeps the levels it has
-        if (conv) { im.own.push_back(to_argb(p + at, w * hh * d, raw, masks)); im.lv.push_back(im.own.back().data()); } else im.lv.push_back(p + at); at += b; }
-    im.said = im.fmt ? im.fmt : (u32)D3DFMT_A8R8G8B8; if (conv) im.fmt = argb || am ? D3DFMT_A8R8G8B8 : D3DFMT_X8R8G8B8; return true;
-}
-static bool tga(const u8* p, u32 n, Image& im) {
-    if (n < 18 || p[1] > 1) return false; const u32 type = p[2], bpp = p[16], w = p[12] | p[13] << 8, h = p[14] | p[15] << 8, b = bpp / 8; if ((type != 2 && type != 10) || (bpp != 24 && bpp != 32) || !w || !h) return false;
-    u32 at = 18 + p[0] + (p[1] ? (p[5] | p[6] << 8) * ((p[7] + 7) / 8) : 0); std::vector<u8> o(w * h * 4); const u32 count = w * h; u32 k = 0;
-    auto px = [&](u32 i, const u8* s) { const u32 y = i / w, yy = p[17] & 0x20 ? y : h - 1 - y, x = p[17] & 0x10 ? w - 1 - i % w : i % w; u8* t = &o[(yy * w + x) * 4]; t[0] = s[0]; t[1] = s[1]; t[2] = s[2]; t[3] = b == 4 ? s[3] : 255; };
-    while (k < count && at < n) {
-        if (type == 2) { if (at + b > n) break; px(k++, p + at); at += b; continue; }
-        const u32 c = p[at++], run = (c & 127) + 1; for (u32 i = 0; i < run && k < count && at + b <= n; ++i) { px(k++, p + at); if (!(c & 128)) at += b; } if (c & 128) at += b;
-    }
-    if (k < count) return false; im.file = 2; im.w = w; im.h = h; im.said = b == 3 ? D3DFMT_R8G8B8 : 0; im.fmt = b == 4 ? D3DFMT_A8R8G8B8 : D3DFMT_X8R8G8B8; im.own.push_back(std::move(o)); im.lv = {im.own[0].data()}; return true;
-}
-static bool codec(const u8* p, u32 n, Image& im) {                  // PNG, JPG, BMP: some .dds files of the menus are PNG or JPG inside
-    im.file = p[0] == 0x89 ? 3 : p[0] == 0xFF ? 1 : 0; const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED); bool ok = false; IWICImagingFactory* f = nullptr; IWICStream* s = nullptr; IWICBitmapDecoder* d = nullptr; IWICBitmapFrameDecode* fr = nullptr; IWICFormatConverter* cv = nullptr; GUID pf{}; UINT w = 0, h = 0;
-    if (SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f))) && SUCCEEDED(f->CreateStream(&s)) && SUCCEEDED(s->InitializeFromMemory((BYTE*)p, n)) && SUCCEEDED(f->CreateDecoderFromStream(s, nullptr, WICDecodeMetadataCacheOnDemand, &d)) && SUCCEEDED(d->GetFrame(0, &fr)) &&
-        SUCCEEDED(fr->GetPixelFormat(&pf)) && SUCCEEDED(f->CreateFormatConverter(&cv)) && SUCCEEDED(cv->Initialize(fr, GUID_WICPixelFormat32bppBGRA, WICBitmapDitherTypeNone, nullptr, 0, WICBitmapPaletteTypeCustom)) && SUCCEEDED(cv->GetSize(&w, &h)) && w && h) {
-        std::vector<u8> o((size_t)w * h * 4); ok = SUCCEEDED(cv->CopyPixels(nullptr, w * 4, (UINT)o.size(), o.data())); im.w = w; im.h = h; im.own.push_back(std::move(o)); im.lv = {im.own[0].data()};
-        im.fmt = pf == GUID_WICPixelFormat24bppBGR || pf == GUID_WICPixelFormat24bppRGB || pf == GUID_WICPixelFormat32bppBGR || pf == GUID_WICPixelFormat8bppGray ? D3DFMT_X8R8G8B8 : D3DFMT_A8R8G8B8;
-    }
-    for (IUnknown* u : {(IUnknown*)cv, (IUnknown*)fr, (IUnknown*)d, (IUnknown*)s, (IUnknown*)f}) if (u) u->Release(); if (SUCCEEDED(co)) CoUninitialize(); return ok;
-}
-static bool open(u32 data, u32 n, Image& im, bool argb) {
-    const u8* p = gp<u8>(data); if (!p || n < 18) return false; if (!memcmp(p, "DDS ", 4)) return dds(p, n, im, argb);
-    if (!memcmp(p, "\x89PNG", 4) || (p[0] == 0xFF && p[1] == 0xD8) || (p[0] == 'B' && p[1] == 'M')) return codec(p, n, im); return tga(p, n, im);
-}
+static bool open(u32 data, u32 n, Image& im, bool argb) { return decode(gp<u8>(data), n, im, argb); }   // picture.h
 static std::vector<u8> half(const u8* s, u32 w, u32 h, u32 d) {     // next smaller level of a 32-bit picture: average of 2x2x2
     const u32 W = sub(w, 1), H = sub(h, 1), D = sub(d, 1); std::vector<u8> o(W * H * D * 4);
     for (u32 z = 0; z < D; ++z) for (u32 y = 0; y < H; ++y) for (u32 x = 0; x < W; ++x) for (u32 c = 0; c < 4; ++c) { u32 v = 4; for (u32 i = 0; i < 8; ++i) { const u32 X = std::min(w - 1, x * 2 + (i & 1)), Y = std::min(h - 1, y * 2 + (i >> 1 & 1)), Z = std::min(d - 1, z * 2 + (i >> 2)); v += s[((Z * h + Y) * w + X) * 4 + c]; } o[((z * W + y) * W + x) * 4 + c] = (u8)(v >> 3); }
@@ -105,8 +57,8 @@ IMP(d3dx9_40, D3DXMatrixRotationYawPitchRoll, 4) {                 // roll about
 // ---- ID3DXConstantTable: one guest block: vtable, count, D3DXCONSTANTTABLE_DESC (12 bytes), then a D3DXCONSTANT_DESC (48 bytes) for each constant (its address is the handle), then the table of the shader (names)
 static const u32 HEAD = 32; static u32 g_ct;
 static void ct_ret(Cpu& c, u32 words, u32 v) { c.eax = v; c.esp += 4 + 4 * words; }
-static void ct_add(Cpu& c) { ct_ret(c, 1, (u32)_InterlockedIncrement(gp<volatile long>(m32(c.esp + 4) + 4))); }
-static void ct_rel(Cpu& c) { const u32 t = m32(c.esp + 4); const long n = _InterlockedDecrement(gp<volatile long>(t + 4)); if (!n) gfree(t); ct_ret(c, 1, (u32)n); }
+static void ct_add(Cpu& c) { ct_ret(c, 1, (u32)_InterlockedIncrement(gp<volatile LONG>(m32(c.esp + 4) + 4))); }
+static void ct_rel(Cpu& c) { const u32 t = m32(c.esp + 4); const LONG n = _InterlockedDecrement(gp<volatile LONG>(t + 4)); if (!n) gfree(t); ct_ret(c, 1, (u32)n); }   // the guest count: 4 bytes (a long touched 8 on Linux)
 static void ct_desc(Cpu& c) { const u32 t = m32(c.esp + 4), o = m32(c.esp + 8); if (o) memcpy(gp(o), gp(t + 8), 12); ct_ret(c, 2, o ? 0 : (u32)D3DERR_INVALIDCALL); }
 static void ct_const(Cpu& c) { const u32 k = m32(c.esp + 8), o = m32(c.esp + 12), n = m32(c.esp + 16); if (o && k) memcpy(gp(o), gp(k), 48); if (n) m32(n) = 1; ct_ret(c, 4, k ? 0 : (u32)D3DERR_INVALIDCALL); }
 static void ct_get(Cpu& c) { const u32 t = m32(c.esp + 4), parent = m32(c.esp + 8), i = m32(c.esp + 12); ct_ret(c, 3, !parent && i < m32(t + 16) ? t + HEAD + 48 * i : 0); }

@@ -9,6 +9,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
 #include "own/generated_planes/xplanes7cd520e_calls.h"
+#include "arrest.h"                                         // [carrier] arrest: the wires of a carrier deck
 
 namespace game::planes {
 namespace {
@@ -73,7 +74,8 @@ void attachToSite(Plane* p) {                                                // 
     if (!owner || carrierOf(p) == owner) return;
     moveUnder(p, owner);
     const auto& speed = p->flight.localVelocity;
-    if (isKind(owner, kAirfield) && std::sqrt(speed.x * speed.x + speed.z * speed.z) > 3.3333333f) {                             // the hook takes the wire
+    if (arrest_game::touchdown(p)) {}                                         // ours: hook and pendants (arrest.h); the exe's wire stays unused
+    else if (isKind(owner, kAirfield) && std::sqrt(speed.x * speed.x + speed.z * speed.z) > 3.3333333f) {                             // the hook takes the wire
         struct { Vec3 place; float heading; } runway{};
         call(::game::exe::fn::planes::foresee, p->site.get(), {&runway, 0.0f});
         if (runwayAngle(p, runway.heading) < 1.0471976f) {
@@ -381,7 +383,9 @@ void groundRollStep(Plane* p, float seconds) {
         p->engineIsOn &= speed > tuningNumber(0x18C);
     }
     stepControls(p, seconds);
+    arrest_game::beforeRoll(p, seconds);                                     // the law below learns the wire's deceleration (motion.cpp)
     callVia<bool>(k3_007DCCF0, ::game::exe::fn::render::BSP_PlaneFlight_GroundRollLaw, &p->flight, {seconds, statusOf(p).state == kShown});
+    arrest_game::afterRoll();
     if (!statusOf(p).isLanding) p->actuators->move(p->actuators->wings, true);
     else if (p->site && p->site->base && callVirtual<bool>(p->site->base->deck.get(), 14, {p}))
         p->actuators->move(p->actuators->wings, false);
@@ -393,6 +397,7 @@ void groundRollStep(Plane* p, float seconds) {
     if (!isGuestNow() && !p->isOnSite) p->deathCause = 2;
 }
 void flyStep(Plane* p, float seconds) {
+    arrest_game::airborne(p);
     stepControls(p, seconds);
     call(::game::exe::fn::planes::freeFlight, &p->flight, {seconds});
     u8& shallFire = p->lastGunState;

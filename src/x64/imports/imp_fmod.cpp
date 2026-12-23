@@ -4,11 +4,13 @@
 // a channel; sound=2: the same without a sound card. Engine ids = our handles (master group 1). Error numbers, vtable and headers: fmod_abi.h / fsb.h, copies from BSP_Source src/audio64.
 #include "imp.h"
 #include "../runtime/quit.h"
-#include "../clean/lowstack.h"
 #include "live.h"
 #define AU_FSB_MP3
 #include "audio/au_engine.h"
+#include "audio/media_os.h"
+#include "audio/aa_mix.h"
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <condition_variable>
 #include <deque>
@@ -25,32 +27,41 @@ struct View { std::atomic<bool> ended = false; std::atomic<double> pos = 0, at =
 struct Chn { u32 snd, mode, group, loop0, loop1; double pos, t0; float freq; bool paused; int loops; au::AuChan st{}; std::shared_ptr<View> view; double moved = 0; };   // moved: when the game last set the position
 struct Grp { u32 parent; float vol = 1, pitch = 1; };
 std::recursive_mutex g_mx; std::map<u32, Snd> g_snd; std::map<u32, Chn> g_chn; std::map<u32, Grp> g_grp; std::map<u32, int> g_dsp;
-u32 g_ns, g_nc, g_ng, g_nd; u32 g_evs, g_speaker = 1, g_open, g_close, g_read; LARGE_INTEGER g_f;
+u32 g_ns, g_nc, g_ng, g_nd; std::atomic<u32> g_evstarts; u32 g_evs, g_speaker = 1, g_open, g_close, g_read;
 #define LK std::lock_guard lk(g_mx)
 // ---- the mixer. Order of the locks: g_mx, then E->mu (EL). LoadSoundBytes takes E->mu itself
-au::Engine* E; int g_out; FILE* g_wav; LARGE_INTEGER g_last;
+au::Engine* E; int g_out; FILE* g_wav; double g_last;   // g_last: seconds, mixed up to there (sound=2)
 #define EL std::lock_guard el(E->mu)
-volatile bool g_stop; HANDLE g_th[2];   // g_th: the sound thread, the mixing thread of sound=2
-DWORD WINAPI no_card(void*) {   // sound=2: mixes on a thread of its own in real time, as the thread of a sound card would; like that one without E->mu. Never enters guest code
-    LARGE_INTEGER t, f; QueryPerformanceFrequency(&f); std::vector<float> b(480 * E->opts.channels); SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
-    while (!g_stop) { QueryPerformanceCounter(&t); double due = double(t.QuadPart - g_last.QuadPart) / double(f.QuadPart) * E->opts.sampleRate; if (due > E->opts.sampleRate) { g_last = t; continue; }   // more than a second behind: go on from now
-        if (due < 480) { Sleep(5); continue; } ma_uint64 got = 0; ma_engine_read_pcm_frames(&E->eng, b.data(), 480, &got); g_last.QuadPart += LONGLONG(480.0 / E->opts.sampleRate * f.QuadPart); }
-    return 0;
+volatile bool g_stop; std::thread* g_th[2];   // g_th: the sound thread, the mixing thread of sound=2 (never freed: no join at exit when nobody called sound_stop)
+// sound=2 meter (plan M4: sound on without a sound card): every 5 s of mixed sound its rms, peak and a hash of the samples (16 bit), the event
+// starts and channels so far, the peak before the master limiter (au_limiter.h) and its limited frames. m4_check.py reads it. (The buffer here is after the limiter.)
+void meter(const float* b, size_t n) {
+    static double sq, peak; static u64 frames, hash = 1469598103934665603ull; static u32 lines;
+    for (size_t i = 0; i < n; ++i) { const float v = b[i]; sq += double(v) * v; if (fabs(v) > peak) peak = fabs(v); const s16 q = (s16)std::lround(std::clamp(v, -1.f, 1.f) * 32767); hash = (hash ^ (u16)q) * 1099511628211ull; }
+    frames += n / std::max(1u, E->opts.channels); if (frames < 5ull * E->opts.sampleRate) return;
+    glog("sound meter: %.1f s mixed, rms %.5f, peak %.4f, hash %016llx, %u event starts, %u channels started, before the limiter peak %.4f, limited frames %llu (limiter %s) (line %u)", double(frames) / E->opts.sampleRate, sqrt(sq / std::max<double>(1, double(frames) * E->opts.channels)), peak, (unsigned long long)hash, (u32)g_evstarts, g_nc, (double)E->lim.inPeak, (unsigned long long)E->lim.hits, E->lim.on ? "on" : "OFF", ++lines);
+    E->lim.inPeak = 0;
+    sq = peak = 0; frames = 0; hash = 1469598103934665603ull;
+}
+void no_card() {   // sound=2: mixes on a thread of its own in real time, as the thread of a sound card would; like that one without E->mu. Never enters guest code
+    std::vector<float> b(480 * E->opts.channels); media::raise_priority();
+    while (!g_stop) { const double t = media::now(), due = (t - g_last) * E->opts.sampleRate; if (due > E->opts.sampleRate) { g_last = t; continue; }   // more than a second behind: go on from now
+        if (due < 480) { media::sleep_ms(5); continue; } ma_uint64 got = 0; ma_engine_read_pcm_frames(&E->eng, b.data(), 480, &got); g_last += 480.0 / E->opts.sampleRate;
+        meter(b.data(), (size_t)got * E->opts.channels); }
 }
 // The game's thread never touches the mixer: every call becomes a record in g_q, the sound thread carries them out in the same order once per update (or every 10 ms while nothing updates) and leaves in View what the
 // game may ask for. sound=3 (tests): at once, on the same thread.
 double now();
-std::mutex g_qm; std::vector<u64> g_q; std::vector<std::pair<u32, std::shared_ptr<View>>> g_newv; HANDLE g_qe;
+std::mutex g_qm; std::vector<u64> g_q; std::vector<std::pair<u32, std::shared_ptr<View>>> g_newv; media::Event g_qe;
 struct Cmd { void (*run)(void*); u64 words; };
 void views(std::unordered_map<u32, std::shared_ptr<View>>& v) {   // E->mu held
     for (auto i = v.begin(); i != v.end();) { auto k = E->chans.find(i->first); View& w = *i->second; if (k == E->chans.end() || k->second->ended) { w.ended = true; i = v.erase(i); continue; }
         ma_uint64 p = 0; if (k->second->inited) ma_sound_get_cursor_in_pcm_frames(&k->second->snd, &p); w.pos = (double)p; w.at = now(); w.aud = E->Audibility(*k->second); ++i; }
 }
-DWORD WINAPI sound_thread(void*) {
+void sound_thread() {
     std::vector<u64> q; std::vector<std::pair<u32, std::shared_ptr<View>>> nv; std::unordered_map<u32, std::shared_ptr<View>> v;
-    while (!g_stop) { WaitForSingleObject(g_qe, 10); { std::lock_guard l(g_qm); q.swap(g_q); nv.swap(g_newv); } for (auto& x : nv) v[x.first] = std::move(x.second); nv.clear(); if (q.empty()) continue;
+    while (!g_stop) { g_qe.wait(10); { std::lock_guard l(g_qm); q.swap(g_q); nv.swap(g_newv); } for (auto& x : nv) v[x.first] = std::move(x.second); nv.clear(); if (q.empty()) continue;
         EL; for (size_t at = 0; at < q.size();) { Cmd& c = *(Cmd*)&q[at]; c.run(&c + 1); at += c.words; } q.clear(); views(v); }
-    return 0;
 }
 template <class F> void post(const F& f) {
     static_assert(std::is_trivially_copyable_v<F> && alignof(F) <= 8); if (!E) return; if (g_out == 2) { EL; const_cast<F&>(f)(); return; }
@@ -58,13 +69,14 @@ template <class F> void post(const F& f) {
 }
 void q_stop(u32 h) { post([h] { E->Stop(h); }); } void q_release(u32 h) { post([h] { E->ReleaseSound(h); }); } void q_play(au::AuPlay r) { post([r] { E->Play(r); }); } void q_group(au::AuGroup r) { post([r] { E->OnGroup(r); }); }
 void engine_start() {
-    const int s = live("sound", 0); if (E || !s) return; au::EngineOpts o; o.output = s >= 2 ? 1 : 0; g_out = s == 1 ? 0 : s == 2 ? 1 : 2; auto* e = new au::Engine();
+    const int s = live("sound", 0); if (E || !s) return; au::EngineOpts o; o.output = s >= 2 ? 1 : 0; if (!o.output) o.context = media::audio_context(); g_out = s == 1 ? 0 : s == 2 ? 1 : 2; auto* e = new au::Engine();
     if (!e->Start(o)) { glog("sound: the mixer did not start (%s): silent", e->lastError.c_str()); delete e; return; }
-    e->OnInit({0, 2, 512, 1, 1.f, 1.f, 1.f, 0.f}); QueryPerformanceCounter(&g_last); E = e; if (g_out != 2) { g_qe = CreateEventW(nullptr, FALSE, FALSE, nullptr); g_th[0] = CreateThread(nullptr, 0, sound_thread, nullptr, 0, nullptr); } if (g_out == 1) g_th[1] = CreateThread(nullptr, 0, no_card, nullptr, 0, nullptr); glog("sound: mixer on, %s, %u Hz, %u channels", g_out ? "no sound card" : "sound card", e->opts.sampleRate, e->opts.channels);
+    e->OnInit({0, 2, 512, 1, 1.f, 1.f, 1.f, 0.f}); g_last = media::now(); E = e; if (g_out != 2) g_th[0] = new std::thread(sound_thread); if (g_out == 1) g_th[1] = new std::thread(no_card);
+    glog("sound: mixer on, %s, %u Hz, %u channels", g_out ? "no sound card" : e->eng.pDevice ? ma_get_backend_name(e->eng.pDevice->pContext->backend) : "sound card", e->opts.sampleRate, e->opts.channels);
 }
 void init_rec(void (*f)(au::AuInit&, const float*), const float* v) { if (!E) return; struct { bool has; float v[3]; } a{v != nullptr, {}}; if (v) memcpy(a.v, v, 12); post([f, a] { au::AuInit i = E->init; f(i, a.has ? a.v : nullptr); E->OnInit(i); }); }
 void put_chan(Chn& c, u32 dirty) { if (E) { c.st.dirty = dirty; const au::AuChan r = c.st; post([r] { E->OnChan(r); }); } }
-double now() { if (!g_f.QuadPart) QueryPerformanceFrequency(&g_f); LARGE_INTEGER t; QueryPerformanceCounter(&t); return double(t.QuadPart) / double(g_f.QuadPart); }
+double now() { return media::now(); }
 Snd* snd(u32 h) { auto i = g_snd.find(h); return i == g_snd.end() ? nullptr : &i->second; }
 const Snd& smp(const Snd& s) { return s.parent || s.subs.empty() ? s : g_snd[s.subs[0]]; }          // a bank played as a whole = its first sample
 double pos(const Chn& c) {
@@ -97,6 +109,28 @@ int setup(u32 h, const u8* d, u32 have, u32 size, u32 mode, bool stream, const c
     for (u32 p = 0; p + 4 < have; ++p) if (const u32 n = fsb::MpegFrameLen(d + p, size - p)) { s.frames = u32(u64(size - p) / n * (rate >= 32000 ? 1152 : 576)); break; }   // constant bit rate assumed
     return OK;
 }
+// ---- SFX_1223 sound layer (tools/sfx_layer/sfx_layer.py, docs/proposals/sfx_layer_1223.md): replacement wave banks in <game>\sound_layer\, FSB4 PCM16 with the
+// original's subsounds in the same order (planes.fev plays bank + index), listed in sound_layer\layer.tsv ("bank.fsb<TAB>path below sound_layer", lower case).
+// A bank opened by any path whose file name is listed is read from the layer instead; no game file is touched. Off: only the switch is read, every bank is the game's.
+// "bank~tag.fsb" = a bank of the layer only, for an event alias "event~tag" of an Effects row (fmod_events.h find_event).
+// boot\live.ini sfx_layer=1 (default) | 0; environment G64_SFX_LAYER wins. One log line when it is first asked.
+struct SfxLayer { std::map<std::string, std::string> files; } g_sfx;   // file name -> path below sound_layer; filled once, read only after
+std::string low_name(const char* p) { std::string s = p ? p : ""; const size_t k = s.find_last_of("/\\"); if (k != s.npos) s.erase(0, k + 1); for (char& ch : s) ch = (char)tolower((unsigned char)ch); return s; }
+std::wstring layer_real(const std::string& rel) { std::wstring w = game_dir() + L"\\sound_layer\\"; for (char ch : rel) w += ch == '/' ? L'\\' : (wchar_t)(unsigned char)ch; return path_map(w, false); }
+bool layer_init() {   // once, on whichever thread asks first (static below)
+    const char* e = getenv("G64_SFX_LAYER"); const int want = e && *e ? atoi(e) : live("sfx_layer", 1); std::vector<u8> t;
+    if (want && media::read_real(layer_real("layer.tsv"), t)) { std::string s(t.begin(), t.end()); for (size_t a = 0; a < s.size();) { size_t b = s.find('\n', a); if (b == s.npos) b = s.size(); std::string l = s.substr(a, b - a); a = b + 1;
+        while (!l.empty() && (l.back() == '\r' || l.back() == ' ')) l.pop_back(); const size_t k = l.find('\t'); if (l.empty() || l[0] == '#' || k == l.npos) continue; g_sfx.files[low_name(l.substr(0, k).c_str())] = l.substr(k + 1); } }
+    const bool on = want && !g_sfx.files.empty();
+    glog("sfx layer: sfx_layer=%d%s, %u banks%s", want, e && *e ? " (G64_SFX_LAYER)" : "", (u32)g_sfx.files.size(), on ? " from sound_layer\\layer.tsv: on" : want ? " (no sound_layer\\layer.tsv): off" : ": off");
+    return on;
+}
+bool layer_on() { static const bool on = layer_init(); return on; }
+bool layer_has(const std::string& file) { return layer_on() && g_sfx.files.count(low_name(file.c_str())) != 0; }
+bool layer_read(const char* name, std::vector<u8>& out) {
+    if (!layer_on()) return false; auto k = g_sfx.files.find(low_name(name)); if (k == g_sfx.files.end()) return false;
+    if (media::read_real(layer_real(k->second), out) && out.size() >= 48) return true; glog("sfx layer: %s not readable, the game's bank instead", k->second.c_str()); out.clear(); return false;
+}
 int read_guest(Cpu& c, u32 name, std::vector<u8>& out, u32 most, u32* full) {   // a file through the game's own callbacks, like FMOD; at most `most` bytes, full = its whole length
     if (!name || !g_open || !g_read) return ERR_FILE_NOTFOUND; int r = ERR_FILE_NOTFOUND;
     const u32 b = gmalloc(16, true); if (!gcall(c, g_open, {name, 0, b, b + 4, b + 8}) && m32(b + 4)) {
@@ -105,8 +139,9 @@ int read_guest(Cpu& c, u32 name, std::vector<u8>& out, u32 most, u32* full) {   
         if (g_close) gcall(c, g_close, {m32(b + 4), m32(b + 8)}); if (got) { out.assign(gp<u8>(buf), gp<u8>(buf) + got); r = OK; } gfree(buf);
     } gfree(b); return r;
 }
-int from_file(Cpu& c, u32 name, u32 h, u32 mode, bool stream) {
-    std::vector<u8> d; u32 full = 0; const int r = read_guest(c, name, d, E ? 0xFFFFFFFFu : 0x40000u, &full); return r ? r : setup(h, d.data(), (u32)d.size(), E ? (u32)d.size() : full, mode, stream, gp<char>(name));
+int from_file(Cpu& c, u32 name, u32 h, u32 mode, bool stream, bool layer = true) {   // layer = false: the game's own file even with the sound layer on
+    std::vector<u8> d; u32 full = 0; if (layer && layer_read(gp<char>(name), d)) return setup(h, d.data(), (u32)d.size(), (u32)d.size(), mode, stream, gp<char>(name));
+    const int r = read_guest(c, name, d, E ? 0xFFFFFFFFu : 0x40000u, &full); return r ? r : setup(h, d.data(), (u32)d.size(), E ? (u32)d.size() : full, mode, stream, gp<char>(name));
 }
 // streams opened with NONBLOCKING: read on an own guest thread, like FMOD's loader thread
 struct Job { u32 h, name, mode; }; std::deque<Job> g_jobs; std::condition_variable_any g_cv; bool g_loader;
@@ -115,11 +150,10 @@ unsigned long long loader_(void*) {
     for (;;) { Job j; for (bool got = false; !got;) { quit_point(); std::unique_lock l(g_mx); if (g_cv.wait_for(l, std::chrono::milliseconds(200), [] { return !g_jobs.empty(); })) { j = g_jobs.front(); g_jobs.pop_front(); got = true; } }   // awake 5 times a second, so it can park when the run ends
         const int r = from_file(*c, j.name, j.h, j.mode, true); if (r) glog("FMOD stream %s: error %d", gp<char>(j.name), r); gfree(j.name); LK; if (Snd* s = snd(j.h)) s->state = r ? OPENSTATE_ERROR : OPENSTATE_READY; }
 }
-DWORD WINAPI loader(void*) { const u32 n = 0x400000, m = gpages(n); if (!m || !low_stack(gp(m), n)) gstop(nullptr, "no memory for the host stack of the sound loader"); return (DWORD)run_low(gp(m), n, loader_, nullptr); }   // below 4 GB: clean C++ hands addresses of its locals to translated code
 int create(Cpu& c, bool stream) {   // (system, name_or_data, mode, exinfo, out)
     const u32 mode = A(2); u32* out = AP(u32, 4); if (!out) return ERR_INVALID_PARAM; *out = 0; u32 h; { LK; h = SND + 16 * ++g_ns; g_snd[h].state = OPENSTATE_LOADING; } int r;
     if (mode & MODE_OPENMEMORY) { if (!A(1) || !A(3)) return ERR_INVALID_PARAM; const u32 n = AP(u32, 3)[1]; r = setup(h, AP(u8, 1), n, n, mode, stream, "<memory>"); }
-    else if (E && stream && (mode & MODE_NONBLOCKING) && A(1)) { LK; if (!g_loader) { g_loader = true; CloseHandle(CreateThread(nullptr, 0, loader, nullptr, 0, nullptr)); } g_jobs.push_back({h, gstr(AP(char, 1)), mode}); g_cv.notify_one(); *out = h; return OK; }
+    else if (E && stream && (mode & MODE_NONBLOCKING) && A(1)) { LK; if (!g_loader) { g_loader = true; if (!media::low_thread(0x400000, loader_)) gstop(nullptr, "no memory for the host stack of the sound loader"); } g_jobs.push_back({h, gstr(AP(char, 1)), mode}); g_cv.notify_one(); *out = h; return OK; }
     else {
         r = from_file(c, A(1), h, mode, stream);
         if (r && stream && (mode & MODE_NONBLOCKING)) { glog("FMOD stream %s: error %d", A(1) ? AP(char, 1) : "", r); LK; g_snd[h].state = OPENSTATE_ERROR; *out = h; return OK; }   // told later by getOpenState
@@ -133,10 +167,10 @@ void put_snd(const Snd& s, u32 h, u32 mask) { if (E) { au::AuSoundProps p{}; p.s
 float vary() { static u32 r = 0x12345678; r = r * 1664525u + 1013904223u; return float(s32(r >> 8) - (1 << 23)) / float(1 << 23); }   // own numbers, never the game's
 #include "fmod_events.h"
 void tick() {   // once per EventSystem::update
-    if (!E) return; static ULONGLONG next = GetTickCount64() + 20000; if (g_out == 0 && GetTickCount64() > next) {   // sound card: level and drop-outs of the last 20 s
+    if (!E) return; static unsigned long long next = media::ms() + 20000; if (g_out == 0 && media::ms() > next) {   // sound card: level and drop-outs of the last 20 s
         next += 20000; const double n = (double)E->outSamples, q = E->outSumSq; static double n0, q0; static u32 late0; u32 n_live = 0; for (auto& x : g_chn) n_live += !x.second.paused; glog("sound: last 20 s rms %.4f, highest so far %.3f, late callbacks %u (all %u), longest gap %.1f ms, %u channels", n > n0 ? sqrt((q - q0) / (n - n0)) : 0., (double)E->outPeak, E->lateCallbacks - late0, (u32)E->lateCallbacks, (double)E->maxGapMs, n_live); n0 = n; q0 = q; late0 = E->lateCallbacks; }
     static double spent, worst; static u32 ticks; const double t0 = now(); struct End { double t0; ~End() { const double d = (now() - t0) * 1000; spent += d; worst = std::max(worst, d); if (++ticks == 600) { glog("sound: %.3f ms an update on the game's thread, worst %.2f", spent / ticks, worst); spent = worst = 0; ticks = 0; } } } end{t0};
-    { LK; ev_update(); } post([] { E->Update(nullptr); }); if (g_qe) SetEvent(g_qe);
+    { LK; ev_update(); } post([] { E->Update(nullptr); }); g_qe.signal();
     if (g_out == 2) {   // sound=3, tests: 1024 frames per update, kept for sound_record
         std::vector<float> b(1024 * E->opts.channels); ma_uint64 got = 0; { EL; ma_engine_read_pcm_frames(&E->eng, b.data(), 1024, &got); } if (g_wav) fwrite(b.data(), 4 * E->opts.channels, got, g_wav);
     }
@@ -158,8 +192,10 @@ template <int S> void evs(Cpu& c) {
     u32 r = OK;
     switch (S) {
         case EVS_GETSYSTEM: put(A(1), SYS); break;
-        case EVS_LOAD: put(A(3), 0); if (E) { r = ev_load(c, A(1), A(3)); break; } ONCE_LOG("FMOD event project %s: not loaded (no sound)", A(1) ? AP(char, 1) : ""); r = ERR_FILE_NOTFOUND; break;
-        case EVS_GETEVENT: put(A(3), 0); r = E_NOTFOUND; if (E && A(1) && A(3)) r = ev_get(c, find_event(AP(char, 1)), A(2), AP(u32, 3)); break;
+        // without the mixer (sound=0) as real FMOD with FMOD_OUTPUTTYPE_NOSOUND: the project, its groups and events are made and answer OK, nothing is heard.
+        // (until 22.12 sound=0 refused the project: the exe then read EventProject 0 in SoundSample_LoadEventGroup 0xA83850 and faulted at 8.) G64_PLANT_FMOD_NOPROJECT=1: that old refusal, for the check's plant
+        case EVS_LOAD: { put(A(3), 0); static const bool plant = getenv("G64_PLANT_FMOD_NOPROJECT") != nullptr; if (plant && !E) { ONCE_LOG("FMOD event project %s: not loaded (plant)", A(1) ? AP(char, 1) : ""); r = ERR_FILE_NOTFOUND; break; } r = ev_load(c, A(1), A(3)); break; }
+        case EVS_GETEVENT: put(A(3), 0); r = E_NOTFOUND; if (A(1) && A(3)) r = ev_get(c, find_event(AP(char, 1)), A(2), AP(u32, 3)); break;
         case EVS_INIT: break; case EVS_UPDATE: tick(); break; case EVS_RELEASE: g_stop = true; if (E && !g_out) ma_engine_stop(&E->eng); break;
         case EVS_LISTENER: if (E && !A(1)) { static au::AuListener l{0, 0, {0, 0, 0}, {0, 0, 0}, {0, 0, 1}, {0, 1, 0}}; float* const d[4] = {l.pos, l.vel, l.fwd, l.up}; for (int i = 0; i < 4; ++i) if (A(2 + i)) memcpy(d[i], AP(void, 2 + i), 12); memcpy(g_ear, l.pos, 12); const au::AuListener r = l; post([r] { E->Listener(r); }); } break;
         default: gstop(&c, "FMOD event system method %d: not written", S);
@@ -168,16 +204,16 @@ template <int S> void evs(Cpu& c) {
 }
 template <int... I> void fill(u32 v, std::integer_sequence<int, I...>) { const Fn f[] = {evs<I>...}; for (int i = 0; i < kEvSysSlots; ++i) gp<u32>(v)[i] = host_fn("FMOD::EventSystem", f[i]); }
 }
-static DWORD WINAPI shut(void*) {   // films (they play through the mixer), sound thread, mixer, device
-    films_stop(); g_stop = true; if (g_qe) SetEvent(g_qe); for (HANDLE h : g_th) if (h) WaitForSingleObject(h, INFINITE); if (E) E->Shutdown(); return 0;
+static void shut() {   // films (they play through the mixer), sound thread, mixer, device
+    films_stop(); g_stop = true; g_qe.signal(); for (std::thread* t : g_th) if (t && t->joinable()) t->join(); if (E) E->Shutdown();
 }
 bool x32::sound_stop(u32 ms) {   // on a thread of its own: a lock held by the thread that leaves can only cost the time, never hang the exit
-    static std::atomic<bool> once; if (once.exchange(true)) return true; const HANDLE h = CreateThread(nullptr, 0, shut, nullptr, 0, nullptr); if (!h) return false;
-    const bool ok = WaitForSingleObject(h, ms) == WAIT_OBJECT_0; CloseHandle(h); glog("sound and films: %s", ok ? "closed in order" : "NOT closed in time"); return ok;
+    static std::atomic<bool> once; if (once.exchange(true)) return true; const auto done = std::make_shared<media::Event>();
+    try { std::thread([done] { shut(); done->signal(); }).detach(); } catch (...) { return false; } const bool ok = done->wait(ms); glog("sound and films: %s", ok ? "closed in order" : "NOT closed in time"); return ok;
 }
 float x32::sound_peak() { return E ? (float)E->outPeak : 0.f; }
 ma_engine* x32::sound_engine() { return E ? &E->eng : nullptr; }   // films
-bool x32::sound_record(const char* f) { if (g_wav) { fclose(g_wav); g_wav = nullptr; } return f && !fopen_s(&g_wav, f, "wb"); }   // tests: raw float stereo
+bool x32::sound_record(const char* f) { if (g_wav) { fclose(g_wav); g_wav = nullptr; } return f && (g_wav = media::open_wb(f)) != nullptr; }   // tests: raw float stereo
 // ---- event DLL
 IMPN(fmod_event, create, "_FMOD_EventSystem_Create@4", 1) { if (!A(0)) RET32(ERR_INVALID_PARAM); if (!g_evs) { const u32 v = gmalloc(4 * kEvSysSlots); fill(v, std::make_integer_sequence<int, kEvSysSlots>{}); g_evs = gmalloc(16, true); m32(g_evs) = v; engine_start(); if (!E) glog("FMOD: silent, no driver"); } *AP(u32, 0) = g_evs; RET32(OK); }
 // real DLL: 37 for this == NULL (always so without the mixer). I = the instance, p = index of the parameter
@@ -191,7 +227,7 @@ EV(e4, "?setPitch@Event@FMOD@@QAG?AW4FMOD_RESULT@@MW4FMOD_EVENT_PITCHUNITS@@@Z",
 EV(e5, "?setVolume@Event@FMOD@@QAG?AW4FMOD_RESULT@@M@Z", 2, I.vol = std::clamp(AF(1), 0.f, 1.f);)
 EV(e7, "?start@Event@FMOD@@QAG?AW4FMOD_RESULT@@XZ", 1, LIVE_ ev_start(I);)
 EV(e8, "?setPaused@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z", 2, LIVE_ const bool on = (A(1) & 0xFF) != 0; if (on != I.paused) { I.paused = on; if (on) for (auto& l : I.v) for (auto& v : l) if (v.ch) if (Chn* k = chn(v.ch)) { k->paused = true; k->st.paused = 1; put_chan(*k, au::CH_PAUSED); } })   // let go again by ev_update
-EV(e9, "?getParameter@Event@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVEventParameter@2@@Z", 3, const EDef& e = P_.e[I.def]; put(A(2), 0); for (u32 k = 0; k < e.p.size(); ++k) if (A(1) && !_stricmp(e.p[k].name.c_str(), AP(char, 1))) { put(A(2), A(0) - EVT + PAR + k); RET32(OK); } RET32(E_NOTFOUND);)
+EV(e9, "?getParameter@Event@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVEventParameter@2@@Z", 3, const EDef& e = P_.e[I.def]; put(A(2), 0); for (u32 k = 0; k < e.p.size(); ++k) if (A(1) && !media::icmp(e.p[k].name.c_str(), AP(char, 1))) { put(A(2), A(0) - EVT + PAR + k); RET32(OK); } RET32(E_NOTFOUND);)
 EV(e11, "?stop@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z", 2, LIVE_ ev_stop(I);)
 EV(e12, "?getNumParameters@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z", 2, put(A(1), (u32)I.par.size());)
 EV(e13, "?getParameterByIndex@Event@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVEventParameter@2@@Z", 3, put(A(2), 0); if (A(1) >= I.par.size()) RET32(ERR_INVALID_PARAM); put(A(2), A(0) - EVT + PAR + A(1));)

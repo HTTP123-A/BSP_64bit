@@ -65,7 +65,7 @@ template <Conv CC, class R, class... P> struct GuestFn<CC, R(P...)> {
 template <class T, class V> inline T fn_cast(V v) { if constexpr (is_guest_fn<T>::value) return T(v); else if constexpr (std::is_integral_v<V> && sizeof(V) == 4) return reinterpret_cast<T>((uintptr_t)(u32)v); else return reinterpret_cast<T>(v); }
 // ultra_x64.cpp. subst_guestfn.py writes port_protect for VirtualProtect: changes of the exe's code are logged, they do not reach the translation
 #ifdef _WIN32
-using ProtWord = unsigned long;                       // DWORD of VirtualProtect
+using ProtWord = unsigned long;                       // DWORD of VirtualProtect (_WIN32 only)   // lp64-ok: Windows branch, 4 bytes
 #else
 using ProtWord = unsigned int;                        // DWORD of the Linux host's windows.h (32 bits as on Windows; unsigned long is 64 there)
 #endif

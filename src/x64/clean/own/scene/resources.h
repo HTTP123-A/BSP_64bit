@@ -20,7 +20,7 @@ inline void include(Box& box, const Vec3& p) {
 
 // everything that is counted begins like this; function 1 of the table deletes the object
 struct ResourceItem { u32 table; s32 users; };
-inline void letGo(ResourceItem* item) { if (item && _InterlockedDecrement(reinterpret_cast<long*>(&item->users)) == 0) callVirtual(item, 0); }
+inline void letGo(ResourceItem* item) { if (item && _InterlockedDecrement(reinterpret_cast<WinLong*>(&item->users)) == 0) callVirtual(item, 0); }
 
 // ---- animation
 struct AnimationKey {

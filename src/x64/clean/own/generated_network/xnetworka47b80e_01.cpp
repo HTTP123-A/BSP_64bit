@@ -137,8 +137,6 @@ XLiveSystem* XLiveSystem_Construct(XLiveSystem* self) {
     self->field_174.sessionRecord_4.address = 0;
     self->field_174.sessionRecord_8.address = 0;
     self->field_180 = 0;
-    exe::XLiveMatchmaking_Construct(&self->field_184);
-    exe::XLiveHostQos_Construct(as<XLiveHostQos>(self->items_1AE8));
     self->field_1B9C = kTable_XLiveTaskStubPair;
     self->field_1BA0 = kTable_XLiveTaskStubPair;
     exe::function_BF7CD1(&self->field_1BA4, 4, 4, kFunction_XLiveTaskStub_Construct, kFunction_A43030);
@@ -150,7 +148,6 @@ XLiveSystem* XLiveSystem_Construct(XLiveSystem* self) {
     self->field_1BEC = 0;
     self->field_1BF0 = 0;
     self->field_1BF4 = 0;
-    exe::XLiveVoice_Construct(&self->field_1C24);
     self->field_1D40 = 0.8f;
     self->field_1D44 = 0;
     self->field_1D48 = 0.0f;
@@ -166,7 +163,6 @@ XLiveSystem* XLiveSystem_Construct(XLiveSystem* self) {
     exe::function_BF7CD1(&self->field_1F3C, 12, 16, kFunction_A446A0, kFunction_thunk_BSP_GameParticipantPairs_DestroyStorage);
     exe::function_BF7CD1(&self->field_1FFC, 24, 4, kFunction_XLiveTaskStubPair_Construct, kFunction_XLiveTaskStubPair_Destruct);
     exe::function_BF7CD1(&self->field_2064, 12, 4, kFunction_A446E0, kFunction_A44340);
-    exe::XLiveSession_Construct(&self->field_2098);
     auto* length_error_std = &self->field_2200;
     length_error_std->field_4.address = addressOf(exe::function_4C1F50());
     length_error_std->field_8 = 0;
@@ -431,171 +427,16 @@ void XLiveSystem_RefreshSessionRecords(XLiveSystem* self) {
 }
 
 // A488D0
-// to polish: block left with break, long
 Object_20* XLiveSystem_Update(XLiveSystem* self, s32 arg1) {
-    const s32 value = u8(callVirtual<s32>(self, 103 /* IsSystemLinkMode */));
-    if (self->field_220E != 0 && self->field_2098.field_158 != 2) {
-        exe::XLiveSession_Delete(&self->field_2098);
-        self->field_220E = 0;
-    }
-    do {
-        if (self->field_ED != 0 && u8(value) == 0) {
-            if (self->field_EF == 0) {
-                if (self->field_1AC0 != 4) break;
-            }
-            else if (self->field_1B74 != 4) break;
-            self->field_ED = 0;
-        }
-    } while (false);
-    do {
-        if (self->field_F0 == 0 && self->field_ED == 0 && u8(value) == 0 && self->field_EE != u8(value)) {
-            if (self->field_EF == 0) {
-                if (self->field_1AC0 != 12) break;
-            }
-            else if (self->field_1B74 != 4) break;
-            self->field_EE = 0;
-            exe::XLiveSystem_RefreshSessionRecords(self);
-        }
-    } while (false);
-    Object_38 local{};
-    Object_38 local2{};
-    struct { SessionRecord part; u8 rest[92]; } sessionRecord_{};
-    SessionRecord& sessionRecord = sessionRecord_.part;
-    do {
-        const s32 value_1AC0 = self->field_1AC0;
-        auto* xLiveMatchmaking = &self->field_184;
-        if (value_1AC0 != 1 && value_1AC0 != 2 && self->field_1AC0 != 3) {
-            const s32 value_1B74 = self->field_1B74;
-            if (value_1B74 != 1 && value_1B74 != 2 && value_1B74 != 3) {
-                if (self->field_ED == 0 || u8(value) == 0 || self->field_2210->field_1FE4 != 2) break;
-                auto* object = &self->field_174;
-                for (u32 i = 0u; i < exe::function_566310(object); ++i) {
-                    auto* result = exe::function_5663B0(object, i);
-                    auto* result2 = (*result).get();
-                    if (result2) callVirtual(result2, 0, {1});
-                }
-                exe::function_573C90(object);
-                auto* object2 = &g_E188A8->field_207C->field_A0;
-                local.field_0.address = addressOf(object2);
-                exe::function_783FA0(object2, &local2);
-                auto* child_4 = local2.field_4.get();
-                s32 value2 = 0;
-                bool leave = false;
-                for (;;) {
-                    auto* child_0 = local.field_0.get();
-                    auto* child_8 = child_0->field_8.get();
-                    if (child_0->field_4 > addressOf(child_8)) child_0 = local.field_0.get();
-                    if (child_4 == child_8) {
-                        leave = true;
-                        break;
-                    }
-                    auto* child_20 = child_4->field_0->field_20.get();
-                    exe::SessionRecord_Construct(&sessionRecord);
-                    const s32 value3 = s8(child_20->field_2A) - s8(child_20->field_29) - s8(child_20->field_28);
-                    if (value3 + s8(child_20->field_27) > 0) {
-                        sessionRecord.field_A0 = 0;
-                        std::memset(&sessionRecord.field_A2, 0, 98u);
-                        call(imported(kImport_MultiByteToWideChar), 0, {0, 0, child_20, s32(std::strlen(as<char>(child_20))), &sessionRecord.field_A0, 50});
-                        exe::WideString_AssignZ(&sessionRecord.field_8, &sessionRecord.field_A0);
-                        sessionRecord.field_24 = s8(child_20->field_25);
-                        sessionRecord.field_4 = u8(value2);
-                        sessionRecord.kind04.address = 0;
-                        sessionRecord.field_28 = s8(child_20->field_28);
-                        sessionRecord.field_2C = s8(child_20->field_27);
-                        sessionRecord.field_30 = 0;
-                        sessionRecord.field_48 = child_20->field_2D;
-                        sessionRecord.field_49 = child_20->field_2C;
-                        sessionRecord.items_4C[15] = child_20->field_70;
-                        sessionRecord.items_4C[16] = child_20->field_74;
-                        sessionRecord.items_4C[17] = child_20->field_78;
-                        sessionRecord.items_4C[18] = child_20->field_7C;
-                        sessionRecord.items_4C[19] = child_20->field_80;
-                        sessionRecord.items_4C[20] = child_20->field_84;
-                        auto* object3 = &child_20->field_30;
-                        s32 value4 = 0;
-                        do {
-                            sessionRecord.items_4C[value4] = object3->field_0;
-                            ++value4;
-                            object3 = advance(object3, 4);
-                        } while (value4 < 14);
-                        sessionRecord.field_3C = game::exe::fn::other::fn_7D0000;
-                        sessionRecord.field_38 = game::exe::fn::other::fn_7D0000;
-                        exe::function_575150(&self->field_174, &sessionRecord);
-                    }
-                    if (sessionRecord.field_20 >= 8u) exe::free(at<s32>(&sessionRecord, 12));
-                    child_4 = advance(child_4, 4);
-                    value2 = u8(value2 + 1);
-                }
-                if (leave) break;
-            }
-        }
-        s32 pollSearch{};
-        if (self->field_EF == 0) {
-            pollSearch = exe::XLiveMatchmaking_PollSearch(xLiveMatchmaking);
-        }
-        else {
-            pollSearch = exe::XLiveHostQos_Poll(as<XLiveHostQos>(self->items_1AE8));
-        }
-        if (pollSearch == 0) {
-            if (self->field_EE == u8(pollSearch) && self->field_ED != u8(pollSearch)) {
-                if (self->field_EF == u8(pollSearch)) {
-                    if (self->field_F0 == u8(pollSearch)) {
-                        exe::XLiveMatchmaking_ReleaseQosAndRelinkResults(xLiveMatchmaking);
-                        self->field_EE = 1;
-                        exe::XLiveSystem_RefreshSessionRecords(self);
-                        break;
-                    }
-                }
-                else {
-                    exe::XLiveHostQos_ReleaseAndRelinkEntries(as<XLiveHostQos>(self->items_1AE8));
-                }
-                self->field_EE = 1;
-            }
-            exe::XLiveSystem_RefreshSessionRecords(self);
-        }
-        else if (pollSearch < 0) {
-            if (self->field_EF == 0) {
-                exe::XLiveMatchmaking_Reset(xLiveMatchmaking);
-            }
-            else {
-                exe::XLiveHostQos_Cancel(as<XLiveHostQos>(self->items_1AE8));
-            }
-            self->field_ED = 0;
-        }
-    } while (false);
-    // A stale browser join has no screen to receive it.
     self->field_4C = 0;
     if (!callVirtual<bool>(self, 16 /* HasPlayers */)) callVirtual(self, 17 /* Copy */);
-    auto* xLiveSession = &self->field_2098;
-    exe::XLiveSession_PollOverlapped(xLiveSession);
-    const s32 value_158 = xLiveSession->field_158;
-    if ((value_158 == 4 || value_158 == 2) && self->field_220D == 0) self->field_220D = 1;
-    if (self->field_1C24.field_104 == 0) return nullptr;
-    auto* updateFriendsAndVoice = exe::XLiveSystem_UpdateFriendsAndVoice(self, arg1);
-    return updateFriendsAndVoice;
+    return nullptr;
 }
 
 // A48E90
 bool XLiveSystem_ClearByte4AndContinue_Slot1B4(XLiveSystem* self) {
     self->field_4 = 0;
     return true;
-}
-
-// A48F10
-XLiveVoice* XLiveVoice_Construct(XLiveVoice* self) {
-    self->field_78.address = 0;
-    self->field_7C = 0u;
-    self->field_80 = 0;
-    self->field_104 = 0;
-    self->field_70 = 0;
-    self->field_74 = 0;
-    self->field_10C = 0;
-    self->field_114 = -100;
-    self->field_118 = 0;
-    self->field_84 = 0;
-    self->items_C4[0] = 0;
-    self->field_108 = 0;
-    return self;
 }
 
 // A49000
@@ -675,7 +516,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveSystem_RefreshSessionRecords), "auto_network", "XLiveSystem_RefreshSessionRecords", GAME_MEMBER(XLiveSystem_RefreshSessionRecords)},
     {EXE_ROW(fn::network::XLiveSystem_Update), "auto_network", "XLiveSystem_Update", GAME_MEMBER(XLiveSystem_Update)},
     {EXE_ROW(fn::network::XLiveSystem_ClearByte4AndContinue_Slot1B4), "auto_network", "XLiveSystem_ClearByte4AndContinue_Slot1B4", GAME_MEMBER(XLiveSystem_ClearByte4AndContinue_Slot1B4)},
-    {EXE_ROW(fn::sound::BSP_XLiveVoice_Construct), "auto_network", "XLiveVoice_Construct", GAME_MEMBER(XLiveVoice_Construct)},
     {EXE_ROW(fn::sound::BSP_XLiveVoice_GetLocalChatData), "auto_network", "XLiveVoice_GetLocalChatData", GAME_MEMBER(XLiveVoice_GetLocalChatData)},
     {EXE_ROW(fn::sound::BSP_XLiveVoice_SubmitIncomingChatData), "auto_network", "XLiveVoice_SubmitIncomingChatData", GAME_MEMBER(XLiveVoice_SubmitIncomingChatData)},
     {EXE_ROW(fn::sound::BSP_XLiveVoice_ApplyTalkerPriority), "auto_network", "XLiveVoice_ApplyTalkerPriority", GAME_MEMBER(XLiveVoice_ApplyTalkerPriority)},
@@ -687,7 +527,6 @@ extern "C" const x32::Fn k3a_00A48450 = GAME_MEMBER(XLiveSystem_RefreshSessionRe
 extern "C" const x32::Fn k3a_00A49040 = GAME_MEMBER(XLiveVoice_SubmitIncomingChatData); extern "C" void k3_00A49040(x32::Cpu& c) { k3a_00A49040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49110 = GAME_MEMBER(XLiveVoice_ApplyTalkerPriority); extern "C" void k3_00A49110(x32::Cpu& c) { k3a_00A49110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49180 = GAME_MEMBER(XLiveVoice_SetMuteAllAndReapply); extern "C" void k3_00A49180(x32::Cpu& c) { k3a_00A49180(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A48F10 = GAME_MEMBER(XLiveVoice_Construct); extern "C" void k3_00A48F10(x32::Cpu& c) { k3a_00A48F10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

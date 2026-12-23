@@ -101,4 +101,7 @@
 #define HAVE_X86ASM 0
 #define HAVE_XFORM_ASM 0
 #define HAVE_XMM_CLOBBERS 0
+#ifndef _WIN32
+#include "config_linux.h"
+#endif
 #endif

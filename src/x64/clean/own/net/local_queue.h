@@ -7,6 +7,8 @@
 // One drain for both session kinds: alone (76C600, every message goes to the entity dispatcher 780670) and host (777850, the session's
 // own kinds first). The drain counts places, never keeps a pointer into the list: a send while handling may grow the list to a new
 // block (the exe kept a pointer into the freed one).
+// Sends come from the job threads of the fixed step at the same time (the exe's append counted with InterlockedIncrement): every look at
+// or change of the list is made under q.lock(), never while a handler runs (a handler sends into the same list).
 #pragma once
 #include <cstdint>
 
@@ -18,11 +20,17 @@ enum Outcome : int32_t {
     kDone = 2,     // handled: it leaves the queue and is freed once
 };
 
-// Q: size(), at(i), removeAt(i), setInsertAt(i), clearInsertAt(), live(), keepsWaiting(m), dropped(m), discard(m); deliver(m) -> Outcome.
+// drain: Q has lock() (a guard: the list is ours while it lives), size(), at(i), removeAt(i), setInsertAt(i), clearInsertAt(), live(),
+// keepsWaiting(m), dropped(m), discard(m); deliver(m) -> Outcome.
 template <class Q, class Deliver> void drain(Q& q, Deliver&& deliver) {
-    for (uint32_t i = 0; i < q.size();) {
-        const auto message = q.at(i);
-        q.setInsertAt(i + 1);                                              // a send while handling lands right behind this one
+    for (uint32_t i = 0;;) {
+        decltype(q.at(0)) message{};
+        {
+            const auto guard = q.lock();
+            if (i >= q.size()) break;
+            message = q.at(i);
+            q.setInsertAt(i + 1);                                          // a send while handling lands right behind this one
+        }
         int32_t outcome = kDone;
         if (q.live() && message) {
             outcome = deliver(message);
@@ -32,10 +40,26 @@ template <class Q, class Deliver> void drain(Q& q, Deliver&& deliver) {
                 outcome = kDone;
             }
         }
-        if (i >= q.size() || q.at(i) != message) continue;                 // the handler took it out itself (purge of an entity's messages)
-        q.removeAt(i);
+        {
+            const auto guard = q.lock();
+            if (i >= q.size() || q.at(i) != message) continue;             // the handler took it out itself (purge of an entity's messages)
+            q.removeAt(i);
+        }
         if (outcome == kDone && message) q.discard(message);
     }
+    const auto guard = q.lock();
     q.clearInsertAt();
+}
+
+// Q also: room(), grow() (room * 2 + 2, the old block freed), hasInsertAt(), insertAt(), placeAt(i, m) (moves i.. up by one, size + 1).
+// While a drain runs the message goes right behind the one being handled (and the place moves behind it), else to the end. A full list
+// grows in both cases (the exe grew it only in the first and wrote past the end of the block in the second).
+template <class Q, class M> void insert(Q& q, M message) {
+    const auto guard = q.lock();                                           // two job threads sending at once take turns
+    const bool nested = q.hasInsertAt();
+    const uint32_t at = nested ? q.insertAt() : q.size();                  // a place, counted before the list may move
+    if (q.size() == q.room()) q.grow();
+    q.placeAt(at, message);
+    if (nested) q.setInsertAt(at + 1);
 }
 }  // namespace net::local_queue

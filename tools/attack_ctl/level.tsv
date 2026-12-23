@@ -1,0 +1,14 @@
+# level.tsv - plane classes that bomb level and never dive (attack_ctl bomb choice: own row 7EE8F0, script PilotBomb 8A4F00); read by table_check.py,
+# which writes them into attack_ctl.tsv (role level) and attack_ctl_table.h (kLevelClasses).
+# The exe chooses the way to bomb by the plane's kind only: a plane of Type "LevelBomber" (kind 10h) gets the level-bomb order (E08F28, task 9B9030),
+# every other plane with bombs the dive-bomb order (E08F20, task 9C8C70 / 9C7710). A class listed here gets the level-bomb order instead and never
+# the dive; with a torpedo it keeps the torpedo order. type = its Type in vehicleclasses.lua (checked); a LevelBomber needs no row (the exe already),
+# a DiveBomber / Fighter / Kamikaze may not have one. Not listed on purpose: TBF Avenger (glide-bombed in 1943-45: keeps the dive task, attack_ctl
+# flies its dive row as a ~43 deg glide); B-25, G3M, G4M, B-17 (Type LevelBomber: level in the exe); fighters with bombs (dive).
+class	plane	type	source
+112	TBD	TorpedoBomber	TBD Devastator: no dive brakes; with a 1000 lb bomb it bombed level (Marshalls, Wake and Marcus raids, Feb-Mar 1942)
+125	PBY	LargeReconPlane	PBY Catalina: flying boat; level bombing (and low masthead runs at night), never a dive bomber
+162	B5N	TorpedoBomber	B5N Kate: torpedo or level bomber, no dive brakes (Pearl Harbor: 49 Kates level-bombed with 800 kg AP bombs from ~3000 m)
+163	B6N	TorpedoBomber	B6N Jill: torpedo bomber, level bombing with bombs; no dive brakes
+174	H6K	LargeReconPlane	H6K Mavis: flying boat; level bombing
+175	H8K	LargeReconPlane	H8K Emily: flying boat; level bombing

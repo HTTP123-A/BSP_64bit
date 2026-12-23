@@ -76,7 +76,7 @@ struct EffectHolder : Counted<CountedObject> {                               // 
     EffectHolder() { address = 0; }
     ~EffectHolder() { set(nullptr); }
 };
-inline CountedObject* handOver(CountedObject* description) { if (description) _InterlockedIncrement(reinterpret_cast<long*>(&description->users)); return description; }       // the starters let go of it
+inline CountedObject* handOver(CountedObject* description) { if (description) _InterlockedIncrement(reinterpret_cast<WinLong*>(&description->users)); return description; }       // the starters let go of it
 inline void startInWorld(EffectHolder& out, CountedObject* description, const Matrix& at) {
     fastcall<void*, ::game::exe::fn::effect::startAtMatrix>(&out, reinterpret_cast<const u32*>(owners::game<Ref<Game>>().get())[0x19EC / 4], handOver(description), &at, 0, 0);
 }

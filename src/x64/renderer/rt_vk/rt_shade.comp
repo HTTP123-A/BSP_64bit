@@ -1,0 +1,144 @@
+// rt_shade.comp - BSP RT side path (rt_vk.cpp): one ray-query compute pass per frame over the D3D11 depth buffer.
+//   MODE 1 = sun shadows -> r32f mask (1 lit .. 0 shadow);  MODE 2 = reflections of TLAS geometry on the sea -> rgba16f (rgb, a = weight)
+// glslangValidator -V --target-env vulkan1.2 -DMODE=1 --vn spv_shadow rt_shade.comp -o rt_shadow.spv.h
+#version 460
+#extension GL_EXT_ray_query : require
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_EXT_nonuniform_qualifier : require
+layout(local_size_x = 8, local_size_y = 8) in;
+
+layout(binding = 0) uniform accelerationStructureEXT tlas;
+layout(binding = 1) uniform sampler2D depthTex;
+#if MODE == 1
+layout(binding = 2, r32f) uniform writeonly image2D outImg;
+#else
+layout(binding = 2, rgba16f) uniform writeonly image2D outImg;
+#endif
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer Verts { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer Idx { uint i[]; };
+struct InstInfo { uint64_t vaddr; uint64_t iaddr; uint64_t uvaddr; uint rgba; uint tex; vec4 prev[3]; };   // tex: 0 opaque, n = alphaTex[n - 1]; prev: last frame's 3x4 rows
+layout(binding = 3, std430) readonly buffer Insts { InstInfo inst[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer Uvs { float u[]; };
+layout(binding = 4) uniform sampler2D alphaTex[64];
+layout(binding = 5, rgba16f) uniform writeonly image2D motionImg;   // q.w = 3: last frame's world position of the surface minus this one   // the game's alpha-tested textures (foliage, nets), partially bound
+// alpha-tested (non-opaque) candidate: interpolate the UV, the texture's alpha decides (the game's alpha test is ~0.5)
+bool alphaHit(rayQueryEXT rq) {
+    InstInfo ii = inst[rayQueryGetIntersectionInstanceCustomIndexEXT(rq, false)];
+    if (ii.tex == 0u) return true;
+    int prim = rayQueryGetIntersectionPrimitiveIndexEXT(rq, false); vec2 b = rayQueryGetIntersectionBarycentricsEXT(rq, false);
+    Idx ib = Idx(ii.iaddr); Uvs ub = Uvs(ii.uvaddr);
+    uint i0 = ib.i[prim * 3], i1 = ib.i[prim * 3 + 1], i2 = ib.i[prim * 3 + 2];
+    vec2 uv = vec2(ub.u[i0 * 2], ub.u[i0 * 2 + 1]) * (1.0 - b.x - b.y) + vec2(ub.u[i1 * 2], ub.u[i1 * 2 + 1]) * b.x + vec2(ub.u[i2 * 2], ub.u[i2 * 2 + 1]) * b.y;
+    return textureLod(alphaTex[nonuniformEXT(ii.tex - 1u)], uv, 0.0).a >= 0.5;
+}
+layout(push_constant) uniform PC {
+    mat4 invVP;     // D3D NDC (z 0..1, y up) -> world
+    vec4 cam;       // xyz camera
+    vec4 sun;       // xyz towards the sun, w = cos(cone half angle) for soft samples
+    ivec4 p;        // x rays, y frame, z width, w height
+    vec4 q;         // x water height, y bias (m), z bias per m of distance, w reflections: shadow ray at the hit
+} pc;
+
+uint pcg(uint v) { uint s = v * 747796405u + 2891336453u; uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u; return (w >> 22u) ^ w; }
+vec2 rnd2(uvec2 px, uint i) { uint h = pcg(px.x + pcg(px.y + pcg(i + uint(pc.p.y) * 7919u))); return vec2(h & 0xffffu, h >> 16) / 65536.0; }
+vec3 coneDir(vec3 d, float cosMax, vec2 u) {
+    float c = mix(1.0, cosMax, u.x), s = sqrt(max(0.0, 1.0 - c * c)), ph = 6.2831853 * u.y;
+    vec3 t = normalize(abs(d.y) < 0.99 ? cross(d, vec3(0, 1, 0)) : cross(d, vec3(1, 0, 0))), b = cross(d, t);
+    return normalize(t * (cos(ph) * s) + b * (sin(ph) * s) + d * c);
+}
+float g_hitT;   // debug (q.w = 2 in MODE 1): distance to the blocker
+bool occluded(vec3 o, vec3 d) {
+    rayQueryEXT rq;
+    rayQueryInitializeEXT(rq, tlas, gl_RayFlagsTerminateOnFirstHitEXT | gl_RayFlagsSkipClosestHitShaderEXT, 0xFF, o, 0.0, d, 1.0e5);
+    while (rayQueryProceedEXT(rq)) {   // only non-opaque (alpha-tested) geometry gets here; opaque triangles commit by themselves
+        if (rayQueryGetIntersectionTypeEXT(rq, false) == gl_RayQueryCandidateIntersectionTriangleEXT && alphaHit(rq)) rayQueryConfirmIntersectionEXT(rq);
+    }
+    bool hit = rayQueryGetIntersectionTypeEXT(rq, true) != gl_RayQueryCommittedIntersectionNoneEXT;
+    g_hitT = hit ? rayQueryGetIntersectionTEXT(rq, true) : 1.0e5;
+    return hit;
+}
+vec3 worldAt(ivec2 px, float z) {
+    vec2 uv = (vec2(px) + 0.5) / vec2(pc.p.zw);
+    vec4 w = pc.invVP * vec4(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, z, 1.0);
+    return w.xyz / w.w;
+}
+
+void main() {
+    ivec2 px = ivec2(gl_GlobalInvocationID.xy);
+    if (px.x >= pc.p.z || px.y >= pc.p.w) return;
+    float z = texelFetch(depthTex, px, 0).r;
+#if MODE == 1
+    if (z >= 1.0) { imageStore(outImg, px, vec4(1.0)); return; }
+    vec3 wp = worldAt(px, z);
+    // normal from the depth buffer (the neighbour with the smaller step on each axis, so edges do not tilt it); the ray starts off the
+    // surface along that normal by bias + bias per m of distance (D24 depth at 3 km is good to ~0.5 m; meshes of other LODs than the drawn one)
+    ivec2 sz = pc.p.zw - 1;
+    ivec2 pxr = min(px + ivec2(1, 0), sz), pxl = max(px - ivec2(1, 0), ivec2(0)), pxd = min(px + ivec2(0, 1), sz), pxu = max(px - ivec2(0, 1), ivec2(0));
+    vec3 wr = worldAt(pxr, texelFetch(depthTex, pxr, 0).r), wl = worldAt(pxl, texelFetch(depthTex, pxl, 0).r);
+    vec3 wd = worldAt(pxd, texelFetch(depthTex, pxd, 0).r), wu = worldAt(pxu, texelFetch(depthTex, pxu, 0).r);
+    vec3 dx = distance(wr, wp) < distance(wl, wp) ? wr - wp : wp - wl, dy = distance(wd, wp) < distance(wu, wp) ? wd - wp : wp - wu;
+    vec3 nrm = cross(dy, dx); float nl = length(nrm);
+    vec3 toCam = normalize(pc.cam.xyz - wp);
+    nrm = nl > 1e-12 ? nrm / nl : toCam; if (dot(nrm, toCam) < 0.0) nrm = -nrm;
+    float bias = pc.q.y + distance(wp, pc.cam.xyz) * pc.q.z;
+    // (no early "faces away from the sun" = shadow: the game's N.L does that, and depth normals on foliage are too noisy for it)
+    vec3 o = wp + nrm * bias + pc.sun.xyz * (0.25 * bias);
+    int n = max(pc.p.x, 1); float lit = 0.0;
+    for (int i = 0; i < n; i++) {
+        vec3 d = n == 1 ? pc.sun.xyz : coneDir(pc.sun.xyz, pc.sun.w, rnd2(uvec2(px), uint(i)));
+        lit += occluded(o, d) ? 0.0 : 1.0;
+    }
+    if (pc.q.w > 1.5) { occluded(o, pc.sun.xyz); imageStore(outImg, px, vec4(min(g_hitT / 256.0, 1.0))); return; }   // debug: distance to the blocker / 256 m
+    imageStore(outImg, px, vec4(lit / float(n)));
+    if (pc.q.w > 2.5) {   // object motion: the instance under the pixel (a ray from the eye to just past the surface), its object-space hit
+        vec3 dv = wp - pc.cam.xyz; float dl = length(dv);   // through last frame's transform
+        rayQueryEXT rq;
+        rayQueryInitializeEXT(rq, tlas, gl_RayFlagsSkipClosestHitShaderEXT, 0xFF, pc.cam.xyz, 0.0, dv / dl, dl * 1.01 + 0.5);
+        while (rayQueryProceedEXT(rq)) { if (rayQueryGetIntersectionTypeEXT(rq, false) == gl_RayQueryCandidateIntersectionTriangleEXT && alphaHit(rq)) rayQueryConfirmIntersectionEXT(rq); }
+        vec4 mo = vec4(0.0);
+        if (rayQueryGetIntersectionTypeEXT(rq, true) == gl_RayQueryCommittedIntersectionTriangleEXT) {
+            float t = rayQueryGetIntersectionTEXT(rq, true);
+            if (abs(t - dl) < max(0.5, dl * 0.01)) {   // the instance hit is the surface of this pixel (not a nearer one)
+                vec3 hw = pc.cam.xyz + dv / dl * t; mat4x3 w2o = rayQueryGetIntersectionWorldToObjectEXT(rq, true);
+                vec4 o = vec4(w2o * vec4(hw, 1.0), 1.0);
+                InstInfo ii = inst[rayQueryGetIntersectionInstanceCustomIndexEXT(rq, true)];
+                vec3 prevW = vec3(dot(ii.prev[0], o), dot(ii.prev[1], o), dot(ii.prev[2], o));
+                mo = vec4(prevW - hw, 1.0);
+            }
+        }
+        imageStore(motionImg, px, mo);
+    }
+#else
+    if (z >= 1.0) { imageStore(outImg, px, vec4(0.0)); return; }
+    vec3 wp = worldAt(px, z);
+    if (abs(wp.y - pc.q.x) > 0.5) { imageStore(outImg, px, vec4(0.0)); return; }   // not water
+    vec3 v = normalize(wp - pc.cam.xyz);
+    vec3 nrm = normalize(vec3(0.03 * sin(wp.x * 0.05 + wp.z * 0.031), 1.0, 0.03 * cos(wp.z * 0.045 - wp.x * 0.021)));   // stand-in for the ocean normal
+    int n = max(pc.p.x, 1); vec3 acc = vec3(0.0); float hits = 0.0;
+    for (int i = 0; i < n; i++) {
+        vec3 r = reflect(v, nrm);
+        if (n > 1) r = coneDir(r, 0.9985, rnd2(uvec2(px), uint(i)));   // glossy lobe ~3 deg
+        r.y = max(r.y, 0.01); r = normalize(r);
+        rayQueryEXT rq;
+        rayQueryInitializeEXT(rq, tlas, gl_RayFlagsOpaqueEXT, 0xFF, wp + nrm * 0.05, 0.0, r, 4000.0);
+        while (rayQueryProceedEXT(rq)) {}
+        if (rayQueryGetIntersectionTypeEXT(rq, true) != gl_RayQueryCommittedIntersectionTriangleEXT) continue;
+        InstInfo ii = inst[rayQueryGetIntersectionInstanceCustomIndexEXT(rq, true)];
+        int prim = rayQueryGetIntersectionPrimitiveIndexEXT(rq, true);
+        Idx ib = Idx(ii.iaddr); Verts vb = Verts(ii.vaddr);
+        uint i0 = ib.i[prim * 3], i1 = ib.i[prim * 3 + 1], i2 = ib.i[prim * 3 + 2];
+        vec3 p0 = vec3(vb.v[i0 * 3], vb.v[i0 * 3 + 1], vb.v[i0 * 3 + 2]);
+        vec3 p1 = vec3(vb.v[i1 * 3], vb.v[i1 * 3 + 1], vb.v[i1 * 3 + 2]);
+        vec3 p2 = vec3(vb.v[i2 * 3], vb.v[i2 * 3 + 1], vb.v[i2 * 3 + 2]);
+        mat4x3 o2w = rayQueryGetIntersectionObjectToWorldEXT(rq, true);
+        vec3 nw = normalize(mat3(o2w) * cross(p1 - p0, p2 - p0));
+        if (dot(nw, r) > 0.0) nw = -nw;
+        float l = max(dot(nw, pc.sun.xyz), 0.0);
+        if (pc.q.w > 0.5 && l > 0.0 && occluded(wp + r * rayQueryGetIntersectionTEXT(rq, true) + nw * 0.05, pc.sun.xyz)) l = 0.0;
+        acc += unpackUnorm4x8(ii.rgba).rgb * (0.3 + 0.7 * l); hits += 1.0;
+    }
+    float f = 0.02 + 0.98 * pow(1.0 - max(dot(-v, nrm), 0.0), 5.0);   // Schlick, water F0 0.02
+    imageStore(outImg, px, vec4(hits > 0.0 ? acc / hits : vec3(0.0), hits / float(n) * (0.15 + 0.85 * f)));
+#endif
+}

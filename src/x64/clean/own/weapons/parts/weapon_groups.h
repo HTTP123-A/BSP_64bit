@@ -5,7 +5,9 @@
 //   00548410 StepGroup, 005484B0 SelectGroup, 00545370 / 00545B80 / 00545E50 who holds a group, 009542B0 Unit_HasWeaponGroup,
 //   00545410 SetUnitGroupRoles, 00548300 UpdateGroupSight; 00954210 / 00959C20 the gun-aim message (missile filter); 005484F0 keys 5 / 6 / G;
 //   the names of 008BE2F0 GetPlayerActWeapon and the HUD line of 00648C20.
-// Proved offline against the machine code (transcriptions and the 32-bit ports): clean/tests/weapon_groups (run.py). NOT tried in the game yet.
+// Proved offline against the machine code (transcriptions and the 32-bit ports): clean/tests/weapon_groups (run.py). In the game: the flight msl3
+// (groups 6 and 7 of a ship, two missiles each) passed on B10.107, B20.2, B20.33, B20.53 and B20.7. Planes (keys 5 / 6 / G on the player's jet,
+// planeMissileKeys) and the submarine key 5 (smartweapons.lua) came 23.12: offline only until their flight (tools/win4060/flights).
 //
 // Style: template <class E> on an environment (e.r8 / r32 / rf / w32, e.call(fn, ecx, args, n, kind).eax), so the same code runs in the game
 // (weapon_groups.cpp: GameMemory) and in the offline test (a fake world that records every call).
@@ -97,11 +99,15 @@ constexpr u32 vehicleClassId = weapons::missile::kVehicleIdAt, vehicleClassName 
 }  // namespace at
 
 // ---- missiles. The vehicle classes of the mod (scripts\global\smartweapons.lua SmartMissile / SamProfiles, MOD design annex A).
-// Ohka (156) and Funryu (370) are DummyKamikazePlanes too but not in these lists: they stay bombs.
+// Ohka (156) and Funryu (370) are DummyKamikazePlanes too but piloted bombs: kamikaze planes, never a missile group (owner 23.12), on a ship or
+// a plane; missileGroupOfClass / planeGroupOfClass say so first, whatever the lists below hold.
+constexpr s32 kPilotedBombs[] = {156, 370};
+constexpr bool isPilotedBomb(s32 id) { for (s32 m : kPilotedBombs) if (m == id) return true; return false; }
 constexpr s32 kAntiShipMissiles[] = {970, 972, 980, 981, 983, 994, 995, 1000, 1001, 1013, 1014, 1015};
 constexpr s32 kSamMissiles[] = {973, 997, 998};
 constexpr s32 kAirMissiles[] = {1000, 1001, 1010, 1011, 1026, 1029};   // released by planes (AGM-109/Kh-55 air, AAMs): no ship group, not SAM targets
 constexpr u32 missileGroupOfClass(s32 id) {
+    if (isPilotedBomb(id)) return 0;
     for (s32 m : kAntiShipMissiles) if (m == id) return (u32)WeaponGroup::AntiShip;
     for (s32 m : kSamMissiles) if (m == id) return (u32)WeaponGroup::Sam;
     return 0;
@@ -129,6 +135,114 @@ constexpr bool isOtherMissile(s32 id) {
     return isListed(std::begin(kSamMissiles), std::end(kSamMissiles), id) || isListed(std::begin(kAirMissiles), std::end(kAirMissiles), id);
 }
 template <class E> inline u32 missileGroupOf(E& e, u32 gun) { const s32 id = missileClassOf(e, gun); return id < 0 ? 0 : missileGroupOfClass(id); }
+
+// ---- the player's plane (owner 23.12: aircraft missiles in the same 5 / 6 / G scheme). A plane has no group screen: its weapons are the types
+// of its racks (BombRack / MultipleBombRack; one type = one DeviceClass, as the asm WPNCYCLE6 counts them), and the type it releases is the
+// selection word of that asm (125500Ch, read by planes/plane_step.cpp releaseNext and missiles/aam_lock.cpp). Group 6 = its air-to-surface
+// missiles, 7 = its air-to-air missiles; bombs, rockets, torpedoes and the piloted bombs (Ohka, Funryu) are in no missile group. A plane with
+// no missile (every WW2 plane) has no group: its keys change nothing. Pure memory reads; weapon_groups.cpp planeMissileKeys writes the choice.
+constexpr s32 kAirToAirMissiles[] = {1010, 1011, 1026, 1029};          // AIM-9, R-33, AIM-54, AIM-120C (aam_lock.h kAirToAir + the Phoenix)
+constexpr u32 planeGroupOfClass(s32 id, bool missileShot) {
+    if (id < 0 || isPilotedBomb(id)) return 0;
+    if (isListed(std::begin(kAirToAirMissiles), std::end(kAirToAirMissiles), id)) return (u32)WeaponGroup::Sam;
+    if (missileShot || isListed(std::begin(kAirMissiles), std::end(kAirMissiles), id) ||
+        isListed(std::begin(kAntiShipMissiles), std::end(kAntiShipMissiles), id))
+        return (u32)WeaponGroup::AntiShip;
+    return 0;
+}
+namespace at {
+constexpr u32 rackAmmunition = 1016, rackHang = 72, hangNext = 68, rackReserve = 1156;   // Gun +3F8h; BombRack +48h, item +44h, +484h (wpn.cpp Legacy32_Device)
+constexpr u32 deviceName = 84, deviceRepeatTime = 224;                                        // DeviceClass +54h Name, +E0h RepeatTime (asm GroupOf)
+}  // namespace at
+constexpr u32 kRackTables[] = {game::exe::vtable::BombRack, game::exe::vtable::MultipleBombRack};
+constexpr int kMostPlaneTypes = 8, kMostRackParts = 200, kMostHanging = 64;   // the asm's limits (ENUM)
+struct PlaneType {
+    u32 cls = 0;        // DeviceClass of the racks (the selection word holds it)
+    u32 vehicle = 0;    // VehicleClass the rack launches, 0 = none (a bomb)
+    s32 id = -1;        // its Lua id
+    u32 group = 0;      // 6 / 7, 0 = no missile group
+    s32 ammo = 0;       // reserve + hanging, as the asm counts
+};
+struct PlaneTypes {
+    PlaneType type[kMostPlaneTypes];
+    int count = 0;
+    int find(u32 cls) const { for (int i = 0; i < count; ++i) if (type[i].cls == cls) return i; return -1; }
+    bool any(u32 group) const { for (int i = 0; i < count; ++i) if (type[i].group == group) return true; return false; }
+    bool anyMissile() const { return any((u32)WeaponGroup::AntiShip) || any((u32)WeaponGroup::Sam); }
+};
+template <class E> inline bool isRack(E& e, u32 part) { const u32 t = e.r32(part); for (u32 r : kRackTables) if (t == r) return true; return false; }
+// the shot a rack releases: its own ammunition (as aam_lock.cpp reads it), else its class's
+template <class E> inline u32 rackShotOf(E& e, u32 rack) {
+    u32 ammo = e.r32(rack + at::rackAmmunition);
+    if (!ammo) { const u32 cls = e.r32(rack + at::gunClass); ammo = cls ? e.r32(cls + at::classAmmunition) : 0; }
+    return ammo ? e.r32(ammo + at::ammunitionShot) : 0;
+}
+template <class E> inline PlaneTypes planeTypes(E& e, u32 plane) {
+    PlaneTypes out;
+    int budget = kMostRackParts;
+    for (u32 rack = plane ? e.r32(plane + at::unitFirstGun) : 0; rack && --budget != 0; rack = e.r32(rack + at::gunNext)) {
+        if (!isRack(e, rack)) continue;
+        const u32 cls = e.r32(rack + at::gunClass);
+        if (!cls) continue;
+        int i = out.find(cls);
+        if (i < 0) {
+            if (out.count >= kMostPlaneTypes) continue;
+            PlaneType& t = out.type[i = out.count++];
+            t.cls = cls;
+            const u32 shot = rackShotOf(e, rack);
+            const s32 kind = shot ? (s32)e.r32(shot + at::shotKind) : -1;
+            const int64_t field = shot ? weapons::missile::vehicleFieldOf(kind) : -1;
+            t.vehicle = field < 0 ? 0 : e.r32(shot + (u32)field);
+            t.id = t.vehicle ? (s32)e.r32(t.vehicle + at::vehicleClassId) : -1;
+            t.group = planeGroupOfClass(t.id, kind == weapons::missile::kMissileShot);
+        }
+        const s32 reserve = (s32)e.r32(rack + at::rackReserve);
+        s32 ammo = reserve > 0 ? reserve : 0;
+        int left = kMostHanging;
+        for (u32 h = e.r32(rack + at::rackHang); h && left-- > 0; h = e.r32(h + at::hangNext)) ++ammo;
+        out.type[i].ammo += ammo;
+    }
+    return out;
+}
+// the asm's group of a type (WPNCYCLE6 GroupOf, its word 12550B4h): 1 bombs (RepeatTime below 1 s), 3 a name "AIM-" / "R-33", else 2
+template <class E> inline u32 asmCategoryOf(E& e, u32 cls) {
+    if (e.rf(cls + at::deviceRepeatTime) < 1.0f) return 1;                 // the asm compares the float's bits with 1.0f's: the same for every RepeatTime
+    const u32 name = e.r32(cls + at::deviceName);
+    if (!name) return 2;
+    const auto startsWith = [&](const char* head) { for (u32 i = 0; i < 4; ++i) if (e.r8(name + i) != (u8)head[i]) return false; return true; };
+    return startsWith("AIM-") || startsWith("R-33") ? 3 : 2;
+}
+// what a key asks of the plane
+enum class PlaneKey : u8 { AntiShip, Sam, Cycle, Leave };
+// the type that key selects; selected = index of the type selected now (-1 none). -1 = nothing changes.
+//   AntiShip / Sam (5 / 6, 3): the next type of that group with ammunition after the selected one (the first when the selection is in another
+//     group); none with ammunition: its first type (the asm says EMPTY); the group not carried: -1.
+//   Cycle (G): the next type of the selected type's missile group; outside a missile group the first one of group 6, else 7 (a pad has no 5 / 6).
+//   Leave (1 / 2): the first type of no missile group with ammunition (bombs, rockets), else of no missile group; none: -1.
+inline int planePick(const PlaneTypes& t, int selected, PlaneKey key) {
+    const u32 current = selected >= 0 && selected < t.count ? t.type[selected].group : 0;
+    u32 group = 0;
+    switch (key) {
+    case PlaneKey::AntiShip: group = (u32)WeaponGroup::AntiShip; break;
+    case PlaneKey::Sam: group = (u32)WeaponGroup::Sam; break;
+    case PlaneKey::Cycle: group = current ? current : t.any((u32)WeaponGroup::AntiShip) ? (u32)WeaponGroup::AntiShip : (u32)WeaponGroup::Sam; break;
+    case PlaneKey::Leave: group = 0; break;
+    }
+    int firstOfGroup = -1;
+    for (int i = 0; i < t.count; ++i)
+        if (t.type[i].group == group) { firstOfGroup = i; break; }
+    if (firstOfGroup < 0) return -1;
+    if (key == PlaneKey::Leave) {
+        for (int i = 0; i < t.count; ++i) if (t.type[i].group == 0 && t.type[i].ammo > 0) return i;
+        return firstOfGroup;
+    }
+    int c = current == group ? selected : -1;                                 // same group: go on after the selected type
+    for (int left = t.count; left > 0; --left) {
+        if (++c >= t.count) c = 0;
+        if (t.type[c].group == group && t.type[c].ammo > 0) return c;
+    }
+    return firstOfGroup;
+}
 
 // e.call through the environment: result in al / eax
 template <class E> inline u32 callAl(E& e, u32 fn, u32 self, std::initializer_list<u32> a) { return e.call(fn, self, a.begin(), (int)a.size(), 1).eax & 0xFF; }
@@ -411,6 +525,13 @@ template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {
 }
 // the HUD line of the screen's group 6 / 7 (weapon_groups.cpp; used by 00648C20); nullptr for the other groups
 const char* missileHudText(u32 screen);
+// keys 5 / 6 / G (and 3, 1 / 2) on the player's plane: called every frame of the plane's HUD (missiles/aam_lock.cpp) and of the bomber's group
+// screen (005484F0). Changes the jet's selected type (planePick); a plane without missiles: nothing. true = a key was taken this frame.
+bool planeMissileKeys(u32 plane);
+// ours ([scale_fire] shells=1): the HUD line of the artillery group with the kind of shell; nullptr = the game's line
+const char* artilleryHudText(u32 screen);
+// the same as the text the HUD assigns (00648C20 case 3): our line, else `stock` (the lockit key of the game)
+u32 artilleryHudLine(const void* screen, u32 stock);
 // 00547A20 (the sight icons of the stock groups 2..5, one per gun of the group): is this gun a missile launcher of group 6 / 7? Then it is no gun of a stock
 // group whatever its device Function says (Harpoon = TORPEDO, Tomahawk = LIGHTARTILLERY, SM-2 = FLAK). = missileGroupOf(gun) != 0, the test of gunMatches
 // and missileAccepts, so an icon is drawn exactly for the guns Unit_HasWeaponGroup and the aim message give to the group. Reads memory only (weapon_groups.cpp).

@@ -1,0 +1,19 @@
+{
+ "_note": "Copy to local.json.release in the main checkout (the folder that holds .git). Git ignores that name: it holds the paths and hosts of one PC.",
+ "tree": "<release tree: the worktree that builds releases; its out/ holds packages, flights and the state files>",
+ "main": "<main checkout>",
+ "game": "<installed game folder>",
+ "game_exe": "<reference exe for BSP_GAME_EXE>",
+ "dlss_sdk": "<NVIDIA DLSS SDK folder (include/, lib/Windows_x86_64/): given to player.py and pack_player.py as BSP_DLSS_SDK; left out = no DLSS>",
+ "mod": "<MOD folder: tools, install log, dash>",
+ "playing": "<main checkout>/tools/build/playing.py",
+ "install_pkg": "<install_pkg.sh>",
+ "install_bundle": "<install_bundle.py>",
+ "flight_tools": ["<tools/win4060 folders, the first that has machines/*.env is used>"],
+ "overlays": {"usn10": "<test scripts of the Guadalcanal flight>", "msl3": "<test scripts of the missile flight>"},
+ "handoff": "<pattern of the handoff files, the newest gets one line>",
+ "status": "<g2_status.txt>",
+ "web": "<user@host:folder>",
+ "private": ["<regex of names and hosts that must never reach the page or the page>"],
+ "private_tree": ["<the same for the published source tree>"]
+}

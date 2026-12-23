@@ -5,6 +5,8 @@
 #include "imp.h"
 #include "live.h"
 #include "films/film_play.h"
+#include "audio/media_os.h"
+#include <filesystem>
 #include <map>
 using namespace x32; using namespace films;
 namespace {
@@ -12,9 +14,9 @@ struct BINK { u32 width, height, frames, frameNum, last, rate, rateDiv, rest[249
 std::mutex g_m; std::map<u32, std::unique_ptr<Film>> g_f; std::vector<int> g_tracks = {0}; Dll g_dll; int g_state; struct Blank { double t0, period; bool paused; }; std::map<u32, Blank> g_blank;   // the stand-ins
 int on() { static const int v = live("films", 0); return v; }
 bool start() {
-    if (g_state) return g_state == 1; g_state = 2; std::wstring d(x32::home().begin(), x32::home().end());   // runtime/home.cpp
-    for (const wchar_t* t : {L"bink64.dll", L"imports\\films\\bink64\\bink64.dll", L"..\\..\\imports\\films\\bink64\\bink64.dll"}) { const std::wstring p = d + t; wchar_t q[MAX_PATH]; if (GetFileAttributesW(p.c_str()) == INVALID_FILE_ATTRIBUTES || !GetFullPathNameW(p.c_str(), MAX_PATH, q, nullptr)) continue; if (g_dll.load(q)) { g_state = 1; glog("films: %ls", q); return true; } }
-    glog("films: bink64.dll is missing or not usable. It belongs beside boot.exe or in imports\\films\\bink64. All films are skipped"); return false;
+    if (g_state) return g_state == 1; g_state = 2; namespace fs = std::filesystem; const fs::path d(x32::home());   // runtime/home.cpp
+    for (const char* t : media::kBinkLib) { std::error_code e; const fs::path p = fs::absolute(d / t, e); if (e || !fs::is_regular_file(p, e)) continue; if (g_dll.load(p.c_str())) { g_state = 1; glog("films: %s", media::utf8(p.wstring()).c_str()); return true; } }
+    glog("films: %s is missing or not usable. It belongs beside boot.exe or in imports/films/bink64. All films are skipped", media::kBinkLib[0]); return false;
 }
 Film* film(Cpu& c, const char* what) { auto k = g_f.find(A(0)); if (k != g_f.end()) return k->second.get(); if (A(0)) gstop(&c, "Bink: %s without an open film", what); return nullptr; }
 void head(u32 g, const Film& f) { BINK& b = *gp<BINK>(g); b.width = f.b.width; b.height = f.b.height; b.frames = f.b.frames; b.frameNum = f.frame; b.last = f.last; b.rate = f.b.rate; b.rateDiv = f.b.rateDiv; }
@@ -24,7 +26,7 @@ void x32::films_stop() { std::lock_guard l(g_m); g_f.clear(); }   // ends their 
 IMPN(binkw32, open, "_BinkOpen@8", 2) {
     if (!A(0) || (A(1) & 0x04800000)) { glog("BinkOpen (handle): not written"); RET32(0); }   // the exe opens by name only
     std::lock_guard l(g_m); if (!on()) RET32(blank(AP(char, 0), "films are off")); if (!start()) RET32(blank(AP(char, 0), "no bink64.dll"));
-    const std::wstring p = mapped(file_in(A(0)), false); const HANDLE h = CreateFileW(p.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr); if (h == INVALID_HANDLE_VALUE) RET32(blank(AP(char, 0), "no such file"));
+    const FileHandle h = media::open_film(mapped(file_in(A(0)), false)); if (h == kNoFile) RET32(blank(AP(char, 0), "no such file"));
     auto f = std::make_unique<Film>(g_dll); if (!f->open(h, g_tracks, on() == 2 ? nullptr : sound_engine())) RET32(blank(AP(char, 0), "not a film we can play"));
     const u32 g = gmalloc(sizeof(BINK), true); head(g, *f); glog("BinkOpen %s: %ux%u, %u frames, %s", AP(char, 0), f->b.width, f->b.height, f->b.frames, f->sndOk ? "with sound" : f->b.tracks.empty() ? "has no sound" : "sound off"); g_f[g] = std::move(f); RET32(g);
 }

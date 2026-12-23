@@ -192,7 +192,7 @@ struct Pdh {
         buf.resize(bytes + 64);
         auto* it = (PDH_FMT_COUNTERVALUE_ITEM_W*)buf.data();
         if (PdhGetFormattedCounterArrayW(c, PDH_FMT_DOUBLE | PDH_FMT_NOCAP100, &bytes, &n, it) != ERROR_SUCCESS) return false;
-        wchar_t pre[32]; swprintf_s(pre, L"pid_%lu_", (unsigned long)pid); const size_t pl = wcslen(pre);
+        wchar_t pre[32]; swprintf_s(pre, L"pid_%u_", (unsigned)pid); const size_t pl = wcslen(pre);
         struct E { wchar_t type[24]; double v; }; E eng[16]; int ne = 0;
         procMax = 0; proc3d = 0; all3d = 0;
         for (DWORD i = 0; i < n; i++) {

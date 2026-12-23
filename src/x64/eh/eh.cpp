@@ -1,7 +1,9 @@
 // eh.cpp - RaiseException and RtlUnwind for guest code: the x86 algorithm of ntdll on the real guest chain. C++ try/catch on top of it is the exe's own CRT.
 #include "eh.h"
 #include <windows.h>
+#if defined(_WIN32)
 #include <processthreadsapi.h>
+#endif
 namespace x32 {
 static const u32 END = 0xFFFFFFFFu;
 void ctx_fill(Cpu& c, G_Ctx* x, u32 eip, u32 esp) {
@@ -53,8 +55,12 @@ IMP(kernel32, RaiseException, 4) {
     const u32 sp = c.esp, code = A(0), fl = A(1), n = A(2), v = A(3), ret = m32(sp), r = (sp - sizeof(G_Rec) - sizeof(G_Ctx)) & ~15u, x = r + sizeof(G_Rec); auto* q = gp<G_Rec>(r); memset(q, 0, sizeof *q);
     q->code = code; q->flags = fl & XF_NONCONT; q->addr = ret; if (v) { q->n = n > 15 ? 15 : n; for (u32 i = 0; i < q->n; ++i) q->info[i] = m32(v + 4 * i); }
     if (code == 0x406D1388u && q->n >= 3 && q->info[0] == 0x1000 && q->info[1]) {                   // thread name for a debugger: pass it on to the host thread
+#if defined(_WIN32)
         wchar_t w[64]; const DWORD id = q->info[2]; if (MultiByteToWideChar(CP_ACP, 0, gp<char>(q->info[1]), -1, w, 64)) if (HANDLE h = id == 0xFFFFFFFFu ? GetCurrentThread() : OpenThread(THREAD_SET_LIMITED_INFORMATION, 0, id)) { SetThreadDescription(h, w); if (id != 0xFFFFFFFFu) CloseHandle(h); }
-    } else { static long shown; if (shown < 40 && InterlockedIncrement(&shown) <= 40) glog("guest exception %08X %s raised at %08X", code, cxx_name(q), ret); }
+#else   // Linux boot: the name of this thread only (15 characters), other threads keep theirs
+        if (q->info[2] == 0xFFFFFFFFu || q->info[2] == GetCurrentThreadId()) { char n[16]; snprintf(n, sizeof n, "%s", gp<char>(q->info[1])); pthread_setname_np(pthread_self(), n); }
+#endif
+    } else { static LONG shown; if (shown < 40 && InterlockedIncrement(&shown) <= 40) glog("guest exception %08X %s raised at %08X", code, cxx_name(q), ret); }
     ctx_fill(c, gp<G_Ctx>(x), ret, sp + 20); c.esp = r;
     if (!dispatch(c, r, x)) unhandled(c, r, x);
     c.esp = sp;

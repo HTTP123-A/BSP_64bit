@@ -140,8 +140,7 @@ void MultiMainMenu_StartHosting() {
     g_E08701 = 0;
     g_E08718 = 0;
     g_E08720 = 0;
-    exe::Session_SetMode(g_E188A8 + 7920, 2);
-    exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 26);
+    // by hand 22.12 (N1 5c): no client session (role 2) any more; this screen is not built since N1 step 4 (5E6D90)
     const s32 value_4D = g_F8A2FC->field_4D;
     Object_17* object = pointer<Object_17>(g_E188A8 + 8176);
     object->field_29 = 0;
@@ -173,12 +172,7 @@ void MultiMainMenuScreen_OnListboxActivate(MultiMainMenuScreen* self, s32 extra,
         if (selectedData == 0) {
             exe::MultiMainMenu_StartHosting();
         }
-        else if (selectedData == 1) {
-            g_E08701 = 0;
-            g_E08700 = 0;
-            g_E19610 = 2;
-            exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 16);
-        }
+        // by hand 22.12 (N1 5c): entry 1 joined as a client (role 2), which is gone
         else if (selectedData == 2) exe::MultiMainMenu_OpenFriends();
     }
     else if (guiListbox == self->guiListbox_18.get()) {

@@ -95,7 +95,7 @@ inline Verdict Decide(const Facts& f) {
     return Verdict::Clip;
 }
 
-struct Stats { long applies = 0, releases = 0, restored = 0, keyHolds = 0, menuLoops = 0, foreign = 0, cursorFlips = 0, failed = 0; };
+struct Stats { int32_t applies = 0, releases = 0, restored = 0, keyHolds = 0, menuLoops = 0, foreign = 0, cursorFlips = 0, failed = 0; };
 
 class Clipper {
 public:
@@ -284,7 +284,7 @@ private:
     Verdict last_ = Verdict::Off;
     bool timer_ = false, clipped_ = false, hold_ = false, holdUp_ = false, sizing_ = false, menuLoop_ = false;
     bool cursorHidden_ = false;
-    long lines_ = 0;
+    int32_t lines_ = 0;
 };
 
 }  // namespace mclip

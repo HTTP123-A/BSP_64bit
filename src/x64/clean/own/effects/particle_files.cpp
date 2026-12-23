@@ -2,12 +2,13 @@
 #include "particle_kinds.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
+#include "../weapons/scale_fire.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace effects {
 namespace {
 template <class KIND> KIND* newKind(u32 bytes = sizeof(KIND)) { return static_cast<KIND*>(std::memset(allocate(bytes), 0, bytes)); }
-void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0); }
+void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<WinLong*>(&object->users)) == 0) callVirtual(object, 0); }
 void end(CountedObject* object) { call(exe::fn::counted::end, object); }
 
 constexpr CurveName<EmitterKind> kEmitterCurves[] = {
@@ -154,7 +155,7 @@ void LayerKind::construct(const String& newName, SystemKind* owner) {
     setRef(system, owner);
     unknown2C = 1;
     appearsAt = appearsWithin = vanishesWithin = 0.0f;
-    vanishesAt = 5000.0f;
+    vanishesAt = ::scale_fire::settings().fxFade;                       // the game's 5000 m; ours [scale_fire] fx_fade: splashes of shells at 10+ km stay seen
 }
 void LayerKind::destroy() {
     table = exe::vtable::EffectsLayer;

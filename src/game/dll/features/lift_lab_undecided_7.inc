@@ -149,7 +149,6 @@
 {::game::exe::fn::network::BSP_NetworkPacketStatistics_WriteCsvRow, "net_lift", 4}, // BSP_NetworkPacketStatistics_WriteCsvRow
 {::game::exe::fn::network::BSP_NetworkPacketStatistics_StartCsvLog, "net_lift", 4}, // BSP_NetworkPacketStatistics_StartCsvLog
 {::game::exe::fn::network::BSP_NetworkPacketStatistics_FrameUpdate, "net_lift", 4}, // BSP_NetworkPacketStatistics_FrameUpdate
-{::game::exe::fn::network::BSP_NetworkPacketStatistics_Construct, "net_lift", 4}, // BSP_NetworkPacketStatistics_Construct
 {::game::exe::fn::planes::exitMessage, "net_lift", 4}, // BSP_SessionMessage_UNITEXITED_Construct
 {::game::exe::fn::network::SessionMessageByteVec3Word_ReadBits, "net_lift", 4}, // BSP_SessionMessageByteVec3Word_ReadBits
 {::game::exe::fn::network::BSP_MultiGlobals_LoadLobbyTables, "net_lift", 4}, // BSP_MultiGlobals_LoadLobbyTables
@@ -176,7 +175,6 @@
 {::game::exe::fn::network::BSP_cNetworkClient_LeaveLocalPlayer, "net_lift", 4}, // BSP_cNetworkClient_LeaveLocalPlayer
 {::game::exe::fn::network::BSP_cNetworkClient_Open, "net_lift", 4}, // BSP_cNetworkClient_Open
 {::game::exe::fn::network::BSP_NetworkConsoleSend_SetLatencyProfile, "net_lift", 4}, // BSP_NetworkConsoleSend_SetLatencyProfile
-{::game::exe::fn::network::BSP_NetworkConsoleChannel_WriteAckHeader, "net_lift", 4}, // BSP_NetworkConsoleChannel_WriteAckHeader
 {::game::exe::fn::network::BSP_NetworkConsoleChannel_RequestDisconnect, "net_lift", 4}, // BSP_NetworkConsoleChannel_RequestDisconnect
 {::game::exe::fn::network::BSP_NetworkConsoleChannel_EstimateLatency, "net_lift", 4}, // BSP_NetworkConsoleChannel_EstimateLatency
 {::game::exe::fn::network::BSP_NetworkConsoleChannel_ProcessAcks, "net_lift", 4}, // BSP_NetworkConsoleChannel_ProcessAcks

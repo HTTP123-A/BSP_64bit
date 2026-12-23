@@ -6,6 +6,9 @@
 #include "../../shared/strings.h"
 #include "weapon_groups.h"
 #include "target_pick.h"
+#include "../shell_kinds.h"
+#include "../scale_fire.h"
+#include <cstdio>
 #include <cstring>
 
 namespace weapons::groups {
@@ -161,6 +164,47 @@ void applyAim(x32::Cpu& c) {
     c.edx = edx;
     c.esp = stack + 8;
 }
+// ---- ours ([scale_fire] shells=1, shell_kinds.h): the kinds of shell of the player's ship
+const Shot* normalShellOf(Gun& gun) {                                     // the default class of a gun that fires shells, else null
+    const Ammunition* ammunition = gun.ammunition.get();
+    const Shot* shot = ammunition ? ammunition->shot.get() : nullptr;
+    return shot && shot->kind >= 4 && shot->kind <= 7 ? shot : nullptr;  // 4..7: shells (shots_types.h)
+}
+template <class F> void forShellGuns(const Unit* unit, F f) {             // f(gun, default class, family) for the guns with more than one kind
+    guns::forParts(unit, kGunKind, [&](Gun& gun) {
+        shell_kinds::Family family;
+        if (const Shot* normal = normalShellOf(gun); normal && shell_kinds::familyOf(normal, &family)) f(gun, normal, family);
+    });
+}
+const Unit* unitAtAddress(u32 unit) { return reinterpret_cast<const Unit*>(static_cast<uintptr_t>(unit)); }
+// key B in the artillery group: every gun of the ship that has the next kind unloads and starts a whole reload of it
+void cycleShells(u32 lead) {
+    const Unit* const unit = unitAtAddress(lead);
+    if (!::scale_fire::settings().shells || !unit) return;
+    bool available[shell_kinds::kKinds] = {};
+    shell_kinds::Kind now = shell_kinds::chosenFor(unit);
+    forShellGuns(unit, [&](Gun&, const Shot*, const shell_kinds::Family& f) {
+        for (int k = shell_kinds::kAP; k < shell_kinds::kKinds; ++k) available[k] |= f.has(static_cast<shell_kinds::Kind>(k));
+        if (now == shell_kinds::kDefault) now = f.normal;
+    });
+    const shell_kinds::Kind next = shell_kinds::nextKind(available, now);
+    if (next == shell_kinds::kDefault) return;
+    shell_kinds::choose(unit, next);
+    int reloading = 0;
+    forShellGuns(unit, [&](Gun& gun, const Shot* normal, const shell_kinds::Family& f) {
+        const shell_kinds::Kind kind = f.has(next) ? next : f.normal;
+        if (shell_kinds::loadedIn(&gun, normal, f.normal) == kind) return;
+        shell_kinds::load(&gun, normal, kind);
+        for (s32 b = 0; b < gun.barrelCount; ++b) {
+            const float left = gun.reloadLeft.get()[b], whole = gun.reloadTime.get()[b];
+            constexpr float kNever = 3.40282347e+38f;                     // no ammunition left: stays
+            if (!(whole > 0.0f) || left >= kNever) continue;
+            call(exe::fn::gun::setReload, &gun, {b, left > whole ? left : whole, 1});
+            ++reloading;
+        }
+    });
+    x32::glog("shell kinds: B -> %s, %d barrels reload", shell_kinds::nameOf(next), reloading);
+}
 // 005484F0 HudWeaponGroupScreen_Update: keys 5 / 6 choose group 6 / 7, the same key again or G the next missile type; then the game's update
 void missileKeys(u32 s) {
     using weapon_groups::at::screenUnitCount;
@@ -169,6 +213,7 @@ void missileKeys(u32 s) {
     if (!lead || !memory.r32(weapon_groups::calls::player) || !weapon_groups::callAl(memory, weapon_groups::calls::isMine, lead, {0})) return;
     const u32 game = memory.r32(weapon_groups::calls::gameSession);
     const auto pressed = [&](u32 action) { return weapon_groups::callAl(memory, weapon_groups::calls::wasPressed, game, {action}) != 0; };
+    if (weapon_groups::isKindOf(memory, lead, weapon_groups::at::kindPlane)) { weapon_groups::planeMissileKeys(lead); return; }   // a bomber: its racks
     const u32 current = memory.r32(s + weapon_groups::at::screenGroup);
     for (const weapon_groups::GroupRow& r : weapon_groups::kGroups)
         if (weapon_groups::isMissileGroup(static_cast<u32>(r.group)) && pressed(r.keyAction)) {
@@ -178,10 +223,20 @@ void missileKeys(u32 s) {
                       weapon_groups::chosenType(memory, lead, memory.r32(s + weapon_groups::at::screenGroup)));
             return;
         }
-    if (weapon_groups::isMissileGroup(current) && pressed(weapon_groups::kCycleMissileAction)) {
+    if (current == static_cast<u32>(weapon_groups::WeaponGroup::Artillery) && pressed(weapon_groups::kShellCycleAction)) { cycleShells(lead); return; }
+    if (!pressed(weapon_groups::kCycleMissileAction)) return;
+    if (weapon_groups::isMissileGroup(current)) {
         weapon_groups::cycleType(memory, s, current);
         x32::glog("weapon groups: G -> group %u, type %d", current, weapon_groups::chosenType(memory, lead, current));
+        return;
     }
+    // outside the missile groups (23.12): G goes in, to group 6, else 7 - the pad has no keys 5 / 6, its B is this action (Inputs.lua)
+    for (const auto group : {weapon_groups::WeaponGroup::AntiShip, weapon_groups::WeaponGroup::Sam})
+        if (weapon_groups::screenHasGroup(memory, s, static_cast<s32>(group))) {
+            weapon_groups::selectGroup(memory, s, static_cast<s32>(group));
+            x32::glog("weapon groups: G -> into group %u, type %d", static_cast<u32>(group), weapon_groups::chosenType(memory, lead, static_cast<u32>(group)));
+            return;
+        }
 }
 // key X: the unit under the crosshair becomes the target (target_pick.h; right click still cycles)
 void pickKey() {
@@ -337,7 +392,119 @@ const bool movedFromAutoAi = (x32::rep_came_from(game::exe::fn::weaponGroups::se
 }  // namespace weapons::groups
 
 namespace weapon_groups {
+// Prefer the selected load when a secondary battery lacks it.
+int loadedShellKind(u32 unit) {
+    using namespace shell_kinds;
+    if (!unit || !::scale_fire::settings().shells) return kDefault;
+    const auto* ship = weapons::groups::unitAtAddress(unit);
+    const Kind chosen = chosenFor(ship);
+    Kind shown = kDefault;
+    weapons::groups::forShellGuns(ship, [&](auto& gun, auto normal, const Family& f) {
+        const Kind loaded = loadedIn(&gun, normal, f.normal);
+        if (shown == kDefault || loaded == chosen) shown = loaded;
+    });
+    return shown;
+}
 bool isMissileLauncher(u32 gun) { return missileGroupOf(weapons::groups::memory, gun) != 0; }
+// ---- the player's plane: keys 5 / 6 / G (and the jet's old 3, 1 / 2) choose the type its racks release (weapon_groups.h planePick)
+namespace {
+constexpr u32 kNarrativeOfGame = 8680;                                      // Game +21E8h: the narrative list (wpn.cpp Legacy32_Game)
+struct GuestText { s32 length; u32 text; };                                  // the asm's text argument of NarrativeList_ReplaceAll (wpn.cpp Legacy32_StrRef)
+u32 guestAddress(const void* p) { return static_cast<u32>(reinterpret_cast<uintptr_t>(p)); }   // a static of the program: below 4 GB
+// the line on screen at once, as the asm's SHOW (WPNCYCLE6: "WEAPON SELECTED: <name> (<ammo>)")
+void sayOnPlane(const char* line) {
+    static char text[96];
+    static GuestText said, empty;
+    strncpy_s(text, line, _TRUNCATE);
+    said = {static_cast<s32>(std::strlen(text)), guestAddress(text)};
+    empty = {0, guestAddress(text + std::strlen(text))};
+    x32::glog("plane missiles: %s", text);
+    const u32 game = weapons::groups::memory.r32(game::exe::var::theGame);
+    const u32 narrative = game ? weapons::groups::memory.r32(game + kNarrativeOfGame) : 0;
+    if (!narrative) return;
+    const u32 words[] = {guestAddress(&said), guestAddress(&empty), 0};
+    weapons::groups::GameMemory::call(game::exe::fn::narrativeList::replaceAll, narrative, words, 3, 0);
+}
+// the name of a type: its missile's vehicle (the HUD line of the ship groups), else the rack's DeviceClass Name
+void nameOf(const PlaneType& t, char* out, size_t size) {
+    auto& e = weapons::groups::memory;
+    u32 name = t.vehicle ? e.r32(t.vehicle + at::vehicleClassName) : 0;
+    if (!name) name = e.r32(t.cls + at::deviceName);
+    size_t n = 0;
+    for (u32 a = name; a && e.r8(a) && n + 1 < size; ++a) out[n++] = static_cast<char>(e.r8(a));
+    if (!n) out[n++] = '?';
+    out[n] = 0;
+}
+}  // namespace
+bool planeMissileKeys(u32 plane) {
+    auto& e = weapons::groups::memory;
+    const u32 game = e.r32(calls::gameSession);
+    if (!plane || !game || e.r8(plane + at::unitIsDead)) return false;
+    struct KeyRow { u32 action; PlaneKey key; };
+    static constexpr KeyRow kKeys[] = {{kAntiShipAction, PlaneKey::AntiShip}, {kSamAction, PlaneKey::Sam}, {kCycleMissileAction, PlaneKey::Cycle},
+                                       {kAamToggleAction, PlaneKey::Sam}, {kAamFireAction, PlaneKey::Leave}};
+    const KeyRow* hit = nullptr;
+    for (const KeyRow& k : kKeys)
+        if (callAl(e, calls::wasPressed, game, {k.action})) { hit = &k; break; }
+    if (!hit) return false;
+    // the plane's HUD and the bomber's group screen may both ask in one frame: one press, one change
+    static u32 lastAction = 0;
+    static float lastTime = -1.0f;
+    const float now = e.rf(game::exe::var::gameTime);
+    if (hit->action == lastAction && now >= lastTime && now - lastTime < 0.05f) return true;
+    lastAction = hit->action;
+    lastTime = now;
+    using game::exe::var::ultra::ultra_1255000; using game::exe::var::ultra::ultra_125500C; using game::exe::var::ultra::ultra_12550B4;
+    using game::exe::var::ultra::ultra_125503C; using game::exe::var::ultra::ultra_1255018;
+    const PlaneTypes types = planeTypes(e, plane);
+    if (!types.anyMissile()) return false;                                   // WW2 planes, Ohka carriers: nothing of ours
+    if (e.r32(ultra_1255000) != plane) {                                     // the asm has not met this plane yet (its first HUD frame)
+        x32::glog("plane missiles: key %u on %08X before the jet selection knows it", hit->action, plane);
+        return true;
+    }
+    const int selected = types.find(e.r32(ultra_125500C));
+    const int pick = planePick(types, selected, hit->key);
+    if (pick < 0) {
+        sayOnPlane(hit->key == PlaneKey::Leave ? "WEAPON: ONLY MISSILES ON BOARD"
+                   : hit->key == PlaneKey::Sam ? "WEAPON: NO AIR-TO-AIR MISSILE ON BOARD" : "WEAPON: NO AIR-TO-SURFACE MISSILE ON BOARD");
+        return true;
+    }
+    const PlaneType& t = types.type[pick];
+    e.w32(ultra_125500C, t.cls);                                             // what releaseNext and the AAM lock read
+    e.w32(ultra_12550B4, asmCategoryOf(e, t.cls));
+    e.w32(ultra_125503C, t.ammo > 0 ? 0 : 1);                                // "EMPTY" said (the asm does not say it again)
+    e.w32(ultra_1255018, 0);                                                 // the asm's first automatic choice is over: it would undo this one
+    char name[64], line[96];
+    nameOf(t, name, sizeof name);
+    const char* group = t.group == static_cast<u32>(WeaponGroup::Sam) ? "AAM" : t.group ? "AGM" : "";
+    sprintf_s(line, "%s%s%s%s (%d)%s", t.ammo > 0 ? "WEAPON SELECTED: " : "WEAPON EMPTY: ", group, *group ? " " : "", name, t.ammo,
+              t.group ? " - 5 AGM 6 AAM G NEXT" : "");
+    sayOnPlane(line);
+    return true;
+}
+// the HUD line of the artillery group with kinds of shell: "^ARTILLERY  HE" (the player's choice), else the defaults of the guns ("APHE/HE")
+const char* artilleryHudText(u32 screen) {
+    if (!::scale_fire::settings().shells || weapons::groups::memory.r32(screen + at::screenGroup) != static_cast<u32>(WeaponGroup::Artillery)) return nullptr;
+    const u32 unit = weapons::groups::memory.r32(screen + at::screenUnitCount) ? unitAt(weapons::groups::memory, screen, 0) : 0;
+    if (!unit) return nullptr;
+    const shell_kinds::Kind chosen = shell_kinds::chosenFor(weapons::groups::unitAtAddress(unit));
+    shell_kinds::Kind shown[2] = {chosen, shell_kinds::kDefault};
+    bool any = false;
+    weapons::groups::forShellGuns(weapons::groups::unitAtAddress(unit), [&](auto&, auto, const shell_kinds::Family& f) {
+        any = true;
+        if (chosen != shell_kinds::kDefault) return;
+        if (shown[0] == shell_kinds::kDefault) shown[0] = f.normal; else if (f.normal != shown[0] && shown[1] == shell_kinds::kDefault) shown[1] = f.normal;
+    });
+    if (!any || shown[0] == shell_kinds::kDefault) return nullptr;
+    static char line[64];
+    if (shown[1] == shell_kinds::kDefault) sprintf_s(line, "^ARTILLERY  %s", shell_kinds::nameOf(shown[0]));
+    else sprintf_s(line, "^ARTILLERY  %s/%s", shell_kinds::nameOf(shown[0]), shell_kinds::nameOf(shown[1]));
+    return line;
+}
+u32 artilleryHudLine(const void* screen, u32 stock) {
+    const char* line = artilleryHudText(static_cast<u32>(reinterpret_cast<uintptr_t>(screen)));
+    return line ? static_cast<u32>(reinterpret_cast<uintptr_t>(line)) : stock;     // a static of the program: below 4 GB like every guest address
+}
 const char* missileHudText(u32 screen) {
     const u32 group = weapons::groups::memory.r32(screen + at::screenGroup);
     if (!isMissileGroup(group)) return nullptr;

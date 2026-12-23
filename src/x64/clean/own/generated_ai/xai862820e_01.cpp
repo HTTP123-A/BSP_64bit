@@ -2,6 +2,8 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
 #include "xai862820e_calls.h"
+#include <cmath>
+#include "own/ai/craft_guns.h"   // ours: [assault] craft_mg (the landing craft machine guns)
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai862820e {
@@ -150,7 +152,10 @@ bool UnitGunneryAi_TorpedoGroupAcceptsTarget(UnitGunneryAi* self, EntityPose* en
 
 // 863990
 bool UnitGunneryAi_ScoreCandidate(UnitGunneryAi* self, s32 arg1, EntityPose* entityPose, float* to) {
-    if (exe::UnitGunneryAi_CategoryAcceptsTarget(self, arg1, entityPose)) {
+    const s32 craft = s32(::game::ai::craftGunAim(reinterpret_cast<const ::game::ai::Unit*>(self->entityPose_50.get()), arg1,
+                                                    reinterpret_cast<const ::game::ai::Unit*>(entityPose)));   // ours [assault] (ai/craft_guns.h)
+    if (craft == 2) return false;
+    if (craft == 1 || exe::UnitGunneryAi_CategoryAcceptsTarget(self, arg1, entityPose)) {
         auto* entityPose_50 = self->entityPose_50.get();
         if (entityPose_50) {
             s32 result = callVirtual<s32>(entityPose_50, 23, {5});

@@ -3732,7 +3732,6 @@ own/generated_mixed/xshared700430e_calls.h	27	00408120	LegacySboString_AssignSub
 own/generated_mixed/xshared700430e_calls.h	28	004704B0	HitRecord_Destroy	GAME_MEMBER	own/generated_mixed/xshared45ca40e_01.cpp
 own/generated_mixed/xshared700430e_calls.h	33	0087A410	UnitTickableEntity_Destruct	GAME_MEMBER	own/generated_scene/xscene878990e_01.cpp
 own/generated_mixed/xshared700430e_calls.h	34	00959940	UnitGameObject_Destruct	GAME_MEMBER	own/generated_ships/h959940_01.cpp
-own/generated_mixed/xshared72a0d0e_calls.h	43	00A3B6E0	NetworkClient_StopThreads	GAME_MEMBER	own/generated_network/xnetworka3ad10e_01.cpp
 own/generated_mixed/xshared72a0d0e_calls.h	46	00BB4DB0	function_BB4DB0	GAME_STDCALL	own/generated_save/xsavebb4db0e_01.cpp
 own/generated_mixed/xshared72a0d0e_calls.h	47	00BBC5D0	GlobalObject_Destroy_01090900	GAME_STDCALL	own/generated_mixed/xsharedbbc4e0e_01.cpp
 own/generated_mixed/xshared72a0d0e_calls.h	48	00BCFCA0	SingletonLifetime_Unregister	GAME_MEMBER	own/generated_mixed/xsharedbbc4e0e_01.cpp
@@ -3747,7 +3746,6 @@ own/generated_mixed/xshared72a0d0e_calls.h	70	00736250	Singleton_Destroy_736250	
 own/generated_mixed/xshared72a0d0e_calls.h	71	00736300	Singleton_Destroy_736300	GAME_STDCALL	own/generated_menu/xmenu734e50e_01.cpp
 own/generated_mixed/xshared72a0d0e_calls.h	73	00736930	Singleton_Destroy	GAME_STDCALL	own/generated_mixed/xshared72a0d0e_01.cpp
 own/generated_mixed/xshared72a0d0e_calls.h	74	007369E0	Singleton_Destroy_01090490	GAME_STDCALL	own/generated_mixed/xshared72a0d0e_01.cpp
-own/generated_mixed/xshared73d410f_calls.h	78	00A3D060	NetworkConsoleSend_Construct	GAME_MEMBER	own/generated_network/xnetworka3b870m_01.cpp
 own/generated_mixed/xshared73d410f_calls.h	82	00A88770	SoundSystem_Initialize	GAME_MEMBER	own/generated_sound/xsounda88770e_01.cpp
 own/generated_mixed/xshared73d410f_calls.h	83	00A8FE30	ShadowDepthTarget_Construct	GAME_MEMBER	own/generated_render/xrendera8dde0e_01.cpp
 own/generated_mixed/xshared73d410f_calls.h	84	00A900F0	InputDeviceTable_ResetSlots	GAME_MEMBER	own/generated_camera_and_input/xcamera_and_input97a790e_01.cpp
@@ -4155,9 +4153,6 @@ own/generated_network/h7884d0_calls.h	13	0043BDF0	constructFloat	GAME_MEMBER	own
 own/generated_network/h789560_calls.h	19	0041E870	constructText	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/h789560_calls.h	20	004261A0	concat	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/h789560_calls.h	21	004263B0	concatInteger	GAME_MEMBER	own/shared/strings.cpp
-own/generated_network/h78c400_calls.h	8	00BD1860	createLock	GAME_STDCALL	own/shared/memory.cpp
-own/generated_network/h78c400_calls.h	9	00403560	vector_constructor_iterator	GAME_STDCALL	own/generated_mixed/h403560_01.cpp
-own/generated_network/h78c400_calls.h	13	0078C0E0	function_78C0E0	GAME_MEMBER	own/generated_network/xnetwork786be0e_01.cpp
 own/generated_network/h7cc9b0_calls.h	7	0041DD40	resize	GAME_MEMBER	own/shared/strings.cpp
 own/generated_network/h7cc9b0_calls.h	8	0075B500	Transform_SetIdentity	GAME_MEMBER	own/generated_scene/xscene7420b0e_01.cpp
 own/generated_network/ha3e000_calls.h	9	00A39060	NetworkConsoleBase_HandlePacket	GAME_MEMBER	own/generated_network/xnetwork9d6650e_01.cpp
@@ -5251,13 +5246,9 @@ own/generated_network/xnetworka3c3c0e_calls.h	31	00A39300	cNetworkConsole_OpenSo
 own/generated_network/xnetworka3c3c0e_calls.h	32	00A39480	cNetworkConsole_RegisterKey	GAME_MEMBER	own/generated_network/xnetworka39480e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	33	00A394C0	cNetworkConsole_UnregisterKey	GAME_MEMBER	own/generated_network/xnetworka39480e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	40	00A3AD10	NetworkConsoleChannel_Reset	GAME_MEMBER	own/generated_network/xnetworka3ad10e_01.cpp
-own/generated_network/xnetworka3c3c0e_calls.h	42	00A3B5F0	NetworkConsoleChannel_ClassifyReceived	GAME_MEMBER	own/generated_network/xnetworka3ad10e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	45	00A3BB30	NetworkConsoleSend_FindChannelByIpv4	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
-own/generated_network/xnetworka3c3c0e_calls.h	46	00A3BC60	NetworkConsoleSend_RemoveChannelByIpv4	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	47	00A3C080	NetworkConsoleSend_RecvFromLocked	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	48	00A3C140	NetworkConsoleSend_SendToLocked	GAME_MEMBER	own/generated_network/xnetworka3baa0e_01.cpp
-own/generated_network/xnetworka3c3c0e_calls.h	50	00A3C5E0	NetworkConsoleSend_SendWorker	GAME_MEMBER	own/generated_network/xnetworka3c3c0e_01.cpp
-own/generated_network/xnetworka3c3c0e_calls.h	51	00A3CAF0	NetworkConsoleSend_ReceiveWorker	GAME_MEMBER	own/generated_network/xnetworka3c3c0e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	53	00A3D540	cNetworkServer_AnswerLanProbes	GAME_MEMBER	own/generated_network/xnetworka3c3c0e_01.cpp
 own/generated_network/xnetworka3c3c0e_calls.h	62	0041CC80	CriticalSection_DestroyOwned	GAME_MEMBER	own/generated_mixed/xshared415450e_01.cpp
 own/generated_network/xnetworka3d740e_calls.h	11	00A390E0	cNetworkConsole_Construct	GAME_MEMBER	own/generated_network/xnetwork9d6650e_01.cpp

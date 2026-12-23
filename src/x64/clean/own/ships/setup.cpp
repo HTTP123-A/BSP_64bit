@@ -25,7 +25,7 @@ constexpr u32 kUnknownShare = 0x164, kDecals = 0x168;                        // 
 // ---- parts and numbers
 const DamageSection* findSection(const BuildingClass* kind, s32 part, s32 section) {                 // the first one if there is none
     const auto count = [kind] {                                           // as 876E20: std::vector size, the signed byte difference / 48, 0 without a list
-        return kind->sections ? static_cast<u32>(static_cast<s32>(kind->sectionsEnd.address - kind->sections.address) / static_cast<s32>(sizeof(DamageSection))) : 0u;
+        return kind->sections ? static_cast<u32>(kind->sectionsEnd.get() - kind->sections.get()) : 0u;
     };
     for (u32 i = 0; i < count(); ++i) {
         const DamageSection* s = kind->sections.get() + i;

@@ -15,7 +15,7 @@ Object_2* PhysicalDirectory_GetFileDate(PhysicalDirectory* self, Object_2* objec
         object->field_0 = 0;
         return object;
     }
-    struct { String part; u8 rest[40]; } string2_{};
+    struct { String part; u8 rest[56]; } string2_{};   // 56: GetFileAttributesExA below writes its 36 bytes at +28 (was 40: 16 bytes past the block; tools/checks/row_import_blocks.py)
     String& string2 = string2_.part;
     at<s32>(&string2, 24) = 0;
     at<s32>(&string2, 20) = 0;

@@ -18,6 +18,13 @@ import capstone
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).with_suffix('.tsv')
+SITES = Path(__file__).with_name('retired_network_sites.tsv')
+
+
+def read_sites(path):
+    """(return address, target) of the calls a kept caller still has; k2gen.py turns each into a STOP naming the site"""
+    with path.open(encoding='utf8') as stream:
+        return {(int(row['site'], 16), int(row['target'], 16)) for row in csv.DictReader(stream, delimiter='\t')}
 
 
 def addresses(path):
@@ -73,7 +80,7 @@ def machine(parts, targets, starts):
                     yield edge(i, target, kind)
 
 
-def image_edges(root, exe, targets):
+def image_edges(root, exe, targets, sites=frozenset()):
     lifter = root / 'tools/lifter'
     dead = addresses(root / 'src/x64/k2/dead.txt')
     # The lifter discovers extra starts that are absent from the name lists.
@@ -86,6 +93,9 @@ def image_edges(root, exe, targets):
                     addresses(lifter / 'names/names_by_subsystem.tsv') |
                     addresses(lifter / 'extra_vas.txt') | addresses(lifter / 'host_vas.txt'))
     for owner, target, site in machine(sections(exe.read_bytes()), targets, starts):
+        kind, _, at = site.partition(' at ')
+        if kind == 'call' and (int(at, 16) + 5, target) in sites:
+            continue   # a listed site: the lifted call there stops by name
         if owner not in dead or owner not in generated:
             yield owner, target, site
 
@@ -233,7 +243,22 @@ def selftest():
             edges = image_edges(root, image, rows)
             if bool(list(check(root, rows, edges, []))) == retired:
                 sys.exit('lifted caller plant failed')
-    print('retired network: four independent plants rejected')
+        # A listed site excuses its own call only: another site or another target is still a caller.
+        if list(check(root, targets, image_edges(root, image, targets, {(caller + 5, target)}), [])):
+            sys.exit('listed site still reported')
+        for plant in ({(caller + 6, target)}, {(caller + 5, target + 16)}):
+            if not list(check(root, targets, image_edges(root, image, targets, plant), [])):
+                sys.exit('site plant missed: %r' % plant)
+        # The k2gen STOP line names only the site; the retired address itself in the lifted output is a reference.
+        lifted = root / 'out/k2gen/g_001.cpp'
+        lifted.parent.mkdir(parents=True, exist_ok=True)
+        lifted.write_text('void f_00412340(Cpu& c) {\n    ::x32::retired_call(c, 0x00412345u);\n}\n')
+        if list(check(root, targets, [], sources(root))):
+            sys.exit('site STOP line reported')
+        lifted.write_text(f'void f_00412340(Cpu& c) {{\n    CALLF(0x00412345u, s_{target:08X}, 0x{target:08X}u, 0, 0);\n}}\n')
+        if not list(check(root, targets, [], sources(root))):
+            sys.exit('missed plant: lifted call kept')
+    print('retired network: seven independent plants rejected')
 
 
 def main():
@@ -245,10 +270,13 @@ def main():
     if not targets or len(targets) != len(rows):
         sys.exit('empty or duplicate retirement list')
     exe = Path(os.environ.get('BSP_GAME_EXE', ROOT / 'assets/ref/bsp_hybrid.exe'))
-    errors = list(check(ROOT, targets, image_edges(ROOT, exe, targets), sources(ROOT)))
+    sites = read_sites(SITES)
+    if {target for _, target in sites} - set(targets):
+        sys.exit('a listed site calls a body that is not retired')
+    errors = list(check(ROOT, targets, image_edges(ROOT, exe, targets, sites), sources(ROOT)))
     guest = ROOT / 'out/bsp_guest.exe'
     if guest.exists():
-        for owner, va, site in image_edges(ROOT, guest, targets):
+        for owner, va, site in image_edges(ROOT, guest, targets, sites):
             if owner not in targets:
                 errors.append(f'guest {owner or 0:08X} {site} -> {va:08X}')
     if errors:

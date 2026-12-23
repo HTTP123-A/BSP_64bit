@@ -8,6 +8,8 @@
 # session = Windows session 0 (hidden_run.ps1 refuses any other session): window=0, no SendInput, keys posted to the game's own hidden windows (posted=1),
 # below-normal priority, sound mixed without a sound card, pictures from the renderer's back buffer (shot_clock), never a screen grab. Only D:\test is used.
 # No scheduled task, no install, no admin. The jump host + alias come from out/win4060_ssh.txt ("user@jump alias", not in git).
+# 23.12: W4060_MACHINE=main = the main PC itself (machines/main.env, M_MODE=local, no ssh): hidden_run.ps1 -Desk 1 -Prio Idle (a desktop that is never shown);
+# main_gate.py (owner playing? product build?) runs before the lock and before the flight. W4060_VISIBLE=1: visible run, refused on every machine but the Lenovo.
 set -o pipefail
 main() {   # the whole script is one function, called on the last line: bash reads it completely before it runs, so a file saved while a flight runs cannot break it
 NAME=${1:?name}; PK=${2:?package dir with BSP64}; MISSION=${3:-IJN12}; PLAY=${4:-60}; STEPS=${5:-}; LIMIT=${6:-900}
@@ -22,19 +24,29 @@ if [ -n "${W4060_SPEED:-}" ]; then case "${W4060_HR_ARGS:-}" in *-TestIni*) W406
 # W4060_BURST=CLOCK:SECONDS:EVERY (21/12): a short film from that mission second, every EVERY-th frame (6 = ~10 a second), names with the clock; needs a game build whose d3d9 ring knows burst_clock (flights_tools 21/12). Then: python -B tools/win4060/flights/burst.py <shots> <out prefix> --from C --to C+S --delete
 if [ -n "${W4060_BURST:-}" ]; then IFS=: read -r _bc _bs _be <<< "$W4060_BURST"; _bx="burst_clock=$_bc;burst_secs=${_bs:-15};burst_every=${_be:-6}"; case "${W4060_HR_ARGS:-}" in *-D3d9Extra*) W4060_HR_ARGS=$(printf '%s' "$W4060_HR_ARGS" | sed "s/-D3d9Extra  *'\([^']*\)'/-D3d9Extra '\1;$_bx'/");; *) W4060_HR_ARGS="${W4060_HR_ARGS:-} -D3d9Extra '$_bx'";; esac; fi
 DATA=$(printf '%s' "${W4060_HR_ARGS:-}" | sed -n "s/.*-Data  *'\{0,1\}\([^ ']*\).*/\1/p"); DWARN=""
+# W4060_VISIBLE=1 (23.12): a visible run (window on the logged-on user's desktop): only the Lenovo may do that; every other machine stays hidden
+VIS=""; if [ "${W4060_VISIBLE:-0}" = 1 ]; then [ "$M_NAME" = lenovo ] || { say "REFUSED: W4060_VISIBLE=1 on $M_NAME: only the Lenovo may fly visible"; exit 2; }; VIS=" -Visible 1"; fi
+# M_GATE=1 (23.12, the main PC): main_gate.py before the lock and again before the flight: owner playing / a product build -> no flight here (one line, exit 3 = busy)
+gate() { [ "${M_GATE:-0}" = 1 ] || return 0; local t; t=$(python -B "$HERE/main_gate.py" "$M_NAME" 2>&1); case $? in 0) return 0;; 2) say "$t"; exit 2;; *) say "$t"; exit 3;; esac; }
+gate
 TOK=$(python -B "$HERE/win4060_lock.py" acquire "w4060:$NAME" --wait ${W4060_LOCK_WAIT:-3600}) || { say "$M_NAME busy"; exit 3; }
 TV=${M_TOKVAR:-W4060_LOCK_TOKEN}; [ "$TOK" = "${!TV}" ] || trap "python -B '$HERE/win4060_lock.py' release $TOK >/dev/null" EXIT; export $TV=$TOK W4060_LOCK_TOKEN=$TOK
 # 1 the package: copied once per content (sha of its SHA256.txt / exe), kept as <root>\pkg_<sha>
 [ -f "$PK/BSP64/Battlestations Pacific x64.exe" ] || { say "INFRA: no BSP64 in $PK"; exit 2; }
 H=$( (cat "$PK/SHA256.txt" 2>/dev/null || sha256sum "$PK/BSP64/Battlestations Pacific x64.exe") | sha256sum | cut -c1-12); RP="$M_ROOT\\pkg_$H"
-if ! W "Test-Path '$RP\\BSP64\\Battlestations Pacific x64.exe'" | grep -q True; then
+# 22/12 (sshd flood): ONE preflight call asks everything the next steps need (package there? data manifest, -Data folder, hash of the test dll and of hidden_run.ps1 on the machine)
+# and removes the leftover result tars of earlier flights (that used to be a call of its own after each fetch); files already identical are not copied again.
+fact() { printf '%s\n' "$FACTS" | sed -n "s/^$1 //p" | head -1 | tr -d '\r'; }
+FACTS=$(W "'PKG ' + (Test-Path '$RP\\BSP64\\Battlestations Pacific x64.exe'); 'MAN ' + (Get-Content $M_ROOT\\game\\_sync_manifest.txt -EA 0 | select -First 1); 'DATA ' + $( [ -n "$DATA" ] && echo "(Test-Path '$DATA\\models')" || echo "'-'" ); 'DLL ' + (Get-FileHash '$M_ROOT\\bsp_test.dll' -EA 0).Hash; 'HR ' + (Get-FileHash '$M_ROOT\\hidden_run.ps1' -EA 0).Hash; Remove-Item '$M_ROOT\\r_*.tar','$M_ROOT\\c_*.tar' -EA 0")
+[ -n "$(fact PKG)" ] || { say "INFRA: no answer from $M_NAME (preflight)"; exit 2; }
+if [ "$(fact PKG)" != True ]; then
   T=$(mktemp -d); (cd "$PK" && tar -cf $T/p.tar BSP64) && PUT $T/p.tar "$M_RF/p_$H.tar" \
     && W "New-Item -ItemType Directory -Force '$RP' | Out-Null; tar -xf '$M_ROOT\\p_$H.tar' -C '$RP'; Remove-Item '$M_ROOT\\p_$H.tar'; 'unpacked'" | grep -q unpacked \
     || { rm -rf $T; say "INFRA: package copy to $M_NAME failed"; exit 2; }; rm -rf $T; say "package $PK -> $RP"
 fi
 # 2 the game data must equal the main PC's out\game (manifest md5 written by the sync; resync: tools/win4060/w4060_sync.sh, W4060_MACHINE=$M_NAME)
-MH=$(md5sum $G/out/lenovo_sync/main_manifest.tsv 2>/dev/null | cut -c1-32); RH=$(W "Get-Content $M_ROOT\\game\\_sync_manifest.txt -EA 0" | tr -d '\r' | head -1)
-if [ -n "$DATA" ]; then W "Test-Path '$DATA\\models'" | grep -q True || { say "REFUSED: -Data $DATA is no game folder on $M_NAME"; exit 2; }
+MH=$(md5sum $G/out/lenovo_sync/main_manifest.tsv 2>/dev/null | cut -c1-32); RH=$(fact MAN)
+if [ -n "$DATA" ]; then [ "$(fact DATA)" = True ] || { say "REFUSED: -Data $DATA is no game folder on $M_NAME"; exit 2; }
 elif [ -n "$MH" ] && [ "$MH" != "$RH" ]; then DWARN=" | WARNING data at manifest ${RH:0:8}, main at ${MH:0:8}"; fi
 [ -n "$MH" ] && [ "$MH" != "$RH" ] && say "WARNING: $M_NAME data at manifest ${RH:-none}, main at $MH (bash tools/win4060/w4060_sync.sh before trusting data-dependent results)"
 # 3 the newest test module and driver
@@ -47,18 +59,20 @@ for k in $(printf '%s' "${W4060_HR_ARGS:-}" | sed -n "s/.*-TestIni  *'\{0,1\}\([
 DLLH=$(sha256sum "$DLL" | cut -c1-8); PKB=$(basename "$PK"); BN=$(head -1 "$PK/BSP64/bin/build.txt" 2>/dev/null | tr -d '\r' | cut -c1-30); IDW=""
 case "$BN" in "$PKB"*|*"$PKB"*) ;; *) IDW=" | WARNING package folder $PKB but build.txt says '${BN:-none}'";; esac
 LOV=$(find "$PK/BSP64/user/scripts" -type f 2>/dev/null | wc -l)
-PUT "$DLL" "$M_RF/bsp_test.dll" && PUT "$HERE/hidden_run.ps1" "$M_RF/hidden_run.ps1" || { say "INFRA: copy of the driver failed"; exit 2; }
+_lh() { sha256sum "$1" | cut -c1-64 | tr a-f A-F; }
+{ [ "$(fact DLL | tr a-f A-F)" = "$(_lh "$DLL")" ] || PUT "$DLL" "$M_RF/bsp_test.dll"; } && { [ "$(fact HR | tr a-f A-F)" = "$(_lh "$HERE/hidden_run.ps1")" ] || PUT "$HERE/hidden_run.ps1" "$M_RF/hidden_run.ps1"; } || { say "INFRA: copy of the driver failed"; exit 2; }
 # 4 the flight (the ssh session waits for it: session 0 ends with it)
-say "flight $NAME on $M_NAME (hidden), package $RP, mission $MISSION play $PLAY"
+gate
+say "flight $NAME on $M_NAME ($([ -n "$VIS" ] && echo VISIBLE || echo hidden)), package $RP, mission $MISSION play $PLAY"
 GUARD=""; [ "${M_GUARD:-0}" = 1 ] && GUARD=" -Guard 1"
   # pixel probe (renderer dump frame at a mission clock, no key): W4060_PROBE='x,y@clock|x,y@clock' -> -D3d9Extra probe=...; result: out/w4060/NAME/analysis (r4_dump PNGs, bsp_r4host.log lines 'probe x,y after ...')
   # world snapshot for the Linux host: W4060_CAPTURE='snapshot=1;snapshot_after=18' -> -CaptureIni; W4060_FETCH_CAPTURE=1 fetches boot\captures (0.5-3 GB) to out/w4060/NAME/captures.tar and deletes this run's own copy on the machine
   if [ -n "${W4060_CAPTURE:-}" ]; then W4060_HR_ARGS="${W4060_HR_ARGS:-} -CaptureIni '$W4060_CAPTURE'"; fi
   if [ -n "${W4060_PROBE:-}" ]; then case "${W4060_HR_ARGS:-}" in *D3d9Extra*) say "REFUSED: W4060_PROBE with an own -D3d9Extra in W4060_HR_ARGS"; exit 2;; esac; W4060_HR_ARGS="${W4060_HR_ARGS:-} -D3d9Extra 'probe=$W4060_PROBE'"; fi
-W "powershell -NoProfile -ExecutionPolicy Bypass -File $M_ROOT\\hidden_run.ps1 -Name '$NAME' -Pkg '$RP' -Mission '$MISSION' -Play '$PLAY' -Limit $LIMIT${STEPS:+ -Steps '$STEPS'}$GUARD ${W4060_HR_ARGS:-}" > "$O"/ssh_out.txt
+W "powershell -NoProfile -ExecutionPolicy Bypass -File $M_ROOT\\hidden_run.ps1 -Name '$NAME' -Pkg '$RP' -Mission '$MISSION' -Play '$PLAY' -Limit $LIMIT${STEPS:+ -Steps '$STEPS'}$GUARD$VIS ${M_HR:-} ${W4060_HR_ARGS:-}" > "$O"/ssh_out.txt
 # 5 results back (one tar)
 R="$M_ROOT\\runs\\$NAME"; T=$(mktemp -d)
-W "\$i = @('VERDICT.txt','hidden_run.txt','logs','shots','analysis') | ? { Test-Path ('$R\\'+\$_) }; if (\$i) { tar -cf '$M_ROOT\\r_$NAME.tar' -C '$R' \$i }; 'packed'" | grep -q packed && GET "$M_RF/r_$NAME.tar" $T/r.tar && tar -xf $T/r.tar -C "$O"; W "Remove-Item '$M_ROOT\\r_$NAME.tar' -EA 0" >/dev/null; rm -rf $T
+W "\$i = @('VERDICT.txt','hidden_run.txt','logs','shots','analysis') | ? { Test-Path ('$R\\'+\$_) }; if (\$i) { tar -cf '$M_ROOT\\r_$NAME.tar' -C '$R' \$i }; 'packed'" | grep -q packed && GET "$M_RF/r_$NAME.tar" $T/r.tar && tar -xf $T/r.tar -C "$O"; rm -rf $T   # the tar on the machine is removed by the next flight's preflight (22/12, one call less)
 if [ "${W4060_FETCH_CAPTURE:-0}" = 1 ]; then
     W "if (Test-Path '$R\\BSP64\\boot\\captures') { tar -cf '$M_ROOT\\c_$NAME.tar' -C '$R\\BSP64\\boot' captures; 'cpacked' }" | grep -q cpacked && GET "$M_RF/c_$NAME.tar" "$O"/captures.tar && W "Remove-Item '$M_ROOT\\c_$NAME.tar' -EA 0; Remove-Item -Recurse -Force '$R\\BSP64\\boot\\captures' -EA 0" >/dev/null
   fi

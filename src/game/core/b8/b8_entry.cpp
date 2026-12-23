@@ -269,7 +269,7 @@ void __fastcall f945EE0(u32 base, i32 hole, i32 bottom, Member v, u32 pred) {
     if (v.p) PoolReturn(v.p, v.len + 1);
 }
 // ---- Lua bindings
-struct LuaObj { u32 w[5]; LuaObj() = default; LuaObj(const LuaObj&) = delete; ~LuaObj() { This<void>(::game::exe::fn::lua::end, A(this)); } };
+struct LuaObj { u32 w[5] = {}; LuaObj() = default; LuaObj(const LuaObj&) = delete; ~LuaObj() { This<void>(::game::exe::fn::lua::end, A(this)); } };
 struct LuaArg : LuaObj { LuaArg(u32 frame, u32 n) { This<void>(::game::exe::fn::scriptArgs::argument, frame, A(this), n); } };
 struct LuaOwner { u32 w[0x4C8 / 4]; explicit LuaOwner(u32 L) { This<void>(::game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, A(this), L); } ~LuaOwner() { This<void>(::game::exe::fn::mission::endScripts, A(this)); } };
 struct LuaFrame : LuaObj { explicit LuaFrame(LuaOwner& o) { This<void>(::game::exe::fn::script::BSP_LuaObject_OpenCallFrame, A(&o), A(this)); } };

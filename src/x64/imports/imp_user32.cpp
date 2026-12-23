@@ -1,3 +1,7 @@
+// imp_user32.cpp - user32 + gdi32. On Linux (not _WIN32) the same imports are linux/imp_user32_sdl.inc over SDL2 (plan L5).
+#ifndef _WIN32
+#include "linux/imp_user32_sdl.inc"
+#else
 // imp_user32.cpp - user32 + gdi32. The guest's window is a real window that is never shown; "shown", focus and activation are only played to the guest.
 // No message box, no cursor change, no key state, no system setting reaches the desktop.
 // boot\live.ini window=1 (REAL): the window is shown and everything about it is the real thing: styles, focus, activation, cursor, key state. Message boxes stay in the log.
@@ -190,3 +194,4 @@ IMP(user32, MessageBoxW, 4) { RET32(box("MessageBoxW", narrow(AP(wchar_t, 1)), n
 // ---- asked for by name in the CRT's error box
 IMP(user32, GetProcessWindowStation, 0) { RETW(h32(GetProcessWindowStation())); }
 IMP(user32, GetUserObjectInformationA, 5) { RETW(GetUserObjectInformationA(h64(A(0)), (int)A(1), AP(void, 2), A(3), AP(DWORD, 4))); }
+#endif   // _WIN32

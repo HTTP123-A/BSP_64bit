@@ -28,6 +28,10 @@ def subset_head(data, body, end):                                           # u3
     length = struct.unpack_from('<I', data, body + 20)[0]
     return body + 24 + length if body + 24 + length <= end else None
 
+def shown(path):                                                            # a file on another drive (D:\BSP_work overlay) keeps its full path
+    try: return os.path.relpath(path, ROOT)
+    except ValueError: return path
+
 def check_file(path, problems, counts):
     data = open(path, 'rb').read()
     top = list(chunks(data, 0, len(data)))
@@ -47,7 +51,7 @@ def check_file(path, problems, counts):
                     if start is None: subsets.append(None); continue
                     subsets.append([struct.unpack_from('<I', data, xb)[0] for x, xb, xe in chunks(data, start, ce) if x.lower() == 'vertexstreamindex' and xe - xb >= 4])
             counts['streams'][streams] += 1
-            where = '%s mesh %d (%s)' % (os.path.relpath(path, ROOT), mesh_no, kind)
+            where = '%s mesh %d (%s)' % (shown(path), mesh_no, kind)
             if streams > LIMIT: problems.append('%s: %d VertexStreams, limit %d' % (where, streams, LIMIT))
             for i, used in enumerate(subsets):
                 if used is None: counts['broken subsets'][where] += 1; continue
@@ -63,7 +67,10 @@ if __name__ == '__main__':
         if flag in a: i = a.index(flag); v = int(a[i + 1]); del a[i:i + 2]; return v
         return default
     LIMIT = option('--limit', limit('kMaxVertexStreams', 6)); SECTION = option('--section-limit', limit('kMaxSectionStreams', 4))
-    targets = a or [os.path.join(ROOT, 'assets/models')]
+    # no folder given (the check pool, B20.9): the tree's assets/models and the source models, those that exist here (a data overlay: give its folder, e.g. D:/BSP_work/b209/data_B209/overlay);
+    # env BSP_MODEL_DIRS (';'-separated) replaces the list
+    known = os.environ.get('BSP_MODEL_DIRS', '').split(';') if os.environ.get('BSP_MODEL_DIRS') else [os.path.join(ROOT, 'assets/models'), 'C:/BSP/BSP_Source/assets/models']
+    targets = a or [d for d in known if d and os.path.isdir(d)]
     files = []
     for t in targets:
         if os.path.isfile(t): files.append(t)

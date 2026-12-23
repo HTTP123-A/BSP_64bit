@@ -197,12 +197,26 @@ def speed_rate(plane, v, p, thr, brake):
     return plane.accel * (thr - DRAG_K * x2) - G * np.sin(p) - BRAKE_K * plane.brake * brake * x2
 
 
+PILOT_SHIP_AVOID = 0.0    # m: see step
+PILOT_GROUND, PILOT_MARGIN = 0.0, 10.0    # m: the pilot's ground under a torpedo run (the world's: the sea) and its margin: the run clears
+# the pilot's ground avoidance over the sea on the final above 10 m (C++ kSeaGuard); kept on, a flying boat's margin is 35-58 m (ATK_B29b)
+
+
 def step(b, plane, pitch_cmd, hd_cmd, thr, brake, release, weapon):
     live = ~(b.done | b.crashed)
     # the game's ground avoidance overrides a steep dive near the sea (AVOID_T): nose up, brakes
     avoid = (b.p < AVOID_PITCH) & (time_to_sea(b.v, b.p, b.h) < AVOID_T)
     pitch_cmd = np.where(avoid, np.maximum(pitch_cmd, 0.3), pitch_cmd)
     brake = np.where(avoid, np.maximum(brake, 1.0), brake)
+    # the pilot's own ground avoidance (99F1C0) on a torpedo run: no lower than PILOT_MARGIN over the pilot's ground. The run sets the
+    # pilot's ground to the world's (sea: PILOT_GROUND 0); on its avoid-zone map the REF scene's water off Midway reads 60-80 m
+    # (ATK_B26b / B27b: Kate held at 86 m, PBY at 90 m against a full nose-down command)
+    if weapon == 'torpedo':
+        pitch_cmd = np.where(b.h < PILOT_GROUND + PILOT_MARGIN, np.maximum(pitch_cmd, 0.05), pitch_cmd)
+        # the pilot's vehicle avoidance climbing over the target ship from PILOT_SHIP_AVOID m (0: off on the final run, as the run sets it;
+        # ATK_B28b: an H8K lifted from 49 to 60 m from 600 m out)
+        near_ship = np.hypot(b.x - b.sx, b.z - b.sz) < PILOT_SHIP_AVOID
+        pitch_cmd = np.where(near_ship & ~b.released, np.maximum(pitch_cmd, 0.05), pitch_cmd)
     # pitch: rate toward the command, limited by PitchSpd and PitchAccel
     pitch_cmd = np.clip(pitch_cmd, PITCH_FLOOR, 0.6)
     q_des = np.clip(2.0 * (pitch_cmd - b.p), -plane.qdown * np.minimum(b.v / PUSH_V_FULL, 1.0), plane.qmax)
@@ -531,6 +545,10 @@ class NewDive(Controller):
         return super().phase_end(b) & ~self.extend & ~self.back
 
 
+TORP_DAMP = 0.8
+TORP_ABOVE, TORP_CATCH_UP = 20.0, 0.2
+
+
 class NewTorpedo(Controller):
     """proposed torpedo attack: no pop-up; descend on a fixed slope gamma_d toward h_drop, reaching it d_settle = 300 m before the far
     edge of the release window; hold v_drop (power / brakes); aim the run at the torpedo intercept point (ship lead for the torpedo run);
@@ -549,8 +567,11 @@ class NewTorpedo(Controller):
         slope = math.tan(P['gamma_d'])
         h_des = np.minimum(P['h_drop'] + np.maximum(d - start, 0.0) * slope, self.h0)
         on_slope = (d > start) & (h_des < self.h0)
-        pc = np.where(on_slope, -P['gamma_d'], 0.0) + (h_des - b.h) / np.maximum(b.v * 3.0, 1.0)
-        pc = np.clip(pc, -P['gamma_d'] - 0.05, 0.1)
+        coming = b.v * np.sin(b.p) * TORP_DAMP      # the climb / sink now over TORP_DAMP s (C++ kDampSeconds; ATK_B24c flying boats swung)
+        pc = np.where(on_slope, -P['gamma_d'], 0.0) + (h_des - b.h - coming) / np.maximum(b.v * 3.0, 1.0)
+        # high above the slope (the game hands over at ~260 m, 2.7 km out: ATK_B27b) the descent may steepen to TORP_CATCH_UP (C++ kCatchUp)
+        steepest = np.where(b.h - h_des > TORP_ABOVE, max(P['gamma_d'] + 0.05, TORP_CATCH_UP), P['gamma_d'] + 0.05)
+        pc = np.clip(pc, -steepest, 0.1)
         thr = np.where(b.v < P['v_drop'], 1.0, 0.2)
         brk = np.where(b.v > P['v_drop'] + 3.0, 0.6, 0.0)
         herr = np.abs(wrap(brg - b.hd))

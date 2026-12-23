@@ -8,7 +8,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
-namespace bsp_r4 { void SetOutDir(const wchar_t* dir); volatile unsigned* HostCaps(); bool Close(); unsigned Lost(); void Latency(unsigned); void Sync(unsigned); }   // r4core.cpp
+namespace bsp_r4 { void SetOutDir(const wchar_t* dir); volatile unsigned* HostCaps(); bool Close(); unsigned Lost(); void Latency(unsigned); void Sync(unsigned); int ShaderDump(const wchar_t*, const wchar_t*); }   // r4core.cpp
 #ifdef R4_STATIC
 #define API extern "C"                                   // G6.3: linked into boot.exe (renderer/build.py r4api_static.obj)
 #else
@@ -43,4 +43,5 @@ API void r4_stats(unsigned long long* out) { const auto s = bsp_r4::GetStats(); 
 API int r4_savepng(const char* path) { return bsp_r4::SavePNG(path); }   // back buffer as it is now, before the frame end
 API void r4_ui(const void* frame, size_t bytes) { bsp_r4::UiSet(frame, bytes); }   // shared/ui_layer.h: the 2D layer over every present until an empty list; any thread
 API int r4_close() { return bsp_r4::Close(); }                              // the last call, same thread as r4_submit
+API int r4_shader_dump(const wchar_t* analysis, const wchar_t* log) { if (bsp_r4::SessionStart() == 0) return -2; return bsp_r4::ShaderDump(analysis, log); }   // linux_native R2 (r4core.cpp)
 API int r4_reset() { return bsp_r4::SessionReset(); }                     // after r4_close: back to a freshly loaded renderer (lost device), 0 = done

@@ -36,7 +36,7 @@
 typedef uint32_t DWORD; typedef int BOOL; typedef uint8_t BYTE; typedef uint16_t WORD; typedef int32_t LONG; typedef uint32_t ULONG; typedef uint32_t UINT;
 typedef long long LONGLONG; typedef unsigned long long ULONGLONG; typedef long long LONG64; typedef unsigned long long DWORD64; typedef uintptr_t ULONG_PTR; typedef uintptr_t DWORD_PTR; typedef size_t SIZE_T;
 typedef void* HANDLE; typedef void* HMODULE; typedef void* HINSTANCE; typedef void* HWND; typedef void* LPVOID; typedef const void* LPCVOID; typedef DWORD* LPDWORD;
-typedef char* LPSTR; typedef const char* LPCSTR; typedef long NTSTATUS;
+typedef char* LPSTR; typedef const char* LPCSTR; typedef int32_t NTSTATUS;   // LONG of Windows
 #define INVALID_HANDLE_VALUE (reinterpret_cast<HANDLE>(static_cast<intptr_t>(-1)))
 union LARGE_INTEGER { struct { DWORD LowPart; LONG HighPart; }; LONGLONG QuadPart; };
 struct FILETIME { DWORD dwLowDateTime, dwHighDateTime; };
@@ -57,8 +57,10 @@ inline int strncpy_s(char* d, size_t n, const char* s, size_t c) { if (!n) retur
 inline int _vsnprintf_s(char* d, size_t n, size_t, const char* f, va_list a) { const int r = std::vsnprintf(d, n, f, a); return r < 0 || static_cast<size_t>(r) >= n ? -1 : r; }
 inline int _snprintf_s(char* d, size_t n, size_t c, const char* f, ...) { va_list a; va_start(a, f); const int r = _vsnprintf_s(d, n, c, f, a); va_end(a); return r; }
 template <size_t N> inline int _snprintf_s(char (&d)[N], size_t c, const char* f, ...) { va_list a; va_start(a, f); const int r = _vsnprintf_s(d, N, c, f, a); va_end(a); return r; }
+#ifndef BSP_COMPAT_SPRINTF_S   // compat_gcc.h has them
 inline int sprintf_s(char* d, size_t n, const char* f, ...) { va_list a; va_start(a, f); const int r = std::vsnprintf(d, n, f, a); va_end(a); return r; }
 template <size_t N> inline int sprintf_s(char (&d)[N], const char* f, ...) { va_list a; va_start(a, f); const int r = std::vsnprintf(d, N, f, a); va_end(a); return r; }
+#endif
 inline int vsprintf_s(char* d, size_t n, const char* f, va_list a) { return std::vsnprintf(d, n, f, a); }
 inline char* _strdup(const char* s) { return strdup(s); }
 inline int fopen_s(FILE** f, const char* p, const char* m) { *f = std::fopen(p, m); return *f ? 0 : 2; }
@@ -80,11 +82,11 @@ inline LONG InterlockedDecrement(volatile LONG* p) { return __atomic_sub_fetch(p
 inline LONG InterlockedExchange(volatile LONG* p, LONG v) { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }
 inline LONG InterlockedExchangeAdd(volatile LONG* p, LONG v) { return __atomic_fetch_add(p, v, __ATOMIC_SEQ_CST); }
 inline LONG InterlockedCompareExchange(volatile LONG* p, LONG v, LONG c) { __atomic_compare_exchange_n(p, &c, v, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return c; }
-inline long InterlockedIncrement(volatile long* p) { return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST); }
-inline long InterlockedDecrement(volatile long* p) { return __atomic_sub_fetch(p, 1, __ATOMIC_SEQ_CST); }
-inline long InterlockedExchange(volatile long* p, long v) { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }
-inline long InterlockedExchangeAdd(volatile long* p, long v) { return __atomic_fetch_add(p, v, __ATOMIC_SEQ_CST); }
-inline long InterlockedCompareExchange(volatile long* p, long v, long c) { __atomic_compare_exchange_n(p, &c, v, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return c; }
+inline long InterlockedIncrement(volatile long* p) { return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST); }   // lp64-ok: host counters of the 32-bit DLL sources (8-byte variables here, never a game word: those go through compat_gcc.h, int32_t only)
+inline long InterlockedDecrement(volatile long* p) { return __atomic_sub_fetch(p, 1, __ATOMIC_SEQ_CST); }   // lp64-ok: host counters of the 32-bit DLL sources (8-byte variables here, never a game word: those go through compat_gcc.h, int32_t only)
+inline long InterlockedExchange(volatile long* p, long v) { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }   // lp64-ok: host counters of the 32-bit DLL sources (8-byte variables here, never a game word: those go through compat_gcc.h, int32_t only)
+inline long InterlockedExchangeAdd(volatile long* p, long v) { return __atomic_fetch_add(p, v, __ATOMIC_SEQ_CST); }   // lp64-ok: host counters of the 32-bit DLL sources (8-byte variables here, never a game word: those go through compat_gcc.h, int32_t only)
+inline long InterlockedCompareExchange(volatile long* p, long v, long c) { __atomic_compare_exchange_n(p, &c, v, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return c; }   // lp64-ok: host counters of the 32-bit DLL sources (8-byte variables here, never a game word: those go through compat_gcc.h, int32_t only)
 inline LONGLONG InterlockedIncrement64(volatile LONGLONG* p) { return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST); }
 inline LONGLONG InterlockedDecrement64(volatile LONGLONG* p) { return __atomic_sub_fetch(p, 1, __ATOMIC_SEQ_CST); }
 inline LONGLONG InterlockedExchange64(volatile LONGLONG* p, LONGLONG v) { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }
@@ -215,6 +217,13 @@ inline UINT GetPrivateProfileIntA(const char* s, const char* k, int def, const c
 inline DWORD GetPrivateProfileSectionNamesA(char* out, DWORD n, const char* path) {   // "a\0b\0\0"
     std::string all;
     win_ini::walk(path, [&](const std::string& sec, const std::string& key, const std::string&) { if (key.empty()) { all += sec; all += '\0'; } return false; });
+    if (n < 2) return 0; const size_t k = all.size() < n - 1 ? all.size() : n - 2; std::memcpy(out, all.data(), k); out[k] = 0; out[k + 1] = 0; return static_cast<DWORD>(k);
+}
+// "key=value\0key=value\0\0" of one section (case-insensitive name), as Windows (B20.8 settings.cpp UserValue reads user ini sections)
+inline DWORD GetPrivateProfileSectionA(const char* s, char* out, DWORD n, const char* path) {
+    std::string all;
+    if (s) win_ini::walk(path, [&](const std::string& sec, const std::string& key, const std::string& v) {
+        if (!key.empty() && strcasecmp(sec.c_str(), s) == 0) { all += key; all += '='; all += v; all += '\0'; } return false; });
     if (n < 2) return 0; const size_t k = all.size() < n - 1 ? all.size() : n - 2; std::memcpy(out, all.data(), k); out[k] = 0; out[k + 1] = 0; return static_cast<DWORD>(k);
 }
 

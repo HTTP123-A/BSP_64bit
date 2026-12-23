@@ -1,6 +1,7 @@
-// jobs_test [helpers] : every index once, same bytes as the plain loop, calls from inside and from a second thread; then what a fork costs
+// jobs_test [helpers] [1 = chained waking] : every index once, same bytes as the plain loop, calls from inside and from a second thread; then what a fork costs
 #define NOMINMAX
 #include "../jobs.h"
+#include "../perf_threads.h"
 #include <windows.h>
 #include <cmath>
 #include <cstdio>
@@ -14,7 +15,8 @@ static double now() { LARGE_INTEGER f, t; QueryPerformanceFrequency(&f); QueryPe
 static float heavy(int i, int rounds) { float v = i * 0.37f; for (int k = 0; k < rounds; ++k) v = std::sqrt(v * v + 1.5f) * 0.97f; return v; }
 int main(int argc, char** argv) {
     const int n = argc > 1 ? atoi(argv[1]) : 6; int bad = 0;
-    jobs::start(n); printf("helpers %d\n", jobs::helpers());
+    perf::threads = argc > 2 ? atoi(argv[2]) : 0;                        // 1 = chained waking, as with [perf] threads=1
+    jobs::start(n); printf("helpers %d, chained waking %s\n", jobs::helpers(), perf::chained() ? "on" : "off");
     for (int round = 0; round < 200000; ++round) {
         const int count = 2 + (round * 7919) % 300, grain = 1 + round % 5; std::vector<std::atomic<int>> hit(count);
         jobs::each(count, grain, [&](int i) { hit[i].fetch_add(1, std::memory_order_relaxed); });

@@ -10,6 +10,11 @@
 //   0x92E8C0  applySteering(HullBody*, float rudder wanted, float seconds)   the rudder follows the helm, the ship turns at the rate its class allows
 //
 // Heel laws and wave roll: heel.cpp. Turn loss ([turnloss] enabled=1, off unless set): a ship that turns hard aims at a lower speed (turn_loss.h).
+// Engine by displacement and shaft power ([realism] accel_power=1, off unless set): drive follows accel_power.h instead of the class's two fixed rates.
+// Sinking ([sinking] physics=1, off unless set, needs [heel] model=1): the water in the hull no longer turns the ship by its weight where it came in
+// (the game's flood torque, still stored for whoever reads it); sinking.h says the list and trim it gives, the crew counter-floods and pumps, and at
+// death the ship's fate (even, capsize, bow or stern first) is decided once; heel2 stands the hull at that pose and a flooded ship loses speed in drive.
+// A submarine under water keeps the game's flood torque (its dive owns the pitch there).
 // Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
 #include "hydro.h"
 #include "leak_curve.h"
@@ -17,6 +22,9 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "site_types.h"
 #include "turn_loss.h"
+#include "accel_power_table.h"
+#include "../shared/owners.h"
+#include "repair_orders.h"
 #include <cstdio>
 #include <cstring>
 
@@ -24,6 +32,7 @@ namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(cons
 
 namespace ships::hydro {
 namespace {
+template <class T> u32 logId(const T* ship) { return addressOf(ship); }   // the ship in the log lines: its game address
 constexpr u32 kBodyHeld = 4;                                                 // body flag: held by its owner (no water forces)
 constexpr float kBoatMass = 100.0f;                                          // lighter than this: a boat (planes on the water, square depth power)
 constexpr float kWaterWeight = 10.0f;                                        // force per unit of water in the hull (and per tonne in the drag)
@@ -78,6 +87,66 @@ Vec3 flood(Ship* ship, float seconds) {
     }
     return torque;
 }
+
+// ---- [sinking] physics=1: the water of the game (leaks.cpp) as list, trim and fate (sinking.h). State per ship
+constexpr s32 kMostZones = 64;                                               // leaks.cpp makes 6; more than this: the game's own flood torque
+struct SinkingState {
+    sinking::Attitude now, atDeath;                                          // of the last step, and of the step the ship died
+    sinking::Fate fate;
+    float deadSeconds;                                                       // game seconds since its death
+    s32 unitKind;
+    bool wasDead;
+};
+ShipMemory<SinkingState> sinkingStates;
+bool sinkingIsOn() { return sinkingSettings().isOn && heelLaw().isOn; }
+SinkingState& sinkingStateOf(HullBody* controller, Ship* ship) {
+    bool isNew;
+    SinkingState& state = sinkingStates.of(controller, ship, simulationStep(), isNew);
+    if (isNew) {                                                             // dead before we saw it (a slot taken again): it goes down the game's way
+        state = {};
+        state.unitKind = kindOf(ship);
+        state.wasDead = ship->isDead != 0;
+        state.fate = state.wasDead ? sinking::kEven : sinking::kAfloat;
+    }
+    return state;
+}
+// one step after flood(): damage control on the water, then the pose the water gives. False: the game's own flood torque for this ship
+bool sinkingPoseOf(HullBody* controller, Ship* ship, const BuildingClass& kind, bool isSub, float seconds, sinking::Pose& pose) {
+    LeakCurve& leaks = curveOf(&ship->leaks);
+    if (leaks.count < 0 || leaks.count > kMostZones || (leaks.count > 0 && !leaks.water)) return false;
+    const sinking::Settings& s = sinkingSettings();
+    SinkingState& state = sinkingStateOf(controller, ship);
+    const s32 count = leaks.count;
+    float side[kMostZones], along[kMostZones];
+    sinking::layoutOf(count, kind.length, side, along);
+    const sinking::Hull hull{leaks.displacement, settings().floodedShare * leaks.displacement, kind.length, kind.width, sinkingKindOf(state.unitKind, isSub, kind.length)};
+    const bool isDead = ship->isDead != 0;
+    if (!isDead && kind.canRepair && count > 0) {                            // the crew against the list: counter-flooding and pumps
+        const float crewSpeed = waterCrewSpeed(ship);
+        const float room = (1.0f - healthOf(ship)) * settings().floodedShare * leaks.displacement - leaks.waterSum;   // what the game's cap by health still allows
+        const sinking::Control c = sinking::damageControl(hull, leaks.water, side, along, count, room, crewSpeed, seconds, s);
+        if (c.added > 0.0f || c.pumped > 0.0f) {                             // the sums as flood() keeps them
+            float total = 0.0f;
+            for (s32 i = 0; i < count; ++i) total += leaks.water[i];
+            leaks.waterSum = total;
+            leaks.hasWater = total > 0.01f;
+        }
+    }
+    state.now = sinking::attitudeOf(hull, leaks.water, side, along, count, s, !isDead);
+    if (isDead && !state.wasDead) {                                          // dies now: its way down is decided once, from how it lies
+        state.atDeath = sinking::attitudeOf(hull, leaks.water, side, along, count, s, true);   // as it lay alive (list held below capsize), the attitude the fate rule is tested on
+        state.fate = sinking::fateOf(state.atDeath, s.kinds[hull.kind]);
+        state.deadSeconds = 0.0f;
+        ultra::Log("sinking: ship %08X dies: list %.1f trim %.1f share %.2f -> %s", addressOf(ship), state.atDeath.list / sinking::kDegree, state.atDeath.trim / sinking::kDegree,
+                   state.atDeath.share, sinking::kFateNames[state.fate]);
+    }
+    state.wasDead = isDead;
+    if (!isDead || state.fate == sinking::kEven || state.fate == sinking::kAfloat) { pose = {state.now.list, state.now.trim}; return true; }
+    state.deadSeconds += seconds;
+    pose = sinking::sinkingPose(state.fate, state.atDeath, state.deadSeconds, s);
+    return true;
+}
+float sinkingSpeedFactor(HullBody* controller, Ship* ship) { return sinkingStateOf(controller, ship).now.speedFactor; }
 
 // ---- turn loss: state per ship
 // The shipped [turnloss] lives in clean\\replace.ini (the player's bsp_ultra.ini has no such section), as before the module was made own: a line there
@@ -144,10 +213,79 @@ float afterTurnLoss(HullBody* controller, Ship* ship, float wanted, float second
     if (setup.log && (state.logSeconds += seconds) >= 0.5f) {
         state.logSeconds = 0.0f;
         if (share > 0.05f || state.factor < 0.995f)
-            ultra::Log("turnloss: ship %08X L %.0f B %.0f c %.2f: forward %.1f kn, wanted %.1f -> %.1f kn, share %.2f, factor %.3f", addressOf(ship), kind.length, kind.width,
+            ultra::Log("turnloss: ship %08X L %.0f B %.0f c %.2f: forward %.1f kn, wanted %.1f -> %.1f kn, share %.2f, factor %.3f", logId(ship), kind.length, kind.width,
                        state.ship.c, forward * 1.943844f, wanted * 1.943844f, aim * 1.943844f, share, state.factor);
     }
     return aim;
+}
+
+// ---- engine by displacement and shaft power ([realism] accel_power=1, accel_power.h; J3 owner 21/12)
+const accel_power::Tune& accelSetup() {
+    static const accel_power::Tune s = [] {
+        accel_power::Tune t;
+        t.isOn = ultra::IniInt("realism", "accel_power", 0) != 0;
+        t.coasts = ultra::IniInt("realism", "accel_coast", 1) != 0;
+        t.log = ultra::IniInt("realism", "accel_log", 0);
+        t.timeF = accel_power::Clamp(ultra::IniFloat("realism", "accel_time_f", t.timeF), 0.05f, 1.0f);
+        if (t.isOn) ultra::Log("accel: on: time x %.2f, %d classes, player coasts %d", t.timeF, static_cast<int>(std::size(accel_power::kClassPower)), t.coasts ? 1 : 0);
+        return t;
+    }();
+    return s;
+}
+struct AccelState { accel_power::Fit surfaced, submerged; float submergedShare, lastSet, logSeconds; bool hasSet, isSub; };
+ShipMemory<AccelState> accelStates;
+AccelState accelOf(const BuildingClass& kind, Ship* ship) {
+    const accel_power::Tune& t = accelSetup();
+    const s32 id = *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&kind) + 0x70);   // Class.ID (VehicleClass +70h, motion.cpp classIdOf)
+    AccelState s{};
+    for (const accel_power::ClassPower& row : accel_power::kClassPower) {
+        if (row.id != id) continue;
+        s.surfaced = accel_power::fitOf(row.tonnes, row.shp, row.kn, row.length, row.hull, false, t);
+        if (row.subKn > 0.0f) {
+            s.submerged = accel_power::fitOf(row.subTonnes, row.subShp, row.subKn, row.length, row.hull, true, t);
+            s.submergedShare = row.subKn / row.kn;
+            s.isSub = true;
+        }
+        break;
+    }
+    if (!(s.surfaced.tau > 0.0f))                                            // no row: the class's own MaxAccel says how long it takes
+        s.surfaced = accel_power::fitOfClass(kind.topSpeed, kind.speedingUp, kind.length, ship->is(kTorpedoBoat) ? accel_power::kPlaning : accel_power::kDisplacement, t);
+    if (!(s.submerged.tau > 0.0f)) { s.submerged = s.surfaced; s.submergedShare = 1.0f; }
+    return s;
+}
+// the drive with the engine model; false: no numbers for this class (the game's drive runs)
+bool drivePower(HullBody* controller, Ship* ship, float aim, float now, float seconds, float& out) {
+    const accel_power::Tune& t = accelSetup();
+    if (controller->isHeld) return false;
+    bool isNew;
+    AccelState& state = accelStates.of(controller, ship, simulationStep(), isNew);
+    const BuildingClass& kind = *ship->shipClass.get();
+    if (isNew) state = accelOf(kind, ship);
+    if (!(state.surfaced.tau > 0.0f)) return false;
+    const bool submerged = state.isSub && ship->is(Kind::Submarine) && ship->place().y < -3.0f;   // as ships/motion.cpp drive
+    const accel_power::Fit& fit = submerged ? state.submerged : state.surfaced;
+    float top = kind.topSpeed * (submerged ? state.submergedShare : 1.0f);
+    if (top < std::fabs(aim)) top = std::fabs(aim);                          // a boost or another factor above the class: that is full power
+    if (!(top > 0.1f)) return false;
+    const bool isSub = ship->is(Kind::Submarine);
+    const HullKind hull = isSub ? kSubmarineHull : kind.mass < kBoatMass ? kBoatHull : kShipHull;
+    const float most = settings().waterDrag[hull].aheadLinear * kWaterWeight * std::fabs(state.lastSet) * seconds * 1.5f + 0.02f;
+    const float base = state.hasSet ? accel_power::baseSpeed(now, state.lastSet, most) : now;
+    const bool engineRuns = !ship->isDead && !ship->engineIsJammed && ship->enginePower != 0.0f;
+    const bool isPlayer = static_cast<const void*>(ship) == owners::playerObject<Ref<void>>().get();
+    const float floor = isPlayer ? 0.0f : accelerationOf(ship);             // the AI: the game's braking at least (ship_avoidance plans on it)
+    accel_power::Mode mode;
+    out = accel_power::step(fit, base, aim, top, seconds, engineRuns, t.coasts && isPlayer, floor, t, &mode);
+    state.lastSet = out;
+    state.hasSet = true;
+    if ((t.log > 1 || (t.log == 1 && isPlayer)) && (state.logSeconds += seconds) >= 2.0f) {
+        state.logSeconds = 0.0f;
+        if (mode != accel_power::kHold)
+            ultra::Log("accel: ship %08X class %d%s %s: %.1f -> %.1f kn (aim %.1f, top %.1f), tau %.1f s, %s", logId(ship),
+                       *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&kind) + 0x70), submerged ? " submerged" : "", isPlayer ? "player" : "ai",
+                       now * 1.943844f, out * 1.943844f, aim * 1.943844f, top * 1.943844f, fit.tau, accel_power::kModeNames[mode]);
+    }
+    return true;
 }
 
 // ---- the dive of a submarine (after its water forces): towards the depth of its level, nose down or up while it goes
@@ -294,11 +432,15 @@ void waterForces(HullBody* controller, float seconds) {
     controller->floodTorque = flood(ship, seconds) + Vec3{0.0f, 0.0f, 0.0f};
     controller->floodForce = {0.0f, 0.0f - waterInside * kWaterWeight, 0.0f};                  // 0 - x: no -0 when the hull is dry, as the exe
     force += controller->floodForce;
-    const HullInWater inWater{&pose, speed, spin, kind.mass, kind.length, kind.width, seconds, isSub, elements, heights.data(), count, sumAbove * perElement, sumHeight * perElement};
+    HullInWater inWater{&pose, speed, spin, kind.mass, kind.length, kind.width, seconds, isSub, elements, heights.data(), count, sumAbove * perElement, sumHeight * perElement};
+    if (sinkingIsOn() && !(isSub && ship->place().y < -3.0f)) {              // [sinking]: heel2 stands the hull at the list and trim of the water
+        sinking::Pose flooded{};
+        if (sinkingPoseOf(controller, ship, kind, isSub, seconds, flooded)) { inWater.floodList = flooded.list; inWater.floodTrim = flooded.trim; inWater.hasFlood = true; }
+    }
     const HeelLaw& law = heelLaw();
     if (!law.isOn) torque += oldHeel(inWater);
     if (!(law.isOn && law.sea)) torque += waveRoll(inWater, addressOf(controller) >> 6 & 255, law.isOn && law.subFade);   // sea=1: heel2 does the waves
-    torque += controller->floodTorque;
+    if (!inWater.hasFlood) torque += controller->floodTorque;
     if (law.isOn) torque += heel2(controller, ship, inWater);
     addForce(body, force);
     addTorque(body, torque);
@@ -340,6 +482,7 @@ void landingShipForces(HullBody* controller, float seconds) {
 void drive(HullBody* controller, float wanted, float seconds) {
     Ship* const ship = shipOf(controller);
     if (turnLossSetup().isOn) wanted = afterTurnLoss(controller, ship, wanted, seconds);
+    if (sinkingIsOn() && !ship->isDead && !controller->isHeld) wanted *= sinkingSpeedFactor(controller, ship);   // [sinking]: water and list slow it
     Body* const body = bodyOf(controller);
     const Vec3& front = body->pose.turn.front;
     const Vec3 speed = body->motion->speed;
@@ -347,6 +490,8 @@ void drive(HullBody* controller, float wanted, float seconds) {
     const Vec3 along{front.x / flat, 0.0f / flat, front.z / flat};           // the hull's direction on the water (0 / flat: as the exe, no number when it points straight up)
     const float now = dot(speed, along), aim = (1.0f - std::fabs(front.y)) * wanted;
     const Vec3 aside = speed - along * now;
+    float power;
+    if (accelSetup().isOn && drivePower(controller, ship, aim, now, seconds, power)) return setSpeed(body, along * power + aside);   // [realism] accel_power
     const BuildingClass& kind = *ship->shipClass.get();
     float rate = accelerationOf(ship);                                       // losing speed
     if (now > aim) { if (kSlowSpeed > std::fabs(now)) rate = kind.speedingUp + kind.speedingUp; else if (!(now > 0.0f)) rate = kind.speedingUp; }

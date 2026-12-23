@@ -287,9 +287,7 @@ void Session_PumpStep(Session* self, float x1) {
         g_F876A1 = u8(global_F876A1);
         return;
     }
-    exe::Session_UpdateTransport(self, x1);
-    auto* fallbackTransport2 = self->fallbackTransport.get();
-    if (fallbackTransport2) exe::MNetworkClient_MergePendingHosts(fallbackTransport2);
+    exe::Session_UpdateTransport(self, x1);   // by hand 22.12 (N1 5c): a client's pending hosts (785CC0) are gone with the client (role 2)
     exe::Session_UpdateClientClockScale(self);
     exe::Session_PumpReceiveQueue(self);
     exe::PeerManager_PumpMessageQueues(self);

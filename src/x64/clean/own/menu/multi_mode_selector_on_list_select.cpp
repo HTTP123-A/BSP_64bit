@@ -15,10 +15,7 @@ void MultiModeSelector_OnListSelect(MultiModeSelectorScreen* self, u32, GuiListb
     else if (g_E19610 == 1) {
         exe::MultiModeSelectorScreen_SetCustomMode(advance(self, -8), 1);
     }
-    else if (g_E19610 == 2) {
-        exe::Session_SetMode(g_E188A8 + 7920, 2);
-        exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 26);
-    }
+    // N1 5c (22.12): no client session (role 2) any more, so no "join" kind (2) reaches this list
     constexpr s32 modes[] = {5, 6, 7, 4, 3, -1};
     const s32 mode = u32(g_E19614) <= 5 ? modes[g_E19614] : 0;
     self->selected = exe::GuiListbox_GetSelectedIndex(list);

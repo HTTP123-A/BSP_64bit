@@ -4,13 +4,19 @@
 # after loading, so the lookup gave nothing and the effect starter read address 0Ch. pcall in the script cannot catch that.
 # Callers read: scripts/global/*.lua and scripts/missions/**/*.lua (game data, not in git), src/x64/clean/own, src/game, src/shared.
 #   python -B tools/checks/kept_effects.py [game dir]      exit 0 = all kept, 1 = a hole (listed with its callers), 2 = INFRA (no game data here: build farm)
-#   python -B tools/checks/kept_effects.py --selftest      the real tree passes and six planted holes fail (used by player.py)
+#   python -B tools/checks/kept_effects.py --selftest      check the real tree and fourteen planted faults (used by player.py)
+#   --green-layer=tools/sea/green_water adds the V5 rows and sheet to the game data for this check
+#   --shell-layer=DIR adds the staged J2 autoload and particles to the game data for this check (zz_shell*_fx.lua: J2 impacts and trails, J6
+#                     flak / splash rows zz_shellflak_fx.lua; particles/** of DIR, also particles/flaksplash/*.pes)
+#   --overlay=DIR     the game seen through DIR (more than one: in order, the last on top): every autoload .lua of DIR replaces / adds to the
+#                     game's by file name (as install_sub_fx.py view_of), its particles and sounds are added (the release overlay + a staged layer)
 #   python -B tools/checks/kept_effects.py --list          every effect and who asks for it
 #   python -B tools/checks/kept_effects.py --fix TABLES    take the borrows of kept_effects_borrows.tsv out of TABLES (assets/tables: classtables/...)
 # Borrows (owner 12/12, F7 of docs/proposals/NEW_FEATURES_1222.md): a class table field that names an effect of a feature (kFeatureEffectFirst ..
 # Last, kOlderFeatureEffects of kept_effects.h) or says it is only there to load an effect (a "preload" comment) is a borrow. The ones from before
 # are listed in kept_effects_borrows.tsv with their fix; a new one fails. A feature's Effects row in the feature range must be kept.
-import collections, os, re, sys
+import collections, ctypes, os, re, sys
+if os.name == "nt": ctypes.windll.kernel32.SetErrorMode(3)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEPT = 'src/x64/clean/own/effects/kept_effects.h'
 PRELOAD = 'src/x64/clean/own/effects/scene_record_preload_effects.cpp'
@@ -37,15 +43,24 @@ def lua_code(t):
 def cpp_code(t):
     return re.sub(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*', lambda m: m[0] if m[0][0] == '"' else '\n' * m[0].count('\n'), t, flags=re.S)
 
-def definitions(game):
+def definitions(game, shell_layer=None, overlays=(), green_layer=None):
     """{number: (name, [particle files], [samples])} of effects.lua and the files loaded after it. efxPath as gamemode.lua sets it: the data have no
     particles/realistic/gunshot_8inch.pes ... (GameMode = 1 is not supported by the mod); the choice of arcade / realistic class tables does not change it"""
     out = {}; m = re.search(r'GameMode\s*=\s*(\d)', lua_code(read(game + '/gamemode.lua'))); efx = 'realistic/' if m and m[1] == '1' else 'arcade/'
-    for p in sorted(files(game + '/scripts/datatables/autoload', ('.lua',))):
+    by = {p.rsplit('/', 1)[-1].lower(): p for p in files(game + '/scripts/datatables/autoload', ('.lua',))}
+    for o in overlays: by.update({p.rsplit('/', 1)[-1].lower(): p for p in files(o + '/scripts/datatables/autoload', ('.lua',))})
+    paths = [by[k] for k in sorted(by)]
+    if shell_layer:                                                      # J2 impacts (zz_shellkind_fx.lua), shell trails (zz_shelltrail_fx.lua)
+        paths += sorted(p for p in files(shell_layer + '/scripts/datatables/autoload', ('.lua',)) if re.search(r'zz_shell\w*_fx\.lua$', p))
+    if green_layer:
+        paths.append(green_layer + '/scripts/datatables/autoload/zz_green_water_fx.lua')
+    for p in paths:
         t = lua_code(read(p))
         if not re.search(r'\bEffects\b', t): continue
         parts = re.split(r'(?m)^Effects\[(\d+)\]\s*=', t)
         for n, b in zip(parts[1::2], parts[2::2]):
+            if int(n) in (1100, 1101) and int(n) in out: raise ValueError("Duplicate green water effect " + n)
+            if 953 <= int(n) <= 956 and int(n) in out: raise ValueError('Duplicate shell effect ' + n)
             b = re.split(r'(?m)^\}', b)[0]
             short = re.match(r'\s*\w+\("([^"]+)",\s*"([^"]+\.pes)"', b)           # zz_engine_fx.lua: flame("NAME", "FILE.pes", ...)
             name = re.search(r'(?m)^(?:\t| {1,4})\["Name"\]\s*=\s*"([^"]+)"', b)
@@ -92,6 +107,9 @@ def cpp_callers(texts, names, defs, engine_texts):
         number += [(m, int(m[1], 0)) for m in re.finditer(r'EffectHandle_Acquire\(&\w+,\s*(0x[0-9A-Fa-f]+|\d+)', t)]
         number += [(m, int(m[1], 0)) for m in re.finditer(r'units::effectByName, \w+, \w+, 1, RET_EAX, (0x[0-9A-Fa-f]+|\d+)\)', t)]
         number += [(m, int(k[1])) for m in re.finditer(r'EffectHandle_Acquire\(&\w+,\s*(k\w+)', t) for k in [re.search(r'\b%s = (\d+)' % m[1], t)] if k]
+        for m in re.finditer(r'\bkFirstEffect = (\d+), kLastEffect = (\d+);', t):      # a block of rows the C++ picks from data (weapons/shell_trails.h); every row of it is asked
+            # for, so a feature's reserved rows stay out of it (B20.9: fire_fx 1131-1139, night_light 1143-1149 had made 16 holes)
+            number += [(m, n) for n in range(int(m[1]), int(m[2]) + 1)]
         for m, n in number: want[defs[n][0] if n in defs and defs[n][0] else 'number %d' % n].append(at(m))
         u = units[re.sub(r'(_calls\.h|_types\.h|_\d+\.cpp|\.\w+)$', '', p)]
         if 'AcquireByName' in u:
@@ -100,10 +118,15 @@ def cpp_callers(texts, names, defs, engine_texts):
                 if x and x.lower() in names: want[x].append(at(m))
     return want
 
-def load(game):
+def load(game, shell_layer=None, overlays=(), green_layer=None):
     d = {}
-    d['defs'] = definitions(game)
+    d['defs'] = definitions(game, shell_layer, overlays, green_layer)
     d['have'] = {p[len(game) + 1:].lower() for s in ('particles', 'sound') for p in files(game + '/' + s, ('',))}
+    for o in overlays: d['have'].update(p[len(o) + 1:].lower() for s in ('particles', 'sound') for p in files(o + '/' + s, ('',)))
+    if green_layer:
+        d['have'].update(p[len(green_layer) + 1:].lower() for p in files(green_layer + '/particles', ('.pes',)))
+    if shell_layer:
+        d['have'].update(p[len(shell_layer) + 1:].lower() for p in files(shell_layer + '/particles', ('.pes',)))
     d['lua'] = {p[len(game) + 1:]: lua_code(read(p)) for s in ('global', 'missions') for p in files(game + '/scripts/' + s, ('.lua',))}
     skip = ('tests', '_retired', 'exe')
     d['cpp'] = {p[len(R) + 1:]: cpp_code(read(p)) for s in ('src/x64/clean/own', 'src/game', 'src/shared') for p in files(os.path.join(R, s), ('.cpp', '.h', '.inc'), skip)
@@ -145,6 +168,12 @@ def borrows(tables, ids):
 def judge(d):
     """(list of holes, {effect: callers})"""
     bad = []; defs = d['defs']; by = {}
+    for n, name, particle in [(1100, 'GreenWaterBow', 'green_water_bow.pes'), (1101, 'GreenWaterSpray', 'splash_big_main.pes')]:
+        if defs.get(n) != (name, [particle], []):
+            bad.append('Effects[%d] needs %s and %s' % (n, name, particle))
+    for n, kind in enumerate(('AP', 'APHE', 'SAP', 'HE'), 953):
+        if defs.get(n) != ('ShellHit' + kind, ['shell_hit_' + kind.lower() + '.pes'], []):
+            bad.append('Effects[%d] needs its own %s impact row and particle' % (n, kind))
     for n, (name, _, _) in sorted(defs.items()):
         if name: by.setdefault(name.lower(), n)
     kept = re.findall(r'(?m)^\s*\{"([^"]+)", "[^"]+"\},', d['kept'])
@@ -180,11 +209,32 @@ def judge(d):
     if not ids: bad.append('%s has no kFeatureEffectFirst / kOlderFeatureEffects' % KEPT)
     for n, (name, _, _) in sorted(defs.items()):
         if first <= n <= last and (not name or name.lower() not in low): bad.append('Effects[%d] "%s" is in the feature range but not kept: add it to %s' % (n, name, KEPT))
+    bad += block_owners(d, first, last)
     known = d['borrows known']; found = borrows(d['tables'], ids); d['borrows'] = found
     for p, row, field, n, line in found:
         if (p, row, field) not in known or known[(p, row, field)][0] != n:
             bad.append('borrow: %s %s %s = %d ("%s"): a feature owns its effect (kept_effects.h, numbers %d..%d), no class field loads it' % (p, row, field, n, line[:90], first, last))
     return bad, asked
+
+ROWNUM = re.compile(r'\bk\w*(?:Row|Effect)\w*\s*=\s*(\d{3,4})\b|\benum\s+Row\b[^{;]*\{\s*\w+\s*=\s*(\d{3,4})\b')
+def block_owners(d, first, last):
+    """B20.9: kEffectBlocks of kept_effects.h. Blocks do not overlap; every feature row number C++ names lies in a block owned by its file"""
+    out = []; blocks = [(int(a), int(b), o) for a, b, o in re.findall(r'\{(\d+), (\d+), "([^"]+)"\}', (re.search(r'kEffectBlocks\[\] = \{(.*?)\n\};', d['kept'], re.S) or [None, ''])[1])]
+    if not blocks: return ['%s has no kEffectBlocks' % KEPT]
+    for i, (a, b, o) in enumerate(sorted(blocks)):
+        if a > b: out.append('kEffectBlocks: %d..%d (%s) is empty' % (a, b, o))
+        for a2, b2, o2 in sorted(blocks)[i + 1:]:
+            if a2 <= b: out.append('kEffectBlocks: %d..%d (%s) overlaps %d..%d (%s)' % (a, b, o, a2, b2, o2))
+    for p, t in sorted(list(d['cpp'].items()) + list(d.get('more cpp', {}).items())):
+        rel = p.replace('\\', '/').split('src/x64/clean/own/')[-1]
+        if rel.endswith('effects/kept_effects.h') or '/tests/' in p: continue
+        for m in ROWNUM.finditer(t):
+            n = int(m[1] or m[2])
+            if not first <= n <= last: continue
+            own = [o for a, b, o in blocks if a <= n <= b]
+            if not own: out.append('Effects[%d] (%s) is in no block of kEffectBlocks: give the feature a block in %s' % (n, p, KEPT))
+            elif not rel.startswith(own[0]): out.append('Effects[%d] (%s) is in the block of %s (reserved rows included): take a row of a block of your own' % (n, p, own[0]))
+    return out
 
 def fix(root):
     """apply kept_effects_borrows.tsv to the class tables under root: 'drop' takes the line out, a number puts that effect in its place"""
@@ -206,6 +256,7 @@ def fix(root):
 
 def selftest(d):
     plants = [
+        ('AP uses the HE particle', {'defs': {**d['defs'], 953: ('ShellHitAP', ['shell_hit_he.pes'], [])}}, 'Effects[953] needs its own AP'),
         ('BigBubbles not in the list', {'kept': re.sub(r'(?m)^\s*\{"BigBubbles".*\n', '', d['kept'])}, '"BigBubbles" (63) is asked for but not kept'),
         ('a script asks for a new effect', {'more lua': {'plant.lua': 'pcall(Effect, "NewName", p)\n'}}, '"NewName" is not in effects.lua'),
         ('a script asks for an existing effect that is not listed', {'more lua': {'plant.lua': 'Effect("SubEmergeWater", p)\n'}}, '"SubEmergeWater" (392) is asked for but not kept'),
@@ -214,10 +265,15 @@ def selftest(d):
         ('the preload does not use the list', {'preload': ''}, 'does not load kKeptEffects'),
         ('a class field names a feature effect (716)', {'tables': dict(d['tables'], **{'plant.lua': 'PlantTable[1] =\n{\n\t["ExplWaterEfx"] = 716,\n}\n'})}, 'borrow: plant.lua PlantTable[1] ExplWaterEfx = 716'),
         ('a class field is a preload in disguise', {'tables': dict(d['tables'], **{'plant.lua': 'PlantTable[2] =\n{\n\t["TimeOutEfx"] = 63,\t-- preloads BigBubbles\n}\n'})}, 'borrow: plant.lua PlantTable[2] TimeOutEfx = 63'),
-        ('a feature row 960 that is not kept', {'defs': {**d['defs'], 960: ('PlantFeatureFx', [], [])}}, 'Effects[960] "PlantFeatureFx" is in the feature range but not kept')]
+        ('a feature row 960 that is not kept', {'defs': {**d['defs'], 960: ('PlantFeatureFx', [], [])}}, 'Effects[960] "PlantFeatureFx" is in the feature range but not kept'),
+        ('a C++ row range that holds reserved rows (1143)', {'more cpp': {'plant.h': 'constexpr int kFirstEffect = 1140, kLastEffect = 1143;\n'}}, '"number 1143" is not in effects.lua'),
+        ('a feature takes another feature\'s reserved row (1131)', {'more cpp': {'src/x64/clean/own/ships/plant_team.h': 'constexpr int kHoseRow = 1131;\n'}}, 'Effects[1131] (src/x64/clean/own/ships/plant_team.h) is in the block of fx/fire_fx'),
+        ('a row in no block (1155)', {'more cpp': {'src/x64/clean/own/fx/plant_fx.h': 'constexpr int kPlantRow = 1155;\n'}}, 'Effects[1155] (src/x64/clean/own/fx/plant_fx.h) is in no block'),
+        ('a flak_splash row 1061 that is not kept', {'defs': {**d['defs'], 1061: ('PlantFlakSplash', ['flaksplash/plant.pes'], [])}}, 'Effects[1061] "PlantFlakSplash" is in the feature range but not kept')]
+    original = set(judge(d)[0])
     ok = True
     for what, change, expect in plants:
-        hit = any(expect in b for b in judge(dict(d, **change))[0]); ok &= hit
+        hit = any(expect in b for b in set(judge(dict(d, **change))[0]) - original); ok &= hit
         print('plant: %-58s %s' % (what, 'caught' if hit else 'NOT CAUGHT'))
     return ok
 
@@ -226,11 +282,14 @@ def main():
     if '--fix' in sys.argv: return fix(a[0]) if a else print('--fix TABLES: the folder with classtables/ (assets/tables)') or 2
     game = game_dir(a[0] if a else None)
     if not game: print('INFRA: no game data (effects.lua, smartweapons.lua) here: nothing compared'); return 2
-    d = load(game); bad, asked = judge(d)
+    layer = next((x.split('=', 1)[1].replace('\\', '/').rstrip('/') for x in sys.argv if x.startswith('--shell-layer=')), None)
+    overlays = [x.split('=', 1)[1].replace('\\', '/').rstrip('/') for x in sys.argv if x.startswith('--overlay=')]
+    green = next((x.split('=', 1)[1].replace('\\', '/').rstrip('/') for x in sys.argv if x.startswith('--green-layer=')), None)
+    d = load(game, layer, overlays, green); bad, asked = judge(d)
     if '--list' in sys.argv:
         for k in sorted(asked): print('%-34s %3d places: %s' % (k, len(asked[k]), '; '.join(sorted(set(asked[k]))[:4])))
     for b in bad: print('kept_effects:', b)
-    if not bad and '--selftest' in sys.argv and not selftest(d): bad = ['selftest']
+    if '--selftest' in sys.argv and not selftest(d): bad.append('selftest')
     left = d.get('borrows', []); gone = len(d['borrows known']) - sum((p, r_, f) in d['borrows known'] for p, r_, f, _, _ in left)
     print('kept_effects: %d borrowed class fields from before still in the tables (%s --fix), %d of the list already gone' % (len(left), BORROWS, gone))
     print('kept_effects: %d effects asked for in %d scripts and %d C++ files, %s' % (len(asked), len(d['lua']), len(d['cpp']), 'FAIL (%d)' % len(bad) if bad else 'all kept, defined and with their files'))

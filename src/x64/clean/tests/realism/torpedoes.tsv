@@ -1,0 +1,18 @@
+id	torpedo	game_kn	game_run_m	new_kn	hist_km	new_run_m	new_shown_km	run_time_s	real_run_time_s	other_settings	floor	long_id	long_kn	long_run_m	long_run_time_s
+4	Mark 24 Fido (homing)	60.0	1852	12	3.66	1500	3.0	243	593	one setting	True				
+27	Type 91 Mod 3 (aerial, strong)	100.0	1500	42	2.0	1500	3.0	69	93	one setting	True				
+29	Mark 13 (aerial, strong)	100.0	1500	33.5	3.66	1500	3.0	87	212	one setting	True				
+61	Mark 14 (PT)	100.0	1500	46	4.1	1500	3.0	63	173	31 kn/8.2 km	True	1161	31.0	2542	159
+62	Mark 15	100.0	2836	33.5	9.15	2836	5.7	165	531	45 kn/5.5 km, 26.5 kn/13.7 km	False	1162	26.5	4247	312
+63	Mark 13 (aerial)	100.0	1500	33.5	3.66	1500	3.0	87	212	one setting	True				
+64	Mark XII (UK aerial)	100.0	3087	40	1.37	1500	3.0	73	67	37 kn/3.2 km	True	1164	37.0	1500	79
+65	Mark 14	100.0	1500	46	4.1	1500	3.0	63	173	31 kn/8.2 km	True	1165	31.0	2542	159
+66	Type 95 Mod 1 (PT)	100.0	2790	49	9.0	2790	5.6	111	357	45 kn/12 km	False	1166	45.0	3720	161
+67	Type 93 Mod 1	100.0	6200	48	20.0	6200	12.4	251	810	36 kn/40 km, 40 kn/32 km	False	1167	36.0	12400	670
+69	Type 91 Mod 3 (aerial)	100.0	1500	42	2.0	1500	3.0	69	93	one setting	True				
+70	Type 95 Mod 1	100.0	2790	49	9.0	2790	5.6	111	357	45 kn/12 km	False	1170	45.0	3720	161
+180	Mark 46	112.7	4640	45	11.0	3410	6.8	147	475	one setting	False				
+190	Yu-7	108.9	3528	43	7.3	2263	4.5	102	330	one setting	False				
+191	53-65K	128.3	6270	68	19.0	5890	11.8	168	543	one setting	False				
+192	USET-80	116.6	5880	45	18.0	5580	11.2	241	778	one setting	False				
+193	65-76A	124.4	8128	50	50.0	15500	31.0	603	1944	30 kn/100 km	False	1293	30.0	31000	2009

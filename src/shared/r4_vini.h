@@ -15,6 +15,7 @@
 #include <windows.h>
 #include <string>
 #include <cstring>
+#include <cctype>
 #include <type_traits>
 #include "r7g_encode.h"
 
@@ -51,6 +52,13 @@ template <class LogFn = std::nullptr_t>
 inline std::string R4VHostPart(const char* ini, LogFn log = nullptr) {
     std::string s;
     for (const char* k : kHostKeys) {
+        if (!strcmp(k, "upscaler")) {   // taa 22/12: a word (off|fsr1|taa|fsr2|dlss) or 0..4; GetPrivateProfileInt would read "taa" as 0
+            char w[32] = {}; GetPrivateProfileStringA("v", k, "", w, sizeof w, ini); std::string t; for (char* c = w; *c && *c != ';'; ++c) if (*c != ' ' && *c != '\t') t += (char)tolower((unsigned char)*c);
+            static const char* const kUp[] = {"off", "fsr1", "taa", "fsr2", "dlss"}; int x = -1;
+            for (int i = 0; i < 5; i++) if (t == kUp[i] || (t.size() == 1 && t[0] == '0' + i)) x = i;
+            if (x >= 0) { Append(s, k, x); if constexpr (!std::is_same_v<LogFn, std::nullptr_t>) log(k, x, nullptr); }
+            continue;
+        }
         const int x = (int)GetPrivateProfileIntA("v", k, -1, ini);
         if (x >= 0) { Append(s, k, x); if constexpr (!std::is_same_v<LogFn, std::nullptr_t>) log(k, x, nullptr); }
     }

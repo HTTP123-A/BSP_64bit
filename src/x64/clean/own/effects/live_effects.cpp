@@ -6,9 +6,9 @@
 namespace effects {
 namespace {
 void drop(CountedObject* object) {                                        // one user less
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0);
+    if (object && _InterlockedDecrement(reinterpret_cast<WinLong*>(&object->users)) == 0) callVirtual(object, 0);
 }
-void keep(CountedObject* object) { if (object) _InterlockedIncrement(reinterpret_cast<long*>(&object->users)); }
+void keep(CountedObject* object) { if (object) _InterlockedIncrement(reinterpret_cast<WinLong*>(&object->users)); }
 
 struct LiveEffects {
     u32 table;
@@ -202,8 +202,8 @@ void insertEffect(LiveEffects* all, Effect* effect) {
     if (all->effects.count == all->effects.capacity) all->effects.reserve(2 * all->effects.capacity);
     all->effects.append(one);
     // then the game lets go of its own hold and takes it again (867500): the effect is deleted here if the list is its only user
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&effect->users)) == 0) callVirtual(effect, 0);
-    _InterlockedIncrement(reinterpret_cast<long*>(&effect->users));
+    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&effect->users)) == 0) callVirtual(effect, 0);
+    _InterlockedIncrement(reinterpret_cast<WinLong*>(&effect->users));
 }
 void endEffects(LiveEffects* all, const Effect* which) {                  // null = all
     for (Counted<Effect>& effect : all->effects)

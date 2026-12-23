@@ -242,7 +242,7 @@ void destroyShaders(ShaderSet* set) {
     set->table = exe::vtable::ShaderSet;
     // AF12A0: the first one is let go with no test and kept, then the sixth, then the others in order
     CountedObject* first = set->parts[0].get();
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&first->users)) == 0) callVirtual(first, 0);
+    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&first->users)) == 0) callVirtual(first, 0);
     static_cast<Counted<CountedObject>&>(set->parts[5]).set(nullptr);
     for (int i = 1; i < 11; ++i)
         if (i != 5) static_cast<Counted<CountedObject>&>(set->parts[i]).set(nullptr);

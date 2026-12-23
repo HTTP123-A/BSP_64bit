@@ -8,6 +8,9 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/library_objects.h"
 
+namespace ships::hydro { void startBowSprays(float now); }                           // own/ships/heel.cpp: [heel] spray=1, the bow sprays of this step
+namespace fire_fx { void step(float now); }                                          // own/fx/fire_fx.cpp: [fire_fx] oil fires and smoke columns of this step
+
 namespace game {
 namespace {
 namespace exe = ::game::exe;
@@ -131,6 +134,8 @@ void runFixedSteps(float seconds) {
             Game* now = owners::game<Ref<Game>>().get();               // read again: the step may change it
             call(fn::other::DYN_PhysicsWorld_Simulate, now->physics, {kStep});
             call(fn::ships::BSP_GameDynamicsList_ApplyBuoyancyStep, owners::game<Ref<Game>>().get()->dynamics, {kStep});
+            ::ships::hydro::startBowSprays(time);                                // the effects asked for by the physics jobs of this step, on this thread
+            ::fire_fx::step(time);                                                // [fire_fx]: burning oil and smoke columns (fx/fire_fx.cpp)
             call(fn::other::BSP_SpatialIndex_RefreshMovedNodes, call(fn::hit::space, 0, {kStep}));
             call(fn::other::BSP_FixedStepCallbackList_Run, 0);
             call(fn::other::BSP_DeferredEntityEventQueue_Drain, 0);

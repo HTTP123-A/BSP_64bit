@@ -17,18 +17,40 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/checks/hud_group_dots.py
 /tools/checks/grade_retarget.py --selftest
 /tools/checks/host_locals.py
+/tools/checks/retired_network.py --selftest
 /tools/checks/native64_ratchet.py
+/tools/checks/ini_keys.py --selftest
+/tools/checks/ini_keys.py
+/tools/checks/tracked_but_ignored.py --selftest
+/tools/checks/tracked_but_ignored.py
+/tools/checks/dup_files.py --selftest
+/tools/checks/dup_files.py
+/tools/checks/tidy_markers.py --selftest
+/tools/checks/tidy_markers.py
+/tools/checks/doc_age.py --selftest
+/tools/checks/doc_age.py
+/tools/checks/retired_readers.py --selftest
+/tools/checks/retired_readers.py
 /tools/checks/twin_rows.py
 /tools/checks/late_writes.py --selftest
 /tools/checks/fixed_limits.py
 /tools/checks/test_utf8_widen.py
 /tools/checks/kept_effects.py --selftest
+/tools/checks/sea_presets.py --selftest
+/tools/checks/ring_ids.py --selftest
+/tools/checks/runtime_writes.py --plant
+/tools/build/mesh_streams_check.py
+/tools/checks/ini_sections.py --selftest
 /src/x64/clean/tests/ships/sea_motion.py
+/src/x64/clean/tests/ocean/sea_table.py
 /src/x64/clean/tests/limits/run.py effect_null_kind
 /tools/checks/guard_proofs.py --selftest
 /src/x64/clean/tests/limits/run.py effect_list_guards curve_guards gunnery_candidates network_limits
 /src/x64/clean/tests/local_queue/run.py
 /src/x64/clean/tests/observers/run.py
+/tools/checks/no_client_role.py --selftest
+/tools/checks/host_no_sockets.py --selftest
+/tools/checks/no_network_console.py --selftest
 /tools/checks/adapter_check.py
 /tools/checks/direct_targets.py --selftest
 /tools/checks/exe_receivers.py --selftest
@@ -37,8 +59,15 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/checks/retired_ranges.py --selftest
 /tools/checks/native64_unit.py --selftest
 /tools/checks/lua_handles.py --selftest
+/tools/checks/lua_value_init.py --selftest
+/src/x64/clean/lua_arg_slot_check.py --plant
+/src/x64/clean/lua_arg_slot_check.py
+/src/x64/clean/lp64_check.py
+/src/x64/clean/lp64_check.py --plant
+/tools/checks/shot_class_finish.py --selftest
 /tools/attack/dive_gate.py --selftest
 /tools/attack_ctl/table_check.py --selftest
+/tools/checks/arrest_check.py --selftest
 /tools/checks/mission_counts.py --selftest
 /tools/checks/word_watch_check.py
 /tools/checks/owned_fields.py --selftest
@@ -46,12 +75,44 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/native64/hit_types.py --check
 /tools/checks/port_copies.py --selftest
 /tools/checks/ocean_ps_check.py
+/src/x64/clean/tests/fx/fire_fx.py
+/tools/fx/fire/fire_layer.py plants
+/tools/checks/splash_foam_check.py
+/src/x64/clean/tests/fx/flak_splash.py
+/src/x64/clean/tests/fx/night_light.py
 /tools/build/inputs_check.py
+/src/x64/clean/tests/scale_fire/run.py --plant
+/src/x64/clean/tests/spatial_grid/run.py
+/tools/checks/scene_grid.py --selftest
+/tools/win4060/flights/menu_mouse.py --selftest
+/src/x64/clean/tests/realism/run.py --plant
+/src/x64/clean/tests/torpedo_sight/run.py --plant
+/src/x64/clean/tests/plane_flaps/run.py --plant
+/src/x64/clean/tests/sub_realism/run.py --plant
+/src/x64/clean/tests/accel_power/run.py --plant
+/src/x64/clean/tests/island_life/run.py --plant
+/src/x64/clean/tests/sinking/run.py --plant
+/src/x64/clean/tests/fire_team/run.py --plant
+/tools/fx/fireteam/fireteam_layer.py plants
+/src/x64/clean/tests/damage_model/run.py --plant
+/src/x64/clean/tests/hull_decals/run.py
+/src/x64/clean/tests/under_keel/run.py --plant
+/src/x64/clean/tests/msl_terrain/run.py --plant
+/src/x64/clean/tests/hud_readouts/run.py --plant
+/tools/hud/hud_layout_check.py --plant
+/src/x64/clean/tests/airgroup/run.py --plant
+/src/x64/clean/tests/weapons/aa_rules.py
+/src/x64/clean/tests/assault/run.py --plant
+/tools/keys/keys_patch.py check --selftest
+/tools/msl_groups/sub_keys_patch.py check --selftest
+/src/x64/clean/tests/dispersion/run.py
+/src/x64/clean/tests/video_menu/run.py
 /tools/build/test_unit_key.py
 /tools/build/test_pch_key.py
 /tools/build/k3_names_check.py
 /tools/checks/table_cache/run.py
 /tools/build/lua64_natives_check.py
+/tools/release/test_release.py --quick
 /tools/checks/privacy_check.py""".splitlines()
 
 

@@ -22,15 +22,30 @@ bool Init(const InitDesc& d) {
     H->msaaMax = std::max(1u, d.msaa); H->syncInterval = d.vsync ? 1 : 0;
     H->presentMode = d.window ? 1 : 0; H->gameWindow = (uint32_t)(uintptr_t)d.window;   // USER handles: low 32 bits are the handle
     g_benchMode = d.offscreen; g_benchVsync = d.vsync; if (d.offscreen) v5::syncReadback = true;
+#ifndef _WIN32   // linux_p L4: the window is DXVK-native's HWND = SDL_Window* (64 bits, not a USER handle): the swap chain goes straight on it, as on
+                 // BSP.exe's own window (g_ownTop); no window = off screen: no window and no swap chain at all, SavePNG reads the back buffer
+    H->presentMode = 0; H->gameWindow = 0; g_ownTop = (HWND)d.window; if (!d.window) g_benchMode = true;
+#endif
     if (!hostInitDevice(d.vOptions ? d.vOptions : "", (ID3D11Device*)d.device)) return false;
     g_presentMode = H->presentMode == 1; H->hostPresenting = 0; g_msaaMax = std::max(1u, (uint32_t)H->msaaMax);
     if (g_v.msaa) { g_msaaMax = std::min(g_msaaMax, std::max(1u, g_v.msaa)); Log("V: MSAA capped at x%u", g_msaaMax); }
     g_r7sDec.init(&g_r7sSink);
     H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;
     if (g_v.oceanV5Wake) H->reserved[r7s::kHostCapsIndex] |= wake::kHostCapShipWake;   // ship wake S0/S1 (bsp_r4host_wake.inl)
+    if (g_v.oceanV5Region) H->reserved[r7s::kHostCapsIndex] |= seasc::kHostCapSeaScene;   // J3: sea colour by scene (OP_SEA_SCENE)
+    if (rainfx::on()) H->reserved[r7s::kHostCapsIndex] |= weatherfx::kHostCapWeatherFx;   // V4 rain / lightning (bsp_r4host_rainfx.inl)
+    H->reserved[r7s::kHostCapsIndex] |= islandh::caps();   // island life J8 (bsp_r4host_birds.inl): wind / birds as keys and device allow
+    if (g_v.oceanV5SplashFoam) H->reserved[r7s::kHostCapsIndex] |= splash::kHostCapSplashFoam;   // V6 22/12: splash foam seeds (bsp_r4host_wake.inl wakeh::onSplash)
+    if (hdecal::on()) H->reserved[r7s::kHostCapsIndex] |= hulldecal::kHostCapHullDecals;   // hull damage decals (bsp_r4host_hulldecal.inl)
+    if (g_v.nightLights) H->reserved[r7s::kHostCapsIndex] |= nl::kHostCapNightLight;   // night lights 22/12 (bsp_r4host_night.inl)
+    H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: GPU flags (bsp_r4host_flags.inl); B20.8: the linked-in renderer of boot.exe says so too
     fphost::tryOpen();   // frame packet "Local\bsp_fp_<own pid>": + fp::kHostCapFramePacket only if a caller made it
     H->hostPid = GetCurrentProcessId(); H->hostReady = 1;
+    #ifdef _WIN32
     Log("bsp_r4lib: ready, %s, MSAA cap x%u", d.window ? "present into the caller's window (child window)" : d.offscreen ? "own window off screen" : "own window", g_msaaMax);
+#else
+    Log("bsp_r4lib: ready, %s, MSAA cap x%u", d.window ? "swap chain on the caller's SDL window" : "off screen (no window, no swap chain)", g_msaaMax);
+#endif
     s_on = true; return true;
 }
 

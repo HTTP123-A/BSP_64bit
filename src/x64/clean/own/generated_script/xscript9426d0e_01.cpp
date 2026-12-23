@@ -1,6 +1,7 @@
 // xscript9426d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/scene/map_edge.h"
+#include "own/weapons/scale_fire.h"
 #include "xscript9426d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -337,9 +338,10 @@ LuaSpawn* LuaSpawn_PlaceDirectly(LuaSpawn* self, SpawnRequest* spawnRequest, Vec
                             local2.items_0[3] = bitsOf(x12 * floatOf(local2.items_0[0]));
                             local2.items_0[4] = bitsOf(floatOf(local2.items_0[1]) * x12);
                             local2.items_0[5] = bitsOf(x12 * floatOf(local2.items_0[2]));
-                            local5.field_28 = floatOf(local2.items_0[3]) * 4e+04f;
-                            local5.field_2C = floatOf(local2.items_0[4]) * 4e+04f;
-                            local5.field_30 = 4e+04f * floatOf(local2.items_0[5]);
+                            const float far = ::scale_fire::spawnFar();   // ours [scale_fire] big_map: 300 km (game 40 km: no border found on maps above 80 km)
+                            local5.field_28 = floatOf(local2.items_0[3]) * far;
+                            local5.field_2C = floatOf(local2.items_0[4]) * far;
+                            local5.field_30 = far * floatOf(local2.items_0[5]);
                             local2.items_0[3] = bitsOf(local5.field_28 + luaSpawn.field_0);
                             local2.items_0[4] = bitsOf(local5.field_2C + luaSpawn.field_4);
                             local2.items_0[5] = bitsOf(local5.field_30 + luaSpawn.field_8);

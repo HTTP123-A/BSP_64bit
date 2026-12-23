@@ -1,0 +1,106 @@
+{
+ "_doc": "area -> command -> {root, path, run, help}. root: g2d (this tree), mod (MOD folder, BSP_MOD env), relkit (tools/release of this tree, else E:/BSP_wt/relkit_wt until merged), sub (MOD/agents/sub). run: py | sh | ps1 | cs (not runnable here, shown only). No behaviour is added: the target is called with the rest of the arguments.",
+ "release": {
+  "build": {"root": "relkit", "path": "release.py", "args": ["build"], "run": "py", "help": "release.py build N: tree, player, freeze, pack, imports, gate"},
+  "fly": {"root": "relkit", "path": "release.py", "args": ["fly"], "run": "py", "help": "release.py fly N: the fixed flights of a release"},
+  "status": {"root": "relkit", "path": "release.py", "args": ["status"], "run": "py", "help": "release.py status N"},
+  "install": {"root": "relkit", "path": "release.py", "args": ["install"], "run": "py", "help": "release.py install N --note ... (game closed, flights passed)"},
+  "bundle": {"root": "relkit", "path": "bundle.py", "run": "py", "help": "data overlay bundle of a release"},
+  "grades": {"root": "relkit", "path": "grades.py", "run": "py", "help": "flight graders"},
+  "wave-bundle": {"root": "sub", "path": "wave_2012/install_bundle.py", "run": "py", "help": "wave_2012 layer bundle installer"}
+ },
+ "web": {
+  "web": {"root": "relkit", "path": "web.py", "run": "py", "help": "release web page / notes"},
+  "show": {"root": "relkit", "path": "web.py", "args": ["show"], "run": "py", "help": "web.py show: rows with %, news, \"Đang làm gì\" with age (read only)"},
+  "row": {"root": "relkit", "path": "web.py", "args": ["row"], "run": "py", "help": "web.py row MATCH --pct N --note T --eta T"},
+  "done": {"root": "relkit", "path": "web.py", "args": ["done"], "run": "py", "help": "web.py done \"text\" --row MATCH"},
+  "add": {"root": "relkit", "path": "web.py", "args": ["add"], "run": "py", "help": "web.py add GROUP \"text\""},
+  "news": {"root": "relkit", "path": "web.py", "args": ["news"], "run": "py", "help": "web.py news \"text\""},
+  "now": {"root": "relkit", "path": "web.py", "args": ["now"], "run": "py", "help": "web.py now MATCH \"text\""},
+  "pic": {"root": "relkit", "path": "web.py", "args": ["pic"], "run": "py", "help": "web.py pic FILE \"caption\""},
+  "push": {"root": "relkit", "path": "web.py", "args": ["push"], "run": "py", "help": "web.py push: pages, privacy look, upload"}
+ },
+ "fly": {
+  "any": {"root": "g2d", "path": "tools/win4060/fly_any.sh", "run": "sh", "help": "fly NAME PACKAGE on the first free Windows test machine (win4060, lg)"},
+  "queue": {"root": "g2d", "path": "tools/win4060/fly_queue.sh", "run": "sh", "help": "queue of flights"},
+  "run": {"root": "g2d", "path": "tools/win4060/w4060_run.sh", "run": "sh", "help": "one hidden flight on a machine (W4060_MACHINE)"},
+  "sync": {"root": "g2d", "path": "tools/win4060/w4060_sync.sh", "run": "sh", "help": "sync a package to the machine"},
+  "lock": {"root": "g2d", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "machine lock: acquire / release / status"},
+  "lenovo-lock": {"root": "g2d", "path": "tools/lenovo/lenovo_lock.sh", "run": "sh", "help": "Lenovo (Ubuntu) lock"},
+  "checkpoint": {"root": "g2d", "path": "tools/win4060/flights/CHECKPOINT.sh", "run": "sh", "help": "CHECKPOINT flight"},
+  "menu-mouse": {"root": "g2d", "path": "tools/win4060/flights/MENU_MOUSE.sh", "run": "sh", "help": "MENU_MOUSE flight"},
+  "siege": {"root": "g2d", "path": "tools/win4060/flights/SIEGE_REL.sh", "run": "sh", "help": "SIEGE_REL flight"},
+  "landing": {"root": "g2d", "path": "tools/win4060/flights/LANDING.sh", "run": "sh", "help": "LANDING flight"},
+  "frame-cost": {"root": "g2d", "path": "tools/win4060/flights/FRAME_COST.sh", "run": "sh", "help": "FRAME_COST flight"},
+  "render-replay": {"root": "g2d", "path": "tools/render_replay/replay.py", "run": "py", "help": "render capture / replay"}
+ },
+ "build": {
+  "player": {"root": "g2d", "path": "tools/build/player.py", "run": "py", "help": "player build (--jobs N)"},
+  "core-c": {"root": "g2d", "path": "tools/build/core_c.py", "run": "py", "help": "core_c gen / compile / lib / compare"},
+  "pack": {"root": "g2d", "path": "tools/build/pack_player.py", "run": "py", "help": "pack a player into a package"},
+  "gen": {"root": "g2d", "path": "tools/build/gen.py", "run": "py", "help": "generated sources"},
+  "assets": {"root": "g2d", "path": "tools/build/assets.py", "run": "py", "help": "assets"},
+  "exe-names": {"root": "g2d", "path": "tools/build/exe_names.py", "run": "py", "help": "exe names check"},
+  "setup": {"root": "g2d", "path": "tools/setup/setup.ps1", "run": "ps1", "help": "machine setup (Windows)"},
+  "setup-selftest": {"root": "g2d", "path": "tools/setup/selftest.py", "run": "py", "help": "setup self test"},
+  "bspx": {"root": "g2d", "path": "tools/bspx/bspx.py", "run": "py", "help": "existing multi-command tool (install, farm, lift, classdb, backup, package ...)"},
+  "farm": {"root": "mod", "path": "tools/farm/farm.py", "run": "py", "help": "build farm"}
+ },
+ "check": {
+  "privacy": {"root": "g2d", "path": "tools/checks/privacy_check.py", "run": "py", "help": "privacy check"},
+  "limits": {"root": "g2d", "path": "tools/checks/fixed_limits.py", "run": "py", "help": "fixed limits"},
+  "mission-counts": {"root": "g2d", "path": "tools/checks/mission_counts.py", "run": "py", "help": "mission counts"},
+  "native64": {"root": "g2d", "path": "tools/checks/native64_ratchet.py", "run": "py", "help": "native64 ratchet"},
+  "word-watch": {"root": "g2d", "path": "tools/checks/word_watch_check.py", "run": "py", "help": "word watch"},
+  "ops": {"root": "g2d", "path": "tools/checks/ops_check.py", "run": "py", "help": "ops check"},
+  "hook-install": {"root": "g2d", "path": "tools/hooks/install.py", "run": "py", "help": "install the git hooks"},
+  "bounds": {"root": "g2d", "path": "tools/mod/bounds/bounds.py", "run": "py", "help": "model bounds"}
+ },
+ "data": {
+  "validate": {"root": "g2d", "path": "tools/mod/validate/game_validate.py", "run": "py", "help": "validate the game data"},
+  "install-pkg": {"root": "g2d", "path": "tools/mod_tools/maintenance/install_pkg.sh", "run": "sh", "help": "install a package (wrapper of bspx install)"},
+  "grade-keys": {"root": "g2d", "path": "tools/keys/grade_keys.py", "run": "py", "help": "key grading"},
+  "gun-sound": {"root": "g2d", "path": "tools/gun_sound/gun_sound.py", "run": "py", "help": "gun sound"},
+  "perf-option": {"root": "g2d", "path": "tools/perf_option/install_perf_option_texts.py", "run": "py", "help": "perf option texts"},
+  "range-plan": {"root": "sub", "path": "range_plan_2012/ranges.py", "run": "py", "help": "weapon ranges plan"},
+  "merge-tsv": {"root": "sub", "path": "merge_tsv.py", "run": "py", "help": "merge tsv"},
+  "stage": {"root": "sub", "path": "wave_2012/scale_release_stage/build_release.py", "run": "py", "help": "the data overlay of a release: build_release.py [--out DIR] [--id ID] [--check]; then release.py build N --data DIR/overlay"}
+ },
+ "models": {
+  "classdb": {"root": "mod", "path": "tools/bsptool/bspclassdb.py", "run": "py", "help": "class database"},
+  "newplane": {"root": "mod", "path": "tools/bsptool/bspnewplane.py", "run": "py", "help": "new plane"},
+  "tex": {"root": "mod", "path": "tools/tex/tex_enhance.py", "run": "py", "help": "texture enhance"},
+  "gen3d-views": {"root": "mod", "path": "tools/gen3d/bl_glb_views.py", "run": "py", "help": "glb views (Blender)"},
+  "glbinfo": {"root": "sub", "path": "meshy_2012/glbinfo.py", "run": "py", "help": "glb info"},
+  "mmod-cs": {"root": "mod", "path": "tools_mmod/Mmod.cs", "run": "cs", "help": "mmod C# tools: compile by hand (tools_mmod/*.cs), not run here"}
+ },
+ "saves": {
+  "roundtrip": {"root": "g2d", "path": "tools/saves/roundtrip.py", "run": "py", "help": "save round trip"},
+  "savetrip": {"root": "sub", "path": "savetrip/savetrip.sh", "run": "sh", "help": "save trip"},
+  "backup": {"root": "mod", "path": "tools/bsptool/bspbackup.py", "run": "py", "help": "backup"}
+ },
+ "linux": {
+  "a40-fly": {"root": "g2d", "path": "tools/a40/a40_fly.sh", "run": "sh", "help": "fly on the A40 (Ubuntu)"},
+  "a40-compare": {"root": "g2d", "path": "tools/a40/a40_compare.py", "run": "py", "help": "compare A40 runs"},
+  "a40-tour": {"root": "g2d", "path": "tools/a40/a40_tour.py", "run": "py", "help": "A40 tour"},
+  "ci-push": {"root": "g2d", "path": "tools/bspx/ci/push_linux.sh", "run": "sh", "help": "bspx smoke on the Linux hosts"},
+  "gpuprof": {"root": "g2d", "path": "tools/gpuprof/lenovo_gpuprof.sh", "run": "sh", "help": "gpu profile on the Lenovo"},
+  "ci-regress": {"root": "mod", "path": "tools/ci/regress.sh", "run": "sh", "help": "Ubuntu CI regress"}
+ },
+ "agents": {
+  "codex": {"root": "sub", "path": "cx.sh", "run": "sh", "help": "codex runner (stops under 5 % usage left)"},
+  "codex-left": {"root": "sub", "path": "codex_left.py", "run": "py", "help": "codex usage left"},
+  "quiet-run": {"root": "sub", "path": "quiet_run.py", "run": "py", "help": "quiet run"},
+  "claude2": {"root": "mod", "path": "agents/claude2/run_job.ps1", "run": "ps1", "help": "run_job.ps1 -Job NAME [-Model sonnet] [-Effort medium]: one offline job of the second Claude account (TASK.md -> REPORT.md)"},
+  "claude2-queue": {"root": "mod", "path": "agents/claude2/dispatcher.ps1", "run": "ps1", "help": "claude2 dispatcher: keeps N jobs of _queue running"}
+ },
+ "lock": {
+  "machines": {"root": "g2d", "path": "tools/win4060/machines_status.py", "run": "py", "help": "lock status of every test machine + the rule (STALE = acquire takes it, LONG HOLD = stop that job); reads only"},
+  "w4060": {"root": "g2d", "path": "tools/win4060/win4060_lock.py", "run": "py", "help": "acquire OWNER --wait S | release TOKEN | refresh TOKEN | status  (W4060_MACHINE=win4060|lenovo|lg)"},
+  "lenovo": {"root": "g2d", "path": "tools/lenovo/lenovo_lock.py", "run": "py", "help": "the shared Lenovo lock: acquire / release / refresh / status / waiters"}
+ },
+ "ops": {
+  "worktrees": {"root": "g2d", "path": "tools/ops/worktrees.py", "run": "py", "help": "report worktrees + packages that can leave C: and write ONE cleanup script (removes nothing itself)"},
+  "map": {"root": "g2d", "path": "docs/WORKFLOW.md", "run": "cs", "help": "where everything lives and how a release goes (read it, not run)"}
+ }
+}

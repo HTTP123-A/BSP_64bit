@@ -39,7 +39,7 @@ own/lua64/lparser.c	-	upvalues	7c089d19bc1c2e2131e281a96c16ae6d4cff4b97c76c6b529
 own/lua64/vm64_num.c	-	man	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
 own/lua64/vm64_num.c	-	o	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
 own/lua64/vm64_num.c	-	out	245f104d7d70278c40e324fa3e0413400a4a0aabc858c7c4759ff9a4781d95b3	nd stops at 25. Lua accepts two width and precision digits. CRT strips width and caps precision at 200
-own/menu/hud/markers.cpp	-	markers	aa6316ec9954e86dac030e5a41a790bfcffe915fdbdecb7f218595b4c88a18c7	nextMarker grows the vector when used reaches size
+own/menu/hud/markers.cpp	-	markers	abde27c3877ca8e4c832d1e2f84678df4b4e3df6d40f6f04f5c6c910b6f7b49b	nextMarker grows the vector when used reaches size
 own/native64/twin.cpp	-	exporters	c316ac811e7740e5abf8e6b013f3340d743bfd6af64b01f99c28129d5d459974	both registration paths call ownerStop when all 256 places are taken
 own/native64/twin.cpp	-	meetings	c316ac811e7740e5abf8e6b013f3340d743bfd6af64b01f99c28129d5d459974	both registration paths call ownerStop when all 256 places are taken
 own/net/session_send_game_setup_message.cpp	-	bytes	a47417d723fd791624f175ffe4f220b96e84278322a0cb5dc190a006b62a779d	addFlags and addNumbers clamp to remaining bytes. sendTexts skips a string without room for its terminator
@@ -74,6 +74,6 @@ own/weapons/missiles/vls_lid_nodes.h	-	lids	d096204f61a2427d999e7b8214f8726719c3
 own/weapons/missiles/missile_map.h	-	widgets	9a879b5e73ca2f071581f994defebaea848c155179229b7b4c94eb28e0345190	drawn is capped and allocation occurs only at drawn equal to allocated
 own/weapons/missiles/shot_inbox.h	-	launches_	52fda06adb495dfe104eb9446d4c41fb25b4421b422df1d1453efd48c21b4ac4	both queues refuse at capacity
 own/weapons/missiles/shot_inbox.h	-	steps_	52fda06adb495dfe104eb9446d4c41fb25b4421b422df1d1453efd48c21b4ac4	both queues refuse at capacity
-own/weapons/parts/weapon_groups.h	-	line	b3a3ca1bd3b62076e0c74be580a668400164a5d6560a33aafbfce10662585ebf	first text stops at 60, two spaces then name stops at 94
+own/weapons/parts/weapon_groups.h	-	line	90e49e9f2f78dd1ba5570ace9ead82c9687a83fc223e3650af427f3fcdc4beca	first text stops at 60, two spaces then name stops at 94
 time_calls.cpp	-	g_timed	da9c534a9ce4bf301cd5967f22c5fbe716ffd0d58905cfc87afc380ac79db982	g_count checked before each file entry
 own/script/lua_slot_patches.cpp	122F4A0	records	723b0625ad4b73a286c9a8b0b464673af962a19ee53876cdcdcd3e404929c61e	The block has 340 records and receives the 50 inline slots

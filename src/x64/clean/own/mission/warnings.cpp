@@ -215,7 +215,7 @@ void Warnings::playRaidSounds() {
             game::CountedObject* effect = sound->effect.get();
             call(exe::fn::pointEffect::stopAllParts, effect);
             reinterpret_cast<u8*>(effect)[9] = 1;                         // ? ends when the last sound is over
-            if (_InterlockedDecrement(reinterpret_cast<long*>(&effect->users)) == 0) callVirtual(effect, 0);
+            if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&effect->users)) == 0) callVirtual(effect, 0);
             sound->effect = {};
         }
     }

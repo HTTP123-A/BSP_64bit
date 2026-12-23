@@ -155,28 +155,6 @@ void* XLiveSystem_GetBlock174(XLiveSystem* self) {
 
 // A42710
 bool XLiveSystem_SetQosListen(XLiveSystem* self, s32 arg1) {
-    if (callVirtual<bool>(self, 96 /* IsSessionActive */)) {
-        if (u8(arg1) == 0) {
-            if (self->field_21C8 != 0) {
-                callVirtual(self, 21 /* ArmCountdown */);
-                const s32 global_E0E3F0 = g_E0E3F0;
-                u16* p = pointer<u16>(global_E0E3F0 + 2);
-                const s32 value = addressOf(p + 1);
-                for (;;) {
-                    auto* p2 = p + 1;
-                    if (*p == 0) {
-                        exe::XLiveSession_StartQosListen(&self->field_2098, global_E0E3F0 + 1, (s32(addressOf(p2)) - value >> 1) * 2, 0);
-                        return true;
-                    }
-                    p = p2;
-                }
-            }
-        }
-        else if (self->field_21C8 == 0) {
-            exe::XLiveSession_StopQosListen(&self->field_2098);
-            return true;
-        }
-    }
     return false;
 }
 

@@ -98,7 +98,7 @@ template <class KIND> Texture* loadOther(const String& name, File* file, u32 mak
     const Ref<void> made = makeOrRenewDevice([&] { return makeSimple(make, file); });
     if (!made) return nullptr;
     auto* texture = call<KIND*>(construct, call(memory, sizeof(KIND)), {&name, made, 0});
-    _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<u8*>(file) + 4));                                          // these few keep their file
+    _InterlockedIncrement(reinterpret_cast<WinLong*>(reinterpret_cast<u8*>(file) + 4));                                          // these few keep their file
     setRef(texture->file, reinterpret_cast<ResourceItem*>(file));
     return texture;
 }

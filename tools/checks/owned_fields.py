@@ -199,11 +199,12 @@ def shifted_check(types, notes, text=None, only=None):
     hold the start of the shell (a second base, an adjustor, an interior pointer: hit_types.shifted) is a user. It is explained by a row of the type whose body
     runs, or by a line "shifted TYPE VA FILE TEXT" (the body that runs there asks the owner: each TEXT, split by &&, stands in FILE) or "shifted TYPE VA - REASON"
     (no user). A generated body of such a function must not keep the displacement itself (at<..>(self, -140): the shell beside the owner).
-    "shiftedopen TYPE VA": a use found when this check came, in a type other than RoleState, not read yet (a new one is red)."""
+    "shiftedopen TYPE VA" (the 71 uses found when this check came, not read): all read on 22.12 (DESIGN H1 section 17); such a line is red now."""
     text = text or (lambda p: open(R + '/' + p, encoding='utf-8', errors='replace').read())
     import hit_types
-    bad = []; run = RUNNING(); seen = set(); n = 0
-    known = {(r[1], int(r[2], 16)): r for r in notes if r[0] in ('shifted', 'shiftedopen')}   # shiftedopen TYPE VA: found when the check came (21.12), not read yet
+    run = RUNNING(); seen = set(); n = 0
+    known = {(r[1], int(r[2], 16)): r for r in notes if r[0] == 'shifted'}
+    bad = ['%s: %s: "shiftedopen" is no longer allowed (22.12): read the use and write a "shifted" line' % (r[1], r[2]) for r in notes if r[0] == 'shiftedopen']
     parts = [l.rstrip('\r\n').split('\t') for l in open(R + '/tools/native64/traced_users.tsv', encoding='utf-8') if l[:5] == 'part\t']
     for name, t in sorted(types.items()):
         if only and name not in only: continue
@@ -223,7 +224,6 @@ def shifted_check(types, notes, text=None, only=None):
                 if raw: bad.append('%s: %08X %s: its body %s still uses the shell beside the owner: (self, %s) is %s' % (name, f, run[f][0], run[f][0], ', '.join('%d' % x for x in raw), what)); continue
             if f in rows and f in BODIES(): continue
             if not line: bad.append('%s: %08X uses a moved word through a register that does not hold the start of the object (a second base, an interior pointer): %s; neither a row nor a "shifted" line' % (name, f, what)); continue
-            if line[0] == 'shiftedopen': continue
             if line[3] == '-':
                 if not line[4].strip(): bad.append('%s: shifted line %08X without its reason' % (name, f))
                 continue
@@ -239,7 +239,7 @@ def endpoint_users(notes):
     """{function: why}: every function that can touch the links of the observer registry (DESIGN H1 section 12 B2): (a) a read of the links words (+4..+F:
     the links array) of an endpoint, at every place of an endpoint class in an object (out/hub/flow.pickle: the family of each "endpointroot" class table, its
     places in other classes), or of a link record ("endpointlink"); (b) a fixed address of the registry in the code (the link class table, the telling list:
-    "endpointvar"); (c) every function of the registry's "code ObserverEndpoint" range. A function that only writes the words (a constructor: the array starts
+    "endpointvar"); (c) every function of the registry's "code ObserverEndpoint" range; (d) every caller of the lock of the links ("endpointlock"). A function that only writes the words (a constructor: the array starts
     empty) is not one: a host registry leaves the guest words dead. Limit (as owned_trace): an endpoint reached from a container node nobody follows is not seen."""
     import pickle, bisect, struct
     if 'endpoint' in memo: return memo['endpoint']
@@ -268,6 +268,11 @@ def endpoint_users(notes):
             j = bisect.bisect_right(st, t0 + i) - 1
             if j >= 0: out.setdefault(st[j], 'names %X at %08X' % (v, t0 + i))
             i = code.find(struct.pack('<I', v), i + 1)
+    for v in sorted(int(r[1], 16) for r in notes if r[0] == 'endpointlock'):  # (d) every caller of the lock of the links: the exe reads the count (+8) under it
+        for i in range(len(code) - 4):                                    # inline (925C40, 9273A0: B20.31, a removed entity told nobody), not only in the registry
+            if code[i] in (0xE8, 0xE9) and (t0 + i + 5 + struct.unpack_from('<i', code, i + 1)[0]) & 0xFFFFFFFF == v:
+                j = bisect.bisect_right(st, t0 + i) - 1
+                if j >= 0 and st[j] != v: out.setdefault(st[j], 'takes the lock of the links (%X) at %08X' % (v, t0 + i))
     for r in notes:
         if r[0] == 'code' and r[1] == 'ObserverEndpoint':
             lo, hi = int(r[2], 16), int(r[3], 16)
@@ -290,7 +295,9 @@ def endpoint_check(notes, text=None, run=None):
             if len(line) < 4 or not line[3].strip(): bad.append('ObserverEndpoint: endpoint line %08X without its reason' % f)
             continue
         if f not in run or run[f][0] != line[2]: bad.append('ObserverEndpoint: %08X (%s): the line names %s, but the shipped switches run %s there' % (f, why, line[2], run[f][0] if f in run else 'the exe code')); continue
-        body = text(line[2]); bad += ['ObserverEndpoint: %08X: "%s" is gone from %s' % (f, x.strip(), line[2]) for x in line[3].split('&&') if x.strip() not in body]
+        for x in (x.strip() for x in line[3].split('&&')):               # "@FILE:TEXT": the text is in a header of that body (a port's site: gw_game32.cpp -> gw_world2.h)
+            where, what = (x[1:].split(':', 1) if x.startswith('@') else (line[2], x))
+            if what not in text(where): bad.append('ObserverEndpoint: %08X: "%s" is gone from %s' % (f, what, where))
     bad += ['ObserverEndpoint: owned_users.tsv has an endpoint line for %08X, which touches no link' % f for f in sorted(lines_) if f not in users]
     endpoint_check.n = len(users)
     return bad
@@ -338,13 +345,16 @@ if __name__ == '__main__':
             return x.replace(fix, 'at<s32>(self, -140)')
         splants = {'825F20 reads the group through the tick part again (at<s32>(self, -140))': (N, reverted, 'xships825f20z_01.cpp still uses the shell beside the owner: (self, -140)'),
                    'the shifted line of 825F20 taken away': ([r for r in N if r[:3] != ['shifted', 'RoleState', '825F20']], None, '00825F20 uses a moved word through a register'),
-                   'a shifted line too many': (N + [['shifted', 'RoleState', 'B98000', '-', 'planted']], None, 'shifted line for 00B98000, which is no such use')}
+                   'a shifted line too many': (N + [['shifted', 'RoleState', 'B98000', '-', 'planted']], None, 'shifted line for 00B98000, which is no such use'),
+                   'a shiftedopen line (22.12: none is left)': (N + [['shiftedopen', 'RoleState', '825F20', 'planted']], None, '"shiftedopen" is no longer allowed')}
         for k, (m, txt, want) in splants.items():
             if not any(want in x for x in shifted_check(T, m, txt, only={'RoleState'})): bad.append('plant not caught: ' + k); print(bad[-1])
         # endpoint_check plants (DESIGN H1 section 12 B2): a reader's line taken away, a line too many, a reader whose body is switched off (the exe code reads the guest array)
         eplants = {'the endpoint line of 925C90 taken away': ([r for r in N if r[:2] != ['endpoint', '925C90']], None, '00925C90 reads +8 of an endpoint'),
                    'an endpoint line too many': (N + [['endpoint', 'B98000', '-', 'planted']], None, 'endpoint line for 00B98000, which touches no link'),
-                   'A2D440 left to the exe code': (N, {k: v for k, v in RUNNING().items() if k != 0xA2D440}, '00A2D440 (reads +8 of an endpoint')}
+                   'A2D440 left to the exe code': (N, {k: v for k, v in RUNNING().items() if k != 0xA2D440}, '00A2D440 (reads +8 of an endpoint'),
+                   'the endpoint line of 9273A0 taken away (B20.31: the removal flush read the dead count inline)': ([r for r in N if r[:2] != ['endpoint', '9273A0']], None, '009273A0 takes the lock of the links'),
+                   '925C40 left to the exe code (B20.31)': (N, {k: v for k, v in RUNNING().items() if k != 0x925C40}, '00925C40 (takes the lock of the links')}
         for k, (m, run, want) in eplants.items():
             if not any(want in x for x in endpoint_check(m, run=run)): bad.append('plant not caught: ' + k); print(bad[-1])
         if not bad: print('owned_fields selftest: ok (%d plants caught)' % (len(plants) + 6 + len(splants) + len(eplants)))

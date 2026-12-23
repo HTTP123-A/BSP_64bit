@@ -1,0 +1,27 @@
+# scripts that mention a retired tree
+# key<TAB>count; counts may only go down (python -B tools/checks/retired_readers.py --update)
+docs/proposals/step10/reach_scan.py	1
+src/x64/autotrain/tour.py	1
+src/x64/k2/k2gen.py	1
+src/x64/k3/k3scan.py	1
+src/x64/k3/owners.py	2
+src/x64/renderer/link.py	1
+tools/bspx/bspx/cli.py	4
+tools/bspx/bspx/install.py	1
+tools/build/core_c.py	3
+tools/build/core_d16f.py	6
+tools/build/exe_names.py	1
+tools/build/gen.py	1
+tools/build/player.py	2
+tools/build/test_port_entries.py	2
+tools/build/tree_drift.py	5
+tools/checks/dup_files.py	3
+tools/checks/exe_receivers.py	1
+tools/checks/ini_keys.py	2
+tools/checks/kept_effects.py	1
+tools/checks/lua_value_init.py	1
+tools/checks/no_console_windows.py	1
+tools/checks/tidy_markers.py	2
+tools/mod_tools/llm/pretriage.py	1
+tools/mod_tools/maintenance/install_pkg.sh	1
+tools/setup/build_game.ps1	1

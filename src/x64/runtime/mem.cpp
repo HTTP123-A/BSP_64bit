@@ -10,6 +10,10 @@ namespace x32 {
 static const u32 GR = 0x10000, LOWEST = 0x10000000u, END = 0xE0000000u, NG = (END - LOWEST) / GR, HOLE = 2;
 static SRWLOCK g_pl = SRWLOCK_INIT; static u32 g_base, g_low, g_room, g_hint, g_len[NG], g_used, g_most, g_high, g_most_high; static u8 g_use[NG];   // g_len: granules of the block that starts here; g_use: 1 = taken, HOLE = not ours; g_low: granules below 2 GB
 static void reserve_pages() {
+#if !defined(_WIN32)
+    uintptr_t hole_at; size_t hole_n; void* const hole = w32vm::holdDriverHole(hole_at, hole_n);   // Linux: GPU drivers need room below 2 GB (clean/linux/boot/inc/windows.h)
+    if (hole_n) glog("guest memory: driver hole %08X + %u MB%s", (u32)hole_at, (u32)(hole_n >> 20), hole ? "" : " (mapped already)");
+#endif
     memset(g_use, HOLE, NG); MEMORY_BASIC_INFORMATION m; const u32 two = (0x80000000u - LOWEST) / GR; u32 low = two, in_low = 0; if (const char* q = getenv("G64_LOW_MB")) low = (u32)atoi(q) * 16;
     for (u64 a = LOWEST; a < END && VirtualQuery((void*)a, &m, sizeof m);) {
         const u64 b = (a + GR - 1) & ~(u64)(GR - 1), e = (u64)m.BaseAddress + m.RegionSize, f = (e < END ? e : END) & ~(u64)(GR - 1);
@@ -17,6 +21,9 @@ static void reserve_pages() {
             glog("guest memory: reserved %08X + %llu MB", (u32)b, (f - b) >> 20); const u32 k = u32((b - LOWEST) / GR), n = u32((f - b) / GR); memset(g_use + k, 0, n); g_room += n;
             for (u32 x = k; x < k + n; ++x) if (x < two) { if (in_low < low) ++in_low; else { g_use[x] = HOLE; --g_room; } } } else glog("guest memory: %08X + %llu MB refused, error %lu", (u32)b, (f - b) >> 20, GetLastError()); }
         a = e; }
+#if !defined(_WIN32)
+    w32vm::releaseDriverHole(hole, hole_n);
+#endif
     if (g_room < 0x6000) gstop(nullptr, "only %u MB below 3.5 GB", g_room / 16); g_low = two; g_base = LOWEST;
 }
 u32 gpages(u32 bytes, u32 at, bool commit, u32 protect) {

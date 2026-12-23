@@ -39,12 +39,10 @@ u32 __cdecl InitializeTail(u32 frame, u32 xlive, u32 app) {
     B8_IN(f73DC70);
     This<void>(::game::exe::fn::network::BSP_XLiveSystem_Initialize, xlive, ::game::exe::fn::hud::BSP_XLiveApplication_SetContextSix, ::game::exe::fn::hud::BSP_XLiveApplication_SetContextFour);               // XLiveSystem_Initialize(two callbacks)
     M(M(::game::exe::var::users) + 0x18) = ::game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName;                                 // callback: ApplyProfileName
-    if (!M(::game::exe::var::data::data_F8ABDC)) NewAndConstruct(0x4003F0, ::game::exe::fn::network::BSP_NetworkConsoleSend_Construct);            // NetworkConsoleSend
     const u32 shadowSize = B(0xF8899D) ? 0x1000 : 0x800;
     if (const u32 p = New(0x2C)) This<void>(::game::exe::fn::render::BSP_ShadowDepthTarget_Construct, p, shadowSize, shadowSize);   // ShadowDepthTarget
     This<void>(::game::exe::fn::render::BSP_ShaderCache_PreloadFromScript, app);                                       // ShaderCache_PreloadFromScript
     Virt<void>(M(::game::exe::var::mission::renderer), 0xF0, F(::game::exe::var::data::data_F889E4));
-    if (!M(::game::exe::var::data::data_F871B4)) NewAndConstruct(0x7649B4, ::game::exe::fn::network::BSP_NetworkPacketStatistics_Construct);            // NetworkPacketStatistics
     Cdecl<void>(::game::exe::fn::shared::fn_8D88E0);
     NewAndConstruct(0xF8, ::game::exe::fn::camera::BSP_InputDeviceManager_Construct);                                  // InputDeviceManager
     M(M(::game::exe::var::inputDevices) + 0xD8) = ::game::exe::fn::camera::BSP_InputStartup_DevicesChangedNoop;                                 // callback: devices changed

@@ -29,6 +29,7 @@ constexpr u32 kText_UpDownStopTime = game::exe::var::text::UpDownStopTime;   // 
 constexpr u32 kText_UpSpeed = game::exe::var::text::UpSpeed;   // "UpSpeed"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
+inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }

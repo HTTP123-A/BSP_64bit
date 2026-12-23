@@ -14,11 +14,14 @@
 #include "../../shared/containers.h"
 #include "../../exe/addresses.h"
 #include "../racks/racks_types.h"
+#include "../clock.h"
 #include "../game_types.h"   // weapon_cpp::Actor::networkId (Actor+174h)
 #include "../missile_kind.h"
 #include "aam_lock.h"
 
 namespace x32 { void glog(const char* format, ...); }
+namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/effects/part_kinds.cpp: Effects[number] if this mission loaded it
+namespace weapon_groups { bool planeMissileKeys(uint32_t plane); }   // parts/weapon_groups.cpp: keys 5 / 6 / G (3, 1 / 2) of the player's plane
 namespace weapons::missile::aam {
 namespace {
 using namespace weapons::racks;
@@ -100,13 +103,13 @@ int contactsOf(Entity* me, Contact* out, int max) {
 }
 
 // ---- tones: the effect only when this mission loaded it (isSure 0: never made here, memory bsp-effect-preload)
-void play(s32 effect, const Vec3& where) {
+bool play(s32 effect, const Vec3& where, const Vec3& along = {0.0f, 0.0f, 0.0f}) {
     Counted<CountedObject> kind{};
-    call(exe::fn::effects::effectById, call(exe::fn::effects::effectKinds, 0), {&kind, effect, 0u});
-    if (!kind) return;
-    const Vec3 along{0.0f, 0.0f, 0.0f};
+    ::effects::loadedEffect(&kind, effect);
+    if (!kind) return false;
     callRegisters(exe::fn::shot::endEffect, &kind, &where, {&along});
     kind.set(nullptr);
+    return true;
 }
 
 // ---- widgets
@@ -146,10 +149,11 @@ void log(const Spec& spec, const char* what) {
 
 void updateHud(u32 screen) {
     const auto* hud = reinterpret_cast<const PlaneHudView*>(static_cast<uintptr_t>(screen));
+    if (hud && hud->plane) ::weapon_groups::planeMissileKeys(hud->plane);   // keys 5 / 6 / G of the jet first: the lock below sees the new choice
     if (!hud || !hud->crossPage) return;
     if (g_box.screen != screen || g_box.page != hud->crossPage) g_box = Box{screen, hud->crossPage, 0, false};   // the old page is gone with its clone
     Plane* plane = reinterpret_cast<Plane*>(static_cast<uintptr_t>(hud->plane));
-    const float now = global<float>(exe::var::gameTime);
+    const float now = ::weapons::gameTime();
     bool carries = false;
     const Spec* spec = plane && !plane->isDead ? aamInHand(plane, carries) : nullptr;
     const bool active = spec && aims(plane);
@@ -185,6 +189,8 @@ void instruments(x32::Cpu& c) {
     c.edx = edx;
 }
 }  // namespace
+// the same start for an effect of another feature (ships/heel.cpp bow spray, [heel] spray=1); false: this mission did not load it
+bool playEffect(s32 effect, const ::game::Vec3& where, const ::game::Vec3& along) { return play(effect, where, along); }
 }  // namespace weapons::missile::aam
 
 namespace x32 {

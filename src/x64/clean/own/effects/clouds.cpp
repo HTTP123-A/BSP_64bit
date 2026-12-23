@@ -7,6 +7,16 @@
 #include "../exe/addresses.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
+// island life (own/fx/birds.cpp): a build or a test without the module still links (Windows: the stand-in below; Linux g++: a weak symbol, not called)
+#if defined(_MSC_VER)
+extern "C" void island_life_sky(const float* eye, const float* wind, float windSpeed, float seconds);
+extern "C" void island_life_sky_none(const float*, const float*, float, float) {}
+#pragma comment(linker, "/alternatename:island_life_sky=island_life_sky_none")
+#define ISLAND_LIFE_SKY_LINKED true
+#else
+extern "C" __attribute__((weak)) void island_life_sky(const float* eye, const float* wind, float windSpeed, float seconds);
+#define ISLAND_LIFE_SKY_LINKED (&island_life_sky != nullptr)
+#endif
 namespace effects {
 namespace {
 struct CloudLook {                                                        // the same for all clouds; the materials point at these numbers
@@ -105,6 +115,11 @@ void Cloud::step(SceneNode* camera, float seconds) {
 }
 
 void Sky::step(SceneNode* camera, float seconds) {
+    {   // island life (fx/birds.cpp, J8 22/12): camera, wind and the frame time for the foliage sway and the birds (reads only)
+        const Vec3 eye = camera->world().place.v; const Atmosphere* air = atmosphere ? atmosphere.get() : nullptr;
+        const float eyeXyz[3] = {eye.x, eye.y, eye.z}, wind[3] = {air ? air->wind.x : 0.0f, air ? air->wind.y : 0.0f, air ? air->wind.z : 0.0f};
+        if (ISLAND_LIFE_SKY_LINKED) island_life_sky(eyeXyz, air ? wind : nullptr, air ? air->windSpeed : 0.0f, seconds);
+    }
     if (!isShown) { show(nodes.get(), 0.0f); return; }
     const Vec3 front = camera->world().front.v;
     Vec3 &right = axes[1], &up = axes[2];

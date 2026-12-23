@@ -7,11 +7,14 @@
 // pushAcc, pitchAcc = the push-over as the game flies it (sim.Plane qdown, qacc_down, qacc: rad/s, rad/s^2; the predictor pushOver).
 // Torpedo (own run in the torpedo task): hDrop = drop height (m), vDrop = drop speed (m/s), rLo / rHi = release range window to the
 // torpedo intercept point (m), gammaD = descent slope (rad).
+// Level (the bomb choice, own row 7EE8F0 and script PilotBomb; attack_ctl_level.h): with bombs a class listed bombs level (the exe's
+// level-bomb order E08F28, as its LevelBomber planes) and never gets the dive order E08F20; with a torpedo it keeps the torpedo order
+// (tools/attack_ctl/level.tsv: the history of each class).
 #pragma once
 namespace attack_ctl {
 inline constexpr float kSpeedScale = 1.000f;
 inline constexpr float kThrowShare = 0.750f;        // the bomb's throw / the drag-free throw (sim.THROW_K, fitted to ATK_REF2)
-inline constexpr char kTableHash[] = "bd25b79f";   // sha256 of attack_ctl.tsv (8 hex): logged once in the trace, checked by validate.py
+inline constexpr char kTableHash[] = "9d21fdd2";   // sha256 of attack_ctl.tsv (8 hex): logged once in the trace, checked by validate.py
 struct Row { unsigned cls; float gamma, hRel, hMin, vDive, tol, turnRadius, pushRate, pushAcc, pitchAcc; };
 struct TorpedoRow { unsigned cls; float hDrop, vDrop, rLo, rHi, gammaD; };
 inline constexpr Row kRows[] = {
@@ -36,5 +39,13 @@ inline constexpr TorpedoRow kTorpedoRows[] = {
     {167, 20.9f, 63.9f, 416.4f, 520.1f, 0.071f},   // G4M
     {174, 34.1f, 68.8f, 311.6f, 458.3f, 0.138f},   // H6K
     {175, 40.0f, 68.8f, 423.7f, 450.0f, 0.200f},   // H8K
+};
+inline constexpr unsigned kLevelClasses[] = {
+    112,   // TBD (TorpedoBomber)
+    125,   // PBY (LargeReconPlane)
+    162,   // B5N (TorpedoBomber)
+    163,   // B6N (TorpedoBomber)
+    174,   // H6K (LargeReconPlane)
+    175,   // H8K (LargeReconPlane)
 };
 }  // namespace attack_ctl

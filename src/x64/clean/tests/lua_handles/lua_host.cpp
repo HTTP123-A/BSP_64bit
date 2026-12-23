@@ -36,6 +36,14 @@ void give(u32 block) {
 }
 }  // namespace
 Cpu* cur() { return &g_cpu; }
+void glog(const char* format, ...) {                                         // own/lua64.cpp logs an unprotected error (B20.9) before its STOP
+    va_list list;
+    va_start(list, format);
+    printf("log: ");
+    vprintf(format, list);
+    va_end(list);
+    printf("\n");
+}
 void gstop(Cpu*, const char* format, ...) {
     va_list list;
     va_start(list, format);

@@ -28,6 +28,8 @@ cbuffer cbV5 : register(b2) {
     float4 v5Mix;       // x = muc V5 (0 = game, 1 = V5), y = thoi gian (s, cong don C34.x), z = che do debug, w = bien do macro (ocean_v5_macro/100)
     float4 v5Foam2;     // DX11 10/12 (ocean_v5_foam2=1, native64): x = 1 bat, y = do xo uv bot (o song), z = do mem mep, w = muc van ben trong bot
     float4 v5Ext;       // V5.1: x = 1 dung do lo mat troi tu cube, y = san roughness cho nang, z = lod cube x roughness, w = chu ky nhieu tron bot (m)
+    float4 v5ShoreA;    // J3 22/12 (ocean_v5_shore, sea_presets.tsv): rgb shallow tint over a bed near the surface (linear), w = its largest weight (0 = off)
+    float4 v5ShoreB;    // rgb shallow tint over a bed some metres down, w = shore foam strength (0 = none)
 };
 Texture2D T0 : register(t0); SamplerState S0 : register(s0); // Reflection
 Texture2D T1 : register(t1); SamplerState S1 : register(s1); // ShadowTexture (a = bong, b = bot vet tau, rg = spray)
@@ -71,11 +73,19 @@ float4 latticeQuad(float2 i) {
     return float4(tHashLattice.Load(int3(t.xy, 0)), tHashLattice.Load(int3(t.zy, 0)),
                   tHashLattice.Load(int3(t.xw, 0)), tHashLattice.Load(int3(t.zw, 0)));
 }
+// J3 (22/12) shallow water: depth of the bed under this pixel (m below the surface, + = under water). The game's depth buffer holds no bottom
+// over deep sea, Pb is then the camera (above the surface): <= 0 = no bed seen. v5ShallowW = weight of the shallow tint: 0 without a bed,
+// 0 from V5_SHALLOW_MAX m down (tools/checks/sea_presets.py runs CS_ShoreCheck on WARP: weight > 0 only for 0 < depth < 20 m).
+#define V5_SHALLOW_MAX 20.0
+float v5BedDepth(float3 Pb) { return -Pb.y; }
+float v5ShallowW(float below) { return smoothstep(0.05, 0.4, below) * (1.0 - smoothstep(6.0, V5_SHALLOW_MAX, below)); }
+float v5ShoreW(float below) { return below > 0.05 ? 1.0 - smoothstep(0.0, 1.5, below) : 0.0; }   // shore foam: the last 1.5 m to the waterline
 float vnoise(float2 p) {
     float2 i = floor(p), f = frac(p); float2 w = f * f * (3.0 - 2.0 * f);
     float4 v = latticeQuad(i);
     return lerp(lerp(v.x, v.y, w.x), lerp(v.z, v.w, w.x), w.y);
 }
+#include "rain_fx.hlsli"   // V4 (22/12): rain rings, rain roughness, lightning on the sea (cbRainFx b5; unbound = 0 = off)
 // cube troi cua game, xu ly nhu ocean0F3 (C91: x cong, y mu, z chia, w do bao hoa), lod theo roughness
 float3 skyGame(float3 d, float lod) {
     float3 c = T2.SampleLevel(sV5, d, lod).rgb;
@@ -112,6 +122,29 @@ float lumW(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
 Texture2D tWakeFoam : register(t14);   // CS_WakeFoam: r thick, g thin, b slick (camera-centred, wkMap)
 SamplerState sWake : register(s13);    // linear clamp
 #include "wake_buf.hlsli"              // wakebuf (19/12, the only wake path): cbWakeBuf b4, tWakeBuf t16, wbSample
+// J1 (22/12, owner: battleship wake / bow foam blocky, pixelated). The history is 1.5-2 m a texel; a chase camera has 0.05-0.1 m pixels.
+//  (A) the bilinear read went through pow / smoothstep / wkCover thresholds: a threshold of a bilinear field = straight contour pieces
+//      that kink on the texel lines (diamonds, stair steps) -> cubic B-spline read (C2, 4 bilinear taps) where a pixel is < 1 texel;
+//  (B) the course angle (alpha) came from the nearest texel: the streaks turned at every texel edge -> squares inside the foam ->
+//      wkFoamAxis: the 4 texels' axes blended as vectors, weighted by their foam (an empty texel has no say);
+//  (C) both still on a world-axis grid -> wkFoamWarp: a world-fixed warp of the read point by +-0.6 texel (texel lines become wavy).
+// ocean_v5_wake_smooth=0 (wkDiff.w = 0) turns (A) and (C) off; (B) is always on. Proof: tools/wake_turn/foam_grid.py; check: tools/checks/ocean_ps_check.py.
+float4 wkFoamCubic(float2 uv, float N) {   // cubic B-spline of tWakeFoam (Sigg & Hadwiger 2005: 4 bilinear taps)
+    float2 t = uv * N - 0.5, i = floor(t), f = t - i, f2 = f * f, f3 = f2 * f;
+    float2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0, w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0, w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0, w3 = f3 / 6.0;
+    float2 g0 = w0 + w1, g1 = w2 + w3, p0 = (i - 0.5 + w1 / g0) / N, p1 = (i + 1.5 + w3 / g1) / N;
+    return g0.y * (g0.x * tWakeFoam.SampleLevel(sWake, p0, 0) + g1.x * tWakeFoam.SampleLevel(sWake, float2(p1.x, p0.y), 0))
+         + g1.y * (g0.x * tWakeFoam.SampleLevel(sWake, float2(p0.x, p1.y), 0) + g1.x * tWakeFoam.SampleLevel(sWake, p1, 0));
+}
+float wkFoamAxis(float2 uv, float N) {   // course axis of the foam (angle / pi): blended axes of the 4 bilinear texels, weight = bilinear x foam
+    float2 c; float4 w = wkGatherW(uv, N, c);
+    float4 r = tWakeFoam.GatherRed(sWake, c), g = tWakeFoam.GatherGreen(sWake, c);
+    return wkAxisBlend(tWakeFoam.GatherAlpha(sWake, c), w * (max(r, g) + 0.004));
+}
+float2 wkFoamWarp(float2 xz) {   // world-fixed, cells of 3.7 texels (the Jacobian stays > 0.5: no fold), -0.5 .. 0.5
+    float2 q = xz / (3.7 * wkMap.z);
+    return float2(wkNoiseD(q + 2.3).x, wkNoiseD(q.yx + 7.9).x) - 0.5;
+}
 #endif
 
 struct PSOUT { float4 oC0 : SV_Target0; };
@@ -249,14 +282,19 @@ PSOUT PS_OceanV5(DX9V IN) {
             float4 fh = 0.0, fa = 0.0;
             float fpx = wkAa / 0.6;
             [branch] if (all(fuv > 0.0) && all(fuv < 1.0)) {
-                fh = tWakeFoam.SampleLevel(sWake, fuv, 0);
+                float tw, th_; tWakeFoam.GetDimensions(tw, th_);
+                const bool smoothF = wkDiff.w > 0.5;   // J1: ocean_v5_wake_smooth
+                float2 fuvW = fuv;
+                [branch] if (smoothF && fpx < 2.0 * wkMap.z) fuvW += wkFoamWarp(xz) * (1.2 / tw);   // (C) +-0.6 texel; sub-pixel past 2 texels a pixel
+                fh = tWakeFoam.SampleLevel(sWake, fuvW, 0);
+                float wc = smoothF ? saturate((wkMap.z - fpx) / (0.5 * wkMap.z)) : 0.0;   // (A) cubic below 0.5 texel a pixel, bilinear past 1 texel
+                [branch] if (wc > 0.0) fh = lerp(fh, wkFoamCubic(fuvW, tw), wc);
                 // v7: a pixel wider than 1.2 texels averages 4 taps (the 2 m history has no mips: shimmer at distance)
                 [branch] if (fpx > 1.2 * wkMap.z) {
                     float2 o = 0.3 * fpx * wkMap.w * float2(1.0, 0.4);
-                    fh = 0.25 * (fh + tWakeFoam.SampleLevel(sWake, fuv + o, 0) + tWakeFoam.SampleLevel(sWake, fuv - o, 0) + tWakeFoam.SampleLevel(sWake, fuv + float2(-o.y, o.x), 0));
+                    fh = 0.25 * (fh + tWakeFoam.SampleLevel(sWake, fuvW + o, 0) + tWakeFoam.SampleLevel(sWake, fuvW - o, 0) + tWakeFoam.SampleLevel(sWake, fuvW + float2(-o.y, o.x), 0));
                 }
-                float tw, th_; tWakeFoam.GetDimensions(tw, th_);
-                fa = tWakeFoam.Load(int3(int2(fuv * tw), 0));   // v7: alpha = flow angle / pi of the foam's ship, frozen where it was laid (nearest texel: no wrap blend)
+                fa.a = wkFoamAxis(fuvW, tw);   // (B) alpha = flow angle / pi of the foam's ship, frozen where it was laid: blended axes, never the nearest texel
             }
             [branch] if (wkCov < 1.0 && wkIn > 0.5) {
                 if (fwBest > 0.02 && (wkCov < 0.5 || max(fh.r, fh.g) <= 0.02)) fa.a = fwDir;   // before fh changes: an empty history texel takes the path's course
@@ -316,11 +354,19 @@ PSOUT PS_OceanV5(DX9V IN) {
             Nv = normalize(Nv); // Keep the same normal for fwidth across the fade.
         }
 #endif
+        // V4 rain (rain_fx.hlsli): a choppier sea and rings near the camera while it rains; rfRain.x = 0 (dry, or b5 unbound): nothing
+        float rfWet = 0.0;
+        [branch] if (rfRain.x > 0.0) {
+            rfWet = rfRain.x;
+            Nv = normalize(float3(Nv.x * (1.0 + rfSea.y * rfWet), Nv.y, Nv.z * (1.0 + rfSea.y * rfWet)));
+            [branch] if (rfRain.y > 0.5) { float2 rs = rfRings(xz, dist); Nv = normalize(Nv + float3(-rs.x, 0.0, -rs.y)); }
+        }
         float nv = max(dot(Nv, V), 1e-3);
         float nl = saturate(dot(Nv, L));
         float distT = saturate(dist / v5Rough.z);
         float rough = lerp(v5Rough.x, v5Rough.y, distT * distT * (3.0 - 2.0 * distT));
         rough = saturate(sqrt(rough * rough + slopeVar)) * lerp(1.0, 1.25, mac);
+        rough = saturate(rough + rfSea.x * rfWet);   // V4: drops pit the surface: no mirror sea in rain
         // khu rang cua anh nang (Kaplanyan 2016): phuong sai phap tuyen trong pixel -> roughness them
         float3 dN = fwidth(Nv);
         float roughS = sqrt(saturate(rough * rough + min(2.0 * dot(dN, dN), 0.18)));
@@ -355,21 +401,24 @@ PSOUT PS_OceanV5(DX9V IN) {
         // khuc xa that cua game qua hap thu theo kenh (nuoc nong thay day, nuoc sau = body)
         float3 ab = v5Absorb.rgb + C[28].x * v5Absorb.w;
         // bien sau: bo dem do sau khong co day -> Pb khong nam duoi mat nuoc (game dung abs(Pb.y) = do cao camera) -> than nuoc
-#ifndef V5_SHORE
-#define V5_SHORE 0   // T1 (ocean-64 10/12): 1 = shallow tint + shore foam; off until DX11 review (on = new host hash)
-#endif
-        float below = -Pb.y;
+        float below = v5BedDepth(Pb);
         float3 Trgb = below > 0.05 ? saturate(lerp(exp(-ab * lenV), exp(-ab * below), 0.8)) : 0.0;
         float3 water = lerp(body, refr, Trgb);
 #if V5_WAKE
         water += body * wkAer * 0.35;   // aerated wash: a little lighter, same hue (16/12: no turquoise streaks)
 #endif
-#if V5_SHORE
-        float nearBlend = smoothstep(0.0, 5.0, below);
-        float tintWeight = smoothstep(0.05, 0.4, below) * lerp(0.6, 0.5, nearBlend) * (1.0 - smoothstep(5.0, 30.0, below));   // DX11 review: no step at the shoreline
-        float3 tint = lerp(float3(0.10, 0.55, 0.50), float3(0.04, 0.28, 0.40), nearBlend);
-        water = lerp(water, tint * lightIn, tintWeight);
-#endif
+        // J3 (22/12): shallow tint (lagoon / reef / beach) by the bed's depth, colours from the scene's preset (sea_presets.tsv); off: v5ShoreA.w = 0.
+        // A hull seen through the water is a near-vertical bed: its depth changes along the surface as fast as the view ray falls (tan of the view
+        // elevation), a reef or a beach much slower -> weight faded where the bed is steeper than ~1 : 1.5 (hulls seen from above, cliffs).
+        float tintWeight = 0.0, shore = 0.0;
+        float bedSlope = length(float2(ddx(below), ddy(below))) / max(length(float2(length(ddx(xz)), length(ddy(xz)))), 1e-3);   // outside the branch (derivatives)
+        [branch] if (v5ShoreA.w > 0.0 && below > 0.05 && below < V5_SHALLOW_MAX) {
+            float nearBlend = smoothstep(0.0, 6.0, below);
+            float flat_ = 1.0 - smoothstep(0.6, 1.2, bedSlope);
+            tintWeight = v5ShallowW(below) * v5ShoreA.w * lerp(1.0, 0.85, nearBlend) * flat_;
+            water = lerp(water, lerp(v5ShoreA.rgb, v5ShoreB.rgb, nearBlend) * lightIn, tintWeight);
+            shore = v5ShoreW(below) * v5ShoreB.w * flat_;
+        }
         // nang GGX
         float3 H = normalize(L + V);
         float rS = max(roughS, v5Ext.y);   // V5.1: san roughness cho nang -> vet nang lien, it hat lap lanh
@@ -393,16 +442,18 @@ PSOUT PS_OceanV5(DX9V IN) {
                 fm = e * e * (3.0 - 2.0 * e) * lerp(1.0, smoothstep(0.15, 0.85, tex) * 0.75 + 0.25, v5Foam2.w) * fDist;
             }
         }
-#if V5_SHORE
-        float shore = 0.0;
-        [branch] if (below > 0.05 && below < 1.5) {
-            float breakup = vnoise(xz * 0.7 + v5Mix.y * 0.3);
-            shore = (1.0 - smoothstep(0.0, 1.5, below)) * smoothstep(0.3, 0.7, breakup);
+        [branch] if (shore > 0.0) {   // shore foam: broken by a slow noise, never a solid white line
+            shore *= smoothstep(0.3, 0.7, vnoise(xz * 0.7 + v5Mix.y * 0.3));
             fm = max(fm, shore * 0.8);
         }
-#endif
         float3 foamC = v5Foam.z * (sunC * (0.5 + 0.5 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr);
         float3 cv = lerp(water, refl * C[90].x, F) + specC;
+        [branch] if (rfFlash.w > 0.0) {   // V4 lightning: the flash in the sea, reflected like a bright patch of sky (lobe toward the strike) + a little light into the water
+            float3 fd = normalize(float3(rfFlash.x, max(rfFlash.y, 0.03), rfFlash.z));
+            float lobe = pow(saturate(dot(Rv, fd)), 10.0);
+            float3 fc = float3(0.80, 0.86, 1.0) * (rfFlash.w * rfSea.z) * max(lumW(zenith), 0.05);
+            cv += fc * (F * (1.0 + 12.0 * lobe) + 0.04);
+        }
         cv = lerp(cv, foamC, fm);
 #if V5_WAKE
         // wake foam (v12, render_replay of B10.63 USN17: the wake read as a tan carpet): lit exactly as the sea's own whitecap foam (foamC),
@@ -428,12 +479,10 @@ PSOUT PS_OceanV5(DX9V IN) {
         if (v5Mix.z > 0.5) {   // debug: 1 = J, 2 = bot, 3 = roughness, 4 = r nang GGX / g huong phan chieu toi mat troi / b N.L, 5 = than nuoc, 6 = phan chieu x F, 7 = r F V5 / g F game / b T xanh
             cv = v5Mix.z < 1.5 ? saturate(1.0 - J).xxx : (v5Mix.z < 2.5 ? fm.xxx : (v5Mix.z < 3.5 ? rough.xxx : (v5Mix.z < 4.5 ? float3(specC.r, pow(saturate(dot(Rv, L)), 64.0), nl) : (v5Mix.z < 5.5 ? water : (v5Mix.z < 6.5 ? refl * C[90].x * F : (v5Mix.z < 7.5 ? float3(F, Fg, Trgb.b) : (v5Mix.z < 8.5 ? (sunRatio < 1.1 ? float3(0, 0, 1) : sunRatio < 1.3 ? float3(0, 1, 1) : sunRatio < 1.6 ? float3(0, 1, 0) : sunRatio < 2.0 ? float3(1, 1, 0) : sunRatio < 3.0 ? float3(1, 0.5, 0) : float3(1, 0, 0)) : F.xxx)))))));
         }
-#if V5_SHORE
-        if (v5Mix.z == 12 || v5Mix.z == 13) {   // T1 (ocean-64): 12 = shallow tint weight, 13 = shore foam
+        if (v5Mix.z == 12 || v5Mix.z == 13) {   // T1 (ocean-64) / J3: 12 = shallow tint weight, 13 = shore foam
             OUT.oC0 = float4((v5Mix.z == 12 ? tintWeight : shore).xxx, 1.0);
             return OUT;
         }
-#endif
         if (v5Mix.z > 9.5) cv = v5Mix.z < 10.5 ? n0 * 0.5 + 0.5 : float3(saturate(v0.x), saturate(v0.y), (v0.x < 0 || v0.x > 1 || v0.y < 0 || v0.y > 1) ? 1.0 : 0.0);   // DX11 10/12: 10 = grid normal n0, 11 = grid uv (b = outside 0..1)
 #if V5_WAKE
         if (v5Mix.z > 13.5) cv = float3(wkFoam, saturate(length(wkG) * 4.0), wkIn * 0.35);   // debug 14: r = wake foam, g = slope, b = inside a ship's wake footprint
@@ -499,4 +548,13 @@ RWTexture2D<float> latOut : register(u0);
 void CS_HashLattice(uint3 id : SV_DispatchThreadID) {
     if (id.x > 512 || id.y > 512) return;
     latOut[id.xy] = hash21(float2(id.xy) - 256.0);
+}
+
+// J3 (22/12): the shallow tint's depth rule, run by tools/checks/sea_presets.py on WARP (tools/checks/sea_shore/shore_test.cpp).
+// Thread i: a bed at world height y = 40 - i * 0.5 m (40 m above the surface .. 87.5 m below); out = (v5ShallowW, v5ShoreW) of its depth.
+RWStructuredBuffer<float2> shoreOut : register(u0);
+[numthreads(64, 1, 1)]
+void CS_ShoreCheck(uint3 id : SV_DispatchThreadID) {
+    float below = v5BedDepth(float3(0.0, 40.0 - id.x * 0.5, 0.0));
+    shoreOut[id.x] = float2(v5ShallowW(below), v5ShoreW(below));
 }

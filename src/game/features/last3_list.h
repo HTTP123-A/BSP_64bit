@@ -27,6 +27,61 @@ __forceinline void SetTitle(u32 text) {
     FromC(title, text);
     l3::ExeFast<void>(::game::exe::fn::app::BSP_FrontEndFrame_Select, 10u, 0u, 0u, A(&title));     // 518D60(10, 0, 0, &title): header text
 }
+// ---- Training page (B20.9 trainrow 22/12, CHUA THU trong game) ----
+// Mode 8 lists group 0 (Challenges) or, when the Single Player row "Training" opened it (row key 6 in rowOfPage1 E194C8: set by
+// chooseSinglePlayerRow, by publishMissionSelection for a mission of group 5, kept while the page is open), group 5 (training ranges,
+// appended to missionGroups so groups 3 / 4 keep their index). Every other exe function of the menu treats mode 8 alike, both lists too.
+// Both use the map widget +320h and the page's map point list of selector 2 (+154h). 58D9E0 (at Enter) clones the icons of +320h from
+// group 0 only: here they are made again from the group listed, and the point list is emptied, so step 4 collects the points of these icons.
+constexpr u32 kKeyTraining = 6, kGroupChallenges = 0, kGroupTraining = 5, kTrainingSelector = 2;
+__forceinline u32 MissionTreeGroups() { return M<u32>(M<u32>(::game::exe::var::menus::main) + 0x5C); }
+__forceinline u32 GroupMissionCount(u32 group) {                 // 0 when the tree has no such group
+    const u32 camp = MissionTreeGroups();
+    const u32 first = M<u32>(camp + 0x18);
+    if (!first || group >= static_cast<u32>(static_cast<int>(M<u32>(camp + 0x1C) - first) / 0x34)) return 0;
+    const u32 vec = first + group * 0x34 + 0x24;
+    const u32 begin = M<u32>(vec + 4);
+    return begin ? static_cast<u32>(static_cast<int>(M<u32>(vec + 8) - begin) / 0x434) : 0;
+}
+// the group mode 8 lists: 5 only when row "Training" opened the page and the tree has missions in group 5 (else the Challenges list as before)
+__forceinline u32 TrainingPageGroup() {
+    return M<u32>(::game::exe::var::data::rowOfPage1) == kKeyTraining && GroupMissionCount(kGroupTraining) != 0 ? kGroupTraining : kGroupChallenges;
+}
+// "<prefix><n>_Icon" cloned from the template at +114h (point) / +118h (flag) into +320h at the mission's map place (+6Ch): 58D9E0's group 0 loop
+__forceinline void CloneMapIcon(u32 self, u32 templ, u32 prefix, u32 prefixLen, u32 n, u32 mission) {
+    const u32 icon = ExeThis<u32>(::game::exe::fn::widget::clone, M<u32>(self + templ), M<u32>(self + 0x320));
+    NStr suffix; Lit(suffix, ::game::exe::var::text::Icon, 5);                     // "_Icon"
+    NStr name; Lit(name, prefix, prefixLen);
+    NStr withNumber, full;
+    VCall<void>(icon, 0x2C, Cat(CatInt(A(&name), withNumber, n), full, A(&suffix)));   // AssignNodeName
+    ExeThis<void>(::game::exe::fn::widget::setLocalPlace, icon, mission + 0x6C);
+}
+__forceinline void ShowGroupIcons(u32 self, u32 group) {
+    ExeThis<void>(::game::exe::fn::network::fn_AA83F0, M<u32>(self + 0x320));   // GuiWidget_DestroyMarkedChildren: the icons there now (as Exit, 58F560)
+    M<u32>(self + 0x330) = 0;                                    // selected map point: it was one of them (Exit clears it too; 5966F0 sets it again)
+    const u32 points = self + kTrainingSelector * 16 + 0x134;
+    M<u32>(points + 8) = M<u32>(points + 4);                     // no points: step 4 collects them for the new icons
+    if (GroupMissionCount(group) == 0) return;
+    const u32 vec = MissionTreeGroups();
+    const u32 rec = M<u32>(vec + 0x18) + group * 0x34 + 0x24;
+    u32 n = 1;
+    for (u32 it = M<u32>(rec + 4); it != M<u32>(rec + 8); it += 0x434, ++n) {
+        CloneMapIcon(self, 0x114, ::game::exe::var::text::mission_mappoint, 0x11, n, it);   // "mission_mappoint_<n>_Icon"
+        CloneMapIcon(self, 0x118, ::game::exe::var::text::mission_mapflag, 0x10, n, it);    // "mission_mapflag_<n>_Icon"
+    }
+}
+// the selected map point (+330h) after the icons were made again: the point icon of the selected mission, as 5966F0 sets it when the row changes
+// (findChild("mission_mappoint_<selected + 1>_Icon", 0) in [+110h]); 0 when there is none
+__forceinline void SelectMapPoint(u32 self) {
+    NStr suffix; Lit(suffix, ::game::exe::var::text::Icon, 5);
+    NStr name; Lit(name, ::game::exe::var::text::mission_mappoint, 0x11);
+    NStr withNumber, full;
+    Cat(CatInt(A(&name), withNumber, M<u32>(::game::exe::var::data::selectedMission) + 1), full, A(&suffix));
+    M<u32>(self + 0x330) = ExeThis<u32>(::game::exe::fn::widget::findChild, M<u32>(self + 0x110), A(&full), 0u);
+}
+// title of the list page: group 5 has its own lockit record (layer trainrow_1222, englishauthentic.lan)
+constexpr char kTrainingTitle[] = "FE.main_training_title";
+
 __forceinline u32 SelectCampaign(u32 self) {
     switch (M<u32>(::game::exe::var::menu::menuState)) {
     case 4:
@@ -45,11 +100,14 @@ __forceinline u32 SelectCampaign(u32 self) {
         M<u8>(self + 0x564) = 1;
         M<u32>(self + 0x110) = M<u32>(self + 0x310);
         return 1;
-    case 8:
-        SetTitle(::game::exe::var::text::FE_training_grounds);                                   // "FE.training_grounds"
-        M<u32>(::game::exe::var::data::selectedCampaign) = 0;
+    case 8: {                                                    // Challenges (group 0) or Training (group 5), see TrainingPageGroup
+        const u32 group = TrainingPageGroup();
+        SetTitle(group == kGroupTraining ? A(kTrainingTitle) : ::game::exe::var::text::FE_training_grounds);   // "FE.main_training_title" / "FE.training_grounds"
+        M<u32>(::game::exe::var::data::selectedCampaign) = group;
         M<u32>(self + 0x110) = M<u32>(self + 0x320);
-        return 2;
+        ShowGroupIcons(self, group);
+        return kTrainingSelector;
+    }
     case 6:
         SetTitle(::game::exe::var::text::FE_main_ijn_dlc_title);                                   // "FE.main_ijn_dlc_title"
         ExeThis<void>(::game::exe::fn::app::BSP_FrontEndFrame_SetFlag, 1u);
@@ -248,10 +306,12 @@ __declspec(safebuffers) inline void __fastcall l3_597870(l3::u32 self, l3::u32, 
     SetCheckpointButton(self, 0x300);
     LayoutButtons(self);
     PlaceListBox(self);
+    if (M<u32>(::game::exe::var::menu::menuState) == 8) SelectMapPoint(self);   // B20.9 trainrow: ShowGroupIcons (page 8) cleared it (CHUA THU trong game)
     ExeThis<void>(::game::exe::fn::script::BSP_MainMenuScreen_ReleaseMissionPreview, self);
 }
 
 // mode 2: the page is built by the exe code (UI side effects: the body cannot also run); checked: the campaign index the mode selects
+// (mode 8 from the row "Training": the exe code lists group 0, so 0 is what this check wants there too; the body lists group 5)
 inline void l3_check_597870(l3::Frame& f) {
     using l3::M; using l3::u32;
     const u32 mode = f.a[0];

@@ -213,6 +213,11 @@ def run(root, update=False, init=False, listing=False):
     if not os.path.exists(base_p): print('native64_ratchet: no baseline (%s); run with --init once' % base_p); return 2
     baseline = read_baseline(base_p)
     fails, better = check(folders, files, kinds, baseline, done)
+    # recorded rises (native64_reasons.tsv): printed with their reason; a line that no longer matches its baseline count is stale
+    for r in read_tsv(os.path.join(HERE, 'native64_reasons.tsv')):
+        if len(r) < 4: fails.append('REASON bad line: %s' % '\t'.join(r)); continue
+        if baseline.get((r[0], r[1])) != int(r[2]): fails.append('REASON stale: %s %s %s (baseline %s): lower or drop the line' % (r[0], r[1], r[2], baseline.get((r[0], r[1]))))
+        else: print('reason %-26s %-9s %d: %s' % (r[0], r[1], int(r[2]), r[3]))
     fails.extend(check_singletons(root))
     for l in better: print(l)
     for l in fails: print(l)

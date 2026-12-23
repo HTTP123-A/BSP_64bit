@@ -27,6 +27,7 @@ if PLANT:
     assert 'rc = p.wait(timeout)' in src and 'time.time() - t0 > 120' in src
     src = src.replace('rc = p.wait(timeout)', 'rc = p.wait()').replace('time.time() - t0 > 120', 'True')
 open(LOCK, 'w', encoding='utf-8').write(src)
+shutil.copy(os.path.join(HERE, 'sshguard.py'), TMP); os.environ['SSHGUARD_DIR'] = os.path.join(TMP, 'rate')   # 22/12: lenovo_lock imports sshguard
 ENV = dict(os.environ, LENOVO_SSH='t@fake', LENOVO_SSH_BIN=os.path.join(TMP, 'fakessh.cmd'), LENOVO_LOCK_DIR=os.path.join(TMP, 'lenovo.lock'), FAKE_CFG=os.path.join(TMP, 'cfg.json'),
            FAKE_HANG='20', LENOVO_SSH_TIMEOUT='4', PYTHONUTF8='1')
 ENV.pop('LENOVO_LOCK_TOKEN', None)

@@ -6,7 +6,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#if defined(BINK64_BUILD)
+#if !defined(_WIN32)
+#ifndef BINK64_API
+#define BINK64_API __attribute__((visibility("default")))   /* Linux: libbink64.so */
+#endif
+#elif defined(BINK64_BUILD)
 #define BINK64_API __declspec(dllexport)
 #elif !defined(BINK64_API)
 #define BINK64_API __declspec(dllimport)

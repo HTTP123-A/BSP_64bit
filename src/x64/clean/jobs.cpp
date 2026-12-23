@@ -1,5 +1,6 @@
 // jobs.cpp - see jobs.h. One piece of work at a time; a call from inside a piece of work, or from a second thread at the same moment, runs as a plain loop.
 #include "jobs.h"
+#include "perf_threads.h"
 #define NOMINMAX
 #include <windows.h>
 #include <intrin.h>
@@ -16,6 +17,7 @@ alignas(64) std::atomic<int> g_next;                                      // fir
 alignas(64) std::atomic<int> g_inside;                                    // helpers that may still touch the piece
 alignas(64) std::atomic<bool> g_busy;
 std::atomic<int> g_asleep;
+std::atomic<int> g_toWake;                                                // [perf] threads=1: helpers still to be woken by helpers in this piece
 thread_local bool t_helper;
 constexpr unsigned long long kAwake = 600000;                             // clock ticks (about 150 - 200 us) a helper looks for work before it lies down: the batches of one picture follow each other faster
 
@@ -36,7 +38,11 @@ DWORD WINAPI helper(void*) {
         }
         seen = g_number.load(std::memory_order_acquire);
         g_inside.fetch_add(1);                                            // seq_cst, with the check behind it: run() either sees us inside or we see that the piece is closed
-        if (g_next.load() < 0x40000000) { _mm_setcsr(g_piece.control); take(g_piece); }
+        if (g_next.load() < 0x40000000) {
+            if (perf::chained() && g_toWake.load(std::memory_order_relaxed) > 0 && g_asleep.load() && g_next.load() + g_piece.grain < g_piece.count && g_toWake.fetch_sub(1) > 0)
+                WakeByAddressSingle(&g_number);                           // the next sleeper: the caller paid for one wake only
+            _mm_setcsr(g_piece.control); take(g_piece);
+        }
         g_inside.fetch_sub(1, std::memory_order_release);
     }
 }
@@ -67,8 +73,10 @@ bool open(int count, int grain, void (*work)(void*, int, int), void* what) {
     if (!all_left(WAIT_MS)) { g_busy.store(false, std::memory_order_release); return false; }
     g_piece = {work, what, count, std::max(grain, 1), _mm_getcsr()};
     g_next.store(0);
+    const int parts = (count + g_piece.grain - 1) / g_piece.grain;
+    g_toWake.store(std::min(parts, g_helpers) - 1);
     g_number.fetch_add(1);
-    if (g_asleep.load()) WakeByAddressAll(&g_number);
+    if (g_asleep.load()) { if (!perf::chained()) WakeByAddressAll(&g_number); else if (parts > 0) WakeByAddressSingle(&g_number); }
     return true;
 }
 void close() {

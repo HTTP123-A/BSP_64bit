@@ -6,111 +6,6 @@
 
 namespace game::xmenuaa0020e {
 namespace {
-// AA09D0
-// to polish: 9 places without a name
-void Localization_SetLanguage(Localization* self, String* lanfile) {
-    auto* string6 = &self->field_4018;
-    if (!exe::NativeString_EqualsInsensitive(lanfile, string6)) {
-        string6->assign(*lanfile);
-        exe::StringMap_Clear(&self->field_14);
-        const s32 value_8 = self->field_8;
-        if (value_8 != 0 && self->field_C - value_8 >> 3 != 0) {
-            struct { String part; u8 rest[8]; } string_{};
-            String& string = string_.part;
-            String string2{};
-            String string3{};
-            String string4{};
-            String string5{};
-            if (self->field_4014 == 0) {
-                exe::NativeString_Assign(&string2, kText_lockit);
-                Stream* length2 = pointer<Stream>(string6->length);
-                if (length2) {
-                    Stream* length3 = pointer<Stream>(string2.length);
-                    exe::NativeString_Resize(&string2, advance(length3, s32(addressOf(length2))), 1);
-                    std::memcpy(string2.characters.get() + s32(addressOf(length3)), string6->characters.get(), addressOf(length2));
-                }
-                exe::NativeString_Assign(&string4, kText_lan);
-                Stream* length4 = pointer<Stream>(string4.length);
-                auto* characters = string4.characters.get();
-                if (length4) {
-                    Stream* length5 = pointer<Stream>(string2.length);
-                    exe::NativeString_Resize(&string2, advance(length4, s32(addressOf(length5))), 1);
-                    std::memcpy(string2.characters.get() + s32(addressOf(length5)), characters, addressOf(length4));
-                }
-                if (characters) {
-                    auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, advance(length4, 1), 1);
-                }
-                at<s32>(&string, 12) = 0;
-                at<s32>(&string, 8) = 0;
-                string.length = 0;
-                string.characters.address = 0;
-                if (&string != &string2) {
-                    Stream* length6 = pointer<Stream>(string2.length);
-                    exe::NativeString_Resize(&string, length6, 1);
-                    if (length6) std::memcpy(string.characters.get(), string2.characters.get(), u32(string.length));
-                }
-                exe::Localization_ParseTableFile(self, string.length, string.characters, at<s32>(&string, 8), at<s32>(&string, 12));
-                s32 value = 0;
-                bool leave = false;
-                do {
-                    exe::NativeString_FromInt(&string3, value);
-                    exe::NativeString_Concat(&string2, &string4, &string3);
-                    if (!exe::VFS_ResolveExistingName(g_109CEEC, &string4)) {
-                        leave = true;
-                        break;
-                    }
-                    auto* concat = exe::NativeString_Concat(&string2, &string5, &string3);
-                    string.length = 0;
-                    string.characters.address = 0;
-                    string.assign(*concat);
-                    exe::Localization_ParseTableFile(self, string.length, string.characters, at<s32>(&string, 8), at<s32>(&string, 12));
-                    string5.destroy();
-                    string4.destroy();
-                    string3.destroy();
-                    ++value;
-                } while (value < 99);
-                char* characters2{};
-                if (!leave) {
-                    characters2 = string2.characters.get();
-                    if (!characters2) {
-                        exe::GuiManager_RefreshLocale(exe::GuiManager_GetOrCreate(0));
-                        return;
-                    }
-                }
-                else {
-                    string4.destroy();
-                    auto* characters3 = string3.characters.get();
-                    if (!characters3) {
-                        characters2 = string2.characters.get();
-                        if (!characters2) {
-                            exe::GuiManager_RefreshLocale(exe::GuiManager_GetOrCreate(0));
-                            return;
-                        }
-                    }
-                    else {
-                        const s32 value2 = string3.length + 1;
-                        auto* singleton2 = exe::SizedStoragePool_GetSingleton(characters3);
-                        exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, value2, 1);
-                        characters2 = string2.characters.get();
-                        if (!characters2) {
-                            exe::GuiManager_RefreshLocale(exe::GuiManager_GetOrCreate(0));
-                            return;
-                        }
-                    }
-                }
-                const s32 value3 = string2.length + 1;
-                auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
-                exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters2, value3, 1);
-                exe::GuiManager_RefreshLocale(exe::GuiManager_GetOrCreate(0));
-            }
-            else {
-                exe::GuiManager_RefreshLocale(exe::GuiManager_GetOrCreate(0));
-            }
-        }
-    }
-}
-
 // AA0D30
 void Localization_RegisterTableName(Localization* self, s32 arg1) {
     // Only the growing append constructs a checked end iterator.
@@ -381,7 +276,6 @@ GuiWidget* GuiWidget_CollectSortedChildren(GuiWidget* self, s32 extra) {
 void enter_AA4B30(Cpu& c) { enterPrivate(c, 1, [&] { return GuiManager_RemoveCameraStore(incoming<GuiManager*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_23*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_Localization_SetLanguage), "auto_menu", "Localization_SetLanguage", GAME_MEMBER(Localization_SetLanguage)},
     {EXE_ROW(fn::localization::registerTableName), "auto_menu", "Localization_RegisterTableName", GAME_MEMBER(Localization_RegisterTableName)},
     {EXE_ROW(fn::hud::BSP_GuiLayout_WidgetTypeForKey), "auto_menu", "GuiLayout_WidgetTypeForKey", GAME_MEMBER(GuiLayout_WidgetTypeForKey)},
     {EXE_ROW(fn::camera::BSP_GuiManager_FindCameraStore), "auto_menu", "GuiManager_FindCameraStore", GAME_MEMBER(GuiManager_FindCameraStore)},
@@ -393,7 +287,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_GuiManager_RegisterPageByPriority), "auto_menu", "GuiManager_RegisterPageByPriority", GAME_MEMBER(GuiManager_RegisterPageByPriority)},
     {EXE_ROW(fn::hud::BSP_GuiWidget_CollectSortedChildren), "auto_menu", "GuiWidget_CollectSortedChildren", GAME_REGISTERS(GuiWidget_CollectSortedChildren)},
 };
-extern "C" const x32::Fn k3a_00AA09D0 = GAME_MEMBER(Localization_SetLanguage); extern "C" void k3_00AA09D0(x32::Cpu& c) { k3a_00AA09D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA0D30 = GAME_MEMBER(Localization_RegisterTableName); extern "C" void k3_00AA0D30(x32::Cpu& c) { k3a_00AA0D30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA3280 = GAME_MEMBER(GuiManager_FindCameraStore); extern "C" void k3_00AA3280(x32::Cpu& c) { k3a_00AA3280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA33A0 = GAME_MEMBER(function_AA33A0); extern "C" void k3_00AA33A0(x32::Cpu& c) { k3a_00AA33A0(c); }   // K3 direct target

@@ -169,7 +169,7 @@ Surface* makeSurface(Ref<void> handle, u32 flags, bool isDepth) {
 Surface* levelSurface(FlatTexture* self, s32 level, u32) {
     for (LevelSurface& s : self->surfaces)
         if (s.level == level && s.surface) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&s.surface->users));
+            _InterlockedIncrement(reinterpret_cast<WinLong*>(&s.surface->users));
             return s.surface.get();
         }
     Ref<void> handle{0};
@@ -178,7 +178,7 @@ Surface* levelSurface(FlatTexture* self, s32 level, u32) {
     Surface* surface = makeSurface(handle, self->flags, (self->flags & TextureFlags::kDepthSurface) != 0);
     device(handle, D::kRelease);
     if (surface && !(self->flags & TextureFlags::kNotKept)) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&surface->users));
+        _InterlockedIncrement(reinterpret_cast<WinLong*>(&surface->users));
         self->surfaces.append({level, {addressOf(surface)}});
     }
     return surface;

@@ -53,7 +53,9 @@ struct Entity {
     u8 isSteeredByHand;                                                   // ?
     u8 unknown185[0xFF];
     u8 movedGroup[4];                                                     // +284 lives in units::RoleState::group (ships/role_state.h): formationOf()
-    u8 unknown288[0x2B0];
+    u8 unknown288[0x490 - 0x288];
+    float artilleryRange;
+    u8 unknown494[0x538 - 0x494];
     Ref<void> unitClass;
     u8 unknown53C[0x200];
     Ref<NavigatorState> navigator;
@@ -63,6 +65,7 @@ struct Entity {
     u8 unknown988[0x40];
     float length;                                                         // ?
 };
+FIELD_AT(Entity, artilleryRange, 0x490);
 FIELD_AT(Entity, side, 0x54); FIELD_AT(Entity, isDead, 0x5D); FIELD_AT(Entity, isHidden, 0x60); FIELD_AT(Entity, worldPosition, 0xFC); FIELD_AT(Entity, id, 0x174);
 FIELD_AT(Entity, isSteeredByHand, 0x184); FIELD_AT(Entity, movedGroup, 0x284); FIELD_AT(Entity, unitClass, 0x538); FIELD_AT(Entity, navigator, 0x73C);
 FIELD_AT(Entity, pathFinder, 0x740); FIELD_AT(Entity, cruiseThrust, 0x980); FIELD_AT(Entity, length, 0x9C8);

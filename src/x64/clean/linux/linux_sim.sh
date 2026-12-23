@@ -56,6 +56,17 @@ if [ -d gen_src/modules/lua_cpp ]; then LUAHDR=(-C gen_src/modules lua_cpp gui);
 tar --transform='s,^\(lua_cpp\|gui\)/,lua/\1/,' -czf "$OUT/stage/clean.tgz" *.h *.py ultra_x64.cpp modules.json asm_manual.txt own x64 tests/writer linux "${LUAHDR[@]}" || exit 1
 # d3d9/: headers of src/x64/d3d9 that sources of own/ include as ../../d3d9/x.h (hot_tick.cpp: frame_audit.h). Without them the gate of B10.105 could not build (U4, 21.12)
 mkdir -p "$OUT/stage/d3d9" && cp "$R"/src/x64/d3d9/*.h "$OUT/stage/d3d9/"
+# patches/: generated headers of src/x64/patches (image_id.h: own/generated_mixed/xshared8f7d00e_01.cpp, since d35a17ed1; without it the player build failed, 21.12)
+# src_x64_files.txt: the PC's file list of src/x64, for linux/staged_includes.py on the host (an include that is on the PC but not staged = INFRA line)
+# imports/: the audio mixer (audio/, fsb.h) and the film decoder (films/) for bsp_native (native.mk includes media/media.mk; plan P3/P4, linux_p)
+mkdir -p "$OUT/stage/imports/linux" && cp "$R"/src/x64/imports/linux/user_sdl.* "$OUT/stage/imports/linux/" || exit 1   # L5: user32 on SDL2 (input_test links it)
+mkdir -p "$OUT/stage/boot" && cp "$R/src/x64/boot/engine_log.cpp" "$OUT/stage/boot/" || exit 1
+# L20.2: the ring senders of own/fx include the renderer's packet headers (../../../renderer/src/host_dx11/*_packet.h, flag_wave.h);
+# without them the host build fails those units (B20.8 night_light / splash_foam / hull_decals). LS_PLANT_NO_RHDR=1: plant, leave them out
+# (lane_build.sh must then stop at "host").
+mkdir -p "$OUT/stage/renderer/src/host_dx11" && { [ -n "$LS_PLANT_NO_RHDR" ] || cp "$R"/src/x64/renderer/src/host_dx11/*_packet.h "$R"/src/x64/renderer/src/host_dx11/flag_wave.h "$OUT/stage/renderer/src/host_dx11/"; } || exit 1
+mkdir -p "$OUT/stage/imports" && cp -r "$R"/src/x64/imports/audio "$R"/src/x64/imports/fsb.h "$R"/src/x64/imports/films "$OUT/stage/imports/" && rm -rf "$OUT/stage/imports/films/bink64/obj" || exit 1
+mkdir -p "$OUT/stage/patches" && cp "$R"/src/x64/patches/*.h "$OUT/stage/patches/" && git -C "$R/src/x64" ls-files > "$OUT/stage/src_x64_files.txt" || exit 1
 # gate: the stage of the fault-sim pre-flight gate (tools/faultsim/gate/gate.py). Fresh binaries; ships + captain + gunnery against the exe, r4null on the
 # reference trace (must be CLEAN with the recorded draw-list hash). Last line "LINUXHOST PASS|FAIL ... (N s)"; exit 0 / 1, 2 = could not run.
 # nightly: the same with the slow lengths (captain 2400 ticks = 2 min of sea); gate keeps every build under a minute (captain 1200 ticks).
@@ -80,6 +91,7 @@ CMD="${1:-for g in ships captain gunnery; do nice -n 19 setarch -R ./sim \$g | t
 LH_HOST="${LH_HOST:-big}"; ORA="${LH_ORA:-fn_ora}"
 bash "$MOD/tools/autotest/ub.sh" "$LH_HOST" "${LH_NAME:-linuxhost}" "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; rm -f replace.ini bsp_ultra.ini; cp -r stage/. . && rm -rf stage
 ln -sfn ../$ORA/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && tar -xzf gen.tgz -C new && mv new/clean_gen new/gen_src && rsync -rc new/ clean/
+python3 -B clean/linux/staged_includes.py linux_sources.txt src_x64_files.txt | head -20
 [ -f lua51/liblua.a ] || { rm -rf lua51 && cp -r ~/lua51src/lua-5.1.5/src lua51 && sed -i \"s/^#define LUA_COMPAT_LSTR\t\t1/#define LUA_COMPAT_LSTR\t\t2/\" lua51/luaconf.h && make -C lua51 -j8 liblua.a CFLAGS=\"-O2 -DLUA_USE_LINUX\" > lua51.log 2>&1; }
 $PRE; [ \"$LH_CORE\" = \"\$(cat core_used.txt 2>/dev/null)\" ] || rm -f sim sim_static bspserver; echo \"$LH_CORE\" > core_used.txt; BSP_SRC=/unused python3 -B clean/linux/wraps_gen.py ../$ORA > wraps.log 2>&1 || { echo BUILD FAILED; tail -20 wraps.log; }; CORE=\"${LH_CORE:-o/core.a}\" make -k -j${LH_J:-8} -f linux_sim.mk R=../$ORA all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
 [ -f bsp_ultra.ini ] && export G64_INI=\$PWD/bsp_ultra.ini; export ORA_EXE=\$PWD/../$ORA/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"

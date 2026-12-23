@@ -194,11 +194,12 @@ void DummyTargetVehicle_InitAll(DummyTargetVehicle* self) {
     }
     auto* child_C02 = self->field_C0.get();
     if (!child_C02 || child_C02->field_4 != 3) return;
-    Object_24 local{};
+    OnGameStack<Object_24, 20> local_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+    Object_24& local = *local_.get();
     exe::SEntity_GetSavedEntityLuaData(self, &local);
     struct { LuaReader part; u8 rest[12]; } luaReader_{};
     LuaReader& luaReader = luaReader_.part;
-    exe::LuaReader_Construct(&luaReader, local.field_0, local.field_4, local.field_8, local.field_C, local.field_10);
+    exe::LuaReader_Construct_placed(&luaReader, &local);
     exe::LuaReader_EnterKey(&luaReader, value2, kText_dummyTargetVehicle);
     exe::LuaReader_ReadFieldOrDefault(&luaReader, value2, kText_openState, 2, &self->field_730, 2, 1.0f);
     exe::LuaReader_ReadField(&luaReader, value2, kText_velocity, 5, &self->field_734);

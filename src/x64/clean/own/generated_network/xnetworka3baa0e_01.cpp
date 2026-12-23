@@ -107,39 +107,6 @@ void NetworkConsoleSend_RequestDisconnectByIpv4(NetworkConsoleSend* self, Object
     call(imported(kImport_LeaveCriticalSection), 0, {child_148});
 }
 
-// A3BC60
-// to polish: 3 places without a name
-void NetworkConsoleSend_RemoveChannelByIpv4(NetworkConsoleSend* self, Object_10* object) {
-    auto* child_148 = self->field_148.get();
-    if (child_148) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_148});
-        ++child_148->field_18;
-    }
-    auto* object2 = as<Object_8>(advance(&self->field_19C, 8));
-    s32 value = 0;
-    bool leave = false;
-    do {
-        if (at<u8>(object2, -8) == 0 && object2->field_0 == object->field_4) {
-            leave = true;
-            break;
-        }
-        ++value;
-        object2 = advance(object2, 1180);
-    } while (u32(value) < 16u);
-    if (!leave) {
-        if (!child_148) return;
-    }
-    else if (value < 0) {
-        if (!child_148) return;
-    }
-    else {
-        exe::NetworkConsoleChannel_ReturnQueuesAndReset(advance(self, value * 1180 + 412), &self->field_2046E8, &self->field_4003EC);
-        if (!child_148) return;
-    }
-    --child_148->field_18;
-    call(imported(kImport_LeaveCriticalSection), 0, {child_148});
-}
-
 // A3BDA0
 float NetworkConsoleSend_EstimateLatencyByIpv4(NetworkConsoleSend* self, Object_7* object, s32 arg2) {
     auto* child_148 = self->field_148.get();
@@ -360,7 +327,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ActivateFirstFreeChannel), "auto_network", "NetworkConsoleSend_ActivateFirstFreeChannel", GAME_MEMBER(NetworkConsoleSend_ActivateFirstFreeChannel)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_FindChannelByIpv4), "auto_network", "NetworkConsoleSend_FindChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4), "auto_network", "NetworkConsoleSend_RequestDisconnectByIpv4", GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RemoveChannelByIpv4), "auto_network", "NetworkConsoleSend_RemoveChannelByIpv4", GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_EstimateLatencyByIpv4), "auto_network", "NetworkConsoleSend_EstimateLatencyByIpv4", GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetProfileValueByIpv4), "auto_network", "NetworkConsoleSend_GetProfileValueByIpv4", GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_GetPendingCountByIpv4), "auto_network", "NetworkConsoleSend_GetPendingCountByIpv4", GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4)},
@@ -374,7 +340,6 @@ extern "C" const x32::Fn k3a_00A3BF50 = GAME_MEMBER(NetworkConsoleSend_SecondsSi
 extern "C" const x32::Fn k3a_00A3C1A0 = GAME_MEMBER(NetworkConsoleSend_EnqueuePacket); extern "C" void k3_00A3C1A0(x32::Cpu& c) { k3a_00A3C1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BB30 = GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4); extern "C" void k3_00A3BB30(x32::Cpu& c) { k3a_00A3BB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BBB0 = GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4); extern "C" void k3_00A3BBB0(x32::Cpu& c) { k3a_00A3BBB0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3BC60 = GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4); extern "C" void k3_00A3BC60(x32::Cpu& c) { k3a_00A3BC60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BDA0 = GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4); extern "C" void k3_00A3BDA0(x32::Cpu& c) { k3a_00A3BDA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BE60 = GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4); extern "C" void k3_00A3BE60(x32::Cpu& c) { k3a_00A3BE60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BEE0 = GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4); extern "C" void k3_00A3BEE0(x32::Cpu& c) { k3a_00A3BEE0(c); }   // K3 direct target

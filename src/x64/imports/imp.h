@@ -1,10 +1,14 @@
 // imp.h - shared by the import shims (helper A). Outside imports/ only the three settings matter (boot program).
 #pragma once
 #include "../runtime/guest.h"
+#ifdef __linux__
+#include "linux/k32_posix.h"
+#else
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <wincrypt.h>
+#endif
 #include <cstdio>
 #include <string>
 namespace x32 {

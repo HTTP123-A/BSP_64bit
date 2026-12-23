@@ -1,9 +1,9 @@
 # pack_player.py - the player package from a player.py build (coordinator 16/12: player packages come from player.py, no hand links).
 #   python -B tools/build/pack_player.py LABEL [--freeze out/player/freeze] [--out out/package]
 # Writes OUT/LABEL/BSP64 (+ SHA256.txt beside it). Installs nothing, starts nothing.
-#   layout (G6, docs/proposals/g6_one_exe.md):
+#   layout (G6, docs/proposals/_done/g6_one_exe.md):
 #       Battlestations Pacific x64.exe  = boot.exe (the launcher is inside it; bsp_guest is a resource of it)
-#       boot.ini, README.txt, setup\ (tools/setup), user\ (copy of the newest saves backup + xlive_stub.ini, as make_package.py)
+#       boot.ini, README.txt, THIRD_PARTY_NOTICES.txt, setup\ (tools/setup), user\ (copy of the newest saves backup + xlive_stub.ini, as make_package.py)
 #       bin\boot.pdb, bin\build.txt, bin\clean\replace.ini, bin\bsp_ultra.ini, bin\renderer\analysis (local.json "shaders"; the renderer itself is linked into the exe),
 #       bin\imports\films\bink64\ (LGPL: bink64.dll + its source: the one file besides the exe)
 # The switches of the build: ONE tracked file, config/game/replace.ini (coordinator 16/12: nothing lives only in an out\ folder; edit it there, commit);
@@ -59,6 +59,7 @@ def player_check():   # autotrain obj/playercheck.py (class 45): no test hooks i
     if os.path.isdir(P + '/bin/test'): bad.append('bin\\test is in the player package')
     for exe in [EXE]:
         b = open(P + '/' + exe, 'rb').read(); bad += ['%s contains %r' % (exe, w) for w in (b'autostart', b'MISSION quit', b'G64_ACT', b'MISSION RESULT', b'mission=') if w in b]
+    import notices_check; bad += notices_check.check(P, [P + '/' + EXE])   # third-party code in the exe -> its notice in THIRD_PARTY_NOTICES.txt
     return bad
 
 
@@ -83,6 +84,7 @@ def main():
     os.makedirs(P); build = LABEL + time.strftime(', %d/%m/%Y %H:%M')
     put(FZ + '/boot.exe', EXE); put(FZ + '/boot.pdb', 'bin/boot.pdb')
     text_file(X + '/package/boot.ini', 'boot.ini', build); text_file(X + '/package/README.txt', 'README.txt', build)
+    text_file(X + '/package/THIRD_PARTY_NOTICES.txt', 'THIRD_PARTY_NOTICES.txt', build)   # taa 22/12: FSR2 (MIT), FSR1 / CAS, later NVIDIA DLSS; notices_check below
     open(P + '/bin/build.txt', 'w').write(LABEL + '\n')
     os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(INI, 'rb').read() else '\n').write(ini_text(INI))   # line ends kept (make_package.py copies the file)
     put(REPO + '/config/game/bsp_ultra.ini', 'bin/bsp_ultra.ini')         # 16/12: the settings of this source tree; boot.exe reads them when neither user\ nor the game folder has a bsp_ultra.ini
@@ -96,11 +98,16 @@ def main():
         for f in sorted(glob.glob(base + '**/*', recursive=True)):
             if os.path.isfile(f): z.writestr(zipfile.ZipInfo(f[len(base):].replace('\\', '/'), (2026, 1, 1, 0, 0, 0)), open(f, 'rb').read(), zipfile.ZIP_DEFLATED)
     for n in ('README.md', 'bsp64.vsconfig', 'requirements.txt', 'setup.cmd', 'setup.ps1', 'tools.json'): put(REPO + '/tools/setup/' + n, 'setup/' + n)
-    saves = max((d for d in glob.glob(r'D:\BSP_backup\saves\*') if os.path.isdir(d + r'\documents\save')), key=os.path.basename, default=None)   # as make_package.py
-    if saves: shutil.copytree(saves + r'\documents', P + '/user/user_folders/csidl_5/Battlestations-Pacific')
+    import test_save   # 22.12: the one backup may be on D: or E:; --test-save all_unlocked for menu / mission-list flights; none = PLAYERCHECK FAIL
+    has_save, saves = test_save.copy(P + '/user/user_folders/csidl_5/Battlestations-Pacific', opt('--test-save'))
     stub = next((f for f in (SET['game'] + '/xlive_stub.ini', SET['game'] + '/user/xlive_stub.ini') if os.path.exists(f)), None)
     if stub: os.makedirs(P + '/user', exist_ok=True); open(P + '/user/xlive_stub.ini', 'wb').write(re.sub(rb'(?m)^log=\d', b'log=1', open(stub, 'rb').read()))
-    bad = player_check()
+    import notices_check   # taa 22/12: a DLSS build carries the NVIDIA runtime beside the program (NGX looks there); the SDK stays outside git
+    if 'DLSS' in notices_check.components(open(P + '/' + EXE, 'rb').read()):
+        dl = os.environ.get('BSP_DLSS_SDK', '') + '/lib/Windows_x86_64/rel/nvngx_dlss.dll'
+        if not os.path.exists(dl): sys.exit('pack_player: the exe has DLSS code but BSP_DLSS_SDK has no %s; no package' % dl)
+        put(dl, 'nvngx_dlss.dll')
+    bad = player_check() + ([] if has_save else [saves])   # 'no test save: ...': flights would stall at PRESS ENTER
     files = [EXE, 'bin/boot.pdb', 'bin/clean/replace.ini']
     open(OUT + '/SHA256.txt', 'w').write(''.join('%s *%s\n' % (sha(P + '/' + f), f) for f in files))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, x in os.walk(P) for f in x)

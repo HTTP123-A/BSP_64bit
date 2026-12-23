@@ -2,6 +2,7 @@
 #pragma once
 #include "ranges.h"
 #include "game_calls.h"
+#include "scale_fire.h"
 
 namespace weapon_cpp::aiming {
 // ---- meeting a target that moves in a straight line. The times t with |gap + velocity * t| = speed * t
@@ -51,8 +52,8 @@ inline void __fastcall leadPoint(const Vec3* gun, Entity* target, float speed, c
         const Vec3 gap = place - *gun;
         const Settings* const s = settings();
         if (const float reach = lengthOf(gap); reach > weapon_ranges::minLeadDistance) {
-            constexpr float kLongest = weapon_ranges::maxLeadTime;                                // seconds
-            const float time = held(flightTime(reach, gap * (1.0f / reach), velocity, speed), 0.0f, kLongest);
+            const float longest = ::scale_fire::settings().leadCap;          // seconds: the game's weapon_ranges::maxLeadTime (12); ours [scale_fire] lead_cap
+            const float time = held(flightTime(reach, gap * (1.0f / reach), velocity, speed), 0.0f, longest);
             *point = place + velocity * (time + s->leadExtraTime + s->leadExtraTimePerKm * reach / weapon_ranges::metresPerKm);
         }
     }

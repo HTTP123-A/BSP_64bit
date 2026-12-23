@@ -1,0 +1,1 @@
+009555A0	weapon_director_settings	feature	Record the last main artillery shot for night visibility	own/weapons/director/director_settings.cpp addShot	[realism] gun_flash	open	weapons/director/director_settings.cpp#addShot#state.lastMainShot = now

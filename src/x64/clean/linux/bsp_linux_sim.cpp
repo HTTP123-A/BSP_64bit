@@ -17,6 +17,7 @@
 #include "assets.h"
 #include "hull_lines.h"
 #include "snapshot.h"
+#include "posix_k32.h"
 #include "../rep_rules.h"
 #include "../own/weapons/parts/target_pick.h"
 #include <array>
@@ -35,6 +36,8 @@
 // the Lua bridge's list of missiles in flight (own/weapons/missiles/missile_flight.cpp, Ultra.GetMissilesInFlight) is not part of this host:
 // gun_fire.h tells it of each launch; here nobody asks, so a weak no-op (the real one wins when a build links it)
 namespace weapons::missile { __attribute__((weak)) void launched(uint32_t, int32_t, int32_t, bool, bool, bool, int32_t) {} __attribute__((weak)) int guidedBy(int32_t, bool) { return 0; } __attribute__((weak)) bool shipHasRoom(int32_t, int32_t) { return true; } }   // same signatures as missile_flight.h (outOfRange: msl_fix; ordered, guidedBy: salvo plan)
+// the native Linux player (linux/native_player, bsp_native): told of every served frame. A weak reference: 0 in ./sim, where nothing is collected
+extern "C" __attribute__((weak)) void bsp_native_frame(int frame, uint64_t digest, const float* xyzk, int count);
 
 // bsp_ultra.ini: dll/settings.cpp and ultra_x64.cpp as in the x64 player (IniInt with the preset / replace_all tables, Log -> glog); the file is
 // G64_INI (linux_sim.sh stages the player's config/game/bsp_ultra.ini for LH_EXTRA=player builds), else none: every key its default
@@ -1157,12 +1160,13 @@ void onServeSample(int, siginfo_t*, void* context) {
     if (lo < serveSamples->size()) (*serveSamples)[lo].fetch_add(1, std::memory_order_relaxed);
 }
 }  // namespace
+namespace { namespace serveheap { bool fake(u32 va); } namespace posiximports { bool fake(u32 va); } }
 extern "C" void __real__ZN3x326hookedERNS_3CpuEjPFvS1_E(x32::Cpu& c, u32 target, x32::Fn fn);
 extern "C" void __wrap__ZN3x326hookedERNS_3CpuEjPFvS1_E(x32::Cpu& c, u32 target, x32::Fn fn) {   // linux_sim.mk: -Wl,--wrap=x32::hooked
     if (serveCounting) {
         const x32::Fn* slot = ori::slot_of(target);
         const x32::Fn now = fn ? fn : slot ? *slot : nullptr;
-        ++serveCalls[target][now && now != x32::core_fn(target) ? 1 : 0];
+        ++serveCalls[target][(now && now != x32::core_fn(target)) || serveheap::fake(target) || posiximports::fake(target) ? 1 : 0];   // fake: our import stand-ins
     }
     __real__ZN3x326hookedERNS_3CpuEjPFvS1_E(c, target, fn);
 }
@@ -1212,7 +1216,17 @@ void give(u32 p) {
 u32 arg(const Cpu& c, int i) { return x32::m32(c.esp + 4 + 4 * i); }
 void back(Cpu& c, u32 result, int words) { c.eax = result; c.esp += 4 + 4 * words; }
 void heapAlloc(Cpu& c) { back(c, take(arg(c, 2), arg(c, 1) & 8), 3); }   // (heap, flags, bytes): HEAP_ZERO_MEMORY = 8
-void heapFree(Cpu& c) { const u32 p = arg(c, 2); if (!p) return back(c, 1, 3); if (!mine(p)) return x32::call(c, oldFree); give(p); back(c, 1, 3); }
+// foreignFree (bsp_native, posix_k32.h mode): a block of the snapshot's heap (taken before the snapshot, by the oracle's heap at 0x0D000000) is
+// given back here, as the oracle did (filled with DD, never reused), instead of through the oracle's import stand-in: the last one on the path
+bool foreignFree = false; u64 foreignFrees = 0;
+void heapFree(Cpu& c) {
+    const u32 p = arg(c, 2); if (!p) return back(c, 1, 3);
+    if (mine(p)) { give(p); return back(c, 1, 3); }
+    if (!foreignFree) return x32::call(c, oldFree);
+    constexpr u32 kOracleHeap = 0x0D000000, kOracleHeapBytes = 0x2000000;
+    if (p >= kOracleHeap + 16 && p < kOracleHeap + kOracleHeapBytes && x32::m32(p - 16) <= kOracleHeap + kOracleHeapBytes - p) std::memset(x32::gp(p), 0xDD, x32::m32(p - 16));
+    ++foreignFrees; back(c, 1, 3);
+}
 void heapSize(Cpu& c) { const u32 p = arg(c, 2); if (!mine(p)) return x32::call(c, oldSize); back(c, requested(p), 3); }
 void heapReAlloc(Cpu& c) {                                               // (heap, flags, block, bytes)
     const u32 p = arg(c, 2), n = arg(c, 3);
@@ -1256,7 +1270,61 @@ int install() {
         }
     return patched;
 }
+bool fake(u32 va) { return va - 0x0FFE0000u < 0x50u; }                   // one of the entries above (our C++, not the exe)
 }  // namespace serveheap
+// ---- kernel32 with Linux itself (plan P1, linux/posix_k32.h): locks, thread id, clock, interlocked calls. The import table entries of these
+// names point at the functions below (fake addresses 0x0FFE0100 + 16 n, like serveheap) instead of the oracle's stand-ins (rt.cpp import()).
+// SERVE_POSIX=1 (default in bsp_native, 0 in ./sim: the oracle's answers stay the reference of the gate); POSIX_K32_PLANT=cs_noop see posix_k32.h.
+namespace posiximports {
+std::atomic<uint64_t> calls{0}, stuck{0};
+u32 arg(const Cpu& c, int i) { return x32::m32(c.esp + 4 + 4 * i); }
+void back(Cpu& c, u32 result, int words) { c.eax = result; c.esp += 4 + 4 * words; ++calls; }
+posixk32::Cs* cs(const Cpu& c) { return x32::gp<posixk32::Cs>(arg(c, 0)); }
+int32_t* word(const Cpu& c) { return x32::gp<int32_t>(arg(c, 0)); }
+void initCs(Cpu& c) { posixk32::csInit(cs(c), 0x020007D0); back(c, 0, 1); }
+void initCsSpin(Cpu& c) { posixk32::csInit(cs(c), arg(c, 1) & 0xFFFFFF); back(c, 1, 2); }
+void deleteCs(Cpu& c) { posixk32::csDelete(cs(c)); back(c, 0, 1); }
+void enterCs(Cpu& c) { posixk32::csEnter(cs(c)); back(c, 0, 1); }
+void tryCs(Cpu& c) { back(c, posixk32::csTry(cs(c), static_cast<int32_t>(posixk32::threadId())), 1); }
+void leaveCs(Cpu& c) { posixk32::csLeave(cs(c)); back(c, 0, 1); }
+void threadId(Cpu& c) { back(c, posixk32::threadId(), 0); }
+void processId(Cpu& c) { back(c, posixk32::processId(), 0); }
+void fileTime(Cpu& c) { x32::m64(arg(c, 0)) = posixk32::fileTimeNow(); back(c, 0, 1); }
+void inc(Cpu& c) { back(c, static_cast<u32>(posixk32::increment(word(c))), 1); }
+void dec(Cpu& c) { back(c, static_cast<u32>(posixk32::decrement(word(c))), 1); }
+void xchg(Cpu& c) { back(c, static_cast<u32>(posixk32::exchange(word(c), static_cast<int32_t>(arg(c, 1)))), 2); }
+void xadd(Cpu& c) { back(c, static_cast<u32>(posixk32::exchangeAdd(word(c), static_cast<int32_t>(arg(c, 1)))), 2); }
+void cmpxchg(Cpu& c) { back(c, static_cast<u32>(posixk32::compareExchange(word(c), static_cast<int32_t>(arg(c, 1)), static_cast<int32_t>(arg(c, 2)))), 3); }
+struct Row { const char* name; x32::Fn fn; };
+const Row rows[] = {{"InitializeCriticalSection", initCs}, {"InitializeCriticalSectionAndSpinCount", initCsSpin}, {"DeleteCriticalSection", deleteCs},
+                    {"EnterCriticalSection", enterCs}, {"TryEnterCriticalSection", tryCs}, {"LeaveCriticalSection", leaveCs},
+                    {"GetCurrentThreadId", threadId}, {"GetCurrentProcessId", processId}, {"GetSystemTimeAsFileTime", fileTime},
+                    {"InterlockedIncrement", inc}, {"InterlockedDecrement", dec}, {"InterlockedExchange", xchg}, {"InterlockedExchangeAdd", xadd},
+                    {"InterlockedCompareExchange", cmpxchg}};
+constexpr u32 kBase = 0x0FFE0100, kRows = sizeof rows / sizeof rows[0];
+bool fake(u32 va) { return va - kBase < 16 * kRows; }
+void onStuck(const posixk32::Cs* s, int32_t owner) {
+    ++stuck;
+    std::printf("posix: critical section %08X held by thread %d for over 1 s (rec %d, waiters %d; this thread %u)\n", static_cast<u32>(reinterpret_cast<uintptr_t>(s)), owner, s->rec, s->waiters, posixk32::threadId());
+    std::fflush(stdout);
+}
+// the entries found by name (again after every return to the snapshot: the table page may be restored); returns how many point at us
+int install(std::string& names) {
+    posixk32::onStuck() = onStuck;
+    int patched = 0;
+    mprotect(reinterpret_cast<void*>(static_cast<uintptr_t>(0xCE2000)), 0x1000, PROT_READ | PROT_WRITE);
+    for (u32 at = 0xCE2000; at < 0xCE3000; at += 4) {
+        const u32 v = x32::m32(at);
+        if (fake(v)) { ++patched; continue; }
+        for (u32 k = 0; k < kRows; ++k) {
+            if (ori::stub_name(v) != rows[k].name) continue;
+            ori::put_fn(kBase + 16 * k, rows[k].fn); x32::m32(at) = kBase + 16 * k; ++patched;
+            if (names.find(rows[k].name) == std::string::npos) names += std::string(names.empty() ? "" : " ") + rows[k].name;
+        }
+    }
+    return patched;
+}
+}  // namespace posiximports
 // ---- torn snapshots: a snapshot taken from another thread while the game runs (B10.25 gate.snp) can hold a list half relinked. The
 // physics lists (bounds of the three axes, pairs, movable and fixed boxes) are walked by next from head to tail at load: every element's
 // previous must be the one before it, the count must match, the bounds must be sorted. A broken list makes the broad phase loop for ever
@@ -1372,7 +1440,7 @@ void install() {
     ori::put_fn(va, row);
 }
 }  // namespace liveab
-struct ServeRun { int frames, chunk, done = 0; float dt; FILE* out; std::vector<std::pair<u32, const char*>> actors; bool stoppedHeap = false, prepared = false; u32 physics = 0; std::vector<uint64_t> digests; int repeat = 0, mismatches = 0; bool ownHeap = true; int heapEntries = 0; };
+struct ServeRun { int frames, chunk, done = 0; float dt; FILE* out; std::vector<std::pair<u32, const char*>> actors; bool stoppedHeap = false, prepared = false; u32 physics = 0; std::vector<uint64_t> digests; int repeat = 0, mismatches = 0; bool ownHeap = true; int heapEntries = 0; bool posix = false; int posixEntries = 0; std::string posixNames; };
 ServeRun* serving = nullptr;
 uint64_t digestOf(const std::vector<std::pair<u32, const char*>>& actors) {
     uint64_t h = 1469598103934665603ull;
@@ -1387,12 +1455,26 @@ uint64_t digestOf(const std::vector<std::pair<u32, const char*>>& actors) {
     }
     return h;
 }
+void nativeFrame(int frame, uint64_t digest, const std::vector<std::pair<u32, const char*>>& actors) {   // places as digestOf reads them
+    std::vector<float> p; p.reserve(actors.size() * 4);
+    for (const auto& [at, what] : actors) {
+        u32 place = at + 0xCC + 0x30; float kind = std::strcmp(what, "shot") == 0 ? 0 : 2;   // world matrix, row 4
+        if (std::strcmp(what, "ship") == 0) {
+            const u32 controller = x32::m32(at + 0x1018), body = controller ? x32::m32(controller + 0x2C) : 0;
+            if (!body || !linuxhost::inSnapshot(body)) continue;
+            place = body + 8 + 0x24; kind = 1;                                // pose: rotation rows, then the place
+        }
+        const float* v = x32::gp<float>(place); p.insert(p.end(), {v[0], v[1], v[2], kind});
+    }
+    bsp_native_frame(frame, digest, p.data(), static_cast<int>(p.size() / 4));
+}
 void serveFrames(Cpu&) {
     ServeRun& s = *serving;
     if (!s.prepared) {                                                        // inside the guest: these call the game's own functions
         s.prepared = true;
         linuxhost::backToSnapshot();
         if (s.ownHeap) { serveheap::reset(); s.heapEntries = serveheap::install(); }
+        if (s.posix) { s.posixEntries = posiximports::install(s.posixNames); serveheap::foreignFree = true; }
         liveab::install();
         stopWatchIfNone(); tasksIfNone(s.physics);
         if (collisionTestersEmpty(s.physics)) std::printf("serve: snapshot without collision testers (older than B10.30): INFRA for long runs\n");
@@ -1414,6 +1496,7 @@ void serveFrames(Cpu&) {
         (*ori::slot_of(kFixedStep))(c);
         c.esp = sp; c.ebx = ebx; c.esi = esi; c.edi = edi; c.ebp = ebp;
         const uint64_t d = digestOf(s.actors);
+        if (bsp_native_frame && s.repeat == 0) nativeFrame(s.done + 1, d, s.actors);
         if (s.repeat == 0) { s.digests.push_back(d); std::fprintf(s.out, "frame %d digest %016llx heap %u KB, own heap %u KB in use, %u KB reached\n", s.done + 1, static_cast<unsigned long long>(d), (x32::m32(0x0D000000) - 0x0D000000) >> 10, serveheap::inUse >> 10, serveheap::highWater >> 10); }
         else if (static_cast<size_t>(s.done) >= s.digests.size() || s.digests[s.done] != d) ++s.mismatches;   // the same frames again: the same states
     }
@@ -1437,6 +1520,7 @@ void serveGroup() {
         if (std::string(env("SNAP_TORN_OK", "0")) == "0") return;
     } else std::printf("serve: snapshot lists consistent (bounds x3, pairs, movable, fixed)\n");
     ServeRun s; s.physics = physics; s.ownHeap = std::string(env("SERVE_HEAP", "1")) != "0";   // SERVE_HEAP=0: the oracle's heap (only grows)
+    s.posix = std::string(env("SERVE_POSIX", bsp_native_frame ? "1" : "0")) != "0";                  // kernel32 with Linux (posix_k32.h): default in bsp_native
     // ours in place once for the whole run, as in the game (the tests swap them per call: a third of the time); our stand-ins above stay
     const std::string keep = std::string(",") + env("SERVE_KEEP", "") + ",";   // SERVE_KEEP=module,module,9E0270,...: these stay the exe's
     const auto [rowsOn, rowsOff] = x32::pickRowsAsThePlayer();
@@ -1493,6 +1577,8 @@ void serveGroup() {
     if (liveab::va) std::printf("serve A/B %08X (this + %X bytes): %u calls, %u differ\n", liveab::va, liveab::bytes, liveab::calls, liveab::differ);
     if (s.ownHeap) std::printf("serve heap: %d import entries to the server's heap at %08X, %llu blocks taken, %llu given back, %u KB in use, %u KB reached; oracle heap %u KB\n",
                                s.heapEntries, serveheap::base, static_cast<unsigned long long>(serveheap::allocs), static_cast<unsigned long long>(serveheap::frees), serveheap::inUse >> 10, serveheap::highWater >> 10, (x32::m32(0x0D000000) - 0x0D000000) >> 10);
+    if (s.posix) std::printf("serve posix: %d import entries to Linux (%s), %llu calls, %llu locks stuck over 1 s, %llu snapshot blocks given back\n", s.posixEntries, s.posixNames.c_str(),
+                             static_cast<unsigned long long>(posiximports::calls.load()), static_cast<unsigned long long>(posiximports::stuck.load()), static_cast<unsigned long long>(serveheap::foreignFrees));
     if (s.stoppedHeap) std::printf("INFRA serve: the oracle's 32 MB heap is full after frame %d (it never reuses memory)\n", s.done);
     std::printf("serve: %d frames reached, %d run in %d rounds, %.2f s (%.2f ms a frame), %d stays%s, digests in %s; repeated rounds: %d frame digests differ\n", s.frames, frames, repeats, seconds,
                 frames ? 1000 * seconds / frames : 0.0, stays, failed ? ", STOPPED (see above)" : "", env("SERVE_OUT", "serve_digest.txt"), s.mismatches);

@@ -1,5 +1,6 @@
 // spawning.cpp - script functions that bring new units into the battle: at once, or as a request that waits until there is room.
 #include "own/scene/map_edge.h"
+#include "own/weapons/scale_fire.h"
 #include "../shared/owners.h"
 #include "call.h"
 #include "calls_spawning.h"
@@ -107,10 +108,10 @@ void walk(Walker& walker, float edge, float direction) {
     --walker.turnsLeft;
 }
 Vec3 placeOnBorder(const Ring& ring, const Line& ray, int32_t side, bool isSquadron) {
-    constexpr float kFar = 40000.0f;
+    const float kFar = ::scale_fire::spawnFar();                             // metres; ours [scale_fire] big_map: 300 km (game 40 km)
     constexpr Vec3 kNowhere{0.0f, 10.0f, 0.0f};                              // the game's last resort
     const float edge = ::map::edgeOf(owners::game<Ref<Game>>().get()).east, length = distance(ray.from, ray.to);
-    Vec3 target = isOutside(ray.from) ? ring.middle : length > 0.0f ? between(ray.from, ray.to, kFar / length) : ray.from, crossing, corner[2];
+    Vec3 target = isOutside(ray.from) ? ring.middle : length > 0.0f ? between(ray.from, ray.to, kFar / length) : ray.from, crossing = ray.from, corner[2];
     if (!borderCrossing(ray.from, target, &crossing, corner) && isOutside(ring.middle) && isOutside(ray.from)) {
         target.x = std::clamp(target.x, 1.0f - edge, edge - 1.0f);
         target.z = std::clamp(target.z, 1.0f - edge, edge - 1.0f);

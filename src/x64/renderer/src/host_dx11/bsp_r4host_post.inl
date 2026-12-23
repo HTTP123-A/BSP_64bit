@@ -112,7 +112,7 @@ bool init() {
     for (int k = 1; k < K_COUNT; k++) {
         const D3D_SHADER_MACRO m[] = {{kKindDef[k], "1"}, {g_mode == 8 ? "P_MUTATE" : "P_NONE", "1"}, {nullptr, nullptr}};
         ComPtr<ID3DBlob> b, err;
-        const HRESULT hr = D3DCompile(kSrc, strlen(kSrc), (std::string("r7post_") + kKindName[k]).c_str(), m, nullptr, "main", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_ENABLE_STRICTNESS, 0, &b, &err);
+        const HRESULT hr = bspCompile(kSrc, strlen(kSrc), (std::string("r7post_") + kKindName[k]).c_str(), m, "main", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_ENABLE_STRICTNESS, &b, &err);
         if (FAILED(hr)) { Log("r7post: compile %s failed: %s", kKindName[k], err ? (const char*)err->GetBufferPointer() : "?"); continue; }
         if (FAILED(dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &g_ps[k]))) { Log("r7post: CreatePixelShader %s failed", kKindName[k]); continue; }
         ok++;
@@ -180,3 +180,105 @@ void summary() {
         (unsigned long long)g_drawn, (unsigned long long)(g_opFail + g_execFail));
 }
 }  // namespace r7post
+
+namespace sunpost {
+static const char* source = R"(
+cbuffer cb : register(b0) { float4 rect; float4 params; float4 z; };
+Texture2D T : register(t0);
+SamplerState S : register(s0);
+float4 mask(float2 uv : TEXCOORD0) : SV_Target {
+    float3 c = T.SampleLevel(S, uv, 0).rgb;
+    if (params.x > 0) {
+        float3 a = c / 23;
+        c = max(a*a*a*a, c / 120);
+    }
+    return smoothstep(0.18, 0.95, dot(c, float3(0.3,0.6,0.1)));
+}
+float4 shafts(float2 uv : TEXCOORD0) : SV_Target {
+    float2 d = uv - params.xy;
+    float2 r = d * float2(params.z, 1);
+    float radius = dot(r,r);
+    if (radius >= 0.25) return 0;
+    float sum = 0;
+    [unroll] for (int i = 0; i < 32; ++i)
+        sum += T.SampleLevel(S, uv - d * ((i + 0.5) / 36), 0).r;
+    float disc = T.SampleLevel(S, params.xy, 0).r;
+    float veil = disc * exp2(-65 * radius) * params.w;
+    float rays = sum * (1.0 / 32) * exp2(-18 * radius) * z.x;
+    return float4(float3(1,0.86,0.64) * (veil + rays) * saturate(5 - 20 * radius), 0);
+}
+)";
+struct Surface {
+    ComPtr<ID3D11RenderTargetView> target;
+    ComPtr<ID3D11ShaderResourceView> view;
+    bool make(UINT w, UINT h, DXGI_FORMAT format) {
+        D3D11_TEXTURE2D_DESC d{w,h,1,1,format,{1,0},D3D11_USAGE_DEFAULT,
+            D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE,0,0};
+        ComPtr<ID3D11Texture2D> tex;
+        return SUCCEEDED(dev->CreateTexture2D(&d, nullptr, &tex)) &&
+               SUCCEEDED(dev->CreateRenderTargetView(tex.Get(), nullptr, &target)) &&
+               SUCCEEDED(dev->CreateShaderResourceView(tex.Get(), nullptr, &view));
+    }
+};
+static Surface mask, light;
+static ComPtr<ID3D11PixelShader> maskPS, shaftsPS;
+static ComPtr<ID3D11BlendState> add;
+static UINT width, height;
+static bool compile(const char* entry, ComPtr<ID3D11PixelShader>& shader) {
+    ComPtr<ID3DBlob> code, error;
+    if (FAILED(bspCompile(source, strlen(source), "sun", nullptr, entry, "ps_5_0",
+                          D3DCOMPILE_OPTIMIZATION_LEVEL3, &code, &error))) {
+        Log("sun %s: %s", entry, error ? (const char*)error->GetBufferPointer() : "compile failed");
+        return false;
+    }
+    return SUCCEEDED(dev->CreatePixelShader(code->GetBufferPointer(), code->GetBufferSize(), nullptr, &shader));
+}
+static bool ready(UINT w, UINT h) {
+    if (!maskPS && !compile("mask", maskPS)) return false;
+    if (!shaftsPS && !compile("shafts", shaftsPS)) return false;
+    if (!add) {
+        D3D11_BLEND_DESC desc{};
+        desc.RenderTarget[0] = {TRUE, D3D11_BLEND_ONE, D3D11_BLEND_ONE, D3D11_BLEND_OP_ADD,
+            D3D11_BLEND_ZERO, D3D11_BLEND_ONE, D3D11_BLEND_OP_ADD, 7};
+        if (FAILED(dev->CreateBlendState(&desc, &add))) return false;
+    }
+    if (width != w || height != h) {
+        width = height = 0;
+        if (!mask.make(w,h,DXGI_FORMAT_R8_UNORM) || !light.make(w,h,DXGI_FORMAT_R8G8B8A8_UNORM)) return false;
+        width = w;
+        height = h;
+    }
+    return true;
+}
+static void draw() {
+    pending = false;
+    auto* scene = g_b.srv[0];
+    auto* dst = rtvOf(RT[0], g_tm.srgb != 0);
+    const UINT w = g_tm.w, h = g_tm.h;
+    if (!scene || !dst || !w || !h) return;
+    if (!ready((w+3)/4, (h+3)/4)) { WARN_ONCE("sunpost", "Sun post resources unavailable"); return; }
+    const float uv[] = {0,0,1,1};
+    const float packed[] = {PSC[34][1] > 0.5f || PSC[75][0] < 0.5f ? 1.f : 0.f,0,0,0};
+    const float params[] = {u,v,float(w)/h,fade * g_v.sunGlare * 0.0016f};
+    D3D11_VIEWPORT vp{0,0,float(width),float(height),0,1};
+    D3D11_RECT sc{0,0,(LONG)w,(LONG)h};   // rsBlit scissors: the game's scissor of the moment must not crop the passes
+    ctx->RSSetScissorRects(1, &sc);
+    ctx->RSSetViewports(1, &vp);
+    ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    ctx->OMSetBlendState(bsOff.Get(), nullptr, ~0u);
+    ctx->OMSetRenderTargets(1, mask.target.GetAddressOf(), nullptr);
+    fsQuad(maskPS.Get(), scene, sampLinear.Get(), uv, packed, 0);
+    ctx->OMSetRenderTargets(1, light.target.GetAddressOf(), nullptr);
+    fsQuad(shaftsPS.Get(), mask.view.Get(), sampLinear.Get(), uv, params, fade * g_v.sunRays * 0.00055f);
+    // Limit the additive blend to the support of the radial kernel.
+    float left = floorf(std::max(0.f, u*w - 0.5f*h));
+    float right = ceilf(std::min(float(w), u*w + 0.5f*h));
+    vp = {left,0,right-left,float(h),0,1};
+    const float crop[] = {left/w,0,(right-left)/w,1};
+    ctx->RSSetViewports(1, &vp);
+    ctx->OMSetRenderTargets(1, &dst, nullptr);
+    ctx->OMSetBlendState(add.Get(), nullptr, ~0u);
+    fsQuad(blitPS.Get(), light.view.Get(), sampLinear.Get(), crop, params, 0);
+    invalidateBinds();
+}
+} // namespace sunpost

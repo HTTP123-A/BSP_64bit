@@ -20,3 +20,9 @@ From src/x64 with an x64 MSVC environment, compile ../../tools/perf/frame_test.c
 # Sampling profiler
 
 `sample64.ps1 -ProcessId N` samples the busiest threads of the running x64 game from outside and writes one table per thread: self, with children, and which game function called the system waits. Names come from boot.pdb beside the exe. The linker folds identical functions, so a small template name (max_size, erase, _Apply_impl) can stand for another function with the same code. Read such a row together with its callers. Samples during a system wait count as time of the waiting function. In a hidden flight put sample64.cs into the package as BSP64\bin\boot\sample64.cs and use the step `sample:24:2`; the table comes back as logs\sample64.txt.
+
+# Hand-off of frame work
+
+`handoff_bench.cpp` measures one round of work given to other threads: the exe's job pool (events), the own frame pool (frame_queue.h), the jobs pool (clean/jobs.h) and std::async. The build line is at the top of the file. Run `handoff_bench [helpers] [1]`; the second argument turns on chained waking as `[perf] threads=1` does. The `gap500` rows let the helpers lie down before each round, as between the rounds of a frame. Machine load changes these numbers a lot. Compare runs made back to back.
+
+`[perf] threads=1` goes in the renderer ini (boot\d3d9.ini, or `-D3d9Extra '[perf];threads=1'` in a hidden flight). The caller then wakes one sleeping helper and each woken helper wakes the next. Sprite buffers of 2,048 sprites or more get their bounds summed on the jobs helpers. The default 0 keeps the old behaviour. Offline proof: clean/tests/sprite_bounds_test.cpp (same bits, race plant), frame_queue_test chain, jobs_test 6 1.

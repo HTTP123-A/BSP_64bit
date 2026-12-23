@@ -1,5 +1,6 @@
 #pragma once
 #include "os_sync.h"
+#include "../../perf_threads.h"
 #include <atomic>
 #include <intrin.h>
 #include <algorithm>
@@ -13,6 +14,8 @@ struct Queue {
     std::atomic<bool> ending{};
     alignas(64) std::atomic<int> left{};
     std::atomic<bool> waiting{};
+    std::atomic<int> toWake{};                                               // chained waking: sleepers the helpers still wake for this round
+    bool chain = false;                                                      // tests: chained waking without [perf] threads
 
     static int64_t now() {
         os::LARGE_INTEGER t;
@@ -47,7 +50,10 @@ struct Queue {
         epoch.store(number);
         const int wanted = std::min(count - 1, workers);
         const int sleepers = asleep.load();
-        if (sleepers && sleepers <= wanted) os::WakeByAddressAll(&epoch);
+        if (chain || perf::chained()) {                                     // one wake here (a few us of the caller each); the woken helper wakes the next
+            toWake.store(wanted - 1);
+            if (sleepers && wanted > 0) os::WakeByAddressSingle(&epoch);
+        } else if (sleepers && sleepers <= wanted) os::WakeByAddressAll(&epoch);
         else if (sleepers) for (int i = 0; i < wanted; ++i) os::WakeByAddressSingle(&epoch);
         take(number, job);
         if (!left.load()) return;
@@ -70,6 +76,10 @@ struct Queue {
             }
             if (ending.load()) return;
             seen = epoch.load();
+            // chained waking: pass it on while this round still has jobs nobody took. Only speed depends on it: the caller takes whatever is left
+            if ((chain || perf::chained()) && toWake.load(std::memory_order_relaxed) > 0 && asleep.load() && unsigned(open.load() >> 32) == seen &&
+                unsigned(open.load()) > 1 && toWake.fetch_sub(1) > 0)
+                os::WakeByAddressSingle(&epoch);
             take(seen, job);
         }
     }

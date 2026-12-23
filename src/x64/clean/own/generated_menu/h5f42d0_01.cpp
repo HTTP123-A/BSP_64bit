@@ -1,6 +1,7 @@
-// by hand: fix_menu, 15.12.2026; the judge: weak. 17/12: + the row of the performance overlay
+// by hand: fix_menu, 15.12.2026; the judge: weak. 17/12: + the row of the performance overlay. 22.12: + our pages 8 / 9 / 10 (menu/options/video_page.h)
 #include "h5f42d0_calls.h"
 #include "own/menu/options/perf_overlay_option.h"
+#include "own/menu/options/video_page.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5f42d0 {
@@ -219,6 +220,13 @@ void OptionsScreen_AdjustFocusedValue(OptionsScreen* self, s32 extra, s32 arg1) 
             }
             }
             break;
+        }
+        case ::game::video_page::kGraphics - 1:
+        case ::game::video_page::kRealism - 1:
+        case ::game::video_page::kSea - 1: {   // 22.12: Graphics and effects / Realism; kept and written at once, so Back asks nothing
+            ::game::video_page::adjust(self, int(g_E19650), selectedIndex, float_.field_0);
+            self->field_250 = 0;
+            return;
         }
         case 6: {
             if (self->field_174 > 0) {

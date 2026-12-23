@@ -15,11 +15,7 @@ void MultiSessionBrowserScreen_JoinSession(MultiSessionBrowserScreen* self, s32 
     exe::LuaObject_Destruct(&luaObject);
     string.destroy();
     u32 result2 = callVirtual<u32>(g_F8A2FC.get(), 35);
-    auto* object_7 = g_E188A8.get();
-    if (object_7->field_1FE4 != 2) {
-        result2 = exe::Session_SetMode(&object_7->field_1EF0, 2);
-        object_7 = g_E188A8.get();
-    }
+    auto* object_7 = g_E188A8.get();   // N1 5c (22.12): no client session (role 2) to join with; the browser is not built since N1 step 4 (574240)
     const s32 value = (result2 & 0xFFFFFF00u) | object->field_4;
     if (u8(value) != 255) {
         exe::Session_SelectListedServer(&object_7->field_1EF0, s8(value));

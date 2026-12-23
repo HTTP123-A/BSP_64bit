@@ -2,10 +2,16 @@
 #include "own/ai/ranges.h"
 #include "../own_functions.h"
 #include "../../shared/owners.h"
+#include <atomic>
 #include <cstring>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shots_types.h"
 #include "../projectile/projectile.h"
+#include "flat_fire.h"
+#include "../scale_fire.h"
+#include "../shell_trails_ini.h"
+#include "../game_types.h"   // weapon_cpp::Game::camera
+namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/effects/part_kinds.cpp: Effects[number] if this mission loaded it
 
 namespace weapons::shots {
 namespace {
@@ -142,7 +148,7 @@ void showBomb(StepPart* step, float seconds) {
 Entity* entityOf(Flight* flight) { return reinterpret_cast<Entity*>(reinterpret_cast<u8*>(flight) - 0x310); }
 void startEffect(Counted<Effect>& place, Effect* description, const Vec3& at) {
     if (!description) return;
-    _InterlockedIncrement(reinterpret_cast<long*>(&description->users));                                                             // the game lets go of it
+    _InterlockedIncrement(reinterpret_cast<WinLong*>(&description->users));                                                             // the game lets go of it
     Counted<Effect> made{};
     callRegisters(exe::fn::effect::startAtPlace, &made, global<u32>(owners::game<u32>() + 0x19EC), {description, &at, 1, 0});
     place.set(made.get());
@@ -227,11 +233,11 @@ s32 deriveRange(ShotClass* cls) {
     const s32 kind = cls->kind;
     constexpr float kMediumShellDamage = 75.0f, kHeavyShellDamage = 150.0f;   // the larger of least damage and least armour damage
     constexpr float kDepthChargeRange = 240.0f, kOtherRange = ::game::ai::ranges::fightMetres;  // metres
-    if (kind >= kArtilleryShell && kind <= kHeavyShell) {                 // shells: thrown at 45 degrees they get exactly that far
-        const float speed = std::sqrt(cls->givenRange * kGravity);
-        cls->range = cls->givenRange;
-        cls->timeScale = cls->speed / speed;
-        cls->speed = speed;
+    if (kind >= kArtilleryShell && kind <= kHeavyShell) {                 // shells: the game throws them at 45 degrees so that they get exactly that far;
+        const flat_fire::Derived d = flat_fire::shellFlight(cls->speed, cls->givenRange, scale_fire::settings().flat);   // ours [scale_fire] flat=1: real V0, low arc
+        cls->range = d.range;
+        cls->timeScale = d.timeScale;
+        cls->speed = d.speed;
     } else if (kind == kMachineGunShot || kind == kMachineGunShotAgainstShips || kind == kMachineGunShotAgainstPlanes || kind == kFlakShot) {
         if (cls->givenRange > 0.0f) cls->seconds = cls->givenRange / cls->speed;
         cls->range = cls->seconds * cls->speed;
@@ -295,6 +301,59 @@ extern "C" const x32::Fn k3a_00855C20 = GAME_MEMBER(isShorterThan); extern "C" v
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots
+// ours ([shell_trails] enabled=1, ../shell_trails.h): the trail of a tracer round by its kind and calibre. The game's bullet_update_effects
+// (6E7250, src/game/weapons/weapon/src/weapon_proj.h) asks once, when the round has a tracer and no trail yet: 0 = the class's own trail
+// (TravelEfx / TravelEfx2 as before), 1 = no trail (culled or over the budget; the round clears its tracer flag and is not asked again),
+// else an Effects description with one user that the caller takes over (what the game's copy of the class field gives it).
+namespace weapons::shots {
+namespace {
+void logTrails(const shell_trails::Settings& s, float now) {
+    shell_trails::State& st = shell_trails::state();
+    if (s.logSeconds <= 0.0f || (now >= st.lastLog && now - st.lastLog < s.logSeconds)) return;
+    st.lastLog = now;
+    bool far = true;
+    ultra::Log("shell trails: t %.0f shells live %d (far %d) started %llu/%llu refused %llu/%llu/%llu; AA live %d (far %d) started %llu/%llu refused %llu/%llu/%llu; "
+               "culled %llu, stock asks %llu", now, shell_trails::liveIn(st.pools[0], now), shell_trails::liveIn(st.pools[0], now, &far),
+               st.started[0][0], st.started[0][1], st.refused[0][1], st.refused[0][2], st.refused[0][3], shell_trails::liveIn(st.pools[1], now),
+               shell_trails::liveIn(st.pools[1], now, &far), st.started[1][0], st.started[1][1], st.refused[1][1], st.refused[1][2], st.refused[1][3],
+               st.culled, st.stock);
+}
+}  // namespace
+u32 shellTrailKind(u32 flightAddress) {
+    const shell_trails::Settings& s = shell_trails::settings();
+    if (!s.enabled || flightAddress == 0) return 0;
+    const Flight* flight = reinterpret_cast<const Flight*>(static_cast<uintptr_t>(flightAddress));
+    const ShotClass* cls = flight->cls.get();
+    shell_trails::Entry e;
+    if (!cls || !shell_trails::entryOf(cls, &e)) return 0;
+    Entity* const camera = reinterpret_cast<Entity*>(static_cast<weapon_cpp::Entity*>(static_cast<weapon_cpp::Game*>(owners::game<gui::Ptr32<weapon_cpp::Game>>())->camera));   // Game::camera +1ED4h
+    Entity* const round = flight->entity.get();
+    float metres = 0.0f;
+    if (camera && round) {
+        const Vec3 d = positionOf(camera) - positionOf(round);
+        metres = std::sqrt(dot(d, d));
+    }
+    const float now = ::weapons::gameTime();
+    const bool ownShip = flight->hasTrail != 0;                           // +5C: makeShot's "near the player's ship" (6E86BE), picks TravelEfx2
+    const int row = shell_trails::take(s, e, metres, ownShip, now);
+    {
+        std::lock_guard g(shell_trails::state().lock);
+        logTrails(s, now);
+    }
+    if (row == 0) return 1;
+    Counted<Effect> kind{};
+    ::effects::loadedEffect(&kind, row);
+    if (!kind) {
+        static std::atomic<int> told{0};
+        if (told.fetch_add(1) < 8) ultra::Log("shell trails: Effects[%d] is not loaded in this mission (kept_effects.h): the game's trail", row);
+        return 0;
+    }
+    const u32 description = kind.address;                                // its user goes to the caller
+    kind.address = 0;
+    return description;
+}
+}  // namespace weapons::shots
+extern "C" game::u32 shell_trail_kind(game::u32 flightAddress) { return weapons::shots::shellTrailKind(flightAddress); }
 namespace weapons::own {
 bool deriveRange(void* shotClass) { return shots::deriveRange(static_cast<shots::ShotClass*>(shotClass)) != 0; }
 void launchBomb(void* bomb, const void* message) { shots::launch(static_cast<shots::Bomb*>(bomb), static_cast<const shots::LaunchMessage*>(message)); }

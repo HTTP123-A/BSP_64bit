@@ -81,11 +81,22 @@ void launchPlane(const Action* action, Unit* ship) {
 
 #define ROW(ADDRESS, NAME, ...) {ADDRESS, "weapon_movie", NAME, game::entryOf<x32::CC_THISCALL, &__VA_ARGS__>()}
 x32::Rep rows[] = {
-    ROW(0x464910, "planesFire", planesFire), ROW(0x465350, "holdFire", holdFire), ROW(0x465410, "fireAtTargetOnly", fireAtTargetOnly), ROW(0x465450, "turnGuns", turnGuns),
-    ROW(0x465180, "dropDepthCharges", dropDepthCharges), ROW(0x465210, "launchTorpedoes", launchTorpedoes), ROW(0x464E50, "launchPlane", launchPlane),
-    ROW(0x465DE0, "newDropDepthCharges", newAction<6, 0xCE54E0>), ROW(0x465E10, "newPlanesFire", newAction<7, 0xCE54E8>), ROW(0x465E70, "newArtilleryAngle", newAction<9, 0xCE54F8>),
-    ROW(0x465EA0, "newArtilleryTarget", newAction<10, 0xCE5500>), ROW(0x465ED0, "newLaunchTorpedoes", newAction<11, 0xCE5508>), ROW(0x465F00, "newAllowFire", newAction<12, 0xCE5510>),
-    ROW(0x465F30, "newHoldFire", newAction<13, 0xCE5518>), ROW(0x465F60, "newFireAtTargetOnly", newAction<14, 0xCE5520>), ROW(0x465F90, "newTurnGuns", newAction<15, 0xCE5528>),
+    ROW(0x464910, "planesFire", planesFire),
+    ROW(0x465350, "holdFire", holdFire),
+    ROW(0x465410, "fireAtTargetOnly", fireAtTargetOnly),
+    ROW(0x465450, "turnGuns", turnGuns),
+    ROW(0x465180, "dropDepthCharges", dropDepthCharges),
+    ROW(0x465210, "launchTorpedoes", launchTorpedoes),
+    ROW(0x464E50, "launchPlane", launchPlane),
+    ROW(0x465DE0, "newDropDepthCharges", newAction<6, 0xCE54E0>),
+    ROW(0x465E10, "newPlanesFire", newAction<7, 0xCE54E8>),
+    ROW(0x465E70, "newArtilleryAngle", newAction<9, 0xCE54F8>),
+    ROW(0x465EA0, "newArtilleryTarget", newAction<10, 0xCE5500>),
+    ROW(0x465ED0, "newLaunchTorpedoes", newAction<11, 0xCE5508>),
+    ROW(0x465F00, "newAllowFire", newAction<12, 0xCE5510>),
+    ROW(0x465F30, "newHoldFire", newAction<13, 0xCE5518>),
+    ROW(0x465F60, "newFireAtTargetOnly", newAction<14, 0xCE5520>),
+    ROW(0x465F90, "newTurnGuns", newAction<15, 0xCE5528>),
     ROW(0x466340, "newLaunchPlane", newAction<30, 0xCE55A0>),
 };
 const bool installed = game::install(rows);

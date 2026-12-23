@@ -5,9 +5,21 @@
 // Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, side band (v12: no bow ridge), quarter,
 // stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.28 .. 0.45, 17/12: thin Kelvin lines). Stored with a dither so the slow
 // decay (0.9993 a frame) does not stall in 8 bits.
+// V6 (22/12, visual_realism_1222.md J6): shell splashes (OP_SPLASH_FOAM of clean/own/fx/splash_foam.cpp) leave a white disc in this history,
+// which then scrolls, spreads and decays like the wake foam. Seeds of this run in cbSplash (b5, host wakeh::splashPrep), in texels of THIS run's
+// origin (the output texel p covers [p, p + 1)). Cost: no seed = spHead.x 0 = one uniform branch per thread, nothing else; with seeds one
+// group test per seed against its 8 x 8 tile (groupshared list), then each texel loops only over the seeds that touch its tile.
 #include "wake_s2.hlsli"
 Texture2D<float4> wkPrev : register(t0);
 RWTexture2D<float4> wkOut : register(u0);
+#define SPLASH_MAX 32   // = splash::kMaxSeeds (renderer/src/host_dx11/splash_foam_packet.h) = fx::splash_foam::kMostSeedsPerUpdate
+cbuffer cbSplash : register(b5) {
+    float4 spHead;                // x = seeds this run (0 = none), y = texel size (m), zw = unused
+    float4 spSeed[SPLASH_MAX];    // xy = centre (texels of this run's history), z = radius (texels), w = strength 0..1
+};
+groupshared uint gsSpN;
+groupshared uint gsSpI[SPLASH_MAX];
+float spEdge(float r) { return max(0.4 * r, 0.75); }   // soft rim: 40 % of the radius, at least 0.75 texel (1.5 m)
 
 float3 wkSeed(int i, float2 p) {
     float L = wkB[i].x, B = wkB[i].y, V = wkB[i].z;
@@ -55,9 +67,21 @@ float3 wkSeed(int i, float2 p) {
 }
 
 [numthreads(8, 8, 1)]
-void CS_WakeFoam(uint3 id : SV_DispatchThreadID) {
+void CS_WakeFoam(uint3 id : SV_DispatchThreadID, uint3 gid : SV_GroupID, uint gi : SV_GroupIndex) {
     int N = (int)wkDecay.w;
     int2 p = int2(id.xy);
+    const uint ns = min((uint)spHead.x, (uint)SPLASH_MAX);   // V6: splash seeds of this run, never more than the cbuffer holds
+    [branch] if (ns > 0) {   // early-out: uniform (cbuffer), no splash = no cull, no barrier
+        if (gi == 0) gsSpN = 0;
+        GroupMemoryBarrierWithGroupSync();
+        if (gi < ns) {   // thread gi tests seed gi against this group's 8 x 8 tile
+            float4 s = spSeed[gi];
+            float2 lo = float2(gid.xy * 8), d = max(max(lo - s.xy, s.xy - (lo + 8.0)), 0.0);
+            float reach = s.z + 0.5 * spEdge(s.z);
+            if (s.w > 0.0 && dot(d, d) < reach * reach) { uint k; InterlockedAdd(gsSpN, 1u, k); gsSpI[k] = gi; }
+        }
+        GroupMemoryBarrierWithGroupSync();
+    }
     if (p.x >= N || p.y >= N) return;
     int2 s = p + int2(wkMap2.xy);                                    // the same water in the previous texture
     float3 c = 0.0, nb = 0.0; float ang = 0.0;
@@ -95,6 +119,16 @@ void CS_WakeFoam(uint3 id : SV_DispatchThreadID) {
         if (m > 0.05 && m > best) { best = m; ang = frac(atan2(wkA[i].w, wkA[i].z) / WK_PI + 1.0); }   // fresh foam takes its ship's course
     }
     if (clear > 0.0) c -= min(c, original) * (1.0 - exp(-3.5 * wkMap2.z * clear));
+    [branch] if (ns > 0) {   // V6: splash discs (max: a splash on old foam keeps the brighter of both), thick + breaking foam + a slick
+        uint nt = min(gsSpN, ns);
+        float2 tc = float2(p) + 0.5;
+        [loop] for (uint k = 0; k < nt; k++) {
+            float4 s = spSeed[gsSpI[k]];
+            float e = spEdge(s.z), dd = length(tc - s.xy);
+            float f = s.w * (1.0 - smoothstep(max(s.z - e, 0.0), s.z + 0.5 * e, dd)) * saturate(s.z * s.z);   // a disc smaller than a texel: less foam
+            c = max(c, float3(f, f, 0.8 * f));
+        }
+    }
     float dz = (wkHash(float2(p) + wkMap2.w * float2(37.0, 71.0)) - 0.5) / 255.0;   // dithered rounding to 8 bits: no stall of the slow decay
     wkOut[p] = float4(saturate(c + dz), ang);
 }

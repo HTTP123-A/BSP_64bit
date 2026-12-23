@@ -1,4 +1,5 @@
-// gunnery_candidates_test.cpp - the whole row 864FE0 UnitGunneryAi_Tick (generated_ai/xmixed864fe0r_01.cpp) with a unit that sees 0 to 300 targets:
+// gunnery_candidates_test.cpp - the whole row 864FE0 UnitGunneryAi_Tick (generated_ai/xmixed864fe0r_01.cpp) with a unit that sees 0 to 300 targets
+// (+ the [aa] spread case: 6 machine guns, 3 planes, 2 guns each):
 // its gun must be offered every target once, the lowest rank number first and inside a rank the nearest. The exe has 80 places: with 81 targets and more
 // a number of the order lies on the pointer of candidate 0, and the row reads address number + C4 (USN05 20/12: 000000F2).
 #define NOMINMAX
@@ -24,6 +25,8 @@ constexpr u32 kNothing = 0x700, kYes = 0x701;                              // tw
 struct Target { u32 address; s32 rank; float distance; };
 std::vector<Target> targets;
 std::vector<u32> offered;
+bool accepting = false;                                                    // the AA case: every gun accepts every target
+std::vector<std::pair<u32, u32>> given;                                    // (gun, target) of Gun_SetBotFireTarget
 u32 settingsObject, knowledgeObject;
 int cleared = 0, bad = 0;
 void expect(bool ok, const char* what, int n) { if (!ok) { ++bad; printf("FAIL %d targets: %s\n", n, what); } }
@@ -50,7 +53,9 @@ void call(Cpu& c, u32 address) {
     case fn::weapons::BSP_UnitGunneryAi_ScoreCandidate:
         for (const Target& t : targets) if (t.address == word(1)) { game::global<float>(word(2)) = t.distance; c.eax = 1; }
         return;
-    case fn::weapons::BSP_Gun_BotSlotAcceptsTarget: offered.push_back(word(0)); return;      // no: the next one is offered, too
+    case fn::weapons::BSP_Gun_BotSlotAcceptsTarget: offered.push_back(word(0)); c.eax = accepting; return;      // no: the next one is offered, too
+    case fn::weapons::BSP_Gun_SetBotFireTarget: given.push_back({c.ecx, word(0)}); return;
+    case fn::weapons::BSP_UnitGunneryAi_AddGunToTargetRecord: return;
     case fn::gun::forgetTarget: ++cleared; return;
     }
     ++bad; printf("FAIL unexpected call of %08X\n", address);
@@ -90,6 +95,31 @@ int main() {
         for (size_t i = 0; same && i < wanted.size(); ++i) same = offered[i] == wanted[wanted.size() - 1 - i].address;
         expect(same, "the gun is offered each target once, in order", n);
         expect(cleared == 1, "a gun without a target forgets its old one", n);
+    }
+    // ours ([aa] spread, own/weapons/aa/aa_rules.h): category 1 (machine guns), 6 guns that accept everything, 3 planes: 2 guns each, not 6 on one
+    {
+        place(unit + 0x394) = 0; place(unit + 0x394 + 12) = 1; place(tick + 0x70) = 0x0101; place(tick + 0x84) = 1;   // items_70 are bytes
+        const u32 aaClass = room + 0x9000; place(aaClass + 0x80) = 1;
+        u32 link = unit + 0x398 + 12;
+        for (int g = 0; g < 6; ++g) {
+            const u32 node = room + 0xA000 + g * 0x10, aaGun = room + 0xB000 + g * 0x400;
+            place(aaGun + 0x3F4) = aaClass; place(node + 8) = aaGun; place(node + 4) = 0;
+            place(link) = node; link = node + 4;
+        }
+        targets.clear(); offered.clear(); given.clear(); cleared = 0; accepting = true;
+        u32 last = knowledgeObject + 0xDE8; place(last) = 0;
+        for (int i = 0; i < 3; ++i) {
+            const u32 node = room + 0x10000 + i * 0x200, sighting = node + 0x10, target = node + 0x20;
+            place(node + 8) = sighting; place(sighting + 4) = target; place(target + 0xC4) = 0; place(node + 4) = 0;
+            place(last) = node; last = node + 4;
+            targets.push_back({target, table_E19BF8[0], float(100 + i * 50)});
+        }
+        UnitGunneryAi_Tick(pointer<UnitGunneryAi>(tick), 1.0f);
+        std::vector<int> per(3, 0);
+        for (const auto& [g, t] : given) for (int i = 0; i < 3; ++i) per[i] += targets[i].address == t;
+        expect(given.size() == 6, "aa spread: every gun gets a target", int(given.size()));
+        expect(per[0] == 2 && per[1] == 2 && per[2] == 2, "aa spread: 2 guns on each of 3 planes", per[0] * 100 + per[1] * 10 + per[2]);
+        accepting = false;
     }
     printf(bad ? "gunnery_candidates: %d FAILED\n" : "gunnery_candidates: all right\n", bad);
     return bad != 0;

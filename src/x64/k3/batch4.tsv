@@ -1159,7 +1159,6 @@ own/generated_network/h5e2320_calls.h	22	00576B10	game::entryOf<x32::CC_STDCALL,
 own/generated_network/h6888e0_calls.h	9	004F83B0	game::entryOf<x32::CC_THISCALL, &commitPages>()	EXPR	own/menu/screens/screen_base.cpp	menu_screens	379
 own/generated_network/h780670_calls.h	13	0077DDA0	game::entryOf<x32::CC_THISCALL, &growCount>()	EXPR	own/shared/library_arrays.cpp	shared_library	9
 own/generated_network/h78c280_calls.h	13	0078BDB0	game::entryOf<x32::CC_THISCALL, &eraseRange<::game::exe::fn::network::fn_78BA20, ::game::exe::fn::other::fn_7870D0, ::game::exe::fn::network::function_78B6B0>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
-own/generated_network/h78c400_calls.h	12	00787DA0	game::entryOf<x32::CC_THISCALL, &makeEndNode<0x20>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
 own/generated_network/ha40110_calls.h	31	004C5E60	game::entryOf<x32::CC_THISCALL, &widen>()	EXPR	own/menu/system/story.cpp	menu_story	156
 own/generated_network/xnetwork412010e_calls.h	48	00443E20	game::entryOf<x32::CC_THISCALL, &makeEndNode<0x18>>()	EXPR	own/shared/library_trees.cpp	shared_library	9
 own/generated_network/xnetwork42a000e_calls.h	22	00B65FB0	GAME_MEMBER(holdsNil)	EXPR	own/script/lua_values.cpp	script_lua_values	271

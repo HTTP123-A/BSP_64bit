@@ -87,7 +87,7 @@ void forgetBounds(WholeGeometry* self) {
 void forgetSections(Geometry* self) {                                     // as B73C10: each section has one user less, the list keeps its words, its count goes to 0
     for (s32 i = 0; i < static_cast<s32>(self->sectionCount); ++i) {
         Section* section = self->sections[i].get();
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&section->users)) == 0) callVirtual(section, 0);
+        if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&section->users)) == 0) callVirtual(section, 0);
     }
     call(::game::exe::fn::sectionArray::resize, &self->sections, {0});  // the array's resize(0), as the exe (a capacity below 0 first makes room)
 }

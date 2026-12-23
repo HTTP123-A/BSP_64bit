@@ -19,7 +19,7 @@ Part of NEW_FEATURES_1222.md. Build only after flight SEA1 has passed F1 ([heel]
    F1's sea_scale is then lowered by the same check (step 5) so the sum stays in the F1 bands.
 4. Bow spray, behind [heel] spray=1: from F1's pitch state each step, bow speed into the water v_b = -pitch rate x L/2;
    spray when v_b > 1.5 m/s, forward speed > 8 m/s and a head or bow sea (cos mu < -0.3); at most one per ship every 2 s, only ships within
-   3 km of the camera, at most 16 at a time. Effect: its own Effects row 950 "SeaSprayBow" (feature range of kept_effects.h, a kKeptEffects line;
+   3 km of the camera, at most 16 at a time. Effect: its own Effects row 952 "SeaSprayBow" (feature range of kept_effects.h, a kKeptEffects line;
    the particle file may be an existing splash .pes: a file is data, the row and number are the feature's own). Started at the bow
    (front x 0.45 L, up to the deck) the way aam_lock.cpp play() starts its tone.
    Thread: hydro.cpp runs in the physics jobs; the start is queued and made on the main step as fx/water_rounds.cpp does with its bubbles (check
@@ -33,3 +33,25 @@ Part of NEW_FEATURES_1222.md. Build only after flight SEA1 has passed F1 ([heel]
 - Risk: medium. The look of the sea (owner decides), shader tiling with a larger patch, effect cost in a big battle (caps above).
 - Flight SEA2 (Lenovo, hidden): IJN01 and ijn_23_def_fiji with sea=1, sea_match=1, spray=1; pictures of a destroyer in a head sea at full speed
   from the ship camera and from 1 km; frame time against SEA1. win4060: smoke only.
+
+## Decisions 22/12 (B20.6, finishing F2)
+- **One sea = the sea the picture shows.** The picture of a scene is its spectrum: Hs_seen ~ 0.117 x sqrt(WaveHeight) x HeightScale (263 scenes,
+  log error 6 %); F1 reads WaveHeight x sqrt(choppiness) and never HeightScale (0.5..4, set by the scene makers for the look). Hs_seen / Hs_F1 spans
+  0.75..10 (median 2.8): no single sea_hs and no clamp the look allows (0.5..2) can bring every picture to F1. Raising sea_hs to ~3 would break F1's
+  Beaufort bands (WaveHeight 500 rain: Hs 17 m). So: sea_hs stays 1.2 (F1's realistic aim, Hs 0.5..2.5 m in usual scenes); [ocean] sea_match pulls
+  the picture towards it within 0.5..2 of its own look, field.cpp tells what it then shows (sea_state.h shownHs) and heel.cpp moves the ships by
+  that (feltOf). The ships feel Hs 0.48..4.5 m over all scenes (median 1.7, WMO sea states 2-5); in 90 scenes the picture reaches F1 within 25 %.
+  sea_table now checks: ships' Hs within 25 % of the picture in every scene and in 0.2..6 m; plants: amplitude x3 after the match, ships by F1.
+- **Spray: an irregular sea.** One sine made a Fletcher spray on every encounter (4.05 s). Each plunge now has a Rayleigh size r (Longuet-Higgins
+  1952; Ochi 1964 used the same law for slamming / deck wetness per encounter), mean square 1 since F1's sine is a typical wave (slope 0.6 of the
+  steepest, near the rms 0.71 of a sine); spray when r x v_b > 1.5 m/s. Fletcher 30 kn into Hs 3 m: every 8.1 s (9 hulls 6.4..11.1 s), Iowa 0,
+  beam 0. The 5-15 s band is unchanged. Plant 3: every plunge as hard as the sine.
+
+## B20.8: on by default, and the spray seen in a game (22/12)
+- [heel] sea=1, spray=1 and [ocean] sea_match=1 are ON by default since B20.8 (owner: ships pitch and roll in rough seas). This changes play:
+  ships heel and pitch with the sea they show, and a fast ship into a head sea throws bow spray (Effects[952]).
+- "hydro: sea spray summary at <t> s" (every 60 s) says what the rule met. Flight SPRAY_B208 (win4060, IJN23 Fiji, Hs felt 4.50 m, four
+  Mutsuki at 34 kn into the waves from 30 s, tools/win4060/flights/SPRAY.sh): 944 plunges in 240 s, 136 of them fast into a head sea, 101 asks,
+  51 sprays started (50 more were farther than 3 km from the player's unit), 0 over the cap; frame time 17.2 ms mean, worst 10 s 20.1 ms.
+- Why SEA2 (B20.6) saw none: in the first 60 s of IJN23 the 216 plunges were all of ships slower than 8 m/s or not heading into the sea
+  (the summary says "0 of them"); the rule only fires for a fast ship into a head or bow sea, as meant.

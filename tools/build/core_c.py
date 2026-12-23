@@ -12,7 +12,8 @@
 # k2      : B10.16's K2 (src/x64/k2/k2gen.py): the 27,815 lifted functions of src/x64/k2/dead.txt are cut out of out/gen into out/k2gen,
 #           each address keeps a one-line entry into k2_dead_call (g_k2dead.cpp, /bigobj). compile/lib then use out/k2gen; the lib is compared
 #           with lane A's K2 lib (REF_K2). Without the k2 step (gen compile lib) the full d16f lib is built and compared as before.
-#           G1: the functions of src/x64/k2/guest_off.tsv (rows of native64 done ranges that always run) are cut the same way; their entry STOPs (GUEST_OFF_CALL).
+#           G1: the functions of src/x64/k2/guest_off.tsv (rows of native64 done ranges that always run) and of guest_off_cascade.tsv (only those call them)
+#           are cut the same way; their entry STOPs (GUEST_OFF_CALL).
 # Output: LIB below (tools/build/player.py links it).
 # diff    : out/gen/*.cpp against guest64 game_core\gen (TRAIN3 sources, 14.12) and g_900.cpp against autotrain_x\core (sha 11346390..)
 # compile : every out/gen/*.cpp with guest64 build.py's GEN flags (-O1 -GS- -EHsc -std:c++20 -Iruntime -w; g_table.cpp -Od), runtime = src/runtime/x32lift.h,
@@ -74,13 +75,14 @@ def k2():
     e = dict(os.environ, K2_LEAD_GEN=REPO + '/out/gen', K2_G900=REPO + '/out/gen/g_900.cpp', K2_IMAGE=REPO + '/out/bsp_guest.exe',
              K2_UNREACH=REPO + '/docs/proposals/step10/unreachable_lifted.txt', K2_HITS=X + 'k1_hits.txt', K2_OUT=K2SRC,
              K2_REPORT=REPO + '/out/k2report', K2_DEAD=X + 'dead.txt', K2_CPP_ROOT=REPO + '/src/x64',
-             K2_GUEST_OFF=X + 'guest_off.tsv')   # G1: the bodies of rows that always run (tools/checks/guest_off.py)
+             K2_GUEST_OFF=X + 'guest_off.tsv',   # G1: the bodies of rows that always run (tools/checks/guest_off.py)
+             K2_GUEST_CASCADE=X + 'guest_off_cascade.tsv')   # G1 cascade: the bodies only cut bodies call (k2gen.py proves the graph, guest_off.py R7 the C++)
     if os.path.exists(K2SRC + '/STAMP'): os.remove(K2SRC + '/STAMP')
     r = subprocess.run([sys.executable, '-B', X + 'k2gen.py'], cwd=REPO, env=e, capture_output=True, creationflags=IDLE)
     out = (r.stdout + r.stderr).decode('mbcs', 'replace'); print(out.strip()[-1500:]); r.returncode and sys.exit('k2gen failed')
     a, b = open(REPO + '/out/k2report/dead.txt').read(), open(X + 'dead.txt').read()
     if a != b: sys.exit('k2: written dead list differs from src/x64/k2/dead.txt')
-    open(K2SRC + '/STAMP', 'w').write('k2gen from out/gen, dead list sha %s, guest off sha %s\n' % (sha(X + 'dead.txt')[:16], sha(X + 'guest_off.tsv')[:16]))
+    open(K2SRC + '/STAMP', 'w').write('k2gen from out/gen, dead list sha %s, guest off sha %s, cascade sha %s\n' % (sha(X + 'dead.txt')[:16], sha(X + 'guest_off.tsv')[:16], sha(X + 'guest_off_cascade.tsv')[:16]))
 
 
 def compile_():

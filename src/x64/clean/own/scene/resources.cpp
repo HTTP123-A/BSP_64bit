@@ -82,7 +82,7 @@ void destroyResource(Resource* self) {
     // B88430: every item lets go (guard: an empty place has nothing to let go), the name is forgotten, every hierarchy item ends and goes back to its pool
     for (s32 i = 0; i < self->items.count; ++i) {
         ResourceItem* item = self->items[i].get();
-        if (item && _InterlockedDecrement(reinterpret_cast<long*>(&item->users)) == 0) callVirtual(item, 0);
+        if (item && _InterlockedDecrement(reinterpret_cast<WinLong*>(&item->users)) == 0) callVirtual(item, 0);
     }
     call(::game::exe::fn::scene::forgetName, call(::game::exe::fn::effects::resources, 0), {&self->name});
     for (s32 i = 0; i < self->hierarchy.count; ++i)
@@ -132,7 +132,7 @@ ResourceInstance* constructInstance(ResourceInstance* self, Resource* resource) 
     head->isEnd = 1;
     setRef(head->left, head); setRef(head->parent, head); setRef(head->right, head);
     self->byType.count = 0;
-    _InterlockedIncrement(reinterpret_cast<long*>(&resource->users));
+    _InterlockedIncrement(reinterpret_cast<WinLong*>(&resource->users));
     return self;
 }
 s32 nodeCount(ResourceInstance* self) { return self->nodes.exactSize(); }     // B76510: an exact division

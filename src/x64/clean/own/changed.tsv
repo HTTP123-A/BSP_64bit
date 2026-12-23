@@ -5092,9 +5092,7 @@
 0078B400	weak	proven
 0078B6B0	proven	proven
 0078B980	proven	proven
-0078C0E0	proven	proven
 0078C280	proven	proven
-0078C400	weak	weak
 0078CF20	proven	proven
 0078CFB0	proven	proven
 0078D1B0	proven	proven
@@ -6497,7 +6495,6 @@
 008E1480	proven	proven
 008E1530	weak	weak
 008E1930	wrong	weak
-008E24F0	weak	wrong
 008E2B40	weak	weak
 008E2B90	proven	proven
 008E2BC0	proven	proven
@@ -8489,14 +8486,9 @@
 00A3A160	proven	proven
 00A3A320	-	proven
 00A3A330	proven	proven
-00A3A3D0	proven	proven
-00A3A500	proven	proven
 00A3A6B0	proven	proven
 00A3A770	proven	proven
 00A3A890	proven	proven
-00A3A8F0	proven	proven
-00A3AAB0	proven	proven
-00A3AB30	proven	proven
 00A3ABA0	proven	proven
 00A3AC80	proven	proven
 00A3AD10	proven	proven
@@ -8505,14 +8497,11 @@
 00A3B150	proven	proven
 00A3B210	proven	proven
 00A3B420	proven	proven
-00A3B5F0	proven	proven
-00A3B6E0	weak	weak
 00A3B7F0	proven	proven
 00A3B870	weak	weak
 00A3BAA0	proven	proven
 00A3BB30	weak	proven
 00A3BBB0	proven	proven
-00A3BC60	proven	proven
 00A3BDA0	proven	proven
 00A3BE60	proven	proven
 00A3BEE0	proven	proven
@@ -8521,12 +8510,6 @@
 00A3C140	untested	proven
 00A3C1A0	weak	weak
 00A3C3C0	weak	weak
-00A3C5E0	weak	weak
-00A3CAF0	weak	weak
-00A3CE60	proven	proven
-00A3CEC0	proven	proven
-00A3CEE0	proven	proven
-00A3D060	weak	untested
 00A3D1A0	proven	proven
 00A3D480	proven	proven
 00A3D540	-	weak
@@ -8725,7 +8708,6 @@
 00A48450	proven	proven
 00A488D0	weak	weak
 00A48E90	weak	proven
-00A48F10	proven	proven
 00A48F60	weak	weak
 00A49000	proven	proven
 00A49040	proven	proven
@@ -8747,7 +8729,6 @@
 00A49840	proven	proven
 00A49920	proven	proven
 00A49990	proven	proven
-00A499D0	proven	proven
 00A49A00	proven	proven
 00A49A50	proven	proven
 00A49B00	weak	proven
@@ -8755,10 +8736,8 @@
 00A49B90	untested	proven
 00A49C10	untested	proven
 00A49C80	weak	proven
-00A49CF0	proven	proven
 00A49D20	weak	proven
 00A49DF0	weak	weak
-00A4A380	proven	proven
 00A4A3D0	weak	proven
 00A4A420	weak	proven
 00A4A4E0	weak	weak

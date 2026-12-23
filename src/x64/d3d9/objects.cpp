@@ -1,15 +1,16 @@
 // objects.cpp - the guest objects: reference counts, memory of levels and buffers, Lock / Unlock, uploads. Rules taken from r4null.cpp (32-bit null device).
 #include "facade.h"
 #include "ring.h"
+#include "formats.h"
 #include <deque>
 #include <algorithm>
 namespace x32::gfx {
 static const u32 MARK = 0x39443364, DEAD = 0x44414544;             // "d3D9" / "DEAD"
 u32 g_frame; volatile LONG64 g_low, g_high;
 // ---- lock: owner thread id, nested entries allowed, no kernel object
-static volatile long g_owner; static int g_depth;
+static volatile LONG g_owner; static int g_depth;
 Lock::Lock() {
-    const long me = (long)GetCurrentThreadId(); if (g_owner == me) { ++g_depth; return; }
+    const LONG me = (LONG)GetCurrentThreadId(); if (g_owner == me) { ++g_depth; return; }
     for (u32 i = 0; g_owner || _InterlockedCompareExchange(&g_owner, me, 0); ++i) { if (i < 200) YieldProcessor(); else if (i < 400) SwitchToThread(); else Sleep(1); }
 }
 Lock::~Lock() { if (g_depth) { --g_depth; return; } _InterlockedExchange(&g_owner, 0); }
@@ -33,25 +34,16 @@ static Obj* root(Obj* o) { while (o && o->owner) o = o->owner; return o; }
 static void take_dev(Obj* o) { if (!o->devRef && o->dev) { o->devRef = true; ++o->dev->priv; } }
 static void drop_dev(Dev* d) { if (d && --d->priv == 0 && d->pub == 0) delete d; }
 void hold_dev(Obj* o) { take_dev(o); }
-u32 add_ref(Obj* o) { o = root(o); const long n = ++o->pub; if (n == 1 && o->kind != K_DEV && o->kind != K_D3D) take_dev(o); return (u32)n; }
+u32 add_ref(Obj* o) { o = root(o); const LONG n = ++o->pub; if (n == 1 && o->kind != K_DEV && o->kind != K_D3D) take_dev(o); return (u32)n; }
 u32 release(Obj* o) {
-    o = root(o); const long n = --o->pub; if (n > 0) return (u32)n; if (n < 0) { ++o->pub; return 0; }
-    if (o->kind == K_DEV) { const long held = o->priv; if (!held) delete o; return (u32)std::max(held, 0l); }
+    o = root(o); const LONG n = --o->pub; if (n > 0) return (u32)n; if (n < 0) { ++o->pub; return 0; }
+    if (o->kind == K_DEV) { const LONG held = o->priv; if (!held) delete o; return (u32)std::max<LONG>(held, 0); }
     Dev* d = o->devRef ? o->dev : nullptr; o->devRef = false; if (!o->priv) delete o; drop_dev(d); return 0;
 }
 void bind(Obj* o) { o = root(o); if (o && o->kind != K_DEV) ++o->priv; }
 void unbind(Obj* o) { o = root(o); if (o && o->kind != K_DEV && --o->priv == 0 && o->pub == 0) delete o; }
 // ---- formats, levels
-void format_size(D3DFORMAT f, u32& bytes, u32& block) {
-    block = 1; switch ((u32)f) {
-        case MAKEFOURCC('D', 'X', 'T', '1'): case MAKEFOURCC('A', 'T', 'I', '1'): block = 4; bytes = 8; return;
-        case MAKEFOURCC('D', 'X', 'T', '2'): case MAKEFOURCC('D', 'X', 'T', '3'): case MAKEFOURCC('D', 'X', 'T', '4'): case MAKEFOURCC('D', 'X', 'T', '5'): case MAKEFOURCC('A', 'T', 'I', '2'): block = 4; bytes = 16; return;
-        case D3DFMT_R3G3B2: case D3DFMT_A8: case D3DFMT_P8: case D3DFMT_L8: case D3DFMT_A4L4: bytes = 1; return;
-        case D3DFMT_R8G8B8: bytes = 3; return;
-        case D3DFMT_R5G6B5: case D3DFMT_X1R5G5B5: case D3DFMT_A1R5G5B5: case D3DFMT_A4R4G4B4: case D3DFMT_A8R3G3B2: case D3DFMT_X4R4G4B4: case D3DFMT_A8P8: case D3DFMT_A8L8: case D3DFMT_V8U8: case D3DFMT_L6V5U5: case D3DFMT_D16_LOCKABLE:
-        case D3DFMT_D15S1: case D3DFMT_D16: case D3DFMT_L16: case D3DFMT_INDEX16: case D3DFMT_R16F: case D3DFMT_CxV8U8: case D3DFMT_UYVY: case D3DFMT_YUY2: case D3DFMT_R8G8_B8G8: case D3DFMT_G8R8_G8B8: case MAKEFOURCC('D', 'F', '1', '6'): bytes = 2; return;
-        case D3DFMT_A16B16G16R16: case D3DFMT_Q16W16V16U16: case D3DFMT_A16B16G16R16F: case D3DFMT_G32R32F: bytes = 8; return; case D3DFMT_A32B32G32R32F: bytes = 16; return; default: bytes = 4; return; }
-}
+void format_size(D3DFORMAT f, u32& bytes, u32& block) { format_bytes(f, bytes, block); }
 void Level::layout(D3DFORMAT f, u32 w_, u32 h_, u32 d_) {
     u32 n, b; format_size(f, n, b); w = w_; h = h_; d = d_; if (b == 4) { pitch = std::max(1u, (w + 3) / 4) * n; rows = std::max(1u, (h + 3) / 4); } else { pitch = (w * n + 3) & ~3u; rows = h; } slice = pitch * rows; bytes = slice * d;
 }
@@ -204,7 +196,7 @@ namespace x32::gfx {
 // Obj* as an argument means "texture of any sort"; the methods below are common to all kinds, so they read the object without a kind check
 template <auto F> struct Common; template <class R, class... A, R (*F)(Obj*, A...)> struct Common<F> {
     template <size_t... K> static R run(u32 sp, std::index_sequence<K...>) { return F(object(m32(sp + 4), ~0u), arg<A>(m32(sp + 8 + 4 * (u32)K))...); }
-    static constexpr u32 words = 1 + sizeof...(A); static inline volatile long calls;
+    static constexpr u32 words = 1 + sizeof...(A); static inline volatile LONG calls;
     static void fn(Cpu& c) { const u32 sp = c.esp; c.esp = sp + 4 + 4 * words; _InterlockedIncrement(&calls); Lock l; if constexpr (std::is_void_v<R>) run(sp, std::index_sequence_for<A...>{}); else { const R r = run(sp, std::index_sequence_for<A...>{}); memcpy(&c.eax, &r, 4); } }
 };
 #define COMMON(kind, method, f) set_slot(kind, #method, Common<f>::words, Common<f>::fn, &Common<f>::calls);

@@ -62,7 +62,7 @@ static bool init() {
         "V vs(float2 p : POSITION, float2 u : TEXCOORD0, float4 c : COLOR0) { V o; o.p = float4(p, 0, 1); o.u = u; o.c = c; return o; }\n"
         "float4 ps(V i) : SV_Target { return t.Sample(s, i.u) * i.c; }\n";
     ComPtr<ID3DBlob> a, b, e;
-    bool ok = SUCCEEDED(D3DCompile(src, sizeof src - 1, "ui_layer", nullptr, nullptr, "vs", "vs_5_0", 0, 0, &a, &e)) && SUCCEEDED(D3DCompile(src, sizeof src - 1, "ui_layer", nullptr, nullptr, "ps", "ps_5_0", 0, 0, &b, &e));
+    bool ok = SUCCEEDED(bspCompile(src, sizeof src - 1, "ui_layer", nullptr, "vs", "vs_5_0", 0, &a, &e)) && SUCCEEDED(bspCompile(src, sizeof src - 1, "ui_layer", nullptr, "ps", "ps_5_0", 0, &b, &e));
     ok = ok && SUCCEEDED(dev->CreateVertexShader(a->GetBufferPointer(), a->GetBufferSize(), nullptr, &g_vs)) && SUCCEEDED(dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &g_ps));
     const D3D11_INPUT_ELEMENT_DESC ie[3] = {{"POSITION", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0}, {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 8, D3D11_INPUT_PER_VERTEX_DATA, 0},
                                             {"COLOR", 0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 16, D3D11_INPUT_PER_VERTEX_DATA, 0}};

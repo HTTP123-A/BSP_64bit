@@ -19,6 +19,9 @@
 #include "attack_ctl_table.h"
 #include "own/shared/attack_trace.h"
 #include "own/shared/game.h"
+#include "own/shared/owners.h"
+#include "own/shared/exe_frame.h"
+#include "units.h"   // game::ai::Game::world (+19CCh)
 
 namespace ai_attack_ctl_torpedo_run {
 namespace {
@@ -63,11 +66,13 @@ static_assert(offsetof(Approach, rounds) == 0x2C && offsetof(Approach, range74) 
 static_assert(offsetof(Approach, phase) == 0xA4 && offsetof(Approach, target) == 0xCC && offsetof(Approach, rangeChoice) == 0x134);
 static_assert(sizeof(Approach) == 0x14C);
 struct TorpedoTask {                                                                   // BotTaskTorpedo (9D3050)
-    u8 unknown000[0x2E4]; s32 phaseShown; u8 unknown2E8[0x28]; u32 state;             // 2E4, 310 the state that runs now (its address)
+    u8 unknown000[0x268]; float groundBlend; u8 unknown26C[0x78];                      // 268 the pilot's ground: 0 its avoid-zone map, 1 the world's
+    s32 phaseShown; u8 unknown2E8[0x28]; u32 state;                                    // 2E4, 310 the state that runs now (its address)
     u8 unknown314[0xE4]; Approach approach;                                            // 3F8
     u8 moveTo[0x3C]; u8 unknown580[0x134];                                             // 544 moveto
     u8 attackRun[0x24]; u8 goAway[0x38]; u8 aim[0x30]; u8 prepare[4];                  // 6B4 attackrun, 6D8 goaway, 710 aim, 740 prepare
 };
+static_assert(offsetof(TorpedoTask, groundBlend) == 0x268);
 static_assert(offsetof(TorpedoTask, phaseShown) == 0x2E4 && offsetof(TorpedoTask, state) == 0x310 && offsetof(TorpedoTask, approach) == 0x3F8);
 static_assert(offsetof(TorpedoTask, moveTo) == 0x544 && offsetof(TorpedoTask, attackRun) == 0x6B4 && offsetof(TorpedoTask, goAway) == 0x6D8);
 static_assert(offsetof(TorpedoTask, aim) == 0x710 && offsetof(TorpedoTask, prepare) == 0x740);
@@ -79,7 +84,10 @@ constexpr double kNearChoice = 15.0;                             // the exe's 15
 constexpr double kPi = 3.141592653589793, kTorpedoSpeedDefault = 51.444, kLeadExtraSeconds = 1.0;
 constexpr double kSettle = 300.0, kHeightGainSeconds = 3.0, kDiveSlack = 0.05, kClimbMost = 0.1, kClimbOverLand = 0.3;
 constexpr double kLevel = 0.08, kDropSlack = 5.0, kHeadingMost = 3.0 * kPi / 180.0, kOverrun = 100.0;
-constexpr double kLandClearance = 80.0, kLandAbove = 1.0, kAheadNear = 2.0, kAheadFar = 5.0;
+constexpr double kLandClearance = 80.0, kLandAbove = 1.0, kAheadNear = 2.0, kAheadFar = 5.0, kDampSeconds = 0.8;
+constexpr double kAboveSlope = 20.0, kCatchUp = 0.2, kSeaGuard = 10.0;
+constexpr float kGroundMap = 0.0f, kGroundWorld = 1.0f;
+constexpr s32 kAvoidGround = 1, kAvoidVehicles = 2;                              // the task's avoid flags (+2E4 from approach+A4): 1 ground, 2 vehicles, 4 gunfire
 constexpr float kPowerFull = 1.0f, kPowerLow = 0.2f, kBrakeOn = 0.6f, kSpeedSlack = 3.0f;
 constexpr s32 kModeSet = 2;
 
@@ -106,15 +114,24 @@ struct Memo { float time, x, z, vx, vz, h0; };
 std::mutex memoLock;
 std::unordered_map<const TorpedoTask*, Memo>& memos() { static std::unordered_map<const TorpedoTask*, Memo> m; return m; }
 
-// the highest ground of the pilots' map under the plane and kAheadNear / kAheadFar seconds ahead
+struct GroundAsk { Vec3 point; float ground; };                             // planes::groundHeight's point and answer, on the game's stack
+
+// the highest ground of the world under the plane and kAheadNear / kAheadFar seconds ahead. Not the pilots' map (groundForPilots,
+// the avoid-zone layer, bilinear and spread out around islands): ATK_B24c, the REF scene's ships off Midway, read 62-76 m above
+// the sea from it over open water, so every Kate / PBY run held 80 m over that "land", never came down and never released
 double groundAhead(const Plane* plane, double sea) {
-    const Squadron* squadron = plane->squadron.get();
-    if (!squadron || !squadron->ground) return sea;
+    const ai::Game* const theGame = owners::game<Ref<ai::Game>>().get();
+    void* const world = theGame ? theGame->world.get() : nullptr;
+    if (!world) return sea;
     double most = sea;
     for (double ahead : {0.0, kAheadNear, kAheadFar}) {
         const double reach = plane->speed * ahead;
-        const float x = float(plane->x + reach * std::sin(plane->heading)), z = float(plane->z + reach * std::cos(plane->heading));
-        most = std::fmax(most, callFloat(fn::planes::groundForPilots, squadron->ground, {x, z}));
+        ExeFrame frame(16);                                     // the point and the answer on the game's stack (host locals have no game address)
+        const u32 at = cpu().esp;
+        GroundAsk& ask = frameWord<GroundAsk>(at, 0);                   // the frame just made: the point, then the answer
+        ask.point = Vec3{float(plane->x + reach * std::sin(plane->heading)), float(plane->y), float(plane->z + reach * std::cos(plane->heading))};
+        ask.ground = float(sea);
+        if (call<bool>(fn::planes::groundHeight, world, {at, at + u32(offsetof(GroundAsk, ground))})) most = std::fmax(most, double(ask.ground));
     }
     return most;
 }
@@ -158,8 +175,19 @@ bool runTick(TorpedoTask* task, const attack_ctl::TorpedoRow& row) {
     const double ground = groundAhead(plane, ship->y);
     const bool land = ground > ship->y + kLandAbove;
     if (land) wanted = std::fmax(wanted, ground - ship->y + kLandClearance);
-    double pitch = (onSlope ? -double(row.gammaD) : 0.0) + (wanted - height) / std::fmax(v * kHeightGainSeconds, 1.0);
-    pitch = std::fmin(std::fmax(pitch, -double(row.gammaD) - kDiveSlack), land ? kClimbOverLand : kClimbMost);
+    // the pilot's own ground avoidance (99F1C0) keeps the plane a margin over its avoid-zone map, which is spread around islands and
+    // reads 60-80 m over open water off the REF scene's targets (ATK_B27b: a PBY held 90 m from 1400 to 750 m against our full nose-down
+    // command, a Kate 86 m in ATK_B26b); over water it takes the world's ground for the run (the blend the pilot already has), over land
+    // its map as before
+    task->groundBlend = land ? kGroundMap : kGroundWorld;
+    // the height error less what the climb / sink now will make of it within kDampSeconds: without it the flying boats (H6K, H8K) swung
+    // +-15 m about the drop height with a ~6 s period (ATK_B24c) and were never low and level inside the window at the same time
+    const double coming = v * std::sin(double(plane->pitch)) * kDampSeconds;
+    double pitch = (onSlope ? -double(row.gammaD) : 0.0) + (wanted - height - coming) / std::fmax(v * kHeightGainSeconds, 1.0);
+    // high above the slope (the run begins where the exe's approach hands over, ATK_B27b PBY 261 m at 2.7 km on a 0.07 slope) it may
+    // descend at kCatchUp to come down onto it
+    const double steepest = height - wanted > kAboveSlope ? std::fmax(double(row.gammaD) + kDiveSlack, kCatchUp) : double(row.gammaD) + kDiveSlack;
+    pitch = std::fmin(std::fmax(pitch, -steepest), land ? kClimbOverLand : kClimbMost);
     const float vDrop = row.vDrop * attack_ctl::kSpeedScale;
     Steering* steering = approach->steering.get();
     steering->heading = float(bearing);
@@ -175,6 +203,14 @@ bool runTick(TorpedoTask* task, const attack_ctl::TorpedoRow& row) {
     call(fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, approach->controls, {heading, pitchTarget});
     const bool level = std::fabs(plane->pitch) < kLevel, low = height <= row.hDrop + kDropSlack;
     const bool inWindow = range >= row.rLo && range <= row.rHi, aimed = std::fabs(headingError) < kHeadingMost;
+    // on the final run (level at the drop height toward the window) the pilot does not climb over its own target: its vehicle avoidance
+    // (99C8B0, avoid flag 2) lifted an H8K from 49 to 60 m between 600 and 330 m out (ATK_B28b) against our nose-down command, so it was
+    // never low inside the window; terrain avoidance stays, gunfire's is the state's (the exe's aim state clears it in the last 2 s)
+    if (range < start) approach->phase &= ~kAvoidVehicles;
+    // nor holds its ground margin over the sea there: the margin grows with the plane (99F1C0: size, dive, roll; an 8.6 s climb reach at
+    // the flying boats' pitch rate) and held an H6K at 35-58 m, over its 34 m drop height, from 540 m out with our nose-down command
+    // (ATK_B29b). Over land, or under kSeaGuard m, the pilot's ground avoidance stays on
+    if (range < start && !land && height > kSeaGuard) approach->phase &= ~kAvoidGround;
     const bool release = level && low && inWindow && aimed && !land && aboard(approach);
     const bool past = range < row.rLo - kOverrun;
     if (attack_trace::listener)
@@ -184,6 +220,7 @@ bool runTick(TorpedoTask* task, const attack_ctl::TorpedoRow& row) {
         call<s32>(fn::planes::releaseOrdnance, plane);
     }
     if (release || past) {
+        task->groundBlend = kGroundMap;
         std::lock_guard<std::mutex> hold(memoLock);
         memos().erase(task);
         return false;
@@ -197,6 +234,7 @@ void torpedoTaskTick(TorpedoTask* self, float seconds) {
     Approach* approach = &self->approach;               // the game's object inside the task
     const attack_ctl::TorpedoRow* row = rowOf(approach->plane.get());
     if (!row || !attacking(self, self->state) || !aboard(approach) || !approach->target.get()) {
+        if (row) self->groundBlend = kGroundMap;               // out of our run the pilot keeps its map (BotTask_Construct: 0)
         attack_ctl::callRow(beside, self, {seconds});
         return;
     }
@@ -207,11 +245,15 @@ void torpedoTaskTick(TorpedoTask* self, float seconds) {
     const float rangeOut = kNearChoice > approach->rangeChoice ? approach->rangeNear : approach->rangeFar;
     call(fn::other::BSP_BotStateMoveTo_SetRanges, self->moveTo, {rangeTo, rangeTo, rangeOut});
     call(fn::weapons::BSP_BotTaskTorpedo_TransitionRule, self, {seconds});
-    // our run instead of the state's own tick while the task attacks
+    // the state's own tick, then our run over it while the task attacks: the exe's attack-run / aim ticks also set what the pilot under
+    // the commands uses (the controls' gain, the cruise height, the command flags; ATK_B26b: without them a Kate held 86 m, the avoid
+    // layer's 76 m + 10, against our full nose-down command, and a flying boat climbed from 32 to 60 m near the ship); our heading,
+    // pitch, power and release are written after it and win
+    callVirtual(x32::gp<u32>(self->state), kTickSlot, {seconds});
     if (attacking(self, self->state) && aboard(approach) && approach->target.get()) {
         if (!runTick(self, *row)) call(fn::network::BotTaskTorpedo_SetState, self, {addressOf(self->goAway)});
     } else {
-        callVirtual(x32::gp<u32>(self->state), kTickSlot, {seconds});
+        self->groundBlend = kGroundMap;                         // out of our run the pilot keeps its map (BotTask_Construct: 0)
     }
     // the exe's tail: a task that still has rounds to drop outside its attack states drops one
     self->phaseShown = approach->phase;

@@ -12,6 +12,7 @@
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_flight.h"
+#include "../clock.h"
 #include "missile_inbox.h"
 #include "rocket_object.h"
 #include "guest_text.h"
@@ -22,6 +23,7 @@
 #include "../shots/shots_types.h"
 #include "gen_src/dll/features/lua51.h"
 #include "missile_host.h"
+#include "../under_keel.h"   // [realism] switches (missile_terrain*)
 #include "gen_src/modules/gui/mainmenu_map/missile_icons.h"
 
 namespace x32 { void glog(const char* format, ...); Fn core_fn(u32 va); }
@@ -102,7 +104,7 @@ u32 g_refusedLogged = 0;
 constexpr int kLaunchLogLines = 64;                                        // "MSL shot" lines in guest64.log (the gate counts them; luaSmartLog of a ship only renames it)
 int g_launchLogged = 0;
 
-float now() { return global<float>(game::exe::var::gameTime); }
+float now() { return ::weapons::gameTime(); }
 InFlight* find(u32 flight) {
     for (InFlight& m : g_list) if (m.flight == flight && !m.gone) return &m;
     return nullptr;
@@ -196,6 +198,29 @@ struct RocketBody {
     }
     bool hasEffect(int how) const { const Counted<Effect>* const e = endEffect(how); return e && e->get(); }
     void endWith(int how, const msl::Vec3& at) { endsWith = how; endAt = at; }
+    // terrain following (src/shared/msl_terrain.h): the world's ground at x, z (World_GroundHeightAt 903860: the highest landscape there,
+    // false = none: the sea) and the [realism] numbers. Locals lie on our stack, below 4 GB (guest_text.h).
+    static bool groundAt(double x, double z, double& h) {
+        const u32 theGame = owners::game<u32>();
+        const u32 world = theGame ? *x32::gp<u32>(theGame + kWorldAt) : 0;
+        if (!world) return false;
+        GameVec3 point{static_cast<float>(x), 0.0f, static_cast<float>(z)};
+        float height = 0.0f;
+        if (!(::game::callVia<u32>(k3_00903860, game::exe::fn::planes::groundHeight, world, {&point, &height}) & 0xFF)) return false;
+        h = height;
+        return true;
+    }
+    static bool terrainCfg(bool land, msl::TerrainCfg& c) {
+        const under_keel::Settings& s = under_keel::settings();
+        if (!s.terrain) return false;
+        c.on = true;
+        c.clearance = land ? s.clearCruise : s.clearSkim;
+        c.lookahead = s.lookahead;
+        c.step = s.step;
+        c.climbDeg = s.climbDeg;
+        return true;
+    }
+    static constexpr u32 kWorldAt = 0x19CC;                                // theGame + 19CCh: the world (ai/ship_avoidance.cpp GameView)
 };
 
 // the number of the shot's vehicle class (SmartMissile / SmartSamProfiles / SmartAamFlights key), 0 = none

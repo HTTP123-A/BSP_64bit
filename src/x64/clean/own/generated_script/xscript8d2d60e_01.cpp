@@ -245,9 +245,10 @@ void PowerUpManager_PrepareFromLua(LuaObject* luaObject) {
     luaReader.field_14.useLimit = -1;
     luaReader.field_28 = exe::STL_List_BuyHeadNode();
     luaReader.field_2C = 0;
-    LuaObject luaObject2{};
+    OnGameStack<LuaObject, 20> luaObject2_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+    LuaObject& luaObject2 = *luaObject2_.get();
     exe::LuaObject_CopyConstruct(&luaObject2, luaObject);
-    exe::PowerupItem_LoadLua(&luaReader.field_14, exe::LuaReader_Construct(&luaReader, luaObject2.words, luaObject2.kind, luaObject2.index, luaObject2.accuracy20percentRange, luaObject2.tracked));
+    exe::PowerupItem_LoadLua(&luaReader.field_14, exe::LuaReader_Construct_placed(&luaReader, &luaObject2));
     luaReader.table = kTable_LuaReader;
     exe::LuaObjectVector_Tidy(&luaReader.field_4);
     if (g_E188A8->field_1FE4 == 1) {

@@ -180,7 +180,9 @@ struct HudMapArrowWidget {
     u8 field_5E;
     u8 unknown_5F[0x1];
     u8 field_60;
-    u8 unknown_61[0x53];
+    u8 unknown_61[0xF];
+    s32 classId;
+    u8 unknown_74[0x40];
     s32 field_B4;
 };
 static_assert(sizeof(HudMapArrowWidget) == 0xB8);
@@ -232,7 +234,11 @@ struct Object_18 {
 };
 static_assert(sizeof(Object_18) == 0x21C8);
 struct Object_19 {
-    u8 unknown_0[0x74];
+    u8 unknown_0[4];
+    float hour, morningStart, morningEnd, eveningStart, eveningEnd, night, fireMax;
+    u8 unknown_20[0x14];
+    float weather;
+    u8 unknown_38[0x3C];
     float field_74;
     float field_78;
 };

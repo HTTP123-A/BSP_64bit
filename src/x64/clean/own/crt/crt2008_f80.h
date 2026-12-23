@@ -237,8 +237,9 @@ static F80 f80_scale(F80 a, F80 b) {
     if (a.k != F80_NUM || b.k != F80_NUM) return a;
     {
         double bd = f80_to_d(b);
-        long n = (long)bd;                           /* truncation toward zero, like fscale */
-        a.e += (int32_t)n;
+        /* truncation toward zero, like fscale; 32 bits as the long of the Windows build (out of range / NaN: the "integer indefinite") */
+        const int32_t n = (bd > -2147483649.0 && bd < 2147483648.0) ? (int32_t)bd : INT32_MIN;
+        a.e += n;
     }
     return a;
 }

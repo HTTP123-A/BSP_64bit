@@ -196,7 +196,6 @@ MEMBER(EXE_ROW(fn::shared_library::append_71B170), "append", append<8, s32(game:
 MEMBER(EXE_ROW(fn::models::BSP_GeomMeshElementVector_PushBack), "append", append<0x2C, s32(game::exe::fn::models::STL_UninitFillN_GeomMeshElements_00726b10), s32(game::exe::fn::scene::function_7271B0)>)
 MEMBER(EXE_ROW(fn::other::BSP_DynShapeDescVector48_PushBack), "append", append<0x48, s32(game::exe::fn::physics::fn_7454F0), s32(game::exe::fn::other::fn_747DE0)>)
 MEMBER(EXE_ROW(fn::other::STL_inst_00754ad0), "append", append<0x18, s32(game::exe::fn::other::STL_inst_00752970), s32(game::exe::fn::other::STL_inst_00754970)>)
-MEMBER(EXE_ROW(fn::other::fn_78B560), "append", append<4, s32(game::exe::fn::ships::function_787E90), s32(game::exe::fn::other::fn_78B370)>)
 MEMBER(EXE_ROW(fn::other::BSP_ModifierCurve_PushBack), "append", append<8, s32(game::exe::fn::script::STL_Pod8Range_UninitFillN), s32(game::exe::fn::shared_library::insertOne_79EBD0)>)
 MEMBER(EXE_ROW(fn::other::fn_7A2DB0), "append", append<0x18, s32(game::exe::fn::app::STL_EntityObserverRange_UninitFillN_0079d3b0), s32(game::exe::fn::other::fn_7A0B40)>)
 MEMBER(EXE_ROW(fn::planes::BSP_PlaneBowWaveVector_PushBack), "append", append<0x10, s32(game::exe::fn::planes::BSP_PlaneBowWaveDefinition_FillRetainedCopies), s32(game::exe::fn::planes::BSP_PlaneBowWaveVector_InsertOne)>)

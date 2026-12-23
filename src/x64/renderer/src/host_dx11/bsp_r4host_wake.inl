@@ -42,7 +42,7 @@ struct StateIn { const uint8_t* p; size_t n, o = 0; bool ok = true; template <cl
 namespace wakeh {
 constexpr float g_wakeFadeEnd = 3500.f;   // camera distance (m) where the wake is gone (the PS fades it over the last 1000 m)
 constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds; frames after the last list that it still counts
-constexpr int kTex = 768; constexpr float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera
+static int kTex = 768; static float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera; J1 (22/12): [v] ocean_v5_wake_tex / ocean_v5_wake_texel, set in init()
 constexpr int kPts = 32;   // v9: path anchors per ship in the cbuffer (WAKE_PTS): bow, midship now, then up to 30 laid anchors
 struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4], h[kMost][4];   // h: v8 (wkH)
             float P[kMost * kPts][4], Q[kMost * kPts][4], M[kMost][4]; };   // v9: wkP (x, z, tangent), wkQ (metres behind the bow, age s); v9b: wkM (trail map)
@@ -191,6 +191,55 @@ static bool patchVs(Shader& s) {
     return true;
 }
 
+// ---- V6 (22/12, visual_realism_1222.md J6): splash foam. OP_SPLASH_FOAM (splash_foam_packet.h, module splash_foam) brings the seeds of one game
+// update; they wait here (at most 2 x 32, 30 frames) until the next foam run, which takes at most 32 inside the history (cbSplash at b5 of
+// CS_WakeFoam, centres in texels of that run's origin) and writes a soft white disc each; the history then ages them like the wake's foam.
+// Off: ocean_v5_splash_foam=0 (no capability bit, the game sends nothing). No seed: cbSplash keeps count 0 (no upload), the CS skips it.
+struct SpCb { float head[4]; float seed[splash::kMaxSeeds][4]; };   // cbSplash (wake_foam_cs.hlsl): spHead, spSeed[SPLASH_MAX]
+static_assert(sizeof(SpCb) == 16 + 16 * splash::kMaxSeeds, "cbSplash");
+constexpr uint32_t kSpPend = 2 * splash::kMaxSeeds, kSpStale = 30;   // seeds kept for the next foam run; frames after which a waiting seed is dropped
+struct SpPend { splash::Seed s; uint32_t frame; };
+static SpPend g_spPend[kSpPend]; static uint32_t g_spN = 0;
+static ComPtr<ID3D11Buffer> g_spCb; static bool g_spCbLive = false;   // g_spCbLive: the last upload had seeds (the next run must write count 0 once)
+static uint32_t g_spRecs = 0, g_spBad = 0, g_spIn = 0, g_spFull = 0, g_spStaleN = 0, g_spOutside = 0, g_spApplied = 0, g_spRuns = 0, g_lastSplashFrame = 0, g_spSenderDropped = 0;
+static void onSplash(const Rec* r) {
+    const uint32_t n = r->size - (uint32_t)sizeof(Rec);
+    const uint8_t* p = (const uint8_t*)(r + 1);
+    splash::Head h{}; if (n >= sizeof h) memcpy(&h, p, sizeof h);
+    if (n < sizeof h || h.version != splash::kVersion || !h.count || h.count > splash::kMaxSeeds || n < sizeof h + h.count * sizeof(splash::Seed)) {
+        g_spBad++; WARN_ONCE("splashrec", "splash foam: record with unexpected layout (version %u, %u seeds, %u bytes)", h.version, h.count, n); return; }
+    g_spSenderDropped = h.dropped;
+    if (g_spRecs++ == 0) Log("splash foam: first seeds, frame %u, %u seeds (update %u)%s", g_frame, h.count, h.update, g_v.oceanV5SplashFoam ? "" : " (ocean_v5_splash_foam is off: not drawn)");
+    if (!g_v.oceanV5SplashFoam) return;
+    for (uint32_t i = 0; i < h.count; i++) {
+        splash::Seed s; memcpy(&s, p + sizeof h + i * sizeof s, sizeof s);
+        if (!std::isfinite(s.x) || !std::isfinite(s.z) || !(s.radius > 0.f) || !(s.radius < 1000.f) || !(s.strength > 0.f)) { g_spBad++; continue; }
+        if (g_spN >= kSpPend) { g_spFull++; continue; }
+        g_spPend[g_spN++] = {s, g_frame}; g_spIn++;
+    }
+}
+// in runFoam, with the origin of this run: the seeds into cbSplash; returns how many this run writes
+static uint32_t splashPrep(int ox, int oz) {
+    if (!g_spCb) { g_spN = 0; return 0; }   // no cbSplash (creation failed / key off): nothing waits
+    SpCb c{}; uint32_t n = 0, keep = 0;
+    for (uint32_t i = 0; i < g_spN; i++) {
+        const SpPend& q = g_spPend[i];
+        if (g_frame - q.frame > kSpStale) { g_spStaleN++; continue; }
+        if (n >= splash::kMaxSeeds) { g_spPend[keep++] = q; continue; }   // more than a run takes: the next frame
+        const float tx = q.s.x / kTexel - (float)ox, ty = q.s.z / kTexel - (float)oz, rt = q.s.radius / kTexel, m = rt + 2.f;
+        if (tx + m < 0.f || ty + m < 0.f || tx - m > (float)kTex || ty - m > (float)kTex) { g_spOutside++; continue; }   // outside the history (> ~768 m away)
+        float* o = c.seed[n++]; o[0] = tx; o[1] = ty; o[2] = rt; o[3] = std::min(q.s.strength, 1.f);
+    }
+    g_spN = keep;
+    if (!n && !g_spCbLive) return 0;   // cbSplash already says 0 seeds
+    c.head[0] = (float)n; c.head[1] = kTexel;
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_spCb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return 0;
+    memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_spCb.Get(), 0);
+    g_spCbLive = n > 0;
+    if (n) { g_spApplied += n; g_spRuns++; g_lastSplashFrame = g_frame; }
+    return n;
+}
+
 static bool init() {
     if (g_ps) return true;
     if (g_failed) return false;
@@ -201,6 +250,7 @@ static bool init() {
     if (FAILED(dev->CreateBuffer(&bd, nullptr, &g_cb))) { g_ps.Reset(); Log("ship wake: constant buffer failed: off"); return false; }
     D3D11_SAMPLER_DESC sd{D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, 0, 1, D3D11_COMPARISON_NEVER, {0, 0, 0, 0}, 0, D3D11_FLOAT32_MAX};
     if (FAILED(dev->CreateSamplerState(&sd, &g_smp))) { g_ps.Reset(); Log("ship wake: sampler failed: off"); return false; }
+    kTex = g_v.oceanV5WakeTex; kTexel = g_v.oceanV5WakeTexel / 100.f;   // J1: before the textures (state of a trace with another size: no history, see stateApply)
     g_foamOk = SUCCEEDED(dev->CreateComputeShader(g_csWakeFoam, sizeof g_csWakeFoam, nullptr, &g_cs));
     for (int i = 0; i < 2 && g_foamOk; i++) {
         D3D11_TEXTURE2D_DESC td{(UINT)kTex, (UINT)kTex, 1, 1, DXGI_FORMAT_R8G8B8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
@@ -209,6 +259,10 @@ static bool init() {
         if (g_foamOk) { const float z[4] = {0, 0, 0, 0}; ctx->ClearUnorderedAccessViewFloat(g_foamUav[i].Get(), z); }
     }
     if (!g_foamOk) Log("ship wake: foam history (CS / textures) failed: wake without foam history");
+    if (g_foamOk && g_v.oceanV5SplashFoam) {   // V6: cbSplash, created with count 0 (the CS reads it every run)
+        static const SpCb zero{}; D3D11_BUFFER_DESC sb{sizeof(SpCb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; D3D11_SUBRESOURCE_DATA sd0{&zero, 0, 0};
+        if (FAILED(dev->CreateBuffer(&sb, &sd0, &g_spCb))) { g_spCb.Reset(); Log("splash foam: constant buffer failed: no splash foam"); }
+    }
     {   // v9b trail maps: without them there are no trail coordinates (no Kelvin field, arms, far wash): off
         D3D11_TEXTURE2D_DESC td{(UINT)kTrailN, (UINT)kTrailN, 1, (UINT)kMost, DXGI_FORMAT_R32G32B32A32_FLOAT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
         if (FAILED(dev->CreateComputeShader(g_csWakeTrail, sizeof g_csWakeTrail, nullptr, &g_csTrail)) || FAILED(dev->CreateTexture2D(&td, nullptr, &g_trail))
@@ -218,8 +272,8 @@ static bool init() {
     g_failed = false;
     bufInit();   // wakebuf 19/12 (the only wake path): buffer, tile mask, shaders, startup self-test (needs g_cb + trail maps)
     stateApply();
-    Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.0f m), at most %d ships, old trail %d%%, normal gain %d%%, foam %d%%, sea VS patched %u",
-        sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_vsPatched);
+    Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.2f m = %.1f MB, smooth read %d), at most %d ships, old trail %d%%, normal gain %d%%, foam %d%%, sea VS patched %u",
+        sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, 2.0 * kTex * kTex * 4 / 1048576.0, g_v.oceanV5WakeSmooth, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_vsPatched);
     return true;
 }
 
@@ -336,11 +390,12 @@ static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick,
     unbindFoam();
     ID3D11ShaderResourceView* in[2] = {g_foamSrv[g_cur].Get(), nullptr}; ID3D11UnorderedAccessView* out = g_foamUav[g_cur ^ 1].Get();
     in[1] = g_trailSrv.Get();
-    ctx->CSSetShader(g_cs.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 1, g_cb.GetAddressOf());
+    splashPrep(ox, oz);   // V6: this run's splash seeds (cbSplash, b5); count 0 = the CS skips them
+    ctx->CSSetShader(g_cs.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); ctx->CSSetConstantBuffers(5, 1, g_spCb.GetAddressOf());
     ctx->CSSetShaderResources(0, 1, in); ctx->CSSetShaderResources(15, 1, in + 1); ctx->CSSetUnorderedAccessViews(0, 1, &out, nullptr);
     ctx->Dispatch((kTex + 7) / 8, (kTex + 7) / 8, 1);
     ID3D11UnorderedAccessView* nu = nullptr; ID3D11ShaderResourceView* ns = nullptr; ID3D11Buffer* nb = nullptr;
-    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 1, &ns); ctx->CSSetShaderResources(15, 1, &ns); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
+    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 1, &ns); ctx->CSSetShaderResources(15, 1, &ns); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetConstantBuffers(5, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
     g_cur ^= 1; g_csRuns++;
     return true;
 }
@@ -645,7 +700,8 @@ static bool beforeOcean(const float eye[3], const float* vp) {   // true = the w
     if (fresh) for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) if (prepShip(g_ships[i], i < g_keys.size() ? g_keys[i] : 0u, eye, pick[n])) n++;
     if (n) g_lastShipFrame = g_frame;
     const bool foamLeft = g_foamOk && g_csRuns && g_frame - g_lastShipFrame < 60u * 120u;   // foam still fading for up to ~2 minutes after the last ship
-    if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init() || !bufActive()) {   // one path (19/12): no buffer = no wake drawn
+    const bool splashLeft = g_v.oceanV5SplashFoam && (g_spN || (g_spRuns && g_frame - g_lastSplashFrame < 60u * 120u));   // V6: a splash waits, or its foam still fades
+    if ((!n && !foamLeft && !splashLeft) || !g_v.oceanV5Wake || !init() || !bufActive()) {   // one path (19/12): no buffer = no wake drawn
         if (vsBound) { ID3D11Buffer* z = nullptr; ctx->VSSetConstantBuffers(3, 1, &z); vsBound = false; }   // the patched VS reads 0 ships
         return false;
     }
@@ -654,7 +710,7 @@ static bool beforeOcean(const float eye[3], const float* vp) {   // true = the w
     else std::sort(pick, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; });
     Cb c{};
     fillShips(c, pick, n, Hs);
-    c.diff[3] = 0.f;   // unused since v12 (was the foam luminance cap)
+    c.diff[3] = g_v.oceanV5WakeSmooth ? 1.f : 0.f;   // J1 (22/12): cubic + warped read of the foam history in the PS (was the v12-unused foam luminance cap)
     // v7 (19/12): decay / spreading on the real clock. PSC[34][0] (cElapsedTime of the game's ocean pass) runs with the ocean time, which
     // is ~0.06 x real seconds in this game (memory: ocean time rate): foam then lived ~500 s instead of 30 s and spread into one wide flat
     // sheet. The game's value only gates it (0 = paused). map2[3] = real time mod 1024 s (CS dither, PS foam drift).
@@ -704,6 +760,8 @@ static bool beforeOcean(const float eye[3], const float* vp) {   // true = the w
     return true;
 }
 static void summary() {
+    if (g_spRecs || g_v.oceanV5SplashFoam) Log("splash foam: %u records, %u seeds in, %u written in %u foam runs, %u outside the history, %u stale, %u queue full, %u bad, sender dropped %u (no capability / full update)",
+                                              g_spRecs, g_spIn, g_spApplied, g_spRuns, g_spOutside, g_spStaleN, g_spFull, g_spBad, g_spSenderDropped);
     if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u foam runs, sea VS patched %u", g_lists, g_bad, g_draws,
                                         g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_csRuns, g_vsPatched);
     if (g_v.oceanV5Wake) Log("ship wake buffer: %u sea draws with the buffer (no per-ship loop), %u fills (%u view-culled, %u full refills for a second view), %u draws not filled / not bound / other view, %u frames whose view failed the eye test, self-test %s (worst %.3g x tol)%s",

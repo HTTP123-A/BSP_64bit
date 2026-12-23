@@ -16,6 +16,7 @@
 */
 #ifndef vm64_num_h
 #define vm64_num_h
+#include <stdint.h>
 
 
 #if defined(_MSC_VER)
@@ -37,8 +38,8 @@ double vm64_mod(double a, double b);
 double vm64_pow(double a, double b);
 double vm64_sqrt(double a);
 int vm64_d2i(double d);                       /* x87 fistp dword, RC nearest */
-double vm64_u2d(unsigned long u);             /* (double)unsigned: fild dword + (if < 0) fadd 2^32 under the PC */
-unsigned long vm64_strtoul(const char *s, char **endptr, int base);   /* MSVC 2008 strtoul */
+double vm64_u2d(uint32_t u);             /* (double)unsigned: fild dword + (if < 0) fadd 2^32 under the PC */
+uint32_t vm64_strtoul(const char *s, char **endptr, int base);   /* MSVC 2008 strtoul */
 double vm64_frexp(double x, int *e);          /* MSVC 2008 frexp: +0 for -0, (NaN, -1) for inf / nan */
 
 /* MSVC 2008 printf of ONE double conversion: form = "%[flags][width][.prec](e|E|f|g|G)". Returns length. */

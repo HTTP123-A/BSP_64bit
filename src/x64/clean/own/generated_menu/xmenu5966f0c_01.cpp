@@ -5,6 +5,11 @@
 
 namespace game::xmenu5966f0c {
 namespace {
+// B20.9 trainrow (22/12, CHUA THU trong game): the Single Player page (state 2) has a 7th row, key 6 "Training" (gui hints_loading_menu.h
+// kSinglePlayerKeys). The help texts E08808 of the exe are 6: the 7th word there is the next table ("FE_pc.main_live"). Row in changes/menu_clean.tsv.
+constexpr u32 kTrainingRowKey = 6;
+const char kTrainingHelp[] = "FE.main_training_help";
+
 // 5966F0
 // to be polished: plain form, because: plain form asked for
 void enter_5966F0(Cpu& c) {
@@ -47,7 +52,7 @@ void enter_5966F0(Cpu& c) {
     goto at59782B;
 at596762:
     if (eax != 2) goto at5967DA;
-    edx = memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);
+    edx = ebx == kTrainingRowKey ? u32(uintptr_t(kTrainingHelp)) : memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);   // B20.9 trainrow: key 6
     push(c, edx);
     ecx = esp + 0x34;
     memory<u32>(game::exe::var::data::rowOfPage1) = ebx;

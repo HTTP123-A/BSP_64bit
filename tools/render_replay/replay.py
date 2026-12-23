@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TREE = os.path.normpath(os.path.join(HERE, '..', '..'))
 REPLAY = os.path.join(TREE, 'src', 'x64', 'renderer', 'replay', 'replay.exe')
 # the game's own renderer options (d3d9/ring.cpp start_lib OPT): a replay must use the same, plus what the variant adds
-GAME_OPT = 'lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1'
+GAME_OPT = 'lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1,thin=2'
 
 
 def header(trace):

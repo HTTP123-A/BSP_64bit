@@ -1,11 +1,16 @@
 // sea_motion_test.cpp - own/ships/sea_motion.h ([heel] sea=1, F1 of docs/proposals/NEW_FEATURES_1222.md) on made-up hulls of the war. No game.
 //   Built and run by sea_motion.py: once as it is (must pass), once with /DSEA_PLANT=1 (must fail: the plant feeds every hull the bare wave slope,
-//   as WAVEROLL did, so the checks on hull size and heading have to see it).
+//   as WAVEROLL did, so the checks on hull size and heading have to see it), once with /DSEA_PLANT=2 (must fail: the bow spray of F2 without its
+//   heading term, every sea taken as a head sea), once with /DSEA_PLANT=3 (must fail: every plunge as hard as the sine, the regular sea of
+//   F1 that sprayed on every wave it met).
 // Hulls (B, L, roll period by the IMO formula of heel.cpp with its GM/B): Fletcher 12 / 114 / 9.6 s, Baltimore 21.6 / 205 / 12 s, Iowa 33 / 270 / 13.3 s,
 // Elco PT 6.3 / 24 / 3.5 s. Bands are what such ships did (destroyers 10-25 deg in heavy weather, battleships a few degrees).
 #include "../../own/ships/sea_motion.h"
 #include <cstdio>
 #include <cmath>
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 
 namespace {
 using namespace ships::sea;
@@ -14,7 +19,7 @@ void expect(bool ok, const char* what, double a = 0, double b = 0) {
     if (!ok) { ++failures; std::printf("FAIL %s (%g, %g)\n", what, a, b); }
 }
 Forcing forcing(const Sea& sea, float beam, float length, float speed, float headingCos) {
-#if SEA_PLANT
+#if SEA_PLANT == 1
     (void)beam; (void)length; (void)headingCos; (void)speed;
     return {sea.slope, sea.slope, sea.frequency};                           // the planted fault: the same push for every hull and heading
 #else
@@ -38,9 +43,46 @@ Most ride(const Hull& h, const Sea& sea, float speed, float headingCos) {
     return most;
 }
 Sea seaOfScene(float waveHeight, float choppiness, bool rain = false) { return seaOf(sizeOf(waveHeight, choppiness, rain), SeaSettings{}); }
+
+// ---- bow spray (F2, [heel] spray=1): the decision of heel.cpp on the pitch that sea::step gives
+bool sprays(const Oscillator& pitch, float length, float speed, float headingCos, float sinceLast, float plunge = 1.0f) {
+    SpraySettings s;
+    s.isOn = true;
+#if SEA_PLANT == 3
+    plunge = 1.0f;                                                           // the planted fault: every plunge as hard as the sine (a regular sea)
+#endif
+#if SEA_PLANT == 2
+    headingCos = -1.0f;                                                      // the planted fault: no heading term, every sea counts as a head sea
+#endif
+    return spraysNow(pitch, length, speed, headingCos, sinceLast, s, plunge);
+}
+struct Sprays { int count; float seconds, fastestBow; };
+// as heel2: forcingOf and step every 0.05 s, the time since the last spray on the game clock, a Rayleigh size per plunge from the ship's seed;
+// counted after the first 30 s (the pitch builds up)
+Sprays sprayRide(const Hull& h, const Sea& sea, float knots, float headingCos, float minutes, unsigned seed = 0x2468ACE0u) {
+    const SeaSettings s;
+    const float speed = knots * 0.514444f;
+    Oscillator pitch{0, 0, 1.9f};
+    float since = 0;
+    Plunges plunges;
+    Sprays out{0, 0, 0};
+    const int warm = 600, steps = warm + static_cast<int>(minutes * 60 * 20);
+    for (int i = 0; i < steps; ++i) {
+        const Forcing f = forcing(sea, h.beam, h.length, speed, headingCos);
+        step(pitch, f.pitch, kTwoPi / pitchPeriodOf(h.length), s.pitchZeta, f.frequency, 0.05f, s.mostPitchDegrees * kDegree);
+        since += 0.05f;
+        const float plunge = plunges.next(bowSpeedOf(pitch, h.length), seed);
+        if (sprays(pitch, h.length, speed, headingCos, since, plunge)) { since = 0; if (i >= warm) ++out.count; }
+        if (i >= warm) out.fastestBow = std::fmax(out.fastestBow, bowSpeedOf(pitch, h.length));
+    }
+    out.seconds = minutes * 60;
+    return out;
+}
+constexpr Hull kFletcherSpray{"Fletcher", 12.0f, 114.8f, 9.6f};
 }  // namespace
 
 int main() {
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);            // a crash ends the test, no dialog waits on the build machine
     // ---- the numbers below everything
     double worst = 0;
     for (int i = -100000; i <= 100000; ++i) { const float x = kPi * i / 100000.0f; worst = std::fmax(worst, std::fabs(sineOf(x) - std::sin(static_cast<double>(x)))); }
@@ -97,6 +139,56 @@ int main() {
         expect(std::isfinite(o.angle) && std::fabs(o.angle) <= 20 * kDegree + 1e-6f, "broken inputs and 2 s steps stay finite and capped", o.angle);
         step(o, 0.1f, 1.0f, 0.15f, 1.0f, NAN, 0.3f);
         expect(std::isfinite(o.angle), "a NaN step is skipped");
+    }
+    // ---- bow spray (docs/proposals/sea_state_f2.md step 5): a destroyer at full speed into Hs 3 m sprays every 5-15 s, a battleship rarely, a beam sea never
+    {
+        const Sea hs3 = seaOf(3.0f / SeaSettings{}.hsPerSize, SeaSettings{});
+        const Sprays dd = sprayRide(kFletcherSpray, hs3, 30, -1, 5), bb = sprayRide(kIowa, hs3, 25, -1, 5), beam = sprayRide(kFletcherSpray, hs3, 30, 0, 5);
+        const Sea hs6 = seaOf(6.0f / SeaSettings{}.hsPerSize, SeaSettings{});
+        const Sprays beamHeavy = sprayRide(kFletcherSpray, hs6, 30, 0, 5);
+        const float ddEvery = dd.count ? dd.seconds / dd.count : INFINITY;
+        std::printf("spray, Hs 3 m head sea: Fletcher 30 kn %d in %.0f s (every %.1f s, bow down at most %.2f m/s), Iowa 25 kn %d (bow %.2f m/s)\n",
+                    dd.count, dd.seconds, ddEvery, dd.fastestBow, bb.count, bb.fastestBow);
+        std::printf("spray, beam sea Fletcher 30 kn: Hs 3 m %d (bow %.2f m/s), Hs 6 m %d (bow %.2f m/s)\n", beam.count, beam.fastestBow, beamHeavy.count, beamHeavy.fastestBow);
+        expect(ddEvery >= 5 && ddEvery <= 15, "Fletcher 30 kn into Hs 3 m sprays every 5..15 s", ddEvery, dd.count);
+        // other ships (seeds) of the same class: each within the band too, not one lucky seed
+        float fewest = INFINITY, most = 0;
+        for (unsigned seed = 1; seed <= 8; ++seed) {
+            const Sprays other = sprayRide(kFletcherSpray, hs3, 30, -1, 5, seed * 0x10001u);
+            const float every = other.count ? other.seconds / other.count : INFINITY;
+            fewest = std::fmin(fewest, every); most = std::fmax(most, every);
+        }
+        std::printf("spray, 8 more Fletchers: every %.1f .. %.1f s\n", fewest, most);
+        expect(fewest >= 5 && most <= 15, "8 more Fletchers at 30 kn into Hs 3 m: each sprays every 5..15 s", fewest, most);
+        // the plunge sizes: Rayleigh of mean square 1, P(r > 1) = exp(-1), P(r > 2) = exp(-4); the same numbers for the same seed and count
+        int over1 = 0, over2 = 0;
+        double squares = 0;
+        for (unsigned i = 0; i < 200000; ++i) { const float r = rayleighOf(unitOf(77u, i)); over1 += r > 1.0f; over2 += r > 2.0f; squares += r * r; }
+        expect(std::fabs(over1 / 200000.0 - 0.3679) < 0.006 && std::fabs(over2 / 200000.0 - 0.0183) < 0.002 && std::fabs(squares / 200000.0 - 1.0) < 0.02,
+               "plunge sizes: Rayleigh, P(r > 1) = 0.37, P(r > 2) = 0.018, mean square 1", over1 / 200000.0, over2 / 200000.0);
+        expect(unitOf(5u, 9u) == unitOf(5u, 9u) && unitOf(5u, 9u) != unitOf(5u, 10u) && unitOf(5u, 9u) != unitOf(6u, 9u), "plunge sizes: one seed and count, one number");
+        Plunges p;
+        const float first = p.next(1.0f, 3u), held = p.next(2.0f, 3u);
+        p.next(-1.0f, 3u);
+        const float second = p.next(0.5f, 3u);
+        expect(first == held && p.count == 2 && second != first, "a new plunge size only when the bow starts down again", first, second);
+        expect(bb.count <= bb.seconds / 60, "Iowa 25 kn into Hs 3 m: at most one spray a minute", bb.count, bb.seconds);
+        expect(beam.count == 0 && beamHeavy.count == 0, "a beam sea never sprays (Hs 3 m and 6 m)", beam.count, beamHeavy.count);
+        // the heading term itself: in a steady beam sea the pitch never gets the bow that fast, so a plunging bow is made here
+        const Oscillator plunging{0, -3.0f / (0.5f * kFletcherSpray.length), 0};   // 3 m/s down
+        expect(sprays(plunging, kFletcherSpray.length, 15, -1, 3), "a bow down at 3 m/s at 15 m/s in a head sea sprays");
+        expect(!sprays(plunging, kFletcherSpray.length, 15, 0, 3) && !sprays(plunging, kFletcherSpray.length, 15, -0.25f, 3),
+               "the same bow in a beam sea or 15 deg forward of it does not");
+        expect(!sprays(plunging, kFletcherSpray.length, 7, -1, 3) && !sprays(plunging, kFletcherSpray.length, 15, -1, 1.9f) &&
+               !sprays(Oscillator{0, 3.0f / (0.5f * kFletcherSpray.length), 0}, kFletcherSpray.length, 15, -1, 3) &&
+               !sprays(Oscillator{0, NAN, 0}, kFletcherSpray.length, 15, -1, 3), "no spray slow, within 2 s, with the bow rising or a broken rate");
+        // at most 16 alive: the 17th within 2.5 s waits, a place is free again once the oldest is 2.5 s old, a clock that went back frees all
+        SprayRoom room;
+        int taken = 0;
+        for (int i = 0; i < 20; ++i) taken += room.take(10.0f + 0.1f * i, 2.5f);
+        expect(taken == kMostSprays && room.alive(12.0f, 2.5f) == kMostSprays, "16 sprays alive at most", taken, room.alive(12.0f, 2.5f));
+        expect(room.take(12.55f, 2.5f) && !room.take(12.55f, 2.5f), "the oldest one frees one place after 2.5 s");
+        expect(room.take(1.0f, 2.5f) && room.alive(1.0f, 2.5f) == 1, "a new mission (the clock went back) frees the room", room.alive(1.0f, 2.5f));
     }
     std::printf("sea_motion: %s, %d failed\n", failures ? "FAILED" : "passed", failures);
     return failures ? 1 : 0;

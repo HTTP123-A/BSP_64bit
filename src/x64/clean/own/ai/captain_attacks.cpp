@@ -2,6 +2,7 @@
 #include "own/ai/ranges.h"
 #include "own/ships/lever_rates.h"
 #include "ship_navigation.h"
+#include "own/ships/sub_realism.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
@@ -50,6 +51,17 @@ void stepKamikaze(RamState* state, float) {
 void stepRam(RamState* state, float) {
     if (state->task.brain->target) ram(state);
     else holdHeadingAndStop(&state->task);
+}
+
+// ours [realism] sub_ai (ships/sub_realism.h section 5): farther than the run-in the escort closes at HuntKn at most, below the speed at
+// which its sonar goes deaf; then full speed over the place. mostThrottle caps the way (the throttle ceiling 9F4DA0); a lower one stays
+void huntSlowly(ShipBrain* brain, float range) {
+    const ShipClass* type = brain->type.get();
+    if (!type) return;
+    const float cap = sub_realism::huntThrottle(range, type->topSpeed, sub_realism::numbers().runIn);
+    if (cap < 1.0f && cap < brain->mostThrottle)
+        sub_realism::tell(sub_realism::kEvHunt, gameTime(), "escort %.0f m from the contact: at most %.0f kn until %.0f m", range, sub_realism::numbers().huntKn, sub_realism::numbers().runIn);
+    brain->mostThrottle = std::min(brain->mostThrottle, cap);
 }
 
 // ---- a submarine below: over the place, then in a circle while the depth charges fall
@@ -106,6 +118,7 @@ void stepCircle(CircleState* state, float seconds) {                       // as
         holdHeading(&state->task, wanted);
         brain->mostThrottle = state->circles ? callFloat(::game::exe::fn::math::rampThroughTwo, 0, {kPi / 18.0f, 1.0f, kPi / 3.0f, 0.5f, off > 0.0f ? off : -0.0f - off}) : 1.0f;
     }
+    if (sub_realism::settings().ai) huntSlowly(brain, std::sqrt(square));   // ours: the contact is held, the sonar must hear
     countCircle(state, way, seconds);
 }
 
@@ -130,12 +143,17 @@ float searchTime() {
     struct Settings { u8 unknown000[0x4D4]; float searchTime; };
     return call<const Settings*>(::game::exe::fn::settings::get, 0)->searchTime;
 }
+// ours [realism] sub_ai: at least LostSeconds instead of the game's SubmarineLostTime (settings +4D4h, read only here); asked as often as the game
+float lostTime() {
+    const float game = searchTime();
+    return sub_realism::settings().ai ? sub_realism::lostTime(game) : game;
+}
 // As the exe (9F369F .. 9F3718): the unit is asked for its director only when the time is over, and again for each use of the answer.
 void endSearchWhenOver(const SearchState* state) {
-    if (!(state->elapsed > searchTime())) return;
+    if (!(state->elapsed > lostTime())) return;
     const auto director = [state] { return directorOf(state->task.brain->ship.get()); };
     if (!director()) return;
-    if (::weapons::director::progressOf(director()).active == ::weapons::kOverride || state->elapsed > searchTime() + 5.0f) endOrder(director(), ::game::exe::var::attackMoveOrder);
+    if (::weapons::director::progressOf(director()).active == ::weapons::kOverride || state->elapsed > lostTime() + 5.0f) endOrder(director(), ::game::exe::var::attackMoveOrder);
 }
 void stepSearch(SearchState* state, float seconds) {                         // in circles round the place
     constexpr float kLeastCircle = 500.0f, kMostStep = 300.0f, kMostNear = 80000.0f, kOutside = 30.0f, kInside = 200.0f;  // metres; the third square metres
@@ -163,6 +181,7 @@ void stepSearch(SearchState* state, float seconds) {                         // 
         holdHeading(&state->task, heading);
         brain->mostThrottle = 0.5f;
     }
+    if (sub_realism::settings().ai) huntSlowly(brain, lengthOf(place - mapPoint(brain->goal)));   // ours: to the last known place, listening
     if (!(state->chargesLeft >= 0.0f)) return;                               // written as the exe's jumps (9F3966, 9F3986, 9F3992): no number = no charges
     const float distance = distanceToGoal(state);
     if (!(distance > static_cast<double>(state->distance) + kOutside || kInside > distance)) return;

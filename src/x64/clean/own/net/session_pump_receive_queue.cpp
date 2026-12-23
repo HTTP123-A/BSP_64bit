@@ -1,7 +1,7 @@
 // by hand: fix_network, 15.12.2026; the judge: proven. 22.12 (N1 step 5): 76C600 joins, both drains are local_queue.h
 #include "session_pump_receive_queue_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
-#include "local_queue.h"   // the one queue of the local session (N1 step 5)
+#include "session_queue.h"   // the one queue of the local session (N1 step 5)
 
 namespace game::net_session_pump_receive_queue {
 namespace {
@@ -134,15 +134,9 @@ s32 deliver(Session* self, SessionMessage* message) {
     return outcome;
 }
 
-// the session's list as the one queue of local_queue.h (places counted, never a pointer into the list kept across a handler)
-struct SessionQueue {
-    Session* self;
+// the session's list (session_queue.h) and what a drain asks besides: is there a game, may a message wait, the drop line, freeing
+struct SessionQueue : net::session_queue::GuestList<Session, SessionMessage> {
     static const Game* game() { return g_E188A8.get(); }
-    u32 size() const { return u32(self->queueLength); }
-    SessionMessage* at(u32 i) const { return self->queue.get()[i].get(); }
-    void removeAt(u32 i) { Ref<SessionMessage>* const list = self->queue.get(); for (u32 k = i; k + 1 < size(); ++k) list[k] = list[k + 1]; --self->queueLength; }
-    void setInsertAt(u32 i) { self->nextInQueue.address = addressOf(self->queue.get() + i); }
-    void clearInsertAt() { self->nextInQueue.address = 0; }
     bool live() const { return game() != nullptr; }
     bool keepsWaiting(const SessionMessage* message) const { return game()->state >= 10 || message->tick <= 0; }
     void dropped(const SessionMessage* message) { exe::log(game::exe::var::text::multi_msg_s_from_tick_d_is_dropped_in_ga, table_E0AB68[message->kind], message->tick, game()->state); }
@@ -152,13 +146,13 @@ struct SessionQueue {
 // 777850: the host's (and a client's) turn of the queue: the session's own kinds first, entity messages through kind 70
 void Session_PumpReceiveQueue(Session* self) {
     exe::GamePeer_FlushMatchingRecords(self->transport ? self->transport : self->fallbackTransport);
-    SessionQueue queue{self};
+    SessionQueue queue{{self}};
     net::local_queue::drain(queue, [&](SessionMessage* message) { return deliver(self, message); });
 }
 
 // 76C600: the turn of the queue when the game is alone (role 0): every message goes to the entity dispatcher (780670)
 void Session_DrainMessageQueue(Session* self) {
-    SessionQueue queue{self};
+    SessionQueue queue{{self}};
     net::local_queue::drain(queue, [](SessionMessage* message) { return toEntity(message); });
 }
 

@@ -80,6 +80,7 @@ menu/hud/markers.cpp|OwnedString name|SAFE|text read or copied by the callee dur
 menu/hud/markers.cpp|String text|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
 menu/hud_movie_camera_destruct.cpp|Object_4 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/hud_pause_multi_screen_on_confirm.cpp|String text|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
+menu/hud_readouts.cpp|OwnedString text|SAFE|text read or copied by the callee during the call (findChild, setTextSource); OwnedString frees its own block, the callee does not keep the address
 menu/hud_unit_order_icon.cpp|BarFill health|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/hud_unit_order_icon.cpp|BarFill nothing|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 menu/hud_unit_order_icon.cpp|BarFill rest|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -269,7 +270,6 @@ weapons/director/director_run.cpp|Vec3 next|SAFE|value read or filled by the cal
 weapons/guns/gun_setup.cpp|Counted<CountedObject> held|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 weapons/guns/turrets.cpp|Sector along|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/missiles/aam_lock.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
-weapons/missiles/aam_lock.cpp|Vec3 along|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/missiles/aam_lock.cpp|Vec3 world|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/missiles/missile_flight.cpp|GameVec3 at|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/missiles/missile_map.cpp|Vec3 localPos|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff

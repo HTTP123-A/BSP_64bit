@@ -10,7 +10,8 @@ const u32 DI_OK_ = 0, DIERR_NOINTERFACE = 0x80004002, DIERR_DEVICENOTREG = 0x800
 // GUID_SysKeyboard {6F1D2B61-...}, GUID_SysMouse {6F1D2B60-...}
 const u8 TAIL[12] = {0xA0, 0xD5, 0xCF, 0x11, 0xBF, 0xC7, 0x44, 0x45, 0x53, 0x54, 0x00, 0x00};
 void sys_guid(u8* g, int dev) { *(u32*)g = dev ? 0x6F1D2B60 : 0x6F1D2B61; memcpy(g + 4, TAIL, 12); }
-struct G_OBJ { u32 vt; volatile long ref; u32 dev; };
+struct G_OBJ { u32 vt; volatile LONG ref; u32 dev; };   // a guest object: 12 bytes (long made it 24 on Linux, dev at +16)
+static_assert(sizeof(G_OBJ) == 12);
 struct G_DEVINST { u32 size; u8 inst[16], prod[16]; u32 type; char name[260], product[260]; u8 ff[16]; u16 page, usage; };
 static_assert(sizeof(G_DEVINST) == 0x244);
 u32 g_vt_di, g_vt_dev;
@@ -20,7 +21,7 @@ u32 object(u32 vt, u32 dev) { const u32 p = gmalloc(sizeof(G_OBJ), true); *gp<G_
 #define M(name, n) static void b_##name(Cpu& c); static void m_##name(Cpu& c) { const u32 sp = c.esp; b_##name(c); c.esp = sp + 4 + 4 * (n); } static void b_##name(Cpu& c)
 #define OPEN(name, n) M(name, n) { gstop(&c, "DirectInput method %s: not written", #name); }
 M(AddRef, 1) { RET32(_InterlockedIncrement(&AP(G_OBJ, 0)->ref)); }
-M(Release, 1) { const long r = _InterlockedDecrement(&AP(G_OBJ, 0)->ref); if (!r) gfree(A(0)); RET32(r); }
+M(Release, 1) { const LONG r = _InterlockedDecrement(&AP(G_OBJ, 0)->ref); if (!r) gfree(A(0)); RET32(r); }
 M(QI, 3) { if (A(2)) *AP(u32, 2) = 0; RET32(DIERR_NOINTERFACE); }
 M(CreateDevice, 4) {
     const u32 g = *AP(u32, 1); if (!A(2)) RET32(DIERR_INVALIDPARAM_);
@@ -61,3 +62,13 @@ IMPO(xinput1_3, 5, 1) { input::pad_enable(A(0) != 0); }                         
 // ---- DirectSound (hardware report only): no driver
 IMPO(dsound, 1, 3) { if (A(1)) *AP(u32, 1) = 0; RET32(0x88780078); }    // DirectSoundCreate: DSERR_NODRIVER
 IMPO(dsound, 2, 2) { RET32(0); }                                        // DirectSoundEnumerateA: nothing to list
+// ---- Linux (plan L5): the same three answers from SDL2 events (native_input.h): DirectInput GetDeviceState is hooked by imp_user32_sdl.inc when the first window comes up
+#ifndef _WIN32
+#include "../clean/linux/native_player/native_input.h"
+namespace x32::input {
+u32 pad_get(u32 i, void* state) { return native::input::padGet(i, state); }
+u32 pad_set(u32 i, void* vibration) { return native::input::padSet(i, vibration); }   // XInputSetState -> SDL_GameControllerRumble
+void pad_enable(bool) {}
+void hold(bool on) { native::input::hold(on); }
+}
+#endif

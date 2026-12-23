@@ -293,11 +293,7 @@ u32 __fastcall fA40DF0(u32 m, u32, u32 a, u32 b) {   // XLiveSystem_Initialize (
     Std(::game::exe::fn::network::XLiveInitializeEx, A(&init), 0x20029900u);                   // XLiveInitializeEx
     Cdecl<void>(::game::exe::fn::planes::complain, ::game::exe::var::text::XenonSystemManager_XLiveInitialized);
     XLiveIpcCall(0xA40F5E, m + 0x3AC);
-    Std(::game::exe::fn::network::XOnlineStartup);                                          // XOnlineStartup
-    u16 wsa[200] = {};                                       // WSADATA
-    Std(::game::exe::fn::network::XWSAStartup, 0x202u, A(wsa));                          // XWSAStartup
-    if (wsa[0] != 0x202) Std(::game::exe::fn::network::XWSACleanup);                     // XWSACleanup
-    Std(::game::exe::fn::network::XNetSetSystemLinkPort, Std(::game::exe::fn::network::fn_A4D494, 0xC02u));                  // XNetSetSystemLinkPort(htons)
+    // Local sign-in still needs the notification listener.
     for (u32 o = 0x3C0; o <= 0x3D8; o += 4) M(m + o) = 0;
     M(m + 0x8C) = 0; B(m + 0x128) = 0;
     const u32 listener = Std(::game::exe::fn::other::XNotifyCreateListener, 0x2Fu, 0u);          // XNotifyCreateListener(u64 areas)

@@ -14,7 +14,7 @@ struct Guard {                                                     // the exe's 
 };
 u32 method(Cpu& c, u32 obj, u32 slot) { return gcall(c, m32(m32(obj) + slot), {}, obj); }
 void retain(Cpu& c, u32 slot, u32 obj) {                           // counted reference in guest memory; the last release calls the destructor (vtable slot 0)
-    const u32 old = m32(slot); if (old == obj) return; m32(slot) = obj; if (obj) _InterlockedIncrement(gp<volatile long>(obj + 4)); if (old && !_InterlockedDecrement(gp<volatile long>(old + 4))) method(c, old, 0);
+    const u32 old = m32(slot); if (old == obj) return; m32(slot) = obj; if (obj) _InterlockedIncrement(gp<volatile WinLong>(obj + 4)); if (old && !_InterlockedDecrement(gp<volatile WinLong>(old + 4))) method(c, old, 0);
 }
 u32 buffer_of(Cpu& c, u32 stream, u32 slot, u32 plain, u32 at) {   // the Direct3D buffer behind a stream; the usual implementation only asks its physical buffer
     return m32(m32(stream) + slot) == plain ? method(c, m32(stream + at), 0x1C) : method(c, stream, slot);

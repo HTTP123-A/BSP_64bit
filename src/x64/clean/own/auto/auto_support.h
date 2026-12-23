@@ -48,8 +48,8 @@ template <class R = u32> R callInterface(const void* object, int slot, std::init
     return resultOf<R>(c.eax);
 }
 // ---- objects with a count of their users at +4; their table's function 0 deletes them
-template <class T> void hold(T* object) { if (object) _InterlockedIncrement(&at<long>(object, 4)); }
-template <class T> void letGo(T* object) { if (object && _InterlockedDecrement(&at<long>(object, 4)) == 0) callVirtual(object, 0); }
+template <class T> void hold(T* object) { if (object) _InterlockedIncrement(&at<WinLong>(object, 4)); }
+template <class T> void letGo(T* object) { if (object && _InterlockedDecrement(&at<WinLong>(object, 4)) == 0) callVirtual(object, 0); }
 // an object passed by value, at the place where the caller has built it: argument number `first` (from 1) is its first word
 template <class T> T& argumentObject(u32 first) { return *reinterpret_cast<T*>(static_cast<uintptr_t>(cpu().esp + 4 * first)); }
 struct InRegister { u32 Cpu::*place; Word value; };                       // the compiler of the game passed some arguments in registers of its choice

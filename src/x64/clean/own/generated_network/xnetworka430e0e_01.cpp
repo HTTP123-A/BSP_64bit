@@ -70,11 +70,7 @@ void function_A43180(XLiveSystem* self) {
 s32 XLiveSystem_ArbitrationRegister(XLiveSystem* self) {
     const s32 result = callVirtual<s32>(self, 103 /* IsSystemLinkMode */);
     if (u8(result) != 0 || self->field_4D == u8(result)) return 0;
-    auto* object_2 = g_E188A8.get();
-    const s32 value_207C = object_2->field_207C;
-    if (value_207C != 0) return exe::cNetworkClient_ArbitrationRegister(value_207C + 200);
-    if (object_2->field_2078 == 0) return -0x7FFF0001;
-    return exe::XLiveSession_ArbitrationRegister(&self->field_2098);
+    return -0x7FFF0001;
 }
 
 // A43280

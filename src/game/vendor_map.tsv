@@ -1353,6 +1353,7 @@ shared/msl_sam.h	src/shared/msl_sam.h
 shared/msl_step.h	src/shared/msl_step.h
 shared/msl_stepglue.h	src/shared/msl_stepglue.h
 shared/msl_torp.h	src/shared/msl_torp.h
+shared/msl_terrain.h	src/shared/msl_terrain.h
 shared/msl_trace.h	src/shared/msl_trace.h
 shared/n3/n3_scene_cull.cpp	src/shared/n3/n3_scene_cull.cpp
 shared/n3/n3_scene_cull.h	src/shared/n3/n3_scene_cull.h

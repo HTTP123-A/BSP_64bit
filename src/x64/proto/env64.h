@@ -35,7 +35,7 @@ template <class CR> struct Env64 {
     }
     u32 imp(u32 iat, const u32* a, int n) { return call(r32(iat), 0, a, n, 1).eax; }
     u32 local(u32 n) { c.esp -= (n + 15u) & ~15u; return c.esp; }  u32 local_mark() { return c.esp; }  void local_release(u32 m) { c.esp = m; }   // out-parameters must be guest addresses
-    x32::s32 xinc(u32 a, u32 = 0) { return _InterlockedIncrement((long*)&x32::m32(a)); }  x32::s32 xdec(u32 a, u32 = 0) { return _InterlockedDecrement((long*)&x32::m32(a)); }
+    x32::s32 xinc(u32 a, u32 = 0) { return _InterlockedIncrement((volatile xlong32*)&x32::m32(a)); }  x32::s32 xdec(u32 a, u32 = 0) { return _InterlockedDecrement((volatile xlong32*)&x32::m32(a)); }
     double x87op(int, double, double) { x32::trap(c, 0x87); return 0; }  double x87crt(u32 t, double v) { c.top = (c.top - 1) & 7; c.st[c.top] = v; csp = 0; return call(t, 0, nullptr, 0, 2).st0; }
 };
 // table entry for an fxlift body: l_<va><PC, E>(e, ecx, edx, esp)

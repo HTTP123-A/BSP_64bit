@@ -29,7 +29,14 @@ static void unbind_all(Dev* d) {
     set_bound(d->ds, (Surf*)nullptr); set_bound(d->ib, (Buf*)nullptr); set_bound(d->decl, (Decl*)nullptr); set_bound(d->vs, (Shader*)nullptr); set_bound(d->ps, (Shader*)nullptr);
 }
 static void apply(Dev* d, GPresent* p) {
-    if (!p->w || !p->h) { RECT r{}; GetClientRect(h64<HWND>(p->wnd ? p->wnd : d->focus), &r); if (!p->w) p->w = std::max(1l, r.right); if (!p->h) p->h = std::max(1l, r.bottom); }
+    if (!p->w || !p->h) {
+        RECT r{};
+#ifdef _WIN32
+        GetClientRect(h64<HWND>(p->wnd ? p->wnd : d->focus), &r);
+#else
+        if (void* h = ring::window_of ? ring::window_of(p->wnd ? p->wnd : d->focus) : nullptr) GetClientRect((HWND)h, &r);   // off screen: 1 x 1 unless the game names a size
+#endif
+        if (!p->w) p->w = (u32)std::max<LONG>(1, r.right); if (!p->h) p->h = (u32)std::max<LONG>(1, r.bottom); }
     if (!p->fmt) p->fmt = D3DFMT_X8R8G8B8; if (!p->count) p->count = 1;
     d->pp = *p; unbind_all(d); implicit(d, d->bb, p->fmt, D3DUSAGE_RENDERTARGET, kIdBackBuffer); if (p->autods) implicit(d, d->autoDS, p->dsfmt, D3DUSAGE_DEPTHSTENCIL, kIdAutoDepth);
     forget_told(); memset(d->rsKnown, 0, sizeof d->rsKnown); memset(d->ssKnown, 0, sizeof d->ssKnown); set_bound(d->rt[0], d->bb); if (p->autods) set_bound(d->ds, d->autoDS);

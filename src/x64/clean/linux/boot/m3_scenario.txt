@@ -1,0 +1,103 @@
+# m3_scenario.txt - plan M3: the whole way by input only (no autostart). Title, main menu, Single Player > Japanese campaign (Pearl Harbor:
+# the only mission of a fresh profile), briefing, objectives, unit selection, difficulty, the mission; fly the Zero (W/S speed, A/D rudder, mouse roll/pitch),
+# fire (left button), a virtual pad (right trigger), then pause menu > QUIT MISSION > YES, back at the main menu. Checked by m3_check.py.
+pad attach
+state 5 60
+w 3
+mark title: Return
+key Return
+w 5
+mark main menu: Return (SINGLE PLAYER)
+key Return
+w 5
+mark campaign: Return (mission 1)
+key Return
+w 5
+mark briefing: Return
+key Return
+w 3
+mark objectives: mouse to CONTINUE, click
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+click left
+w 4
+mark unit selection: click CONTINUE
+click left
+w 4
+mark difficulty: Return
+key Return
+state 12 90
+w 2
+mark loaded: Return (press any key)
+key Return
+state 13 30
+mark in the mission
+unit 90
+hints on
+w 4
+meter
+mark slow down: S 2 s
+down S
+w 2
+up S
+meter
+mark speed up: W 7 s
+down W
+w 7
+up W
+meter
+mark rudder left: A 2 s
+down A
+w 2
+up A
+meter
+mark rudder right: D 2 s
+down D
+w 2
+up D
+meter
+mark roll: mouse right
+move 200 0 50
+w 1.5
+meter
+mark pitch: mouse up
+move 0 -150 40
+w 1.5
+meter
+mark fire: left button 2 s
+click left 2000
+w 2.5
+meter
+mark pad: right trigger 2 s
+pad axis 5 32767
+w 2
+pad axis 5 -32768
+w 1
+meter
+hints off
+mark pause menu: Escape, 4 x Down, Return (QUIT MISSION)
+key Escape
+w 2
+key Down
+w 0.4
+key Down
+w 0.4
+key Down
+w 0.4
+key Down
+w 1
+key Return
+w 2
+mark confirm: Left (YES), Return
+key Left
+w 0.5
+key Return
+state 5 60
+w 4
+mark back at the main menu
+meter
+end

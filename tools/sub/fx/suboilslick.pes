@@ -1,0 +1,102 @@
+ParticleSystem System0
+{
+	Param MaxEmitters 0.0000 Const 1.0000
+	Param FrameRate 0.0000 Const 30.0000
+	Param LocalSpace 0
+	Param UnderWater 0
+	Param PerPixelNormal 0
+	Param SoftParticle 1
+	Param HasReflection 0
+	Param LODInnerDistance 0.0000 Const 2500.0000
+	Param LODOuterDistance 0.0000 Const 3000.0000
+	Param ExtraRadius 0.0000 Const 0.0000
+	Param ColorBurn 0.0000 Const 60.0000
+	Param Ambient:R 0.0000 Const 128.0000
+	Param Ambient:G 0.0000 Const 128.0000
+	Param Ambient:B 0.0000 Const 128.0000
+	Param Diffuse:R 0.0000 Const 128.0000
+	Param Diffuse:G 0.0000 Const 128.0000
+	Param Diffuse:B 0.0000 Const 128.0000
+	Param DiffuseAngle 0.0000 Const 45.0000
+	Param Background:R 0.0000 Const 53.0000
+	Param Background:G 0.0000 Const 127.0000
+	Param Background:B 0.0000 Const 180.0000
+	Param FogDensity 0.0000 Const 0.0000
+	Param MaxParticleSize 41.0000
+	Layer L_oil
+	{
+		Param MaxParticles 0.0000 Const 4.0000
+		Param Sort 0
+		Param RenderPriority 0.0000 Const 1.0000
+		Param LODFadeIn 0.0000 Const 0.0000
+		Param LODFadeInWidth 0.0000 Const 0.0000
+		Param LODFadeOut 0.0000 Const 2500.0000
+		Param LODFadeOutWidth 0.0000 Const 500.0000
+	}
+	Emitter Emitter3 SmartAreaEmitter
+	{
+		Param EmittedSpeed 0.0000 Const 1.0000
+		Param Radius 0.0000 Const 4.0000
+		Param RadiusSpeed 0.0000 Const 1.0000
+		Param RadiusAngle 0.0000 Const 0.0000
+		Param Looping 0
+		Param FollowDirection 0
+		Param Stops 1
+		Param BornRatio 0.0000 Const 1.0000
+		Param Lifetime 0.0000 Const 0.1000
+		Param PartEmissionType PerSec
+		Param ParticleEmission 0.0000 Const 30.0000
+		Param EmitEmissionType PerSec
+		Param EmitterEmission 0.0000 Const 0.0000
+		Param Speed 0.0000 Const 0.0000
+		Param VerticalSpeed 0.0000 Const 0.0000
+		Param InheritedSpeed 0.0000 Const 0.0000
+		Param WindSensitivity 0.0000 Const 0.0000
+		Particle oil FloatingParticle
+		{
+			Param Size 20.0000 Linear 2 0.0000 8.0000 100.0000 34.0000
+			Param InitialRotation 100.0000 Const 180.0000
+			Param RotationSpeed 50.0000 Const 0.3000
+			Param RandomRotationDirection 1
+			Param Layer L_oil
+			Param Shader Alpha
+			Param Texture p_smoke_small.tga
+			Param AnimOnOff 0
+			Param AnimStartFrame 0.0000 Const 0.0000
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
+			Param AnimRandomPlay 0
+			Param AnimLoop 0
+			Param AnimFade 0
+			Param Stops 0
+			Param BornRatio 0.0000 Const 1.0000
+			Param Lifetime 10.0000 Const 120.0000
+			Param TerminateAfter 0.0000 Const 3000.0000
+			Param WindSensitivity 0.0000 Const 0.0000
+			Param Speed 0.0000 Const 0.0000
+			Param VerticalSpeed 0.0000 Const 0.0000
+			Param InheritedSpeed 0.0000 Const 0.0000
+			Param Alpha 0.0000 Linear 4 0.0000 0.0000 3.0000 0.5000 40.0000 0.4000 100.0000 0.0000
+			Param Color_R 10.0000 Const 0.0700
+			Param Color_G 10.0000 Const 0.0600
+			Param Color_B 10.0000 Const 0.0450
+		}
+	}
+}
+ParticleEditorEnvironment
+{
+	Param IndexedMeshPath 0 models\ships\US\Atlanta.MMOD
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param IndexedMeshPath 1 models\ModelViewer\MVtenger.MMOD
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param IndexedMeshPath 2 <no model>
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param Camera -11.6216 18.8436 0.0000 29.0000 -104302.0000 126.5987
+	Param System 0.0000 0.0000 0.0000 -32.0000 27.0000
+	Param Wind 0.7071 0.0000 0.7071
+}
+BoundSphere
+{
+	Param Coords 0.0000 0.0000 0.0000 30.0000 0.0000
+}

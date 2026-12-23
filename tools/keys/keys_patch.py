@@ -1,0 +1,379 @@
+# keys_patch.py - the keys our mod added become normal rows of the game's Controls menu (rebindable), with defaults that clash with no
+# stock key of the same context; and a check that the default keys of the menu have no duplicate inside one context.
+#   python -B tools/keys/keys_patch.py stage [ASSETS] [OUT]   writes OUT/before/tables/*.lua (copies) and OUT/after/tables/*.lua (patched)
+#                                                             (default ASSETS C:\BSP\BSP_Source\assets, OUT out/keys_stage). Assets are not touched.
+#   python -B tools/keys/keys_patch.py check [ASSETS] [--selftest]   patches in memory and checks; --selftest: a plant (X on two actions) must fail
+# The game reads three tables (shipped as scripts/datatables/*.lua):
+#   Inputs.lua        action numbers (IC_*) and their built-in keys; our rows come from tools/msl_groups/inputs_patch.lua (in assets since 17/12)
+#   keyboardsetup.lua the Controls menu: sections, rows { name, { IC_... } } and Conflicts (groups of rows that are live together + pairs
+#                     of groups that are live together). The menu marks a key that is bound twice inside one group or a pair (stock),
+#                     and our C++ refuses such a key ([input] no_duplicate_keys, menu/binding_guard.cpp).
+#   controlpresets.lua the default key of every row (DIK code), by section and row name. A row name may be plain text (BSM rows do that).
+import os, re, shutil, sys
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ASSETS = r'C:\BSP\BSP_Source\assets'
+FILES = ('Inputs.lua', 'keyboardsetup.lua', 'controlpresets.lua')
+SEA = 'FE_pc.cs_sealandaa'
+OPTION = 'No duplicate keys'
+TOGGLE = '{ "%s", KSST_MOUSE_INVERT, {}, },' % OPTION
+PRESET = '["%s"] = 1.000000,' % OPTION
+WEAPON_GROUP = 11                      # Conflicts group of the weapon keys 1..4: paired with movement, look, zoom, map, jump-in (X), repair ...
+# stock ship rows that no Conflicts group lists, so neither the menu nor the duplicate guard nor the load (B20.51 settings.cpp) saw a key
+# shared with them: a saved profile had T = smokescreen and B = sub decoy, which our Target lock (T) / Next shell kind (B) would fire too.
+# They are ship keys (IG_SHIP, IG_SUBMARINE) like the weapon keys: members of WEAPON_GROUP.
+STOCK_SHIP_ROWS = ('Smokescreen / Sub missile salvo', 'Sub missile (single)', 'Sub decoy')
+# (row name in the menu, action, default key name, DIK code). Ordered like WoWs: number keys pick the weapon, a letter next to them steps it.
+ROWS = [
+    ('Anti-ship missiles', 'IC_MSL_ASM', 'KC_5', 6),
+    ('SAM missiles', 'IC_MSL_SAM', 'KC_6', 7),
+    ('Next missile type', 'IC_MSL_CYCLE', 'KC_G', 34),
+    ('Target lock (crosshair)', 'IC_PICK_TARGET', 'KC_T', 20),   # was X = stock "jump in" (switch ship): T is free in every context
+    ('Next shell kind', 'IC_SHELL_CYCLE', 'KC_B', 48),            # branch scale_cpp (21.12): only when Inputs.lua has the row (WoWs: ammo type)
+    ('Star shell', 'IC_STAR_SHELL', 'KC_L', 38),                  # branch vlight (22.12, fx/night_light.cpp): only when Inputs.lua has the row
+    ('Searchlight', 'IC_SEARCHLIGHT', 'KC_O', 24),                # branch vlight: the own ship's searchlight on / off
+]
+def rows_for(inputs):
+    """the rows whose action Inputs.lua has (IC_SHELL_CYCLE comes with another branch)"""
+    return [r for r in ROWS if re.search(r'\[%s\] =' % r[1], inputs)]
+MARK = '-- keys_patch.py'
+
+def read(path): return open(path, 'rb').read().decode('latin1')
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'wb').write(text.encode('latin1'))
+def nl(text): return '\r\n' if '\r\n' in text else '\n'
+
+def patch_inputs(text):
+    """the built-in key of IC_PICK_TARGET: X -> T (used when no preset or profile names the row)"""
+    i = text.find('[IC_PICK_TARGET] =')
+    if i < 0: sys.exit('keys_patch: Inputs.lua has no row [IC_PICK_TARGET] (tools/msl_groups/inputs_patch.lua not in assets)')
+    j = text.find('}),', i)
+    row = text[i:j]
+    new = row.replace('KC_X }', 'KC_T }').replace('-- X: the unit', '-- T (keys_patch.py; X is jump-in): the unit')
+    return text[:i] + new + text[j:]
+
+# ---- 23.12 (msl groups for planes and submarines, the pad). The missile keys 5 / 6 / G act on a submarine (smartweapons.lua: 5 = one missile),
+# on the player's jet and in a bomber (weapon_groups.cpp planeMissileKeys): their actions join IG_SUBMARINE (IG_SHIP is off while a submarine is
+# selected), IG_PLANE and IG_BOMBER. The pad (Xbox compatibility mode, the second table of PlatformCompatibility; the PC Controls menu has no pad
+# rows, the stock pad keys live only there): B = next missile type / into the missile groups (B is used by no ship, submarine or plane action);
+# LT held + B = out of them: guns on a ship (IC_GUNC_ARTILLERY), bombs / rockets on a jet (IC_AAM_FIRE). LT alone stays the stock weapon step.
+MSL_GROUPS = '{ IG_SHIP, IG_SUBMARINE, IG_PLANE, IG_BOMBER }'
+MSL_ACTIONS = ('IC_MSL_ASM', 'IC_MSL_SAM', 'IC_MSL_CYCLE')
+PAD_B = '{ ["press"] = { IDT_GAMECONTROLLER, BUTTON_B }, ["not"] = { { IDT_GAMECONTROLLER, BUTTON_TRIGGER_LEFT }, }, }'
+PAD_LT_B = '{ ["press"] = { IDT_GAMECONTROLLER, BUTTON_B }, ["and"] = { { IDT_GAMECONTROLLER, BUTTON_TRIGGER_LEFT }, }, }'
+PAD_ROWS = (('IC_MSL_CYCLE', PAD_B), ('IC_AAM_FIRE', PAD_LT_B), ('IC_GUNC_ARTILLERY', PAD_LT_B))
+def row_span(text, ic):
+    """(start, end) of the row [IC] = { ... } of the input table (end after its closing brace); None: no row"""
+    m = re.search(r'(?m)^\t\[%s\] =\s*\{' % ic, text)
+    if not m: return None
+    depth = 0
+    for k in range(m.end() - 1, len(text)):
+        depth += text[k] == '{'; depth -= text[k] == '}'
+        if depth == 0: return m.start(), k + 1
+    raise ValueError('unbalanced row ' + ic)
+def patch_inputs_mslgroups(text):
+    for ic in MSL_ACTIONS:
+        span = row_span(text, ic)
+        if not span: continue
+        row = text[span[0]:span[1]]
+        new = re.sub(r'\["groups"\] = \{[^}]*\}', '["groups"] = ' + MSL_GROUPS, row, count=1)
+        text = text[:span[0]] + new + text[span[1]:]
+    for ic, pad in PAD_ROWS:
+        span = row_span(text, ic)
+        if not span: continue
+        row = text[span[0]:span[1]]
+        if 'IDT_GAMECONTROLLER, BUTTON_B' in row: continue
+        n = '\r\n' if '\r\n' in row else '\n'
+        if 'PlatformCompatibility(' in row:
+            i = row.rindex('}),')                                          # the end of the second (pad) table
+            j = row.rindex('{', 0, i)
+            if row[j + 1:i].strip(): new = row[:i].rstrip() + n + '\t\t\t' + pad + ',' + n + '\t\t' + row[i:]   # stock pad rows there: add
+            else: new = row[:j] + '{' + n + '\t\t\t' + pad + ',\t' + MARK + n + '\t\t' + row[i:]
+        else:                                                              # plain ["inputs"] = { } (no keyboard key: the menu gives it)
+            m = re.search(r'\["inputs"\] =\s*\{\s*\},', row)
+            if not m: sys.exit('keys_patch: Inputs.lua %s: inputs not empty, not PlatformCompatibility' % ic)
+            new = row[:m.start()] + '["inputs"] = PlatformCompatibility(' + n + '\t\t{' + n + '\t\t},' + n + '\t\t{' + n + '\t\t\t' + pad + ',\t' + MARK + \
+                  n + '\t\t}),' + row[m.end():]
+        text = text[:span[0]] + new + text[span[1]:]
+    return text
+AIR_GROUP = 3                          # Conflicts group of the flight keys (pitch, roll, power, fire, bomb mode ...): 5 / 6 / G work in a plane too
+AIR_MARK = MARK + ' air'
+def patch_setup_air(text):
+    if AIR_MARK in text: return text
+    n = nl(text)
+    g = re.search(r'\t\[%d\] =%s\t\{%s' % (AIR_GROUP, re.escape(n), re.escape(n)), text)
+    if not g: sys.exit('keys_patch: keyboardsetup.lua: Conflicts group %d not found' % AIR_GROUP)
+    members = ''.join('\t\t{ "%s", "%s" },\t%s%s' % (SEA, name, AIR_MARK, n) for name, ic, _, _ in ROWS if ic in MSL_ACTIONS)
+    return text[:g.end()] + members + text[g.end():]
+
+def patch_setup(text, rows_):
+    if MARK in text: return text
+    n = nl(text)
+    anchor = '\t\t\t{ "Sub decoy", { IC_SUB_DECOY, }, },' + n
+    if anchor not in text: sys.exit('keys_patch: keyboardsetup.lua: the row "Sub decoy" is gone')
+    rows = ''.join('\t\t\t{ "%s", { %s, }, },\t%s%s' % (name, ic, MARK, n) for name, ic, _, _ in rows_)
+    text = text.replace(anchor, anchor + rows, 1)
+    g = re.search(r'\t\[%d\] =%s\t\{%s' % (WEAPON_GROUP, re.escape(n), re.escape(n)), text)
+    if not g: sys.exit('keys_patch: keyboardsetup.lua: Conflicts group %d not found' % WEAPON_GROUP)
+    members = ''.join('\t\t{ "%s", "%s" },\t%s%s' % (SEA, name, MARK, n) for name in [r[0] for r in rows_] + list(STOCK_SHIP_ROWS))
+    return text[:g.end()] + members + text[g.end():]
+
+def patch_presets(text, rows_):
+    if MARK in text: return text
+    n = nl(text)
+    anchor = '\t["%s"] = {%s\t\t["inputSettings"] = {%s' % (SEA, n, n)
+    if anchor not in text: sys.exit('keys_patch: controlpresets.lua: section %s not found' % SEA)
+    rows = ''.join(('\t\t\t["%s"] = {\t%s%s\t\t\t\t[0] = {%s\t\t\t\t\t["deviceType"] = 0,%s\t\t\t\t\t["deviceIdx"] = 0,%s'
+                    '\t\t\t\t\t["key"] = %d,%s\t\t\t\t},%s\t\t\t},%s') % (name, MARK, n, n, n, n, dik, n, n, n) for name, _, _, dik in rows_)
+    return text.replace(anchor, anchor + rows, 1)
+
+def add_toggle(text, anchor, row):
+    if OPTION in text: return text
+    if text.count(anchor) != 1: sys.exit('keys_patch: missing or ambiguous ship setting ' + anchor)
+    i = text.index(anchor)
+    return text[:i] + row + '  ' + MARK + nl(text) + '\t\t\t' + text[i:]
+
+def patched(tables):
+    rows_ = rows_for(tables['Inputs.lua'])
+    setup = patch_setup(tables['keyboardsetup.lua'], rows_)
+    presets = patch_presets(tables['controlpresets.lua'], rows_)
+    return {'Inputs.lua': patch_inputs_mslgroups(patch_inputs(tables['Inputs.lua'])),
+            'keyboardsetup.lua': patch_setup_air(add_toggle(setup, '{ "FE_pc.cs_invertmouseshipy",', TOGGLE)),
+            'controlpresets.lua': add_toggle(presets, '["FE_pc.cs_invertmouseshipy"] =', PRESET)}
+
+def check_toggle(tables):
+    for file, section, field, row in (
+            ('keyboardsetup.lua', '["Name"] = "' + SEA + '"', 'Sensitivities', TOGGLE),
+            ('controlpresets.lua', '["' + SEA + '"] =', 'sensitivitySettings', PRESET)):
+        text = code(tables[file])
+        start = text.index(section)
+        block = lua_block(text, text.rindex('{', 0, start) if file == 'keyboardsetup.lua' else start)
+        body = lua_block(block, block.index('["' + field + '"]'))
+        if text.count(OPTION) != 1 or row not in body:
+            yield file + ': invalid No duplicate keys setting'
+
+# ---- the check
+def code(text): return re.sub(r'--[^\n]*', '', text)
+def lua_block(text, start):
+    """the text of the { ... } that opens at or after start"""
+    i = text.index('{', start); depth = 0
+    for k in range(i, len(text)):
+        depth += text[k] == '{'; depth -= text[k] == '}'
+        if depth == 0: return text[i:k + 1]
+    raise ValueError('unbalanced')
+def defaults(presets):
+    """{(section, row): [(deviceType, key)]} of the keyboard preset"""
+    out = {}; t = code(presets); body = lua_block(t, t.index('ControlPresets["FE_pc.cs_cp_keyboard"]'))
+    for s in re.finditer(r'\n\t\["([^"]+)"\] = \{', body):
+        sec = lua_block(body, s.end() - 1)
+        for r in re.finditer(r'\n\t\t\t\["([^"]+)"\] = \{', sec):
+            row = lua_block(sec, r.end() - 1)
+            out[(s.group(1), r.group(1))] = [(int(d), int(k)) for d, k in re.findall(r'"deviceType"\] = (\d+),.*?"key"\] = (\d+)', row, re.S)]
+    return out
+def conflicts(setup):
+    t = code(setup)
+    groups = {}
+    g = lua_block(t, t.index('Conflicts["Groups"]'))
+    for m in re.finditer(r'\[(\d+)\] =\s*\{', g):
+        groups[int(m.group(1))] = re.findall(r'\{ "([^"]+)", "([^"]+)" \}', lua_block(g, m.end() - 1))
+    pairs = {tuple(sorted((int(a), int(b)))) for a, b in re.findall(r'\{ (\d+), (\d+) \}', lua_block(t, t.index('Conflicts["Pairs"]')))}
+    return groups, pairs
+def menu_rows(setup):
+    t = code(setup); rows = {}
+    body = lua_block(t, t.index('KeyboardSetup ='))
+    for s in re.finditer(r'\["Name"\] = "([^"]+)"', body):
+        inputs = lua_block(body, body.index('["Inputs"]', s.end()))
+        for name, ics in re.findall(r'\{ "([^"]+)", \{([^}]*)\}', inputs):
+            rows[(s.group(1), name)] = [x.strip() for x in ics.split(',') if x.strip()]
+    return rows
+def constants(inputs):
+    """{NAME: number} of the globals Inputs.lua sets (IC_*, MP_*, KC_* ...)"""
+    return {k: int(v) for k, v in re.findall(r'(?m)^([A-Z][A-Z0-9_]*) = (\d+)', code(inputs))}
+def default_preset(presets):
+    m = re.search(r'DefaultPreset = "([^"]+)"', code(presets))
+    return m.group(1) if m else None
+def builtin_key(inputs, ic):
+    """the DIK code of the built-in keyboard key of an action in Inputs.lua (None: none)"""
+    t = code(inputs); i = t.find('[%s] =' % ic)
+    if i < 0: return None
+    m = re.search(r'IDT_KEYBOARD, (KC_[A-Z0-9_]+) \}', lua_block(t, i))
+    return constants(inputs).get(m.group(1)) if m else None
+def check_rows(tables, mod_actions):
+    r"""how the game finds a row (B20.51): LoadDataTables 6A7BE0 keeps a row's actions as numbers up to the first nil, so a name
+    that Inputs.lua does not set silently ends the list; rows are a case-insensitive map per section (a second row of the same name
+    is lost); the profile archive cannot read back a name with " or \ (save README). The preset ControlPresets[DefaultPreset] is the only
+    default of a row: ApplyKeyboardBindings 6AA640 writes a row's two slots over the action's built-in key of Inputs.lua, so a mod row
+    with no keyboard key there leaves its action without a key; its key must be the built-in key (the same key with and without the menu)."""
+    inputs, setup, presets = tables['Inputs.lua'], tables['keyboardsetup.lua'], tables['controlpresets.lua']
+    known = constants(inputs); rows = menu_rows(setup); out = []
+    t = code(setup); body = lua_block(t, t.index('KeyboardSetup ='))
+    for s in re.finditer(r'\["Name"\] = "([^"]+)"', body):
+        names = re.findall(r'\{ "((?:[^"\\]|\\.)*)", \{', lua_block(body, body.index('["Inputs"]', s.end())))
+        seen = set()
+        for name in names:
+            if '"' in name or '\\' in name: out.append('row %s / %s: a name with " or \\ does not read back from the profile' % (s.group(1), name))
+            if name.lower() in seen: out.append('row %s / %s: twice in the section (case-insensitive map: one is lost)' % (s.group(1), name))
+            seen.add(name.lower())
+    for (sec, name), ics in rows.items():
+        for ic in ics:
+            if ic not in known and sec != 'DevInputs':   # DevInputs: the developers' section, off (DEVINPUTS); stock "MovCam Up Item" names an unset IC_MOVCAM_UPITEM
+                out.append('row %s / %s: %s is not set by Inputs.lua (nil ends the action list: the row does nothing)' % (sec, name, ic))
+    dp = default_preset(presets); keys = defaults(presets) if dp == 'FE_pc.cs_cp_keyboard' else {}
+    if dp != 'FE_pc.cs_cp_keyboard': out.append('DefaultPreset is %r, the check reads FE_pc.cs_cp_keyboard' % dp)
+    for (sec, name), ics in rows.items():
+        mine = [ic for ic in ics if ic in mod_actions]
+        if not mine: continue
+        kb = [k for d, k in keys.get((sec, name), []) if d == 0]
+        if not kb: out.append('mod row %s / %s (%s): no keyboard key in the default preset (the action would have no key)' % (sec, name, ', '.join(mine))); continue
+        for ic in mine:
+            b = builtin_key(inputs, ic)
+            if b is not None and b != kb[0]: out.append('mod row %s / %s: preset key %d but Inputs.lua %s has key %d' % (sec, name, kb[0], ic, b))
+    return out
+GUARD_H = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'menu', 'binding_guard.h')
+def fallbacks(text=None):
+    """{row: [DIK...]} of binding_guard.h fallbacks[] (the keys a mod row takes when a saved profile already uses its default, B20.51)"""
+    text = open(GUARD_H, encoding='utf-8').read() if text is None else text
+    return {r: [int(x) for x in ks.split(',')] for r, ks in re.findall(r'\{"([^"]+)", \{([\d, ]+)\}\}', text)}
+def live_with(tables):
+    groups, pairs = conflicts(tables['keyboardsetup.lua']); live = {}
+    for g, ms in groups.items():
+        for m in ms: live.setdefault(m, set()).add(g)
+    return lambda a, b: any(x == y or tuple(sorted((x, y))) in pairs for x in live.get(a, ()) for y in live.get(b, ()))
+def load_rule(tables, fb, saved):
+    """model of own/mission/settings.cpp yieldTakenDefaults: saved = {(section, row): key} that the profile names (keyboard keys);
+    every other row has its default; a default key that a live saved row uses moves to the row's first free fallback, else none.
+    Returns {(section, row): key or None}."""
+    together = live_with(tables); keys = {m: [k for d, k in ks if d == 0][0] for m, ks in defaults(tables['controlpresets.lua']).items()
+                                           if any(d == 0 for d, k in ks)}
+    out = dict(saved)
+    for m, k in keys.items():
+        if m in saved: continue
+        def free(key): return not any(o != m and v == key and together(m, o) for o, v in out.items())
+        if free(k): out[m] = k; continue
+        out[m] = next((f for f in fb.get(m[1], []) if m[0] == SEA and free(f)), None)
+    return out
+def check_fallbacks(tables, fb):
+    """one fallback list per mod row; its keys no default of a live row, distinct from every other mod row's keys; and the load rule on
+    a save with T = smokescreen and B = sub decoy (the package profile of 11.12) gives the mod rows keys with no duplicate"""
+    out = []; mods = [r[0] for r in rows_for(tables['Inputs.lua'])]; together = live_with(tables)
+    dflt = {m: k for m, ks in defaults(tables['controlpresets.lua']).items() for d, k in ks if d == 0}
+    for r in mods:
+        if len(fb.get(r, [])) < 2: out.append('mod row %s: fewer than 2 fallback keys in binding_guard.h' % r)
+    seen = {}
+    for r, ks in fb.items():
+        for k in ks:
+            if k in seen and seen[k] != r: out.append('fallback key %d of %s is also one of %s' % (k, r, seen[k]))
+            seen[k] = r
+            for m, v in dflt.items():
+                if v == k and together((SEA, r), m): out.append('fallback key %d of %s is the default of %s / %s (live with it)' % (k, r, m[0], m[1]))
+    got = load_rule(tables, fb, {(SEA, 'Smokescreen / Sub missile salvo'): 20, (SEA, 'Sub decoy'): 48})
+    for r in mods:
+        if got.get((SEA, r)) is None: out.append('old save (T smokescreen, B sub decoy): %s gets no key' % r)
+    live = [(m, v) for m, v in got.items() if v is not None]
+    for i in range(len(live)):
+        for j in range(i + 1, len(live)):
+            if live[i][1] == live[j][1] and together(live[i][0], live[j][0]): out.append('old save: key %d on %s and %s' % (live[i][1], live[i][0][1], live[j][0][1]))
+    return out
+def check_mslgroups(tables):
+    """23.12: the missile keys act on ships, submarines, jets and bombers; the pad has B (next type / in) and LT + B (out); the menu sees 5 / 6 / G
+    next to the flight keys (Conflicts group AIR_GROUP)"""
+    out = []; inputs = code(tables['Inputs.lua']); groups, _ = conflicts(tables['keyboardsetup.lua'])
+    for ic in MSL_ACTIONS:
+        span = row_span(inputs, ic)
+        if not span: out.append('Inputs.lua: no row [%s]' % ic); continue
+        g = re.search(r'\["groups"\] = \{([^}]*)\}', inputs[span[0]:span[1]])
+        have = {x.strip() for x in g.group(1).split(',') if x.strip()} if g else set()
+        for want in ('IG_SHIP', 'IG_SUBMARINE', 'IG_PLANE', 'IG_BOMBER'):
+            if want not in have: out.append('Inputs.lua %s: not in %s (the key does nothing there)' % (ic, want))
+    for ic, pad in PAD_ROWS:
+        span = row_span(inputs, ic)
+        if not span or pad not in inputs[span[0]:span[1]]: out.append('Inputs.lua %s: no pad input %s' % (ic, pad))
+        elif 'PlatformCompatibility(' not in inputs[span[0]:span[1]]: out.append('Inputs.lua %s: the pad input is not in the pad table' % ic)
+    for name, ic, _, _ in ROWS:
+        if ic in MSL_ACTIONS and (SEA, name) not in groups.get(AIR_GROUP, []):
+            out.append('%s / %s: not in the Conflicts group %d of the flight keys' % (SEA, name, AIR_GROUP))
+    return out
+def check(tables, mod_actions=None, fb=None):
+    """the problems of a set of tables: a key bound twice in one group or a pair of groups; a mod action that the menu does not list"""
+    if mod_actions is None: mod_actions = [ic for _, ic, _, _ in rows_for(tables['Inputs.lua'])]
+    keys = defaults(tables['controlpresets.lua']); groups, pairs = conflicts(tables['keyboardsetup.lua']); rows = menu_rows(tables['keyboardsetup.lua'])
+    problems = list(check_toggle(tables)) + check_rows(tables, mod_actions) + check_fallbacks(tables, fallbacks() if fb is None else fb)
+    problems += check_mslgroups(tables)
+    listed = {ic for ics in rows.values() for ic in ics}
+    problems += ['%s is not a row of the Controls menu (not rebindable)' % ic for ic in mod_actions if ic not in listed]
+    problems += ['%s / %s: a Conflicts row that the menu does not have' % m for ms in groups.values() for m in ms if m not in rows]
+    problems += ['%s / %s: in no Conflicts group (a key shared with it is never seen as a duplicate)' % (SEA, r) for r in [x[0] for x in rows_for(tables['Inputs.lua'])] + list(STOCK_SHIP_ROWS)
+                 if (SEA, r) not in groups.get(WEAPON_GROUP, [])]
+    live = {}                                                              # (section, row) -> set of groups
+    for g, ms in groups.items():
+        for m in ms: live.setdefault(m, set()).add(g)
+    def together(a, b):
+        return any(x == y or tuple(sorted((x, y))) in pairs for x in live.get(a, ()) for y in live.get(b, ()))
+    bound = [(m, d, k) for m, ks in keys.items() for d, k in ks if d == 0]  # keyboard only: mouse axes are shared by pairs of rows on purpose
+    for i in range(len(bound)):
+        for j in range(i + 1, len(bound)):
+            (a, _, k1), (b, _, k2) = bound[i], bound[j]
+            if k1 == k2 and a != b and together(a, b):
+                problems.append('key %d is bound to %s / %s and %s / %s, which are live together' % (k1, a[0], a[1], b[0], b[1]))
+    return problems
+
+def load(assets): return {f: read(os.path.join(assets, 'tables', f)) for f in FILES}
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if not args or args[0] not in ('stage', 'check'): sys.exit('usage: keys_patch.py stage|check [ASSETS] [OUT] [--selftest]')
+    assets = args[1] if len(args) > 1 else ASSETS
+    tables = load(assets); after = patched(tables)
+    if args[0] == 'stage':
+        out = args[2] if len(args) > 2 else os.path.join(REPO, 'out', 'keys_stage')
+        problems = check(after)
+        if problems: sys.exit('keys_patch: the patched tables fail the check:\n  ' + '\n  '.join(problems))
+        for f in FILES:
+            write(os.path.join(out, 'before', 'tables', f), tables[f]); write(os.path.join(out, 'after', 'tables', f), after[f])
+        changed = [f for f in FILES if tables[f] != after[f]]
+        print('keys_patch: staged %s (changed: %s; copy after\\tables over <game>\\scripts\\datatables or the assets tables)' % (out, ', '.join(changed) or 'nothing'))
+        return
+    problems = check(after)
+    if problems: sys.exit('keys_check: FAIL\n  ' + '\n  '.join(problems))
+    if again := [f for f in FILES if patched(after)[f] != after[f]]: sys.exit('keys_check: FAIL the patch is not idempotent: %s' % again)
+    msg = 'keys_check: %d menu rows, defaults without duplicates in a context, %d mod actions rebindable' % (len(menu_rows(after['keyboardsetup.lua'])), len(rows_for(after['Inputs.lua'])))
+    if '--selftest' in sys.argv:
+        plant = dict(after)                                                # plant: the target lock back on X, where jump-in (switch ship) is
+        i = plant['controlpresets.lua'].index('["Target lock (crosshair)"] = {')
+        plant['controlpresets.lua'] = plant['controlpresets.lua'][:i] + plant['controlpresets.lua'][i:].replace('["key"] = 20,', '["key"] = 45,', 1)
+        if not any('key 45' in p for p in check(plant)): sys.exit('keys_check: FAIL the plant (target lock on X = jump-in) was not caught')
+        plant = dict(after); plant['keyboardsetup.lua'] = plant['keyboardsetup.lua'].replace('{ "Target lock (crosshair)", { IC_PICK_TARGET, }, },', '', 1)
+        if not any('IC_PICK_TARGET is not a row' in p for p in check(plant)): sys.exit('keys_check: FAIL the plant (target lock not in the menu) was not caught')
+        plant = dict(after)
+        plant['keyboardsetup.lua'] = plant['keyboardsetup.lua'].replace(TOGGLE, '', 1)
+        if not any(OPTION in p for p in check(plant)): sys.exit('keys_check: missing toggle was not caught')
+        def caught(name, file, a, b, text):
+            plant = dict(after)
+            if a not in plant[file]: sys.exit('keys_check: FAIL plant %s: %r not in %s' % (name, a, file))
+            plant[file] = plant[file].replace(a, b, 1)
+            if not any(text in p for p in check(plant)): sys.exit('keys_check: FAIL the plant (%s) was not caught' % name)
+        caught('no preset key', 'controlpresets.lua', '["Anti-ship missiles"] = {', '["Anti-ship missilez"] = {', 'no keyboard key in the default preset')
+        i = after['controlpresets.lua'].index('["Next missile type"] = {')
+        plant = dict(after); plant['controlpresets.lua'] = plant['controlpresets.lua'][:i] + plant['controlpresets.lua'][i:].replace('["key"] = 34,', '["key"] = 35,', 1)
+        if not any('but Inputs.lua IC_MSL_CYCLE has key 34' in p for p in check(plant)): sys.exit('keys_check: FAIL the plant (preset key not the built-in key) was not caught')
+        caught('unknown action', 'keyboardsetup.lua', '{ IC_MSL_SAM, }', '{ IC_MSL_SAMX, }', 'IC_MSL_SAMX is not set by Inputs.lua')
+        caught('quote in a name', 'keyboardsetup.lua', '{ "SAM missiles", {', '{ "SAM \\"missiles", {', 'does not read back')
+        caught('name twice', 'keyboardsetup.lua', '{ "SAM missiles", {', '{ "anti-ship MISSILES", {', 'twice in the section')
+        caught('sub decoy not conflict-checked', 'keyboardsetup.lua', '\t\t{ "%s", "Sub decoy" },' % SEA, '', 'Sub decoy: in no Conflicts group')
+        fb = fallbacks()
+        bad = dict(fb, **{'Target lock (crosshair)': [6, 22]})                 # plant: Y -> 5, the default of Anti-ship missiles
+        if not any('fallback key 6 of Target lock' in p for p in check(after, fb=bad)): sys.exit('keys_check: FAIL the plant (fallback = a default key) was not caught')
+        bad = dict(fb, **{'Next shell kind': [20, 22]})                       # plant: B -> T, U (T taken in the old save, U Target lock's 2nd)
+        if not any('also one of' in p for p in check(after, fb=bad)): sys.exit('keys_check: FAIL the plant (shared fallback key) was not caught')
+        bad = dict(fb, **{'Target lock (crosshair)': [20, 48]})               # plant: fallbacks both taken in the old save
+        if not any('Target lock (crosshair) gets no key' in p for p in check(after, fb=bad)): sys.exit('keys_check: FAIL the plant (old save leaves Target lock without a key) was not caught')
+        caught('missile cycle not in planes', 'Inputs.lua', MSL_GROUPS, '{ IG_SHIP, IG_SUBMARINE, IG_BOMBER }', 'not in IG_PLANE')
+        caught('no pad B', 'Inputs.lua', PAD_B, '{}', 'no pad input')
+        caught('missile keys unseen in a plane', 'keyboardsetup.lua', '\t\t{ "%s", "Next missile type" },\t%s' % (SEA, AIR_MARK), '', 'flight keys')
+        got = load_rule(after, fb, {(SEA, 'Smokescreen / Sub missile salvo'): 20, (SEA, 'Sub decoy'): 48})
+        msg += '; 15 plants caught; old save T/B taken -> Target lock %s, Next shell kind %s' % (got[(SEA, 'Target lock (crosshair)')], got.get((SEA, 'Next shell kind')))
+    print(msg)
+
+if __name__ == '__main__':
+    main()
+

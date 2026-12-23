@@ -9,6 +9,7 @@ using u32 = std::uint32_t; using s32 = std::int32_t;
 namespace x32 { struct Cpu {}; using Fn = void (*)(Cpu&); struct Rep { u32 va; const char* module; const char* name; Fn fn; }; }
 #define GAME_REGISTERS(f) (::x32::Fn)nullptr
 #define GAME_MEMBER(f) (::x32::Fn)nullptr
+#define EXE_ROW(name) ::game::exe::name
 namespace game {
 struct Lock {};
 struct Guard { explicit Guard(Lock*) {} };
@@ -24,5 +25,6 @@ template <class R = u32> R callVirtual(const void* object, int slot, std::initia
     heard().push_back(h); if (onHeard) onHeard(h); return R();
 }
 template <size_t N> bool install(x32::Rep (&)[N]) { return true; }
-namespace exe { namespace fn { namespace shared { inline constexpr u32 lockOfLinks = 0x694280; } } namespace vtable { inline constexpr u32 Observer = 0xCE3CD4, ObserversWatched = 0xCECCC8; } }
+namespace exe { namespace fn { namespace shared { inline constexpr u32 lockOfLinks = 0x694280; }
+    namespace other { inline constexpr u32 BSP_ObserverEndpoint_NotifySlot04IfAny = 0x925C40, BSP_ObserverEndpoint_HasWatchers = 0x9255F0; } } namespace vtable { inline constexpr u32 Observer = 0xCE3CD4, ObserversWatched = 0xCECCC8; } }
 }  // namespace game

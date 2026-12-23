@@ -422,19 +422,7 @@ void SessionTransport_KickPeer(SessionTransport* self, Object_5* object, s32 arg
 
 // 784C40
 void MNetworkServer_KickTimedOutPeers(MNetworkServer* self, float seconds) {
-    if (self->field_10 > 1u) {
-        auto* child_4 = self->field_8.field_4.get();
-        auto* child_0 = child_4->field_0.get();
-        auto* object = &self->field_8;
-        for (;;) {
-            child_0 = child_0->field_0.get();
-            auto* child_42 = object->field_4.get();
-            if (child_0 == child_42) break;
-            if (exe::NetworkConsoleSend_SecondsSinceChannelTimeByIpv4(g_F8ABDC, advance(child_0->field_8.get(), 3444)) > seconds) {
-                exe::SessionTransport_KickPeer(self, child_0->field_8, 0);
-            }
-        }
-    }
+    // The local peer has no channel to time out.
 }
 
 // 784CD0

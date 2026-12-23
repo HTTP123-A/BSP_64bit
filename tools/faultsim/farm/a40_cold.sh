@@ -3,7 +3,7 @@
 # for more than 24 h, to the QNAP (big:~/QNAP/Legacy_Stuffs/a40_bsp_farm_<date>/, verified tar, MOVED.txt, MOVES.log) with ~/a40_move.sh.
 # Own folders only: gate_<rev> / gatecap_<rev> (the fault-sim gate), fs2xX (judge A/B runs), stale_A/B. Other lanes' folders are never touched.
 # DRY by default (lists only). No cron: run by hand at the end of a session (coordinator 17.12).
-A="ssh -o BatchMode=yes eac_a40"; LOG=~/bsp_ci/agents/faultsim/out/a40_cold.log
+A40_SSH="${A40_SSH:-$(cat ~/.bsp_a40_alias 2>/dev/null || echo a40)}"; A="ssh -o BatchMode=yes $A40_SSH"; LOG=~/bsp_ci/agents/faultsim/out/a40_cold.log
 exec 9> /tmp/a40_cold.lock; flock -n 9 || { echo "another a40_cold.sh runs"; exit 0; }
 old=$($A bash -s <<'REMOTE'
 cd ~/bsp_farm/bspfs || exit 0

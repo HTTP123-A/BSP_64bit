@@ -26,7 +26,9 @@ print('SYNC: %d files differ (%d replaced, %d new)' % (len(ch), len(old), len(ch
 PY
 if [ -s replaced.txt ]; then PUT replaced.txt $RF/replaced.txt
   Wr "\$b='$R\\sync_backup_$ST'; Get-Content $R\\replaced.txt | ? { \$_ } | % { \$s=Join-Path '$R\\game' \$_; \$d=Join-Path \$b \$_; New-Item -ItemType Directory -Force (Split-Path \$d) | Out-Null; Move-Item -LiteralPath \$s -Destination \$d -Force }; 'moved'" | tail -1; fi
-if [ -s changed.txt ]; then (cd C:/BSP/BSP_Source/out/game && tar --force-local -cf $L/w_sync.tar -T $L/changed.txt); PUT $L/w_sync.tar $RF/w_sync.tar
+if [ -s changed.txt ] && [ "$M_MODE" = local ]; then mkdir -p "$RF/game"   # 23.12 main PC: one pipe from the installed game (read only) into <root>\game, no tar file, no copy
+  (cd C:/BSP/BSP_Source/out/game && tar --force-local -cf - -T $L/changed.txt) | (cd "$RF/game" && tar --force-local -xf -) && echo unpacked
+elif [ -s changed.txt ]; then (cd C:/BSP/BSP_Source/out/game && tar --force-local -cf $L/w_sync.tar -T $L/changed.txt); PUT $L/w_sync.tar $RF/w_sync.tar
   Wr "New-Item -ItemType Directory -Force '$R\\game' | Out-Null; tar -xf $R\\w_sync.tar -C $R\\game; Remove-Item $R\\w_sync.tar; 'unpacked'" | tail -1; rm -f w_sync.tar; fi
 remanifest
 python -B -c "

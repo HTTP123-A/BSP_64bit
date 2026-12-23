@@ -239,9 +239,9 @@ void onSegv(int, siginfo_t* info, void* context) {
         Dl_info where{};
         const bool known = dladdr(reinterpret_cast<void*>(code), &where) && where.dli_sname;
         std::FILE* to = logFile ? logFile : stderr;
-        std::fprintf(to, "retired %s %08llX %s by %s code %016llX (%s+%llX) thread %ld\n", range->name, static_cast<unsigned long long>(address),
+        std::fprintf(to, "retired %s %08llX %s by %s code %016llX (%s+%llX) thread %d\n", range->name, static_cast<unsigned long long>(address),
                      (uc->uc_mcontext.gregs[REG_ERR] & 2) ? "written" : "read", known ? where.dli_sname : "?", static_cast<unsigned long long>(code),
-                     where.dli_fname ? where.dli_fname : "?", static_cast<unsigned long long>(code - reinterpret_cast<std::uint64_t>(where.dli_fbase)), static_cast<long>(syscall(SYS_gettid)));
+                     where.dli_fname ? where.dli_fname : "?", static_cast<unsigned long long>(code - reinterpret_cast<std::uint64_t>(where.dli_fbase)), static_cast<int>(syscall(SYS_gettid)));
         std::fprintf(to, "retired watch: stop (exit %d)\n", kStopCode);
         std::fflush(to);
         _exit(kStopCode);

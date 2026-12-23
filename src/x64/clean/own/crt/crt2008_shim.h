@@ -111,8 +111,8 @@ int iscntrl(int c); int isxdigit(int c); int isalpha(int c); int isalnum(int c);
 int toupper(int c); int tolower(int c);
 
 // ---- conversions ("C" locale)
-long strtol(const char* s, char** end, int base, int* errnoOut = nullptr);
-long atol(const char* s);
+int32_t strtol(const char* s, char** end, int base, int* errnoOut = nullptr);   // long of the 2008 CRT = 32 bits
+int32_t atol(const char* s);
 int atoi(const char* s);
 char* itoa(int v, char* buf, int radix);
 

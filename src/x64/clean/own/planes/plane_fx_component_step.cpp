@@ -10,7 +10,7 @@
 #include "own/hot_node.h"
 #include "own/guest_field.h"
 #include "own/native64/marshal_engine_power.h"
-#include "engine.h"
+#include "engine_effects.h"
 #include "airframe.h"
 #include "own/shared/k3_direct.h"
 #include "engine_power.h"
@@ -18,6 +18,9 @@
 #include "own/auto/checked_iterators.h"
 #include <cmath>
 #include <cstring>
+#include "air_fx.h"
+
+namespace ultra { int IniInt(const char*, const char*, int); }
 
 namespace planes_plane_fx_component_step {
 namespace {
@@ -247,11 +250,109 @@ Engines* beginEngines(Engines* self) {
     self->loops = self->loopCount = self->loopCapacity = 0;
     return self;
 }
+air_fx::Pool ribbonPool;
+struct Ribbon {
+    Counted<CountedObject> effect{};
+    int row = 0;
+    ~Ribbon() { if (effect) ribbonPool.returnSlot(); }
+    void stop() {
+        if (effect) {
+            game::planes::stopEngineEffect(effect);
+            ribbonPool.returnSlot();
+        }
+        row = 0;
+    }
+    void update(int wanted, int quality, void* node, Vec3 offset) {
+        if (row == wanted) return;
+        stop();
+        if (!wanted || !ribbonPool.take(quality)) return;
+        using Handle = Counted<CountedObject>;
+        OnGameStack<Handle, sizeof(Handle)> kind, made;
+        OnGameStack<Vec3, sizeof(Vec3)> place;
+        *place.get() = offset;
+        call(fn::effects::effectById, call(fn::effects::effectKinds, 0), {kind.get(), wanted, 0u});
+        if (*kind.get()) {
+            // The node takes the kind reference. Keep the returned effect until emission stops.
+            callRegisters(fn::planes::effectOnPart, made.get(), node, {kind.get()->get(), place.get(), 1, 0, 0});
+            effect.address = made.get()->address;
+        }
+        if (!effect) ribbonPool.returnSlot();
+        else row = wanted;
+    }
+};
+struct FlightMist {
+    Vec3 previous{};
+    bool sampled = false;
+    Ribbon trails[4];
+};
+Owners<FlightMist>& mistOwners() {
+    static Owners<FlightMist> owners;
+    return owners;
+}
+void updateMist(Engines* self, Vec3 velocity, float seconds, float distance) {
+    static const air_fx::Settings settings{
+        ::ultra::IniInt("air_fx", "contrails", 1) != 0, ::ultra::IniInt("air_fx", "vapour", 1) != 0,
+        ::ultra::IniInt("air_fx", "quality", 2)};
+    if ((!settings.contrails && !settings.vapour) || settings.quality <= 0 || !(seconds > 0)) return;
+    const auto key = native64::shellAddress(self);
+    auto* mist = mistOwners().of(key);
+    Plane* plane = self->plane.get();
+    auto* node = pointer<void>(as<game::xplanes7ec490e::Entity>(plane)->field_4A4);
+    if (!self->flies || !node || !plane->cls || !(distance <= 15000)) {
+        if (mist) {
+            for (auto& trail : mist->trails) trail.stop();
+            mist->sampled = false;
+        }
+        return;
+    }
+    if (!mist) mist = mistOwners().make(key);
+    const float speed = length(velocity);
+    const float normal = mist->sampled && speed > 1 ? length(cross(velocity, mist->previous)) / speed : 0;
+    mist->previous = velocity;
+    mist->sampled = true;
+    const int row = air_fx::choose(settings, plane->world.place.v.y, distance, air_fx::load(normal, seconds),
+                                   global<u8>(var::weather::isRaining) != 0);
+    const auto mounts = game::planes::engineMounts(plane->cls.get());
+    const int count = std::min({4, self->count, static_cast<int>(mounts.size())});
+    float tip = 5.5f;
+    if (row == air_fx::Tip)
+        for (int i = 0; i < count; ++i) tip = std::max(tip, 1.7f * std::fabs(mounts[i].x));
+    for (int i = 0; i < 4; ++i) {
+        int wanted = 0;
+        Vec3 place{};
+        if (row == air_fx::Tip) {
+            const float side = i % 2 ? 1.0f : -1.0f;
+            if (i < 2) {
+                wanted = row;
+                place = {side * tip, 0, -0.5f};
+            } else if (settings.quality > 1) {
+                wanted = air_fx::Sheet;
+                place = {side * tip * 0.53f, 0.25f, 0.6f};
+            }
+        } else if (row && i < count && !self->items[i]->isOff) {
+            wanted = row;
+            place = mounts[i];
+            place.z -= 0.8f;
+        }
+        mist->trails[i].update(wanted, settings.quality, node, place);
+    }
+}
+
+void stopAllEffects(Engines* self) {
+    call(fn::planes::BSP_PlaneFxComponent_StopAllEffects, self);
+}
+void freeEngineArray(u32 data) { call(fn::crt::free, 0, {data}); }
+
 void endEngines(Engines* self) {
+    const auto key = native64::shellAddress(self);
+    if (auto* mist = mistOwners().of(key)) {
+        for (auto& trail : mist->trails) trail.stop();
+        mistOwners().drop(key);
+    }
     publishSounds(self, powerOf(self));
     const ::game::watch::Lend meeting(native64::shellAddress(self), sizeof(Engines));   // the records stop and end in the shell; the owner ends with them
     self->table = rdata::rdata_D05E94;
-    call(fn::planes::BSP_PlaneFxComponent_StopAllEffects, self);
+    stopAllEffects(self);
     for (s32 i = 0; i < self->count; ++i) {
         auto* engine = self->items[i].get();
         if (!engine) continue;
@@ -259,11 +360,11 @@ void endEngines(Engines* self) {
         call(fn::ship::deleteSlot, 0, {engine});
     }
     call(fn::other::BSP_LiveEffectReferences_Resize, &self->loops, {0});
-    call(fn::crt::free, 0, {self->loops});
+    freeEngineArray(self->loops);
     for (auto* sound : {&self->roar, &self->wind, &self->siren, &self->engine})
         call(fn::other::BSP_EffectVector_Destruct_00D05AB8, sound);
     call(fn::other::fn_7C3000, &self->items, {0});
-    call(fn::crt::free, 0, {self->items.address});
+    freeEngineArray(self->items.address);
     powers().drop(native64::shellAddress(self));
 }
 
@@ -302,7 +403,7 @@ void stepLoud(const X87& r, Engines* self, const EnginePower& power, float secon
         if (!(w.volume > fl(rdata::rdata_CE3854))) return;                // 3 seconds
         self->isLoud = 0;
         self->quietSeconds = 0.0f;
-        call(fn::planes::BSP_PlaneFxComponent_StopAllEffects, self);
+        stopAllEffects(self);
         return;
     }
     self->quietSeconds = 0.0f;
@@ -326,7 +427,7 @@ void stepQuiet(const X87& r, Engines* self, const EnginePower& power, float seco
     }
     if (loudness == 0.0f) {
         call(fn::other::BSP_EffectHolder_StopEffectC_007e1b30, &self->engine);
-        call(fn::planes::BSP_PlaneFxComponent_StopAllEffects, self);
+        stopAllEffects(self);
     }
 }
 
@@ -336,7 +437,7 @@ void boostPower(Engines* self, float& power) {
     if (plane == nullptr || plane != global<Ref<Plane>>(ultra::ultra_1253088).get()) return;
     const u32 now = call(global<u32>(var::import::kernel32_GetTickCount), 0);
     if (now - global<u32>(ultra::ultra_125308C) > kBoostMilliseconds) return;
-    float speed = global<float>(ultra::ultra_125309C);
+    float speed = fl(ultra::ultra_125309C);
     if (!(speed > fl(ultra::ultra_1252150))) speed = fl(ultra::ultra_1252150);
     float share = fl(ultra::ultra_1252170);
     speed /= fl(ultra::ultra_1252184);
@@ -376,6 +477,7 @@ void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuni
     const Camera* listener = owners::game<Ref<Game>>()->camera.get();
     Plane* plane = self->plane.get();
     const Vec3* velocity = callVirtual<const Vec3*>(plane, kVelocitySlot, {&w.offset});
+    const Vec3 flightVelocity = *velocity;
     w.place = difference(r, *velocity, listener->velocity);
     w.step = {rounded(r(double(w.place.x) * seconds)), rounded(r(double(w.place.y) * seconds)), rounded(r(seconds * double(w.place.z)))};
     freshWorld(plane, w);
@@ -399,6 +501,7 @@ void dopplerPitch(const X87& r, Engines* self, float seconds, const Tuning* tuni
     w.scratch = rounded(r(double(w.place.z) - w.step.z));
     w.offset.z = w.scratch;
     w.distanceNow = lengthOf(r, w.offset, w.distanceNow);
+    updateMist(self, flightVelocity, seconds, w.distanceNow);
 
     const Sounds* sounds = owners::sounds<Ref<Sounds>>().get();
     const double closing = r(r(r(double(w.power) - w.distanceNow) / seconds) / sounds->soundSpeed);

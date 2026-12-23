@@ -23,6 +23,8 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include "msl_core.h"
 #include "msl_policy.h"
 
@@ -138,6 +140,22 @@ template <class H> bool LostClimb(H& h, Ent unit, const Vec3& p, const char* spe
     return MslTurn(h, unit, Vec3{p.x + std::sin(a) * ahead, p.y + ahead * std::tan(kLostClimbDeg * kRadPerDeg), p.z + std::cos(a) * ahead}, speedKey);
 }
 
+// terrain following (msl_terrain.h): a host that can ask the ground has bool GroundAt(double x, double z, double& h) and
+// bool TerrainCfgFor(Ent spec, TerrainCfg&) (the 64-bit game's shot host, missile_host.h); the Lua hosts have neither and fly the Lua law.
+template <class H, class = void> struct HasGround : std::false_type {};
+template <class H> struct HasGround<H, std::void_t<decltype(std::declval<H&>().GroundAt(0.0, 0.0, std::declval<double&>())),
+                                                    decltype(std::declval<H&>().TerrainCfgFor(Ent{}, std::declval<TerrainCfg&>()))>> : std::true_type {};
+template <class H> Terrain TerrainFor(H& h, Ent spec, const Vec3& p, const Vec3& tp) {
+    if constexpr (HasGround<H>::value) {
+        TerrainCfg c;
+        if (!h.TerrainCfgFor(spec, c) || !c.on) return Terrain{};
+        return TerrainAhead([&h](double x, double z, double& g) { return h.GroundAt(x, z, g); }, p.x, p.y, p.z, tp.x, tp.z, c);
+    } else {
+        (void)h, (void)spec, (void)p, (void)tp;
+        return Terrain{};
+    }
+}
+
 // luaMissileGuide with the C++ math (SmartGuide.native = true path): false = Lua error (GetPosition / EntityTurnToPosition)
 template <class H> bool MissileGuide(H& h, Ent unit, Ent spec, Ent t, double now) {
     Vec3 p, tp;
@@ -155,7 +173,8 @@ template <class H> bool MissileGuide(H& h, Ent unit, Ent spec, Ent t, double now
     }
     const GuideIn in{now, p.x, p.y, p.z, tp.x, tp.y, tp.z, cruise, NumOr(h, unit, "MslBorn", now), NumOr(h, unit, "MslBoostT", 0)};
     GuideOut out;
-    GuideStep(h.GuideFor(h.KeyNum(unit, "ID"), now), in, cfg, out);   // Lua: Ultra.MslGuide(unit.ID or 0, ...) -> lua_tonumber
+    const Terrain terrain = TerrainFor(h, spec, p, tp);
+    GuideStep(h.GuideFor(h.KeyNum(unit, "ID"), now), in, cfg, out, terrain.has ? &terrain : nullptr);   // Lua: Ultra.MslGuide(unit.ID or 0, ...) -> lua_tonumber
     if (!out.steer) return true;
     if (!MslTurn(h, unit, Vec3{out.ax, out.ay, out.az}, "MslSpeed")) return false;
     h.SetNum(unit, "MgAlign", out.dot);

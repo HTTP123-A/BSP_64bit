@@ -4,10 +4,37 @@
 #include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
+#include "sea_state.h"
+#include <chrono>
+#include <cstdint>
+namespace x32 { void glog(const char* format, ...); }
+
+namespace ultra { int IniInt(const char*, const char*, int); void Log(const char*, ...); }
 
 namespace game::ocean {
 namespace {
 enum SpectrumFunction { kAdvance = 2, kFrameEnds = 3, kRefreshPictures = 6 };
+
+// ---- [ocean] sea_match=1 (F2, docs/proposals/sea_state_f2.md step 3; needs [heel] sea=1): the picture is pulled towards F1's Hs within 0.5..2 of
+// its own look, and the ships move by the Hs it then shows (sea_state.h feltOf).
+// The spread of the 64 x 64 heights is averaged over about 256 frames (the sea of a fixed seed breathes by about 15 %); the match scales the
+// field's waveScale, which is the same as the spectrum amplitude times its square, for the picture and for the heights ships and planes read.
+struct PictureMatch { float spread = 0.0f, heightScale = 0.0f, hs = 0.0f; int frames = 0; float scale = 1.0f; };
+bool isMatchOn() { static const bool on = ::ultra::IniInt("ocean", "sea_match", 0) != 0; return on; }
+float matchedScale(PictureMatch& m, const Spectrum* spectrum, float heightScale) {
+    const float hs = sea_state::shipsHs.load(std::memory_order_relaxed);
+    if (heightScale != m.heightScale || hs != m.hs) { m = {0.0f, heightScale, hs, 0, m.scale}; sea_state::tellShownSea(0.0f); }   // a new sea: count again
+    const float spread = sea_state::spreadOf(&spectrum->height.begin()->real, std::min(spectrum->height.size(), kCells), 2);
+    if (!(spread > 0.0f) || !(hs > 0.0f)) return m.scale;
+    const bool isFirstFull = m.frames == 255;                              // told once per sea, when the average is full
+    m.frames = std::min(m.frames + 1, 256);
+    m.spread += (spread - m.spread) / static_cast<float>(m.frames);
+    const float seen = sea_state::hsSeenOf(m.spread, heightScale), scale = sea_state::pictureMatch(seen, hs);
+    sea_state::tellShownSea(seen * scale);                                 // the ships feel what the picture shows (heel.cpp feltOf)
+    if (isFirstFull) ::ultra::Log("ocean: sea_match Hs seen %.2f m, Hs of F1 %.2f m, picture x %.2f shows (and the ships feel) %.2f m", seen, hs, scale, seen * scale);
+    m.scale = scale;
+    return scale;
+}
 
 // ---- the grid is drawn a second time, into the height picture: same points, other material
 void shareGrid(const Model* grid, Model* heightModel) {
@@ -88,8 +115,10 @@ void update(WaveField* self, Camera* camera, float time) {
     call(::game::exe::fn::ocean::projector, self, {camera});
     computeCorners(self);
     updateRings(self);
-    const float flat = self->heightScale * spectrum->smallHeight;
-    self->waveScale = {flat, self->heightScale, flat};
+    static PictureMatch match;
+    const float heightScale = isMatchOn() && spectrum->height.size() >= kCells ? self->heightScale * matchedScale(match, spectrum, self->heightScale) : self->heightScale;
+    const float flat = heightScale * spectrum->smallHeight;
+    self->waveScale = {flat, heightScale, flat};
     self->generator->waveScale = self->waveScale;
     renderHeights(self->generator.get(), self->heights.get(), camera);
     call(::game::exe::fn::ocean::reflections, self, {camera});
@@ -142,6 +171,20 @@ void writeRings(const Array<Ref<Ring>>& rings, RingPoint* points) {
             emit(centre.x + -sides[j], back);
         }
     }
+}
+
+// what the rings cost: one line every 3600 frames with rings (guest64.log "ocean rings:"), for [perf] A/B flights (mt2 4b79d2305: the counter
+// only; its parallel fill never ran and stays out)
+struct RingCost { std::uint64_t frames, rings, most; double fill, whole; };
+RingCost ringCost;
+double ringClock() { return std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+void countRings(u32 count, double fill, double whole) {
+    RingCost& c = ringCost;
+    ++c.frames; c.rings += count; c.most = std::max<std::uint64_t>(c.most, count); c.fill += fill; c.whole += whole;
+    if (c.frames % 3600) return;
+    x32::glog("ocean rings: %llu frames, %.1f rings a frame (most %llu), fill %.1f us, update %.1f us a frame",
+              c.frames, c.rings / double(c.frames), c.most, c.fill / c.frames, c.whole / c.frames);
+    c = {};
 }
 
 // ---- where a line meets the waves (a shell or a depth charge that falls in): the line is halved until its piece is at most 1 m long.
@@ -208,12 +251,16 @@ void updateRings(WaveField* self) {
     setScene(model, self->generator->heightScene.get());
     setPlace(model, Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {0, 0, 0}}));
     show(model, true);
+    const double start = ringClock();
     VertexStream* stream = model->geometry->streams[0].get();
     auto* points = static_cast<RingPoint*>(stream->lock(3 * count, 0, 0));
+    const double filling = ringClock();
     writeRings(self->rings, points);
+    const double filled = ringClock();
     stream->unlock();
     Section* section = sectionOf(model);
     section->primitiveCount = count;
     section->vertexCount = 3 * count;
+    countRings(count, filled - filling, ringClock() - start);
 }
 }  // namespace game::ocean

@@ -319,12 +319,16 @@ struct Entity {
 };
 static_assert(sizeof(Entity) == 0x53C);
 struct Object_36 {
-    u8 unknown_0[0xB4];
+    u8 unknown_0[0x70];
+    s32 classId;
+    u8 unknown_74[0x40];
     s32 field_B4;
 };
 static_assert(sizeof(Object_36) == 0xB8);
 struct Object_37 {
-    u8 unknown_0[0xB8];
+    u8 unknown_0[0x70];
+    s32 classId;
+    u8 unknown_74[0x44];
     float field_B8;
 };
 static_assert(sizeof(Object_37) == 0xBC);
@@ -339,7 +343,11 @@ struct Object_39 {
 };
 static_assert(sizeof(Object_39) == 0x21C8);
 struct Object_40 {
-    u8 unknown_0[0x74];
+    u8 unknown_0[4];
+    float hour, morningStart, morningEnd, eveningStart, eveningEnd, night, fireMax;
+    u8 unknown_20[0x14];
+    float weather;
+    u8 unknown_38[0x3C];
     float field_74;
     float field_78;
 };

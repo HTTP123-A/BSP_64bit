@@ -17,6 +17,7 @@
 #pragma once
 #include <cmath>
 #include <cstdint>
+#include <span>
 #include "cell_launch.h"
 
 namespace weapons::missile::reach {
@@ -33,8 +34,24 @@ inline constexpr Row kRows[] = {
     {997, 700.0f * 1.05f, 25.0f, 9000.0f, kSamMargin},                     // 5V55R
     {998, 700.0f * 0.98f, 22.0f, 8100.0f, kSamMargin},                     // 9M83
 };
-constexpr const Row* rowOf(int32_t vehicle) {
-    for (const Row& r : kRows) if (r.vehicle == vehicle) return &r;
+// ours ([realism] missile_reach=1, B20.4 AI for the new scale): the ship anti-ship rows at the realism speeds (MOD realism_stage missiles.tsv
+// new_cruise, = zz_realism_weapons.lua TravelSpeed) and at the reach the AI can use on a radar track. Rule: range = min(history x 0.31,
+// kLauncherRange); every one of these missiles reaches past that (Harpoon 124 km real = 38 km machine), so all are kLauncherRange, the
+// Range of their launcher's bullet (176-188: the gunnery AI's own limit, gun.h crewAcceptsTarget). margin x range = 15.3 km > the modern
+// surface radar 40 km real = 12.4 km machine (realism detection.py): the AI fires at what its radar (or a friend) tracks, not only at what
+// its lookouts see. The old rows (9-14 km x 0.85 = 7.7-11.9 km) were under that radar. smartweapons.lua SmartMissile carries the same
+// cruise / range (MOD scale_release_stage layer 7); SAM rows unchanged. The anti-ship laws have no fuel: lifetime = range / speed.
+constexpr float kLauncherRange = 18000.0f;
+inline constexpr Row kRealismRows[] = {
+    {970, 240.0f, kLauncherRange / 240.0f, kLauncherRange, kAntiShipMargin},    // Harpoon Mach 0.71
+    {972, 245.0f, kLauncherRange / 245.0f, kLauncherRange, kAntiShipMargin},    // Tomahawk Mach 0.74
+    {980, 510.0f, kLauncherRange / 510.0f, kLauncherRange, kAntiShipMargin},    // P-1000 Mach 1.5 low
+    {981, 270.0f, kLauncherRange / 270.0f, kLauncherRange, kAntiShipMargin},    // YJ-18 Mach 0.8 cruise (terminal sprint not counted)
+    {983, 545.0f, kLauncherRange / 545.0f, kLauncherRange, kAntiShipMargin},    // P-700 Mach 1.6 low
+    kRows[5], kRows[6], kRows[7],                                               // Standard, 5V55R, 9M83 as before
+};
+constexpr const Row* rowOf(int32_t vehicle, bool realism = false) {
+    for (const Row& r : realism ? std::span<const Row>(kRealismRows) : std::span<const Row>(kRows)) if (r.vehicle == vehicle) return &r;
     return nullptr;
 }
 
@@ -58,8 +75,8 @@ inline Intercept estimate(const Row& r, const V& from, const V& at, const V& vel
     return Intercept{false, r.lifetime, flown(r, r.lifetime)};
 }
 // the gate: a vehicle not in the table (a missile this file does not know) is not held back here
-inline bool canHit(int32_t vehicle, const V& from, const V& at, const V& velocity) {
-    const Row* const r = rowOf(vehicle);
+inline bool canHit(int32_t vehicle, const V& from, const V& at, const V& velocity, bool realism = false) {
+    const Row* const r = rowOf(vehicle, realism);
     return r == nullptr || estimate(*r, from, at, velocity).hits;
 }
 }  // namespace weapons::missile::reach

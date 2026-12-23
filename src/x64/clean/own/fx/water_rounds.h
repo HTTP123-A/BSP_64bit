@@ -7,10 +7,17 @@
 //                                       where a trace line was cut (effect number water_rounds_bubbles=N in clean\replace.ini, default 63, 0 = none).
 // Numbers that may be tuned after the test on the Lenovo:
 #pragma once
+#include <algorithm>
 namespace fx::water_rounds {
 constexpr float kStopSmall = 8.0f;          // metres a straight-flying round (NoGravity: MG, AA, flak) still goes under water
 constexpr float kStopShellLeast = 15.0f;    // a falling shell (artillery): 10 m + DamageMax / 20, held between these two
 constexpr float kStopShellMost = 40.0f;
+// metres a falling shell goes under the water (DamageMax = class +B0h), as slowDownInWater takes it; [realism] sub_shells looks no farther below
+// its splash (weapons/shots/impact.cpp finishBelow)
+inline float shellStopMetres(float damageMax) {
+    const float stop = 10.0f + damageMax / 20.0f;
+    return stop < kStopShellMost ? std::max(stop, kStopShellLeast) : kStopShellMost;   // NaN: the most
+}
 constexpr float kSurfaceMargin = 0.25f;     // a point must be this far below the waves to count as under water: traces that skim the crests stay whole
 constexpr float kNearSurface = 40.0f;       // above this height no wave is asked
 constexpr float kBubbleDepth = 1.5f;        // the bubble puff starts this far along the way, below the surface

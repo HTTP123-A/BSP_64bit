@@ -110,43 +110,9 @@ void NetworkConsoleSend_ResetForSocket(NetworkConsoleSend* self, s32 arg1, u32) 
     call(imported(kImport_LeaveCriticalSection), 0, {child_148});
 }
 
-// A3D060
-NetworkConsoleSend* NetworkConsoleSend_Construct(NetworkConsoleSend* self) {
-    exe::NetworkConsoleSendBase_Construct(self);
-    self->field_0 = kTable_NetworkConsoleSend;
-    part<s32>(self->items_15C, 0) = 0;
-    exe::function_BF7CD1(&self->field_19C, 1180, 16, kFunction_NetworkConsoleChannel_Construct, kFunction_NetworkConsoleChannel_DestroySlots);
-    auto* object = &self->field_5B08;
-    self->field_4B5C = 0;
-    self->field_4B60 = 0u;
-    self->field_4B64 = 0u;
-    exe::function_BF7CD1(object, 2092, 1000, kFunction_NetworkConsoleQueue82c_Construct, kFunction_NetworkConsoleQueue82c_Destroy);
-    auto* object2 = &self->field_2046EC;
-    exe::function_BF7CD1(object2, 2080, 1000, kFunction_NetworkConsoleQueue820_Construct, kFunction_NetworkConsoleQueue820_Destroy);
-    self->field_2046E8.address = addressOf(object);
-    self->field_4003EC.address = addressOf(object2);
-    self->field_203EBC = 0;
-    self->field_3FFBCC = 0;
-    self->field_4 = 0.0f;
-    self->field_148.address = addressOf(exe::CriticalSection_Create());
-    auto* create = exe::CriticalSection_Create();
-    const s32 global_CE2238 = g_CE2238;
-    self->field_14C.address = addressOf(create);
-    const s32 result = call<s32>(u32(global_CE2238), 0, {0, 0, kFunction_NetworkConsoleSend_SendThreadEntry, self, 0, 0});
-    const s32 global_CE22A0 = g_CE22A0;
-    self->field_154 = result;
-    call(u32(global_CE22A0), 0, {result, 1});
-    const s32 result2 = call<s32>(u32(global_CE2238), 0, {0, 0, kFunction_NetworkConsoleSend_ReceiveThreadEntry, self, 0, 0});
-    self->field_158 = result2;
-    call(u32(global_CE22A0), 0, {result2, 1});
-    return self;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_ResetForSocket), "auto_network", "NetworkConsoleSend_ResetForSocket", GAME_MEMBER(NetworkConsoleSend_ResetForSocket)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleSend_Construct), "auto_network", "NetworkConsoleSend_Construct", GAME_MEMBER(NetworkConsoleSend_Construct)},
 };
-extern "C" const x32::Fn k3a_00A3D060 = GAME_MEMBER(NetworkConsoleSend_Construct); extern "C" void k3_00A3D060(x32::Cpu& c) { k3a_00A3D060(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -101,8 +101,8 @@ LUALIB_API const char *(luaL_findtable) (lua_State *L, int idx,
 #define luaL_optstring(L,n,d)	(luaL_optlstring(L, (n), (d), NULL))
 #define luaL_checkint(L,n)	((int)luaL_checkinteger(L, (n)))
 #define luaL_optint(L,n,d)	((int)luaL_optinteger(L, (n), (d)))
-#define luaL_checklong(L,n)	((long)luaL_checkinteger(L, (n)))
-#define luaL_optlong(L,n,d)	((long)luaL_optinteger(L, (n), (d)))
+#define luaL_checklong(L,n)	((int)luaL_checkinteger(L, (n)))   /* the 32-bit long of the game's Lua */
+#define luaL_optlong(L,n,d)	((int)luaL_optinteger(L, (n), (d)))
 
 #define luaL_typename(L,i)	lua_typename(L, lua_type(L,(i)))
 

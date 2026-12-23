@@ -1,6 +1,7 @@
 // unit_guns.cpp - the guns of a unit as a whole: lists by category, how far and how hard it shoots, how many barrels and torpedoes it has.
 #include "own/ai/ranges.h"
 #include "guns_types.h"
+#include "own/weapons/realism.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
@@ -55,7 +56,8 @@ void rebuildGunLists(Unit* unit) {
             const GunClass* cls = node->item->cls.get();
             const Shot *shell = shotOf(cls, false), *shot = shotOf(cls, category == kDualPurpose);
             const float reach = shell ? shell->range : 1.0f;
-            range = std::max({range, reach, shot && category == kDualPurpose ? shot->range : 0.0f});
+            const float tubeReach = shell && category == kTorpedoTube ? realism::torpedoReach(shell) : 0.0f;   // ours [realism] torpedo_settings: the long run
+            range = std::max({range, reach, tubeReach, shot && category == kDualPurpose ? shot->range : 0.0f});
             if (shot) damage += (shot->damageMin + shot->damageMax) * 0.5f;
             if (isArtillery(category)) unit->artilleryRange = std::max(unit->artilleryRange, reach);
             unit->longestRange = std::max(unit->longestRange, reach);

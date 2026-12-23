@@ -18,3 +18,29 @@ address	name	step	reason
 00A4A3A0	XLiveHostQos_ReleaseLookup	6a	C - no surviving caller or table slot
 00A4BDE0	XLiveIpc_Destroy	6a	B - no surviving caller or table slot
 00A4C280	XLiveIpc_CloseHandle	6a	C - no surviving caller or table slot
+00A3D060	NetworkConsoleSend_Construct	6b	C - startup builds no console (5d); lifted callers stop at their listed sites
+00A3CEC0	NetworkConsoleSend_SendThreadEntry	6b	C - only the retired console constructor started this thread
+00A3CEE0	NetworkConsoleSend_ReceiveThreadEntry	6b	C - only the retired console constructor started this thread
+00A3C5E0	NetworkConsoleSend_SendWorker	6b	C - only the retired send thread entry called it
+00A3CAF0	NetworkConsoleSend_ReceiveWorker	6b	C - only the retired receive thread entry called it
+0078C400	NetworkPacketStatistics_Construct	6b	C - startup builds no statistics (5d); lifted callers stop at their listed sites
+00A3B6E0	NetworkClient_StopThreads	6b	C - shutdown stops no console threads (5d); lifted caller stops at its listed site
+00A48F10	XLiveVoice_Construct	6b	C - XLiveSystem_Construct builds no voice member (5d); lifted caller stops at its listed site
+00A499D0	XLiveSession_Construct	6b	C - XLiveSystem_Construct builds no session member (5d); lifted caller stops at its listed site
+00A49CF0	XLiveMatchmaking_Construct	6b	C - XLiveSystem_Construct builds no matchmaking member (5d); lifted caller stops at its listed site
+00A4A380	XLiveHostQos_Construct	6b	C - XLiveSystem_Construct builds no QoS member (5d); lifted caller stops at its listed site
+00787AA0	NetworkPacketStatistics_RecordReceived	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00787B00	NetworkPacketStatistics_RecordSent	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00787B60	NetworkPacketStatistics_ConstructSingletonBa	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+0078B560	fn_78B560	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+0078C0E0	fn_78C0E0	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+008E24F0	Thread_SetDebugName	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3A3D0	NetworkConsoleQueue82c_Construct	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3A500	NetworkConsoleQueue820_Construct	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3A8F0	NetworkConsoleChannel_SelectSendPacket	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3AAB0	NetworkConsoleChannel_WriteAckHeader	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3AB30	NetworkConsoleChannel_AppendReceived	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3B5F0	NetworkConsoleChannel_ClassifyReceived	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3BC60	NetworkConsoleSend_RemoveChannelByIpv4	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3CE60	NetworkConsoleChannel_Construct	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)
+00A3CF00	NetworkConsoleSendBase_Construct	6e	C - only retired bodies call it (k2gen grow from 78C400 / A3C5E0 / A3CAF0 / A3D060 / A3CEC0 / A3CEE0)

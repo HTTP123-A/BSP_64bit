@@ -1,0 +1,52 @@
+# m3_probe.txt - in the mission: which input actions does the game ask, which say yes (meter every second)
+state 5 60
+w 3
+key Return
+w 5
+key Return
+w 5
+key Return
+w 5
+key Return
+w 3
+move -3000 -3000 1
+w 0.5
+move 152 422 60
+w 1
+pos 316 630
+w 0.3
+click left
+w 4
+click left
+w 4
+key Return
+w 4
+click left
+state 13 90
+unit 90
+hints on
+w 4
+mark hold W
+down W
+w 3
+up W
+mark focus, then W again
+focus
+w 1
+down W
+w 3
+up W
+mark key P (pause)
+key P
+w 3
+key P
+w 2
+mark key Tab (map)
+key Tab
+w 3
+key Tab
+w 2
+mark fire left 3 s
+click left 3000
+w 4
+end

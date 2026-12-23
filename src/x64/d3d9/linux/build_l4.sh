@@ -1,0 +1,39 @@
+#!/bin/bash
+# build_l4.sh (linux_p L4) - on big, in the staged folder (x64/, shared/ as under src/): the d3d9 facade for Linux (lib o/d3d9/*.o), the facade test
+# d3d9_replay (null renderer) and r4null. env: DXVK=<dxvk-native prefix>, J (jobs, at most 14), FORCE=1 rebuild all. nice 10.
+set -e
+DXVK="${DXVK:-/mnt/bspfast/bsp_native/dxvk-native}"; J="${J:-12}"; [ "$J" -gt 14 ] && J=14
+I="-include x64/d3d9/linux/d3d9_posix.h -include x64/clean/own/exe/addresses.h -Ix64/renderer/linux -I$DXVK/include/dxvk -Ix64/clean -Ix64/clean/gen_src/modules/render_core -Ishared -Ix64"   # -Ix64: d3d9/*.cpp include "clean/gen_src/..." since b20rel e5c2289e8 (MSVC finds it through the x64 include folder)
+F="-std=c++20 -O2 -g1 -fno-strict-aliasing -fpermissive -w -DNOMINMAX"
+mkdir -p o/d3d9 o/test
+c() { local o="$2" F="${CF:-$F}" I="${CI:-$I}"; [ -z "$FORCE" ] && [ "$o" -nt "$1" ] && [ "$o" -nt x64/d3d9/linux/d3d9_posix.h ] && [ "$o" -nt x64/renderer/linux/win_shim.h ] && return 0; nice -n 10 g++ $F $I $3 -c "$1" -o "$o" 2> "$o.err" || { echo "FAILED $1"; head -c 6000 "$o.err"; return 1; }; }
+pids=(); fail=0
+for f in x64/d3d9/*.cpp; do c "$f" "o/d3d9/$(basename "${f%.cpp}").o" & pids+=($!); [ ${#pids[@]} -ge $J ] && { wait "${pids[0]}" || fail=1; pids=("${pids[@]:1}"); }; done
+c x64/renderer/linux/win_shim_impl.cpp o/test/win_shim_impl.o & pids+=($!)
+c x64/tests/d3d9/linux/rt_stub.cpp o/test/rt_stub.o & pids+=($!)
+c x64/tests/d3d9/linux/d3d9_replay.cpp o/test/d3d9_replay.o & pids+=($!)
+for p in "${pids[@]}"; do wait "$p" || fail=1; done; [ $fail = 0 ] || { echo "L4 BUILD FAILED"; exit 1; }
+nice -n 10 g++ -o d3d9_replay o/test/d3d9_replay.o o/test/rt_stub.o o/test/win_shim_impl.o o/d3d9/*.o -lpthread -ldl 2> link.err || { echo "L4 LINK FAILED"; grep -o "undefined reference to [^']*'[^']*'" link.err | sort | uniq -c | sort -rn | head -60; exit 1; }
+c x64/tests/d3d9/pic_dump.cpp o/test/pic_dump.o && nice -n 10 g++ -o pic_dump o/test/pic_dump.o -ldl || { echo "L4 PIC_DUMP FAILED"; exit 1; }   # needs png.h / jpeglib.h (the libraries are loaded at run time)
+[ r4null -nt x64/clean/linux/r4null.cpp ] || nice -n 10 g++ -std=c++17 -O2 -Ishared -o r4null x64/clean/linux/r4null.cpp
+echo "L4 built d3d9_replay r4null pic_dump"
+# R4=1: the same test with the DX11 renderer linked in (renderer/linux/r4api_linux.cpp, bsp_r4host.cpp as BSP_R4_LIB, ocean modules) -> d3d9_replay_r4.
+# Needs gen/ (fxc headers of a Windows renderer build, obj/renderer/gen) and VK= Vulkan-Headers include folder (DXVK's submodule) when the system has none
+if [ "$R4" = 1 ]; then
+  RI="-Ix64/renderer/src/host_dx11 -Ix64/renderer/linux -include win_shim.h -I$DXVK/include/dxvk -Ix64/renderer/src -I. -Ix64/clean/gen_src/modules/ocean/include -Igen ${VK:+-I$VK}"
+  RF="-std=c++17 -O2 -g1 -fno-strict-aliasing -w"; mkdir -p o/r4; pids=()
+  # L20.2: the renderer's source id = sha256 of every file it is built from (host_dx11 + the rest of renderer/src, r4core.cpp, renderer/linux, the
+  # fxc headers gen/), compiled INTO r4core.o as the string "BSP_R4_SRC_ID=<id>" (o/r4/r4id.h). m2_build.sh / m7_build.sh look for it in the
+  # linked program: an r4core.o from other sources (a stale or borrowed object) does not carry it and the build stops.
+  RID=$( (find x64/renderer/src x64/renderer/linux gen -type f \( -name '*.cpp' -o -name '*.h' -o -name '*.inl' -o -name '*.hlsl' -o -name '*.hlsli' \) 2>/dev/null; echo x64/renderer/r4core.cpp) | LC_ALL=C sort | xargs cat | sha256sum | cut -c1-16)
+  [ "$(cat o/r4/r4id.txt 2>/dev/null)" = "$RID" ] || { rm -f o/r4/r4core.o; echo "$RID" > o/r4/r4id.txt; printf 'extern "C" __attribute__((used, visibility("default"))) const char bsp_r4_src_id[] = "BSP_R4_SRC_ID=%s";\n' "$RID" > o/r4/r4id.h; }
+  CF="$RF" CI="$RI" c x64/renderer/r4core.cpp o/r4/r4core.o "-DBSP_R4_LIB -include $PWD/o/r4/r4id.h" & pids+=($!)
+  for n in scalar sse2 foam host; do CF="$RF" CI="$RI" c x64/clean/gen_src/modules/ocean/src/ocean_$n.cpp o/r4/ocean_$n.o & pids+=($!); done
+  CF="$RF" CI="$RI" c x64/clean/gen_src/modules/ocean/src/ocean_avx2.cpp o/r4/ocean_avx2.o "-mavx2 -mfma" & pids+=($!)
+  CF="$RF" CI="$RI" c x64/renderer/linux/r4api_linux.cpp o/r4/r4api_linux.o "-DR4_PREFIX=r4x_" & pids+=($!)
+  c x64/tests/d3d9/linux/d3d9_replay.cpp o/test/d3d9_replay_r4.o "-DL4_WITH_R4" & pids+=($!)
+  for p in "${pids[@]}"; do wait "$p" || fail=1; done; [ $fail = 0 ] || { echo "L4 R4 BUILD FAILED"; exit 1; }
+  nice -n 10 g++ -o d3d9_replay_r4 o/test/d3d9_replay_r4.o o/test/rt_stub.o o/test/win_shim_impl.o o/d3d9/*.o o/r4/*.o -L$DXVK/lib/x86_64-linux-gnu -ldxvk_d3d11 -ldxvk_dxgi -ldl -lpthread \
+      -Wl,-rpath,"$DXVK/lib/x86_64-linux-gnu" 2> link_r4.err || { echo "L4 R4 LINK FAILED"; grep -o "undefined reference to [^']*'[^']*'" link_r4.err | sort | uniq -c | sort -rn | head -40; exit 1; }
+  echo "L4 built d3d9_replay_r4"
+fi

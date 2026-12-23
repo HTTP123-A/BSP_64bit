@@ -63,6 +63,18 @@ void detach() {                                                           // 695
     observers::end<&observers::Link::watcher, exe::vtable::Observer>(&watcher);
     expect(observers::all().empty() && watcher.table == exe::vtable::Observer, "end of a watcher: its links go, the base table is set");
 }
+void ifAny() {                                                            // 925C40 / 925C90 / 9255F0: the exe read the count of the shell (+8), dead since B2b (B20.31)
+    reset();
+    static Endpoint lonely{}, watched{};                                  // a real shell: its +4..+C words stay 0 whatever the registry holds
+    observers::tellSlot04IfAny(&lonely); observers::tellSlot08IfAny(&lonely);
+    expect(heard().empty() && !observers::hasWatchers(&lonely), "an endpoint without links tells nobody");
+    observers::watch(&watched, at(0xF00)); observers::watch(&watched, at(0xF01));
+    expect(observers::hasWatchers(&watched), "hasWatchers asks the registry, not the shell");
+    observers::tellSlot04IfAny(&watched);
+    expect(heard().size() == 2 && heard()[0].watcher == 0xF00 && heard()[0].slot == 1 && heard()[1].watcher == 0xF01, "925C40: a removed entity tells each watcher slot 1 (B20.31: the HUD kept a dead submarine camera)");
+    heard().clear(); observers::tellSlot08IfAny(&watched);
+    expect(heard().size() == 2 && heard()[0].slot == 2, "925C90: slot 2 of each watcher");
+}
 u32 g_hostKey = 0, g_hostTeller = 0; int g_hostSlot = 0;
 void hostWatcher() {                                                      // B3: a watcher without a guest object hears through hear()
     reset();
@@ -76,7 +88,7 @@ void hostWatcher() {                                                      // B3:
 }  // namespace
 
 int main() {
-    oneSided(); counting(); order(); unwatchWhileTelling(); detach(); hostWatcher();
+    oneSided(); counting(); order(); unwatchWhileTelling(); detach(); ifAny(); hostWatcher();
     std::printf(g_failed ? "observers: %d failed\n" : "observers: all passed%.0d\n", g_failed);
     return g_failed ? 1 : 0;
 }

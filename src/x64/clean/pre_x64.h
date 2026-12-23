@@ -28,6 +28,7 @@
 #include <utility>
 #include <vector>
 #include "entry.h"
+#include "win_long.h"   // WinLong (B20.9: in its own header, so the runtime units without this PCH have it too)
 #include "guestfn.h"
 #undef A
 #undef AP

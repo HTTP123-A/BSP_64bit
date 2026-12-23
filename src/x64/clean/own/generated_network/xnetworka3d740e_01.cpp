@@ -42,14 +42,11 @@ BSP* cNetworkServer_Construct(BSP* self) {
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
 void enter_A3DCF0(Cpu& c) {
     using namespace plain;
-    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    const Fpu fpu{c};
-    bool carry = false, zero = false;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
     const u32 entry = c.esp;
     u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
-    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
-    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
-    u32 &word34 = memory<u32>(entry - 0x34);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
     word4 = 0xFFFFFFFFu;
     word8 = game::exe::fn::eh::BSP_cNetworkServer_Destruct;
     eax = memory<u32>(x32::g_fs);
@@ -64,87 +61,7 @@ void enter_A3DCF0(Cpu& c) {
     eax = 1;
     word4 = eax;
     memory<u8>(esi + 0x819) = u8(u8(eax));
-    eax = memory<u32>(esi + 0x870);
-    { const u32 result = u32(eax); carry = false; zero = result == 0; }
-    if (carry || zero) goto atA3DE36;
-    eax = memory<u32>(esi + 0x86C);
-    eax = memory<u32>(eax);
-    word1C = ebp;
-    ebp = esi + 0x868;
-    memory<u32>(esi + 0x874) = ebp;
-atA3DD46:
-    memory<u32>(esi + 0x878) = eax;
-    eax = memory<u32>(esi + 0x874);
-    { const u32 result = u32(eax); zero = result == 0; }
-    edi = memory<u32>(ebp + 4);
-    if (zero) goto atA3DD5D;
-    if (eax == ebp) goto atA3DD62;
-atA3DD5D:
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x72);  // LIBCRT_unmatched_00bf6713
-atA3DD62:
-    if (memory<u32>(esi + 0x878) == edi) goto atA3DE35;
-    if (memory<u32>(esi + 0x874) != 0) goto atA3DD7C;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x8C);  // LIBCRT_unmatched_00bf6713
-atA3DD7C:
-    eax = memory<u32>(esi + 0x874);
-    ecx = memory<u32>(esi + 0x878);
-    if (ecx != memory<u32>(eax + 4)) goto atA3DD92;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xA2);  // LIBCRT_unmatched_00bf6713
-atA3DD92:
-    edx = memory<u32>(esi + 0x878);
-    eax = memory<u32>(edx + 8);
-    ecx = memory<u32>(esi + 0x858);
-    word20 = 0;
-    word24 = 0;
-    word28 = 0;
-    word2C = 7;
-    eax += 0xD74u;
-    word30 = eax;
-    word34 = ecx;
-    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
-    enter(c, entry - 0x34, game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xCB);  // NetworkConsoleSend_EnqueuePacket
-    if (memory<u32>(esi + 0x874) != 0) goto atA3DDC9;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xD9);  // LIBCRT_unmatched_00bf6713
-atA3DDC9:
-    edx = memory<u32>(esi + 0x874);
-    eax = memory<u32>(esi + 0x878);
-    if (eax != memory<u32>(edx + 4)) goto atA3DDDF;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xEF);  // LIBCRT_unmatched_00bf6713
-atA3DDDF:
-    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
-    word20 = ecx;
-    ecx = memory<u32>(esi + 0x878);
-    part<float>(word20, 0) = float(fpu.pop());
-    edx = memory<u32>(ecx + 8);
-    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
-    edx += 0xD74u;
-    word24 = edx;
-    enter(c, entry - 0x24, game::exe::fn::network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x114);  // NetworkConsoleSend_RequestDisconnectByIpv4
-    if (memory<u32>(esi + 0x874) != 0) goto atA3DE12;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x122);  // LIBCRT_unmatched_00bf6713
-atA3DE12:
-    eax = memory<u32>(esi + 0x874);
-    ecx = memory<u32>(esi + 0x878);
-    if (ecx != memory<u32>(eax + 4)) goto atA3DE28;
-    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x138);  // LIBCRT_unmatched_00bf6713
-atA3DE28:
-    edx = memory<u32>(esi + 0x878);
-    eax = memory<u32>(edx);
-    goto atA3DD46;
-atA3DE35:
-    ebp = word1C;
-atA3DE36:
-    ecx = memory<u32>(game::exe::var::networkSession);
-    if (ecx == 0) goto atA3DE55;
-    edx = memory<u32>(ecx);
-    eax = memory<u32>(edx + 0x19C);
-    enter(c, entry - 0x18, eax, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x15A);
-    if (u8(eax) == 0) goto atA3DE55;
-    ecx = esi;
-    enter(c, entry - 0x18, game::exe::fn::network::BSP_cNetworkConsole_UnregisterKey, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x165);  // cNetworkConsole_UnregisterKey
-atA3DE55:
-    ecx = esi;
-    enter(c, entry - 0x18, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x16C);  // cNetworkConsole_CloseSockets
+    // No remote clients, registered key or sockets.
     memory<u8>(esi + 0x818) = u8(0);
     ecx = memory<u32>(esi + 0x86C);
     eax = memory<u32>(ecx);

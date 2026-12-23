@@ -215,7 +215,7 @@ void enter_BF6AA6(Cpu& c) {
     u32 &arg1 = memory<u32>(entry + 4), &returnAddress = memory<u32>(entry);
     eax = returnAddress;
     ecx = arg1;
-    eax = u32(_InterlockedExchange(&memory<long>(entry + 8), long(eax)));
+    eax = u32(_InterlockedExchange(&memory<WinLong>(entry + 8), WinLong(eax)));
     { leaveTo(c, entry + 8, eax); return; }
 }
 

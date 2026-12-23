@@ -25,7 +25,7 @@ cbuffer cbWake : register(b3) {
     float4 wkMap;            // foam history: xy = world x, z of texel (0, 0)'s corner, z = texel size (m), w = 1 / (texels * texel size)
     float4 wkMap2;           // CS: xy = shift of the origin since the last run (texels), z = dt (real s), w = real time (s, mod 1024: CS dither, PS foam drift)
     float4 wkDecay;          // CS: xyz = exp(-dt / tau) of thick, thin, slick; w = texels per side
-    float4 wkDiff;           // CS: xyz = D dt / texel^2 of thick, thin, slick; w = unused
+    float4 wkDiff;           // CS: xyz = D dt / texel^2 of thick, thin, slick; w = PS: 1 = smooth read of the history (J1, ocean_v5_wake_smooth)
     float4 wkA[WAKE_MAX];    // xy = bow (world x, z), zw = forward F (unit, the way the ship moves); the turn side is n = (F.y, -F.x)
     float4 wkB[WAKE_MAX];    // x = L, y = B, z = V (m/s), w = k0 = g / V^2
     float4 wkC[WAKE_MAX];    // x = C_K = 0.4 h_bow, y = sigma_h = 0.25 B, z = h_bow, w = h_mid
@@ -425,6 +425,21 @@ float2 wkFarWashT(int i, float x, float y, float age) {
 struct WkSum { float3 hs; float hbMax; float3 armF; float nearF; float nearDir; float2 U; float2 fw; float fwDir; };
 WkSum wkSumZero() { WkSum o; o.hs = 0.0; o.hbMax = 0.2; o.armF = 0.0; o.nearF = 0.0; o.nearDir = 0.0; o.U = 0.0; o.fw = 0.0; o.fwDir = 0.0; return o; }
 float wkAngle(float2 t) { return frac(atan2(t.y, t.x) / WK_PI + 1.0); }   // a direction as angle / pi, 0..1 (mod pi)
+// J1 (22/12, owner: blocky / pixelated battleship foam): an axis stored as angle / pi (0..1, mod pi) is never interpolated as a number (0 and 1
+// are the same axis) and no longer read from the nearest texel (the streaks turned at every texel edge: squares inside the foam). The 4
+// texels of a bilinear footprint are blended as vectors of the DOUBLED angle (an axis, not a direction), w = their weights; angle / pi back.
+float wkAxisBlend(float4 a, float4 w) {
+    float4 s, c; sincos(a * (2.0 * WK_PI), s, c);
+    float2 v = float2(dot(c, w) + 1e-7, dot(s, w));   // + 1e-7: never atan2(0, 0)
+    return frac(atan2(v.y, v.x) / (2.0 * WK_PI) + 1.0);
+}
+// the 4 texels of a bilinear read at uv of an N-texel side: the bilinear weights (Gather order: x (i, j+1), y (i+1, j+1), z (i+1, j),
+// w (i, j)) and the Gather coordinate = the shared corner of those 4 texels (exactly them, whatever the sampler's sub-texel rounding)
+float4 wkGatherW(float2 uv, float N, out float2 corner) {
+    float2 t = uv * N - 0.5, i = floor(t), f = t - i;
+    corner = (i + 1.0) / N;
+    return float4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
+}
 // the per-ship loop of the sea PS (18/12 .. v12): one walk of the ship's trail map per ship and point serves the height, the arms, the
 // flow and the far wash. farWash = 0: the far wash is skipped (the foam history covers the point). The loop PS calls it per pixel;
 // CS_WakeBufCheck calls it as the reference of the wake buffer.

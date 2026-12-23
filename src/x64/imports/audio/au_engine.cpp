@@ -2,7 +2,8 @@
 #define NOMINMAX
 #define AU_FSB_MP3   // fsb.h decoders (needs miniaudio.h first: au_engine.h includes it before fsb.h)
 #include "au_engine.h"
-#include <windows.h>   // QueryPerformanceCounter (late-callback meter)
+#include "aa_mix.h"
+#include <chrono>      // late-callback meter (was QueryPerformanceCounter; steady_clock = QPC on Windows, CLOCK_MONOTONIC on Linux)
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -251,6 +252,7 @@ struct FxNode {
     float env = 0.f;
     std::vector<float> delay;
     size_t dpos = 0;
+    float lp[2] = {}, elp[2] = {}, duck = 1.f, pa[2] = {}, pb[2] = {};   // pa / pb: presence band (AA bus v2b)   // AA bus (type 1001): shelf low-pass state, echo low-pass state, duck gain now
 };
 static void FxProcess(ma_node* node, const float** in, ma_uint32* inCount, float** out, ma_uint32* outCount) {
     FxNode* x = reinterpret_cast<FxNode*>(node);
@@ -282,6 +284,28 @@ static void FxProcess(ma_node* node, const float** in, ma_uint32* inCount, float
             x->dpos = (x->dpos + 1) % len;
             o[i] = a[i] * x->p[3] + d * x->p[4];
         }
+    } else if (x->type == aamix::kAaBusDsp && ch <= 2) {   // AAMIX_1222 AA bus (aa_mix.h): 0 shelf Hz, 1 shelf dB, 2 echo wet, 3 tap 1 ms, 4 tap 2 ms, 5 echo low-pass Hz, 6 duck gain, 7 presence dB (2.2-7 kHz; v2b: the game's AA waves were softened 16.12 at 3.2 kHz, real fire keeps that crack)
+        // first-order high shelf (x + (g - 1) * high part), a two-tap sea echo (sea surface / nearby hulls: 1/3 of a ship length to a few
+        // hundred metres of path difference), low-passed and crossed L/R, and the ducking gain followed with 10 ms attack / 250 ms release
+        const float pr = std::pow(10.f, x->p[7] / 20.f) - 1.f, ka = 1.f - std::exp(-6.2831853f * 7000.f / x->rate), kb = 1.f - std::exp(-6.2831853f * 2200.f / x->rate);
+        const float sh = std::pow(10.f, x->p[1] / 20.f) - 1.f, k = 1.f - std::exp(-6.2831853f * std::clamp(x->p[0], 200.f, 20000.f) / x->rate);
+        const float ke = 1.f - std::exp(-6.2831853f * std::clamp(x->p[5], 200.f, 20000.f) / x->rate), wet = std::clamp(x->p[2], 0.f, 1.f);
+        const size_t t1 = size_t(std::clamp(x->p[3], 1.f, 900.f) * 0.001f * x->rate), t2 = size_t(std::clamp(x->p[4], 1.f, 900.f) * 0.001f * x->rate);
+        const size_t len = (std::max(t1, t2) + 1) * ch; if (x->delay.size() != len) { x->delay.assign(len, 0.f); x->dpos = 0; }
+        const float at = 1.f - std::exp(-1.f / (0.010f * x->rate)), rl = 1.f - std::exp(-1.f / (0.250f * x->rate)), want = std::clamp(x->p[6], 0.f, 1.f);
+        for (ma_uint32 f = 0; f < n; ++f) {
+            x->duck += (want - x->duck) * (want < x->duck ? at : rl);
+            for (uint32_t c = 0; c < ch; ++c) {
+                const float in0 = a[f * ch + c]; x->pa[c] += ka * (in0 - x->pa[c]); x->pb[c] += kb * (in0 - x->pb[c]); const float in = in0 + pr * (x->pa[c] - x->pb[c]);   // presence: 2.2-7 kHz band up p7 dB
+                x->lp[c] += k * (in - x->lp[c]); const float dry = in + sh * (in - x->lp[c]);
+                const uint32_t oc = ch == 2 ? 1 - c : c;
+                const float d1 = x->delay[(x->dpos + len - t1 * ch + oc) % len], d2 = x->delay[(x->dpos + len - t2 * ch + c) % len];
+                x->elp[c] += ke * ((0.6f * d1 + 0.4f * d2) - x->elp[c]);
+                x->delay[x->dpos + c] = dry;
+                o[f * ch + c] = (dry + wet * x->elp[c]) * x->duck;
+            }
+            x->dpos = (x->dpos + ch) % len;
+        }
     } else std::memcpy(o, a, sizeof(float) * n * ch);
     *outCount = n;
 }
@@ -291,15 +315,16 @@ static ma_node_vtable g_fxVtbl = {FxProcess, nullptr, 1, 1, 0};
 // output meter (L 09/12): miniaudio calls this at the end of every ma_engine_read_pcm_frames, on the mixer thread
 static void MeterProcess(void* user, float* out, ma_uint64 frames) {
     Engine* e = static_cast<Engine*>(user);
+    e->lim.process(out, frames, e->opts.channels);   // master limiter (au_limiter.h): untouched while the mix stays within full scale
     const ma_uint64 n = frames * e->opts.channels;
     double s = 0; float pk = e->outPeak;
     for (ma_uint64 i = 0; i < n; ++i) { const float v = out[i]; s += double(v) * v; const float a = v < 0 ? -v : v; if (a > pk) pk = a; }
     e->outSumSq = e->outSumSq + s; e->outSamples = e->outSamples + n; e->outPeak = pk;
     if (e->opts.output == 0 && e->opts.sampleRate) {   // device only: in nrt the caller paces the mixer
-        LARGE_INTEGER q, f; QueryPerformanceCounter(&q); QueryPerformanceFrequency(&f);
-        const int64_t last = e->lastProcQpc; e->lastProcQpc = q.QuadPart;
+        const int64_t q = std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        const int64_t last = e->lastProcQpc; e->lastProcQpc = q;   // nanoseconds
         if (last) {
-            const float gap = float(double(q.QuadPart - last) * 1000.0 / double(f.QuadPart));
+            const float gap = float(double(q - last) * 1e-6);
             const float len = float(double(frames) * 1000.0 / e->opts.sampleRate);
             if (gap > 1.5f * len + 2.f) e->lateCallbacks = e->lateCallbacks + 1;
             if (gap > e->maxGapMs) e->maxGapMs = gap;
@@ -319,6 +344,7 @@ bool Engine::Start(const EngineOpts& o) {
     if (ma_engine_init(&cfg, &eng) != MA_SUCCESS) { lastError = "ma_engine_init failed"; return false; }
     opts.sampleRate = ma_engine_get_sample_rate(&eng);
     opts.channels = ma_engine_get_channels(&eng);
+    lim.init(opts.sampleRate);
     if (!o.wavPath.empty() && o.output != 0) {
         ma_encoder_config ec = ma_encoder_config_init(ma_encoding_format_wav, ma_format_f32, opts.channels, opts.sampleRate);
         wavOn_ = ma_encoder_init_file(o.wavPath.c_str(), &ec, &wav_) == MA_SUCCESS;
@@ -369,6 +395,14 @@ void Engine::ResetState() {
 }
 
 // ---- sounds
+bool Engine::AddPcmSound(uint32_t id, std::vector<float> pcm, uint32_t channels, uint32_t rate, const char* name) {   // AAMIX_1222
+    auto s = std::make_unique<Sound>(); s->id = id; s->mode = 0x2 | 0x10; s->name = name ? name : "";   // FMOD_LOOP_NORMAL | FMOD_3D
+    SubSound sub; sub.channels = channels ? channels : 1; sub.rate = rate ? rate : 48000; sub.frames = uint32_t(pcm.size() / sub.channels);
+    sub.mode = s->mode; sub.hasLoop = true; sub.loopStart = 0; sub.loopEnd = sub.frames;
+    decodedBytes += pcm.size() * sizeof(float); sub.pcm = std::make_shared<std::vector<float>>(std::move(pcm));
+    s->subs.push_back(std::move(sub)); sounds[id] = std::move(s); return true;
+}
+
 bool Engine::LoadSoundBytes(uint32_t id, uint32_t mode, bool stream, const uint8_t* data, size_t bytes, const char* name) {
     auto s = std::make_unique<Sound>();
     s->id = id; s->mode = mode; s->stream = stream; s->name = name ? name : "";
@@ -574,12 +608,13 @@ void* Engine::MakeDspNode(Dsp& d) {
         std::memcpy(d.params, def, sizeof def);
         return n;
     }
-    case 6: case 8: case 17: {   // ECHO, DISTORTION, COMPRESSOR
+    case 6: case 8: case 17: case aamix::kAaBusDsp: {   // ECHO, DISTORTION, COMPRESSOR; the AA bus of aa_mix.h
         auto* n = new FxNode();
         n->type = d.type; n->channels = ch; n->rate = sr;
         if (d.type == 17) { n->p[0] = 0; n->p[1] = 50; n->p[2] = 50; n->p[3] = 0; }
         if (d.type == 8) n->p[0] = 0.5f;
         if (d.type == 6) { n->p[0] = 500; n->p[1] = 0.5f; n->p[2] = 0; n->p[3] = 1; n->p[4] = 1; }
+        if (d.type == aamix::kAaBusDsp) { n->p[7] = 6; n->p[0] = 6500; n->p[1] = -2; n->p[2] = 0.16f; n->p[3] = 95; n->p[4] = 230; n->p[5] = 1800; n->p[6] = 1; }
         ma_node_config c = ma_node_config_init();
         c.vtable = &g_fxVtbl;
         c.pInputChannels = &n->channels; c.pOutputChannels = &n->channels;

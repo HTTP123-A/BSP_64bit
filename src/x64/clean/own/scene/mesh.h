@@ -46,7 +46,7 @@ static_assert(offsetof(Mesh, vertices) == offsetof(mesh_streams::Slots, inside) 
 static_assert(offsetof(Mesh, sphereKnown) == 0x80 && offsetof(Mesh, sphere) == 0x84 && offsetof(Mesh, boxKnown) == 0x94 && offsetof(Mesh, weightMaps) == 0xB0);
 
 inline constexpr u32 kTriangleList = 4;
-inline void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->users)) == 0) callVirtual(object, 0); }
+inline void letGo(CountedObject* object) { if (object && _InterlockedDecrement(reinterpret_cast<WinLong*>(&object->users)) == 0) callVirtual(object, 0); }
 template <class T> void change(Counted<T>& place, T* to) { if (place.get() != to) place.set(to); }
 
 // a section while it is made: appendTo() hands it over

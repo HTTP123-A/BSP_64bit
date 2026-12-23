@@ -1,0 +1,23 @@
+# docs without a status marker / marked current and untouched for 30 days
+# key<TAB>count; counts may only go down (python -B tools/checks/doc_age.py --update)
+nomarker:docs/ROADMAP.md	1
+nomarker:docs/arch/README.md	1
+nomarker:docs/arch/ai.md	1
+nomarker:docs/arch/build_install.md	1
+nomarker:docs/arch/containers_memory.md	1
+nomarker:docs/arch/effects_render.md	1
+nomarker:docs/arch/hud_gui.md	1
+nomarker:docs/arch/lua_bridge.md	1
+nomarker:docs/arch/missiles.md	1
+nomarker:docs/arch/ocean_wake.md	1
+nomarker:docs/arch/planes.md	1
+nomarker:docs/arch/ships_physics.md	1
+nomarker:docs/arch/test_tools.md	1
+nomarker:docs/arch/weapons.md	1
+nomarker:docs/proposals/NEW_FEATURES_1222.md	1
+nomarker:docs/proposals/POST_PORT_PLAN.md	1
+nomarker:docs/proposals/attack_ctl.md	1
+nomarker:docs/proposals/g2_one_tree.md	1
+nomarker:docs/proposals/mouse_clip.md	1
+nomarker:docs/proposals/sea_state_f2.md	1
+nomarker:docs/proposals/ship_wake_design.md	1

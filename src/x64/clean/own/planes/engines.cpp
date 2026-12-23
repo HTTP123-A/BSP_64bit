@@ -1,23 +1,28 @@
 // engines.cpp - what one sees of the engines of a plane: propellers, the fire of a hit engine; and the parts of the model that the flight state moves (rudders, gear, doors, wings).
 #include "air_base.h"
 #include "engine_power.h"
-#include "engine.h"
+#include "engine_effects.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
 #include <cstdio>
 
 namespace game::planes {
-namespace {
-constexpr float kFullTurn = 6.2831855f;
-using Node = void;                                                           // part of a model
-
-void show(const Node* node, float share) { if (node) call(::game::exe::fn::node::setVisibility, node, {share, 0}); }           // 0 = hidden, 1 = whole
-void stopEffect(Counted<CountedObject>& effect) {
+std::span<const Vec3> engineMounts(void* planeClass) {
+    const auto& mounts = at<Vector<Vec3>>(planeClass, 0x148);
+    return {mounts.begin(), static_cast<size_t>(std::max(0, mounts.size()))};
+}
+void stopEngineEffect(Counted<CountedObject>& effect) {
     if (!effect) return;
     call(::game::exe::fn::pointEffect::stopAllParts, effect.get());
     at<u8>(effect.get(), 9) = 1;
     effect.set(nullptr);
 }
+
+namespace {
+constexpr float kFullTurn = 6.2831855f;
+using Node = void;                                                           // part of a model
+
+void show(const Node* node, float share) { if (node) call(::game::exe::fn::node::setVisibility, node, {share, 0}); }           // 0 = hidden, 1 = whole
 
 struct Propeller : Engine {                                                  // a blurred disc while it turns fast, blades while it is slow; each in two copies, the second may be missing (? the model without details)
     Ref<Node> disc[2], blades[2], bentBlades[2], shown[2];
@@ -28,12 +33,12 @@ struct Propeller : Engine {                                                  // 
     void begin() {
         place = placeAtStep = randomBetween(1, 0.0f, kFullTurn);
         isOff = 0;
-        stopEffect(fire);
+        stopEngineEffect(fire);
     }
 };
 AT(Propeller, disc, 0x0C); AT(Propeller, shown, 0x24); AT(Propeller, placeAtStep, 0x3C);
 
-void resetEngine(Engine* e) { e->isOff = 0; stopEffect(e->fire); }           // whole again
+void resetEngine(Engine* e) { e->isOff = 0; stopEngineEffect(e->fire); }           // whole again
 void restartEngine(Engine* e, u32) { callVirtual(e, 2); }
 void markStopped(Engine* e) { e->isOff = 1; }
 void resetPropeller(Propeller* e) {
@@ -137,7 +142,7 @@ void setOnFire(Engine* e, Plane* plane, s32 number) {
     if (e->burns) return;
     if (!e->isOff) callVirtual(e, 3);
     if (plane && plane->sceneNode) {
-        const Vec3 place = at<Vector<Vec3>>(plane->cls.get(), 0x148)[number];
+        const Vec3 place = engineMounts(plane->cls.get())[number];
         CountedObject* kind = at<Ref<CountedObject>>(plane->cls.get(), 0x220).get();
         if (kind) std::atomic_ref(kind->users).fetch_add(1);                 // the call takes one reference
         Counted<CountedObject> made{};

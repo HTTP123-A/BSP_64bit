@@ -2901,83 +2901,83 @@ shifted	RoleState	C0C7A4	-	the CRT copy of 128-byte blocks under memcpy (see its
 shifted	ZoneSearch	BF79F0	-	the C library: memset zeroes plain memory through its own walking pointer (the shell cleared before its owner is made; B10.107 ZoneSearch met the check at the B20 merge)
 shifted	ZoneSearch	C0C90E	-	the C library: memset (fastzero_I) zeroes plain memory through its own walking pointer (the shell cleared before its owner is made; B10.107 ZoneSearch met the check at the B20 merge)
 shifted	ZoneSearch	C0C965	-	the C library: memset (__VEC_memzero) zeroes plain memory through its own walking pointer (the shell cleared before its owner is made; B10.107 ZoneSearch met the check at the B20 merge)
-shiftedopen	Airframe	4134F0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	413920	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	74E210	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	74E270	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	74E290	found when the check came (21.12), not read yet: DESIGN H1 section 13
+shifted	Airframe	4134F0	src/x64/clean/own/planes/plane_state.cpp	p->cockpitPose = status.cockpitPose = Matrix::of({turnFromAngles(tilt, turn, 0.0f), kNoVector}); && p->cockpitInverse = status.cockpitInverse = inverseOf(status.cockpitPose);
+shifted	Airframe	413920	src/x64/clean/own/planes/plane_state.cpp	p->cockpitInverse = status.cockpitInverse = inverseOf(status.cockpitPose);
+shifted	Airframe	74E210	src/x64/clean/own/generated_planes/xplanes6d4370e_01.cpp	return game::planes::statusAt(addressOf(self) - kModeInPlane).state == 7;
+shifted	Airframe	74E270	src/x64/clean/own/generated_planes/xplanes74e230e_01.cpp	&game::planes::statusAt(addressOf(self)).cockpitPose
+shifted	Airframe	74E290	src/x64/clean/own/generated_planes/xplanes74e230e_01.cpp	&game::planes::statusAt(addressOf(self)).cockpitInverse
 shifted	Airframe	7B8140	-	setEngineShare (our body in planes/plane_control.cpp) sums ControlShares.engine[engines] (Plane +BCC: +BD8..+BE7) in a loop unrolled 4 per round from [ecx+0x10-4]; objtrace does not bound the round count and steps on to +C1C (the landing count +C18 among them): engine[] has 4 places, so one round at most, no word of the owner
-shiftedopen	Airframe	7C4DD0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	7C6500	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	7CC580	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	7D03A0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	815680	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	B63D50	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Airframe	C0C7A4	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	BotAim	4142E0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	BotStates	411BB0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	4134F0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	413920	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	419440	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	419510	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	42D5A0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	42D5E0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	431480	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	432ED0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	433800	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	433CB0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	434E50	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	4F9B30	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	CameraMover	85DC80	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Crowding	9E0130	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Crowding	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	DeviceHistory	BF79F0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	DeviceHistory	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	DeviceHistory	C0C965	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	DriveSectors	9E0130	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	DriveSectors	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
+shifted	Airframe	7C4DD0	-	the engine effects of a plane: a loop over +A5C (16 bytes for each engine, the count is the class +5A0, at most 4 engines: +A5C..+A9B); objtrace does not bound the count and steps on to +A9C, +C1C, +C6C, +C7C
+shifted	Airframe	7C6500	src/x64/clean/subst_planes.py	const u32 mode = static_cast<u32>(::game::planes::statusAt(base).state);
+shifted	Airframe	7CC580	-	the engine effects of a plane: a loop over +A5C (16 bytes for each engine, the count is the class +5A0, at most 4 engines: +A5C..+A9B); objtrace does not bound the count and steps on to +A9C, +C1C, +C6C, +C7C
+shifted	Airframe	7D03A0	-	the plane destructor frees 4 lists whose counts lie at +DDC..+DEB (4 rounds); objtrace does not bound the round count and steps on to +DF0
+shifted	Airframe	815680	-	copyWake (ships/wake.cpp) copies the wake owners only; objtrace reaches it with unit +BD0, the wake of a ship (from 815E20 handoffWake), where a plane (a unit of the same family) has its own words; no plane has a wake there
+shifted	Airframe	B63D50	src/x64/clean/own/planes/plane_state.cpp	p->cockpitInverse = status.cockpitInverse = inverseOf(status.cockpitPose);
+shifted	Airframe	C0C7A4	-	memcpy (the CRT copy of 128-byte blocks): objtrace mixes the texts it copies (string copies 9821B3, 98563A, 925EBA, 425F66, A6FCBF) with entity pointers, as for RoleState C0C7A4; no caller copies this part
+shifted	BotAim	4142E0	src/x64/clean/own/generated_ai/xai9fa350e_01.cpp	aim.write(self); && exe::Vector3f_TransformAffinePoint(&self->field_28, &place, &observer_182->field_CC);
+shifted	BotStates	411BB0	src/x64/clean/own/generated_ai/xai411940e_01.cpp	exe::BotStateVector_Reserve(botStateVector, 16); && names.rememberBlock(ai::stateVectorOf(self));
+shifted	CameraMover	4134F0	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	413920	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	419440	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	419510	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	42D5A0	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	42D5E0	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	431480	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	432ED0	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	433800	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	433CB0	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	434E50	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	4F9B30	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	CameraMover	85DC80	src/x64/clean/own/camera64.cpp	camera_input::lend(x32::gp(camera)); && camera_input::takeBack(x32::gp(camera)); && camera_input::publish(camera);
+shifted	Crowding	9E0130	-	the navigation block destructor walks its tables +404 (count +400) and +608 (count +604), 128 places each (up to +807); objtrace does not bound the counts and steps on to the words behind
+shifted	Crowding	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	DeviceHistory	BF79F0	-	the C library memset (its walking pointer): called only by the input device constructors A943D0 / A95D70 / A962F0 / A9A290, which clear the two histories (+C and +10C, 0x100 bytes each) before the owner is made; objtrace does not bound the length
+shifted	DeviceHistory	C0C90E	-	the C library memset (its walking pointer): called only by the input device constructors A943D0 / A95D70 / A962F0 / A9A290, which clear the two histories (+C and +10C, 0x100 bytes each) before the owner is made; objtrace does not bound the length
+shifted	DeviceHistory	C0C965	-	the C library memset (its walking pointer): called only by the input device constructors A943D0 / A95D70 / A962F0 / A9A290, which clear the two histories (+C and +10C, 0x100 bytes each) before the owner is made; objtrace does not bound the length
+shifted	DriveSectors	9E0130	-	the navigation block destructor walks its tables +404 (count +400) and +608 (count +604), 128 places each (up to +807); objtrace does not bound the counts and steps on to the words behind
+shifted	DriveSectors	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
 shifted	EnginePower	7C4470	src/x64/clean/own/planes/plane_fx_component_step.cpp	call(fn::other::BSP_EffectVector_Construct_00D05AB8, sound); && collectSounds(self, power);
 shifted	EnginePower	7DDDE0	-	Vector3_FillOne writes 1, 1, 1 through its argument: objtrace reaches it with Engines +18 (throttle, throttleRate, target) only from the exe constructor 7CD520, whose row beginEngines does not call it and writes those words into the owner (power.throttle = power.target = power.throttleRate = power.changeDelay = 1); 7C4470 gives it +14/+20 of a sound record (ignored words)
 shifted	EnginePower	7DDE00	-	PlaneSubRecord_InitDefaults writes 1, 0, 0 through its argument: objtrace reaches it with Engines +24 (changeDelay) only from the exe constructor 7CD520, whose row beginEngines does not call it and sets the owner's changeDelay
 shifted	EnginePower	7E1B30	src/x64/clean/own/planes/plane_fx_component_step.cpp	lend((publishSounds(engines, owner), native64::shellAddress(engines)), sizeof(Engines)) && ~SoundMeeting() { collectSounds(self, power); } && call(fn::other::BSP_EffectHolder_StopEffectC_007e1b30, &self->engine);
 shifted	EnginePower	7E2240	src/x64/clean/own/planes/plane_fx_component_step.cpp	publishSounds(self, powerOf(self)); && const ::game::watch::Lend meeting(native64::shellAddress(self), sizeof(Engines)); && call(fn::other::BSP_EffectVector_Destruct_00D05AB8, sound);
-shiftedopen	Estimate	415690	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Estimate	810900	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Estimate	81ED40	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Estimate	825F20	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Estimate	C0C7A4	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Gun	A6FD10	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Gun	C0C7A4	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	MouseTravel	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Neighbours	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	PlanChoice	9DBDF0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	PlanChoice	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	RangeCurve	6F35E0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	6E0860	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	6E17D0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	927D20	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	927E50	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	A6FD10	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SquadronRecord	C0C7A4	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Station	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Steering	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	SteeringBackup	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Threat	6F35E0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Threat	954940	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	ThrottleCosts	BF79F0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	952530	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	9E4330	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	9E8EF0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	9E9100	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	9E9740	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	TubeCache	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	UnitState	953CC0	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	UnitState	A6FD10	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	UnitState	C0C7A4	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	Wake	41CC80	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	WarningClock	952530	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	WarningClock	9E4330	found when the check came (21.12), not read yet: DESIGN H1 section 13
-shiftedopen	WarningClock	C0C90E	found when the check came (21.12), not read yet: DESIGN H1 section 13
+shifted	Estimate	415690	src/x64/clean/own/ships/helm.cpp	auto record = lever; && rateLimit(&record, target, seconds);
+shifted	Estimate	810900	src/x64/clean/own/ships/helm.cpp	auto record = lever; && rateLimit(&record, target, seconds);
+shifted	Estimate	81ED40	src/x64/clean/subst_own.py	::ships::beginEstimate(reinterpret_cast<void*>(static_cast<uintptr_t>(s)));
+shifted	Estimate	825F20	src/x64/clean/own/generated_ships/xships825f20z_01.cpp	const auto& estimate = ::ships::estimateOf(shipUnit);
+shifted	Estimate	C0C7A4	-	memcpy (the CRT copy of 128-byte blocks): objtrace mixes the texts it copies (string copies 9821B3, 98563A, 925EBA, 425F66, A6FCBF) with entity pointers, as for RoleState C0C7A4; no caller copies this part
+shifted	Gun	A6FD10	-	the Lua string hash (luaS_newlstr) reads a text byte by byte: objtrace mixes the texts with entity pointers (A67A37), as for RoleState A6FD10; it is given no such part
+shifted	Gun	C0C7A4	-	memcpy (the CRT copy of 128-byte blocks): objtrace mixes the texts it copies (string copies 9821B3, 98563A, 925EBA, 425F66, A6FCBF) with entity pointers, as for RoleState C0C7A4; no caller copies this part
+shifted	MouseTravel	C0C90E	-	the C library memset (its walking pointer): called only by the input device constructors A943D0 / A95D70 / A962F0 / A9A290, which clear the two histories (+C and +10C, 0x100 bytes each) before the owner is made; objtrace does not bound the length
+shifted	Neighbours	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	PlanChoice	9DBDF0	src/x64/clean/own/ai/path_nodes.cpp	*Choice::owners().make(Choice::key(navigation)) = {&first, &second};
+shifted	PlanChoice	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	RangeCurve	6F35E0	-	GarrisonEntry_CopyConstruct: another class (0x64 bytes) with the same class table CEDDA0 as the threat (identical tables folded); its +18 (64 bytes), +58, +5C, +60 are its own words, no threat is made here
+shifted	SquadronRecord	6E0860	src/x64/clean/own/planes/squadron_orders.cpp	recordOf(s).home = home; && setRef(s->home, home);
+shifted	SquadronRecord	6E17D0	src/x64/clean/own/lanec_ships/xships6dfd70_01.cpp	game::planes::homeEnded(self);
+shifted	SquadronRecord	927D20	-	a loop of 9 role slots (+1AC.. / +188.., 4 bytes each, to +1D0 / +1AC); objtrace does not bound the round count and steps on to the squadron words +3B8..+3E8
+shifted	SquadronRecord	927E50	-	a loop of 9 role slots (+1AC.. / +188.., 4 bytes each, to +1D0 / +1AC); objtrace does not bound the round count and steps on to the squadron words +3B8..+3E8
+shifted	SquadronRecord	A6FD10	-	the Lua string hash (luaS_newlstr) reads a text byte by byte: objtrace mixes the texts with entity pointers (A67A37), as for RoleState A6FD10; it is given no such part
+shifted	SquadronRecord	C0C7A4	-	memcpy (the CRT copy of 128-byte blocks): objtrace mixes the texts it copies (string copies 9821B3, 98563A, 925EBA, 425F66, A6FCBF) with entity pointers, as for RoleState C0C7A4; no caller copies this part
+shifted	Station	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	Steering	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	SteeringBackup	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	Threat	6F35E0	-	GarrisonEntry_CopyConstruct: another class (0x64 bytes) with the same class table CEDDA0 as the threat (identical tables folded); its +18 (64 bytes), +58, +5C, +60 are its own words, no threat is made here
+shifted	Threat	954940	src/x64/clean/own/ai/gun_ring.cpp	void clearDamageProfile(RangeCurve* curve) { CurveWork(curve).value->values.fill(0); }
+shifted	ThrottleCosts	BF79F0	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	TubeCache	952530	-	curveReach (ai/gun_ring.cpp) reads only the range curve it is given (CurveWork); the exe loop walks 60 values down from +E4 of the curve (brain +1FD8), objtrace does not bound it and steps on to these words
+shifted	TubeCache	9E4330	-	the drive sectors of the navigation block constructor (12 records of 0x2C from block +808, up to +A17, brain +810..+A1F): objtrace does not bound the loop and steps on into the brain words behind
+shifted	TubeCache	9E8EF0	-	a vector insert of the library (shared/library_arrays.inc): reached with brain +ACC / +ADC (bow / stern tubes) only from the exe code of the row 9E97B0 findTubes (ai/submarine_attack.cpp), whose body fills the owner TubeList and no longer calls it
+shifted	TubeCache	9E9100	-	a vector insert of the library (shared/library_arrays.inc): reached with brain +ACC / +ADC (bow / stern tubes) only from the exe code of the row 9E97B0 findTubes (ai/submarine_attack.cpp), whose body fills the owner TubeList and no longer calls it
+shifted	TubeCache	9E9740	-	a vector insert of the library (shared/library_arrays.inc): reached with brain +ACC / +ADC (bow / stern tubes) only from the exe code of the row 9E97B0 findTubes (ai/submarine_attack.cpp), whose body fills the owner TubeList and no longer calls it
+shifted	TubeCache	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
+shifted	UnitState	953CC0	src/x64/clean/own/ships/ship_life.cpp	auto& fire = ::units::stateOf(unit).fire; && if (auto& locked = ::units::stateOf(unit).lockedWeapons;
+shifted	UnitState	A6FD10	-	the Lua string hash (luaS_newlstr) reads a text byte by byte: objtrace mixes the texts with entity pointers (A67A37), as for RoleState A6FD10; it is given no such part
+shifted	UnitState	C0C7A4	-	memcpy (the CRT copy of 128-byte blocks): objtrace mixes the texts it copies (string copies 9821B3, 98563A, 925EBA, 425F66, A6FCBF) with entity pointers, as for RoleState C0C7A4; no caller copies this part
+shifted	Wake	41CC80	src/x64/clean/own/ships/wake.cpp	auto lock = shellAddress(wakeOf(shell).lock); && thiscall<void, exe::fn::effects::endLock>(&lock);
+shifted	WarningClock	952530	-	curveReach (ai/gun_ring.cpp) reads only the range curve it is given (CurveWork); the exe loop walks 60 values down from +E4 of the curve (brain +1FD8), objtrace does not bound it and steps on to these words
+shifted	WarningClock	9E4330	-	the drive sectors of the navigation block constructor (12 records of 0x2C from block +808, up to +A17, brain +810..+A1F): objtrace does not bound the loop and steps on into the brain words behind
+shifted	WarningClock	C0C90E	-	the C library memset (its walking pointer, the length not bounded by objtrace): called only by the navigation block constructor 9E4330, which clears +4 (0x41 bytes) and +46 (0x100 bytes) before any owner of the block is made
 code	DirectorSettings	71C000	722000
 code	DirectorSettings	80DC70	80DC90
 code	DirectorSettings	835000	836EB0
@@ -3299,6 +3299,7 @@ endpointroot	CE3CD4	Observer: the watcher end (and the 132 classes made from the
 endpointroot	CECCC8	ObserversWatched: the watched end
 endpointlink	CF7E64	the link record (0x10: class table, watched, watcher, count of registrations)
 endpointvar	E198E4	the telling list: the links a message is on its way to just now
+endpointlock	694280	the lock of the links: whoever takes it reads the links (the count at +8) inline, 925C40 / 9255F0 / 9273A0 (B20.31)
 code	ObserverEndpoint	693550	696430	the registry (lock owner, register, unregister, find, detach, end, tell)
 # the readers and the registry (B2a 22.12, moved in B2b 22.12): the bodies that run there keep the links as host objects (own/shared/observers.cpp), or no caller is left
 endpoint	6934D0	-	never called: no call (E8/E9) and no pointer to it anywhere in the exe (22.12)
@@ -3353,6 +3354,10 @@ endpoint	696330	src/x64/clean/own/shared/observers.cpp	void tellSlot04(Endpoint*
 endpoint	696340	src/x64/clean/own/shared/observers.cpp	void tellSlot08(Endpoint* self) { tellEach(self, 2); }
 endpoint	696350	src/x64/clean/own/shared/observers.cpp	void tellAll(Endpoint* self, u32 what, u32 detail) {&&tellLocked(keyOf(self)
 endpoint	925C90	src/x64/clean/own/shared/observers.cpp	void tellSlot08IfAny(Endpoint* self) { if (count(self) != 0) tellEach(self, 2); }
+endpoint	694840	-	never called: a jump to the lock getter 694280, no call (E8/E9) and no pointer to it anywhere in the exe (22.12)
+endpoint	9255F0	src/x64/clean/own/shared/observers.cpp	bool hasWatchers(Endpoint* self) { return count(self) != 0; }
+endpoint	925C40	src/x64/clean/own/shared/observers.cpp	void tellSlot04IfAny(Endpoint* self) { if (count(self) != 0) tellEach(self, 1); }
+endpoint	9273A0	src/game/world/game_world/src/gw_game32.cpp	entity_event_flush_9273a0(e)&&@src/game/world/game_world/src/gw_world2.h:call_v(e, ::game::exe::fn::other::BSP_ObserverEndpoint_NotifySlot04IfAny, o, {});
 endpoint	A2C230	-	isPatrollingTo reads the place of a move command (+8..+13); objtrace also places an attack command there, whose observer +8 has its links count at +10
 endpoint	A2D440	src/x64/clean/own/ai/group.cpp	if (::game::observers::count(group) > 0) tellObservers(group);
 endpoint	CCD6A0	-	publishes the guest telling list at start: unused since B2b (the host one is telling())
@@ -3490,3 +3495,28 @@ shifted	RoleState	6E6670	-	a method of the target watcher (CF938C / CF9348), rea
 shifted	RoleState	6E6B10	-	a method of the target watcher (CF938C / CF9348), reached here with a role owner + 2B0: since B3 (22.12) its callers on a role owner (77CE60, 77D270, 77E380, 77FAD0, 9813A0, 6F4D10) ask the owner or hand it a guest copy (units::attackerWatcherAt); its other callers pass other watchers
 shifted	RoleState	77CD80	-	a method of the target watcher (CF938C / CF9348), reached here with a role owner + 2B0: since B3 (22.12) its callers on a role owner (77CE60, 77D270, 77E380, 77FAD0, 9813A0, 6F4D10) ask the owner or hand it a guest copy (units::attackerWatcherAt); its other callers pass other watchers
 shifted	RoleState	9813A0	src/x64/clean/subst_ship_parts.py	const u16 oid = ::units::roleOf(u).lastHit.attackerId; && const u32 c = ::units::attackerOf(u);
+shifted	CrewTarget	521EA0	-	resolves or reads the target record it is handed; every caller that holds a moved one runs as ours and hands the owner's record or a LentTarget copy (traced_users.tsv explains each caller)
+shifted	DirectorOrders	521EA0	-	resolves or reads the target record it is handed; every caller that holds a moved one runs as ours and hands the owner's record or a LentTarget copy (traced_users.tsv explains each caller)
+shifted	CrewTarget	59BD20	-	resolves or reads the target record it is handed; every caller that holds a moved one runs as ours and hands the owner's record or a LentTarget copy (traced_users.tsv explains each caller)
+shifted	CrewTarget	8FE170	-	resolves or reads the target record it is handed; every caller that holds a moved one runs as ours and hands the owner's record or a LentTarget copy (traced_users.tsv explains each caller)
+shifted	CrewTarget	8FE2A0	-	resolves or reads the target record it is handed; every caller that holds a moved one runs as ours and hands the owner's record or a LentTarget copy (traced_users.tsv explains each caller)
+shifted	DirectorOrders	6944C0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	6944C0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	694850	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	694850	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	6949D0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	6949D0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	695830	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	695830	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	695870	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	695870	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	6CDD70	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	6CEED0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	7E0F20	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	7E0F20	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorOrders	7E11D0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorProgress	7E11D0	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorSettings	695870	-	observer code: this/edx is an observer (its own words: +0 table, +4..+C its edge vector, +14 the watched object, +18 a count); objtrace reaches it with the watcher of a director (+1C) and with the watchers of a plane at +3C/+5C (7E14ED lea esi,[ebx+0x3c]; 7E11EF lea esi,[ebx+0x5c]) that it mixes with a director, so its words fall on director offsets; no director word
+shifted	DirectorShipSettings	720180	-	the loop that makes the ten paths (72041C mov [edi],eax, stride 4): objtrace counts the pointer on past +1CC; our base constructor (director_life.cpp) writes base words only, the derived owners begin in 8366D0 / 84D810 / 8363E0
+shifted	DirectorSquadron	720180	-	the loop that makes the ten paths (72041C mov [edi],eax, stride 4): objtrace counts the pointer on past +1CC; our base constructor (director_life.cpp) writes base words only, the derived owners begin in 8366D0 / 84D810 / 8363E0
+shifted	DirectorTargetRule	720180	-	the loop that makes the ten paths (72041C mov [edi],eax, stride 4): objtrace counts the pointer on past +1CC; our base constructor (director_life.cpp) writes base words only, the derived owners begin in 8366D0 / 84D810 / 8363E0

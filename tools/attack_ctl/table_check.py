@@ -1,9 +1,11 @@
-"""table_check.py [--write] [--selftest] - the attack_ctl table of the game (steps 1-3: dive / glide bombing with our push-over, torpedo run).
+"""table_check.py [--write] [--selftest] - the attack_ctl table of the game (steps 1-3: dive / glide bombing with our push-over, torpedo run;
+the bomb choice: the classes that bomb level and never dive).
 
 Source: params.tsv + results.tsv (tune.py: role dive = NewDive with the push-over of step 2, role torpedo = NewTorpedo of step 3), scale.tsv
 (the one map-scale factor: dive / drop speeds x speed_scale; heights and ranges are machine metres and stay).
 A class goes into the table only when its tuned controller beats the old path in tune.py's test (dive: score above the B20 exe path;
-torpedo: hits above the exe surrogate); the others keep the exe logic.
+torpedo: hits above the exe surrogate); the others keep the exe logic. level.tsv (role level): the classes whose bombs go level (own row 7EE8F0,
+script PilotBomb), from history; their Type in vehicleclasses.lua must be one the exe sends into the dive (TorpedoBomber, a recon plane).
 Writes (--write) src/x64/clean/own/ai/attack_ctl.tsv and the compiled copy src/x64/clean/own/ai/attack_ctl_table.h.
 
 Checks (exit 1 on a fault):
@@ -13,11 +15,14 @@ Checks (exit 1 on a fault):
   3. every class of the table, flown in sim.py with its row (300 scenarios, seed 5), releases in >= 80 % of the attacks, never flies into the
      sea (crash = below 2 m), and hits more often than the old path (dive: B20 exe OriginalDive; torpedo: OriginalTorpedo) on the same
      scenarios;
+  3b. a level class is of a Type the exe gives the dive (TorpedoBomber, SmallReconPlane, LargeReconPlane: not LevelBomber, which bombs level
+     already, and not DiveBomber / Fighter / Kamikaze, which dive) and the row's type is the class's Type in vehicleclasses.lua;
   4. validate.py: the simulator still reproduces flight ATK_REF2 (kinematics, limits, release / no release 10 of 10), our rules flown from
      the recorded starts release and stay out of the sea, and our glide in flight ATK_B20 agrees with the simulator (check 5).
 --selftest: the real table passes, and these plants fail: a number outside its box, a hand edit of the header, a dive row whose release
 height window cannot be reached (h_rel under h_min), a torpedo row with an empty range window (r_hi under r_lo), a torpedo row inside its
-box that cannot release in sim (release window 1 m wide: check 3), a torpedo run aimed 5 m under the sea from a recorded start (validate.py check 4),
+box that cannot release in sim (release window 1 m wide: check 3), a dive bomber (SBD) in the level list and a level row whose type is not
+its class's (check 3b), a torpedo run aimed 5 m under the sea from a recorded start (validate.py check 4),
 flight ATK_B20 declared as aimed at the ship (validate.py check 5b: the B20.0 glide aimed at the exe's aim point) and with the throw share
 0.75 instead of the 1.0 it flew (checks 5a / 5c), the simulator's brakes at the ATK_REF2 constant 13 (check 5d: 72 m/s where the game held 64)."""
 import csv
@@ -34,11 +39,14 @@ import validate   # noqa: E402
 
 REPO = HERE.parent.parent
 TSV = REPO / 'src/x64/clean/own/ai/attack_ctl.tsv'
+LEVEL = HERE / 'level.tsv'
+LEVEL_TYPES = ('TorpedoBomber', 'SmallReconPlane', 'LargeReconPlane')   # the Types the exe sends into the dive with bombs (kind not 10h)
 HDR = REPO / 'src/x64/clean/own/ai/attack_ctl_table.h'
-COLS = {'dive': ('gamma', 'h_rel', 'h_min', 'v_dive', 'tol', 'turn_r', 'push_rate', 'push_acc', 'pitch_acc'), 'torpedo': ('h_drop', 'v_drop', 'r_lo', 'r_hi', 'gamma_d')}
+COLS = {'dive': ('gamma', 'h_rel', 'h_min', 'v_dive', 'tol', 'turn_r', 'push_rate', 'push_acc', 'pitch_acc'), 'torpedo': ('h_drop', 'v_drop', 'r_lo', 'r_hi', 'gamma_d'),
+        'level': ('type',)}
 FMT = {'gamma': '%.3f', 'h_rel': '%.1f', 'h_min': '%.1f', 'v_dive': '%.1f', 'tol': '%.2f', 'turn_r': '%.1f', 'push_rate': '%.4f', 'push_acc': '%.4f',
        'pitch_acc': '%.4f',
-       'h_drop': '%.1f', 'v_drop': '%.1f', 'r_lo': '%.1f', 'r_hi': '%.1f', 'gamma_d': '%.3f'}
+       'h_drop': '%.1f', 'v_drop': '%.1f', 'r_lo': '%.1f', 'r_hi': '%.1f', 'gamma_d': '%.3f', 'type': '%s'}
 DERIVED = ('h_min', 'turn_r', 'push_rate', 'push_acc', 'pitch_acc')   # from the box / the class (sim.Plane), not tuned
 SPEEDS = ('v_dive', 'v_drop')           # x speed_scale in the game (kSpeedScale) and in the check's flights
 N, SEED = 300, 5
@@ -74,6 +82,8 @@ def rows():
                             push_rate=pl.qdown, push_acc=pl.qacc_down, pitch_acc=pl.qacc))
         elif role == 'torpedo' and s['new'][1] > s['exe'][1]:
             out.append(dict(p, role=role, cls=cid))
+    for r in csv.DictReader((l for l in open(LEVEL) if not l.startswith('#')), delimiter='\t'):
+        out.append(dict(role='level', cls=int(r['class']), plane=r['plane'], type=r['type']))
     return out
 
 
@@ -95,6 +105,9 @@ def text(rs, scale):
          '// pushAcc, pitchAcc = the push-over as the game flies it (sim.Plane qdown, qacc_down, qacc: rad/s, rad/s^2; the predictor pushOver).',
          '// Torpedo (own run in the torpedo task): hDrop = drop height (m), vDrop = drop speed (m/s), rLo / rHi = release range window to the',
          '// torpedo intercept point (m), gammaD = descent slope (rad).',
+         '// Level (the bomb choice, own row 7EE8F0 and script PilotBomb; attack_ctl_level.h): with bombs a class listed bombs level (the exe\'s',
+         '// level-bomb order E08F28, as its LevelBomber planes) and never gets the dive order E08F20; with a torpedo it keeps the torpedo order',
+         '// (tools/attack_ctl/level.tsv: the history of each class).',
          '#pragma once',
          'namespace attack_ctl {',
          'inline constexpr float kSpeedScale = %.3ff;' % scale,
@@ -111,6 +124,11 @@ def text(rs, scale):
     for r in rs:
         if r['role'] == 'torpedo':
             h.append('    {%d, %sf, %sf, %sf, %sf, %sf},   // %s' % ((r['cls'],) + tuple(FMT[c] % r[c] for c in COLS['torpedo']) + (r['plane'],)))
+    h.append('};')
+    h.append('inline constexpr unsigned kLevelClasses[] = {')
+    for r in rs:
+        if r['role'] == 'level':
+            h.append('    %d,   // %s (%s)' % (r['cls'], r['plane'], r['type']))
     h += ['};', '}  // namespace attack_ctl', '']
     return tsv.getvalue(), '\n'.join(h)
 
@@ -150,8 +168,16 @@ def check(tsv_text, hdr_text, want, fly_rows=True, show=True, only=None):
         bad.append('attack_ctl.tsv: speed_scale %s missing or outside 0.3-1.0' % scale)
         scale = 1.0
     C = classes.read(scale=scale)
+    T = classes.types()
     for r in rs:
         role, cid = r['role'], r['class']
+        if role == 'level':                                                     # check 3b
+            have_type = T.get(int(cid))
+            if have_type != r['type']:
+                bad.append('level class %s %s: type %s, vehicleclasses.lua says %s' % (cid, r['plane'], r['type'], have_type))
+            if have_type not in LEVEL_TYPES:
+                bad.append('level class %s %s: Type %s is not one the exe sends into the dive (%s)' % (cid, r['plane'], have_type, ', '.join(LEVEL_TYPES)))
+            continue
         for p in COLS[role]:
             if p in DERIVED:
                 continue
@@ -218,7 +244,9 @@ def main(av):
                   'a hand edit of the header': (have[0], have[1].replace('{', '{ ', 1) + '// edited\n', {}),
                   'an empty dive release window': (edit(have[0], 'dive', dive['class'], 'h_rel', '100.0'), have[1], {}),
                   'an empty torpedo range window': (edit(have[0], 'torpedo', torp['class'], 'r_hi', '%.1f' % (float(torp['r_lo']) - 10)), have[1], {}),
-                  'a torpedo row that cannot release in sim': (narrow, have[1], {'only': {('torpedo', torp['class'])}})}
+                  'a torpedo row that cannot release in sim': (narrow, have[1], {'only': {('torpedo', torp['class'])}}),
+                  'a dive bomber (SBD) in the level list': (have[0] + 'level\t108\tSBD\tDiveBomber\n', have[1], {}),
+                  'a level row whose type is not its class\'s': (edit(have[0], 'level', 162, 'type', 'LevelBomber'), have[1], {})}
         for name, (a, b, kw) in plants.items():
             same = (a, b) if name != 'a hand edit of the header' else want      # the plants other than the hand edit test the rows only
             if not check(a, b, same, fly_rows=bool(kw), show=False, **kw):
@@ -259,6 +287,36 @@ def main(av):
             print('table_check selftest: the plant "no ground avoidance in the simulator (validate 5g)" was not caught')
             return 1
         flights['no ground avoidance in the simulator (validate 5g)'] = None
+        keep = sim.PILOT_GROUND                       # plant of check 4: the pilot keeps its avoid-zone map under the run (76 m off Midway)
+        sim.PILOT_GROUND = 76.0
+        try:
+            caught = not validate.new_rules(validate.tracks(), classes.read(scale=1.0))
+        finally:
+            sim.PILOT_GROUND = keep
+        if not caught:
+            print('table_check selftest: the plant "the pilot\'s avoid-zone map under the torpedo run (validate 4)" was not caught')
+            return 1
+        flights['the pilot\'s avoid-zone map under the torpedo run (validate 4)'] = None
+        keep = sim.PILOT_SHIP_AVOID                   # plant of check 4: the pilot climbs over its target from 600 m on the final run
+        sim.PILOT_SHIP_AVOID = 600.0
+        try:
+            caught = not validate.new_rules(validate.tracks(), classes.read(scale=1.0))
+        finally:
+            sim.PILOT_SHIP_AVOID = keep
+        if not caught:
+            print('table_check selftest: the plant "the pilot avoids its target ship on the final run (validate 4)" was not caught')
+            return 1
+        flights['the pilot avoids its target ship on the final run (validate 4)'] = None
+        keep = sim.PILOT_MARGIN                       # plant of check 4: the pilot keeps a flying boat's ground margin (45 m) on the final run
+        sim.PILOT_MARGIN = 45.0
+        try:
+            caught = not validate.new_rules(validate.tracks(), classes.read(scale=1.0))
+        finally:
+            sim.PILOT_MARGIN = keep
+        if not caught:
+            print('table_check selftest: the plant "the pilot\'s ground margin on the final run (validate 4)" was not caught')
+            return 1
+        flights['the pilot\'s ground margin on the final run (validate 4)'] = None
         keep = sim.BRAKE_K                            # plant of check 5d: the ATK_REF2 brake constant (held 72 m/s where the game held 64)
         sim.BRAKE_K = 13.0
         try:

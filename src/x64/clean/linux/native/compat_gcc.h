@@ -62,6 +62,10 @@ inline int vsnprintf_s(char* to, size_t size, size_t most, const char* form, va_
     const int n = std::vsnprintf(to, room, form, list);
     return n < 0 || static_cast<size_t>(n) >= room ? (to[room - 1] = 0, -1) : n;
 }
+// sprintf_s (both forms; B20.5 own/weapons/parts/weapon_groups.cpp uses it without windows.h). inc/windows.h has the same two under BSP_COMPAT_SPRINTF_S
+#define BSP_COMPAT_SPRINTF_S 1
+inline int sprintf_s(char* d, size_t n, const char* f, ...) { va_list a; va_start(a, f); const int r = std::vsnprintf(d, n, f, a); va_end(a); return r; }
+template <size_t N> inline int sprintf_s(char (&d)[N], const char* f, ...) { va_list a; va_start(a, f); const int r = std::vsnprintf(d, N, f, a); va_end(a); return r; }
 template <class... A> inline int sscanf_s(const char* text, const char* form, A... out) { return std::sscanf(text, form, out...); }   // own/ reads numbers only (no %s %c %[ with sizes)
 #define _SH_DENYNO 0x40
 inline FILE* _fsopen(const char* name, const char* mode, int /*share: Linux has no share modes*/) {   // also takes the game's "a\\b" paths
@@ -71,13 +75,23 @@ inline FILE* _fsopen(const char* name, const char* mode, int /*share: Linux has 
     return std::fopen(path, mode);
 }
 #define _countof(a) (sizeof(a) / sizeof((a)[0]))
-static inline long _InterlockedIncrement(volatile long* p) { return __atomic_add_fetch(reinterpret_cast<volatile int32_t*>(p), 1, __ATOMIC_SEQ_CST); }
-static inline long _InterlockedDecrement(volatile long* p) { return __atomic_sub_fetch(reinterpret_cast<volatile int32_t*>(p), 1, __ATOMIC_SEQ_CST); }
-static inline long _InterlockedExchangeAdd(volatile long* p, long v) { return __atomic_fetch_add(reinterpret_cast<volatile int32_t*>(p), static_cast<int32_t>(v), __ATOMIC_SEQ_CST); }
-static inline long _InterlockedExchange(volatile long* p, long v) { return __atomic_exchange_n(reinterpret_cast<volatile int32_t*>(p), static_cast<int32_t>(v), __ATOMIC_SEQ_CST); }
-static inline long _InterlockedCompareExchange(volatile long* p, long v, long c) { int32_t e = static_cast<int32_t>(c); __atomic_compare_exchange_n(reinterpret_cast<volatile int32_t*>(p), &e, static_cast<int32_t>(v), false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return e; }
-static inline unsigned char _BitScanReverse(unsigned long* i, unsigned long v) { if (!v) return 0; *i = 31 - __builtin_clz(static_cast<unsigned>(v)); return 1; }
-static inline unsigned char _BitScanForward(unsigned long* i, unsigned long v) { if (!v) return 0; *i = __builtin_ctz(static_cast<unsigned>(v)); return 1; }
+#define BSP_INT32_INTERLOCKED 1   // k32_posix.h: these are here
+// MSVC intrinsics with the widths of Windows: its long / unsigned long are 4 bytes (LONG, DWORD), so int32_t / uint32_t here (WinLong of
+// pre_x64.h). A bare long (8 bytes on Linux) does not fit any more: the compiler stops instead of touching 8 bytes of a 4-byte game word.
+static inline int32_t _InterlockedIncrement(volatile int32_t* p) { return __atomic_add_fetch(p, 1, __ATOMIC_SEQ_CST); }
+static inline int32_t _InterlockedDecrement(volatile int32_t* p) { return __atomic_sub_fetch(p, 1, __ATOMIC_SEQ_CST); }
+static inline int32_t _InterlockedExchangeAdd(volatile int32_t* p, int32_t v) { return __atomic_fetch_add(p, v, __ATOMIC_SEQ_CST); }
+static inline int32_t _InterlockedExchange(volatile int32_t* p, int32_t v) { return __atomic_exchange_n(p, v, __ATOMIC_SEQ_CST); }
+static inline int32_t _InterlockedCompareExchange(volatile int32_t* p, int32_t v, int32_t c) { __atomic_compare_exchange_n(p, &c, v, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return c; }
+// The same on 4 bytes for a long*: the oracle runtime's rt/x32lift.h (not in this tree) and the 32-bit DLL sources (src/game, their host
+// counters) pass long*. Only the low 4 bytes are touched, as Windows does: the numbers stay those of Windows.
+static inline int32_t _InterlockedIncrement(volatile long* p) { return __atomic_add_fetch(reinterpret_cast<volatile int32_t*>(p), 1, __ATOMIC_SEQ_CST); }   // lp64-ok: 4 bytes of a long*
+static inline int32_t _InterlockedDecrement(volatile long* p) { return __atomic_sub_fetch(reinterpret_cast<volatile int32_t*>(p), 1, __ATOMIC_SEQ_CST); }   // lp64-ok: 4 bytes of a long*
+static inline int32_t _InterlockedExchangeAdd(volatile long* p, int32_t v) { return __atomic_fetch_add(reinterpret_cast<volatile int32_t*>(p), v, __ATOMIC_SEQ_CST); }   // lp64-ok: 4 bytes of a long*
+static inline int32_t _InterlockedExchange(volatile long* p, int32_t v) { return __atomic_exchange_n(reinterpret_cast<volatile int32_t*>(p), v, __ATOMIC_SEQ_CST); }   // lp64-ok: 4 bytes of a long*
+static inline int32_t _InterlockedCompareExchange(volatile long* p, int32_t v, int32_t c) { __atomic_compare_exchange_n(reinterpret_cast<volatile int32_t*>(p), &c, v, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return c; }   // lp64-ok: 4 bytes of a long*
+static inline unsigned char _BitScanReverse(uint32_t* i, uint32_t v) { if (!v) return 0; *i = 31 - __builtin_clz(v); return 1; }
+static inline unsigned char _BitScanForward(uint32_t* i, uint32_t v) { if (!v) return 0; *i = __builtin_ctz(v); return 1; }
 // SEH of the DLL's feature modules as C++ try / catch(...): a fault inside is the oracle's (signal: the stay ends with a fault), not a handler's.
 // __try is libstdc++'s own word (bits/exception_defines.h defines it as try too: the same definition); own/ has no SEH (native_probe.sh checks)
 #define __try try
@@ -91,11 +105,11 @@ static inline unsigned char _BitScanForward(unsigned long* i, unsigned long v) {
 // the TEB of x64 Windows: only the thread id (gs:[48h], ClientId.UniqueThread) is read (guns/fast/gun_chain.h)
 #include <unistd.h>
 #include <sys/syscall.h>
-static inline unsigned long __readgsdword(unsigned long at) { return at == 0x48 ? static_cast<unsigned long>(syscall(SYS_gettid)) : 0; }
-// string ops of MSVC (rep movsb / rep stosd): forward, byte / dword at a time as the instructions; __stosd writes 32-bit words (unsigned long of Windows)
+static inline uint32_t __readgsdword(uint32_t at) { return at == 0x48 ? static_cast<uint32_t>(syscall(SYS_gettid)) : 0; }
+// string ops of MSVC (rep movsb / rep stosd): forward, byte / dword at a time as the instructions; __stosd writes 32-bit words (DWORD of Windows)
 static inline void __movsb(unsigned char* d, const unsigned char* s, size_t n) { while (n--) *d++ = *s++; }
 static inline void __stosb(unsigned char* d, unsigned char v, size_t n) { while (n--) *d++ = v; }
-static inline void __stosd(void* d, unsigned long v, size_t n) { uint32_t* p = static_cast<uint32_t*>(d); while (n--) *p++ = static_cast<uint32_t>(v); }
+static inline void __stosd(void* d, uint32_t v, size_t n) { uint32_t* p = static_cast<uint32_t*>(d); while (n--) *p++ = static_cast<uint32_t>(v); }
 static inline void __movsd(void* d, const void* s, size_t n) { uint32_t* p = static_cast<uint32_t*>(d); const uint32_t* q = static_cast<const uint32_t*>(s); while (n--) *p++ = *q++; }
 #define _strtoi64 strtoll
 #endif

@@ -1626,6 +1626,75 @@ int main(int argc, char** argv) {
             expect(std::strcmp(sp::code("destroyer"), "dd") == 0 && std::strcmp(sp::code("cruiser"), "ca") == 0 && std::strcmp(sp::code("x"), "?") == 0, "plan: kind codes", 0, 6);
         }
     }
+    // ---- planes (23.12): the jet's racks in the 5 / 6 / G scheme; Ohka never a missile; a plane without missiles has no group
+    {
+        namespace wg = weapon_groups;
+        const u32 six = (u32)wg::WeaponGroup::AntiShip, seven = (u32)wg::WeaponGroup::Sam;
+        expect(wg::missileGroupOfClass(156) == 0 && wg::missileGroupOfClass(370) == 0, "Ohka / Funryu: no ship missile group", 0, 0);
+        expect(wg::planeGroupOfClass(156, false) == 0 && wg::planeGroupOfClass(156, true) == 0 && wg::planeGroupOfClass(370, true) == 0,
+               "Ohka / Funryu: no plane missile group, whatever the shot kind", 0, 0);
+        expect(wg::planeGroupOfClass(1010, true) == seven && wg::planeGroupOfClass(1029, true) == seven && wg::planeGroupOfClass(1026, false) == seven,
+               "AIM-9 / AIM-120C / AIM-54: air-to-air (7)", 0, 7);
+        expect(wg::planeGroupOfClass(1000, true) == six && wg::planeGroupOfClass(1015, true) == six && wg::planeGroupOfClass(4242, true) == six,
+               "AGM-109 / Kh-55 / any Missile shot: air-to-surface (6)", 0, 6);
+        expect(wg::planeGroupOfClass(-1, false) == 0 && wg::planeGroupOfClass(4242, false) == 0, "a bomb, an unknown kamikaze vehicle: no group", 0, 0);
+        for (const AssetMissile& m : kAssetMissiles)                          // every DummyKamikazePlane of the assets named Ohka / Funryu
+            if (std::strstr(m.name, "Ohka") || std::strstr(m.name, "Funryu") || std::strstr(m.name, "OHKA"))
+                expect(wg::isPilotedBomb(m.vehicle), "asset piloted bomb in kPilotedBombs", m.vehicle, 0);
+        // a fake jet: racks of AIM-9 x2 (two racks, one class), AIM-120 x1, AGM-109 x0 (empty), bombs x4, a gun, an Ohka rack
+        World w;
+        FakeEnv e{&w};
+        u32 next = 0x32000000;
+        auto object = [&]() { const u32 a = next; next += 0x1000; return a; };
+        const u32 plane = object();
+        u32 prev = plane + 0x48;
+        struct R { u32 table; s32 vehicle; s32 shotKind; s32 reserve; int hanging; bool sameClassAsLast; };
+        const R racks[] = {{game::exe::vtable::BombRack, 1010, 20, 1, 0, false}, {game::exe::vtable::MultipleBombRack, 1010, 20, 0, 1, true},
+                           {game::exe::vtable::BombRack, 1029, 20, 0, 1, false}, {game::exe::vtable::BombRack, 1000, 20, 0, 0, false},
+                           {game::exe::vtable::BombRack, -1, 4, 2, 2, false}, {0x30000000, 1011, 20, 5, 0, false}};
+        u32 lastCls = 0;
+        std::vector<u32> clsOf;
+        for (const R& r : racks) {
+            const u32 rack = object(), ammo = object(), shot = object();
+            w.w32(prev, rack); prev = rack + 0x44;
+            w.w32(rack, r.table);
+            const u32 cls = r.sameClassAsLast ? lastCls : object();
+            lastCls = cls; clsOf.push_back(cls);
+            w.w32(rack + 0x3F4, cls); w.w32(rack + 0x3F8, ammo); w.w32(ammo + 0x34, shot); w.w32(shot + 8, (u32)r.shotKind);
+            if (r.vehicle >= 0) { const u32 v = object(); w.w32(shot + (r.shotKind == 20 ? weapons::missile::kVehicleAt : 0xDC), v); w.w32(v + 0x70, (u32)r.vehicle); }
+            w.w32(rack + 0x484, (u32)r.reserve);
+            u32 hp = rack + 0x48;
+            for (int h = 0; h < r.hanging; ++h) { const u32 item = object(); w.w32(hp, item); hp = item + 0x44; }
+            w.w32(cls + 0xE0, r.shotKind == 4 ? 0x3E800000u : 0x40000000u);     // RepeatTime 0.25 s (bombs) / 2 s
+        }
+        const wg::PlaneTypes t = wg::planeTypes(e, plane);
+        expect(t.count == 4, "jet: 4 types (two AIM-9 racks are one, the non-rack part is none)", t.count, 0);
+        expect(t.count == 4 && t.type[0].group == seven && t.type[0].ammo == 2 && t.type[1].group == seven && t.type[2].group == six && t.type[2].ammo == 0 &&
+               t.type[3].group == 0 && t.type[3].ammo == 4, "jet: groups and ammunition as the asm counts", 0, 0);
+        expect(t.anyMissile() && t.any(six) && t.any(seven), "jet: carries missiles", 0, 0);
+        using K = wg::PlaneKey;
+        expect(wg::planePick(t, 3, K::Sam) == 0 && wg::planePick(t, 0, K::Sam) == 1 && wg::planePick(t, 1, K::Sam) == 0, "jet 6: AIM-9 -> AIM-120 -> AIM-9", 0, 7);
+        expect(wg::planePick(t, 0, K::Cycle) == 1 && wg::planePick(t, 3, K::Cycle) == 2 && wg::planePick(t, -1, K::Cycle) == 2,
+               "jet G: next AAM in 7; outside the missiles the first of 6 (empty AGM-109)", 0, 6);
+        expect(wg::planePick(t, 2, K::AntiShip) == 2, "jet 5: the only AGM (empty) stays chosen", 0, 6);
+        expect(wg::planePick(t, 0, K::Leave) == 3 && wg::planePick(t, 2, K::Leave) == 3, "jet 1 / 2: back to the bombs", 0, 0);
+        expect(wg::asmCategoryOf(e, clsOf[4]) == 1, "jet: bombs are the asm's group 1", 0, 0);
+        // a WW2 plane: bombs and an Ohka rack, no missile -> no group, no key changes anything
+        World w2;
+        FakeEnv e2{&w2};
+        const u32 ww2 = object();
+        prev = ww2 + 0x48;
+        for (s32 vehicle : {-1, 156}) {
+            const u32 rack = object(), ammo = object(), shot = object(), cls = object();
+            w2.w32(prev, rack); prev = rack + 0x44;
+            w2.w32(rack, game::exe::vtable::BombRack); w2.w32(rack + 0x3F4, cls); w2.w32(rack + 0x3F8, ammo); w2.w32(ammo + 0x34, shot);
+            w2.w32(shot + 8, vehicle < 0 ? 4u : 13u); w2.w32(rack + 0x484, 1);
+            if (vehicle >= 0) { const u32 v = object(); w2.w32(shot + 0xDC, v); w2.w32(v + 0x70, (u32)vehicle); }
+        }
+        const wg::PlaneTypes t2 = wg::planeTypes(e2, ww2);
+        expect(t2.count == 2 && !t2.anyMissile() && t2.type[1].id == 156 && t2.type[1].group == 0, "WW2 plane with Ohka: two types, no missile group", t2.count, 0);
+        expect(wg::planePick(t2, 0, K::Sam) < 0 && wg::planePick(t2, 0, K::AntiShip) < 0, "WW2 plane: 5 / 6 find no group", 0, 0);
+    }
     std::printf("weapon_groups.h: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
 }

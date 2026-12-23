@@ -2,6 +2,7 @@
 // Deleted by the guest: empty file overlay\<path>.g64deleted; the file or folder of the game folder with that name (and all below it) is then not there for the guest. A marker is never
 // removed: a new file of that name lies in the overlay, which wins.
 // Writes: always the overlay (an existing file is copied there first). So neither the Steam folder nor the owner's out\game can change. boot/paths.txt: base=, overlay=
+#ifdef _WIN32
 #include "guest.h"
 #define NOMINMAX
 #include <windows.h>
@@ -58,7 +59,7 @@ static DWORD base_miss(const std::wstring& rel) {
     else { v.reset(new std::unordered_set<std::wstring>); do v->insert(low(w.cFileName)); while (FindNextFileW(h, &w)); FindClose(h); }
     std::unique_lock l(g_mx); return miss(g_dirs.try_emplace(d, std::move(v)).first);
 }
-DWORD path_miss(const std::wstring& guest) {                 // neither in the overlay nor in the game folder: the error, without a question to the disk. 0: ask the disk
+uint32_t path_miss(const std::wstring& guest) {   // uint32_t: as declared in imp_kernel32_file.cpp (LP64; DWORD is unsigned long on MSVC, another mangled name)              // neither in the overlay nor in the game folder: the error, without a question to the disk. 0: ask the disk
     const std::wstring rel = path_rel(guest); const DWORD e = base_miss(rel); if (!e) return 0; const std::wstring r = low(rel); std::shared_lock l(g_mx); if (g_may.count(r)) return 0;
     if (g_marks) return 0; const size_t k = r.rfind(L'\\'); return e == ERROR_PATH_NOT_FOUND && k != r.npos && g_may.count(r.substr(0, k)) ? 0 : e;
 }
@@ -89,3 +90,88 @@ std::wstring path_map(const std::wstring& guest, bool write) {
 }
 std::wstring path_map(const char* guest, bool write) { wchar_t b[1024]; MultiByteToWideChar(CP_ACP, 0, guest, -1, b, 1024); return path_map(std::wstring(b), write); }
 }
+#else
+// Linux (plan L3): the same rules on an ext4 game folder, through imports/linux/file_posix. The guest keeps seeing Windows paths: its game folder
+// is kGuestBase. paths_init gets the host folders (UTF-8 as wide); path_map and overlay_dir answer host paths, which the guest never sees.
+// Each folder of the game folder is listed once and looked up case-blind; the overlay's folder lists are dropped when this process changes them.
+// So path_miss is exact here: it never needs to ask the disk.
+#include "guest.h"
+#include "../imports/linux/file_posix.h"
+#include <filesystem>
+#include <memory>
+#include <shared_mutex>
+#include <string>
+#include <unistd.h>
+#include <vector>
+namespace x32 {
+static const std::wstring kGuestBase = L"C:\\Battlestations Pacific";     // the folder the guest believes it runs in
+static std::unique_ptr<fposix::Tree> g_game, g_overT;
+static std::wstring g_base = kGuestBase, g_over;                           // g_base: guest form; g_over: the host overlay folder
+static std::wstring g_cwd; static std::shared_mutex g_cwd_mx;
+static std::wstring full(const std::wstring& p) { std::shared_lock l(g_cwd_mx); return fposix::guestFull(p, g_cwd); }
+static std::string H(const std::wstring& w) { return fposix::utf8(w); }
+static std::wstring W(const std::string& h) { return fposix::wide(h); }
+static std::string slashes(std::wstring rel) { for (auto& ch : rel) if (ch == L'\\') ch = L'/'; return fposix::utf8(rel); }   // a guest name as a host path below a folder
+static bool inside(const std::string& p, const std::string& d) { return !d.empty() && p.size() >= d.size() && !p.compare(0, d.size(), d) && (p.size() == d.size() || p[d.size()] == '/'); }
+std::wstring path_full(const std::wstring& guest) { return guest.empty() ? guest : full(guest); }
+std::wstring guest_cwd() { std::shared_lock l(g_cwd_mx); return g_cwd.size() == 2 ? g_cwd + L"\\" : g_cwd; }
+void guest_chdir(const std::wstring& d) { std::wstring f = full(d); while (f.size() > 3 && f.back() == L'\\') f.pop_back(); std::unique_lock l(g_cwd_mx); g_cwd = f; }
+const wchar_t* writable(const std::wstring& p) {                           // p: a host path
+    const std::string h = H(p); if (g_game && inside(h, g_game->root()) && !(g_overT && inside(h, g_overT->root()))) gstop(cur(), "WRITE INTO THE GAME FOLDER refused: %s", h.c_str()); return p.c_str();
+}
+void paths_rescan() { if (g_overT) g_overT->forgetAll(); }
+void paths_changed(const std::wstring& host) { if (!g_overT) return; std::string h = H(host); const size_t k = h.rfind('/'); if (k != h.npos) g_overT->forget(h.substr(0, k)); }   // a file or folder made / removed there
+void paths_init(const wchar_t* base, const wchar_t* overlay) {
+    const std::string b = H(base), o = overlay && *overlay ? H(overlay) : fposix::defaultOverlay();
+    std::error_code ec; std::filesystem::create_directories(std::filesystem::path(std::u8string(o.begin(), o.end())), ec);
+    g_game = std::make_unique<fposix::Tree>(b, true); g_overT = std::make_unique<fposix::Tree>(o, false); g_over = W(g_overT->root());
+    guest_chdir(g_base); glog("files: read %s, write %s (guest folder %ls, case-blind)", b.c_str(), o.c_str(), g_base.c_str());
+}
+const std::wstring& game_dir() { return g_base; } const std::wstring& overlay_dir() { return g_over; }
+static bool outside(const std::wstring& rel) { return !rel.compare(0, 5, L"_out\\"); }
+std::wstring path_rel(const std::wstring& guest) {
+    const std::wstring f = full(guest), fb = fposix::fold(f), bb = fposix::fold(g_base);
+    if (fb.size() >= bb.size() && !fb.compare(0, bb.size(), bb) && (f.size() == g_base.size() || f[g_base.size()] == L'\\')) return f.substr(f.size() == g_base.size() ? f.size() : g_base.size() + 1);
+    std::wstring r = L"_out\\"; for (wchar_t ch : f) if (ch != L':') r += ch; return r;
+}
+static bool over_there(const std::wstring& rel) { return g_overT && !g_overT->find(rel).err; }
+static fposix::Hit base_find(const std::wstring& rel) { fposix::Hit h; if (g_game && !outside(rel)) h = g_game->find(rel); return h; }
+bool path_deleted(const std::wstring& guest) {
+    std::wstring r = path_rel(guest); while (!r.empty() && r.back() == L'\\') r.pop_back(); if (r.empty() || r.size() > 900) return false;
+    for (size_t k = 0; k != r.npos;) { k = r.find(L'\\', k + 1); if (over_there(r.substr(0, k) + L".g64deleted")) return true; } return false;
+}
+void path_delete(const std::wstring& guest) {
+    std::wstring r = path_rel(guest); while (!r.empty() && r.back() == L'\\') r.pop_back(); if (r.empty()) return;
+    uint32_t e = 0; const std::string m = g_overT->place(r + L".g64deleted", true, &e); fposix::Open o; if (!e) { writable(W(m)); o = fposix::openFile(m, 0x40000000u, 2, 0); }
+    if (o.fd < 0) glog("cannot write %s (%u)", m.c_str(), e ? e : o.err); else ::close(o.fd);
+    paths_changed(W(m));
+}
+bool path_ours(const std::wstring& f) { return g_overT && inside(H(f), g_overT->root()); }
+static std::wstring parent_rel(const std::wstring& rel) { const size_t k = rel.rfind(L'\\'); return k == rel.npos ? std::wstring() : rel.substr(0, k); }
+uint32_t path_miss(const std::wstring& guest) {   // a Windows error code (DWORD)                 // 0: there (overlay or game folder); else the error Windows gives
+    const std::wstring rel = path_rel(guest); if (over_there(rel)) return 0;
+    const bool gone = path_deleted(guest); const fposix::Hit b = base_find(rel); if (!gone && !b.err) return 0;
+    std::wstring r = rel; while (!r.empty() && r.back() == L'\\') r.pop_back(); const std::wstring up = parent_rel(r); const fposix::Hit o = g_overT ? g_overT->find(up) : fposix::Hit{}, pb = base_find(up);
+    const bool folder = (!o.err && o.dir) || (!pb.err && pb.dir && !path_deleted(g_base + L"\\" + up));
+    return folder ? fposix::kFileNotFound : fposix::kPathNotFound;
+}
+std::wstring path_map(const std::wstring& guest, bool write) {
+    const std::wstring rel = path_rel(guest);
+    if (const fposix::Hit o = g_overT->find(rel); !o.err) return W(o.host);
+    const bool gone = path_deleted(guest); const fposix::Hit b = gone ? fposix::Hit{} : base_find(rel);
+    if (!write) { if (!b.err) return W(b.host); uint32_t e; const std::string p = g_overT->place(rel, false, &e); return W(p.empty() ? g_overT->root() + "/" + slashes(rel) : p); }   // missing: where it would be
+    uint32_t e = 0; const std::string p = g_overT->place(rel, true, &e); if (e || p.empty()) { glog("cannot make the folders of %ls in the overlay (%u)", rel.c_str(), e); return W(g_overT->root() + "/" + slashes(rel)); }   // its folder is missing: opening it fails
+    if (!b.err) {                                            // an existing file or folder of the game folder: copied into the overlay first
+        uint32_t k = 0; writable(W(p)); const bool ok = b.dir ? fposix::makeDir(p, &k) : fposix::copyFile(b.host, p, true, &k);
+        if (!ok && k != fposix::kAlreadyExists && k != fposix::kFileExists) glog("cannot copy %s to the overlay (%u)", b.host.c_str(), k);
+        paths_changed(W(p));
+    }
+    return W(p);
+}
+std::wstring path_map(const char* guest, bool write) { return path_map(fposix::fromAnsi(guest), write); }
+// for imports/imp_kernel32_file.cpp (Linux): the two trees one by one
+std::wstring game_base_host(const std::wstring& rel) { const fposix::Hit b = base_find(rel); return b.err ? std::wstring() : W(b.host); }
+bool game_tree_list(const std::wstring& rel, const std::wstring& pattern, std::vector<fposix::Entry>& out) { return g_game && !outside(rel) && g_game->list(rel, pattern, out); }
+bool overlay_tree_list(const std::wstring& rel, const std::wstring& pattern, std::vector<fposix::Entry>& out) { return g_overT && g_overT->list(rel, pattern, out); }
+}
+#endif

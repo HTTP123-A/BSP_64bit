@@ -10,7 +10,7 @@
 // Slices per cascade c (slice c * 6 + k), RGBA16F:
 //   k0 hs.x (clamped), hs.y, hs.z, hbMax         k1 arm slope x, z (sum, bake aa), rest (max of stem / quarter foam), Aa (arm foam amplitude)
 //   k2 Ar, qR, Ah, qH (near-foam parts)          k3 dm (m across the cusp line), wl0 (arm line width), U.x, U.y (flow)
-//   k4 fw.x, fw.y (far wash), 0, 0               k5 (Load only, never filtered: angles wrap) thNear, thArm, thFw (angle / pi, 0..1), 0
+//   k4 fw.x, fw.y (far wash), 0, 0               k5 thNear, thArm, thFw (angle / pi, 0..1, mod pi), 0: never filtered as numbers (they wrap): Gather + wkAxisBlend (J1)
 // Needs: wake_s2.hlsli (WkSum, the parts functions) and SamplerState sWake (s13, linear clamp) declared by the includer.
 #ifndef WAKE_BUF_HLSLI
 #define WAKE_BUF_HLSLI
@@ -89,7 +89,9 @@ WkSum wbSampleC(int c, float2 p, float aa) {
         k0 = tWakeBuf.SampleLevel(sWake, float3(uv, s0), 0); k1 = tWakeBuf.SampleLevel(sWake, float3(uv, s0 + 1.0), 0);
         k2 = tWakeBuf.SampleLevel(sWake, float3(uv, s0 + 2.0), 0); k3 = tWakeBuf.SampleLevel(sWake, float3(uv, s0 + 3.0), 0);
         k4 = tWakeBuf.SampleLevel(sWake, float3(uv, s0 + 4.0), 0);
-        k5 = tWakeBuf.Load(int4(t, c * WB_SLICES + 5, 0));
+        // J1 (22/12): the angles as blended axes of the 4 bilinear texels (was Load = nearest: the streak axis jumped at every 0.5 m texel edge)
+        float2 cg; float4 gw = wkGatherW(uv, S, cg); float3 cg3 = float3(cg, s0 + 5.0);
+        k5 = float4(wkAxisBlend(tWakeBuf.GatherRed(sWake, cg3), gw), wkAxisBlend(tWakeBuf.GatherGreen(sWake, cg3), gw), wkAxisBlend(tWakeBuf.GatherBlue(sWake, cg3), gw), 0.0);
     }
     return wbFromTexels(k0, k1, k2, k3, k4, k5, aa);
 }

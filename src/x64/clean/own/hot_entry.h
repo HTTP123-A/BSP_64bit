@@ -19,7 +19,12 @@ struct Camera : Node {
 AT(Camera, farPlane, 0x178); AT(Camera, kind, 0x198); AT(Camera, viewProjection, 0x220); AT(Camera, state, 0x2F0); AT(Camera, planes, 0x2F4);
 
 struct ShaderParameters { u8 unknown00[0x16]; u8 fades, unknown17; float fadeZone; u32 unknown1C; s32 streams, shadowStreams; };
-struct Shader { u8 unknown00[0xAC]; u32 batch; u8 unknownB0[0x14]; Ref<ShaderParameters> parameters; };
+struct Shader {
+    u8 unknown00[0xAC]; u32 batch; u8 unknownB0[0x8];
+    s32 nameLength; Ref<char> name;                                       // the effect's name (exe 00B172D0 gives +B8h)
+    u8 unknownC0[0x4]; Ref<ShaderParameters> parameters;
+};
+AT(Shader, batch, 0xAC); AT(Shader, nameLength, 0xB8); AT(Shader, parameters, 0xC4);
 struct Parameter {                                                        // a value of the material's own for its shaders
     u8 unknown00[8];
     Ref<float> value;

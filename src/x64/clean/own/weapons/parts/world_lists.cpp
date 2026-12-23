@@ -2,6 +2,8 @@
 #include "../../shared/game.h"
 #include "../world_list.h"
 #include "../../exe/addresses.h"
+#include "../guns/guns_types.h"
+#include "own/ships/sub_realism.h"
 
 namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons::world_lists {
@@ -32,10 +34,19 @@ template <u32 BASIC_KIND_LEAVES, WhichList... LISTS> void leave(Thing* thing) {
     (erase(thing->world->list(LISTS), thing), ...);
 }
 
+// ours [realism] sub_flinch (ships/sub_realism.h 3.): a depth charge goes off at its depth (6FCD20) and leaves the world there, without impact.cpp finish
+void depthChargeLeaves(Thing* thing) {
+    if (sub_realism::settings().flinch) {
+        const Vec3 place = guns::positionOf(reinterpret_cast<guns::Entity*>(thing));
+        sub_realism::shakeNear(place.x, place.y, place.z);
+    }
+    leave<exe::fn::ordnance::leaves, kDepthCharges>(thing);
+}
+
 #define ENTER(ADDRESS, NAME, ...) {ADDRESS, "weapon_lists", NAME, entryOf<x32::CC_THISCALL, &enter<__VA_ARGS__>>()}
 #define LEAVE(ADDRESS, NAME, ...) {ADDRESS, "weapon_lists", NAME, entryOf<x32::CC_THISCALL, &leave<__VA_ARGS__>>()}
 x32::Rep rows[] = {
-    ENTER(0x6FD190, "depthChargeEnters", kAllThings, kOrdnance, kDepthCharges), LEAVE(0x6FD1D0, "depthChargeLeaves", exe::fn::ordnance::leaves, kDepthCharges),
+    ENTER(0x6FD190, "depthChargeEnters", kAllThings, kOrdnance, kDepthCharges), {0x6FD1D0, "weapon_lists", "depthChargeLeaves", entryOf<x32::CC_THISCALL, &depthChargeLeaves>()},
     ENTER(0x80AD40, "rocketEnters", kAllThings, kOrdnance, kRockets), LEAVE(0x80AD80, "rocketLeaves", exe::fn::ordnance::leaves, kRockets),
     ENTER(0x856360, "torpedoEnters", kAllThings, kOrdnance, kTorpedoes), LEAVE(0x8563A0, "torpedoLeaves", exe::fn::ordnance::leaves, kTorpedoes),
     ENTER(0x6FEB30, "dummyKamikazeEnters", kAllThings, kOrdnance, kDummies, kDummyKamikazes), LEAVE(0x6FEB80, "dummyKamikazeLeaves", exe::fn::ordnance::leaves, kDummies, kDummyKamikazes),

@@ -1,0 +1,23 @@
+# groups of tracked files with identical bytes (> 2 KB, outside _retired and vendor)
+# key<TAB>count; counts may only go down (python -B tools/checks/dup_files.py --update)
+config/replace_safe.ini|src/x64/boot/train3_safe.ini	2
+src/game/anim/drive/anim_drive.h|src/game/model_anim/src/reuse/anim_drive.h	2
+src/game/camera/include/guns_env.h|src/game/particles/include/guns_env.h	2
+src/runtime/x32lift.h|src/x64/runtime/x32lift.h	2
+src/shared/ipc/lg_ipc.h|src/x64/imports/audio/lg_ipc.h	2
+src/shared/perf_overlay_sh.h|src/x64/renderer/src/shared/perf_overlay_sh.h	2
+src/shared/r4_ipc.h|src/x64/d3d9/r4_ipc.h	2
+src/x64/eh/entries.tsv|tools/lifter/eh/entries.tsv	2
+src/x64/k3/batch1.tsv|src/x64/k3/batch1_applied.tsv	2
+src/x64/lifter/buckets.txt|src/x64/lifter_fast/buckets.txt|tools/lifter/buckets.txt	3
+src/x64/lifter/cfg.py|tools/lifter/cfg.py	2
+src/x64/lifter/extra_vas.txt|src/x64/lifter_fast/extra_vas.txt	2
+src/x64/lifter/insn2.py|tools/lifter/insn2.py	2
+src/x64/lifter/ui_list.txt|tools/lifter/ui_list.txt	2
+src/x64/lifter/uidis.py|src/x64/lifter_fast/uidis.py	2
+src/x64/lifter/x32insn.py|tools/lifter/x32insn.py	2
+src/x64/patches/HOOKS.tsv|tools/lifter/patches/HOOKS.tsv	2
+src/x64/patches/image/sites.tsv|tools/lifter/patches/image/sites.tsv	2
+src/x64/patches/image/stubs.cpp|tools/lifter/patches/image/stubs.cpp	2
+src/x64/patches/installers.tsv|tools/lifter/patches/installers.tsv	2
+tools/mod_tools/lib/LuaVC.cs|tools/mod_tools/scripts/LuaVC.cs	2

@@ -7,6 +7,7 @@
 #include "../random.h"
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/menu/hud_aim.h"
 
 namespace weapons::sight {
 using namespace weapons::racks;
@@ -50,7 +51,7 @@ Vec3* rocketImpact(const Plane* plane, Vec3* out) {                       // str
     return out;
 }
 // Looking from `eye`: at a target the lead is worked out; else it is the first thing on the line, or the end of the gun's range on that line.
-void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Entity* target, Vec3* out) {
+void aimPointOf(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Entity* target, Vec3* out) {
     const Shot* shot = gun->ammunition->shot.get();
     const Vec3& nowhere = global<Vec3>(exe::var::nowhere);
     *out = nowhere;
@@ -75,6 +76,16 @@ void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Ent
     const float range = shot->range * shot->range;
     *out = foot + direction * std::sqrt(std::max(range - dot(gap, gap), range * kLeastShare));
     if (eye.y > 0.0f && out->y < 0.0f) *out = eye + (*out - eye) * (eye.y / std::max(eye.y - out->y, 1.0f));                         // not below the sea
+}
+
+// ours: the distance of the player's mark for the range readout of the ship HUD (own/menu/hud_aim.h, hud_readouts.cpp)
+void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Entity* target, Vec3* out) {
+    aimPointOf(unit, gun, eye, pitch, yaw, target, out);
+    if (!unit || unit != owners::playerObject<Ref<Unit>>().get()) return;
+    const Vec3& nowhere = global<Vec3>(exe::var::nowhere);
+    if (out->x == nowhere.x && out->y == nowhere.y && out->z == nowhere.z) return;
+    const Vec3 from = positionOf(unit), gap = *out - from;
+    hud_aim::publish(unit, std::sqrt(gap.x * gap.x + gap.z * gap.z), ::weapons::gameTime());
 }
 
 // ---- free line of fire: small guns do not shoot through a hill or a friend

@@ -31,9 +31,7 @@ u8 XLiveSystem_IsSearchActive(XLiveSystem* self) {
 
 // A47900
 bool XLiveSystem_IsSessionActive(XLiveSystem* self) {
-    const s32 value_21F0 = self->field_21F0;
-    if (value_21F0 != 4 && value_21F0 != 2 && value_21F0 != 3) return false;
-    return true;
+    return false;
 }
 
 // A47920

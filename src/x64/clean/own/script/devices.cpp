@@ -1,6 +1,8 @@
 // devices.cpp - script functions for what is mounted on units: guns, tubes, bombs under planes, animations, health.
 #include "call.h"
 #include "calls.h"
+#include <cstring>
+#include "../weapons/missiles/vls_lid_script.h"
 
 namespace script {
 namespace {
@@ -70,10 +72,22 @@ void gunForceFire(Call& call) {
     reloadAtOnce(gun);
     fireAlong(gun, gun->turn, gun->elevation);
 }
-// GunForceFireWithAngle(gun, turn, elevation [, anything])  with the fourth argument it only turns there, an addition of the mod
+// GunForceFireWithAngle(gun, turn, elevation [, anything])  with the fourth argument it only turns there, an addition of the mod.
+// GunForceFireWithAngle(gun, x, z, "vls_lid")  ours: the lid of the gun's ship nearest the world point (x, z) opens (a submarine's hatch
+// before its script spawns the missile, weapons/missiles/vls_lid_nodes.h); returns its middle x, z and the seconds until it is open;
+// nothing if the ship's model has no lids (the script keeps its old way). The gun does not turn.
 void gunForceFireWithAngle(Call& call) {
     Gun* const gun = call.pointed<Gun>(0);
     if (gun == nullptr) return;
+    if (call.count() >= 4 && call.isString(3) && std::strcmp(call.text(3), "vls_lid") == 0) {
+        float x = 0.0f, z = 0.0f, seconds = 0.0f;
+        if (weapon_cpp::vls_lids::openNearForScript(gun, call.number(1), call.number(2), &x, &z, &seconds)) {
+            call.push(x);
+            call.push(z);
+            call.push(seconds);
+        }
+        return;
+    }
     if (call.count() >= 4) turnTo(gun, call.number(1), call.number(2));
     else fireAlong(gun, call.number(1), call.number(2));
 }

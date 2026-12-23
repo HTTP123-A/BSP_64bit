@@ -16,12 +16,24 @@
 #     variant without a t17 read fails. (Runtime twin: BSPCHECK wakebuf, culled fill vs full fill + tile-mask scan at V5 init.)
 #     A variant that fxc cannot compile is reported as "fxc failed" (the other variants are still checked) and fails the check.
 #   Sources scanned for ALU hash calls: ocean_v5_game.hlsl, wake_s2.hlsli and wake_buf.hlsli (when present).
-#   python -B tools/checks/ocean_ps_check.py [--root WT] [--hlsl FILE]     exit 0 = ok, 1 = violation
-import glob, os, re, subprocess, sys, tempfile
+#   - (J1 wake foam, 22/12; owner: blocky / pixelated battleship foam) no angle is read from the nearest texel: the course axis of the foam
+#     history (tWakeFoam alpha, t14) and the wakebuf angles (k5: thNear, thArm, thFw, t16) are Gathered and blended as axes (wkAxisBlend).
+#     Fails on a `tWakeFoam.Load(` / `tWakeBuf.Load(` in the sources, on an `ld` of t14 / t16 in a wake variant's asm, or on a wake variant
+#     without a gather4 of t14 and of t16. Plant: --plant restores the old nearest-texel line (v7, ocean_v5_game.hlsl) in a temp copy and
+#     expects this check to FAIL (exit 0 = the plant was caught).
+#   python -B tools/checks/ocean_ps_check.py [--root WT] [--hlsl FILE] [--plant]     exit 0 = ok, 1 = violation
+import glob, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.environ.get('BSP_WT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 if '--root' in sys.argv: ROOT = os.path.abspath(sys.argv[sys.argv.index('--root') + 1])
 HL = ROOT + '/src/x64/renderer/src/host_dx11/ocean_v5/ocean_v5_game.hlsl'
 if '--hlsl' in sys.argv: HL = os.path.abspath(sys.argv[sys.argv.index('--hlsl') + 1])
+if '--plant' in sys.argv:   # J1 plant: the v7 nearest-texel angle read back -> this check must fail
+    src = os.path.dirname(HL); tmp = tempfile.mkdtemp(prefix='ocean_ps_plant_'); dst = os.path.join(tmp, 'ocean_v5'); shutil.copytree(src, dst)
+    f = os.path.join(dst, os.path.basename(HL)); t = open(f, encoding='utf-8').read(); NEW = 'fa.a = wkFoamAxis(fuvW, tw);'
+    if NEW not in t: print('plant: the J1 line is not in %s' % HL); sys.exit(1)
+    open(f, 'w', encoding='utf-8', newline='').write(t.replace(NEW, 'fa = tWakeFoam.Load(int3(int2(fuv * tw), 0));'))
+    r = subprocess.run([sys.executable, '-B', os.path.abspath(__file__), '--hlsl', f], capture_output=True, text=True); shutil.rmtree(tmp, ignore_errors=True)
+    print(r.stdout.strip()); print('plant (nearest-texel angle Load restored): %s' % ('CAUGHT' if r.returncode else 'NOT CAUGHT')); sys.exit(0 if r.returncode else 1)
 fxc = sorted(glob.glob('C:/Program Files (x86)/Windows Kits/10/bin/*/x64/fxc.exe'))[-1]
 VARIANTS = (('PS_OceanV5', [], True, 0), ('PS_OceanV5 wake', ['/D', 'V5_WAKE=1'], True, 144),
             ('PS_OceanV5 no-discard', ['/D', 'V5_ATEST=0'], False, 0), ('PS_OceanV5 wake no-discard', ['/D', 'V5_WAKE=1', '/D', 'V5_ATEST=0'], False, 144))   # last: ALU hashes allowed (Worley off-lattice)
@@ -44,12 +56,16 @@ with tempfile.TemporaryDirectory() as d:
             if loops: bad.append('%s: %d loop instruction(s) in the asm - the per-ship loop is back (the wake buffer must replace it)' % (name, loops))
             if dyn: bad.append('%s: %d dynamic cb3 reads (e.g. %s) - per-ship constants indexed per pixel' % (name, len(dyn), dyn[0]))
             if 't16' not in t: bad.append('%s: does not read the wake buffer (t16)' % name)
+            for tx, what in (('t14', 'foam history course axis'), ('t16', 'wakebuf angles k5')):   # J1: no nearest-texel angle read
+                if re.search(r'^\s*ld\w*\b[^\n]*\b%s\.' % tx, t, re.M): bad.append('%s: an ld (nearest-texel Load) of %s (%s) - the angle must be Gathered and blended (wkAxisBlend)' % (name, tx, what))
+                if not re.search(r'^\s*gather4\w*\b[^\n]*\b%s\.' % tx, t, re.M): bad.append('%s: no gather4 of %s (%s): the blended angle read is gone' % (name, tx, what))
             if 't17' not in t: bad.append('%s: does not read the tile mask (t17) - it would sample tiles CS_WakeBuf skipped this frame' % name)
-for f in (HL, os.path.join(os.path.dirname(HL), 'wake_s2.hlsli'), os.path.join(os.path.dirname(HL), 'wake_buf.hlsli')):
-    if f.endswith('wake_buf.hlsli') and not os.path.exists(f): continue
+for f in (HL, os.path.join(os.path.dirname(HL), 'wake_s2.hlsli'), os.path.join(os.path.dirname(HL), 'wake_buf.hlsli'), os.path.join(os.path.dirname(HL), 'rain_fx.hlsli')):   # rain_fx: V4 rain rings (lattice hash only)
+    if f.endswith(('wake_buf.hlsli', 'rain_fx.hlsli')) and not os.path.exists(f): continue
     for n, line in enumerate(open(f, encoding='utf-8', errors='replace').read().splitlines(), 1):
         code = line.split('//')[0]
+        if re.search(r'\b(tWakeFoam|tWakeBuf)\.Load\s*\(', code): bad.append('%s line %d reads a wake texture with Load (nearest texel; J1: angles are Gathered + wkAxisBlend): %s' % (os.path.basename(f), n, code.strip()[:120]))
         if re.search(r'\b(hash21|wkHash)\s*\(', code) and not re.search(r'^\s*float (hash21|wkHash|wkHashL|wkHashOff)\(|hash21\(float2\(id\.xy\)', code):
             bad.append('%s line %d calls the ALU hash outside the lattice fill / wkHashOff: %s' % (os.path.basename(f), n, code.strip()[:120]))
-print('\n'.join(bad) if bad else 'ocean_ps_check: ok (%d variants: per pixel; discard only where the alpha test needs it; the 2 wake variants: no per-ship loop, no dynamic cb3, read t16 + the tile mask t17)' % len(VARIANTS))
+print('\n'.join(bad) if bad else 'ocean_ps_check: ok (%d variants: per pixel; discard only where the alpha test needs it; the 2 wake variants: no per-ship loop, no dynamic cb3, read t16 + the tile mask t17; no nearest-texel angle read of t14 / t16)' % len(VARIANTS))
 sys.exit(1 if bad else 0)

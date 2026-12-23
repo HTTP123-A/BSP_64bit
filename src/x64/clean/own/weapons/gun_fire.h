@@ -3,10 +3,14 @@
 #include "../shared/owners.h"
 #include "gun.h"
 #include "muzzle_flame.h"
+#include "shell_fire.h"
+#include "dispersion.h"
 #include "missiles/missile_flight.h"
 #include "missiles/cell_launch.h"
 #include "missiles/launch_style.h"
 #include "missiles/player_shot.h"
+#include "aa/aa_gun.h"
+#include "../fx/night_light.h"   // ours [night]: AA at a plane in a searchlight beam (scatterOf)
 #if __has_include("gen_src/shared/salvo_plan.h")
 #include "gen_src/shared/salvo_plan.h"
 #else
@@ -34,7 +38,10 @@ inline float scatterOf(const Gun* gun) {
     const bool light = gun::isAntiAir(gun->cls->kind);
     const float scatter = light && settings()->exactGuns != 0 ? 0.0f : gun->ammunition->scatter;
     const void* const source = scatterSource(gun);
-    return source != nullptr ? scatter * scatterFactorOf(source) : scatter;
+    float lit = 1.0f;                                                        // ours [night] searchlights: a plane in a beam is easier to hit
+    if ((light || (gun->ammunition->shot != nullptr && gun->ammunition->shot->kind == kFlakShot)) && gun->target.object != nullptr && ::night_light::active())
+        lit = ::night_light::aaScatter(static_cast<const void*>(static_cast<Actor*>(gun->target.object)));
+    return (source != nullptr ? scatter * scatterFactorOf(source) : scatter) * lit;
 }
 // tubes side by side: evenly from -spread / 2 to spread / 2
 inline float tubeAngle(float spread, int32_t tubes, int32_t tube) { return tubes < 2 ? 0.0f : spread / static_cast<float>(tubes - 1) * static_cast<float>(tube) - spread * 0.5f; }
@@ -132,16 +139,19 @@ inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) 
     const float scatter = scatterOf(gun);
     Vec3 direction = muzzle.forward;
     if (gun->ammunition->shot->kind == kTorpedoShot) {
-        direction = turnedAround(direction, muzzle.up, tubeAngle(scatter, static_cast<int32_t>(gun->cls->muzzles.size()), barrel));
+        float angle = tubeAngle(scatter, static_cast<int32_t>(gun->cls->muzzles.size()), barrel);
+        if (!isGiven && gun->ammunition->shot->homingYawRate == 0.0f)        // ours: the gyro error of an unguided torpedo (dispersion.h)
+            angle += weapons::dispersion::torpedoGyroError(weapons::dispersion::settings(), weapons::dispersion::nextUnit(), weapons::dispersion::nextUnit());
+        direction = turnedAround(direction, muzzle.up, angle);
     } else if (scatter > 0.0f) direction = scattered(gun, muzzle.axes(), scatter, isGiven, turn, out);
     shipMissileDirection(gun, direction);
 
     const Vec3 inGun = hasMuzzles ? gun->cls->muzzles.first[barrel] : Vec3{0, 0, 0};
     Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
-    if (isCellLaunch(gun, direction)) {                                     // ours: out of its deck cell, whose lid opens first (missiles/vls_lid.h)
-        place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);
-        vls_lids::openFor(gun, place);
-    }
+    const bool isCell = isCellLaunch(gun, direction);
+    if (isCell) place.y = weapons::missile::cell::cellHeight(worldOf(gun->yawNode).place.y);   // ours: out of its deck cell (missiles/cell_launch.h)
+    if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot && asShip(gun->unit) != nullptr)
+        vls_lids::openFor(gun, place, direction, gun::missileVehicleOf(shot), isCell);   // ours: its cell's lid / tube's cover opens first (missiles/vls_lid.h)
     const int32_t magazine = hasMuzzles ? barrel : 0;
     const bool isLast = takeRound(gun, magazine);
     weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
@@ -216,6 +226,34 @@ inline void holdOthersBack(const Gun* gun) {                                 // 
     if (gun->cls->kind == kTorpedoTube) ::units::stateOf(unit).fire.torpedoPause = torpedoPauseFor(unit);
 }
 
+// ---- ours: AA fire that is drawn (aa/aa_rules.h, [aa] of bsp_ultra.ini). Every round still flies and hits as before; only every Nth of a
+// light AA mount starts its tracer, far ones flash less, and (merge=k) one round in k flies with k times the damage.
+struct AaRound { bool isAa = false, flash = true, flies = true, tracer = true; float damage = 1.0f; };
+inline AaRound aaRound(Gun* gun) {
+    AaRound r;
+    const aafire::Settings& s = aafire::settings();
+    if (!isAaBullet(gun)) return r;                                            // rounds of every AA bullet count (balance: damage_*)
+    r.isAa = true;
+    const aafire::Band band = bandOf(gun);
+    const uint32_t count = aafire::nextRound(gun);
+    const float camera = cameraMetres(gun), now = gameTime();
+    const int k = band == aafire::kCiws ? 1 : s.merge;                           // a CIWS never merges: its few rounds are its whole defence
+    r.flies = aafire::flies(count, k);
+    r.damage = aafire::damageFactor(s, band) * static_cast<float>(r.flies ? k : 1);
+    aafire::count(aafire::state().fired, band);
+    if (s.visuals) {
+        const int every = aafire::tracerEvery(s, band, camera);
+        const int everyFlying = k > 1 ? (every + k / 2) / k : every;
+        r.tracer = r.flies && aafire::isDrawn(count / static_cast<uint32_t>(k), everyFlying < 1 ? 1 : everyFlying) && aafire::takeTracer(now);
+        r.flash = r.tracer || camera < s.flashNearM || aafire::isDrawn(count, s.flashEvery);
+    }
+    if (r.tracer && r.flies) aafire::count(aafire::state().drawn, band);
+    aafire::maybeLog(now);
+    return r;
+}
+inline float& damageFactorOf(Shot* shot) { return *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(shot) + 0xD0); }   // Flight::damageFactor
+inline thread_local float aaShotDamage = 1.0f;                               // the factor createShot gives the shots of this round
+
 // ---- what flies
 enum class Tracer { noShot, no, yes };
 inline Tracer nextInPattern(Gun* gun, bool isLast) {
@@ -254,18 +292,25 @@ inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* i
         startSteadyFire(gun, muzzle);
         feelSteadyFire(gun, isOwn);
     }
+    const AaRound round = aaRound(gun);
     if (isCellLaunch(gun, *wanted)) startCellFire(gun, *place);
-    else startMuzzleFire(gun, muzzle);
+    else if (round.flash) startMuzzleFire(gun, muzzle);
+    else tellFireEffect(gun->unit, gun, nullptr);                           // ours: not drawn, still heard of
     holdOthersBack(gun);
     if (isOwn) startAtCamera(gun);
     shake(gun);
 
-    const Tracer tracer = nextInPattern(gun, isLast);
+    Tracer tracer = nextInPattern(gun, isLast);
+    if (tracer == Tracer::yes && !round.tracer) tracer = Tracer::no;
     const ShotClass* const shot = gun->ammunition->shot;
     if (shot == nullptr || tracer == Tracer::noShot || (isGuest() && isMadeByHost(shot->kind))) return;
-    Vec3 direction;
-    shotDirection(gun, &direction, wanted);
-    createAll(gun, place, direction, tracer == Tracer::yes);
+    if (round.flies) {
+        Vec3 direction;
+        shotDirection(gun, &direction, wanted);
+        aaShotDamage = round.damage;
+        createAll(gun, place, direction, tracer == Tracer::yes);
+        aaShotDamage = 1.0f;
+    }
     if (isKind(gun, kSharedGun)) sendShot(gun);
 }
 
@@ -294,21 +339,28 @@ inline Actor* missileTargetOf(Gun* gun) {
 }
 inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* direction, bool tracer) {
     Unit* const unit = gun->unit;
-    Shot* const shot = makeShot(gun->ammunition->shot, unit->side, place, direction, tracer, isNearPlayersShip(gun), gun->shotOrder);
+    Vec3 line = *direction;
+    ShotClass* const fired = shell_fire::shotFor(gun, line);              // ours [scale_fire]: the loaded kind of shell, flat fire held within its range
+    Shot* const shot = makeShot(fired, unit->side, place, &line, tracer, isNearPlayersShip(gun), gun->shotOrder);
     if (shot == nullptr) return;
     shot->body->id = gun->id;
     shot->body->side = unit->side;
     gunReceivesShot(gun, shot);
     gun->lastShotTime = gameTime();
+    if (isShell(shot->cls->kind))                                             // ours: the muzzle speed error of a shell (dispersion.h), the same on every computer
+        shot->velocity = shot->velocity * weapons::dispersion::shellSpeedFactor(weapons::dispersion::settings(), weapons::dispersion::bitsOf(gun->scatterTurn),
+                                                                               weapons::dispersion::bitsOf(gun->scatterOut) ^ static_cast<uint32_t>(gun->barrel));
     if (gun->cls->addsOwnVelocity != 0) {
         shot->carrierVelocity = velocityOf(unit);
         shot->velocity = shot->velocity + shot->carrierVelocity;
     }
     if (gun->shotsInOne != 1) countAs(shot, static_cast<float>(gun->shotsInOne));
+    if (aaShotDamage != 1.0f) damageFactorOf(shot) *= aaShotDamage;          // ours: [aa] merge and band damage (aaRound)
     setUsualLook(shot);
     shot->shooterPlayer = static_cast<uint32_t>(gun->controllingPlayer);
     if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
     addShot(unit, shot);
+    shell_fire::spoilCourse(gun, shot);                                     // ours [realism] sub_flinch: the player's torpedo from a shaken boat
     if (shot->cls->kind == weapons::missile::kMissileShot) {                   // ours: its guidance knows who fired it at what (missiles/missile_flight.cpp)
         const weapons::missile::PlayerShot& order = weapons::missile::playerShot();   // fire in group 6 / 7 (parts/weapon_groups.h fireMissile)
         const bool byPlayer = order.gun == addressOf(gun);

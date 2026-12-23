@@ -1,4 +1,5 @@
 #include "own/camera_input/lens.h"
+#include "own/weapons/scale_fire.h"
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "own/auto/checked_iterators.h"
 #include "hba1400_calls.h"
@@ -9,7 +10,6 @@ namespace {
 enum VertexBufferFunction { kLock = 4, kUnlock = 5 };
 enum NodeFunction { kAttachToScene = 20 };
 constexpr s32 kFormat16Float4 = 113, kTriangles = 4;
-constexpr float kFar = optics::oceanExtent;
 
 const char* textAt(u32 address) { return pointer<char>(address); }
 
@@ -32,6 +32,7 @@ Material* materialOf(Model* model) { return exe::MeshObject_GetElement(geometryO
 void coverSea(Model* model) {
     auto* buffer = exe::Geometry_GetVertexStream(geometryOf(model), 0);
     auto* corner = callVirtual<Vec3*>(buffer, kLock, {0, 0, 0});
+    const float kFar = ::scale_fire::oceanExtent();   // ours [scale_fire] big_map: 400 km (game optics::oceanExtent 50 km)
     corner[0] = {0.0f, 0.0f, kFar};
     corner[1] = {kFar, 0.0f, -kFar};
     corner[2] = {-kFar, 0.0f, -kFar};

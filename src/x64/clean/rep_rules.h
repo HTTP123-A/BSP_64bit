@@ -18,7 +18,7 @@ inline void parse(Switches& sw, const char* l) {
     const std::string key(k, l);
     while (*l && std::isspace(static_cast<unsigned char>(*l))) ++l;
     if (*l++ != '=') return;
-    char* end; const long v = std::strtol(l, &end, 10);
+    char* end; const long long v = std::strtoll(l, &end, 10);
     if (end != l) sw[key] = static_cast<int>(v);
 }
 inline Switches read(std::FILE* f) { Switches sw; char l[200]; if (f) while (std::fgets(l, sizeof l, f)) parse(sw, l); return sw; }

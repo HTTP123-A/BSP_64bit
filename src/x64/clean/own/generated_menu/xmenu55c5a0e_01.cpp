@@ -1,6 +1,7 @@
 // xmenu55c5a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "own/auto/checked_iterators.h"
+#include "own/menu/binding_guard.h"
 #include "xmenu55c5a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -181,14 +182,15 @@ void ControlBindingScreen_AdjustSetting(ControlBindingScreen* self, s32 arg1) {
     const float orInsert2 = *orInsert;
     const s32 n2C2 = *n2C;
     if (n2C2 == 3 || n2C2 == 4) {
-        const float x = -0.0f - orInsert2;
+        const bool toggle = as<String>(p)->view() == binding::option;
+        const float x = toggle ? (binding::enabled(orInsert2) ? -2.0f : 2.0f) : -0.0f - orInsert2;
         exe::InputConfiguration_SetDeviceAxisValue(singleton, value, p, x);
         auto* guiWidget_70 = self->field_190->guiWidget_70.get();
-        const s32 value2 = x > 0.0f ? kText_FE_opt_normal : kText_FE_opt_inverted;
-        String string{};
-        exe::NativeString_Assign(&string, kText_var_Text);
-        exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(guiWidget_70, &string, 1), 1, value2, 1);
-        string.destroy();
+        const auto label = toggle ? (x > 0 ? "globals.yes" : "globals.no")
+                                  : pointer<char>(x > 0 ? kText_FE_opt_normal : kText_FE_opt_inverted);
+        OwnedString text(pointer<char>(kText_var_Text));
+        OwnedString valueText(label);
+        exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(guiWidget_70, &text, 1), 1, valueText.characters, 1);
         self->field_19C = 1;
         return;
     }

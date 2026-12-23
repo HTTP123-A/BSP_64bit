@@ -1,7 +1,16 @@
 // languages.cpp - finds the language files. A modder who wants another language adds its file to kShipped.
+// 22/12 (loc): the languages of the mod's loc layer (lockit/bsp_*.lng: Japanese, Traditional Chinese, Thai, Vietnamese) are shipped too, and the list
+// has a fixed order on every system: English first, then by file name (the profile keeps the index of the language, and a folder listing on Linux
+// is not sorted). bsp_ultra.ini [loc] language=<lanfile> (e.g. bsp_ja) puts that language first instead: the default of a new profile and of every
+// profile left on the first language (a test run in another language without the menu).
 #include "../shared/owners.h"
 #include "languages.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include <algorithm>
+#include <cctype>
+#include <string>
+
+namespace ultra { void IniString(const char*, const char*, const char*, char*, unsigned); void Log(const char*, ...); }
 
 namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
@@ -31,7 +40,7 @@ private:
 };
 bool isShipped(std::string_view file) {
     static constexpr std::string_view kShipped[] = {"lockit/french.lng", "lockit/italian.lng", "lockit/german.lng", "lockit/spanish.lng", "lockit/englishauthentic.lng"};
-    if (file == "lockit/english.lng") return true;
+    if (file == "lockit/english.lng" || file.starts_with("lockit/bsp_")) return true;
     for (std::string_view name : kShipped) if (file.starts_with(name)) return true;
     return false;
 }
@@ -47,6 +56,14 @@ void readLanguage(Scanner& file, Language& language) {
         }
     }
 }
+
+// the place of a language in the list: the one of [loc] language, then English, then the others by file name (no case)
+std::string orderKey(const Language& language, const std::string& first) {
+    std::string name(language.textFile.view());
+    for (char& c : name) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (!first.empty() && name == first) return std::string("0") + name;
+    return (name == "englishauthentic" || name == "english" ? "1" : "2") + name;
+}
 }  // namespace
 
 void findLanguages() {
@@ -54,16 +71,32 @@ void findLanguages() {
     List<String> files;
     const OwnedString folder("lockit"), end(".lng");
     call(exe::fn::mission::listFiles, owners::fileSystem<Ref<void>>().get(), {&files, &folder, &end, 0});
+    constexpr int kMost = 32;
+    Language found[kMost];
+    int count = 0;
     for (const String& name : files) {
         Scanner file(name);
         struct HintsOwner { u32 unknown00[2]; u32 allowsAll; };           // ?
         if (call<HintsOwner*>(exe::fn::mission::hintsOwner, 0)->allowsAll == 0 && !isShipped(file.name().view())) continue;
-        Language language{};
+        if (count == kMost) break;
+        Language& language = found[count++];
+        std::memset(static_cast<void*>(&language), 0, sizeof language);
         readLanguage(file, language);
-        languages().append(language);
-        game::Element<Language>::end(language);
     }
     files.destroy();
+    char wanted[64] = {};
+    ultra::IniString("loc", "language", "", wanted, sizeof wanted);
+    std::string first(wanted);
+    for (char& c : first) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    int order[kMost];
+    std::string keys[kMost];
+    for (int i = 0; i < count; ++i) { order[i] = i; keys[i] = orderKey(found[i], first); }
+    std::stable_sort(order, order + count, [&keys](int a, int b) { return keys[a] < keys[b]; });
+    for (int i = 0; i < count; ++i) {
+        languages().append(found[order[i]]);
+        ultra::Log("loc: language %d = %s%s", i, std::string(found[order[i]].textFile.view()).c_str(), keys[order[i]][0] == '0' ? " (first: [loc] language)" : "");
+    }
+    for (int i = 0; i < count; ++i) game::Element<Language>::end(found[i]);
 }
 
 namespace {

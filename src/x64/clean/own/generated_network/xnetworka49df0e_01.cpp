@@ -230,15 +230,6 @@ s32 XLiveMatchmaking_PollSearch(XLiveMatchmaking* self) {
     return self->field_1940;
 }
 
-// A4A380
-XLiveHostQos* XLiveHostQos_Construct(XLiveHostQos* self) {
-    part<s32>(self->items_3E, 58) = 0;
-    part<s32>(self->items_3E, 78) = 0;
-    part<s32>(self->items_3E, 82) = 1;
-    part<s32>(self->items_3E, 74) = 0;
-    return self;
-}
-
 // A4A3D0
 s32 XLiveHostQos_FinishIfComplete(XLiveHostQos* self, u32, u32) {
     if (part<s32>(self->items_3E, 78) == 4) {
@@ -534,7 +525,6 @@ void enter_A4AE70(Cpu& c) { enterPrivate(c, 0, [&] { return XLiveSession_JoinLoc
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_PollSearch), "auto_network", "XLiveMatchmaking_PollSearch", GAME_MEMBER(XLiveMatchmaking_PollSearch)},
-    {EXE_ROW(fn::network::BSP_XLiveHostQos_Construct), "auto_network", "XLiveHostQos_Construct", GAME_MEMBER(XLiveHostQos_Construct)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_FinishIfComplete), "auto_network", "XLiveHostQos_FinishIfComplete", GAME_MEMBER(XLiveHostQos_FinishIfComplete)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_ReleaseAndRelinkEntries), "auto_network", "XLiveHostQos_ReleaseAndRelinkEntries", GAME_MEMBER(XLiveHostQos_ReleaseAndRelinkEntries)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_Poll), "auto_network", "XLiveHostQos_Poll", GAME_MEMBER(XLiveHostQos_Poll)},
@@ -554,7 +544,6 @@ extern "C" const x32::Fn k3a_00A4A850 = GAME_STDCALL(XLiveSystem_PublishUserProp
 extern "C" const x32::Fn k3a_00A4A890 = GAME_MEMBER(XLiveSession_SetUserProperties); extern "C" void k3_00A4A890(x32::Cpu& c) { k3a_00A4A890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4AC40 = GAME_MEMBER(XLiveSession_Create); extern "C" void k3_00A4AC40(x32::Cpu& c) { k3a_00A4AC40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4ADC0 = GAME_MEMBER(XLiveSession_Delete); extern "C" void k3_00A4ADC0(x32::Cpu& c) { k3a_00A4ADC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A4A380 = GAME_MEMBER(XLiveHostQos_Construct); extern "C" void k3_00A4A380(x32::Cpu& c) { k3a_00A4A380(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

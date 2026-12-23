@@ -78,8 +78,8 @@ def more(i,live):
     if m=='cpuid': return 'cpuid_(eax, ebx, ecx, edx);'
     if m=='stmxcsr': return 'm32(%s) = 0x1F80u;'%ea(i,o[0])
     if m=='ldmxcsr' or m in('fwait','mfence','lfence','sfence','pause','emms'): return ';'
-    if m=='lock xadd': return '{ u32 a_ = xadd_((long*)&m32(%s), %s); %s }'%(ea(i,o[0]),rd(i,o[1]),wr(i,o[1],'a_'))
-    if m=='lock cmpxchg': return '{ u32 a_ = eax; eax = cas_((long*)&m32(%s), %s, eax); %s }'%(ea(i,o[0]),rd(i,o[1]),setf(live,z='a_ == eax'))
+    if m=='lock xadd': return '{ u32 a_ = xadd_(&m32(%s), %s); %s }'%(ea(i,o[0]),rd(i,o[1]),wr(i,o[1],'a_'))
+    if m=='lock cmpxchg': return '{ u32 a_ = eax; eax = cas_(&m32(%s), %s, eax); %s }'%(ea(i,o[0]),rd(i,o[1]),setf(live,z='a_ == eax'))
     if m=='cvttsd2si' and o[1].type==X.X86_OP_MEM: return wr(i,o[0],'cvtt(md(%s))'%ea(i,o[1]))
     if not o or not any(isx(i,q) for q in o): raise Unsupported(m)
     a=o[0]; b=o[1]

@@ -2,9 +2,12 @@
 // Mode 2: the renderer runs in this process, on its own thread (render_thread=1; default 0 until it has run two missions): records are collected in plain memory and handed over at the end of a frame (or when 8 MB are waiting).
 // The game goes on with the next frame meanwhile, render_lead=1 frames ahead at most. render_thread=0, the default now: the thread that owns the window calls the renderer and waits for it.
 #include "frame_audit.h"
+#include "../clean/jobs.h"
+#include "../clean/perf_threads.h"
 #include "screen_pass.h"
 #include "ring.h"
 #include "../runtime/quit.h"
+#include "../renderer/src/host_dx11/weather_fx_packet.h"   // V4 rain / lightning: OP_WEATHER_FX
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -17,9 +20,10 @@
 #include <thread>
 #include <vector>
 namespace x32 { const std::string& home(); }   // runtime/home.cpp: the exe's folder or G64_HOME
-namespace x32::gfx { int cfg(const char* key, int def); std::string cfg_text(const char* key); }
+namespace x32::gfx { int cfg(const char* key, int def); int cfg_in(const char* section, const char* key, int def); std::string cfg_text(const char* key); }
 // G6.3: the renderer linked into boot.exe (renderer/bsp_r4static.lib, r4dll.cpp with R4_STATIC). Where it is not linked (replay.exe) the names fall back to
 // r4x_absent_*, so start_lib sees that and takes the DLL as before.
+#ifdef _WIN32
 extern "C" { int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); size_t r4_submit(const void*, size_t); void r4_pump(); int r4_close(); unsigned r4_lost(); void r4_sync(unsigned); int r4_savepng(const char*); volatile unsigned* r4_hostcaps(); int r4_reset(); void r4_ui(const void*, size_t);
     int r4x_absent_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned) { return 0; } size_t r4x_absent_submit(const void*, size_t) { return 0; } void r4x_absent_pump() {} int r4x_absent_close() { return 0; } unsigned r4x_absent_lost() { return 0; }
     void r4x_absent_sync(unsigned) {} int r4x_absent_savepng(const char*) { return 0; } volatile unsigned* r4x_absent_hostcaps() { return nullptr; } int r4x_absent_reset() { return 1; } void r4x_absent_ui(const void*, size_t) {} }
@@ -33,15 +37,26 @@ extern "C" { int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int
 #pragma comment(linker, "/alternatename:r4_hostcaps=r4x_absent_hostcaps")
 #pragma comment(linker, "/alternatename:r4_reset=r4x_absent_reset")
 #pragma comment(linker, "/alternatename:r4_ui=r4x_absent_ui")
+#else
+// Linux (L4): the renderer is linked into the program (renderer/linux r4 lib) or absent; weak names, so a program without it still links and runs without picture
+extern "C" { __attribute__((weak)) int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); __attribute__((weak)) size_t r4_submit(const void*, size_t); __attribute__((weak)) void r4_pump(); __attribute__((weak)) int r4_close();
+    __attribute__((weak)) unsigned r4_lost(); __attribute__((weak)) void r4_sync(unsigned); __attribute__((weak)) int r4_savepng(const char*); __attribute__((weak)) volatile unsigned* r4_hostcaps(); __attribute__((weak)) int r4_reset(); __attribute__((weak)) void r4_ui(const void*, size_t); }
+#endif
 namespace x32::ring {
+#ifdef _WIN32
+static const char* const kSep = "\\";
+#else
+static const char* const kSep = "/";
+#endif
 // files we write go beside the exe, never to the current folder: the game sets that to the owner's game folder
-std::string out_path(const std::string& name) { if (name.size() > 1 && name[1] == ':') return name; return x32::home() + name; }   // runtime/home.cpp
-using namespace r4; using gfx::cfg; using gfx::cfg_text;
+std::string out_path(const std::string& name) { if ((name.size() > 1 && name[1] == ':') || (!name.empty() && name[0] == '/')) return name; return x32::home() + name; }   // C:\... or (Linux) /...: already absolute   // runtime/home.cpp
+using namespace r4; using gfx::cfg; using gfx::cfg_in; using gfx::cfg_text;
 bool on, drop; static int g_mode; static u32 g_id = kFirstId, g_max = 4u << 20, g_frame, g_draws; static FILE* g_trace;
 static u32 g_size, g_mask, g_w, g_pub, g_lead; static R4Header* H; static u8* g_data; static HANDLE g_evData, g_evSpace, g_host;                         // mode 1
 static u8* g_buf; static size_t g_cap, g_len; static DWORD g_owner; static size_t (*r4_submit)(const void*, size_t); static void (*r4_pump)(); static int (*r4_close)(); static u32 (*r4_lost)(); static void (*r4_sync)(u32); static int (*r4_savepng)(const char*); static void (*volatile r4_ui)(const void*, size_t);           // mode 2
 Bound bound{{}, {}, {}, {1, 1}}; Hooks hooks; static u32 g_noCaps; static volatile u32* g_caps = &g_noCaps;
 u32 frame() { return g_frame; } volatile u32* host_caps() { return g_caps; }
+u32 host_word(u32 index) { return g_caps != &g_noCaps && index < 64 ? g_caps[(int)index - 37] : 0; }   // g_caps = &reserved[37] (r7s::kHostCapsIndex)
 void destroyed(u32 id) { if (hooks.retired) hooks.retired(id); put(OP_DESTROY, {id}); }
 u32 new_id() { return g_id++; }
 static void stop(const char* why) { if (!on) return; on = false; if (H) H->producerState = 2; glog("ring: stopped (%s) after %u frames, no picture from now on", why, g_frame); }
@@ -56,14 +71,14 @@ static void times(u32 draws) {
 }
 // ---- mode 2
 struct Batch { u8* p = nullptr; size_t len = 0, cap = 0; bool end = false; std::string png; };   // png: after these records the back buffer goes into this file
-static bool g_worker, g_idle = true; static volatile bool g_closing; static HANDLE g_evClosed; static volatile long g_running; static std::deque<Batch> g_queue; static std::vector<Batch> g_free; static std::mutex g_queueLock; static HANDLE g_evWork, g_evDone; static volatile u32 g_framesDone; static volatile long g_batchesDone; static size_t g_waitingBytes;
+static bool g_worker, g_idle = true; static volatile bool g_closing; static HANDLE g_evClosed; static volatile LONG g_running; static std::deque<Batch> g_queue; static std::vector<Batch> g_free; static std::mutex g_queueLock; static HANDLE g_evWork, g_evDone; static volatile u32 g_framesDone; static volatile LONG g_batchesDone; static size_t g_waitingBytes;
 static const size_t kEnd = AlignUp((u32)sizeof(Rec) + 8);        // OP_FRAME_END, the last record of a frame: run alone, its time is the last pass on the picture, Present and waiting for the graphics card
 static void run(const u8* p, size_t len, bool end) {
     const size_t a = end && len > kEnd ? len - kEnd : len; size_t n = r4_submit(p, a); if (n == a && a < len) { const double t = now(); n += r4_submit(p + a, kEnd); g_present += now() - t; } if (n != len) glog("ring: the renderer took %zu of %zu bytes", n, len);
 }
 // the window's thread waits: the renderer's window is a child of the game's, so Windows sends messages to this thread meanwhile
 template <class Done> static void wait_renderer(Done done) {
-    const double t = now(); double said = t; long seen = g_batchesDone;
+    const double t = now(); double said = t; LONG seen = g_batchesDone;
     while (on && !done()) {                                        // 5 ms at most: two threads may wait for the one event
         if (g_worker && g_evClosed && WaitForSingleObject(g_evClosed, 0) == WAIT_OBJECT_0) { stop("the renderer thread has ended"); break; }   // never wait for a thread that is gone
         MsgWaitForMultipleObjectsEx(1, &g_evDone, 5, QS_SENDMESSAGE, 0); MSG m; PeekMessageW(&m, nullptr, 0, 0, PM_NOREMOVE | (QS_SENDMESSAGE << 16)); if (seen != g_batchesDone) { seen = g_batchesDone; said = now(); }
@@ -131,11 +146,23 @@ static u8* ring_room(u32 need, bool state) {                                   /
     g_w += need;
     return g_data + at;
 }
+// ops_file=name (d3d9.ini, L20.1 ring parity): which packet OPs the game sent while the mission clock ran from 0 to ops_until (default 60 s),
+// written once beside the exe as "op 0x1B2 N" lines (count of records). Windows and Linux run this same file: linux/ring_ops_check.py compares the sets.
+static volatile bool g_opsOn; static u32 g_opsSeen[1024];
+static void ops_watch() {
+    static const std::string f = cfg_text("ops_file"); static int state; if (f.empty() || state == 2) return; const float c = mission_clock();
+    if (!state && c >= 0) { state = 1; g_opsOn = true; glog("ring: ops_file: counting packet OPs from mission clock %.1f", c); }
+    else if (state == 1 && (c < 0 || c >= (float)cfg("ops_until", 60))) {
+        state = 2; g_opsOn = false; if (FILE* o = _fsopen(out_path(f).c_str(), "w", 0x20)) {
+            u32 kinds = 0; for (u32 i = 0; i < 1024; ++i) if (g_opsSeen[i]) { fprintf(o, "op 0x%03X %u\n", i, g_opsSeen[i]); ++kinds; }
+            fprintf(o, "ops end clock %.1f frame %u kinds %u\n", c, g_frame, kinds); fclose(o); glog("ring: ops_file: %u kinds of OP written to %s", kinds, out_path(f).c_str()); }
+    }
+}
 static Rec* g_last;                                                // trace=file: a record is written when the next one begins (then it is complete)
 static void trace() { if (g_last) fwrite(g_last, 1, g_last->size, g_trace); g_last = nullptr; }
 u8* begin(u16 op, u32 bytes, u16 flags) {
     if (hooks.pending && *hooks.pending) hooks.record();
-    if (!on) return nullptr; if (g_trace) trace(); const u32 need = AlignUp((u32)sizeof(Rec) + bytes); Rec* r = (Rec*)(g_mode == 2 ? lib_room(need) : ring_room(need, (op >= OP_SET_RS && op <= OP_SCISSOR) || (op >= OP_SET_VSC && op <= OP_SET_INDICES))); if (!r) return nullptr;
+    if (!on) return nullptr; if (g_opsOn) ++g_opsSeen[op & 1023]; if (g_trace) trace(); const u32 need = AlignUp((u32)sizeof(Rec) + bytes); Rec* r = (Rec*)(g_mode == 2 ? lib_room(need) : ring_room(need, (op >= OP_SET_RS && op <= OP_SCISSOR) || (op >= OP_SET_VSC && op <= OP_SET_INDICES))); if (!r) return nullptr;
     *r = {op, flags, need}; if (need > 8 + bytes) memset((u8*)r + need - 8, 0, 8); if (g_trace) g_last = r; return (u8*)(r + 1);
 }
 void upload_tex(u32 res, u32 face, u32 level, u32 slice, u32 l, u32 t, u32 r, u32 b, u32 block, u32 bpb, const u8* src, u32 pitch) {
@@ -148,10 +175,21 @@ void upload_tex(u32 res, u32 face, u32 level, u32 slice, u32 l, u32 t, u32 r, u3
 void upload_buf(u32 id, u32 off, const u8* src, u32 n) {
     for (u32 k = 0; on && k < n;) { const u32 m = std::min(n - k, g_max); auto* u = rec<UploadBufRec>(OP_UPLOAD_BUF, m); if (!u) return; *u = {id, off + k, m, 0}; memcpy(u + 1, src + k, m); k += m; }
 }
-void reset_info(u32 window, u32 interval) { if (!on) return; const int s = cfg("sync", -1); const u32 n = s >= 0 ? (u32)s : interval; if (g_mode == 2 && r4_sync) r4_sync(n); if (H) { H->gameWindow = window; H->syncInterval = n; } }
+// fpscap 22/12: sync word = low byte DXGI interval, 0x100 adaptive (video_plan.h). sync_hook (d3d9/video_pace.cpp, boot.exe only) answers ~0u when
+// d3d9.ini has no [video]: then [d3d9] sync, else the game's own PresentationInterval, as before. replay.exe links no hook.
+u32 (*sync_hook)(u32 window, u32 game_interval) = nullptr;
+static u32 g_gameInterval = 1, g_syncWindow;
+static u32 sync_word(u32 window, u32 interval) { if (sync_hook) { const u32 w = sync_hook(window, interval); if (w != ~0u) return w; } const int s = cfg("sync", -1); return s >= 0 ? (u32)s : interval; }
+void (*game_vsync_hook)(u32 game_interval) = nullptr;
+void reset_info(u32 window, u32 interval) { if (!on) return; static int seen = -1; if (seen >= 0 && (int)interval != seen && game_vsync_hook) game_vsync_hook(interval); seen = (int)interval; g_gameInterval = interval; g_syncWindow = window; const u32 n = sync_word(window, interval); if (g_mode == 2 && r4_sync) r4_sync(n); if (H) { H->gameWindow = window; H->syncInterval = n; } }
+void resync() { if (!on) return; const u32 n = sync_word(g_syncWindow, g_gameInterval); if (g_mode == 2 && r4_sync) r4_sync(n); if (H) H->syncInterval = n; }
 // game time of the running mission in seconds (state 0Dh of the game object, as boot/autostart.cpp reads it), -1 = none
 float mission_clock() {
-    static const bool game = [] { MEMORY_BASIC_INFORMATION m{}; return VirtualQuery((void*)0xE188A8, &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }(); if (!game) return -1;   // renderer/replay: no game in this process
+#ifdef _WIN32
+    static const bool game = [] { MEMORY_BASIC_INFORMATION m{}; return VirtualQuery((void*)0xE188A8, &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }(); if (!game) return -1;
+#else
+    static const bool game = d3d9p_mapped((void*)0xE188A8) && d3d9p_mapped((void*)0x1090AB0); if (!game) return -1;
+#endif   // renderer/replay: no game in this process
     static float first = -1; const u32 g = m32(0xE188A8), p = m32(0x1090AB0); if (g < 0x10000 || p < 0x10000 || m32(g + 0x5D4) != 0x0D) { first = -1; return -1; } const float t = *gp<float>(p + 4); if (first < 0) first = t; return t - first;
 }
 static void shots() {                                              // shots=300,600 and shot_dir=<folder>: these frames as PNG (renderer=2), taken from the finished back buffer, window or not
@@ -159,13 +197,35 @@ static void shots() {                                              // shots=300,
     static const float every = (float)cfg("shot_clock", 0); static float next = 0; static const float bfrom = (float)cfg("burst_clock", -1), bsecs = (float)cfg("burst_secs", 15); static const u32 bevery = (u32)std::max(1, cfg("burst_every", 6)); const float t = every > 0 || bfrom >= 0 ? mission_clock() : -1; bool due = every > 0 && t >= next && t >= 0; if (due) next = t + every; else if (t < 0) next = 0;   // shot_clock=5: every 5 s of game time in a mission
     if (bfrom >= 0 && t >= bfrom && t < bfrom + bsecs && g_frame % bevery == 0) due = true;   // burst_clock=60 burst_secs=15 burst_every=6: a short film (every 6th frame, ~10 a second) around an event the test script puts at that mission second; tools/win4060/flights/burst.py makes sheet + gif and deletes the raw
     if (!due && !(each && g_frame && g_frame % each == 0) && (list.size() < 3 || list.find("," + std::to_string(g_frame) + ",") == std::string::npos) || g_mode != 2 || !r4_savepng || GetCurrentThreadId() != g_owner) return;
-    if (g_trace) trace(); const std::string f = dir + "\\frame_" + std::to_string(g_frame) + (due ? "_clock" + std::to_string((int)(t * 10)) : "") + ".png"; if (g_worker) { if (g_len) { g_bytes += g_len; hand_over(false, f); } return; }   // on the renderer's thread: the game does not wait
+    if (g_trace) trace(); const std::string f = dir + kSep + "frame_" + std::to_string(g_frame) + (due ? "_clock" + std::to_string((int)(t * 10)) : "") + ".png"; if (g_worker) { if (g_len) { g_bytes += g_len; hand_over(false, f); } return; }   // on the renderer's thread: the game does not wait
     submit(); glog("ring: %s: %s", f.c_str(), r4_savepng(f.c_str()) ? "saved" : "NOT saved");
 }
 // for measurements: record=<file> record_clock=20 record_frames=300: the renderer writes so many frames from this second of the mission on (renderer/replay plays them); gpu_file=<csv> gpu_clock=15: GPU time per pass from then on
 static void note(const std::string& t) { if (u8* p = begin(OP_NOTE, (u32)t.size() + 1)) memcpy(p, t.c_str(), t.size() + 1); }
 static void auditView(unsigned view,float fog) {
     note("view "+std::to_string(view)+" "+std::to_string(fog));
+}
+// replay.exe (renderer/build.py) links ring.cpp without the facade and the jobs pool: these stand in there, [perf] stays 0. boot.exe has the real ones.
+// (mt2 4b79d2305, taken alone into B20.8: the renderer step failed with LNK2019 on cfg_in / jobs::helpers / jobs::start)
+extern "C" int ring_no_cfg_in(const char*, const char*, int def) { return def; }
+extern "C" int ring_no_helpers() { return 0; }
+extern "C" void ring_no_start(int) {}
+#pragma comment(linker, "/alternatename:?cfg_in@gfx@x32@@YAHPEBD0H@Z=ring_no_cfg_in")
+#pragma comment(linker, "/alternatename:?helpers@jobs@@YAHXZ=ring_no_helpers")
+#pragma comment(linker, "/alternatename:?start@jobs@@YAXH@Z=ring_no_start")
+// [perf] threads=1 (0 = as before): helpers wake each other (frame pool and jobs pool) and big sprite buffers are bounded on the jobs helpers.
+// The jobs pool starts here when nobody started it (short_many): cores - 2 helpers, at most 7. Once, before any battle.
+static void perfStart() {
+    static bool done; if (done) return; done = true;
+    const int threads = cfg_in("perf", "threads", 0); if (threads <= 0) return;
+#ifdef _WIN32
+    SYSTEM_INFO si; GetSystemInfo(&si); const int cores = static_cast<int>(si.dwNumberOfProcessors);
+#else
+    const int cores = static_cast<int>(std::thread::hardware_concurrency());   // Linux: jobs_linux.cpp has no helpers yet (start is a no-op)
+#endif
+    if (!jobs::helpers()) jobs::start(std::clamp(cores - 2, 1, 7));
+    perf::threads.store(threads);
+    glog("perf: threads=%d, %d cores, %d jobs helpers, chained waking on", threads, cores, jobs::helpers());
 }
 static FILE* repeatedSections;
 static void auditStart() {
@@ -224,8 +284,26 @@ static void probes() {
     for (auto& a : v) { if (a.done || c < a.clock) continue; std::string list = "probe"; for (auto& b : v) if (!b.done && b.clock == a.clock) { list += " " + std::to_string(b.x) + "," + std::to_string(b.y); b.done = true; }
         note(list); glog("ring: probe at clock %.1f: %s, frame dump asked (frame %u)", c, list.c_str(), g_frame); return; }
 }
+// V4 (22/12): the weather of this frame for the renderer's sea and sky (weather_fx_packet.h), only to a renderer that asks (kHostCapWeatherFx).
+// Rain: game float [F87470] (0..1) in a mission, 0 below the streak threshold. Flash: weatherfx::g_flash (clean/own/effects/lightning.cpp); a storm whose
+// stepStorm has not run for 30 frames (effect gone, mission left) gives 0. 48 bytes a frame.
+static void weather_fx() {
+    using namespace weatherfx;
+    if (!(*g_caps & kHostCapWeatherFx)) return;
+    static u32 seenSteps, sameFrames;
+    const Flash f = g_flash;
+    sameFrames = f.steps == seenSteps ? sameFrames + 1 : 0; seenSteps = f.steps;
+    const bool mission = mission_clock() >= 0;
+    Packet p{}; p.version = 1;
+    if (mission) { const float r = *gp<float>(kGameRain); p.rain = r == r && r >= kRainShown ? std::min(r, 1.0f) : 0.0f; p.waveHeight = *gp<float>(kGameWaveHeight); }
+    p.flash = mission && sameFrames < 30 ? flashLevel(f.peak, f.age) : 0.0f;
+    if (p.flash > 0.0f) { p.dirX = f.dirX; p.dirY = f.dirY; p.dirZ = f.dirZ; p.distance = f.distance; }
+    p.age = f.age; p.flashes = f.count;
+    if (u8* q = begin(OP_WEATHER_FX, sizeof p)) memcpy(q, &p, sizeof p);
+}
 void frame_end(u32 draws) {
-    if (hooks.end) hooks.end(); if (!on) return; measure(); probes(); times(draws); shots();
+    if (hooks.end) hooks.end(); if (!on) return; measure(); probes(); ops_watch(); times(draws); shots();
+    weather_fx();
     if (frameaudit::enabled) auditFrame();
     put(OP_FRAME_END, {g_frame, drop ? 1u : 0u}); ++g_frame; g_draws = draws; if (g_trace) trace();
     if (g_mode == 2) {                                             // a Present from another thread leaves the records for the next one of the owner
@@ -250,42 +328,88 @@ void pace() {                                                      // mode 2 wai
     const ULONGLONG t = GetTickCount64(); while (on && g_frame - H->framesConsumed > g_lead && GetTickCount64() - t < 100) WaitForSingleObject(g_evSpace, 2);
 }
 // ---- start
+// the window the renderer presents into. Windows: the guest's HWND is the real one. Linux: the window side (L5, user32 on SDL2) gives the SDL_Window* of a
+// guest HWND through window_of; without it, or for 0, the renderer runs off screen (no swap chain)
+#ifdef _WIN32
+static void* host_window(u32 w) { return (void*)(intptr_t)(s32)w; }
+#else
+void* (*window_of)(u32 guest_hwnd);
+static void* host_window(u32 w) { return w && window_of && !cfg("offscreen", 0) ? window_of(w) : nullptr; }   // offscreen=1 (d3d9.ini): no swap chain even with a window (M2 picture checks, hidden runs)
+#endif
 static std::wstring wide(const std::string& s) { return std::wstring(s.begin(), s.end()); }
+// 22.12: the player's picture settings (Options > Graphics / Sea and weather, clean/own/menu/options/video_page.cpp): [render] of <home>\boot\bsp_user.ini
+// (G64_USER_INI), "k=v,k=v", appended to the shipped OPT (parseV: a later key wins). Only when boot\d3d9.ini has no options= (test switches stay exact).
+static std::string user_render_options() {
+#ifndef _WIN32
+    return "";   // Linux: bsp.sh passes the player's picture settings as options (BSP_RENDER_OPTIONS)
+#else
+    char path[MAX_PATH] = {}; const DWORD n = GetEnvironmentVariableA("G64_USER_INI", path, MAX_PATH); const std::string file = n && n < MAX_PATH ? std::string(path) : out_path("boot\\bsp_user.ini");
+    char pairs[4096] = {}; const DWORD len = GetPrivateProfileSectionA("render", pairs, sizeof pairs, file.c_str()); std::string out;
+    for (const char* p = pairs; p < pairs + len && *p; p += strlen(p) + 1) if (*p != ';' && strchr(p, '=') && !strchr(p, ',')) out += (out.empty() ? "" : ",") + std::string(p);
+    return out;
+#endif
+}
+// the MSAA the device may use: boot\d3d9.ini msaa (launcher: boot.ini msaa=, default 4); a player who chose MSAA 8x in the menu ([render] msaa=8 in the
+// options) gets 8 (the renderer takes the smaller of this and [v] msaa, so 2x / FXAA need nothing here)
+static std::string g_userOpt;                                     // what user_render_options() gave this start (empty with options= in d3d9.ini)
+static unsigned msaa_cap() {
+    unsigned cap = (unsigned)cfg("msaa", 4); const size_t at = g_userOpt.rfind("msaa=");
+    if (at != std::string::npos && (at == 0 || g_userOpt[at - 1] == ',')) { const unsigned want = (unsigned)atoi(g_userOpt.c_str() + at + 5); if (want > cap && want <= 8) cap = want; }
+    return cap;
+}
 static bool start_lib(u32 window, u32 again = 0) {                                // boot\d3d9.ini: lib=<bsp_r4.dll>, analysis=<folder with shaders_sm5 and shaders_bin>, options=<[v] keys, comma separated>
     // nothing set: renderer\bsp_r4.dll and renderer\analysis beside the exe, the owner's picture settings of the hybrid ([v] in bsp_ultra.ini, 14/12). white_guard=0: the guard takes the menu logo for a fault and saves PNGs (0.2 - 0.3 s each)
-    static const char* const OPT = "lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1";
+    static const char* const OPT = "lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,ocean_v5_region=1,ocean_v5_shore=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1,thin=2,post_sun=1";   // thin=2 (thinaa 22/12): wires / railings at least 1 px with their MSAA coverage (+1.3 ms GTX 1650 at 3072x1920)
     const std::string here = out_path(""); std::string dll = cfg_text("lib"), an = cfg_text("analysis"), opt = cfg_text("options");
-    if (an.empty()) an = here + "renderer\\analysis"; if (opt.empty()) opt = OPT;
+    if (an.empty()) an = here + "renderer\\analysis";
+    g_userOpt.clear();
+    if (opt.empty()) { opt = OPT; if (const std::string user = user_render_options(); !user.empty()) { g_userOpt = user; opt += "," + user; glog("ring: the player's picture settings (Options > Graphics / Sea and weather): %s", user.c_str()); } }
+    for (const char* k : {"upscaler", "upscaler_quality"}) { const std::string v = cfg_text(k); if (!v.empty()) opt += std::string(",") + k + "=" + v; }   // taa 22/12: [d3d9] upscaler=off|fsr1|taa|fsr2|dlss, upscaler_quality=native..ultra (win over options=)
+    for (const char* key : {"post_sun", "sun_glare", "sun_rays", "sun_sea"}) {   // V7 sun glare / rays ([d3d9] keys win; post_sun=1 ships in OPT, est. ~0.25 ms on a 1650 at 1080p)
+        const auto value = cfg_text(key);
+        if (!value.empty()) opt += std::string(",") + key + "=" + value;
+    }
     // boot.exe: the renderer is linked in (renderer/bsp_r4static.lib). Only a program without it (replay.exe) loads bsp_r4.dll (lib= or renderer\\bsp_r4.dll)
+#ifdef _WIN32
     const bool use_static = (void*)&::r4_init != (void*)&::r4x_absent_init;
+#else
+    const bool use_static = &::r4_init != nullptr; if (!use_static) { glog("ring: no renderer linked into this program (Linux loads no bsp_r4 library), no picture"); return false; }
+#endif
     if (dll.empty()) dll = here + "renderer\\bsp_r4.dll"; wchar_t full[MAX_PATH]; GetFullPathNameW(wide(dll).c_str(), MAX_PATH, full, nullptr);
     decltype(&::r4_init) init = nullptr; decltype(&::r4_hostcaps) caps_fn = nullptr; HMODULE m = nullptr;
     if (use_static) {
         if (again && ::r4_reset() != 0) { glog("ring: the linked renderer cannot be reset (r4_reset), no new renderer"); return false; }   // the old session was closed by restart()
         init = ::r4_init; r4_submit = ::r4_submit; r4_close = ::r4_close; r4_lost = ::r4_lost; r4_sync = ::r4_sync; r4_pump = ::r4_pump; r4_savepng = ::r4_savepng; r4_ui = ::r4_ui; caps_fn = ::r4_hostcaps; wcscpy_s(full, L"(linked into boot.exe)");
     } else {
+#ifdef _WIN32
     if (again) {                                                   // the renderer lives once per loaded DLL: a copy under another name is a new one
         const std::wstring copy = wide(out_path("bsp_r4_again" + std::to_string(again) + ".dll")); if (!CopyFileW(full, copy.c_str(), FALSE)) { glog("ring: cannot copy %ls (%lu)", full, GetLastError()); return false; } wcscpy_s(full, copy.c_str());
     }
     m = LoadLibraryExW(full, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);   // never a d3d11 / dxgi from the game folder
     if (!m) { glog("ring: cannot load %ls (%lu)", full, GetLastError()); return false; }
     init = (decltype(init))GetProcAddress(m, "r4_init"); r4_submit = (decltype(r4_submit))GetProcAddress(m, "r4_submit"); r4_close = (decltype(r4_close))GetProcAddress(m, "r4_close"); r4_ui = (decltype(r4_ui))GetProcAddress(m, "r4_ui"); r4_lost = (decltype(r4_lost))GetProcAddress(m, "r4_lost"); r4_sync = (decltype(r4_sync))GetProcAddress(m, "r4_sync"); r4_pump = (decltype(r4_pump))GetProcAddress(m, "r4_pump"); r4_savepng = (decltype(r4_savepng))GetProcAddress(m, "r4_savepng"); caps_fn = (decltype(caps_fn))GetProcAddress(m, "r4_hostcaps"); if (!init || !r4_submit || !r4_pump) return false;
+#endif
     }
-    const auto begin_lib = [&] { return init((void*)(intptr_t)(s32)window, wide(an).c_str(), wide(out_path("bsp_r4lib.log")).c_str(), opt.c_str(), cfg("sync", 1), (unsigned)cfg("msaa", 4)); }; int ok = 0;
+    const auto begin_lib = [&] { return init(host_window(window), wide(an).c_str(), wide(out_path("bsp_r4lib.log")).c_str(), opt.c_str(), cfg("sync", 1), msaa_cap()); }; int ok = 0;
     if (cfg("render_thread", 0)) {                                 // the renderer starts on the thread it runs on: its window and COM belong to that thread
-        g_evWork = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evDone = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evClosed = CreateEventA(nullptr, TRUE, FALSE, nullptr); static volatile long state; state = 0; on = true;
+        g_evWork = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evDone = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evClosed = CreateEventA(nullptr, TRUE, FALSE, nullptr); static volatile LONG state; state = 0; on = true;
         std::thread([&] { ok = begin_lib(); const bool go = ok; InterlockedExchange(&state, 1); SetEvent(g_evDone); if (go) { render_loop(); if (r4_close) r4_close(); SetEvent(g_evClosed); } }).detach(); wait_renderer([] { return state != 0; }); g_worker = ok; g_waiting = 0;
     } else ok = begin_lib();
     if (!ok) { glog("ring: the renderer did not start, see bsp_r4lib.log beside the exe"); return false; }
-    if (caps_fn) g_caps = (volatile u32*)caps_fn(); g_owner = GetCurrentThreadId(); if (GetWindowThreadProcessId((HWND)(intptr_t)(s32)window, nullptr) != g_owner) glog("ring: window %08X belongs to another thread", window);
+    if (caps_fn) g_caps = (volatile u32*)caps_fn(); g_owner = GetCurrentThreadId(); 
+#ifdef _WIN32
+    if (GetWindowThreadProcessId((HWND)(intptr_t)(s32)window, nullptr) != g_owner) glog("ring: window %08X belongs to another thread", window);
+#endif
+    if (r4_sync && sync_hook) { const u32 w = sync_hook(window, 1); if (w != ~0u) r4_sync(w); }   // fpscap: interval / adaptive of [video] from the first frame (r4_init knows only on / off)
     if (!again) quit_add("renderer", stop_renderer); glog("ring: renderer in this process, %ls", full); return true;
 }
+#ifdef _WIN32
 static bool start_host(u32 window) {                               // boot\d3d9.ini: host=<bsp_r4host.exe>, options=<more arguments>
     const std::string host = cfg_text("host"), opt = cfg_text("options"); char name[64]; if (host.empty()) { glog("ring: no host= in boot\\d3d9.ini"); return false; }
     const u32 pid = GetCurrentProcessId(); g_size = 1u << 26; g_mask = g_size - 1; g_lead = (u32)std::clamp(cfg("max_lead", 2), 1, 8);
     sprintf_s(name, "Local\\bsp_r4_ring_%u", pid); HANDLE m = CreateFileMappingA(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, kHeaderBytes + g_size, name); if (!m) return false; u8* base = (u8*)MapViewOfFile(m, FILE_MAP_ALL_ACCESS, 0, 0, 0); if (!base) return false;
     H = (R4Header*)base; g_data = base + kHeaderBytes; memset(H, 0, sizeof *H); H->magic = kMagic; H->version = kVersion; H->headerBytes = kHeaderBytes; H->dataBytes = g_size; H->gamePid = pid; H->gameWindow = window;
-    H->presentMode = 1; H->nullDevice = 1; H->syncInterval = (u32)std::max(0, cfg("sync", 1)); H->presentEvery = 1; H->msaaMax = (u32)cfg("msaa", 4);
+    H->presentMode = 1; H->nullDevice = 1; H->syncInterval = sync_hook && sync_hook(window, 1) != ~0u ? sync_hook(window, 1) : (u32)std::max(0, cfg("sync", 1)); H->presentEvery = 1; H->msaaMax = (u32)cfg("msaa", 4);
     sprintf_s(name, "Local\\bsp_r4_rb_%u", pid); CreateFileMappingA(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, kReadbackBytes, name);   // the renderer opens it at start; we never ask: static buffers keep their bytes here
     sprintf_s(name, "Local\\bsp_r4_data_%u", pid); g_evData = CreateEventA(nullptr, FALSE, FALSE, name); sprintf_s(name, "Local\\bsp_r4_space_%u", pid); g_evSpace = CreateEventA(nullptr, FALSE, FALSE, name);
     std::string cmd = "\"" + host + "\" --pid " + std::to_string(pid); if (!opt.empty()) cmd += " --v \"" + opt + "\""; const size_t k = host.rfind('\\'); const std::string dir = k == std::string::npos ? "" : host.substr(0, k);
@@ -295,8 +419,11 @@ static bool start_host(u32 window) {                               // boot\d3d9.
     while (!H->hostReady) { if (!alive()) { glog("ring: the renderer ended during its start"); return false; } if (GetTickCount64() - t > 60000) { glog("ring: the renderer is not ready after 60 s"); return false; } Sleep(10); }
     H->producerState = 1; glog("ring: renderer %u attached, 64 MB, %u frames ahead at most", (u32)H->hostPid, g_lead); return true;
 }
+#else
+static bool start_host(u32) { glog("ring: renderer=1 (bsp_r4host.exe beside the game) does not exist on Linux; use renderer=2"); return false; }
+#endif
 bool start(u32 window, int mode) {
-    g_mode = mode; on = mode == 2 ? start_lib(window) : start_host(window); auditStart(); if (const std::string t = cfg_text("trace"); on && !t.empty()) g_trace = _fsopen(out_path(t).c_str(), "wb", 0x20); if (const std::string f = cfg_text("record"); on && mode == 2 && !f.empty()) note("trace on " + std::to_string(cfg("record_frames", 300)) + " " + out_path(f)); return on;
+    g_mode = mode; on = mode == 2 ? start_lib(window) : start_host(window); auditStart(); perfStart(); if (const std::string t = cfg_text("trace"); on && !t.empty()) g_trace = _fsopen(out_path(t).c_str(), "wb", 0x20); if (const std::string f = cfg_text("record"); on && mode == 2 && !f.empty()) note("trace on " + std::to_string(cfg("record_frames", 300)) + " " + out_path(f)); return on;
 }
 bool restart(u32 window) {                                         // the game's thread, inside Reset
     static u32 times; if (g_mode != 2 || times >= 9) return false;
@@ -305,11 +432,11 @@ bool restart(u32 window) {                                         // the game's
 }
 // ---- the way out. From any thread (the game's own one too), several times too; true = closed, false = not within ms
 bool close(u32 ms) {
-    static volatile long once; const bool first = !InterlockedExchange(&once, 1); on = false; const ULONGLONG t = GetTickCount64();
+    static volatile LONG once; const bool first = !InterlockedExchange(&once, 1); on = false; const ULONGLONG t = GetTickCount64();
     if (g_mode == 1) { if (!H) return true; H->producerState = 2; SetEvent(g_evData); return WaitForSingleObject(g_host, ms) == WAIT_OBJECT_0; }
     if (g_mode != 2 || !r4_submit) return true;
     if (!g_worker) {                                               // no renderer thread: the owner of the window may be inside the renderer
-        static volatile long closed; if (!first) return closed; while (g_running && GetTickCount64() - t < ms) Sleep(1); if (g_running) return false; if (r4_close) r4_close(); closed = 1;
+        static volatile LONG closed; if (!first) return closed; while (g_running && GetTickCount64() - t < ms) Sleep(1); if (g_running) return false; if (r4_close) r4_close(); closed = 1;
         glog("ring: renderer closed after %llu ms, %u frames", GetTickCount64() - t, g_frame); return true;
     }
     g_closing = true; SetEvent(g_evWork); bool ok = false;

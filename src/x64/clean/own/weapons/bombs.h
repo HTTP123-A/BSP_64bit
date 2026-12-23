@@ -3,6 +3,7 @@
 #include "../shared/owners.h"
 #include "shells.h"
 #include "sectors.h"
+#include "under_keel.h"
 
 namespace weapon_cpp::bombs {
 using shells::testStep;
@@ -112,6 +113,45 @@ inline Vec3 swim(const Torpedo* torpedo, const Vec3& velocity, const Vec3& forwa
     const float thrust = torpedo->thrust * difficulty(static_cast<Modifiers*>(owners::modifiers<Ptr32<Modifiers>>())->torpedoSpeed, kTorpedoSpeedModifier, torpedo);
     return along * (1.0f - torpedo->brakeAlong * dt) + across * (1.0f - torpedo->brakeAcross * dt) + forward * (thrust * dt);
 }
+// [realism] torpedo_underkeel (under_keel.h): the smart torpedo of a post-war launcher goes down to keel depth when it closes on an enemy
+// surface ship, so it meets the hull low under the middle (the hit place is the fuze point, ships/hits.cpp judges the burst). Submarines are
+// left alone (the torpedo goes for them head on); a deeper depth of the Lua (own ship avoidance) is kept.
+constexpr uint32_t kClassIdAt = 0x70, kClassModelAt = 0x50, kModelBoxLowYAt = 0x28 + 4, kClassLengthAt = 0xA0;   // ships/ship_types.h BuildingClass, HullModel
+inline const uint8_t* classBytesOf(const Actor* a) {
+    const UnitClass* const cls = static_cast<const Unit*>(a)->cls;
+    return reinterpret_cast<const uint8_t*>(cls);
+}
+inline int32_t classIdOf(const Actor* a) {
+    const uint8_t* const cls = classBytesOf(a);
+    return cls ? *reinterpret_cast<const int32_t*>(cls + kClassIdAt) : 0;
+}
+inline void underKeelRun(Torpedo* torpedo) {
+    const under_keel::Settings& set = under_keel::settings();
+    if (!set.underKeel) return;
+    Actor* const launcher = torpedo->shot.launcher;
+    if (launcher == nullptr || !isKind(launcher, kShip)) return;
+    const under_keel::Warhead w = under_keel::warheadOf(classIdOf(launcher));
+    if (w == under_keel::kNoWarhead || set.warhead[w] <= 0.0) return;
+    const Vec3 here = positionOf(torpedo);
+    if (here.y > 0.0f) return;                                               // not in the water yet
+    const int32_t side = torpedo->shot.shooterSide;
+    for (const SeenNode* n = knowledgeOf(side)->all; n != nullptr; n = n->next) {
+        Actor* const other = n->seen->unit;
+        if (other == nullptr || other->dead != 0 || other->side == side) continue;
+        const Vec3 there = positionOf(other);
+        const float dx = there.x - here.x, dz = there.z - here.z, gap2 = dx * dx + dz * dz;
+        if (gap2 > 1000.0f * 1000.0f || !isKind(other, kShip) || isKind(other, kSubmarine)) continue;   // the longest hull + reach is far below 1 km
+        const uint8_t* const cls = classBytesOf(other);
+        const uint8_t* const hull = cls ? ptr<const uint8_t>(*reinterpret_cast<const uint32_t*>(cls + kClassModelAt)) : nullptr;
+        if (hull == nullptr) continue;
+        const float reach = 0.5f * *reinterpret_cast<const float*>(cls + kClassLengthAt) + static_cast<float>(set.reach);
+        if (gap2 > reach * reach) continue;
+        const float keelY = there.y + *reinterpret_cast<const float*>(hull + kModelBoxLowYAt);
+        if (!(keelY < -1.0f)) continue;
+        torpedo->swimDepth = under_keel::runDepth(torpedo->swimDepth, keelY, under_keel::tuned());
+        return;
+    }
+}
 inline void __fastcall torpedoStep(Torpedo* torpedo, Edx, float dt) {
     torpedo->swimTime += dt;
     if (torpedo->heading == kNoHeading) { refresh(torpedo); torpedo->heading = anglesOf(torpedo->world.forward).yaw; }
@@ -119,6 +159,7 @@ inline void __fastcall torpedoStep(Torpedo* torpedo, Edx, float dt) {
     axes.forward.y -= axes.forward.y * 3.0f * dt;                            // comes back to level
     squareToForward(axes);
     torpedo->local.setAxes(axes);
+    underKeelRun(torpedo);
     weapon_cpp::steer(torpedo, dt);
     torpedo->shot.velocity = swim(torpedo, torpedo->shot.velocity, torpedo->local.forward, dt);
 }

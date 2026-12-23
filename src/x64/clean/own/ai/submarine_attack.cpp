@@ -1,9 +1,11 @@
 // submarine_attack.cpp - how the computer attacks with a submarine: go near, then pass to and fro in front of the target and shoot from bow and stern.
 #include "own/ai/ranges.h"
 #include "own/ai/tube_cache.h"
+#include "own/weapons/scale_fire.h"
 #include "ship_navigation.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "own/native64/marshal_tube_cache.h"
+#include "own/ships/sub_realism.h"
 
 namespace game::ai {
 // what this file needs to know about a torpedo tube
@@ -196,6 +198,39 @@ void comeUpToShoot(AttackState* state) {
     setDepthLevel(submarine, needsScope || (brain->target && isKind(brain->target.get(), static_cast<UnitKind>(kSubmarine))) ? 1 : 0);
 }
 void hide(const ShipBrain* brain) { setDepthLevel(brain->submarine.get(), brain->skill->divesDeep ? 3 : 2); }
+
+// ---- ours [realism] sub_ai (ships/sub_realism.h section 5): creep near escorts, periscope depth only for the last seconds before the shot
+bool isSubmerged(const Submarine* submarine) {                               // ordered below, and at periscope depth or deeper
+    constexpr float kTolerance = 2.5f;                                       // metres, as preparePeriscope
+    return submarine->depthLevel != 0 && positionOf(submarine).y < submarine->scopeHeight + kTolerance;
+}
+// metres to the nearest enemy escort (who counts: sub_realism.h section 5), looked for at most once a second
+float nearestEscort(const ShipBrain* brain, const Submarine* submarine) {
+    constexpr float kLookEvery = 1.0f;                                       // seconds
+    const float now = gameTime();
+    const sub_realism::Boat boat = sub_realism::boatAt(submarine, now);
+    if (now >= boat.escortLookedAt && now < boat.escortLookedAt + kLookEvery) return boat.escortNear;
+    const s32 side = submarine->side;
+    const Unit* target = brain->target.get();
+    const Point own = mapPoint(positionOf(submarine));
+    float nearest = 1e9f;
+    for (const Unit* unit : chainOf(kShips)) {
+        if (!unit || unit == target || side > 1 || unit->side > 1 || unit->side == side || !unit->isActive()) continue;   // sides 0 and 1; more = neutral
+        const float distance = lengthOf(mapPoint(positionOf(unit)) - own);
+        if (!(distance < nearest) || !(isKind(unit, static_cast<UnitKind>(kDestroyer)) || isKind(unit, static_cast<UnitKind>(kTorpedoBoat)))) continue;
+        nearest = distance;
+    }
+    sub_realism::changeBoat(submarine, now, [&](sub_realism::Boat& b) { b.escortNear = nearest; b.escortLookedAt = now; });
+    return nearest;
+}
+float creepThrottle(const ShipBrain* brain, float throttle) {                // only with the key
+    const Submarine* submarine = brain->submarine.get();
+    if (!submarine || !isSubmerged(submarine)) return throttle;
+    const float escort = nearestEscort(brain, submarine), crept = sub_realism::creep(throttle, escort, true);
+    if (std::fabs(crept) < std::fabs(throttle))
+        sub_realism::tell(sub_realism::kEvCreep, gameTime(), "boat %08X, escort %.0f m away: throttle %.2f -> %.2f", sub_realism::addressBits(submarine), escort, throttle, crept);
+    return crept;
+}
 // Before every step: the periscope of a submarine that stays just below the surface. Units of a player keep theirs
 void preparePeriscope(const Ref<Submarine>* self, u32) {
     constexpr float kTolerance = 2.5f;
@@ -218,6 +253,7 @@ void stepApproach(ApproachState* state, float) {
     state->range = rangeToTarget(state);
     const Point goal = mapPoint(positionOf(brain->target.get()));
     setGoal(&brain->navigation, &goal, false, 1);
+    if (sub_realism::settings().ai) brain->mostThrottle = std::min(brain->mostThrottle, creepThrottle(brain, 1.0f));   // ours: the cap of the way (9F4DA0)
 }
 
 // ---- second state: pass to and fro. Distances in metres, times in seconds
@@ -319,7 +355,8 @@ Vec3 velocityOfTarget(const ShipBrain* brain) {
     return *velocity.operator->();
 }
 Point aimPoint(ShipBrain* brain, float range) {                              // where the target is when the torpedo arrives
-    constexpr float kFree = 50.0f, kMostSeconds = ranges::leadSeconds;
+    constexpr float kFree = 50.0f;
+    const float kMostSeconds = ::scale_fire::settings().torpedoLeadCap;      // the game's ranges::leadSeconds (12); ours [scale_fire] torpedo_lead_cap
     const Point place = mapPoint(positionOf(brain->target.get())), velocity = mapPoint(velocityOfTarget(brain));
     if (!(range > kFree)) return place;
     const Arithmetic p;
@@ -372,6 +409,7 @@ void steer(FireState* state, Helm helm, float share, float seconds) {
         helm.bearing = angleBetween(helm.bearing, kPi);
     }
     helm.throttle = std::clamp(helm.throttle, -most, most);
+    if (sub_realism::settings().ai) helm.throttle = creepThrottle(state->task.brain.get(), helm.throttle);
     holdHeading(&state->task, helm.bearing);
     float throttle = helm.throttle;                                          // the engines change their direction only in the third step that asks for it
     if (double{state->lastThrottle} * throttle < 0.0) {
@@ -380,12 +418,26 @@ void steer(FireState* state, Helm helm, float share, float seconds) {
     setThrottle(&state->task, throttle);
     state->lastThrottle = throttle;
 }
-void chooseDepth(FireState* state, float error) {
+// ours [realism] sub_ai: up only when the shot is near (the tube, the turn, the way into torpedo range); without the key always
+bool isShotNear(FireState* state, float error, float range) {
+    if (!sub_realism::settings().ai) return true;
+    const ShipBrain* brain = state->task.brain.get();
+    const Submarine* submarine = brain->submarine.get();
+    const float speed = speedAhead(submarine), radius = turnRadius(brain->type.get());
+    const float turnRate = radius > 1.0f ? std::fabs(speed) / radius : 0.0f;
+    const float tube = state->showsBow ? state->secondsToBow : state->secondsToStern;
+    const float toShot = sub_realism::secondsToShot(tube, error, turnRate, range, torpedoRange(state), speed);
+    const bool up = sub_realism::comesUp(toShot, submarine->depthLevel <= 1);
+    if (up && submarine->depthLevel > 1)
+        sub_realism::tell(sub_realism::kEvScopeUp, gameTime(), "boat %08X: shot in %.0f s, target %.0f m away", sub_realism::addressBits(submarine), toShot, range);
+    return up;
+}
+void chooseDepth(FireState* state, float error, float range) {
     constexpr float kShootsWithin = 1.2f;                                    // radians
     const ShipBrain* brain = state->task.brain.get();
     Submarine* submarine = brain->submarine.get();
     if (state->isTooClose == 0.0f) {
-        if ((state->showsBow ? state->readyBow : state->readyStern) <= 0 || !(kShootsWithin > std::fabs(error))) return setDepthLevel(submarine, 2);
+        if ((state->showsBow ? state->readyBow : state->readyStern) <= 0 || !(kShootsWithin > std::fabs(error)) || !isShotNear(state, error, range)) return setDepthLevel(submarine, 2);
         comeUpToShoot(state);
         return raisePeriscope(state, true);
     }
@@ -410,7 +462,7 @@ void stepFire(FireState* state, float seconds) {
     const Point aim = aimPoint(brain, range);
     const Helm helm = helmFor(state, directionOf(aim - mapPoint(positionOf(brain->submarine.get()))), range);
     steer(state, helm, share, seconds);
-    chooseDepth(state, helm.error);
+    chooseDepth(state, helm.error, range);
 }
 
 // ---- the two states together

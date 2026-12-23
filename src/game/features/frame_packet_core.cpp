@@ -170,7 +170,15 @@ W* g_usedIds = nullptr;               // kIdBits / 32: ids a description named
 // direct: an id that is gone makes only the descriptions that name it new (the recorder never gives an id twice). Before DRAFT_8 every such id
 // dropped all keys and tables: with the interface in the packet every 5 frames (A109: 30 % of the draws waited, mode 1 always compared).
 W* g_deadIds = nullptr;               // kIdBits / 32, set on any thread
-volatile long g_deadEpoch = 1;        // +1 after a used id went into g_deadIds
+// the 4-byte word of the Interlocked calls here (usn06fix: a long And cleared the next 32 marks on Linux). This file is PURE (no windows.h, so no
+// LONG on Windows: B20.9 first MSVC build failed in d3d9/packet.cpp): long for MSVC, whose intrinsics take long; int32_t elsewhere.
+#if defined(_MSC_VER)
+using PacketWord = long;   // lp64-ok: MSVC intrinsics, 4 bytes
+#else
+using PacketWord = int32_t;
+#endif
+static_assert(sizeof(PacketWord) == 4, "4-byte Interlocked word");
+volatile PacketWord g_deadEpoch = 1;        // +1 after a used id went into g_deadIds
 W* g_dynIds = nullptr;                // kIdBits / 32: D3DUSAGE_DYNAMIC buffers
 
 std::atomic<W> g_genReq{0};           // GenCause bits requested (any thread)
@@ -795,7 +803,7 @@ bool MaterialBad(W m) {
     return (g_hdr->materialBad[m >> 5] >> (m & 31)) & 1u;
 }
 
-void ClearBad(W m) { _InterlockedAnd(reinterpret_cast<volatile long*>(&g_hdr->materialBad[m >> 5]), static_cast<long>(~(1u << (m & 31)))); }
+void ClearBad(W m) { _InterlockedAnd(reinterpret_cast<volatile PacketWord*>(&g_hdr->materialBad[m >> 5]), static_cast<PacketWord>(~(1u << (m & 31)))); }   // LONG: 4 bytes (a long cleared the next 32 marks on Linux)
 
 // ------------------------------------------------------------------ frame / slot
 void DecideFrame() {
@@ -1499,7 +1507,7 @@ void OnRetire(W id) {
     if (!g_usedIds || MUT(MUT_RETIRE)) return;
     if (g_cfg.genOnNative) { RequestGen(GEN_NATIVE); return; }
     if (id >= kIdBits) return;
-    _InterlockedOr(reinterpret_cast<volatile long*>(&g_deadIds[id >> 5]), static_cast<long>(1u << (id & 31)));
+    _InterlockedOr(reinterpret_cast<volatile PacketWord*>(&g_deadIds[id >> 5]), static_cast<PacketWord>(1u << (id & 31)));
     if (Bit(g_usedIds, id)) _InterlockedIncrement(&g_deadEpoch);
 }
 void NewGeneration(W cause) { if (g_keys) RequestGen(cause); }

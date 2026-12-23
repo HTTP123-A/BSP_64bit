@@ -20,30 +20,7 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
     struct { LuaObject part; u8 rest[96]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaStateOwner_GetGlobals(&luaStateOwner, advance(&luaObject3, 80));
-    struct { LuaObject part; u8 rest[16]; } luaObject8_{};
-    LuaObject& luaObject8 = luaObject8_.part;
-    exe::LuaObject_GetByName(advance(&luaObject3, 80), &luaObject8, kText_LatencyLevel);
-    struct { LuaObject part; u8 rest[16]; } luaObject6_{};
-    LuaObject& luaObject6 = luaObject6_.part;
-    exe::LuaObject_Construct(&luaObject6);
-    struct { LuaObject part; u8 rest[16]; } luaObject5_{};
-    LuaObject& luaObject5 = luaObject5_.part;
-    exe::LuaObject_Construct(&luaObject5);
-    exe::LuaObject_IterateFirst(&luaObject8, &luaObject6, &luaObject5);
     float local{};
-    while (!exe::LuaObject_IsUnbound(&luaObject6)) {
-        const s32 integer = exe::LuaObject_GetInteger(&luaObject6);
-        local = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Latency_Min), 0);
-        exe::LuaObject_Destruct(advance(&string, 16), 0);
-        string.length = bitsOf(exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Latency_Max), s32(floatBits(999.0f))));
-        exe::LuaObject_Destruct(advance(&string, 16), 0);
-        at<float>(&string, 12) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Packet_Drop), 0);
-        exe::LuaObject_Destruct(advance(&string, 16), 0);
-        at<float>(&string, 8) = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&luaObject5, advance(&string, 16), kText_Sync_Send_Weight), 1.0f);
-        exe::LuaObject_Destruct(advance(&string, 16), 0);
-        exe::NetworkConsoleSend_SetLatencyProfile(g_F8ABDC, integer - 1, string.length, local, at<s32>(&string, 12), at<s32>(&string, 8));
-        exe::LuaObject_IterateNext(&luaObject8, &luaObject6, &luaObject5);
-    }
     exe::LuaObject_GetByName(advance(&luaObject3, 80), &luaObject3, kText_BandwithLevels);
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
@@ -304,7 +281,7 @@ void MultiGlobals_LoadLobbyTables(MultiGlobals* self) {
         isTable = exe::LuaObject_Destruct(advance(&string, 16), 0);
     }
     g_F88950 = 1;
-    exe::LuaObject_Destruct(advance(&luaObject3, 80), exe::LuaObject_Destruct(&luaObject8, exe::LuaObject_Destruct(&luaObject6, exe::LuaObject_Destruct(&luaObject5, exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_Destruct(&luaObject7, exe::LuaObject_Destruct(advance(&string, 56), exe::LuaObject_Destruct(advance(&luaObject3, 60), exe::LuaObject_Destruct(advance(&string, 36), exe::LuaObject_Destruct(advance(&luaObject3, 20), exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(advance(&luaObject3, 40), exe::LuaObject_Destruct(&luaObject9, exe::LuaObject_Destruct(&luaObject10, isTable))))))))))))))));
+    exe::LuaObject_Destruct(advance(&luaObject3, 80), exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_Destruct(&luaObject7, exe::LuaObject_Destruct(advance(&string, 56), exe::LuaObject_Destruct(advance(&luaObject3, 60), exe::LuaObject_Destruct(advance(&string, 36), exe::LuaObject_Destruct(advance(&luaObject3, 20), exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(advance(&luaObject3, 40), exe::LuaObject_Destruct(&luaObject9, exe::LuaObject_Destruct(&luaObject10, isTable)))))))))))));
     exe::LuaStateOwner_Close(&luaStateOwner);
 }
 

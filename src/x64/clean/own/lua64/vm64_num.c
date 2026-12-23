@@ -155,7 +155,7 @@ int vm64_d2i(double d) {                                 /* fld / fistp dword wi
 #endif
 }
 
-double vm64_u2d(unsigned long u) {                       /* luaO_str2d 0xA6BB6A: fild dword / jge / fadd [0xD57DA0] */
+double vm64_u2d(uint32_t u) {                       /* luaO_str2d 0xA6BB6A: fild dword / jge / fadd [0xD57DA0] */
   const double v = (double)(int)(unsigned int)u;
   if ((int)(unsigned int)u >= 0 || vm64_mut == 13) return (double)(unsigned int)u;
   return vm64_add(v, 4294967296.0);
@@ -483,15 +483,21 @@ static int msvc_space(int ch) { return ch == ' ' || (ch >= 9 && ch <= 13); }
 /* MSVC 2008 strtoul (strtoxl): on overflow the value saturates to ULONG_MAX and a '-' sign is applied AFTERWARDS, so
 ** "-100000000" in base 16 gives 1. The Universal CRT returns ULONG_MAX there. Everything else is the same.
 ** Used by tonumber(s, base) and by the 0x... branch of luaO_str2d. */
-unsigned long vm64_strtoul(const char *s, char **endptr, int base) {
-  unsigned long r;
+/* LP64 (23.12): unsigned long of MSVC = 32 bits; Linux strtoul is 64-bit and gave 4294967296 for "100000000" (base 16) where Windows
+** saturates at 4294967295 (then vm64_u2d made it 0). Parsed with strtoull, saturated at 32 bits here: the same numbers on both. */
+uint32_t vm64_strtoul(const char *s, char **endptr, int base) {
+  const char *p = s;
+  unsigned long long r, magnitude;
+  int neg, overflow;
+  while (msvc_space((unsigned char)*p)) p++;
+  neg = *p == '-';
   errno = 0;
-  r = strtoul(s, endptr, base);
-  if (errno == ERANGE && vm64_mut != 16) {
-    while (msvc_space((unsigned char)*s)) s++;
-    if (*s == '-') r = 1;
-  }
-  return r;
+  r = strtoull(s, endptr, base);              /* the C library applies a '-' (mod 2^64) */
+  magnitude = neg ? 0ull - r : r;
+  overflow = errno == ERANGE || magnitude > 0xFFFFFFFFull;
+  errno = overflow ? ERANGE : 0;
+  if (overflow) return (neg && vm64_mut != 16) ? 1u : 0xFFFFFFFFu;
+  return neg ? 0u - (uint32_t)magnitude : (uint32_t)magnitude;
 }
 
 static void shr_man(uint32_t *m, int n) {              /* 3-word mantissa, m[0] most significant */

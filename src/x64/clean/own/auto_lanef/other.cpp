@@ -407,21 +407,7 @@ void enter_73DC70(Cpu& c) {
     enter(c, esp, 0xA40DF0u, 0x73DC81u);  // XLiveSystem_Initialize
     ecx = memory<u32>(0xF8ABE8u);
     memory<u32>(ecx + 0x18) = 0x737D60u;
-    { const u32 left = memory<u32>(0xF8ABDCu), right = edi, result = u32(left - right); zero = result == 0; }
     memory<u32>(esp + 0x144) = ebx;
-    if (!zero) goto at73DCCB;
-    push(c, 0x4003F0u);
-    enter(c, esp, 0xBF681Bu, 0x73DCA7u);  // operator_new_00bf681b
-    esp += 4;
-    memory<u32>(esp + 0x10) = eax;
-    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
-    memory<u32>(esp + 0x144) = 0x15u;
-    if (zero) goto at73DCC4;
-    ecx = eax;
-    enter(c, esp, 0xA3D060u, 0x73DCC4u);  // NetworkConsoleSend_Construct
-at73DCC4:
-    memory<u32>(esp + 0x144) = ebx;
-at73DCCB:
     setLow(edx, memory<u8>(0xF8899Du));
     { const u8 old = u8(edx), result = u8(0 - old); setLow(edx, result); carry = old != 0; }
     push(c, 0x2Cu);
@@ -450,19 +436,6 @@ at73DD09:
     push(c, ecx);
     memory<float>(esp) = float(fpu.pop());
     enter(c, esp, edx, 0x73DD31u);
-    if (memory<u32>(0xF871B4u) != edi) goto at73DD67;
-    push(c, 0x7649B4u);
-    enter(c, esp, 0xBF681Bu, 0x73DD43u);  // operator_new_00bf681b
-    esp += 4;
-    memory<u32>(esp + 0x10) = eax;
-    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
-    memory<u32>(esp + 0x144) = 0x17u;
-    if (zero) goto at73DD60;
-    ecx = eax;
-    enter(c, esp, 0x78C400u, 0x73DD60u);  // NetworkPacketStatistics_Construct
-at73DD60:
-    memory<u32>(esp + 0x144) = ebx;
-at73DD67:
     enter(c, esp, 0x8D88E0u, 0x73DD6Cu);
     push(c, 0xF8u);
     enter(c, esp, 0xBF681Bu, 0x73DD76u);  // operator_new_00bf681b

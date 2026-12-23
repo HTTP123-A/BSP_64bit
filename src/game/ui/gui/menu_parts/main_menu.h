@@ -16,13 +16,18 @@ inline void* selectedMission(void* menu) { return game::mainMenuGetSelectedMissi
 inline bool ofSecondSide(const void* mission) { return game::missionRecordSideIndex(mission) != 0; }
 
 // remembers the mission and the menu page to come back to
+// Groups 0 (Challenges) and 5 (Training, B20.9 trainrow 22/12, CHUA THU trong game) both come back to page 8; the Single Player row key kept in
+// rowOfPage1 says which of the two page 8 lists (4 Challenges, 6 Training: hints_loading_menu.h kSinglePlayerKeys, last3_list.h SelectCampaign).
+// The exe knew group 0 only; a group 5 mission went on to the campaign pages 4 / 5 below.
 inline void __fastcall publishMissionSelection(void* self) {
+    constexpr int32_t kGroupChallenges = 0, kGroupTraining = 5, kKeyChallenges = 4, kKeyTraining = 6;
     if (theGame()->session.role != 0) return;
     global<int32_t>(game::kSelectedCampaign) = missionTree()->kind;
     void* const selected = game::missionTreeScreenGetSelectedMission(missionTree());
     global<int32_t>(game::kSelectedMission) = game::missionTreeScreenMissionIndexOf(missionTree(), selected);
     global<int32_t>(game::kShownSession) = -1;
-    if (missionTree()->kind == 0) {
+    if (missionTree()->kind == kGroupChallenges || missionTree()->kind == kGroupTraining) {
+        global<int32_t>(game::kRowOfPage1) = missionTree()->kind == kGroupTraining ? kKeyTraining : kKeyChallenges;
         menuState() = 8;
         return;
     }

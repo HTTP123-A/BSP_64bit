@@ -22,19 +22,6 @@ NetworkConsoleSlot* NetworkConsoleSlot_Construct(NetworkConsoleSlot* self) {
     return self;
 }
 
-// A3A3D0
-NetworkConsoleQueue82c* NetworkConsoleQueue82c_Construct(NetworkConsoleQueue82c* self) {
-    self->field_0.address = addressOf(&self->field_82C);
-    return self;
-}
-
-// A3A500
-NetworkConsoleQueue820* NetworkConsoleQueue820_Construct(NetworkConsoleQueue820* self) {
-    self->field_0.address = addressOf(&self->field_820);
-    self->field_1C = 0;
-    return self;
-}
-
 // A3A6B0
 u32 NetworkConsoleHeader_ExtendSequence(Object_5* header, u32 reference) {
     const u32 value = (reference & 0xFFFFFC00u) | ((header->field_2 & 0xC0u) * 4 | header->field_3);
@@ -47,38 +34,6 @@ u32 NetworkConsoleHeader_ExtendSequence(Object_5* header, u32 reference) {
 // A3A770
 void NetworkConsoleChannel_DestroySlots(NetworkConsoleChannel* self) {
     exe::destroyArray(&self->field_8C, 16, 64, kFunction_NetworkConsoleSlot_Destroy);
-}
-
-// A3AB30
-// to polish: 6 places without a name
-void NetworkConsoleChannel_AppendReceived(NetworkConsoleChannel* self, Object_14* object, s32 arg2) {
-    Object_14* object2 = pointer<Object_14>(at<s32>(&self->field_44, arg2 * 4 + 12));
-    if (!object2) {
-        at<s32>(&self->field_44, arg2 * 4) = addressOf(object);
-    }
-    else {
-        object2->field_0.address = addressOf(object);
-    }
-    const s32 value = self->items_2C[arg2] + 1;
-    at<s32>(&self->field_44, arg2 * 4 + 12) = addressOf(object);
-    if (object->field_1C == value) {
-        Object_14* object3 = pointer<Object_14>(at<s32>(&self->field_44, arg2 * 4));
-        self->items_2C[arg2] = value;
-        s32 value2{};
-        while (object3) {
-            auto* child_0 = object3;
-            s32 value3 = 0;
-            do {
-                value2 = self->items_2C[arg2] + 1;
-                if (child_0->field_1C == value2) {
-                    self->items_2C[arg2] = value2;
-                    value3 = 1;
-                }
-                child_0 = child_0->field_0.get();
-            } while (child_0);
-            if (u8(value3) == 0) break;
-        }
-    }
 }
 
 // A3ABA0
@@ -139,16 +94,12 @@ void NetworkConsoleSend_SetOption150(NetworkConsoleSend* self, s32 arg1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::cNetworkClient_HandlePacket_Thunk), "auto_network", "cNetworkClient_HandlePacket_Thunk", enter_A3A320},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSlot_Construct), "auto_network", "NetworkConsoleSlot_Construct", GAME_MEMBER(NetworkConsoleSlot_Construct)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue82c_Construct), "auto_network", "NetworkConsoleQueue82c_Construct", GAME_MEMBER(NetworkConsoleQueue82c_Construct)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue820_Construct), "auto_network", "NetworkConsoleQueue820_Construct", GAME_MEMBER(NetworkConsoleQueue820_Construct)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleHeader_ExtendSequence), "auto_network", "NetworkConsoleHeader_ExtendSequence", GAME_STDCALL(NetworkConsoleHeader_ExtendSequence)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_DestroySlots), "auto_network", "NetworkConsoleChannel_DestroySlots", GAME_MEMBER(NetworkConsoleChannel_DestroySlots)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_AppendReceived), "auto_network", "NetworkConsoleChannel_AppendReceived", GAME_MEMBER(NetworkConsoleChannel_AppendReceived)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleChannel_TakeQueuedPacket), "auto_network", "NetworkConsoleChannel_TakeQueuedPacket", GAME_MEMBER(NetworkConsoleChannel_TakeQueuedPacket)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SetOption150), "auto_network", "NetworkConsoleSend_SetOption150", GAME_MEMBER(NetworkConsoleSend_SetOption150)},
 };
 extern "C" const x32::Fn k3a_00A3A6B0 = GAME_STDCALL(NetworkConsoleHeader_ExtendSequence); extern "C" void k3_00A3A6B0(x32::Cpu& c) { k3a_00A3A6B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3AB30 = GAME_MEMBER(NetworkConsoleChannel_AppendReceived); extern "C" void k3_00A3AB30(x32::Cpu& c) { k3a_00A3AB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3ABA0 = GAME_MEMBER(NetworkConsoleChannel_TakeQueuedPacket); extern "C" void k3_00A3ABA0(x32::Cpu& c) { k3a_00A3ABA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3AC80 = GAME_MEMBER(NetworkConsoleSend_SetOption150); extern "C" void k3_00A3AC80(x32::Cpu& c) { k3a_00A3AC80(c); }   // K3 direct target
 const bool installed = install(rows);

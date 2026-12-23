@@ -1,5 +1,5 @@
 #!/bin/bash
-# a40_long.sh - the long Linux-host runs on eac_a40 (owner: up to 100 cores there, nice 19, only ~/bsp_farm; this script takes at most 32).
+# a40_long.sh - the long Linux-host runs on the a40 host (owner: up to 100 cores there, nice 19, only ~/bsp_farm; this script takes at most 32).
 # Runs in ~/bsp_farm/linuxhost on A40 with the static host built on big (A40 has gcc 11; the oracle objects need gcc 13):
 #   on big:  make -j8 -f linux_sim.mk sim_static   (in ~/bsp_ci/agents/linuxhost), then copy sim_static, game/, snaps/, fn_ora/bsp_hybrid.exe,
 #            clean/linux/settings_keys.tsv into ~/bsp_farm/linuxhost on A40 (LINUX_TEST_HOST.md 6f has the one-line copy)

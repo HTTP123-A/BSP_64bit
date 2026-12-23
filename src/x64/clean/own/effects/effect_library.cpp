@@ -54,7 +54,7 @@ void readEffectKind(EffectKind* kind, const ScriptValue* table) {
         setRef(one, part);
         if (kind->parts.count == kind->parts.capacity) kind->parts.reserve(2 * kind->parts.capacity);
         kind->parts.append(one);
-        _InterlockedDecrement(reinterpret_cast<long*>(&part->users));     // now only the list uses it
+        _InterlockedDecrement(reinterpret_cast<WinLong*>(&part->users));     // now only the list uses it
     });
 }
 
@@ -90,7 +90,7 @@ Ref<EffectKind>* effectKind(EffectKinds* all, Ref<EffectKind>* out, s32 number, 
     if (number < 1) return out;
     if (auto* found = all->kinds.find(number, ByNumber()); found != all->kinds.endNode()) {
         *out = found->value.kind;
-        _InterlockedIncrement(reinterpret_cast<long*>(&(*out)->users));
+        _InterlockedIncrement(reinterpret_cast<WinLong*>(&(*out)->users));
         return out;
     }
     const ScriptGlobals globals;

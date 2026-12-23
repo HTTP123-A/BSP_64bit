@@ -3,11 +3,16 @@
 #pragma once
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <condition_variable>
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <type_traits>
+#ifndef _WIN32
+#include <dlfcn.h>
+#endif
 #include "bik_file.h"
 #include "bik_rgb.h"
 #include "bink64/glue/bink64.h"
@@ -15,10 +20,18 @@
 namespace films {
 struct Dll {   // bink64.dll
     decltype(&bink64_video_open) vopen; decltype(&bink64_video_decode) vdec; decltype(&bink64_video_close) vclose; decltype(&bink64_audio_open) aopen; decltype(&bink64_audio_decode) adec; decltype(&bink64_audio_flush) aflush; decltype(&bink64_audio_close) aclose;
+#ifdef _WIN32
     bool load(const wchar_t* path) { const HMODULE d = LoadLibraryExW(path, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32); if (!d) return false; const auto g = [&](auto& f, const char* n) { f = (std::remove_reference_t<decltype(f)>)GetProcAddress(d, n); return f != nullptr; };
+#else   // Linux: libbink64.so (clean/linux/media/media.mk), same functions
+    bool load(const char* path) { void* const d = dlopen(path, RTLD_NOW | RTLD_LOCAL); if (!d) return false; const auto g = [&](auto& f, const char* n) { f = (std::remove_reference_t<decltype(f)>)dlsym(d, n); return f != nullptr; };
+#endif
         return g(vopen, "bink64_video_open") && g(vdec, "bink64_video_decode") && g(vclose, "bink64_video_close") && g(aopen, "bink64_audio_open") && g(adec, "bink64_audio_decode") && g(aflush, "bink64_audio_flush") && g(aclose, "bink64_audio_close"); }
 };
+#ifdef _WIN32
 static inline double now() { static const double f = [] { LARGE_INTEGER q; QueryPerformanceFrequency(&q); return 1.0 / q.QuadPart; }(); LARGE_INTEGER q; QueryPerformanceCounter(&q); return q.QuadPart * f; }
+#else
+static inline double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+#endif
 struct Film;
 struct Source { ma_data_source_base base; Film* f; };   // what the mixer reads
 struct Film {
@@ -43,7 +56,7 @@ struct Film {
     static ma_result format(ma_data_source* s, ma_format* f, ma_uint32* ch, ma_uint32* rate, ma_channel* map, size_t cap) { const BikTrack& t = ((Source*)s)->f->b.tracks[((Source*)s)->f->track]; if (f) *f = ma_format_f32; if (ch) *ch = t.channels(); if (rate) *rate = t.rate; if (map) ma_channel_map_init_standard(ma_standard_channel_map_default, map, cap, t.channels()); return MA_SUCCESS; }
 
     // tracks: the numbers the game asked for (BinkSetSoundTrack); the game only ever asks for one. engine: null = no sound
-    bool open(HANDLE file, const std::vector<int>& tracks, ma_engine* engine) {
+    bool open(FileHandle file, const std::vector<int>& tracks, ma_engine* engine) {
         if (!b.open(file) || !(v = d.vopen(b.width, b.height, b.tag, b.flags))) return false; period = (double)b.rateDiv / b.rate; for (auto& p : pix) p.assign((size_t)b.width * b.height * 4, 0);
         if (engine) for (int id : tracks) for (size_t i = 0; i < b.tracks.size() && track < 0; ++i) if ((int)b.tracks[i].id == id) track = (int)i;
         if (track >= 0) {
@@ -82,7 +95,7 @@ struct Film {
         return late < 0;
     }
     void go(uint32_t n) {   // BinkGoto
-        n = std::clamp(n, 1u, b.frames); idle(); if (sndOk) { d.aflush(a); ma_sound_stop(&snd); while (ma_sound_is_playing(&snd)) Sleep(1); ma_pcm_rb_reset(&rb); played = 0; drop = 0; } have = n == 1 ? 0 : have; frame = n; index = 0; taken = false; running = false; if (n != 1 && have + 1 == n) have = 0; ask(n);
+        n = std::clamp(n, 1u, b.frames); idle(); if (sndOk) { d.aflush(a); ma_sound_stop(&snd); while (ma_sound_is_playing(&snd)) std::this_thread::sleep_for(std::chrono::milliseconds(1)); ma_pcm_rb_reset(&rb); played = 0; drop = 0; } have = n == 1 ? 0 : have; frame = n; index = 0; taken = false; running = false; if (n != 1 && have + 1 == n) have = 0; ask(n);
     }
     void pause(bool on) { if (on == paused) return; paused = on; if (on) { pausedAt = now(); if (sndOk) ma_sound_stop(&snd); } else if (running) { t0 += now() - pausedAt; if (sndOk) { playedAt = now(); ma_sound_start(&snd); } } } double pausedAt = 0;
     void volume(int v_) { if (sndOk) ma_sound_set_volume(&snd, std::clamp(v_, 0, 65536) / 32768.f); }

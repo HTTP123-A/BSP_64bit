@@ -10,6 +10,7 @@ PLANTS = {
     'B20.3: find() reads the list of an endpoint without links': ('    if (!a || !b) return nullptr;', '    if (!b) return nullptr;'),
     'an unwatch during a telling still reaches the watcher': ('    for (Link*& on : telling()) if (on == link) on = nullptr;               // the message does not reach it any more', ''),
     'a second registration makes a second link': ('    if (Link* link = find(a, b)) { ++link->registrations; return; }', ''),
+    'B20.31: 925C40 reads the shell, not the registry': ('void tellSlot04IfAny(Endpoint* self) { if (count(self) != 0) tellEach(self, 1); }', 'void tellSlot04IfAny(Endpoint* self) { if (self->table != 0) tellEach(self, 1); }'),
 }
 STUBS = {'shared/owners.h': '', 'shared/containers.h': '', 'shared/memory.h': '', 'shared/game.h': '', 'shared/own/shared/k3_direct.h': '', 'exe/addresses.h': ''}
 def tree(name, text):                                                     # observers.cpp beside one-line headers that all take stub.h

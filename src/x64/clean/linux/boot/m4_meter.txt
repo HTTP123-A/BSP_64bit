@@ -1,0 +1,3 @@
+# m4_meter.txt - plan M4: no input, only the input script's meter (every second: shells in the world) next to the sound meter. Runs with G64_TEST.
+state 13 120
+w 600

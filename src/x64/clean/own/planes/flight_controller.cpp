@@ -2,6 +2,7 @@
 #include "../shared/owners.h"
 #include "airframe.h"
 #include "planes_types.h"
+#include "flaps.h"
 #include "flight_motion.h"
 #include "own/native64/marshal_flight_motion.h"
 #include "plane_storage.h"
@@ -396,7 +397,17 @@ void freeFlight(FlightController* f, float seconds) {
     publish(f);
     call(::game::exe::fn::planes::coreLaw, f, {seconds, 0, 0, 0});
     acceptFlightLaw(f);
-    const float share = forwardSpeed(f) / f->cls->stallSpeed;
+    const float flapShare = flaps::share(f->plane.address);                // [realism] flap_flight: 0 without flaps out
+    if (flapShare > 0.0f && !plane->dead) {                                  // their drag (flap_rules.h slowedSpeed), on the velocity the law left
+        const float now = length(motionOf(f).velocity);
+        const float slowed = plane_flaps::slowedSpeed(now, f->cls->dragPerSpeed, flapShare, seconds);
+        if (now > 0.0f && slowed < now) {
+            motionOf(f).velocity = motionOf(f).velocity * (slowed / now);
+            publish(f);
+            refreshLocal(f);
+        }
+    }
+    const float share = forwardSpeed(f) / (f->cls->stallSpeed * plane_flaps::stallScale(flapShare));   // flaps lower the stall speed
     if (share < tuned(::game::exe::var::planes::stallTo) || plane->dead) {
         const float stall = stallOf(plane, share);
         if (stall > 0.0f) {

@@ -86,13 +86,14 @@ void luaD_throw (lua_State *L, int errcode) {
     lua64_throw(L, errcode);
   }
   else {
+    lua64_unprotected(L, errcode);  /* the message + Lua call list to the log, before resetstack takes them */
     L->status = cast_byte(errcode);
     if (G(L)->panic) {
       resetstack(L, errcode);
       lua_unlock(L);
       lua64_callC(L, G(L)->panic);
     }
-    lua64_stop("Lua error outside of a protected call");
+    lua64_stop(lua64_unprotected_text);
   }
 }
 

@@ -13,14 +13,14 @@ Cpu* cur() { return t_me ? t_me->c : nullptr; }
 void each_thread(void (*f)(GThread*, void*), void* p) { AcquireSRWLockShared(&g_l); for (GThread* t = g_first; t; t = t->next) f(t, p); ReleaseSRWLockShared(&g_l); }
 
 // A thread that does not reach enter() within 5 s is named in the log once (and again when it comes after all): it hangs in Windows, not in the game.
-struct Wait_ { volatile long id; DWORD t0; u32 fn; bool said; }; static Wait_ g_wait[64]; static SRWLOCK g_wl = SRWLOCK_INIT;
+struct Wait_ { volatile LONG id; DWORD t0; u32 fn; bool said; }; static Wait_ g_wait[64]; static SRWLOCK g_wl = SRWLOCK_INIT;
 static DWORD WINAPI late(void*) {
-    for (;;) { Sleep(1000); AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id && w.t0 && !w.said && (long)(GetTickCount() - w.t0) > 5000) { w.said = true; glog("THREAD %ld (%08X) has not started after %lu ms", w.id, w.fn, GetTickCount() - w.t0); } ReleaseSRWLockExclusive(&g_wl); }
+    for (;;) { Sleep(1000); AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id && w.t0 && !w.said && (LONG)(GetTickCount() - w.t0) > 5000) { w.said = true; glog("THREAD %d (%08X) has not started after %u ms", (int)w.id, w.fn, (unsigned)(GetTickCount() - w.t0)); } ReleaseSRWLockExclusive(&g_wl); }
 }
-static void expect(DWORD id, u32 fn, bool runs) { AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (!w.id) { w = {(long)id, runs ? GetTickCount() | 1 : 0, fn, false}; break; } ReleaseSRWLockExclusive(&g_wl); }
-static void resumed(DWORD id) { AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id == (long)id && !w.t0) w.t0 = GetTickCount() | 1; ReleaseSRWLockExclusive(&g_wl); }      // made suspended: the time runs from here
+static void expect(DWORD id, u32 fn, bool runs) { AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (!w.id) { w = {(LONG)id, runs ? GetTickCount() | 1 : 0, fn, false}; break; } ReleaseSRWLockExclusive(&g_wl); }
+static void resumed(DWORD id) { AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id == (LONG)id && !w.t0) w.t0 = GetTickCount() | 1; ReleaseSRWLockExclusive(&g_wl); }      // made suspended: the time runs from here
 static void arrived() {
-    const long id = (long)GetCurrentThreadId(); AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id == id) { if (w.said) glog("THREAD %ld came after %lu ms", id, GetTickCount() - w.t0); w.id = 0; } ReleaseSRWLockExclusive(&g_wl);
+    const LONG id = (LONG)GetCurrentThreadId(); AcquireSRWLockExclusive(&g_wl); for (Wait_& w : g_wait) if (w.id == id) { if (w.said) glog("THREAD %d came after %u ms", (int)id, (unsigned)(GetTickCount() - w.t0)); w.id = 0; } ReleaseSRWLockExclusive(&g_wl);
 }
 // Host stacks (below 4 GB, see run()): all made at the first attach(), one committed block; larger ones when a thread asks for a larger guest stack. The creator of a thread takes one and sets its guard
 // page, under one lock; a new thread makes no memory call before enter(): 15 pool threads doing that at once hung in the kernel (14.12., IJN11, two runs). Back in the list when the thread has ended, never freed.
@@ -89,7 +89,7 @@ IMP(kernel32, CreateThread, 6) {
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, A(0) ? (BOOL)m32(A(0) + 8) : FALSE}; DWORD id = 0; HStack* const hs = host_take(host_size(t)); if (!hs) { unmake(t); set_err(ERROR_NOT_ENOUGH_MEMORY); RET32(0); } auto* s = new Start{t, A(2), A(3), hs};
     const HANDLE r = ::CreateThread(&sa, 0x10000, run, s, CREATE_SUSPENDED | STACK_SIZE_PARAM_IS_A_RESERVATION, &id);
     if (!r) { const DWORD e = GetLastError(); delete s; host_give(hs); unmake(t); set_err(e); RET32(0); }
-    if (A(5)) m32(A(5)) = id; glog("guest CreateThread(%08X, %08X) -> %04X id %lu, stack %08X+%X, called from %08X", A(2), A(3), h32(r), id, t->stack, t->size, m32(c.esp));
+    if (A(5)) m32(A(5)) = id; glog("guest CreateThread(%08X, %08X) -> %04X id %u, stack %08X+%X, called from %08X", A(2), A(3), h32(r), id, t->stack, t->size, m32(c.esp));
     const bool runs = !(A(4) & CREATE_SUSPENDED); expect(id, A(2), runs); if (runs) ::ResumeThread(r); RET32(h32(r));                        // id is written before the thread runs
 }
 IMP(kernel32, ExitThread, 1) {

@@ -16,6 +16,7 @@
 #include "../shared/game.h"
 #include "../../../d3d9/ring.h"
 #include "../../../renderer/src/host_dx11/ship_wake_packet.h"
+#include "../../../renderer/src/host_dx11/sea_scene_packet.h"
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -133,8 +134,36 @@ struct Snapshot { std::mutex lock; std::vector<Near> ships; u32 frame = 0; };
 Snapshot& snapshot() { static Snapshot s; return s; }
 std::atomic<u32> g_hidden{0}, g_names{0};
 
+// J3 (22/12): the mission's scene file for the renderer's sea colours (sea_scene_packet.h, ocean_v5/sea_presets.tsv): game [E188A8], mission
+// [game + 5FCh], its file name, a String {length, text} at mission + 90Ch (generated_scene/h4dfb70_types.h: Game::mission, Mission::fileName;
+// Game_LoadMissionScene reads the scene from it). Sent when it changes and every 600 pictures (a renderer started again gets it too).
+constexpr u32 kGameMission = 0x5FC, kMissionFile = 0x90C;
+void sendScene(u32 frame) {
+    if (!(*x32::ring::host_caps() & seasc::kHostCapSeaScene)) return;     // a renderer without region colours: nothing to send
+    static char last[sizeof(seasc::Scene::path)] = {}; static u32 lastFrame = 0;
+    const u32 game = owners::game<u32>();
+    if (!plausible(game)) return;
+    const u32 mission = at<u32>(game + kGameMission);
+    if (!plausible(mission)) return;
+    const int32_t len = at<int32_t>(mission + kMissionFile); const u32 text = at<u32>(mission + kMissionFile + 4);
+    if (len <= 0 || len >= static_cast<int32_t>(sizeof last) || !plausible(text)) return;
+    seasc::Scene sc{1, {}};
+    memcpy(sc.path, x32::gp<void>(text), static_cast<size_t>(len)); sc.path[len] = 0;
+    const bool changed = strcmp(sc.path, last) != 0;
+    if (!changed && frame - lastFrame < 600) return;
+    {
+        x32::gfx::Lock lock;
+        unsigned char* p = x32::ring::begin(seasc::OP_SEA_SCENE, sizeof sc, 0);
+        if (!p) return;
+        memcpy(p, &sc, sizeof sc);
+    }
+    if (changed) x32::glog("ship_wake: scene \"%s\" sent to the renderer (sea colours)", sc.path);
+    memcpy(last, sc.path, sizeof last); lastFrame = frame;
+}
+
 void send() {
     State& s = state();
+    sendScene(x32::ring::frame());
     if (!(*x32::ring::host_caps() & wake::kHostCapShipWake)) return;      // a renderer without the wake: nothing to send
     const u32 frame = x32::ring::frame();
     if (frame == s.lastFrame) return;                                     // several updates in one picture: the first one is enough

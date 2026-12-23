@@ -4,6 +4,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xmixed864fe0r_calls.h"
 #include "own/weapons/director/state/orders.h"
+#include "own/weapons/aa/aa_settings.h"   // ours: [aa] spread (AA guns over the planes, by danger)
 
 namespace game::xmixed864fe0r {
 namespace {
@@ -100,6 +101,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                         if (u8(value_70) != 0 && value == 7) value_70 = self->items_70[12];
                         Entity* result2{};
                         candidates.clear();
+                        s32 aaRanked = 0;                                    // ours: places of the ranked targets (before the director's)
                         if (!callVirtual<bool>(self->field_60.get(), 1, {value})) {
                             result2 = nullptr;
                         }
@@ -125,6 +127,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                     }
                                 }
                             } while (false);
+                            aaRanked = candidates.count();
                             result2 = callVirtual<Entity*>(self->field_5C.get(), 1);
                             if (entityPose_502 && callVirtual<s32>(entityPose_502, 80) != 0 && callVirtual<s32>(callVirtual<Object_18*>(entityPose_502, 80), 69) != 0) {
                                 local.entity_14.address = ::weapons::director::newestAttackTarget(callVirtual<WeaponDirector*>(callVirtual<Object_21*>(entityPose_502, 80), 69)).found().address;
@@ -192,13 +195,53 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                             }
                         }
                         auto* child_398 = local.field_1C->field_398.get();
-                        if (child_398) {
+                        // ours ([aa] spread, weapons/aa/aa_rules.h): machine guns (1), flak (5) and dual purpose (6) take the planes by danger and a
+                        // plane takes at most `cap` of them (heavy: as 1-4 directors), so that the guns of one side spread over a raid; a CIWS takes the
+                        // most dangerous one without a cap. A gun whose every target is full takes the best it accepts.
+                        const bool aaSpread = (value == 1 || value == 5 || value == 6) && ::aafire::settings().spread;
+                        if (aaSpread && candidates.count() > 1) {
+                            const void* const ship = entityPose_502;
+                            if (auto* const threat = ::aafire::hooks().threatSeconds)
+                                candidates.reorderFront(aaRanked, [value](const Entity* target) { return table_E19BF8[target->scriptKind + value * 97]; },
+                                                        [threat, ship](const Entity* target) { return threat(ship, target); });
+                        }
+                        // the game's steps of one gun's choice (accept, hold fire, fire at and record), shared by the game's loop and ours
+                        const auto slotAccepts = [](auto* gun, Entity* target) { return exe::Gun_BotSlotAcceptsTarget(gun, target) != 0; };
+                        const auto holdFire = [](auto* gun) { exe::Gun_ClearBotFireTarget(gun); };
+                        const auto fireAt = [&](auto* gun, Entity* target) {
+                            exe::Gun_SetBotFireTarget(gun, target, local.field_C);
+                            value_80 = gun->gunClass->field_80;
+                            if (value_80 == 2 || value_80 == 3 || value_80 == 4 || value_80 == 6) exe::UnitGunneryAi_AddGunToTargetRecord(self, target, gun);
+                        };
+                        if (aaSpread && child_398) {
+                            const s32 count = candidates.count();
+                            s32 guns = 0;
+                            for (auto* g = child_398; g; g = g->field_4.get()) ++guns;
+                            std::vector<int> engaged(count > 0 ? count : 1, 0);
+                            const int cap = ::aafire::capPerTarget(value != 1, guns, count, ::aafire::settings());
+                            do {
+                                gun_8 = child_398->gun_8.get();
+                                const auto accepts = [&](int best) { return slotAccepts(gun_8, candidates[count - 1 - best].target); };
+                                const int best = ::aafire::pickTarget(count, accepts, engaged.data(), cap, ::aafire::isCiwsAt(gun_8));
+                                if (best < 0) {
+                                    holdFire(gun_8);
+                                }
+                                else {
+                                    Entity* const chosen = candidates[count - 1 - best].target;
+                                    ++engaged[best];
+                                    part<u8>(local.field_C, 0) = chosen == result2;
+                                    fireAt(gun_8, chosen);
+                                }
+                                child_398 = child_398->field_4.get();
+                            } while (child_398);
+                        }
+                        else if (child_398) {
                             local.field_1C.address = candidates.count() - 1;
                             do {
                                 child_1C = local.field_1C.get();
                                 gun_8 = child_398->gun_8.get();
                                 if (s32(addressOf(child_1C)) < 0) {
-                                    exe::Gun_ClearBotFireTarget(gun_8);
+                                    holdFire(gun_8);
                                 }
                                 else {
                                     leave3 = false;
@@ -210,20 +253,16 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                                 result = exe::Gun_MinimumAirEngagementRange(gun_8);
                                                 if (result > at<double>(&local, 20)) break;
                                             }
-                                            if (exe::Gun_BotSlotAcceptsTarget(gun_8, object2->target)) {
+                                            if (slotAccepts(gun_8, object2->target)) {
                                                 yes = object2->target == result2;
                                                 part<u8>(local.field_C, 0) = yes;
                                                 if (value != 7 || !yes || self->items_70[13] != 0) {
-                                                    exe::Gun_SetBotFireTarget(gun_8, object2->target, local.field_C);
-                                                    value_80 = gun_8->gunClass->field_80;
-                                                    if (value_80 == 2 || value_80 == 3 || value_80 == 4 || value_80 == 6) {
-                                                        exe::UnitGunneryAi_AddGunToTargetRecord(self, object2->target, gun_8);
-                                                    }
+                                                    fireAt(gun_8, object2->target);
                                                     if (object2->target) {
                                                         leave3 = true;
                                                         break;
                                                     }
-                                                    exe::Gun_ClearBotFireTarget(gun_8);
+                                                    holdFire(gun_8);
                                                     leave3 = true;
                                                     break;
                                                 }
@@ -234,7 +273,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                         if (s32(addressOf(advance(child_1C, -1))) < 0) break;
                                         child_1C = object3;
                                     }
-                                    if (!leave3) exe::Gun_ClearBotFireTarget(gun_8);
+                                    if (!leave3) holdFire(gun_8);
                                 }
                                 child_398 = child_398->field_4.get();
                             } while (child_398);

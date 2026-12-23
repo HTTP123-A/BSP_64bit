@@ -124,8 +124,16 @@ static inline u32 shld(u32 a, u32 b, u32 n) { return n ? (a << n) | (b >> (32 - 
 static inline u32 shrd(u32 a, u32 b, u32 n) { return n ? (a >> n) | (b << (32 - n)) : a; }
 static inline u64 rdtsc() { return __rdtsc(); }
 static inline void cpuid_(u32& a, u32& b, u32& c, u32& d) { int r[4]; __cpuidex(r, (int)a, (int)c); a = r[0]; b = r[1]; c = r[2]; d = r[3]; }
-static inline u32 xadd_(long* p, u32 v) { return (u32)_InterlockedExchangeAdd(p, (long)v); }
-static inline u32 cas_(long* p, u32 v, u32 cmp) { return (u32)_InterlockedCompareExchange(p, (long)v, (long)cmp); }
+// lock xadd / lock cmpxchg on a 4-byte guest word. The lifter wrote (long*): 4 bytes on Windows, 8 on Linux (LP64), so the word is taken as
+// void* and the atomic is done on 32 bits on both (xlong32: the long of MSVC's intrinsics, int32_t elsewhere)
+#if defined(_MSC_VER)
+using xlong32 = long;   // lp64-ok: MSVC, 4 bytes
+#else
+using xlong32 = int32_t;
+#endif
+static_assert(sizeof(xlong32) == 4);
+static inline u32 xadd_(void* p, u32 v) { return (u32)_InterlockedExchangeAdd(static_cast<volatile xlong32*>(p), (xlong32)v); }
+static inline u32 cas_(void* p, u32 v, u32 cmp) { return (u32)_InterlockedCompareExchange(static_cast<volatile xlong32*>(p), (xlong32)v, (xlong32)cmp); }
 void call(Cpu& c, u32 target);                  // the lifted function if there is one, else the host handler
 extern void (*g_ext)(Cpu& c, u32 target);       // host handler for exe functions that are not lifted: must pop return address + args
 Fn   find(u32 target);

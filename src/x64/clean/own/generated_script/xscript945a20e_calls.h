@@ -25,6 +25,7 @@ inline u8& g_F89B68 = global<u8>(game::exe::var::data::data_F89B68);
 inline s32& g_F89B6C = global<s32>(game::exe::var::data::data_F89B6C);
 inline u8& g_F89B70 = global<u8>(game::exe::var::data::data_F89B70);
 namespace exe {
+inline s32 SpawnRequest_ReadExcludeRadius_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::other::BSP_SpawnRequest_ReadExcludeRadius, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }

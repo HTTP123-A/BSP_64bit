@@ -1,0 +1,18 @@
+# lp64_allow.tsv - where lp64_check.py lets a bare long / guest wchar_t stand: path prefix (from src/), TAB, long | wchar_t | *, TAB, why.
+# Anything else that must name long carries "lp64-ok: <why>" on its line.
+x64/imports/audio/miniaudio.h	*	third-party (miniaudio, upstream as it is; its MSVC atomics are its own branch)
+x64/imports/audio/extras/	*	third-party (miniaudio extras, verblib reverb)
+x64/imports/films/bink64/ffmpeg/	*	third-party (FFmpeg libavutil headers)
+x64/clean/own/lua64/luaconf.h	long	Lua 5.1 upstream: the 16-bit-int branch (LUAI_BITSINT < 32, never taken) and the alignment union (8 bytes on both: double / void*)
+x64/clean/linux/boot/glibc235_shim.c	long	glibc ABI: __isoc23_strtol / strtoul are declared with long by glibc (Linux only)
+x64/clean/linux/native_player/glibc_compat.cpp	long	glibc ABI: strtol / strtoul / getrandom / arc4random_buf are declared with long by glibc (Linux only)
+x64/clean/linux/boot/main_linux.cpp	long	Linux only: sysconf() returns long; the backtrace line of a signal
+x64/clean/linux/native_player/native_player.cpp	long	Linux only: sysconf() returns long; an address printed with %lx
+x64/clean/linux/native_player/posix_k32_test.cpp	long	Linux-only test program (a plain counter, no Windows build)
+x64/clean/linux/boot/rt_test.cpp	long	Linux-only test program: /proc/self/maps addresses (%lx), Linux has no 4-byte long
+x64/clean/linux/boot/vk_probe.cpp	long	Linux-only probe: /proc/self/maps addresses (%lx)
+x64/clean/linux/media/	long	Linux-only media tests: ftell / fseek take long (the files are small)
+x64/clean/tests/	long	test programs (Windows API declarations of VirtualAlloc / VirtualProtect, counters), not part of the player
+x64/tests/	long	test programs (Windows API declarations, counters), not part of the player
+x64/patches/image/	long	stubs that run inside the 32-bit exe image (long = 4 bytes there)
+x64/imports/tests/	long	test programs, not part of the player

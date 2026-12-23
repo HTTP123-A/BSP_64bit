@@ -12,7 +12,14 @@ PLANTS = {
     'a message whose tick has not come is dropped': ('if (q.keepsWaiting(message)) { ++i; continue; }', 'if (false) { ++i; continue; }'),
     'a late message before the mission waits for ever': ('if (q.keepsWaiting(message)) { ++i; continue; }', '{ ++i; continue; }'),
     'a taken message is freed': ('if (outcome == kDone && message) q.discard(message);', 'if (message) q.discard(message);'),
-    'a purged message is taken out and freed again': ('        if (i >= q.size() || q.at(i) != message) continue;', '        if (i >= q.size()) continue;'),
+    'a full list does not grow outside a drain': ('    if (q.size() == q.room()) q.grow();', '    if (nested && q.size() == q.room()) q.grow();'),
+    'the insertion place does not move behind a nested send': ('    if (nested) q.setInsertAt(at + 1);', ''),
+    'the place is taken after the list moved': ('    const uint32_t at = nested ? q.insertAt() : q.size();', '    if (q.size() == q.room()) q.grow();\n    const uint32_t at = nested ? q.insertAt() + 1 : q.size();'),
+    'a purged message is taken out and freed again': ('            if (i >= q.size() || q.at(i) != message) continue;', '            if (i >= q.size()) continue;'),
+    'two sends at once write the same place': ('    const auto guard = q.lock();                                           // two job threads', '    // two job threads'),
+    'the drain reads the list while a send changes it': ('            const auto guard = q.lock();\n            if (i >= q.size()) break;', '            if (i >= q.size()) break;'),
+    'the drain takes a message out while a send moves the list': ('            const auto guard = q.lock();\n            if (i >= q.size() || q.at(i)', '            if (i >= q.size() || q.at(i)'),
+    'a handler runs under the lock': ('        int32_t outcome = kDone;\n        if (q.live() && message) {', '        int32_t outcome = kDone;\n        const auto held = q.lock();\n        if (q.live() && message) {'),
 }
 def build(name, include):
     out = os.path.join(C, 'obj', 't', 'local_queue', name); os.makedirs(out, exist_ok=True)

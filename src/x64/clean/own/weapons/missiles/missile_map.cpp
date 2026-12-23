@@ -7,6 +7,7 @@
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_map.h"
+#include "../torpedo_sight.h"
 
 
 namespace weapons::missile {
@@ -92,6 +93,27 @@ constexpr u8 kCameraWorldFreshFlag = 0x2;
 constexpr s32 kMaxLocalPlayerSlot = 7;
 constexpr Colour kNeutralWhite{1.0f, 1.0f, 1.0f, 1.0f};
 
+// ours [realism] torpedo_detect (torpedo_sight.h): the torpedoes the player's side may see join the missiles: its own, and the enemy ones its
+// ships have detected (sonar, lookouts). Tactical map: state [18] of map_class_Icon (common/icons/class/ammo_torpedo_s.tga); minimap: the arrow.
+constexpr s32 kTorpedoIcon = 17;
+u32 controlledUnit() { return ::game::callVia<u32>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0); }   // Game_GetControlledVehicle (one place)
+s32 playerSide() {
+    const u32 unit = controlledUnit();
+    return unit ? *reinterpret_cast<const s32*>(static_cast<uintptr_t>(unit) + 0x54) : -1;
+}
+int withTorpedoes(ShotView* views, int count, int most) {
+    if (!torpedo_sight::settings().detect || count >= most) return count;
+    const s32 side = playerSide();
+    if (side < 0) return count;
+    static torpedo_sight::Shown seen[game::limits::kMissilesInFlight];
+    const int n = torpedo_sight::shownTo(side, seen, most - count < game::limits::kMissilesInFlight ? most - count : game::limits::kMissilesInFlight);
+    for (int i = 0; i < n; ++i) {
+        const torpedo_sight::Shown& t = seen[i];
+        views[count++] = ShotView{0.0, 0, 0, t.side, t.x, t.y, t.z, t.fx, t.fz, 0, 0, kTorpedoIcon};
+    }
+    return count;
+}
+
 map::WidgetPool g_tacticalPool{};
 map::WidgetPool g_minimapPool{};
 
@@ -126,7 +148,7 @@ void drawTacticalMap(u32 screenAddress) {
     const auto* screen = reinterpret_cast<const MapScreenView*>(static_cast<uintptr_t>(screenAddress));
     if (!screen->classIconsPage || !screen->classIconTemplate) return;
     static ShotView views[game::limits::kMissilesInFlight];
-    const int count = missilesInFlight(views, game::limits::kMissilesInFlight);
+    const int count = withTorpedoes(views, missilesInFlight(views, game::limits::kMissilesInFlight), game::limits::kMissilesInFlight);
     if (count == 0 && g_tacticalPool.allocated == 0) return;
     map::TacticalMapSpec spec{};
     spec.worldCentreX = screen->worldCentreX;
@@ -169,12 +191,12 @@ void drawMinimap(u32 screenAddress) {
     const auto* screen = reinterpret_cast<const MinimapScreenView*>(static_cast<uintptr_t>(screenAddress));
     if (!screen->templatePlane || !screen->iconLayer) return;
     static ShotView views[game::limits::kMissilesInFlight];
-    const int count = missilesInFlight(views, game::limits::kMissilesInFlight);
+    const int count = withTorpedoes(views, missilesInFlight(views, game::limits::kMissilesInFlight), game::limits::kMissilesInFlight);
     if (count == 0 && g_minimapPool.allocated == 0) return;
 
     const u32 gameAddress = owners::game<u32>();
     const auto* game = reinterpret_cast<const GameCameraView*>(static_cast<uintptr_t>(gameAddress));
-    const u32 controlledAddress = ::game::callVia<u32>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0);
+    const u32 controlledAddress = controlledUnit();
     if (!game || game->localPlayer < 0 || game->localPlayer > kMaxLocalPlayerSlot || !controlledAddress) {
         MinimapOps ops{screen};
         map::syncMinimap(ops, g_minimapPool, screenAddress, screen->iconLayer, {}, nullptr, 0);

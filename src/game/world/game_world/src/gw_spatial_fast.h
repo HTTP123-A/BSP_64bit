@@ -52,10 +52,12 @@ inline void Bounds(u32 s, float* lo, float* hi) {
     for (int i = 0; i < 3; ++i) { lo[i] = a[i]; hi[i] = b[i]; }
 }
 inline u32 Cell(float v) {                                        // 0x98AD60, one coordinate
+    if (g_grid.cell != kGridCell) return cell_coord(bitsf(v));    // the scene's cell size (gw_world.h grid_follow_border)
     const float q = v / 400.0f;
     if (!(q > -1.0e9f && q < 1.0e9f)) return cell_coord(bitsf(v));
     const int i = static_cast<int>(q);
-    return static_cast<u32>(i - (static_cast<float>(i) > q ? 1 : 0)) + 0x4Bu;
+    const u32 c = static_cast<u32>(i - (static_cast<float>(i) > q ? 1 : 0)) + 0x4Bu;
+    return c < static_cast<u32>(kGridCells) ? c : cell_coord(bitsf(v));   // beyond the grid: clamped and counted there
 }
 struct Cells { u32 lo[2], hi[2]; u32 Key() const { return (((((hi[1] << 8) + hi[0]) << 8) + lo[1]) << 8) + lo[0]; } };
 inline Cells CellsOf(const float* lo, const float* hi) { return Cells{{Cell(lo[0]), Cell(lo[2])}, {Cell(hi[0]), Cell(hi[2])}}; }

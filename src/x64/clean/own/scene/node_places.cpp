@@ -139,7 +139,7 @@ void releaseNode(SceneNode* self) {                                       // the
     self->root.address = self->parent.address = self->firstChild.address = self->previous.address = self->next.address = 0;
     self->isReleased = 1;
     if (self->group) { call(::game::exe::fn::scene::leaveGroup, self->group, {self}); self->group.address = 0; }
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&self->users)) == 0) callVirtual(self, 0);
+    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&self->users)) == 0) callVirtual(self, 0);
 }
 
 // ---- lights. Lights are nodes themselves and stand in the list of the lighting of their scene

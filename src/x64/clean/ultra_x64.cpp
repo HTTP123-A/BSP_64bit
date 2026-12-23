@@ -57,6 +57,20 @@ const char* PortIniPath() {                                               // the
     static const bool said = (x32::glog("settings: %s", p.c_str()), true); (void)said;
     return p.c_str();
 }
+// 22.12: the player's own values of the Options menu (own/menu/options/video_page.cpp writes them, settings.cpp UserValue reads them first):
+// G64_USER_INI, else <home>\boot\bsp_user.ini (bin\boot\ of a package, beside the d3d9.ini the launcher writes; no package ships the file)
+const char* PortUserIniPath() {
+    static const std::string p = [] {
+        char b[MAX_PATH * 2] = {};
+        if (GetEnvironmentVariableA("G64_USER_INI", b, sizeof b)) return std::string(b);
+        std::string home;                                                // as runtime/home.cpp x32::home(): G64_HOME, else the exe's folder
+        if (const DWORD n = GetEnvironmentVariableA("G64_HOME", b, MAX_PATH); n && n < MAX_PATH) home = b;
+        else if (const DWORD m = GetModuleFileNameA(nullptr, b, MAX_PATH); m && m < MAX_PATH) { home = b; home.erase(home.find_last_of("\\/") + 1); }
+        if (!home.empty() && home.back() != '\\' && home.back() != '/') home += '\\';
+        return home + "boot\\bsp_user.ini";
+    }();
+    return p.c_str();
+}
 // callers read a result the C++ does not give, or the C++ does not pass on a register: refused in the 32-bit game and here
 const uintptr_t kRetBad[] = {
 #include "gen_src/dll/features/ret_bad.inc"
@@ -75,11 +89,11 @@ static bool Put(const char* name, uintptr_t at, const uint8_t* orig, size_t len,
 }
 bool HookFn(const char* name, uintptr_t at, const uint8_t* orig, size_t len, x32::Fn fn) { return Put(name, at, orig, len, nullptr, fn, false); }   // f(Cpu&) made by hand
 bool HookJmp(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target) { return Put(name, at, orig, len, target, nullptr, false); }
-bool HookJmpCounted(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target, volatile long*) { return Put(name, at, orig, len, target, nullptr, false); }
-bool HookB8(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target, volatile long*) { return Put(name, at, orig, len, target, nullptr, false); }
+bool HookJmpCounted(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target, volatile long*) { return Put(name, at, orig, len, target, nullptr, false); }   // lp64-ok: the declaration of src/game/features/ultra.h (32-bit DLL, host counters only)
+bool HookB8(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target, volatile long*) { return Put(name, at, orig, len, target, nullptr, false); }   // lp64-ok: the declaration of src/game/features/ultra.h (32-bit DLL, host counters only)
 bool HookLast46(const char* name, uintptr_t at, const uint8_t* orig, size_t len, const void* target, bool eaxHandled, bool) { return Put(name, at, orig, len, target, nullptr, false, eaxHandled); }
 bool HookExactLeaf(uintptr_t va, const uint8_t* orig, const void* target) { return Put("leaves", va, orig, 5, target, nullptr, false); }
-bool HookRetarget(const char* name, uintptr_t at, const void* target, volatile long*) { return Put(name, at, nullptr, 0, target, nullptr, true); }
+bool HookRetarget(const char* name, uintptr_t at, const void* target, volatile long*) { return Put(name, at, nullptr, 0, target, nullptr, true); }   // lp64-ok: the declaration of src/game/features/ultra.h (32-bit DLL, host counters only)
 const void* HookKeepThunk(uintptr_t, unsigned, unsigned, unsigned, const void* target) { return target; }   // the adapters always keep ecx / edx
 bool HookIsOurs(uintptr_t at, uintptr_t* target) {
     std::lock_guard<std::mutex> l(x32::lock()); auto i = x32::hooks().find((x32::u32)at);
@@ -94,7 +108,7 @@ namespace netlift { int OwnXlive(const char** why) { if (why) *why = "imports\\i
 namespace d3dcensus { void Flush() {} }                                      // 32-bit D3D9 diagnosis, called at exit by settings.cpp
 namespace leaves { bool Owns(uintptr_t) { return false; } }
 bool PatchIat(const char* dll, void* real, void* hook, HMODULE) { x32::glog("OPEN PATCH: import of %s (%p -> %p): imports are ours here, the change belongs into imports\\", dll, real, hook); return false; }
-void RegisterCalls(const char*, uintptr_t, const char*, volatile long*, CallReader) {}
-volatile long* CheckedLiftCounter(volatile long* counter) { return counter; }
+void RegisterCalls(const char*, uintptr_t, const char*, volatile long*, CallReader) {}   // lp64-ok: the declaration of src/game/features/ultra.h (32-bit DLL, host counters only)
+volatile long* CheckedLiftCounter(volatile long* counter) { return counter; }   // lp64-ok: the declaration of src/game/features/ultra.h (32-bit DLL, host counters only)
 void WriteCallList() {}
 }

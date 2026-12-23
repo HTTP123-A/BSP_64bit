@@ -71,7 +71,7 @@ template <class T> inline T arg(u32 w) {
 }
 template <auto F, bool LOCK = true> struct Glue;
 template <class R, class... A, R (*F)(A...), bool LOCK> struct Glue<F, LOCK> {
-    static constexpr u32 words = sizeof...(A); static volatile long calls;
+    static constexpr u32 words = sizeof...(A); static volatile LONG calls;
     template <size_t... K> static R run(u32 sp, std::index_sequence<K...>) { return F(arg<A>(m32(sp + 4 + 4 * (u32)K))...); }
     static void fn(Cpu& c) {
         const u32 sp = c.esp; _InterlockedIncrement(&calls); c.esp = sp + 4 + 4 * words;
@@ -79,8 +79,8 @@ template <class R, class... A, R (*F)(A...), bool LOCK> struct Glue<F, LOCK> {
         if constexpr (LOCK) { Lock l; go(); } else go();
     }
 };
-template <class R, class... A, R (*F)(A...), bool LOCK> volatile long Glue<F, LOCK>::calls;
-void set_slot(Kind k, const char* method, u32 words, void (*fn)(Cpu&), volatile long* calls);
+template <class R, class... A, R (*F)(A...), bool LOCK> volatile LONG Glue<F, LOCK>::calls;
+void set_slot(Kind k, const char* method, u32 words, void (*fn)(Cpu&), volatile LONG* calls);
 #define SLOT(kind, method, ...) set_slot(kind, #method, Glue<__VA_ARGS__>::words, Glue<__VA_ARGS__>::fn, &Glue<__VA_ARGS__>::calls);
 void device_slots(); void resource_slots(); HRESULT create_device(Direct3D* d3d, u32 adapter, u32 type, u32 wnd, u32 flags, GPresent* pp, u32* out);
 void report();                                     // calls per method and memory -> log

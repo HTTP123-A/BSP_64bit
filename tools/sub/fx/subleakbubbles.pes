@@ -1,0 +1,154 @@
+ParticleSystem System0
+{
+	Param MaxEmitters 0.0000 Const 2.0000
+	Param FrameRate 0.0000 Const 60.0000
+	Param LocalSpace 0
+	Param UnderWater 0
+	Param PerPixelNormal 0
+	Param SoftParticle 0
+	Param HasReflection 0
+	Param LODInnerDistance 0.0000 Const 900.0000
+	Param LODOuterDistance 0.0000 Const 1200.0000
+	Param ExtraRadius 0.0000 Const 0.0000
+	Param ColorBurn 0.0000 Const 60.0000
+	Param Ambient:R 0.0000 Const 128.0000
+	Param Ambient:G 0.0000 Const 128.0000
+	Param Ambient:B 0.0000 Const 128.0000
+	Param Diffuse:R 0.0000 Const 128.0000
+	Param Diffuse:G 0.0000 Const 128.0000
+	Param Diffuse:B 0.0000 Const 128.0000
+	Param DiffuseAngle 0.0000 Const 45.0000
+	Param Background:R 0.0000 Const 23.0000
+	Param Background:G 0.0000 Const 8.0000
+	Param Background:B 0.0000 Const 128.0000
+	Param FogDensity 0.0000 Const 0.0000
+	Param MaxParticleSize 6.0000
+	Layer Layer0
+	{
+		Param MaxParticles 0.0000 Const 24.0000
+		Param Sort 0
+		Param RenderPriority 0.0000 Const 10.0000
+		Param LODFadeIn 0.0000 Const 0.0000
+		Param LODFadeInWidth 0.0000 Const 0.0000
+		Param LODFadeOut 0.0000 Const 1200.0000
+		Param LODFadeOutWidth 0.0000 Const 200.0000
+	}
+	Emitter Emitter0 SmartAreaEmitter
+	{
+		Param EmittedSpeed 0.0000 Const 1.0000
+		Param Radius 0.0000 Const 3.0000
+		Param RadiusSpeed 0.0000 Const 1.0000
+		Param RadiusAngle 0.0000 Const 0.0000
+		Param Looping 0
+		Param FollowDirection 0
+		Param Stops 1
+		Param BornRatio 0.0000 Const 1.0000
+		Param Lifetime 0.0000 Const 3.0000
+		Param PartEmissionType PerSec
+		Param ParticleEmission 0.0000 Const 5.0000
+		Param EmitEmissionType PerSec
+		Param EmitterEmission 0.0000 Const 0.0000
+		Param Speed 0.0000 Const 0.0000
+		Param VerticalSpeed 0.0000 Const 0.0000
+		Param InheritedSpeed 0.0000 Const 0.0000
+		Param WindSensitivity 0.0000 Const 0.0000
+		Particle bugy SpriteParticle
+		{
+			Param Size 30.0000 Hermite 2 0.0000 0.6000 0.0000 0.0000 0.9987 0.0509 100.0000 2.0000 -1.0000 0.0000 0.0000 0.0000
+			Param InitialRotation 0.0000 Const 0.0000
+			Param RotationSpeed 0.0000 Const 0.0000
+			Param RandomRotationDirection 0
+			Param EmitLight 0
+			Param Distort 0
+			Param Layer Layer0
+			Param Shader Alpha
+			Param Texture p_water_0001.dds
+			Param AnimOnOff 0
+			Param AnimStartFrame 0.0000 Const 0.0000
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
+			Param AnimRandomPlay 0
+			Param AnimLoop 1
+			Param AnimFade 0
+			Param Stops 0
+			Param BornRatio 0.0000 Const 1.0000
+			Param Lifetime 20.0000 Const 1.2000
+			Param TerminateAfter 0.0000 Const 1.5000
+			Param WindSensitivity 0.0000 Const 0.0000
+			Param Speed 0.0000 Const 0.1000
+			Param VerticalSpeed 0.0000 Hermite 2 0.0000 1.5000 0.0000 0.0000 1.0000 0.0000 100.0000 -6.0000 -1.0000 0.0000 0.0000 0.0000
+			Param InheritedSpeed 0.0000 Const 0.0000
+			Param Alpha 30.0000 Hermite 3 0.0000 0.0000 0.0000 0.0000 0.9970 0.0773 18.9474 0.5000 -1.0000 0.0000 0.9998 -0.0215 100.0000 0.0000 -1.0000 0.0000 0.0000 0.0000
+			Param Color_R 0.0000 Const 1.0000
+			Param Color_G 0.0000 Const 1.0000
+			Param Color_B 0.0000 Const 1.0000
+		}
+	}
+	Emitter Emitter1 SmartAreaEmitter
+	{
+		Param EmittedSpeed 0.0000 Const 1.0000
+		Param Radius 0.0000 Const 3.0000
+		Param RadiusSpeed 0.0000 Const 1.0000
+		Param RadiusAngle 0.0000 Const 0.0000
+		Param Looping 0
+		Param FollowDirection 0
+		Param Stops 1
+		Param BornRatio 0.0000 Const 1.0000
+		Param Lifetime 0.0000 Const 3.0000
+		Param PartEmissionType PerSec
+		Param ParticleEmission 0.0000 Const 2.0000
+		Param EmitEmissionType PerSec
+		Param EmitterEmission 0.0000 Const 0.0000
+		Param Speed 0.0000 Const 0.0000
+		Param VerticalSpeed 0.0000 Const 0.0000
+		Param InheritedSpeed 0.0000 Const 0.0000
+		Param WindSensitivity 0.0000 Const 0.0000
+		Particle Particle0 FloatingParticle
+		{
+			Param Size 50.0000 Linear 2 0.0000 1.0000 100.0000 5.0000
+			Param InitialRotation 100.0000 Const 180.0000
+			Param RotationSpeed 20.0000 Const 15.0000
+			Param RandomRotationDirection 1
+			Param Layer Layer0
+			Param Shader Alpha
+			Param Texture p_watersplash_rings.dds
+			Param AnimOnOff 0
+			Param AnimStartFrame 0.0000 Const 0.0000
+			Param AnimEndFrame 0.0000 Const 0.0000
+			Param AnimPlaySpeed 0.0000 Const 0.0000
+			Param AnimRndStartFrame 0
+			Param AnimRandomPlay 0
+			Param AnimLoop 1
+			Param AnimFade 0
+			Param Stops 0
+			Param BornRatio 0.0000 Const 1.0000
+			Param Lifetime 0.0000 Const 3.0000
+			Param TerminateAfter 0.0000 Const 100.0000
+			Param WindSensitivity 0.0000 Const 0.0000
+			Param Speed 0.0000 Const 0.3000
+			Param VerticalSpeed 0.0000 Const 0.0000
+			Param InheritedSpeed 0.0000 Const 0.0000
+			Param Alpha 20.0000 Hermite 3 0.0000 0.0000 0.0000 0.0000 1.0000 0.0000 18.6147 0.2000 -1.0000 0.0000 1.0000 0.0000 100.0000 0.0000 -1.0000 0.0000 0.0000 0.0000
+			Param Color_R 0.0000 Const 0.5000
+			Param Color_G 0.0000 Const 0.5000
+			Param Color_B 0.0000 Const 0.5000
+		}
+	}
+}
+ParticleEditorEnvironment
+{
+	Param IndexedMeshPath 0 models\ships\US\Atlanta.MMOD
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param IndexedMeshPath 1 models\ModelViewer\MVtenger.MMOD
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param IndexedMeshPath 2 <no model>
+	Param MeshPos 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param Camera 1.1254 -5.0444 0.0000 224.0000 -21756.0000 78.4228
+	Param System 0.0000 0.0000 0.0000 0.0000 0.0000
+	Param Wind 0.7071 0.0000 0.7071
+}
+BoundSphere
+{
+	Param Coords 0.0000 1.0000 0.0000 8.0000 0.0000
+}

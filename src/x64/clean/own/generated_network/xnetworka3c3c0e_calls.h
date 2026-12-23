@@ -32,23 +32,16 @@ inline s32 cNetworkConsole_OpenSockets(Word self) { return callVia<s32>(k3_00A39
 inline s32 cNetworkConsole_RegisterKey(Word self) { return callVia<s32>(k3_00A39480, game::exe::fn::network::BSP_cNetworkConsole_RegisterKey, self); }
 inline s32 cNetworkConsole_UnregisterKey(Word self) { return callVia<s32>(k3_00A394C0, game::exe::fn::network::BSP_cNetworkConsole_UnregisterKey, self); }
 inline s32 cNetworkConsole_CloseSockets(Word self) { return callVia<s32>(k3_00A39500, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets, self); }
-inline Object_15* NetworkConsoleChannel_SelectSendPacket(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_15*>(k3_00A3A8F0, game::exe::fn::network::BSP_NetworkConsoleChannel_SelectSendPacket, self, {a1, a2, a3, a4}); }
-inline s32 NetworkConsoleChannel_WriteAckHeader(Word self, Word a1) { return callVia<s32>(k3_00A3AAB0, game::exe::fn::network::BSP_NetworkConsoleChannel_WriteAckHeader, self, {a1}); }
-inline s32 NetworkConsoleChannel_AppendReceived(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A3AB30, game::exe::fn::network::BSP_NetworkConsoleChannel_AppendReceived, self, {a1, a2}); }
 inline Object_10* NetworkConsoleChannel_TakeQueuedPacket(Word self, Word a1) { return callVia<Object_10*>(k3_00A3ABA0, game::exe::fn::network::BSP_NetworkConsoleChannel_TakeQueuedPacket, self, {a1}); }
 inline s32 NetworkConsoleSend_SetOption150(Word self, Word a1) { return callVia<s32>(k3_00A3AC80, game::exe::fn::network::BSP_NetworkConsoleSend_SetOption150, self, {a1}); }
 inline s32 NetworkConsoleChannel_Reset(Word self) { return callVia<s32>(k3_00A3AD10, game::exe::fn::network::BSP_NetworkConsoleChannel_Reset, self); }
 inline s32 NetworkConsoleChannel_RequestDisconnect(Word self, Word a1) { return callVia<s32>(k3_00A3ADF0, game::exe::fn::network::BSP_NetworkConsoleChannel_RequestDisconnect, self, {a1}); }
-inline Object_15* NetworkConsoleChannel_ClassifyReceived(Word self, Word a1, Word a2, Word a3) { return callVia<Object_15*>(k3_00A3B5F0, game::exe::fn::network::BSP_NetworkConsoleChannel_ClassifyReceived, self, {a1, a2, a3}); }
 inline s32 NetworkConsoleSend_RegisterSocket(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A3B7F0, game::exe::fn::network::BSP_NetworkConsoleSend_RegisterSocket, self, {a1, a2}); }
 inline s32 NetworkConsoleSend_ActivateFirstFreeChannel(Word self, Word a1) { return callVia<s32>(k3_00A3BAA0, game::exe::fn::network::BSP_NetworkConsoleSend_ActivateFirstFreeChannel, self, {a1}); }
 inline s32 NetworkConsoleSend_FindChannelByIpv4(Word self, Word a1) { return callVia<s32>(k3_00A3BB30, game::exe::fn::network::BSP_NetworkConsoleSend_FindChannelByIpv4, self, {a1}); }
-inline s32 NetworkConsoleSend_RemoveChannelByIpv4(Word self, Word a1) { return callVia<s32>(k3_00A3BC60, game::exe::fn::network::BSP_NetworkConsoleSend_RemoveChannelByIpv4, self, {a1}); }
 inline s32 NetworkConsoleSend_RecvFromLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C080, game::exe::fn::network::BSP_NetworkConsoleSend_RecvFromLocked, self, {a1, a2, a3, a4}); }
 inline s32 NetworkConsoleSend_SendToLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C140, game::exe::fn::network::BSP_NetworkConsoleSend_SendToLocked, self, {a1, a2, a3, a4}); }
 inline bool NetworkConsoleSend_EnqueuePacket(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<bool>(k3_00A3C1A0, game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 NetworkConsoleSend_SendWorker(Word self) { return callVia<s32>(k3_00A3C5E0, game::exe::fn::network::BSP_NetworkConsoleSend_SendWorker, self); }
-inline s32 NetworkConsoleSend_ReceiveWorker(Word self) { return callVia<s32>(k3_00A3CAF0, game::exe::fn::network::BSP_NetworkConsoleSend_ReceiveWorker, self); }
 inline s32 NetworkConsoleSendBase_Destroy(Word self) { return callVia<s32>(k3_00A3CFA0, game::exe::fn::network::BSP_NetworkConsoleSendBase_Destroy, self); }
 inline s32 cNetworkServer_AnswerLanProbes(Word self) { return callVia<s32>(k3_00A3D540, game::exe::fn::network::BSP_cNetworkServer_AnswerLanProbes, self); }
 inline s32 function_A4D494(Word a1) { return callVia<s32>(k3_00A4D494, game::exe::fn::network::fn_A4D494, 0, {a1}); }
@@ -60,8 +53,5 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); 
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
-inline s32 NetworkPacketStatistics_RecordReceived(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00787AA0, game::exe::fn::network::BSP_NetworkPacketStatistics_RecordReceived, self, {a1, a2, a3}); }
-inline s32 NetworkPacketStatistics_RecordSent(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00787B00, game::exe::fn::network::BSP_NetworkPacketStatistics_RecordSent, self, {a1, a2, a3}); }
-inline s32 Thread_SetDebugName(Word self, Word edx_) { return callRegistersVia<s32>(k3_008E24F0, game::exe::fn::other::BSP_Thread_SetDebugName, self, edx_); }
 }
 }

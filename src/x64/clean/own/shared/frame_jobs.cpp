@@ -60,7 +60,7 @@ void resumeThreads(const JobList* list, Board& board) {                      // 
 
 void start(JobList* list, u8 withWorkers) {
     Board& board = *boardOf(list);
-    auto* scope = reinterpret_cast<volatile long*>(&x32::m32(::game::exe::var::shared::scopeCount));
+    auto* scope = reinterpret_cast<volatile WinLong*>(&x32::m32(::game::exe::var::shared::scopeCount));
     _InterlockedIncrement(scope);
     list->isRunning = 1;
     if (withWorkers && (list->count > 1 || list->isEnding)) resumeThreads(list, board);

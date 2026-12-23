@@ -1,6 +1,7 @@
 // xshared84e640_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "../auto/checked_iterators.h"
+#include "own/weapons/scale_fire.h"
 #include "xshared84e640_calls.h"
 
 namespace game::xshared84e640 {
@@ -61,7 +62,7 @@ Vector3* TorpedoProjectile_Activate(TorpedoProjectile* self) {
     local.field_10 = value;
     pointer<Vector3>(value)->field_4 = self->field_100;
     pointer<Vector3>(value)->field_8 = self->field_104;
-    local.field_10 = bitsOf(5e+04f);
+    local.field_10 = bitsOf(::scale_fire::settings().bigMap ? ::scale_fire::kBigTorpedoBound : ::scale_fire::kTorpedoBound);   // ours [scale_fire] big_map (twin of weapon_more5_f.h)
     const s32 value2 = exe::Vector3_AllAbsLessThan(value, local.field_10);
     const bool yes = 1.7e+03f > std::fabs(self->field_48C.field_4);
     if (!(u8(value2) & yes)) exe::BombProjectile_Activate(self);

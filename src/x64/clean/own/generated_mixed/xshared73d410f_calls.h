@@ -73,7 +73,6 @@ inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(game::exe::var::mission::fileSyste
 inline s32& g_109CF00 = global<s32>(game::exe::var::data::data_109CF00);
 inline Ref<Object_20>& g_109CF04 = global<Ref<Object_20>>(game::exe::var::application);
 namespace exe {
-inline s32 NetworkConsoleSend_Construct(Word self) { return callVia<s32>(k3_00A3D060, game::exe::fn::network::BSP_NetworkConsoleSend_Construct, self); }
 inline s32 XLiveSystem_Initialize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A40DF0, game::exe::fn::network::BSP_XLiveSystem_Initialize, self, {a1, a2}); }
 inline s32 function_A4D356(Word a1, Word a2) { return callVia<s32>(k3_00A4D356, game::exe::fn::menu::fn_A4D356, 0, {a1, a2}); }
 inline s32 StreamedDialogManager_Construct(Word self) { return callVia<s32>(k3_00A79230, game::exe::fn::files::BSP_StreamedDialogManager_Construct, self); }
@@ -148,7 +147,6 @@ inline s32 Application_MountPackages() { return call<s32>(game::exe::fn::app::BS
 inline s32 Application_ParseCommandLine(Word self) { return call<s32>(game::exe::fn::app::BSP_Application_ParseCommandLine, self); }
 inline s32 DecalSystem_LoadDefinitions(Word self) { return callVia<s32>(k3_00740840, game::exe::fn::effects::BSP_DecalSystem_LoadDefinitions, self); }
 inline s32 MetricsSystem_Construct(Word self) { return callVia<s32>(k3_00757FE0, game::exe::fn::other::BSP_MetricsSystem_Construct, self); }
-inline s32 NetworkPacketStatistics_Construct(Word self) { return callVia<s32>(k3_0078C400, game::exe::fn::network::BSP_NetworkPacketStatistics_Construct, self); }
 inline String* GameSettings_GetLanguageName(Word self) { return callVia<String*>(k3_008D4870, game::exe::fn::other::BSP_GameSettings_GetLanguageName, self); }
 inline s32 Settings_ApplyAll(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::menu::applySettings, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 GameSettings_Load(Word self) { return callVia<s32>(k3_008D8190, game::exe::fn::other::BSP_GameSettings_Load, self); }

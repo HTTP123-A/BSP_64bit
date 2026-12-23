@@ -12,6 +12,7 @@
 #include "miniaudio.h"
 #include "au_ipc.h"
 #include "fsb.h"
+#include "au_limiter.h"
 
 namespace au {
 
@@ -100,6 +101,7 @@ public:
     std::vector<uint32_t> systemDsps;
     uint32_t loadErrors = 0;
     uint64_t decodedBytes = 0, framesRendered = 0;
+    Limiter lim;   // master limiter on the mix (au_limiter.h), before the meter and the device
     // output meter (L 09/12, objective audio check): written by the mixer thread only (engine onProcess), read racy for stats
     volatile double outSumSq = 0; volatile uint64_t outSamples = 0; volatile float outPeak = 0;
     volatile uint32_t playReq = 0, playOk = 0;   // Play() calls / channels that really started (or were set up paused)
@@ -116,6 +118,7 @@ public:
     void OnInit(const AuInit& r) { init = r; }
     bool LoadSound(const AuSoundLoad& r, const uint8_t* data, size_t bytes);
     bool LoadSoundBytes(uint32_t id, uint32_t mode, bool stream, const uint8_t* data, size_t bytes, const char* name);
+    bool AddPcmSound(uint32_t id, std::vector<float> pcm, uint32_t channels, uint32_t rate, const char* name);   // AAMIX_1222: a wave made here (the AA bed), looped; caller holds mu
     void ReleaseSound(uint32_t id);
     void SoundProps(const AuSoundProps& r);
     void OnGroup(const AuGroup& r);

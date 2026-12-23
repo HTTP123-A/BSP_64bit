@@ -239,18 +239,23 @@ enum : u32 {
 //     k1 are halves of one axis pair of devEnt (+5Ch) skip type 1 code >= 8 / type 2 code >= 3Ch; conflict when type, +4 and +0Ch
 //     equal elem's and the descriptor's bit equals bit. outMsg = k1 + "|. (|" + k0 + "|.)|".
 //  Checked-iterator asserts (0BF6713) are not mirrored (consistent containers only).
-template <class E> u32 InputSettingsFindBindingConflict_6AAC50(E& e, u32 st, u32 dev, u32 in, u32 di, u32 outMsg) {
+template <class E> u32 InputSettingsFindBindingConflict_6AAC50(E& e, u32 st, u32 dev, u32 in, u32 di, u32 outMsg, u32 candidate = 0, bool reversed = false) {
     if (e.r8(st + 0x50)) return 1;
     const u32 mk = e.mark();
     const u32 ref = e.local(16), V = e.local(16), fv = e.local(4), bit = e.local(16);
     const u32 s1 = e.local(8), s2 = e.local(8), t1 = e.local(8), t2 = e.local(8), t3 = e.local(8);
     const u32 devEnt = e.call(kDeviceMapIndex, st + 8, {dev});
-    const u32 dvec = e.call(kDescMapIndex, devEnt + 0xC, {in});
-    const u32 elem = e.r32(dvec + 4) + di * 20;
-    if (e.r32(elem) == 0xFFFFFFFFu) { e.release(mk); return 0; }
-    const u32 bv = e.call(kBitMapIndex, devEnt + 0x6C, {in});
-    const u32 rp = e.call(kBitRefAt, bv, {ref, di});
-    const u32 qbit = BitRefGet_48F230(e, rp) & 0xFF;
+    // Test a pending key before the setter can change either half of an axis.
+    u32 elem = candidate;
+    u32 qbit = reversed;
+    if (!candidate) {
+        const u32 dvec = e.call(kDescMapIndex, devEnt + 0xC, {in});
+        elem = e.r32(dvec + 4) + di * 20;
+        if (e.r32(elem) == 0xFFFFFFFFu) { e.release(mk); return 0; }
+        const u32 bv = e.call(kBitMapIndex, devEnt + 0x6C, {in});
+        const u32 rp = e.call(kBitRefAt, bv, {ref, di});
+        qbit = BitRefGet_48F230(e, rp) & 0xFF;
+    }
     u32 found = 0xFFFFFFFFu;
     for (u32 i = 0; found == 0xFFFFFFFFu; ++i) {
         const u32 f = e.r32(st + 0x34);

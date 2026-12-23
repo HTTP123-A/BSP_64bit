@@ -15,15 +15,33 @@
 //             The patch is used outside the water forces too (4EC1AA, 4EC1D0, 4ECA9E): it stays in the exe file.
 //   sea       [heel] sea=1 (needs model=1): instead of waveRoll, heel2 adds the roll the sea gives this hull (sea_motion.h) to phi_c, and a pitch
 //             torque the same way about the side axis: own periods, hull size against wave length, heading to the waves, game time.
+//   spray     [heel] spray=1 (needs sea=1): the sea pitch of heel2 asks for a bow spray (sea_motion.h spraysNow); heel2 runs in the physics jobs, so
+//             the ask is queued and startBowSprays makes the effect on the main step (scene/step_jobs.cpp, after the buoyancy step).
+//   sinking   [sinking] physics=1 (needs model=1; read here, sinkingSettings): hydro.cpp no longer adds the game's flood torque but hands heel2 the
+//             list and trim the water gives (sinking.h). heel2 adds the list to phi_c and stands the hull at the trim with the game's own pitch buoyancy,
+//             as it does the sea; both are slewed (kFloodSlew) so a sudden change, a counter-flood or the start of a capsize, never kicks the hull.
 #include "hydro.h"
-#include "sea_motion.h"
+#include "green_water.h"
 #include "../ocean/sea_state.h"
+#include "../shared/game.h"
+#include "../effects/kept_effects.h"
+#include "../effects/effect_parts.h"                                    // World / Target: the unit the player steers
+#include <atomic>
+#include <mutex>
 
 namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void IniString(const char*, const char*, const char*, char*, unsigned); void Log(const char*, ...); }
 
+namespace weapons::missile::aam { bool playEffect(::game::s32 effect, const ::game::Vec3& where, const ::game::Vec3& along); }   // aam_lock.cpp
+
 namespace ships::hydro {
 namespace {
+template <class T> u32 seedOf(const T* controller) { return addressOf(controller); }   // a fixed number per ship (its game address): sea phase, plunge seed
 constexpr float kGravity = 9.81f;
+constexpr s32 kGreenWaterEffect = 1100;
+constexpr s32 kGreenSprayEffect = 1101;
+constexpr float kFloodSlew = 4.0f * (kPi / 180.0f);                          // [sinking]: rad per second the flood list and trim may move
+constexpr s32 kBowSprayEffect = 952;                                         // Effects[952] "SeaSprayBow" (effects/kept_effects.h, tools/sea/install_spray_fx.py)
+static_assert(kBowSprayEffect >= ::effects::kFeatureEffectFirst && kBowSprayEffect <= ::effects::kFeatureEffectLast, "a feature's own row");
 
 // ---- patch HEEL: its numbers in the cave (0xCE1200 .. 0xCE1210)
 constexpr float kOldHeelStrength = 11.0f;                                    // torque per tonne of the ship
@@ -95,7 +113,7 @@ struct HeelSettings {
         {0.040f, -0.024f, 2.5f, 0.5f, 12.0f},                                // diving: BG / B ~0.3 m / 8 m, arm / BG = -0.6 (the tower)
     };
 };
-struct HeelSetup { HeelLaw law; HeelSettings settings; sea::SeaSettings waves; };
+struct HeelSetup { HeelLaw law; HeelSettings settings; sea::SeaSettings waves; sea::SpraySettings spray; int greenQuality; };
 HeelSetup readHeelSetup() {                                                  // [heel] of bsp_ultra.ini, once
     HeelSetup s;
     HeelSettings& p = s.settings;
@@ -110,7 +128,7 @@ HeelSetup readHeelSetup() {                                                  // 
     p.limitTurn = ultra::IniInt("heel", "turn_limit", 1) != 0;
     sea::SeaSettings& w = s.waves;
     w.isOn = s.law.isOn && ultra::IniInt("heel", "sea", 0) != 0;
-    w.hsPerSize = ultra::IniFloat("heel", "sea_hs", w.hsPerSize);
+    w.hsPerSize = ::game::ocean::sea_state::hsPerSize();                     // [heel] sea_hs, the same number the picture uses ([ocean] sea_match)
     w.slopeShare = ultra::IniFloat("heel", "sea_slope", w.slopeShare);
     w.scale = ultra::IniFloat("heel", "sea_scale", w.scale);
     w.rollZeta = sea::clampedTo(ultra::IniFloat("heel", "sea_zeta_roll", w.rollZeta), 0.02f, 2.0f);
@@ -118,6 +136,9 @@ HeelSetup readHeelSetup() {                                                  // 
     w.mostRollDegrees = sea::clampedTo(ultra::IniFloat("heel", "sea_most_roll", w.mostRollDegrees), 0.0f, 45.0f);
     w.mostPitchDegrees = sea::clampedTo(ultra::IniFloat("heel", "sea_most_pitch", w.mostPitchDegrees), 0.0f, 20.0f);
     s.law.sea = w.isOn;
+    s.greenQuality = ultra::IniInt("sea_fx", "green_water", 1)
+        ? std::clamp(ultra::IniInt("sea_fx", "green_water_q", 2), 0, 2) : -1;
+    s.spray.isOn = w.isOn && ultra::IniInt("heel", "spray", 0) != 0;
     static const char* const kKeys[kHeelKinds] = {"type_BB", "type_CA", "type_CL", "type_DD", "type_CV", "type_AP", "type_LS", "type_PT", "type_SS", "type_SSDIVE"};
     for (int k = 0; k < kHeelKinds; ++k) {                                   // type_DD=gm_b,arm_b,r_l,cap_deg[,t_roll]
         char text[96] = {};
@@ -133,9 +154,48 @@ HeelSetup readHeelSetup() {                                                  // 
                s.law.subFade, p.scale, p.inward, p.speedLoss, p.commandDamping, p.bodyDamping, p.feedback, p.limitTurn);
     ultra::Log("hydro: sea %s, hs %.2f/size slope %.2f scale %.2f zeta %.2f/%.2f most %.0f/%.0f deg", w.isOn ? "by hull (sea_motion.h)" : "of the exe patch WAVEROLL",
                w.hsPerSize, w.slopeShare, w.scale, w.rollZeta, w.pitchZeta, w.mostRollDegrees, w.mostPitchDegrees);
+    const sea::SpraySettings& b = s.spray;
+    ultra::Log("hydro: sea spray %d (needs sea=1): bow down > %.1f m/s, ahead > %.0f m/s, cos < %.1f, one per ship per %.0f s, within %.0f m of the player's unit, at most %d alive, effect %d",
+               b.isOn, b.leastBowSpeed, b.leastForward, b.mostHeadingCos, b.leastGap, b.reach, sea::kMostSprays, kBowSprayEffect);
     return s;
 }
 HeelSetup& setup() { static HeelSetup s = readHeelSetup(); return s; }
+
+// ---- [sinking] of bsp_ultra.ini, once. Off unless physics=1, and only with HEEL2: the old heel law has nothing that could stand the hull at a list.
+sinking::Settings readSinkingSetup() {
+    sinking::Settings s;
+    const bool wanted = ultra::IniInt("sinking", "physics", 0) != 0;
+    if (wanted && !setup().law.isOn) {
+        ultra::Log("sinking: [sinking] physics=1 needs [heel] model=1: off");
+        return s;
+    }
+    s.isOn = wanted;
+    s.listScale = clamped(ultra::IniFloat("sinking", "list_scale", s.listScale), 0.0f, 4.0f);
+    s.trimScale = clamped(ultra::IniFloat("sinking", "trim_scale", s.trimScale), 0.0f, 4.0f);
+    s.counterFlood = ultra::IniInt("sinking", "counter_flood", s.counterFlood ? 1 : 0) != 0;
+    s.counterRate = clamped(ultra::IniFloat("sinking", "counter_rate", s.counterRate), 0.0f, 0.1f);
+    s.pumpRate = clamped(ultra::IniFloat("sinking", "pump_rate", s.pumpRate), 0.0f, 0.1f);
+    s.counterStartDegrees = clamped(ultra::IniFloat("sinking", "counter_start_deg", s.counterStartDegrees), 0.0f, 45.0f);
+    s.fateSeconds = clamped(ultra::IniFloat("sinking", "fate_seconds", s.fateSeconds), 1.0f, 600.0f);
+    s.capsizeFinalDegrees = clamped(ultra::IniFloat("sinking", "capsize_final_deg", s.capsizeFinalDegrees), 0.0f, 85.0f);   // heel2 commands at most 1.5 rad
+    s.plungeFinalDegrees = clamped(ultra::IniFloat("sinking", "plunge_final_deg", s.plungeFinalDegrees), 0.0f, 60.0f);
+    static const char* const kKeys[sinking::kKinds] = {"type_BB", "type_CA", "type_CL", "type_DD", "type_CV", "type_AP", "type_LS", "type_PT", "type_SS"};
+    for (int k = 0; k < sinking::kKinds; ++k) {                              // type_DD=gm_b,gml_l,arm_b,free_surface,capsize_deg,plunge_deg,least_share,lost_speed
+        char text[160] = {};
+        ultra::IniString("sinking", kKeys[k], "", text, sizeof text);
+        if (!text[0]) continue;
+        float f[8] = {};
+        const int n = std::sscanf(text, "%f,%f,%f,%f,%f,%f,%f,%f", &f[0], &f[1], &f[2], &f[3], &f[4], &f[5], &f[6], &f[7]);
+        const bool fits = n == 8 && f[0] > 0.0f && f[1] > 0.0f && f[2] >= 0.0f && f[3] >= 0.0f && f[3] <= 1.0f && f[4] > 0.0f && f[4] < 90.0f && f[5] > 0.0f &&
+                          f[5] < 90.0f && f[6] >= 0.0f && f[6] <= 1.0f && f[7] >= 0.0f && f[7] <= 1.0f;
+        if (fits) s.kinds[k] = {f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7]};
+        else ultra::Log("sinking: [sinking] %s='%s' ignored (need gm_b,gml_l,arm_b,free_surface,capsize_deg,plunge_deg,least_share,lost_speed)", kKeys[k], text);
+    }
+    ultra::Log("sinking: physics %d, list x %.2f trim x %.2f, counter_flood %d at %.4f/s from %.1f deg, pumps %.4f/s, fate %.0f s to capsize %.0f / plunge %.0f deg",
+               s.isOn, s.listScale, s.trimScale, s.counterFlood, s.counterRate, s.counterStartDegrees, s.pumpRate, s.fateSeconds, s.capsizeFinalDegrees,
+               s.plungeFinalDegrees);
+    return s;
+}
 
 HeelKind heelKindOf(s32 kind, bool isSubmarine, float length) {
     if (isSubmarine || kind == static_cast<s32>(Kind::Submarine)) return kHeelSS;
@@ -164,11 +224,120 @@ struct HeelState {                                                           // 
     float commanded, commandedRate;                                          // phi_c (rad) and its rate
     float lastTurn, turnChange;                                              // turn rate counted, and its filtered change per second
     sea::Oscillator seaRoll, seaPitch;                                       // [heel] sea=1: the angles the waves give (rad), added to phi_c / the pitch
+    sea::GreenWater green;
+    float sinceSpray;                                                        // [heel] spray=1: game seconds since its last bow spray
+    sea::Plunges plunges;                                                    // [heel] spray=1: how hard the plunge going on is (sea_motion.h)
+    float floodRoll, floodTrim;                                              // [sinking]: the list and trim of the water as heel2 uses them now (slewed, rad)
 };
 ShipMemory<HeelState> heelStates;
+
+// ---- what the spray rule met (B20.8 event lines): plunges of ships fast enough in a head or bow sea, the asks, the fastest such bow; heel2 counts
+// in the physics jobs (atomics), startBowSprays tells a summary every 60 s of game time (a clock that went back = a new mission: counts start again)
+struct SprayCounts { std::atomic<unsigned> plunges{0}, headSea{0}, asks{0}; std::atomic<float> fastestBow{0.0f}, feltHs{0.0f}; };
+SprayCounts& sprayCounts() { static SprayCounts c; return c; }
+void countPlunge(bool isHeadSea, float bowSpeed) {
+    SprayCounts& c = sprayCounts();
+    c.plunges.fetch_add(1, std::memory_order_relaxed);
+    if (!isHeadSea) return;
+    c.headSea.fetch_add(1, std::memory_order_relaxed);
+    float most = c.fastestBow.load(std::memory_order_relaxed);
+    while (bowSpeed > most && !c.fastestBow.compare_exchange_weak(most, bowSpeed, std::memory_order_relaxed)) {}
+}
+
+// ---- bow sprays asked for in the physics jobs; startBowSprays makes them on the main step (never an effect from a worker, as fx/water_rounds.cpp)
+struct SprayAsk { Vec3 place, along; Vec3 side{}; float intensity{}; };
+constexpr int kMostAsks = 64;                                                // in one step, all ships together
+struct SprayAsks {
+    std::mutex lock;
+    SprayAsk items[kMostAsks];
+    int count = 0;
+};
+SprayAsks& sprayAsks() { static SprayAsks a; return a; }
+void askForSpray(const SprayAsk& ask) {
+    SprayAsks& a = sprayAsks();
+    const std::lock_guard<std::mutex> guard(a.lock);
+    if (a.count < kMostAsks) a.items[a.count++] = ask;   // full: this one is left out
+}
 }  // namespace
 
 const HeelLaw& heelLaw() { return setup().law; }
+const sinking::Settings& sinkingSettings() { static const sinking::Settings s = readSinkingSetup(); return s; }
+sinking::Kind sinkingKindOf(s32 unitKind, bool isSubmarine, float length) {
+    static_assert(kHeelBB == sinking::kBB && kHeelDD == sinking::kDD && kHeelSS == sinking::kSS, "sinking.h counts the kinds as HeelKind");
+    return static_cast<sinking::Kind>(heelKindOf(unitKind, isSubmarine, length > 1.0f ? length : 1.0f));   // never kHeelDiving
+}
+
+// ---- the main step (scene/step_jobs.cpp, after the buoyancy step; now = its game time): the bow sprays asked for since the last step, started by
+// the effect start of aam_lock.cpp. The distance is taken from the unit the player steers ([game + 1ED4h] +FCh), the place the game's own
+// effects measure their reach from (effects/part_kinds.cpp); its place may be one step old, which does not matter for 3 km.
+void startBowSprays(float now) {
+    if (!setup().spray.isOn && setup().greenQuality < 0) return;
+    static u32 started = 0, tooFar = 0, overCap = 0;
+    static float lastTold = -1.0f;
+    {                                                                        // the summary line, every 60 s of game time
+        SprayCounts& c = sprayCounts();
+        if (now + 1.0f < lastTold) {                                         // a new mission
+            c.plunges = 0; c.headSea = 0; c.asks = 0; c.fastestBow = 0.0f; started = tooFar = overCap = 0; lastTold = now;
+        }
+        if (lastTold < 0.0f) lastTold = now;
+        if (now - lastTold >= 60.0f) {
+            lastTold = now;
+            ultra::Log("hydro: sea spray summary at %.0f s: ships feel Hs %.2f m; %u plunges, %u of them at > %.0f m/s into a head or bow sea (fastest bow "
+                       "down %.2f m/s, needs r x %.1f), %u asks, %u started, %u farther than %.0f m from the player's unit, %u over the cap of %d",
+                       now, c.feltHs.load(std::memory_order_relaxed), c.plunges.load(std::memory_order_relaxed), c.headSea.load(std::memory_order_relaxed),
+                       setup().spray.leastForward, c.fastestBow.load(std::memory_order_relaxed), setup().spray.leastBowSpeed, c.asks.load(std::memory_order_relaxed),
+                       started, tooFar, setup().spray.reach, overCap, sea::kMostSprays);
+        }
+    }
+    SprayAsk todo[kMostAsks];
+    int n = 0;
+    {
+        SprayAsks& a = sprayAsks();
+        const std::lock_guard<std::mutex> guard(a.lock);
+        n = a.count;
+        for (int i = 0; i < n; ++i) todo[i] = a.items[i];
+        a.count = 0;
+    }
+    if (!n) return;
+    const sea::SpraySettings& spray = setup().spray;
+    static sea::SprayRoom room;                                              // the main step only
+    static bool toldMissing = false;
+    const ::effects::World* const world = owners::game<Ref<::effects::World>>().get();
+    const ::effects::Target* const player = world ? world->player.get() : nullptr;
+    if (!player) return;
+    const Vec3 eye = player->place;
+    for (int i = 0; i < n; ++i) {
+        const SprayAsk& ask = todo[i];
+        const Vec3 way = ask.place - eye;
+        if (!(dot(way, way) < spray.reach * spray.reach)) { ++tooFar; continue; }
+        if (ask.intensity > 0) {
+            static sea::SprayRoom greenRoom;
+            const int quality = setup().greenQuality;
+            if (greenRoom.alive(now, 4) >= (4 << quality) || !greenRoom.take(now, 4)) continue;
+            using ::weapons::missile::aam::playEffect;
+            const float spread = 0.4f + 0.5f * ask.intensity;
+            const int pairs = quality == 2 && ask.intensity <= 0.6f ? 1 : quality;
+            for (int j = 0; j < pairs; ++j) {
+                for (float sign : {-1.0f, 1.0f}) {
+                    const Vec3 direction = ask.along + ask.side * (sign * spread);
+                    playEffect(kGreenWaterEffect, ask.place + ask.along * (3.0f * j) + ask.side * (sign * (1 + j)),
+                               direction * (1 / std::sqrt(dot(direction, direction))));
+                }
+            }
+            if (!pairs) playEffect(kGreenWaterEffect, ask.place, ask.along);
+            playEffect(kGreenSprayEffect, ask.place, ask.along);
+            continue;
+        }
+        if (!room.take(now, spray.life)) { ++overCap; continue; }
+        if (!::weapons::missile::aam::playEffect(kBowSprayEffect, ask.place, ask.along)) {   // not loaded in this mission: no Effects row 952
+            if (!toldMissing) { toldMissing = true; ultra::Log("hydro: sea spray: effect %d SeaSprayBow is not loaded in this mission: no spray", kBowSprayEffect); }
+            return;
+        }
+        if (started++ % 200 == 0)
+            ultra::Log("hydro: sea spray %u at %.0f %.0f %.0f, %u far from the player's unit, %u over the cap of %d",
+                       started, ask.place.x, ask.place.y, ask.place.z, tooFar, overCap, sea::kMostSprays);
+    }
+}
 void setHeelLawForTest(const HeelLaw& law) { setup().law = law; setup().waves.isOn = law.isOn && law.sea; }
 
 float submergedShare(float meanAbove, float meanHeight) {
@@ -220,11 +389,13 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
 
     // ---- stiffness of the game's buoyancy against a roll, draught, height, how far under water. The buoyancy of an element grows with its depth by
     //      strength (1 + mix): mix = 0.5 for a ship, 0 for a submarine; its arm is the sideways place
+    s32 bowIndex = 0;
     const float shapeFactor = isSub ? 1.0f : 1.5f;
-    float stiffness = 0.0f, pitchStiffness = 0.0f, sumDraught = 0.0f, sumHeight = 0.0f, sumAbove = 0.0f, widest = 0.0f;
+    float stiffness = 0.0f, pitchStiffness = 0.0f, sumDraught = 0.0f, sumHeight = 0.0f, sumAbove = 0.0f, widest = 0.0f, bowZ = 0.0f, bowDeck = 0.0f;
     for (s32 i = 0; i < n; ++i) {
         const HullElement& e = hull.elements[i];
         const float x = e.place.x, z = e.place.z;
+        if (i == 0 || z > bowZ) { bowIndex = i; bowZ = z; bowDeck = e.deck; }              // the foremost element: its deck is the height of the bow
         stiffness += e.strength * shapeFactor * (x * x);
         pitchStiffness += e.strength * shapeFactor * (z * z);
         sumDraught += e.waterline - e.keel;
@@ -283,29 +454,78 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
 
     // ---- [heel] sea=1: the roll and pitch the sea gives this hull (sea_motion.h), on the game's clock
     const sea::SeaSettings& seaSet = setup().waves;
+    if (reset) state.green = {};
+    const bool green = !isSub && setup().greenQuality >= 0;
+    ::game::ocean::sea_state::Now now{};
+    if (advance && dt > 0 && (green || (seaSet.isOn && !reset))) {
+        using namespace ::game::exe::var;
+        now = ::game::ocean::sea_state::now(global<float>(weather::waveHeight), global<float>(weather::choppiness),
+                                             global<u8>(weather::isRaining) != 0, seaSet);
+    }
+    if (advance && dt > 0 && green) {
+        const Vec3 point = hull.elements[bowIndex].place;
+        const Vec3 bow = hull.pose->toWorld(point);
+        const Vec3 velocity = hull.speed + cross(hull.spin, axes.apply(point));
+        const float intensity = state.green.step(dt, now.sea.hs, length, forward, now.headingCosOf(axes.front.x, axes.front.z),
+                                                 bow.y, hull.waterHeights[bowIndex], velocity.y);
+        if (intensity > 0) {
+            Vec3 crest = bow;
+            crest.y = hull.waterHeights[bowIndex] + 0.3f;
+            askForSpray({crest, axes.front * -1.0f, axes.right, intensity});
+        }
+    }
     if (seaSet.isOn) {
         if (reset) {                                                         // ships do not roll together: a phase from the controller's place
-            const float phase = static_cast<float>(addressOf(controller) >> 6 & 255) * (sea::kTwoPi / 256.0f) - sea::kPi;
+            const float phase = static_cast<float>(seedOf(controller) >> 6 & 255) * (sea::kTwoPi / 256.0f) - sea::kPi;
             state.seaRoll = {0.0f, 0.0f, phase};
             state.seaPitch = {0.0f, 0.0f, sea::wrapPhase(phase + 0.5f * sea::kPi)};
+            state.sinceSpray = 0.0f;
+            state.plunges = {};
         } else if (advance && dt > 0.0f) {
-            using namespace ::game::exe::var;
-            const sea::Sea s = sea::seaOf(sea::sizeOf(global<float>(weather::waveHeight), global<float>(weather::choppiness), global<u8>(weather::isRaining) != 0), seaSet);
-            float headingCos = 0.7071068f;                                   // the run of the waves unknown: a quartering sea
-            const float fx = axes.front.x, fz = axes.front.z, flat = std::sqrt(fx * fx + fz * fz);
-            if (::game::ocean::sea_state::isKnown.load(std::memory_order_acquire) && flat > 1e-3f)
-                headingCos = (fx * ::game::ocean::sea_state::runCosine.load(std::memory_order_relaxed) + fz * ::game::ocean::sea_state::runSine.load(std::memory_order_relaxed)) / flat;
+            ::game::ocean::sea_state::tellShipsSea(now);                     // the picture is pulled towards it ([ocean] sea_match)
+            const sea::Sea s = ::game::ocean::sea_state::feltOf(now.sea, ::game::ocean::sea_state::shownHs.load(std::memory_order_relaxed), seaSet);   // and the ships feel what it shows
+            sprayCounts().feltHs.store(s.hs, std::memory_order_relaxed);
+            const float headingCos = now.headingCosOf(axes.front.x, axes.front.z);
             const float fade = heelLaw().subFade ? 1.0f - under : 1.0f;     // a diving submarine leaves the waves
             const sea::Forcing f = sea::forcingOf(s, beam, length, forward, headingCos, seaSet.scale * fade);
             sea::step(state.seaRoll, f.roll, w, seaSet.rollZeta, f.frequency, dt, seaSet.mostRollDegrees * sea::kDegree);
             sea::step(state.seaPitch, f.pitch, sea::kTwoPi / sea::pitchPeriodOf(length), seaSet.pitchZeta, f.frequency, dt, seaSet.mostPitchDegrees * sea::kDegree);
+            const sea::SpraySettings& spray = setup().spray;
+            state.sinceSpray = std::min(state.sinceSpray + dt, 1000.0f);
+            const unsigned plungesBefore = state.plunges.count;
+            const float plunge = state.plunges.next(sea::bowSpeedOf(state.seaPitch, length), seedOf(controller) >> 4);
+            if (spray.isOn && state.plunges.count != plungesBefore) {         // a new plunge: counted for the summary line
+                countPlunge(forward > spray.leastForward && headingCos < spray.mostHeadingCos,   // with the amplitude of its bow speed (sine)
+                            0.5f * length * std::sqrt(state.seaPitch.rate * state.seaPitch.rate + f.frequency * f.frequency * state.seaPitch.angle * state.seaPitch.angle));
+            }
+            if (sea::spraysNow(state.seaPitch, length, forward, headingCos, state.sinceSpray, spray, plunge)) {   // at front x 0.45 L on the deck; along = the bow's way
+                state.sinceSpray = 0.0f;
+                sprayCounts().asks.fetch_add(1, std::memory_order_relaxed);
+                const float down = sea::bowSpeedOf(state.seaPitch, length);
+                Vec3 along = axes.front * forward - axes.up * down;
+                const float size = std::sqrt(dot(along, along));
+                along = size > 1e-3f ? along * (1.0f / size) : Vec3{0.0f, -1.0f, 0.0f};
+                askForSpray({hull.pose->toWorld({0.0f, bowDeck, spray.bowShare * length}), along});
+            }
         }
     } else {
         state.seaRoll = state.seaPitch = {0.0f, 0.0f, 0.0f};
     }
 
+    // ---- [sinking] physics=1: the list and trim of the water (hydro.cpp). A diving submarine leaves them as it leaves the waves. They move at most
+    //      kFloodSlew a second: the water of one step, a counter-flood or the fate at death may change the wanted angle at once, the hull follows smoothly
+    const bool hasFlood = hull.hasFlood && isNumber(hull.floodList) && isNumber(hull.floodTrim);
+    const float floodRollWanted = hasFlood ? hull.floodList * (1.0f - under) : 0.0f, floodTrimWanted = hasFlood ? hull.floodTrim * (1.0f - under) : 0.0f;
+    if (reset) { state.floodRoll = floodRollWanted; state.floodTrim = floodTrimWanted; }
+    else if (advance && dt > 0.0f && (state.floodRoll != floodRollWanted || state.floodTrim != floodTrimWanted)) {
+        const float slew = kFloodSlew * dt;
+        state.floodRoll = clamped(floodRollWanted, state.floodRoll - slew, state.floodRoll + slew);
+        state.floodTrim = clamped(floodTrimWanted, state.floodTrim - slew, state.floodTrim + slew);
+    }
+    const bool floods = state.floodRoll != 0.0f || state.floodTrim != 0.0f;  // false: every number below as without [sinking]
+
     // ---- the commanded lean follows the settled one (semi-implicit Euler: stable at 0.05 s and a period of 2 s or more)
-    if (reset) { state.commanded = clamped(lean, -most, most); state.commandedRate = 0.0f; }
+    if (reset) { state.commanded = clamped(floods ? lean - state.floodRoll : lean, -most, most); state.commandedRate = 0.0f; }   // the water's part of the lean is not the turn's
     else if (advance && dt > 0.0f) {
         state.commandedRate += (w * w * (settled - state.commanded) - 2.0f * p.commandDamping * w * state.commandedRate) * dt;
         state.commanded += state.commandedRate * dt;
@@ -318,24 +538,31 @@ Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull) {
     const float inertia = inverseInertia > 0.0f && isNumber(inverseInertia) ? 1.0f / inverseInertia : hull.mass * (beam * beam + height * height) / 12.0f;
     const float ownStiffness = (1.0f - under) * stiffness, addedStiffness = under * inertia * (w * w) + p.feedback * ownStiffness;
     const float damping = 2.0f * p.bodyDamping * std::sqrt(std::max(ownStiffness + addedStiffness, 0.0f) * inertia);
-    const float commandedAll = clamped(state.commanded + state.seaRoll.angle, -1.2f, 1.2f), commandedAllRate = state.commandedRate + state.seaRoll.rate;
+    // the flood list may go further than the turn and the sea: a capsize is stood at up to 1.5 rad (steadySin holds to pi / 2); the limit grows with it,
+    // never by a jump
+    const float rollLimit = floods ? clamped(std::fabs(state.floodRoll) + 0.3f, 1.2f, 1.5f) : 1.2f;
+    const float commandedAll = floods ? clamped(state.commanded + state.seaRoll.angle + state.floodRoll, -rollLimit, rollLimit)
+                                      : clamped(state.commanded + state.seaRoll.angle, -1.2f, 1.2f);
+    const float commandedAllRate = state.commandedRate + state.seaRoll.rate;
     const float sinCommanded = steadySin(commandedAll);
     const float torque = ownStiffness * sinCommanded + addedStiffness * (sinCommanded - rightY) - damping * (rollRate - commandedAllRate);
     // the pitch the sea gives: as the roll, the game's own buoyancy (pitchStiffness) stands the hull at that angle; the rate term leads it. Only a
     // feed-forward: the game's own pitch damping is left alone (a diving submarine's planes keep their say). Positive = bow up: a turn about
-    // -right lifts the front (front x right = up, the sign HEEL2's roll uses)
+    // -right lifts the front (front x right = up, the sign HEEL2's roll uses). [sinking]: the trim of the water is stood at the same way, added to the
+    // sea's angle; the rate term stays the sea's alone (the slew is slow, the game's damping takes it)
     float pitchTorque = 0.0f;
-    if (seaSet.isOn && (state.seaPitch.angle != 0.0f || state.seaPitch.rate != 0.0f)) {
+    if ((seaSet.isOn && (state.seaPitch.angle != 0.0f || state.seaPitch.rate != 0.0f)) || state.floodTrim != 0.0f) {
         const float inversePitch = motionOf(controller)->inverseInertia.x;
         const float pitchInertia = inversePitch > 0.0f && isNumber(inversePitch) ? 1.0f / inversePitch : hull.mass * (length * length + height * height) / 12.0f;
         const float ownPitch = (1.0f - under) * pitchStiffness;
-        pitchTorque = ownPitch * steadySin(state.seaPitch.angle) + 2.0f * p.bodyDamping * std::sqrt(std::max(ownPitch, 0.0f) * pitchInertia) * state.seaPitch.rate;
-        if (!isNumber(pitchTorque)) { pitchTorque = 0.0f; state.seaPitch = {0.0f, 0.0f, 0.0f}; }
+        const float pitchAngle = state.floodTrim != 0.0f ? state.seaPitch.angle + state.floodTrim : state.seaPitch.angle;
+        pitchTorque = ownPitch * steadySin(pitchAngle) + 2.0f * p.bodyDamping * std::sqrt(std::max(ownPitch, 0.0f) * pitchInertia) * state.seaPitch.rate;
+        if (!isNumber(pitchTorque)) { pitchTorque = 0.0f; state.seaPitch = {0.0f, 0.0f, 0.0f}; state.floodTrim = 0.0f; }
     }
     state.isValid = true;
     state.lastStep = step;
     state.kind = kind;
-    if (!isNumber(torque) || !isNumber(state.commanded)) { state.isValid = false; return {}; }   // broken numbers: nothing now, start again next time
+    if (!isNumber(torque) || !isNumber(state.commanded) || !isNumber(state.floodRoll)) { state.isValid = false; return {}; }   // broken numbers: nothing now, start again next time
     return axes.front * torque - axes.right * pitchTorque;
 }
 }  // namespace ships::hydro

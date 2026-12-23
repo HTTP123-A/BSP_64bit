@@ -40,13 +40,7 @@ void RewardsScreen_Continue(RewardsScreen* self) {
                 if (callVirtual<bool>(g_F8A2FC.get(), 96)) callVirtual(g_F8A2FC.get(), 92, {1});
             }
         }
-        else {
-            if (callVirtual<bool>(g_F8A2FC.get(), 96)) callVirtual(g_F8A2FC.get(), 92, {1});
-            if (callVirtual<bool>(g_F8A2FC.get(), 36)) callVirtual(g_F8A2FC.get(), 35);
-            exe::Session_SetMode(&g_E188A8->field_1EF0, 2);
-            exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 26);
-            g_E19610 = 2;
-        }
+        // N1 5c (22.12): the rest of the exe's answer joined the online session as a client (role 2), which is gone
     }
 }
 

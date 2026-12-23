@@ -74,6 +74,8 @@ SessionMessage34* SessionMessage34_ConstructWithString(SessionMessage34* self, S
 }
 
 // 76FAD0
+// by hand 22.12 (N1 5c, b20_n1s): no client (role 2) any more: nobody asks for mode 2 (tools/checks/no_client_role.py), its branch and
+// the client parts of mode 0 are gone
 void Session_SetMode(Session* self, s32 mode) {
     if (mode == 0 && g_E198C4) {
         self->field_27D = 1;
@@ -137,52 +139,13 @@ void Session_SetMode(Session* self, s32 mode) {
             g_E188A8->field_1EE5 = 0;
             exe::GamePeerPairs_Reset(&self->field_190);
         }
-        else if (mode == 2) {
-            exe::GamePeerRows_Reset(&self->clientStage9c, 0);
-            auto* fallbackTransport2 = self->fallbackTransport.get();
-            auto* p3 = &self->fallbackTransport;
-            if (fallbackTransport2) {
-                callVirtual(fallbackTransport2, 0, {1});
-                (*p3).address = 0;
-            }
-            auto* transport2 = self->transport.get();
-            if (transport2) {
-                callVirtual(transport2, 0, {1});
-                self->transport.address = 0;
-            }
-            self->field_125 = 255;
-            g_E0AF1C = 2;
-            exe::MNetworkClientXLive_Create(self, p3, g_F1AF30, g_E188A8->field_6A9);
-            self->field_248 = 2;
-            exe::Game_ResetParticipantTable(g_E188A8);
-            g_E188A8->field_1EE5 = 0;
-            exe::GamePeerPairs_Reset(&self->field_190);
-        }
         else if (mode == 0) {
             exe::GamePeerRows_Reset(&self->clientStage9c, 0);
-            if (self->role == 2) {
-                auto* fallbackTransport3 = self->fallbackTransport.get();
-                if (fallbackTransport3) {
-                    auto* result = exe::function_76F8A0(fallbackTransport3);
-                    if (result) {
-                        exe::function_4254B0(result, kText_sent_MQuitMsg);
-                        if (self->fallbackTransport->field_9C == 7) {
-                            struct { SessionMessage19 part; u8 rest[21]; } sessionMessage19_{};
-                            SessionMessage19& sessionMessage19 = sessionMessage19_.part;
-                            const s32 construct = exe::SessionMessage19_Construct(&sessionMessage19);
-                            auto* result2 = exe::function_76F8A0(self->fallbackTransport);
-                            exe::SessionTransport_SendLocked(self->fallbackTransport, result2, construct);
-                            exe::SessionTransport_FlushPeerBuffers(self->fallbackTransport);
-                        }
-                    }
-                }
-            }
             auto* object_21 = g_E19698.get();
             if (object_21) object_21->field_4 = 0;
             auto* game3 = g_E188A8.get();
             if (game3 && exe::Game_HasLocalPlayerSlot(game3)) at<u16>(pointer<u8>(at<s32>(game3, game3->localPlayer * 4 + 6348)), 16) = 1;
             g_E0AF1C = 1;
-            if (self->role == 2) exe::Session_RefreshFromOnlineSession(self);
             self->field_278 = 2.0f;
             self->field_128 = 0;
             self->field_12A = 0;

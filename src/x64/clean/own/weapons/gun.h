@@ -7,9 +7,16 @@
 #include "gun_owner/gun.h"
 #include "game_calls.h"
 #include "own/ships/unit_state.h"
+#include "realism.h"
 #include "missile_kind.h"
 #include "missiles/missile_reach.h"
 #include "missiles/vls_lid_nodes.h"
+#include "under_keel.h"   // [realism] missile_terrain*
+#if __has_include("gen_src/shared/msl_terrain.h")
+#include "gen_src/shared/msl_terrain.h"
+#else
+#include "msl_terrain.h"
+#endif
 
 namespace weapon_cpp::gun {
 inline Gun* gunOf(uint32_t* tickPart) { return reinterpret_cast<Gun*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Gun, tickPart)); }
@@ -80,15 +87,38 @@ inline int32_t missileVehicleOf(const ShotClass* shot) {
 inline bool missileCanHit(Gun* gun, const ShotClass* shot, Actor* target) {
     namespace reach = weapons::missile::reach;
     const Vec3 from = positionOf(gun), at = positionOf(target), v = velocityOf(target);
-    return reach::canHit(missileVehicleOf(shot), reach::V{from.x, from.y, from.z}, reach::V{at.x, at.y, at.z}, reach::V{v.x, v.y, v.z});
+    return reach::canHit(missileVehicleOf(shot), reach::V{from.x, from.y, from.z}, reach::V{at.x, at.y, at.z}, reach::V{v.x, v.y, v.z},
+                         realism::settings().missileReach);                    // ours [realism] missile_reach: the realism rows
+}
+// ours ([realism] missile_terrain, src/shared/msl_terrain.h LaunchClears): an anti-ship missile is not fired at a ship it cannot reach over the
+// ground between (close behind a cliff: the climb it would need is steeper than its pop-up). The world's ground: World_GroundHeightAt (903860).
+constexpr uint32_t kWorldAt = 0x19CC;                                       // theGame + 19CCh (ai/ship_avoidance.cpp GameView)
+constexpr double kGuidedFrom = 30.0;                                        // m above the launcher where the guidance (and the pop-up) takes over
+inline bool worldGround(double x, double z, double& h) {
+    const uint32_t world = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(static_cast<Game*>(owners::game<Ptr32<Game>>())) + kWorldAt);
+    if (world == 0) return false;
+    const Vec3 point{static_cast<float>(x), 0.0f, static_cast<float>(z)};
+    float height = 0.0f;
+    if (!thiscall<bool, exe::fn::planes::groundHeight>(ptr<void>(world), &point, &height)) return false;
+    h = height;
+    return true;
+}
+inline bool missileClearsGround(Gun* gun, Actor* target) {
+    const under_keel::Settings& s = under_keel::settings();
+    if (!s.terrain || isKind(target, kPlane)) return true;
+    msl::TerrainCfg c;
+    c.on = true, c.clearance = s.clearSkim, c.lookahead = s.lookahead, c.step = 2.0 * s.step, c.climbDeg = s.climbDeg;
+    const Vec3 from = positionOf(gun), at = positionOf(target);
+    return msl::LaunchClears([](double x, double z, double& h) { return worldGround(x, z, h); }, from.x, from.z, from.y + kGuidedFrom, at.x, at.z, c);
 }
 inline bool __fastcall crewAcceptsTarget(Gun* gun, Edx, Actor* target) {
     constexpr int32_t kNeutral = 2;
     const bool againstPlane = gun->cls->kind == kDualPurpose && isKind(target, kPlane);                   // these guns have shells and flak (729BD4: asked first)
     if (target == nullptr || (isKind(target, kUnit) && target->side == kNeutral)) return false;
     const ShotClass* const shot = gun->cls->ammunition[againstPlane ? 1 : 0].shot;
-    if (lengthOf(positionOf(gun) - positionOf(target)) > shot->range) return false;
-    if (shot->kind == weapons::missile::kMissileShot && !missileCanHit(gun, shot, target)) return false;
+    const float reach = shot->kind == kTorpedoShot ? realism::torpedoReach(shot) : shot->range;                // ours [realism] torpedo_settings: the long run
+    if (lengthOf(positionOf(gun) - positionOf(target)) > reach) return false;
+    if (shot->kind == weapons::missile::kMissileShot && (!missileCanHit(gun, shot, target) || !missileClearsGround(gun, target))) return false;
     const Crew* const crew = crewFor(gun, shot->kind);
     return crew != nullptr && acceptsTarget(crew, target);
 }

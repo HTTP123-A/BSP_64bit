@@ -40,7 +40,6 @@ inline Ref<Object_10>& g_1090490 = global<Ref<Object_10>>(game::exe::var::delete
 inline Ref<Object_23>& g_10909B0 = global<Ref<Object_23>>(game::exe::var::effects::puffFactory);
 inline Ref<Object_22>& g_109CECC = global<Ref<Object_22>>(game::exe::var::mission::storage);
 namespace exe {
-inline s32 NetworkClient_StopThreads(Word self) { return callVia<s32>(k3_00A3B6E0, game::exe::fn::network::BSP_NetworkClient_StopThreads, self); }
 inline s32 function_A4D476() { return callVia<s32>(k3_00A4D476, game::exe::fn::shared::fn_A4D476, 0); }
 inline s32 GuiManager_ResetScreens(Word self) { return callVia<s32>(k3_00AA0F70, game::exe::fn::guiManager::resetScreens, self); }
 inline s32 function_BB4DB0() { return callVia<s32>(k3_00BB4DB0, game::exe::fn::save::fn_BB4DB0, 0); }

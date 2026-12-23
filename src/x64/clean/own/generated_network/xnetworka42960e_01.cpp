@@ -28,7 +28,7 @@ void XLiveSystem_SetSessionUserProperties(XLiveSystem* self, s32 arg1, s32 arg2,
 
 // A42A30
 void XLiveSystem_ShutdownVoice(XLiveSystem* self) {
-    if (self->field_1D28 != 0) exe::XLiveVoice_Shutdown(&self->field_1C24);
+    // No voice engine.
 }
 
 // A42A50

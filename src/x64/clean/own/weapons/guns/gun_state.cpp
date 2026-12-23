@@ -1,6 +1,7 @@
 // gun_state.cpp - the state of one gun: its barrels, its kind, the order for its next shot, what happens when it fails or comes back.
 #include "../own_functions.h"
 #include "guns_types.h"
+#include "../aa/aa_settings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
@@ -46,6 +47,7 @@ s32 isArtillery(const Gun* gun) {
 }
 s32 isAntiAir(const Gun* gun) {
     const s32 c = gun->cls->category;
+    if (aafire::isCiwsAt(gun)) return 0;                       // ours ([aa] ciws): a CIWS is in no group of the player's (gunners.h ciwsStep)
     return c == kMachineGun || c == kFlak || c == kDualPurpose;
 }
 }  // namespace

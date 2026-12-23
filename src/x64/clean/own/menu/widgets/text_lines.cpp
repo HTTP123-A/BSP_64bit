@@ -165,15 +165,52 @@ void writeOneLine(WrittenText* w, const WideText*, DrawnElement* element) {
 }
 
 struct Line { const u16* end; s32 width, spaces; };                      // end: first character of the next line; width of the words and the spaces between them
+
+// ---- loc (22/12): lines of Chinese, Japanese and Thai. They have no spaces between words: a line may also break
+//   - after U+200B (zero width space: the loc layer puts it between Thai words; its glyph is empty, advance 0),
+//   - before or after a CJK character (kana, ideographs, full width forms), except before a closing mark (、。」ー ...) and after an opening one (「（ ...).
+// Text without such characters breaks exactly as before.
+bool isCjk(u16 c) {
+    return (c >= 0x2E80 && c <= 0x9FFF) || (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFFEF);
+}
+bool noBreakBefore(u16 c) {                                               // Japanese kinsoku / Chinese: never at the start of a line
+    static constexpr u16 kMarks[] = {0x3001, 0x3002, 0xFF0C, 0xFF0E, 0xFF1A, 0xFF1B, 0xFF01, 0xFF1F, 0x300D, 0x300F, 0xFF09, 0x3011, 0x3009, 0x300B,
+                                     0x30FC, 0x30FB, 0x3005, 0x309D, 0x309E, 0x30FD, 0x30FE, 0x3041, 0x3043, 0x3045, 0x3047, 0x3049, 0x3063, 0x3083,
+                                     0x3085, 0x3087, 0x308E, 0x30A1, 0x30A3, 0x30A5, 0x30A7, 0x30A9, 0x30C3, 0x30E3, 0x30E5, 0x30E7, 0x30EE, 0x30F5,
+                                     0x30F6, 0xFF5E, 0x2026, 0x2025, '!', '?', '.', ',', ':', ';', ')', ']', '%', 0x200B};
+    for (u16 m : kMarks) if (c == m) return true;
+    return false;
+}
+bool noBreakAfter(u16 c) { return c == 0x300C || c == 0x300E || c == 0xFF08 || c == 0x3010 || c == 0x3008 || c == 0x300A || c == '(' || c == '['; }
+bool mayBreakBetween(u16 before, u16 after) {                             // a line may end with before and the next one start with after
+    if (before == 0x200B) return !noBreakBefore(after);
+    if (!isCjk(before) && !isCjk(after)) return false;
+    if (before == ' ' || after == ' ') return false;                      // spaces break as before
+    return !noBreakAfter(before) && !noBreakBefore(after);
+}
+
 Line findLine(const WrittenText* w, const u16* from, s32 room, s32 spaceWidth) {
     const u16* c = from;
     const u16* lastSpace = nullptr;
+    const u16* lastSoft = nullptr;                                         // loc: the last character after which a CJK / U+200B break may come
+    float softWidth = 0;
+    s32 softSpaces = 0;
     float width = 0;
     Line line{nullptr, 0, 0};
     bool isBlank = true;
     for (; *c && *c != '\n'; ++c) {
+        if (c != from && mayBreakBetween(c[-1], c[0])) { lastSoft = c - 1; softWidth = width; softSpaces = line.spaces; }
         const float wider = static_cast<float>(w->glyph(*c)->advance) * w->characterScale + width;
-        if (wider > unsignedNumber(room)) { if (*c == ' ') --c; break; }
+        if (wider > unsignedNumber(room)) {
+            if (lastSoft && (!lastSpace || lastSoft > lastSpace)) {         // loc: break there (it is later than the last space)
+                line.end = lastSoft + 1;
+                line.width = static_cast<s32>(softWidth);
+                line.spaces = softSpaces;
+                return line;
+            }
+            if (*c == ' ') --c;
+            break;
+        }
         if (*c == ' ') { ++line.spaces; line.width = static_cast<s32>(width); lastSpace = c; }
         else isBlank = false;
         width = wider;
@@ -240,6 +277,15 @@ void writeLines(WrittenText* w, const WideText* text, DrawnElement* element) {
 }
 
 // ---- a new text
+// loc (22/12): capitals of the Latin letters the game's own upper case leaves alone (it knows Latin-1): Latin Extended-A, o/u with horn,
+// and Latin Extended Additional (all Vietnamese letters with two marks). A font with "uppercase_only" (Viper19) has only capitals.
+u16 upperLatin(u16 c) {
+    if (c >= 0xE0 && c <= 0xFE && c != 0xF7) return static_cast<u16>(c - 0x20);
+    if ((c >= 0x100 && c <= 0x12F) || (c >= 0x132 && c <= 0x137) || (c >= 0x14A && c <= 0x177) || (c >= 0x1EA0 && c <= 0x1EFF)) return static_cast<u16>(c & ~1u);
+    if (((c >= 0x139 && c <= 0x148) || (c >= 0x179 && c <= 0x17E)) && (c & 1) == 0) return static_cast<u16>(c - 1);
+    if (c == 0x1A1 || c == 0x1B0) return static_cast<u16>(c - 1);         // o, u with horn
+    return c;
+}
 bool isChanged(const WrittenText* w, const WideText& to) {
     if (!w->written.length) return to.length != 0;
     return !to.length || call<s32>(::game::exe::fn::menu::smallCall, 0, {to.characters, w->written.characters}) != 0;                        // small and capital letters count as the same
@@ -279,7 +325,10 @@ void setWrittenText(WrittenText* w, const WideText* text) {
     call(::game::exe::fn::menu::ensureElements, w);
     WideText to;
     call(::game::exe::fn::menu::copyWide, &to, {text});
-    if (w->font->isUpperCaseOnly) call(::game::exe::fn::menu::upperCase, owners::translator<u32>(), {&to});
+    if (w->font->isUpperCaseOnly) {
+        call(::game::exe::fn::menu::upperCase, owners::translator<u32>(), {&to});
+        if (to.characters) for (s32 i = 0; i < to.length; ++i) to.characters.get()[i] = upperLatin(to.characters.get()[i]);   // loc: Vietnamese capitals
+    }
     if (!isChanged(w, to)) return to.destroy();
     w->widestLine = 0;
     call(::game::exe::fn::menu::removeButtons, w);

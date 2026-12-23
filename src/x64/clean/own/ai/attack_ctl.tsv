@@ -21,3 +21,10 @@ torpedo	166	G3M	31.9	64.2	435.6	510.5	0.169
 torpedo	167	G4M	20.9	63.9	416.4	520.1	0.071
 torpedo	174	H6K	34.1	68.8	311.6	458.3	0.138
 torpedo	175	H8K	40.0	68.8	423.7	450.0	0.200
+role	class	plane	type
+level	112	TBD	TorpedoBomber
+level	125	PBY	LargeReconPlane
+level	162	B5N	TorpedoBomber
+level	163	B6N	TorpedoBomber
+level	174	H6K	LargeReconPlane
+level	175	H8K	LargeReconPlane

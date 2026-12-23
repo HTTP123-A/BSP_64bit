@@ -5,8 +5,8 @@
 namespace weapons::racks {
 namespace calls {
 }
-struct LuaValue {
-    u32 words[5];
+struct LuaValue {                                                         // empty (kind 0) until a call of the game fills it: the end of an unfilled one does nothing
+    u32 words[5] = {};                                                    // (B20.5: readTorpedoSetting left two unfilled when TorpedoSettings was missing; their end freed garbage)
     ~LuaValue() { call(exe::fn::lua::end, this); }
 };
 class SavedTable {

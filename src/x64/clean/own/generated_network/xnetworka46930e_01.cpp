@@ -75,7 +75,6 @@ void XLiveSystem_JoinPlayer(XLiveSystem* self, Object_12* object, s32 arg2) {
             exe::cNetworkClient_JoinLocalPlayer(object_18->field_207C + 200, arg2);
         }
     }
-    else if (!yes) exe::XLiveSession_JoinRemotePlayer(&xLiveSystem_0->field_2098, &local, arg2);
 }
 
 // A46B80
@@ -143,19 +142,6 @@ s32 function_A46C30(s32 value, s32 extra, s32 arg1) {
 // A46D60
 // to polish: 4 places without a name
 void XLiveSystem_LeaveSession(XLiveSystem* self) {
-    if (self->field_ED != 0) {
-        callVirtual(self, 35 /* CancelSessionSearch */);
-        const s32 value_1AC0 = self->field_1AC0;
-        auto* xLiveMatchmaking = &self->field_184;
-        if (value_1AC0 == 1 || value_1AC0 == 2) exe::XLiveMatchmaking_Reset(xLiveMatchmaking);
-        if (self->field_EF != 0) {
-            const s32 value_1B74 = self->field_1B74;
-            auto* xLiveHostQos = &self->field_1AE8;
-            if (value_1B74 == 1 || value_1B74 == 2) exe::XLiveHostQos_Cancel(xLiveHostQos);
-        }
-    }
-    const s32 value_21F0 = self->field_21F0;
-    if (value_21F0 == 4 || value_21F0 == 2) callVirtual(self, 92 /* DeleteSession */, {0});
     exe::STL_List_ClearStrings(&self->field_100);
     exe::STL_List_ClearStrings(&self->field_10C);
     auto* object = &self->field_174;
@@ -196,9 +182,7 @@ bool XLiveSystem_Shutdown(XLiveSystem* self) {
         return false;
     }
     exe::XLiveSystem_LeaveSession(self);
-    const s32 xOnlineCleanup = exe::XOnlineCleanup();
     self->field_2210 = 0;
-    if (xOnlineCleanup < 0) return false;
     self->field_EC = 0;
     return true;
 }
@@ -369,7 +353,6 @@ void XLiveSystem_Destruct(XLiveSystem* self) {
     self->table = kTable_XLiveSystem;
     if (self->field_EC != 0) exe::XLiveSystem_Shutdown(self);
     exe::function_4C1F70(&self->field_2200);
-    exe::XLiveSession_TerminateXNet_Thunk(&self->field_2098);
     exe::destroyArray(&self->field_2064, 12, 4, kFunction_A44340);
     exe::destroyArray(&self->field_1FFC, 24, 4, kFunction_XLiveTaskStubPair_Destruct);
     exe::destroyArray(&self->field_1F3C, 12, 16, kFunction_thunk_BSP_GameParticipantPairs_DestroyStorage);
@@ -383,7 +366,6 @@ void XLiveSystem_Destruct(XLiveSystem* self) {
     object->field_8 = 0;
     object->field_C = 0;
     exe::destroyArray(&self->field_1D5C, 28, 16, kFunction_LegacySboString_Destroy);
-    exe::XLiveVoice_Destroy(&self->field_1C24);
     const s32 value_1BEC = self->field_1BEC;
     if (value_1BEC != 0) exe::free(value_1BEC);
     self->field_1BEC = 0;
@@ -396,8 +378,6 @@ void XLiveSystem_Destruct(XLiveSystem* self) {
     exe::function_A48F00();
     self->field_1B9C = kTable_XLiveTaskStubPair;
     exe::function_A48F00();
-    exe::XLiveHostQos_Cancel_Copy(&self->field_1AE8);
-    exe::XLiveMatchmaking_Reset_Copy(&self->field_184);
     auto* sessionRecord_4 = self->field_174.sessionRecord_4.get();
     auto* object2 = &self->field_174;
     if (sessionRecord_4) {

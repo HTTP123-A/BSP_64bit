@@ -33,7 +33,7 @@ inline int QueryPerformanceCounter(LARGE_INTEGER* now) {
 inline int WaitOnAddress(volatile void* at, void* expected, size_t size, uint32_t milliseconds) {
     if (size != 4) return 0;                                                 // futex words are 4 bytes; the callers only wait on 4-byte counters
     uint32_t value; std::memcpy(&value, expected, 4);
-    const timespec most{static_cast<time_t>(milliseconds / 1000), static_cast<long>(milliseconds % 1000) * 1000000};
+    const timespec most{static_cast<time_t>(milliseconds / 1000), static_cast<decltype(timespec::tv_nsec)>(milliseconds % 1000) * 1000000};
     return syscall(SYS_futex, const_cast<void*>(at), FUTEX_WAIT_PRIVATE, value, &most, nullptr, 0) == 0;
 }
 inline void WakeByAddressAll(void* at) { syscall(SYS_futex, at, FUTEX_WAKE_PRIVATE, INT_MAX, nullptr, nullptr, 0); }

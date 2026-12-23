@@ -45,11 +45,12 @@ if [ -n "$ORA_CAPTURE" ]; then
   CAPS=${CAPS#,}
 fi
 dir_of() { case $1 in big) echo $HOME/bsp_ci/agents/faultsim/$O/run_big;; pctest) echo bsp_ci/agents/faultsim_shard/$TAG;; a40) echo bsp_farm/bspfs/$TAG;; esac; }
-ssh_of() { case $1 in pctest) echo pctest;; a40) echo eac_a40;; esac; }
+A40_SSH="${A40_SSH:-$(cat ~/.bsp_a40_alias 2>/dev/null || echo a40)}"   # ssh alias of the a40 host: kept off the tree (~/.bsp_a40_alias on big)
+ssh_of() { case $1 in pctest) echo pctest;; a40) echo "$A40_SSH";; esac; }
 # threads now: a40 by its load
 declare -A CAP; TOT=0
 for hc in ${HOSTS//,/ }; do h=${hc%%:*}; c=${hc##*:}
-  if [ $h = a40 ]; then l=$(ssh -o ConnectTimeout=10 eac_a40 "cut -d' ' -f1 /proc/loadavg" 2>/dev/null | cut -d. -f1); [ -z "$l" ] && { echo "a40 not reachable: left out"; continue; }; m=$(ssh -o ConnectTimeout=10 eac_a40 "awk '/MemAvailable/ {print int(\$2/1048576)}' /proc/meminfo" 2>/dev/null); f=$((112 - l - 8)); [ $f -lt $c ] && c=$f; [ $c -gt ${A40_MAX:-100} ] && c=${A40_MAX:-100}; [ -n "$m" ] && [ $((m / 2)) -lt $c ] && c=$((m / 2)); [ $c -lt 1 ] && { echo "a40 busy (load $l, $m GB free): left out"; continue; }; fi   # owner 16.12: up to 100 cores, 2 GB per judge worker, back off under the other users' load
+  if [ $h = a40 ]; then l=$(ssh -o ConnectTimeout=10 "$A40_SSH" "cut -d' ' -f1 /proc/loadavg" 2>/dev/null | cut -d. -f1); [ -z "$l" ] && { echo "a40 not reachable: left out"; continue; }; m=$(ssh -o ConnectTimeout=10 "$A40_SSH" "awk '/MemAvailable/ {print int(\$2/1048576)}' /proc/meminfo" 2>/dev/null); f=$((112 - l - 8)); [ $f -lt $c ] && c=$f; [ $c -gt ${A40_MAX:-100} ] && c=${A40_MAX:-100}; [ -n "$m" ] && [ $((m / 2)) -lt $c ] && c=$((m / 2)); [ $c -lt 1 ] && { echo "a40 busy (load $l, $m GB free): left out"; continue; }; fi   # owner 16.12: up to 100 cores, 2 GB per judge worker, back off under the other users' load
   if [ $h = pctest ]; then ssh -o ConnectTimeout=10 pctest true 2>/dev/null || { echo "pctest not reachable: left out"; continue; }; [ $c -gt ${PCTEST_MAX:-4} ] && c=${PCTEST_MAX:-4}; fi   # 4 of 8: the Linux host gate runs there too (its CPU alarms)
   [ $h = big ] && [ $c -gt 14 ] && c=14
   [ $c -lt 1 ] && { echo "$h: no free threads now: left out"; continue; }

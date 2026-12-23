@@ -98,7 +98,7 @@ void destroyModelKind(ModelKind* kind) {
     kind->table = exe::vtable::ModelKind;
     while (kind->systems.count != 0) {                                    // 86BBC0: from the last, the places are not cleared
         SystemKind* system = kind->systems.items.get()[kind->systems.count - 1].get();
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&system->users)) == 0) callVirtual(system, 0);
+        if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&system->users)) == 0) callVirtual(system, 0);
         if (kind->systems.count != 0) --kind->systems.count;
     }
     kind->systems.resize(0);                                              // 86ABB0(0): a room below 0 takes a block
@@ -247,4 +247,7 @@ extern "C" const x32::Fn k3a_00870CD0 = GAME_REGISTERS(effectByNumber); extern "
 extern "C" const x32::Fn k3a_00871BA0 = GAME_REGISTERS(effectByName); extern "C" void k3_00871BA0(x32::Cpu& c) { k3a_00871BA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
+// Effects[number] when this mission loaded it (isSure 0: never made here, memory bsp-effect-preload): the kind into *kindSlot (a held 32-bit
+// reference; 0 = not loaded). One place for the tracers of shell_trails (weapons/shots/flight.cpp), the tones of aam_lock and the bubbles of water_rounds.
+bool loadedEffect(void* kindSlot, int number) { return effectByNumber(static_cast<Ref<EffectKind>*>(kindSlot), number, 0u)->address != 0; }
 }  // namespace effects

@@ -485,11 +485,47 @@ inline void __fastcall buildTopLevelPage(MainMenuScreen* self, int /*edx*/, uint
 
 inline const void* missionTree() { return frontEnd()->missionTree; }
 
-// the two rows of bought missions are only there when missions are installed
+// Rows of the Single Player page (B20.9 trainrow 22/12, CHUA THU trong game). The exe has 6 rows (texts E087F0, usable CEF784, help E08808);
+// these tables have 7: key 6 "Training" is new. A row's key is its valueD8, the listbox's selected data and what rowOfPage1 (E194C8) keeps;
+// keys 0..5 are the exe's rows, so saved keys keep their meaning. What a key opens: mainmenu_map/main_menu.h chooseSinglePlayerRow;
+// which mission group the list page shows: features/last3_list.h SelectCampaign (key 6 -> page 8 with group 5, key 4 -> page 8 with group 0).
+// Shown in kSinglePlayerKeys order: Training next to Challenges (the old "Training & Challenges" row), Skirmish last.
+// The help line of a row is chosen by its key in 5966F0 (generated_menu/xmenu5966f0c_01.cpp, key 6 there too).
+enum SinglePlayerKey : int32_t {
+    kKeyIjnCampaign = 0, kKeyUsnCampaign = 1, kKeyIjnSide = 2, kKeyUsnSide = 3, kKeyChallenges = 4, kKeySkirmish = 5, kKeyTraining = 6
+};
+constexpr int32_t kSinglePlayerKeys[] = {0, 1, 2, 3, 6, 4, 5};
+constexpr const char* kSinglePlayerTexts[] = {"FE.main_ijn_campaign", "FE.main_usn_campaign", "FE.main_ijn_dlc", "FE.main_usn_dlc",
+                                              "FE.main_training_grounds", "FE.main_skirmish", "FE.main_training"};   // the exe's 6 (E087F0) + 1
+constexpr uint8_t kSinglePlayerUsable[] = {1, 1, 1, 1, 1, 1, 1};          // the exe's 6 (CEF784, all 1) + 1
+static_assert(sizeof kSinglePlayerTexts / sizeof kSinglePlayerTexts[0] == 7 && sizeof kSinglePlayerUsable == 7 && sizeof kSinglePlayerKeys / sizeof kSinglePlayerKeys[0] == 7);
+constexpr int32_t kGroupChallenges = 0, kGroupTraining = 5;               // missionGroups of missiontree.lua (groups 3 / 4 are read by index: they stay)
+
+// missions of group `group` of the mission tree (0 when the tree has no such group): groups at +18h / +1Ch (34h bytes each), missions at +28h / +2Ch (434h bytes)
+struct MissionGroupList {
+    uint8_t unknown00[0x18];
+    uint32_t first, last;
+};
+inline uint32_t missionsOfGroup(uint32_t group) {
+    const MissionGroupList* const tree = static_cast<const MissionGroupList*>(missionTree());
+    if (tree == nullptr || tree->first == 0 || group >= (tree->last - tree->first) / 0x34) return 0;
+    const uint32_t* const missions = ptr<const uint32_t>(tree->first + group * 0x34 + 0x28);
+    return missions[0] == 0 ? 0 : (missions[1] - missions[0]) / 0x434;
+}
+// the row is there: bought missions (keys 2, 3) as the exe asks; Challenges / Training only when their group has missions
+// (a missiontree.lua without group 5 = no Training row; an empty group would stop the game when its list is built)
+inline bool singlePlayerRowShown(int32_t key) {
+    switch (key) {
+    case kKeyIjnSide: return game::missionTreeHasIjnDlcMissions(missionTree());
+    case kKeyUsnSide: return game::missionTreeHasUsnDlcMissions(missionTree());
+    case kKeyChallenges: return missionsOfGroup(kGroupChallenges) != 0;
+    case kKeyTraining: return missionsOfGroup(kGroupTraining) != 0;
+    default: return true;
+    }
+}
+
+// the rows of bought missions are only there when missions are installed, the Training row only when group 5 has missions
 inline void __fastcall buildSinglePlayerPage(MainMenuScreen* self) {
-    constexpr int32_t kRows = 6, kJapaneseExtra = 2, kAmericanExtra = 3;
-    const uint8_t* const rowUsable = ptr<const uint8_t>(game::kRowUsableCEF784);
-    const Ptr32<const char>* const rowTexts = ptr<const Ptr32<const char>>(game::kRowTextsE087F0);                   // "FE.main_ijn_campaign" ...
     selectFrame("FE.main_singleplayer_title");
     setFrameFlag();
     menuState() = 2;
@@ -500,14 +536,13 @@ inline void __fastcall buildSinglePlayerPage(MainMenuScreen* self) {
     setListener(self->list, nullptr);
     clearRows(self->list);
     self->list->flag149 = 1;
-    for (int32_t k = 0; k < kRows; ++k) {
-        if (k == kAmericanExtra && !game::missionTreeHasUsnDlcMissions(missionTree())) continue;
-        if (k == kJapaneseExtra && !game::missionTreeHasIjnDlcMissions(missionTree())) continue;
+    for (int32_t k : kSinglePlayerKeys) {
+        if (!singlePlayerRowShown(k)) continue;
         GuiWidget* const row = cloneWidget(self->rowTemplate);
         insertRow(self->list, row);
-        setText(row, rowTexts[k]);
+        setText(row, kSinglePlayerTexts[k]);
         row->valueD8 = static_cast<uint32_t>(k);
-        row->flag77 = rowUsable[k] == 0;
+        row->flag77 = kSinglePlayerUsable[k] == 0;
         if (k == global<int32_t>(game::kRowOfPage1)) selectIndex(self->list, self->list->rowCount - 1);
     }
     setListener(self->list, &self->listListener);

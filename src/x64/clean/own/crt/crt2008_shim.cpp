@@ -264,13 +264,13 @@ int toupper(int c) { return static_cast<unsigned>(c - 'a') <= 25u ? c - 0x20 : c
 int tolower(int c) { return static_cast<unsigned>(c - 'A') <= 25u ? c + 0x20 : c; }
 
 // ------------------------------------------------------------------ conversions (strtoxl of the 2008 CRT)
-long strtol(const char* nptr, char** endptr, int ibase, int* errnoOut) {
+int32_t strtol(const char* nptr, char** endptr, int ibase, int* errnoOut) {   // the 2008 CRT: unsigned long = 32 bits (also on Linux)
     enum { FL_NEG = 2, FL_OVERFLOW = 4, FL_READDIGIT = 8 };
     int flags = 0;
     if (endptr) *endptr = const_cast<char*>(nptr);
     if (ibase != 0 && (ibase < 2 || ibase > 36)) return 0;   // exe: _invalid_parameter (EINVAL)
     const char* p = nptr;
-    unsigned long number = 0;
+    uint32_t number = 0;
     char c = *p++;
     while (isspace(static_cast<unsigned char>(c))) c = *p++;
     if (c == '-') { flags |= FL_NEG; c = *p++; }
@@ -281,7 +281,7 @@ long strtol(const char* nptr, char** endptr, int ibase, int* errnoOut) {
         else ibase = 8;
     }
     if (ibase == 16 && c == '0' && (*p == 'x' || *p == 'X')) { ++p; c = *p++; }
-    const unsigned long maxval = ULONG_MAX / static_cast<unsigned long>(ibase);
+    const uint32_t maxval = UINT32_MAX / static_cast<uint32_t>(ibase);
     for (;;) {
         unsigned digval;
         const int uc = static_cast<unsigned char>(c);
@@ -290,8 +290,8 @@ long strtol(const char* nptr, char** endptr, int ibase, int* errnoOut) {
         else break;
         if (digval >= static_cast<unsigned>(ibase)) break;
         flags |= FL_READDIGIT;
-        if (number < maxval || (number == maxval && digval <= ULONG_MAX % static_cast<unsigned long>(ibase))) {
-            number = number * static_cast<unsigned long>(ibase) + digval;
+        if (number < maxval || (number == maxval && digval <= UINT32_MAX % static_cast<uint32_t>(ibase))) {
+            number = number * static_cast<uint32_t>(ibase) + digval;
         } else {
             flags |= FL_OVERFLOW;
             if (!endptr) break;
@@ -308,9 +308,9 @@ long strtol(const char* nptr, char** endptr, int ibase, int* errnoOut) {
     }
     if (endptr) *endptr = const_cast<char*>(p);
     if (flags & FL_NEG) number = 0u - number;
-    return static_cast<long>(static_cast<int32_t>(static_cast<uint32_t>(number)));
+    return static_cast<int32_t>(number);
 }
-long atol(const char* s) { return strtol(s, nullptr, 10); }
+int32_t atol(const char* s) { return strtol(s, nullptr, 10); }
 int atoi(const char* s) { return static_cast<int>(atol(s)); }
 char* itoa(int v, char* buf, int radix) {
     char* p = buf;

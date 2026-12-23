@@ -101,7 +101,7 @@ void forget(ResourceCache* self, const String* asked) {
             return;
         }
 }
-ResourceItem* giveOut(void*, ResourceItem* r) { _InterlockedIncrement(reinterpret_cast<long*>(&r->users)); return r; }
+ResourceItem* giveOut(void*, ResourceItem* r) { _InterlockedIncrement(reinterpret_cast<WinLong*>(&r->users)); return r; }
 void takeBack(void*, ResourceItem* r) { letGo(r); }
 String* copyName(void*, String* to, const String* name, u32) {         // B2C280: emptied FIRST, then the copy of 41DD40 + memcpy: a name that is
     to->construct();                                                     // the same String ends empty (no block); assign(String) reads the length again

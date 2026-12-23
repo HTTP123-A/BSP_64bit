@@ -18,7 +18,7 @@ static __forceinline float _uf(u32 u) { return _mm_cvtss_f32(_mm_castsi128_ps(_m
 // X32_CHECK: after every call the x87 stack in c has to be as at the entry (all live values are locals); faults go to xchk.txt
 #if defined(X32_CHECK)
 #include <cstdio>
-namespace x32 { static __declspec(noinline) void xchk(const char* f, int line, int want, int is) { static long n; if (_InterlockedIncrement(&n) > 40) return; if (FILE* o = fopen("xchk.txt", "a")) { fprintf(o, "%s %d want %d is %d\n", f, line, want, is); fclose(o); } } }
+namespace x32 { static __declspec(noinline) void xchk(const char* f, int line, int want, int is) { static xlong32 n; if (_InterlockedIncrement(&n) > 40) return; if (FILE* o = fopen("xchk.txt", "a")) { fprintf(o, "%s %d want %d is %d\n", f, line, want, is); fclose(o); } } }
 #define XTOP_ int top0_ = c.top & 7;
 // one value more than expected: a callee whose float this function only hands on to its own caller (00ADA900). It stays on c.st, the caller takes it: right as it is
 #define XCHK_ if ((c.top & 7) == ((top0_ - 1) & 7)) top0_ = c.top & 7; else if ((c.top & 7) != top0_) { x32::xchk(__FUNCTION__, __LINE__, top0_, c.top & 7); c.top = top0_; }

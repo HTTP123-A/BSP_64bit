@@ -34,6 +34,7 @@ constexpr u32 kText_toTurn = game::exe::var::text::toTurn;   // "toTurn"
 constexpr u32 kText_torpedoStock = game::exe::var::text::torpedoStock;   // "torpedoStock"
 constexpr u32 kText_turnEfficiency = game::exe::var::text::turnEfficiency;   // "turnEfficiency"
 namespace exe {
+inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 function_9D5DF0(Word a1) { return callVia<s32>(k3_009D5DF0, game::exe::fn::ships::fn_9D5DF0, 0, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 Model_GetDiffuseColorByEffect_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B85200, game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional, self, edx_, {a1}); }

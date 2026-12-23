@@ -135,8 +135,8 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                                 leave2 = true;
                                 break;
                             }
-                            case 3: {
-                                exe::NativeString_AssignCString(advance(&string4, 16), kText_ingame_selector_atrillery);
+                            case 3: {   // ours ([scale_fire] shells=1): "^ARTILLERY  HE", the kind of shell loaded (weapon_groups.cpp)
+                                exe::NativeString_AssignCString(advance(&string4, 16), weapon_groups::artilleryHudLine(child_50, kText_ingame_selector_atrillery));
                                 value = 0u;
                                 assign = nullptr;
                                 leave = true;

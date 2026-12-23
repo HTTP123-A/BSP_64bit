@@ -1,0 +1,6 @@
+name	block	launch_x	launch_z	target_x	target_z	kind	ask	peak_m
+peak_skim	0	6906.1	285.8	5664.5	7327.2	skim	clear	840
+peak_cruise	1	7659.4	775.7	5282.4	7306.5	cruise	clear	840
+ridge_skim	2	4966.2	4737.6	8276.5	8682.8	skim	hit	837
+ridge_cruise	3	8262.5	1551.6	4137.5	8696.3	cruise	hit	840
+open_sea	4	6906.1	285.8	11906.1	285.8	skim	same	0

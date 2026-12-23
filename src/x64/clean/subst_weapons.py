@@ -35,6 +35,7 @@ template <class T> inline decltype(auto) At(uintptr_t a) { if constexpr (std::is
  ('dll\\ultra.h',r'template <class T> inline T& Field\(const void\* obj, uintptr_t off\) \{[^\n]*','template <class T> inline decltype(auto) Field(const void* obj, uintptr_t off) { return At<T>(reinterpret_cast<uintptr_t>(obj) + off); }'),
  # settings: the ini of the x64 program; the report of the 64-bit helper processes does not exist here
  ('dll\\settings.cpp',r'static const char\* IniPath\(\) \{.*?\n\}','const char* PortIniPath();\nstatic const char* IniPath() { return PortIniPath(); }'),
+ ('dll\\settings.cpp',r'static const char\* UserIniPath\(\) \{.*?\n\}','const char* PortUserIniPath();\nstatic const char* UserIniPath() { return PortUserIniPath(); }'),   # 22.12: <home>\\boot\\bsp_user.ini (Options menu)
  ('dll\\settings.cpp',r'#include "lg_breaker_stats.h"[^\n]*','namespace lg { static long g_brTrips, g_brSkips; }'),
  ('dll\\settings.cpp',r'ultra::bspauto::GetSnapshot\(sn\);',''),
  ('dll\\settings.cpp',r'ultra::bspauto::ExceptionCount\(\)','0L'),

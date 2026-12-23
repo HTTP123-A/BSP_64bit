@@ -9,9 +9,10 @@ namespace x32::gfx {
 #include "caps_table.inc"
 static const std::string& ini() { static const std::string f = [] { char p[MAX_PATH]; if (GetEnvironmentVariableA("G64_D3D9_INI", p, MAX_PATH)) return std::string(p); return x32::home() + "boot\\d3d9.ini"; }(); return f; }
 int cfg(const char* key, int def) { return (int)GetPrivateProfileIntA("d3d9", key, def, ini().c_str()); }
+int cfg_in(const char* section, const char* key, int def) { return (int)GetPrivateProfileIntA(section, key, def, ini().c_str()); }   // [perf] threads
 std::string cfg_text(const char* key) { char b[1024]; GetPrivateProfileStringA("d3d9", key, "", b, sizeof b, ini().c_str()); return b; }
 // ---- vtables. d3d9_vtables.inc = interfaces and methods in the order of d3d9.h; the number of stack words comes from the method's C++ type
-struct Slot { const char* name; u32 words; volatile long* calls; void (*fn)(Cpu&); volatile long missed; };
+struct Slot { const char* name; u32 words; volatile LONG* calls; void (*fn)(Cpu&); volatile LONG missed; };
 struct Table { u32 va = 0; std::vector<Slot> s; }; static Table g_t[K_COUNT];
 template <class R, class I, class... P> constexpr u32 words_of(R (__stdcall I::*)(P...)) { return 1 + sizeof...(P); }
 static void missing(Cpu& c, u32 kind, u32 k) {
@@ -25,7 +26,7 @@ template <u32 KIND_, size_t... N> static void fill_missing(std::index_sequence<N
 template <u32... K> static void fill_all(std::integer_sequence<u32, K...>) { (fill_missing<K>(std::make_index_sequence<119>{}), ...); }
 static const char* const NAMES[K_COUNT] = {"IDirect3D9", "IDirect3DDevice9", "IDirect3DSwapChain9", "IDirect3DTexture9", "IDirect3DCubeTexture9", "IDirect3DVolumeTexture9", "IDirect3DSurface9", "IDirect3DVolume9",
                                            "IDirect3DVertexBuffer9", "IDirect3DIndexBuffer9", "IDirect3DVertexDeclaration9", "IDirect3DVertexShader9", "IDirect3DPixelShader9", "IDirect3DQuery9"};
-void set_slot(Kind k, const char* method, u32 words, void (*fn)(Cpu&), volatile long* calls) {
+void set_slot(Kind k, const char* method, u32 words, void (*fn)(Cpu&), volatile LONG* calls) {
     for (auto& s : g_t[k].s) if (!strcmp(strrchr(s.name, ':') + 1, method)) {
         if (s.words != words) gstop(nullptr, "d3d9: %s has %u stack words, ours %u", s.name, s.words, words);
         s.fn = fn; s.calls = calls; return;
@@ -52,7 +53,7 @@ u32 vtable(Kind k) { build(); return g_t[k].va; }
 void report() {
     packet_report(); less_report(); if (g_short) short_report();
     glog("d3d9: frame %u, resources below 4 GB %lld MB, above %lld MB", g_frame, g_low >> 20, g_high >> 20);
-    std::vector<volatile long*> said;                               // AddRef, GetDesc ... have one counter for all kinds: shown once
+    std::vector<volatile LONG*> said;                               // AddRef, GetDesc ... have one counter for all kinds: shown once
     for (auto& t : g_t) for (auto& s : t.s) {
         if (s.missed) glog("d3d9 %9ld %s NOT WRITTEN", s.missed, s.name); if (!s.calls || !*s.calls) continue;
         bool seen = false; for (auto* p : said) seen |= p == s.calls; if (!seen) { said.push_back(s.calls); glog("d3d9 %9ld %s", *s.calls, s.name); }

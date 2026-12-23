@@ -174,7 +174,10 @@ def install(ctx, pkg, name, note, game=None):
         raise Refused('STOP: game runs: ' + ', '.join('%s %d' % (n, pid) for pid, n, _ in g))
 
     # 2. the plan
-    pkgfiles = [LAUNCHER] + [f for f in ('README.txt',) if os.path.isfile(os.path.join(pkg, f))] + [os.path.join('bin', f) for f in _files(os.path.join(pkg, 'bin'))]
+    # 23.12 (B20.8b: nvngx_dlss.dll and THIRD_PARTY_NOTICES.txt beside the exe were never copied; release.py's check caught it): every file at the
+    # package root goes in, not a fixed list; boot.ini keeps its own rule below, folders other than bin (user, setup) are never written
+    root = sorted(f for f in os.listdir(pkg) if os.path.isfile(os.path.join(pkg, f)) and f.lower() != 'boot.ini')
+    pkgfiles = [LAUNCHER] + [f for f in root if f != LAUNCHER] + [os.path.join('bin', f) for f in _files(os.path.join(pkg, 'bin'))]
     if not os.path.exists(os.path.join(G, 'boot.ini')) and os.path.isfile(os.path.join(pkg, 'boot.ini')):
         pkgfiles.append('boot.ini')   # only when the game has none (first install); an existing boot.ini is never written
     plan = []

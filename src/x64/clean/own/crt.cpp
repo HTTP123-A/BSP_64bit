@@ -64,7 +64,7 @@ F_(atol_) { if (!c_locale() || !a(c, 0)) return old<VA>(c); int er = 0; c.eax = 
 INT_(itoa_, a(c, 1) && a(c, 2) - 2 <= 34, w32(k::itoa((int)a(c, 0), as(c, 1), (int)a(c, 2))))
 F_(strtol_) {
     const u32 base = a(c, 2); if (!c_locale() || !a(c, 0) || (base && base - 2 > 34)) return old<VA>(c);
-    char* e = nullptr; int er = 0; const long v = k::strtol(as(c, 0), &e, (int)base, &er); if (er) return old<VA>(c); if (a(c, 1)) m32(a(c, 1)) = w32(e); c.eax = (u32)v; c.esp += 4;
+    char* e = nullptr; int er = 0; const int32_t v = k::strtol(as(c, 0), &e, (int)base, &er); if (er) return old<VA>(c); if (a(c, 1)) m32(a(c, 1)) = w32(e); c.eax = (u32)v; c.esp += 4;
 }
 F_(strtod_) {
     if (!c_locale() || !a(c, 0)) return old<VA>(c);

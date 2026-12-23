@@ -1,6 +1,9 @@
 // orders.cpp - script functions that give orders: ships (Navigator...), planes (Pilot...), weapons (Unit..., ...Enable), targets.
 #include "call.h"
 #include "calls.h"
+#include "own/ai/attack_ctl_level.h"
+
+namespace x32 { bool rep_on(const char* module, u32 va); }
 
 namespace script {
 namespace {
@@ -93,11 +96,29 @@ void pilotStopCloseToShip(Call& call) {
     Unit* const unit = call.object(0);
     if (unit != nullptr && firstCommand(weapons(unit)) == commandOf(Order::CloseToShip)) stopAttack(unit);
 }
-// PilotBomb(squadron, target): the way of bombing that its planes are made for
+// ours, attack_ctl=1 (own/ai/attack_ctl_level.h, the row at 7EE8F0): a class that bombs level and never dives (B5N Kate, B6N Jill, TBD,
+// the flying boats: attack_ctl_table.h kLevelClasses), asked of a squadron's first plane (+3D0, as the exe's 7EE8F0) or of the plane
+struct SquadronView { uint8_t unknown000[0x3CC]; int32_t planeCount; uint32_t firstPlane; };   // its planes (count, the first place)
+static_assert(offsetof(SquadronView, firstPlane) == 0x3D0);
+struct PlaneView { uint8_t unknown000[0x538]; uint32_t planeClass; };
+struct PlaneClassView { uint8_t unknown00[0x70]; uint32_t id; };                                    // the class number (vehicleclasses.lua)
+bool bombsLevel(const Unit* unit) {
+    static const bool on = x32::rep_on("attack_ctl", 0);
+    if (!on) return false;
+    uint32_t plane = game::addressOf(unit);
+    if (unit->is(Kind::Squadron)) {
+        const bool any = static_cast<int32_t>(x32::m32(plane + offsetof(SquadronView, planeCount))) > 0;
+        plane = any ? x32::m32(plane + offsetof(SquadronView, firstPlane)) : 0;
+    } else if (!unit->is(Kind::Plane)) return false;
+    const uint32_t cls = plane ? x32::m32(plane + offsetof(PlaneView, planeClass)) : 0;
+    return cls && attack_ctl::bombsLevel(x32::m32(cls + offsetof(PlaneClassView, id)));
+}
+// PilotBomb(squadron, target): the way of bombing that its planes are made for (the exe: level for kind LevelBomber, else the dive; ours:
+// level for the classes of bombsLevel, too)
 void pilotBomb(Call& call) {
     const Unit* const unit = call.object(0);
     if (unit == nullptr) return;
-    give(unit, canRam(unit) ? Order::Ram : unit->is(Kind::LevelBomber) ? Order::LevelBomb : Order::DiveBomb, call.target(1));
+    give(unit, canRam(unit) ? Order::Ram : unit->is(Kind::LevelBomber) || bombsLevel(unit) ? Order::LevelBomb : Order::DiveBomb, call.target(1));
 }
 // PilotMoveToRange(plane, target [, metres]): the order is done within that distance
 // After the order the exe makes the world matrix of the plane fresh three times over (8A472F..8A475A: places it does not use)

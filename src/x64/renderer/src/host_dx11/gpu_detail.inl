@@ -33,7 +33,7 @@ static uint16_t gpuLabel(uint8_t group, const std::string& ps) {
     if (auto i = memo.find(k); i != memo.end()) return i->second; if (memo.size() > 20000) memo.clear();
     Res* r = surfRes(RT[0]); char b[200];
     if (group == PG_SHADOW) sprintf_s(b, "shadow %ux%u part %u,%u %u", r ? r->w : 0, r ? r->h : 0, (uint32_t)VP.TopLeftX, (uint32_t)VP.TopLeftY, (uint32_t)VP.Width);
-    else sprintf_s(b, "%s %ux%u x%u fmt%u %s", kGroupName[group], r ? r->w : 0, r ? r->h : 0, r ? r->samples : 0, r ? r->fmt : 0, fam ? ps.c_str() : "");
+    else snprintf(b, sizeof b, "%s %ux%u x%u fmt%u %s", kGroupName[group], r ? r->w : 0, r ? r->h : 0, r ? r->samples : 0, r ? r->fmt : 0, fam ? ps.c_str() : "");   // 21.12: truncates, never fail-fast
     return memo[k] = gpuLabelId(b);
 }
 // one draw: a time stamp when its group or label differs from the last one; alpha-blended world draws count as "transparent"

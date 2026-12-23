@@ -2,7 +2,9 @@
 #include "../shared/owners.h"
 #include "air_base.h"
 #include "airframe.h"
+#include "flaps.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "arrest.h"                 // [carrier] wires_visual: pendants and hook drawn
 
 namespace game::planes {
 namespace {
@@ -69,7 +71,9 @@ void stepPicture(Plane* p, float seconds) {
     const bool onWheels = !p->isFlying() && !(statusOf(p).state == kUnderPlayer && p->cls->hookOrWheels != 0.0f);
     if (onWheels) { landingOf(p).gearIsOut = 1; parts->put(parts->gear, true); }
     else parts->move(parts->gear, landingOf(p).gearIsOut != 0);
+    flaps::step(p, seconds);                                                  // flaps follow the gear, dive brakes the air brake ([realism] plane_flaps)
     call(::game::exe::fn::planes::stepEngineEffects, p, {seconds});
+    arrest_game::picture(p);
     if (placeOf(p).y < 30.0f) call(::game::exe::fn::planes::stepBowWave, p);
     else if (at<u8>(p, 0xC34) == 0) at<u8>(p, 0xC34) = 1;
 }

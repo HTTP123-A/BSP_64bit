@@ -42,12 +42,8 @@ inline s32 XLiveSystem_AddLocalPlayerRecord(Word self) { return callVia<s32>(k3_
 inline s32 STL_XLiveStatRecordVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00A47350, game::exe::fn::network::STL_XLiveStatRecordVector_Assign_00a47350, self, {a1}); }
 inline s32 function_A47560(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A47560, game::exe::fn::network::fn_A47560, 0, {a1, a2, a3, a4}); }
 inline s32 XLiveSystem_RefreshSessionRecords(Word self) { return callVia<s32>(k3_00A48450, game::exe::fn::network::BSP_XLiveSystem_RefreshSessionRecords, self); }
-inline XLiveVoice* XLiveVoice_Construct(Word self) { return callVia<XLiveVoice*>(k3_00A48F10, game::exe::fn::sound::BSP_XLiveVoice_Construct, self); }
-inline s32 XLiveSession_Construct(Word self) { return callVia<s32>(k3_00A499D0, game::exe::fn::network::BSP_XLiveSession_Construct, self); }
-inline s32 XLiveMatchmaking_Construct(Word self) { return callVia<s32>(k3_00A49CF0, game::exe::fn::network::BSP_XLiveMatchmaking_Construct, self); }
 inline s32 XLiveMatchmaking_ReleaseQosAndRelinkResults(Word self) { return callVia<s32>(k3_00A49D20, game::exe::fn::network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults, self); }
 inline s32 XLiveMatchmaking_PollSearch(Word self) { return callVia<s32>(k3_00A49DF0, game::exe::fn::network::BSP_XLiveMatchmaking_PollSearch, self); }
-inline s32 XLiveHostQos_Construct(Word self) { return callVia<s32>(k3_00A4A380, game::exe::fn::network::BSP_XLiveHostQos_Construct, self); }
 inline s32 XLiveHostQos_ReleaseAndRelinkEntries(Word self) { return callVia<s32>(k3_00A4A420, game::exe::fn::network::BSP_XLiveHostQos_ReleaseAndRelinkEntries, self); }
 inline s32 XLiveHostQos_Poll(Word self) { return callVia<s32>(k3_00A4A4E0, game::exe::fn::network::BSP_XLiveHostQos_Poll, self); }
 inline s32 XLiveSession_Delete(Word self) { return callVia<s32>(k3_00A4ADC0, game::exe::fn::network::BSP_XLiveSession_Delete, self); }

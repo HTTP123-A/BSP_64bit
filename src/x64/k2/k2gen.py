@@ -1,4 +1,4 @@
-# k2gen.py - K2 (BSP_Source docs/proposals/step10_fast.md lane A, round 2): really delete the translated functions nobody calls.
+# k2gen.py - K2 (BSP_Source docs/proposals/_done/step10_fast.md lane A, round 2): really delete the translated functions nobody calls.
 #
 #   python -B k2/k2gen.py [--strict-tables]          (run from the worktree root; reads only, writes only k2/gen and k2/*.txt)
 #
@@ -12,7 +12,7 @@
 #   closure over: s_XXXXXXXX slots and constant function addresses in the bodies, and blocks named by their data constants.
 # Output: k2/gen = the lifted sources with the dead bodies cut out (files left empty are dropped -> fewer objects in game_core.lib),
 #         k2/gen/g_k2dead.cpp = ONE shared stub x32::k2_dead_call + a one-line entry per deleted address (keeps f_XXXXXXXX for exe_table/s_ slots,
-#         retired network rows leave the table entirely); k2/dead.txt (addr lines), k2/kept.txt (candidate kept + why), k2/k2gen.txt (counts).
+#         retired network rows leave the table entirely; a kept caller's call of one becomes retired_call, a STOP naming the site of retired_network_sites.tsv); k2/dead.txt (addr lines), k2/kept.txt (candidate kept + why), k2/k2gen.txt (counts).
 import bisect, collections, ctypes, glob, os, re, struct, sys
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)            # idle
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')                   # worktree root
@@ -143,16 +143,6 @@ if FIXED:
     if missing: sys.exit('K2 STOP: %d functions of %s have no lifted body here, e.g. %08X' % (len(missing), FIXED, missing[0]))
     dead = fixed; kept = sorted(cand_f - set(dead))
 
-# ---- 4b. G1 guest off (src/x64/k2/guest_off.tsv, checked by tools/checks/guest_off.py): the translated bodies of exe functions whose C++ row always runs
-#      (rows of a native64 done range). Cut like the dead ones; the entry goes into guest_off_call (a STOP that names the address), never back to a body.
-GUEST_OFF = os.environ.get('K2_GUEST_OFF')
-off = sorted({int(l.split('\t')[0], 16) for l in open(GUEST_OFF, encoding='utf-8') if l.strip() and not l.startswith('#')}) if GUEST_OFF else []
-if off:
-    bad = [('%08X' % v, w) for v, w in ((v, 'no lifted body' if v not in F else 'in the K2 dead list already' if v in set(dead) else 'a landing owner' if v in set(landing.values())
-                                         else 'a K1 hit' if v in hits else 'the entry 00BFD2BD' if v == 0x00BFD2BD else None) for v in off) if w]
-    if bad: sys.exit('K2 STOP: guest_off.tsv names %d functions that cannot lose their body, e.g. %s' % (len(bad), bad[:5]))
-    print('K2_GUEST_OFF %s: %d translated functions cut (their rows always run)' % (GUEST_OFF, len(off)))
-
 # Retired owners have neither a fallback nor a dead-call stub.
 manifest = W + '/../../tools/checks/retired_network.tsv'
 with open(manifest, encoding='utf8') as stream:
@@ -162,15 +152,82 @@ if not retired <= F - set(dead):
     sys.exit('retired network: missing or already stubbed body')
 if retired & (set(landing) | set(landing.values()) | hits):
     sys.exit('retired network: live landing or recorded execution')
-for caller in F - set(dead) - retired:
-    for target in edges[caller] & retired:
-        sys.exit('lifted %08X still reaches retired %08X' % (caller, target))
+# A kept body may still call a retired one only at a site of retired_network_sites.tsv; that call becomes a STOP naming the site.
+with open(W + '/../../tools/checks/retired_network_sites.tsv', encoding='utf8') as stream:
+    next(stream)
+    sites = {}
+    for line in stream:
+        caller, site, target = (int(x, 16) for x in line.split('\t')[:3])
+        sites.setdefault(caller, {})[site] = target
+reached = {(caller, target) for caller in F - set(dead) - retired for target in edges[caller] & retired}
+listed = {(caller, target) for caller, s in sites.items() for target in s.values()}
+for caller, target in sorted(reached - listed):
+    sys.exit('lifted %08X still reaches retired %08X' % (caller, target))
+for caller, target in sorted(listed - reached):
+    sys.exit('retired network: site list names %08X -> %08X, which the lifted code does not have' % (caller, target))
+
+# ---- 4b. G1 guest off (src/x64/k2/guest_off.tsv, checked by tools/checks/guest_off.py): the translated bodies of exe functions whose C++ row always runs
+#      (rows of a native64 done range). Cut like the dead ones; the entry goes into guest_off_call (a STOP that names the address), never back to a body.
+GUEST_OFF = os.environ.get('K2_GUEST_OFF')
+# a K1 hit at a function start is the dispatcher running that address: our row, while it is on. One inside a function (no start) lands in its body: keep it.
+hit_inside = {starts[bisect.bisect_right(starts, h) - 1] for h in hits if h not in F and bisect.bisect_right(starts, h)}
+off = sorted({int(l.split('\t')[0], 16) for l in open(GUEST_OFF, encoding='utf-8') if l.strip() and not l.startswith('#')}) if GUEST_OFF else []
+if off:
+    bad = [('%08X' % v, w) for v, w in ((v, 'no lifted body' if v not in F else 'in the K2 dead list already' if v in set(dead) else 'a landing owner' if v in set(landing.values())
+                                         else 'a K1 hit inside it' if v in hit_inside else 'the entry 00BFD2BD' if v == 0x00BFD2BD else None) for v in off) if w]
+    if bad: sys.exit('K2 STOP: guest_off.tsv names %d functions that cannot lose their body, e.g. %s' % (len(bad), bad[:5]))
+    print('K2_GUEST_OFF %s: %d translated functions cut (their rows always run)' % (GUEST_OFF, len(off)))
+
+# ---- 4c. G1 cascade (src/x64/k2/guest_off_cascade.tsv): a translated body that only cut bodies call is unreachable once they are cut. Proven here
+#      on the lifted graph (callers = every body naming its slot s_X or its address 0xXu), the C++ side (rows, fn:: names) by tools/checks/guest_off.py R7.
+#      A cascade body may not sit in any pointer block of the image (live or not), be named by our C++ text, be a landing owner, a K1 hit (or hold one),
+#      the entry, retired, dead or guest off. The tracked callers column must equal the graph: a new caller anywhere STOPs the build.
+CASCADE = os.environ.get('K2_GUEST_CASCADE')
+callers = collections.defaultdict(set)
+for v, e in edges.items():
+    for w in e:
+        if w != v: callers[w].add(v)
+hit_owner = hits | hit_inside
+DS, OS, LS = set(dead), set(off), set(landing.values())
+def cascade_bar(v):
+    return ('no lifted body' if v not in F else 'in a pointer block of the image' if v in in_table else 'named in C++' if v in cpp
+            else 'a landing owner' if v in LS else 'a K1 hit' if v in hits or v in hit_owner else 'the entry' if v == 0x00BFD2BD
+            else 'retired' if v in retired else 'dead or guest off' if v in DS or v in OS else 'no caller' if not callers[v] else None)
+cut0 = DS | OS | retired
+# least fixpoint from the guest off and the retired network bodies (reported in REP/guest_off_cascade.txt to refresh the list): a body that only K2 dead
+# ones call stays, because step10 found it reachable some other way (K2 keeps every non-candidate); one that a guest off, retired (N1 6c: tools/checks/
+# retired_network.tsv) or cascade body calls lost its caller to G1 or to the retirement
+lost = OS | retired
+grow, more = set(), True
+while more:
+    more = False
+    for v in sorted({w for c in lost | grow for w in edges.get(c, ())} - cut0 - grow):
+        if cascade_bar(v) is None and callers[v] <= cut0 | grow: grow.add(v); more = True
+# the bodies the grow would take but a bar keeps (REP/guest_off_cascade_barred.txt: address, bar, callers): what a cleanup could free next (N1 6d)
+barred = {v: cascade_bar(v) for v in {w for c in lost | grow for w in edges.get(c, ())} - cut0 - grow
+          if cascade_bar(v) not in (None, 'no lifted body') and callers[v] <= cut0 | grow}
+casc = {}
+if CASCADE and os.path.exists(CASCADE):
+    for l in open(CASCADE, encoding='utf-8'):
+        if l.strip() and not l.startswith('#'):
+            f = l.rstrip('\n').split('\t'); casc[int(f[0], 16)] = {int(x, 16) for x in f[1].split()}
+    bad = []
+    for v, cs in sorted(casc.items()):
+        w = cascade_bar(v)
+        if w is None and callers[v] != cs: w = 'callers are %s, the list says %s' % (' '.join('%08X' % x for x in sorted(callers[v])), ' '.join('%08X' % x for x in sorted(cs)))
+        if w is None and not callers[v] <= cut0 | set(casc): w = 'called by %s, which stays' % ' '.join('%08X' % x for x in sorted(callers[v] - cut0 - set(casc)))
+        if w is None and not callers[v] & (lost | set(casc)): w = 'only K2 dead bodies call it (no G1 or retired caller)'
+        if w: bad.append(('%08X' % v, w))
+    if bad: sys.exit('K2 STOP: guest_off_cascade.tsv names %d functions that are not only called by cut bodies, e.g. %s' % (len(bad), bad[:5]))
+    print('K2_GUEST_CASCADE %s: %d translated functions cut (only cut bodies call them); %d possible now' % (CASCADE, len(casc), len(grow)))
 
 # ---- 5. write k2/gen
 os.makedirs(OUT, exist_ok=True)
 for f in glob.glob(OUT + '/*.cpp'): os.remove(f)
 D = set(dead); cut = collections.defaultdict(list)
-for v in sorted(D | retired | set(off)):
+call_re = re.compile(r'(\s*)CALLF\(0x([0-9A-F]{8})u, s_([0-9A-F]{8}), 0x[0-9A-F]{8}u, \d+, \d+\);(\s*)$')   # a call of a listed site
+done_sites = set()
+for v in sorted(D | retired | set(off) | set(casc)):
     for f, a, b, _ in spans[v]: cut[f].append((a, b))
 written = dropped = 0; dead_lines = 0
 for f in files:
@@ -182,10 +239,26 @@ for f in files:
         out += L[i:]
     else: out = L
     out = [l for l in out if not (l.startswith('extern Fn s_') and int(slot_re.search(l)[1], 16) in retired)]
+    owner = None
+    for n, l in enumerate(out):
+        if (m := fn_re.match(l)):
+            owner = int(m[3], 16)
+        elif owner in sites and (m := call_re.match(l)) and int(m[2], 16) in sites[owner]:
+            site, target = int(m[2], 16), int(m[3], 16)
+            if sites[owner][site] != target:
+                sys.exit('retired network: %08X calls %08X at %08X, the site list says %08X' % (owner, target, site, sites[owner][site]))
+            out[n] = m[1] + '::x32::retired_call(c, 0x%08Xu);' % site + m[4]
+            done_sites.add((owner, site))
+        if owner in sites and 'retired_call(' not in out[n] and {int(x, 16) for x in slot_re.findall(l) + k_re.findall(l)} & retired:
+            sys.exit('retired network: %08X names a retired body outside its listed sites: %s' % (owner, l.strip()))
+    if any('::x32::retired_call(' in l for l in out):   # declared once at namespace scope (a block-scope declaration lands in the global namespace)
+        out.insert(next(i for i, l in enumerate(out) if l.startswith('#include')) + 1, 'namespace x32 { [[noreturn]] void retired_call(Cpu& c, u32 site); }')
     body = [l for l in out if fn_re.match(l)]
     name = os.path.basename(f)
     if not body: dropped += 1; continue                     # nothing left but externs: no object at all
     open(OUT + '/' + name, 'w', encoding='latin1', newline='').write('\n'.join(out)); written += 1
+missed = {(o, x) for o, xs in sites.items() for x in xs} - done_sites
+if missed: sys.exit('retired network: listed sites not found in the lifted calls: %s' % ' '.join('%08X@%08X' % m for m in sorted(missed)))
 with open(LEAD_GEN + '/g_table.cpp') as stream:
     table = stream.readlines()
 symbol = re.compile(r'\b[fs]_([0-9A-F]{8})\b')
@@ -202,15 +275,21 @@ s = ['// generated by k2/k2gen.py: K2 - the %d translated functions nobody calls
      '    glog("K2_DEAD_CALL %08X", va); char b[96]; wsprintfA(b, "K2_DEAD_CALL %08X: a deleted translated function was called (K2 build)", va); OutputDebugStringA(b);',
      '    gstop(&c, "K2_DEAD_CALL %08X: a deleted translated function was called (K2 build, roll back to B10.11)", va);', '}']
 s += ['void f_%08X(Cpu& c) { k2_dead_call(c, 0x%08Xu); }' % (v, v) for v in dead]
-if off:
+if off or casc:
     s += ['// G1 guest off: the C++ row of each of these always runs; reaching the entry means something asked for the translation (core_fn, a switch off)',
           '[[noreturn]] __declspec(noinline) void guest_off_call(Cpu& c, u32 va) {',
           '    glog("GUEST_OFF_CALL %08X", va); char b[96]; wsprintfA(b, "GUEST_OFF_CALL %08X: the translation of a native row was asked for", va); OutputDebugStringA(b);',
           '    gstop(&c, "GUEST_OFF_CALL %08X: the translation of a native row was asked for (src/x64/k2/guest_off.tsv)", va);', '}']
-    s += ['void f_%08X(Cpu& c) { guest_off_call(c, 0x%08Xu); }' % (v, v) for v in off]
+    s += ['void f_%08X(Cpu& c) { guest_off_call(c, 0x%08Xu); }' % (v, v) for v in sorted(set(off) | set(casc))]
+s += ['// a lifted body reached a call of a retired network body (tools/checks/retired_network_sites.tsv): only a switched-off row or a failed startup allocation gets here',
+      '[[noreturn]] __declspec(noinline) void retired_call(Cpu& c, u32 site) {',
+      '    glog("RETIRED_CALL %08X", site); char b[96]; wsprintfA(b, "RETIRED_CALL %08X: a retired network body was called", site); OutputDebugStringA(b);',
+      '    gstop(&c, "RETIRED_CALL %08X: a retired network body was called (tools/checks/retired_network_sites.tsv)", site);', '}']
 s += ['}', '']
 open(OUT + '/g_k2dead.cpp', 'w', newline='\n').write('\n'.join(s))
 os.makedirs(REP, exist_ok=True); open(REP + '/dead.txt', 'w').write(''.join('%08X %d\n' % (v, size[v]) for v in dead))
+open(REP + '/guest_off_cascade_barred.txt', 'w').write(''.join('%08X\t%s\t%s\n' % (v, barred[v], ' '.join('%08X' % x for x in sorted(callers[v]))) for v in sorted(barred)))
+open(REP + '/guest_off_cascade.txt', 'w').write(''.join('%08X\t%s\n' % (v, ' '.join('%08X' % x for x in sorted(callers[v]))) for v in sorted(grow)))
 open(REP + '/kept.txt', 'w').write(''.join('%08X %s\n' % (v, why.get(v, '?')) for v in kept))
 kinds = collections.Counter(re.sub(r' [0-9A-F]{8}.*', '', why.get(v, '?')) for v in kept)
 rep = ['K2 generator %s' % ('--strict-tables' if STRICT else '(live tables)'),
@@ -220,7 +299,7 @@ rep = ['K2 generator %s' % ('--strict-tables' if STRICT else '(live tables)'),
        'named by our C++ text: %d candidates' % len(cpp & cand_f),
        'pointer blocks: %d, live %d; candidates in any table: %d' % (len(blocks), len(live_blocks), len(cand_f & in_table)),
        'kept from the candidates: %d  %s' % (len(kept), dict(kinds.most_common())),
-       'DELETED: %d functions + %d guest off, %d generated lines (of %d)' % (len(dead), len(off), dead_lines, sum(size.values())),
+       'DELETED: %d functions + %d guest off + %d cascade (%d possible), %d generated lines (of %d)' % (len(dead), len(off), len(casc), len(grow), dead_lines, sum(size.values())),
        'deleted functions that still sit in some .rdata table (not named by live code): %d' % len(D & in_table),
        'k2/gen: %d files written, %d dropped (empty), + g_table.cpp (retired network entries removed) + g_k2dead.cpp' % (written, dropped)]
 open(REP + '/k2gen.txt', 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))

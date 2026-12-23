@@ -8,7 +8,7 @@
 bool g_tlOn;                                      // [turnloss] enabled=1 and [shipphys] mode=replace at Install
 turnloss::Tune g_tlT;
 int g_tlLog;                                      // 1 = a line per 0.5 s per turning ship (log_max lines in all)
-volatile long g_tlLines, g_tlMax = 4000;
+volatile LONG g_tlLines, g_tlMax = 4000;
 struct TlSlot { uint8_t* ctrl; uint8_t* unit; uint32_t last; float f, logT; turnloss::Ship s; float L, B; };
 constexpr unsigned kTlSlots = 1024;
 TlSlot g_tl[kTlSlots];

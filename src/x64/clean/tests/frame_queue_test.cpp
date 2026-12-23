@@ -4,10 +4,12 @@
 #include <cstdio>
 #include <random>
 #include <cstdlib>
+#include <cstring>
 
 using frame::Queue;
 void check(bool ok) { if (!ok) std::abort(); }
 long long frequency;
+bool g_chain;                                                                // chained waking ([perf] threads=1) for the queues made from now on
 void burn(int us) {
     auto end = Queue::now() + us * frequency / 1000000;
     while (Queue::now() < end) _mm_pause();
@@ -35,6 +37,7 @@ struct Test {
         ++pending;
     }
     Test(int workers, bool events) : n(workers), old(events) {
+        queue.chain = g_chain;
         for (int i = 0; i < n; ++i) {
             start[i] = CreateEvent(nullptr, TRUE, FALSE, nullptr);
             done[i] = CreateEvent(nullptr, TRUE, TRUE, nullptr);
@@ -85,7 +88,7 @@ void stress(bool old, int rounds) {
         check(t.serial == 0 && t.sum.exchange(0) == unsigned(count*(count+1)/2));
         for (int i = 0; i < count; ++i) check(t.hits[i].exchange(0) == 1);
     }
-    printf("stress old=%d rounds=%d pass\n",old,rounds);
+    printf("stress old=%d chain=%d rounds=%d pass\n",old,g_chain,rounds);
     fflush(stdout);
 }
 double cpu() {
@@ -115,7 +118,7 @@ void bench(int n, bool old, bool limited, int load) {
         if (limited) std::this_thread::sleep_until(std::chrono::steady_clock::now() +
             std::chrono::microseconds(16667-(Queue::now()-frame)*1000000/frequency));
     }
-    printf("%d %d %d %d %.2f %.2f %.2f %.2f\n",n,load,limited,old,total/frames/15,total/frames,(cpu()-before)/frames,t.handoff/frames/15);
+    printf("%s%d %d %d %d %.2f %.2f %.2f %.2f\n",g_chain ? "chain " : "",n,load,limited,old,total/frames/15,total/frames,(cpu()-before)/frames,t.handoff/frames/15);
     fflush(stdout);
 }
 // Enumerate the two sides of the sleep handshake in sequentially consistent order.
@@ -165,7 +168,7 @@ void stopDuringRound() {
     closer.join();
     for (auto& hit : seen) check(hit.load()==1);
 }
-int main() {
+int main(int argc, char** argv) {                                          // frame_queue_test [chain]: only the part with chained waking
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     SetPriorityClass(GetCurrentProcess(),IDLE_PRIORITY_CLASS);
     model();
@@ -175,6 +178,8 @@ int main() {
     QueryPerformanceFrequency(&rate);
     frequency=rate.QuadPart;
     printf("workers load limited old round_us frame_us cpu_us old_handoff_us\n");
+    const bool onlyChain = argc > 1 && !strcmp(argv[1], "chain");
+    if (!onlyChain) {
     for (int repeat=0;repeat<3;++repeat) for (int load : {0,2}) {
         std::atomic<bool> quit{};
         std::vector<std::thread> others;
@@ -186,4 +191,11 @@ int main() {
     for(bool old : {true,false}) bench(8,old,true,0);
     stress(false,1000000);
     stress(true,1000000);
+    }
+    for (int n : {4,8,16}) bench(n,false,false,0);                           // without, beside the same with chained waking
+    bench(8,false,true,0);
+    g_chain = true;                                                          // the same with chained waking
+    for (int n : {4,8,16}) bench(n,false,false,0);
+    bench(8,false,true,0);
+    stress(false,1000000);
 }

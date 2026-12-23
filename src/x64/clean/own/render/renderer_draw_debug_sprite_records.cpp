@@ -10,7 +10,7 @@ RenderEntry* takeRenderEntry() {
     auto* const list = &g_frameObjects->renderEntries;
     s32 count = list->count;
     while (count < kMostRenderEntries) {
-        const s32 seen = _InterlockedCompareExchange(reinterpret_cast<long*>(&list->count), count + 1, count);
+        const s32 seen = _InterlockedCompareExchange(reinterpret_cast<WinLong*>(&list->count), count + 1, count);
         if (seen == count) return list->items.get() + count;
         count = seen;
     }

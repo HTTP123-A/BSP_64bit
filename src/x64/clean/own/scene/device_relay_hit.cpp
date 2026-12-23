@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "device_relay_hit_calls.h"
+#include "../ships/damage_model.h"   // ours [damage_model] mounts: which gun the ship's takeHit is judging (slice 4)
 
 namespace game::scene_device_relay_hit {
 namespace {
@@ -17,7 +18,9 @@ void device_relay_hit(GunBase* self, Object_2* object) {
         exe::UnitInstance_ApplyHitRecord(self, object);
         return;
     }
+    damage_model::relayed() = {self, self->field_3C.get()};                 // the ship's takeHit (826F10) is the slot-59 call
     callVirtual(self->field_3C.get(), 59, {object});
+    damage_model::relayed() = {};
     exe::UnitInstance_ApplyHitRecord(self, object);
 }
 

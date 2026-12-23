@@ -64,6 +64,10 @@ Stream* copyVertices(Stream* self) {
     return copy;
 }
 void setIndices(Mesh* self, Stream* stream) { if (self->indices.get() != stream) self->indices.set(stream); }
+// the stream readVertices read last was not kept (none made, or past limits::kMaxVertexStreams). Its CompressedVertexFormatData follows it in the
+// file and must be skipped whole: readPackedLayout would read it with the size of the previous stream's layout (USN05, B20.8: a 7th stream of
+// pssn4nubn4ussn2if41, 128 bytes, read as the 6th's pssn4nubn4ussn2, 96; the 32 bytes left were read as the next part's name: HeapAlloc of 0x3F800001)
+thread_local bool lastStreamLeftOut = false;
 void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the count, the name of the layout, the bytes
     constexpr u32 kOftenWritten = 1;
     const s32 count = static_cast<s32>(readCount(file));
@@ -76,15 +80,22 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
     void* place = stream ? callVirtual<void*>(stream, kLockVertices, {count, 0, 0}) : nullptr;
     if (place) call(::game::exe::fn::scene::readBytes, file, {place, bytes});
     if (!place || sameName(name, "rope.mvfm")) file->skip();              // a rope has more bytes than its layout says
+    lastStreamLeftOut = true;
     if (!stream) return;
     callVirtual(stream, kUnlockVertices);
-    mesh_streams::put(mesh, mesh->vertexStreams, stream);                 // past limits::kMaxVertexStreams: logged and left out (the exe wrote over the count)
+    lastStreamLeftOut = !mesh_streams::put(mesh, mesh->vertexStreams, stream);   // past limits::kMaxVertexStreams: logged and left out (the exe wrote over the count)
     letGo(reinterpret_cast<ResourceItem*>(stream));
 }
 void readPackedLayout(void*, Mesh* mesh, NodeFile* file) {                // how the numbers of the last stream were made smaller
     constexpr u32 kBytesOfElement = 32;
     // as the game: the last stream (guard: a mesh without one leaves this part out, the exe calls through address 0), new[] of the 32-byte elements (an overflow asks for all), the stream read again
     const auto lastStream = [mesh] { return call<Stream*>(::game::exe::fn::effects::vertexStream, mesh, {call(::game::exe::fn::scene::streamCount, mesh) - 1}); };
+    if (lastStreamLeftOut) {                                              // its stream was left out: not the previous stream's packing, and read past whole
+        lastStreamLeftOut = false;
+        x32::glog("mesh streams: CompressedVertexFormatData of a stream left out is skipped (file %s)",
+                  mesh_streams::ReadingFile::name() ? mesh_streams::ReadingFile::name() : "(not known)");
+        return file->skip();
+    }
     Stream* const stream = lastStream();
     if (!stream) return file->skip();
     const u32 elements = call(::game::exe::fn::scene::elements, callVirtual(stream, kVertexLayout));
@@ -119,7 +130,7 @@ void readTexture(void*, CountedObject* material, NodeFile* file) {        // as 
         call(::game::exe::fn::scene::fileClosePart, &part);
     }
     Ref<CountedObject> used; used.address = addressOf(texture);          // no test for none, as the exe
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&used->users)) == 0) callVirtual(used.get(), 0);
+    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
     name.destroy();
 }
 
@@ -136,14 +147,14 @@ Section* assignSection(Section* self, const Section* from) {
     for (s32 i = 0; i < self->streamCount && i < 4; ++i) {
         auto& slot = self->streams[i];
         if (auto* stream = slot.get()) {
-            if (_InterlockedDecrement(reinterpret_cast<long*>(&stream->users)) == 0) callVirtual(stream, 0);
+            if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&stream->users)) == 0) callVirtual(stream, 0);
             slot.address = 0;
         }
     }
     self->streamCount = 0;
     for (s32 i = 0; i < from->streamCount && i < 4; ++i) {
         auto* stream = from->streams[i].get();
-        _InterlockedIncrement(reinterpret_cast<long*>(&stream->users));
+        _InterlockedIncrement(reinterpret_cast<WinLong*>(&stream->users));
         setRef(self->streams[self->streamCount], stream);
         ++self->streamCount;
     }
@@ -170,7 +181,7 @@ Section* constructSection(Section* self, CountedObject* material, u32 t0, u32 t1
 void appendSection(Mesh* self, Section* section) {
     if (self->sections.count == self->sections.capacity) self->sections.reserve(std::max(4, 2 * self->sections.capacity));
     self->sections.append({addressOf(section)});
-    _InterlockedIncrement(reinterpret_cast<long*>(&section->users));
+    _InterlockedIncrement(reinterpret_cast<WinLong*>(&section->users));
 }
 void appendWeightMap(Mesh* self, const String* name) { call(::game::exe::fn::stringArray::append, &self->weightMaps, {name}); }   // B73D50 jumps to the vector's append (4CDC20)
 

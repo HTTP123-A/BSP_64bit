@@ -3,6 +3,7 @@
 #include "history.h"
 #include "own/native64/marshal.h"
 #include "airframe.h"
+#include "flaps.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes_plane_unit_instance_destruct {
@@ -29,6 +30,7 @@ void destroyList(PlaneUnitInstance* self, List& list) {
 // 7D03A0
 void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     modForget(self);
+    planes::flaps::forget(self);                                              // its flap nodes are never touched again
     self->table = game::exe::var::rdata::rdata_D05F20;
     self->table_10 = game::exe::var::rdata::rdata_D05F08;
     self->table_24 = game::exe::var::rdata::rdata_D05F00;

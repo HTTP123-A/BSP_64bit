@@ -56,13 +56,15 @@ inline float sizeOf(float waveHeight, float choppiness, bool isRaining) {
     if (isRaining) size *= 1.5f;
     return size;
 }
-inline Sea seaOf(float size, const SeaSettings& s) {
-    const float hs = clampedTo(size * s.hsPerSize, 0.0f, 12.0f);
+// the sea of a given Hs (m): period, length and slope as for the scene's own (ocean/sea_state.h feltOf: the Hs the picture shows)
+inline Sea seaOfHs(float hsWanted, const SeaSettings& s) {
+    const float hs = clampedTo(isFinite(hsWanted) ? hsWanted : 0.0f, 0.0f, 12.0f);
     if (!(hs > 0.05f)) return {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     const float period = std::fmax(4.97f * std::sqrt(hs), 2.0f);
     const float length = kGravity * period * period / kTwoPi;
     return {hs, period, length, clampedTo(s.slopeShare * kPi * hs / length, 0.0f, 0.3f), kTwoPi / period};
 }
+inline Sea seaOf(float size, const SeaSettings& s) { return seaOfHs(size * s.hsPerSize, s); }
 
 // ---- what one ship feels: amplitudes of the two angles (rad) and how fast the waves meet it
 struct Forcing { float roll, pitch, frequency; };
@@ -95,4 +97,65 @@ inline void step(Oscillator& o, float forcing, float natural, float zeta, float 
     }
     if (!isFinite(o.angle) || !isFinite(o.rate)) o = {0.0f, 0.0f, 0.0f};
 }
+
+// ---- bow spray ([heel] spray=1 with sea=1, F2 step 4 of docs/proposals/sea_state_f2.md): the bow plunges into a head or bow sea fast enough to throw water.
+//   v_b = -pitch rate x L/2          the pitch angle is positive bow up (heel.cpp): a bow that falls into the water has a negative rate
+//   spray when r x v_b > 1.5 m/s, forward speed > 8 m/s, cos(mu) < -0.3 (head or bow sea) and 2 s of game time since the last spray of this ship.
+//   r: how hard this one plunge is. The sea of F1 is one sine, so without r a ship sprays on every wave it meets (a Fletcher at 30 kn into
+//   Hs 3 m every 4 s, one encounter period). A real sea is irregular: the plunges of a narrow-band sea have Rayleigh amplitudes (Longuet-Higgins
+//   1952; Ochi 1964 used the same law for the chance of slamming and deck wetness per encounter: P = exp(-threshold^2 / mean square)). F1's sine
+//   is a typical wave, not the significant one (its slope is 0.6 of the steepest, near the rms 0.71 of a sine), so r is drawn per plunge from
+//   a Rayleigh law of mean square 1: P(r > x) = exp(-x^2), r = sqrt(-ln u). A Fletcher (bow 1.85 m/s) then sprays on about half its plunges.
+//   r is drawn when the bow starts down (v_b crosses 0) from a hash of the ship and the count of its plunges: for the picture only, no gameplay.
+// The effect (heel.cpp startBowSprays, on the main step): at front x 0.45 L on the deck, only within 3 km of the camera, at most 16 alive at once.
+struct SpraySettings {
+    bool isOn = false;                                                       // [heel] spray=1 (needs sea=1)
+    float leastBowSpeed = 1.5f;                                              // m/s down into the water
+    float leastForward = 8.0f;                                               // m/s ahead
+    float mostHeadingCos = -0.3f;                                            // a head or bow sea
+    float leastGap = 2.0f;                                                   // s of game time between two sprays of one ship
+    float bowShare = 0.45f;                                                  // the spray starts at front x this x L
+    float reach = 3000.0f;                                                   // m from the camera
+    float life = 2.5f;                                                       // s a started spray is counted alive (splash_flat_*.pes: drops 1.4 s + 35 %)
+};
+constexpr int kMostSprays = 16;                                              // alive at once, all ships together
+inline float bowSpeedOf(const Oscillator& pitch, float length) { return -pitch.rate * 0.5f * length; }
+// every comparison is false for a broken number: no spray then. plunge: r of the plunge going on (1 = the sine itself)
+inline bool spraysNow(const Oscillator& pitch, float length, float forwardSpeed, float headingCos, float sinceLast, const SpraySettings& s, float plunge = 1.0f) {
+    return s.isOn && plunge * bowSpeedOf(pitch, length) > s.leastBowSpeed && forwardSpeed > s.leastForward && headingCos < s.mostHeadingCos &&
+           sinceLast >= s.leastGap;
+}
+// a number in (0, 1] from a ship's seed and the count of its plunges (splitmix32-like mixing; the same on every machine)
+inline float unitOf(unsigned seed, unsigned count) {
+    unsigned x = seed * 0x9E3779B9u + count * 0x85EBCA6Bu + 0x6A09E667u;
+    x ^= x >> 16; x *= 0x7FEB352Du; x ^= x >> 15; x *= 0x846CA68Bu; x ^= x >> 16;
+    return (static_cast<float>(x >> 8) + 1.0f) * (1.0f / 16777216.0f);
+}
+inline float rayleighOf(float unit) { return std::sqrt(-std::log(clampedTo(unit, 1e-7f, 1.0f))); }   // P(r > x) = exp(-x^2), mean square 1
+// one ship's plunges: a new r whenever the bow starts down; returns the r of the plunge going on
+struct Plunges {
+    float lastBow = 0.0f, size = 1.0f;
+    unsigned count = 0;
+    float next(float bowSpeed, unsigned seed) {
+        if (!(lastBow > 0.0f) && bowSpeed > 0.0f) size = rayleighOf(unitOf(seed, count++));
+        lastBow = isFinite(bowSpeed) ? bowSpeed : 0.0f;
+        return size;
+    }
+};
+// the sprays alive: their start times (game time). take() gives a place when fewer than kMostSprays are younger than life; a clock that went back
+// (a new mission) frees the place
+struct SprayRoom {
+    float started[kMostSprays] = {-1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f, -1e9f};
+    bool take(float now, float life) {
+        if (!isFinite(now)) return false;
+        for (float& t : started)
+            if (!(now - t < life) || t > now) { t = now; return true; }
+        return false;
+    }
+    int alive(float now, float life) const {
+        int n = 0;
+        for (float t : started) n += now - t < life && t <= now;
+        return n;
+    }
+};
 }  // namespace ships::sea

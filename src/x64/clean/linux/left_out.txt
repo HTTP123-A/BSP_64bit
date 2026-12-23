@@ -3,11 +3,19 @@
 # -- screen and Windows parts (no game logic)
 own/weapons/missiles/aam_lock.cpp	the player's jet HUD (lock reticle, tone): wraps the HUD through wrap_fn of the Windows hook table
 own/weapons/missiles/missile_map.cpp	missile symbols on the map screen: wraps the screen updates through wrap_fn
+own/planes/airgroup.cpp	carrier air group presets (wraps the air base steps through wrap_fn)
+own/menu/airgroup_panel.cpp	the air group panel of the Support Manager (wrap_fn, GetAsyncKeyState)
+own/menu/hud_readouts.cpp	the per-vehicle HUD readouts (depth, battery, O2, plane units/climb/stall, ship kn/range): wraps the HUD through wrap_fn
+own/weapons/torpedo_sight.cpp	who detects a torpedo (B20.5 [realism] torpedo_detect): wraps 0x4C40A0 through wrap_fn (the oracle runtime has none); the Linux boot builds it (rows.mk BOOT_EXTRA)
 own/menu/options/perf_overlay_option.cpp	the FPS/CPU/GPU overlay option: windows.h
+own/menu/options/video_page.cpp	Options > Graphics and effects / Realism: windows.h, DXGI / D3D12 capability probe
+own/menu/options/options_root.cpp	the Options list in our order and its activation (video_page.cpp)
 own/generated_menu/h5f42d0_01.cpp	options menu rows that show the FPS overlay option (perf_overlay_option.cpp)
 own/generated_menu/h5f4c90_01.cpp	options menu rows that show the FPS overlay option (perf_overlay_option.cpp)
 own/menu/options_screen_refresh_game_rows.cpp	options menu rows, the tenth = the FPS overlay option (perf_overlay_option.cpp)
-own/fx/ship_wake.cpp	the wake renderer: d3d9 ring
+own/fx/ship_wake.cpp	ring sender (wake): wraps 0x4C40A0 through wrap_fn (the test host has none); the Linux boot builds it (rows.mk BOOT_EXTRA) and sends through d3d9/ring.cpp as Windows
+own/fx/birds.cpp	ring sender (island life: foliage wind, birds): wrap_fn, as ship_wake; built in the Linux boot (rows.mk BOOT_EXTRA)
+own/fx/flags.cpp	ring sender (GPU flags, B20.8): wrap_fn, as ship_wake; built in the Linux boot (rows.mk BOOT_EXTRA)
 own/render_core.cpp	the D3D draw core (BindGeometryAndDrawLinear, ApplyStateAndDrawLinear of modules/render_core)
 # -- game logic not built here yet (gaps to close: the exe's translation runs these addresses on Linux)
 # -- wrap modules (port.py wrap/<name>.cpp, linux/wraps_gen.py) not built here: Windows-only parts (the DLL's Win32 calls come from linux/native/inc/windows.h)

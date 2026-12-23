@@ -1,0 +1,2 @@
+Stock vehicle rebuild from Tripo GLBs (23.12). `bash unit.sh <unit> [flip]` runs prep (Blender) -> build (Mesh swap) -> DDS -> brightness match -> check -> validate -> before/after sheet.
+Needs (copied next to these files at run time, not duplicated here): mmodio.py + asm.py (MOD\agents\sub\wave_2012\landing_craft\tools), game_validate.py (MOD\agents\claude1\ships_fix_1612\tools), png2dds.py (same folder). Paths in the scripts point at D:\BSP_work\models_1222\stock_upgrade.

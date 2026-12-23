@@ -8,6 +8,7 @@
 // The trace lines of projectiles (0x8585D0 EffectTraceLine) go through 0xAF2630 as well.
 #include "../shared/owners.h"
 #include "water_rounds.h"
+namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/effects/part_kinds.cpp: Effects[number] if this mission loaded it
 #include "../shared/game.h"
 #include "../shared/containers.h"
 #include <atomic>
@@ -141,7 +142,7 @@ void spawnBubbles() {
     if (now < notBefore) return;
     if (now - second > std::chrono::seconds(1)) { second = now; inSecond = 0; }
     Counted<CountedObject> kind{};
-    call(exe::fn::effects::effectById, call(exe::fn::effects::effectKinds, 0), {&kind, bubbleEffect(), 0u});
+    ::effects::loadedEffect(&kind, bubbleEffect());
     if (!kind) { notBefore = now + std::chrono::seconds(10); return; }   // not loaded in this mission (the table is gone after loading): ask again later
     for (int i = 0; i < n && inSecond < kBubblesPerSecond; ++i, ++inSecond) {
         const Cut& cut = todo[i];

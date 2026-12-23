@@ -107,6 +107,16 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
     }
     // msl_policy.h: a datalink missile (Tomahawk, AGM-109) whose target is lost asks for a new one; defined below (own rule, no Lua call)
     bool Retarget(Ent e, Ent spec, Ent& out);
+    // terrain following (msl_terrain.h, msl_step.h TerrainFor): the body asks the world's ground (game: World_GroundHeightAt) and gives the
+    // [realism] numbers; a land-attack missile (spec.land: Tomahawk, AGM-109, Kh-55) keeps its own clearance, the sea skimmers theirs
+    bool GroundAt(double x, double z, double& g) {
+        if constexpr (requires { body->groundAt(x, z, g); }) return body->groundAt(x, z, g);
+        else return false;
+    }
+    bool TerrainCfgFor(Ent spec, msl::TerrainCfg& c) {
+        if constexpr (requires { body->terrainCfg(true, c); }) return body->terrainCfg(Base::Truthy(spec, "land"), c);
+        else return false;
+    }
 };
 
 // What the launcher gives a new missile: its vehicle (SmartMissile / SmartSamProfiles / SmartAamFlights key),

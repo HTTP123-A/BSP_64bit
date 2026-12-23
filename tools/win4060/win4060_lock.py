@@ -17,10 +17,13 @@ def _machine():
     for l in open(os.path.join(HERE, 'machines', name + '.env'), encoding='utf-8'):
         l = l.split('#')[0].strip()
         if '=' in l: k, x = l.split('=', 1); v[k.strip()] = x.strip().strip("'")
+    if v.get('M_MODE') == 'local': return name, v, []                # 23.12 main PC: the lock folder is on this PC, no ssh
     f = next(f for f in (os.path.join('C:/BSP/g2d_wt/out', v['M_SSHFILE']), os.path.join(HERE, '../../out', v['M_SSHFILE'])) if os.path.exists(f))
     return name, v, open(f).read().split()
 MNAME, MV, MSSH = _machine()
-if MV['M_MODE'] == 'jump': JUMP, ALIAS = (os.environ.get('W4060_SSH') or ' '.join(MSSH)).split()[:2]
+LOCAL = MV['M_MODE'] == 'local'
+if LOCAL: JUMP, ALIAS = None, None
+elif MV['M_MODE'] == 'jump': JUMP, ALIAS = (os.environ.get('W4060_SSH') or ' '.join(MSSH)).split()[:2]
 else: JUMP, ALIAS = None, MSSH[0]
 ROOT = MV['M_ROOT']
 L.DIR = ROOT + r'\w4060.lock'
@@ -30,8 +33,14 @@ L.WAITERS = 'C:/BSP/g2d_wt/out/' + MV['M_WAITERS']
 def ps(script, timeout=None, tries=2):   # lenovo_lock (lockfix 20/12) calls ps(script, tries=1): same signature, win4060's own bounded transport
     script = script.replace(r"New-Item -ItemType Directory -Path 'D:\BSP_test' -Force", "New-Item -ItemType Directory -Path '%s' -Force" % ROOT).replace("'lenovo.lock.stale_'", "'w4060.lock.stale_'")
     enc = base64.b64encode(script.encode('utf-16-le')).decode()
-    cmd = (['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', JUMP, 'ssh -o BatchMode=yes %s "powershell -NoProfile -EncodedCommand %s"' % (ALIAS, enc)] if JUMP else
-           ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', ALIAS, 'powershell -NoProfile -EncodedCommand ' + enc])
+    if LOCAL:                                                    # 23.12 main PC: PowerShell here, no window
+        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-EncodedCommand', enc], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           timeout=timeout or 90, creationflags=0x08000000 if os.name == 'nt' else 0)
+        return r.returncode, '\n'.join(l for l in (r.stdout or '').splitlines() if not l.startswith('#< CLIXML') and not l.startswith('<Objs')).strip()
+    L.sshguard.take(MNAME, 'lock')                         # 22/12: shared rate limit (30 connections/min/machine)
+    SSH = os.environ.get('W4060_SSH_BIN', 'ssh')            # tests use a fake
+    cmd = ([SSH, '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', JUMP, 'ssh -o BatchMode=yes %s "powershell -NoProfile -EncodedCommand %s"' % (ALIAS, enc)] if JUMP else
+           [SSH, '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', ALIAS, 'powershell -NoProfile -EncodedCommand ' + enc])
     r = subprocess.run(cmd,
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout or 90)
     return r.returncode, '\n'.join(l for l in (r.stdout or '').splitlines() if not l.startswith('#< CLIXML') and not l.startswith('<Objs') and 'quantum' not in l and 'store now' not in l and 'upgraded' not in l and 'openssh.com' not in l).strip()

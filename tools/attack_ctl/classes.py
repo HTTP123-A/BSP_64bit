@@ -51,6 +51,24 @@ def read_lua(path=LUA):
     return out
 
 
+def types(path=LUA):
+    """{class number: its Type in vehicleclasses.lua ("DiveBomber", "TorpedoBomber", "LevelBomber", ...)}: the exe's kind of the plane"""
+    out, cur, depth = {}, None, 0
+    for line in open(path, encoding='latin1'):
+        m = re.match(r'VehicleClass\[(\d+)\] = ', line)
+        if m:
+            cur, depth = int(m.group(1)), 0
+            continue
+        if cur is None:
+            continue
+        if depth == 1:
+            m = re.match(r'\s*\["Type"\] = "(\w+)",', line)
+            if m and cur not in out:
+                out[cur] = m.group(1)
+        depth += line.count('{') - line.count('}')
+    return out
+
+
 PLANES = {38: 'SB2C', 108: 'SBD', 112: 'TBD', 113: 'TBF', 116: 'B-17', 118: 'B-25', 125: 'PBY', 150: 'A6M', 158: 'D3A', 159: 'D4Y', 162: 'B5N',
           163: 'B6N', 166: 'G3M', 167: 'G4M', 174: 'H6K', 175: 'H8K'}   # 158 D3A = Val, 159 D4Y = Judy
 

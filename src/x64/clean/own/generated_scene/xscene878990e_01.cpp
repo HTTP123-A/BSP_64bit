@@ -119,9 +119,10 @@ void UnitTickableEntity_SEntityInitSlotA4(UnitTickableEntity* self) {
     struct { Object_8 part; u8 rest[12]; } local2_{};
     Object_8& local2 = local2_.part;
     if (child_C0 && child_C0->field_4 == 3) {
-        Object_7 local{};
+        OnGameStack<Object_7, 20> local_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+        Object_7& local = *local_.get();
         exe::SEntity_GetSavedEntityLuaData(self, &local);
-        exe::LuaReader_Construct(&local2.field_10, local.field_0, local.field_4, local.field_8, local.field_C, local.field_10);
+        exe::LuaReader_Construct_placed(&local2.field_10, &local);
         exe::LuaReader_EnterKey(&local2.field_10, 0, kText_fragile);
         exe::LuaReader_ReadFieldOrDefault(&local2.field_10, 0, kText_damagedGFXLevel, 1, &local2, 1, 0);
         auto* child_0 = local2.field_0.get();

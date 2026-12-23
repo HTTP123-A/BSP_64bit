@@ -23,8 +23,8 @@ namespace {
 u64 g_submits, g_submitTicks, g_shortTicks, g_longs, g_longTicks;       // cost of the two ways since the last line in the log
 // the count of an object goes up and down here and not through two guest calls; the last one gone: the exe's own function
 sp::W invoke(sp::W target, sp::W self, const sp::W* a, sp::W n) {
-    if (n == 1 && target == m32(sp::lay::kAddRef)) return (u32)_InterlockedIncrement(gp<long>(a[0]));
-    if (n == 1 && target == m32(sp::lay::kRelease)) return (u32)_InterlockedDecrement(gp<long>(a[0]));
+    if (n == 1 && target == m32(sp::lay::kAddRef)) return (u32)_InterlockedIncrement(gp<LONG>(a[0]));
+    if (n == 1 && target == m32(sp::lay::kRelease)) return (u32)_InterlockedDecrement(gp<LONG>(a[0]));
     const unsigned short saved = asm_cw(); const u32 r = asm_calli(target, self, 0, a, (int)n); asm_setcw(saved); return r;
 }
 sp::W thread() { return GetCurrentThreadId(); }

@@ -1,4 +1,4 @@
-"""Privacy check: no machine addresses, user or account names in tracked source (they would reach the published tree).
+"""Privacy check: no machine addresses, user or account names in tracked source (they would reach the published tree); no private audio files.
 ONE implementation, three callers:
   python tools/checks/privacy_check.py            tracked tree (git grep)   <- tools/build/player.py (build gate) and publish
   python tools/checks/privacy_check.py --staged   only the lines ADDED in the index  <- tools/hooks/pre-commit
@@ -31,8 +31,21 @@ def patterns(repo=REPO):
             if p: return p
     return FALLBACK
 
+# private FILES (SFX_1223, 23.12): audio is never tracked. The sound layer (tools/sfx_layer) holds a friend's pack without a licence: it lives in
+# D:\BSP_work\audio_1223\sfx_layer and the owner's install only. Any wave / bank / mp3 / ogg path, or a sound_layer folder, in the tree is a hit.
+PRIVATE_FILE = re.compile(r'(?i)(^|/)sound_layer/|\.(wav|fsb|fev|mp3|ogg|flac|aiff?)$')
+
+def private_files(staged, repo=REPO):
+    r = git(['diff', '--cached', '--name-only', '--diff-filter=ACR'] if staged else ['ls-files'], repo)
+    if r.returncode != 0: return []
+    return ['%s:0: private file (audio / sound layer: never in git, tools/sfx_layer)' % f for f in r.stdout.decode('utf-8', 'replace').splitlines() if PRIVATE_FILE.search(f)]
+
 def check(staged=False, repo=REPO):
     """returns (hits, error): hits = list of 'file:line: text' strings"""
+    hits, err = check_text(staged, repo)
+    return (hits + private_files(staged, repo), err) if not err else (hits, err)
+
+def check_text(staged=False, repo=REPO):
     rx = '|'.join(patterns(repo) + [HOME])
     if not staged:
         r = git(['grep', '-nIE', rx, '--', '.', ':!' + SKIP], repo)

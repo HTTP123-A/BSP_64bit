@@ -8866,9 +8866,6 @@ fn	0x7875C0	other::fn_7875C0	-	-	? auto: no name
 fn	0x787790	network::fn_787790	-	-	? auto: generated.tsv
 fn	0x787810	network::fn_787810	-	-	? auto: generated.tsv
 fn	0x787850	network::BSP_NetworkPacketStatistics_AccumulatePacket	-	-	? auto: bsp_names
-fn	0x787AA0	network::BSP_NetworkPacketStatistics_RecordReceived	-	-	? auto: bsp_names
-fn	0x787B00	network::BSP_NetworkPacketStatistics_RecordSent	-	-	? auto: bsp_names
-fn	0x787B60	network::BSP_NetworkPacketStatistics_ConstructSingletonBa	-	-	? auto: bsp_names
 fn	0x787C00	network::BSP_NetworkPacketStatistics_DestructSingletonBas	-	-	? auto: bsp_names
 fn	0x787DA0	other::fn_787DA0	-	-	? auto: no name
 fn	0x787E70	other::fn_787E70	-	-	? auto: no name
@@ -8882,13 +8879,10 @@ fn	0x789560	network::BSP_NetworkPacketStatistics_StartCsvLog	-	-	? auto: bsp_nam
 fn	0x78A360	network::fn_78A360	-	-	? auto: generated.tsv
 fn	0x78A430	network::BSP_NetworkPacketStatistics_FrameUpdate	-	-	? auto: bsp_names
 fn	0x78B400	network::fn_78B400	-	-	? auto: generated.tsv
-fn	0x78B560	other::fn_78B560	-	-	? auto: no name
 fn	0x78BA20	network::fn_78BA20	-	-	? auto: generated.tsv
 fn	0x78BA70	network::fn_78BA70	-	-	? auto: generated.tsv
 fn	0x78BDB0	other::fn_78BDB0	-	-	? auto: no name
 fn	0x78BEA0	other::fn_78BEA0	-	-	? auto: no name
-fn	0x78C0E0	network::fn_78C0E0	-	-	? auto: generated.tsv
-fn	0x78C400	network::BSP_NetworkPacketStatistics_Construct	-	-	? auto: bsp_names
 fn	0x78C890	ocean::BSP_OceanWaveField_SampleHeight	-	-	? auto: bsp_names
 fn	0x78C9B0	other::fn_78C9B0	-	-	? auto: bsp_names
 fn	0x78CFF0	camera::BSP_Environment_ApplyToCamera	-	-	? auto: bsp_names
@@ -10235,7 +10229,6 @@ fn	0x8E1060	other::STL_Receive28Vector_InsertCopies_008e1060	-	-	? auto: bsp_nam
 fn	0x8E17C0	other::STL_Receive28Vector_Resize_008e17c0	-	-	? auto: bsp_names
 fn	0x8E1930	network::BSP_SessionMessage55_Read	-	-	? auto: bsp_names
 fn	0x8E2390	script::BSP_ObjectiveSync_DispatchReceived	-	-	? auto: bsp_names
-fn	0x8E24F0	other::BSP_Thread_SetDebugName	-	-	? auto: bsp_names
 fn	0x8E253F	shared::fn_8E253F	-	-	? auto: generated.tsv
 fn	0x8E2543	shared::fn_8E2543	-	-	? auto: generated.tsv
 fn	0x8E28F0	other::fn_8E28F0	-	-	? auto: no name
@@ -11997,16 +11990,11 @@ fn	0xA3A110	other::BSP_WideString_AssignPadded	-	-	? auto: bsp_names
 fn	0xA3A160	network::BSP_cNetworkClient_HandlePacket	-	-	? auto: bsp_names
 fn	0xA3A330	network::BSP_NetworkConsoleSlot_Construct	-	-	? auto: bsp_names
 fn	0xA3A340	network::BSP_NetworkConsoleSlot_Destroy	-	-	? auto: bsp_names
-fn	0xA3A3D0	network::BSP_NetworkConsoleQueue82c_Construct	-	-	? auto: bsp_names
 fn	0xA3A3E0	network::BSP_NetworkConsoleQueue82c_Destroy	-	-	? auto: bsp_names
-fn	0xA3A500	network::BSP_NetworkConsoleQueue820_Construct	-	-	? auto: bsp_names
 fn	0xA3A520	network::BSP_NetworkConsoleQueue820_Destroy	-	-	? auto: bsp_names
 fn	0xA3A6B0	network::BSP_NetworkConsoleHeader_ExtendSequence	-	-	? auto: bsp_names
 fn	0xA3A770	network::BSP_NetworkConsoleChannel_DestroySlots	-	-	? auto: bsp_names
 fn	0xA3A890	network::BSP_NetworkConsoleSend_SetLatencyProfile	-	-	? auto: bsp_names
-fn	0xA3A8F0	network::BSP_NetworkConsoleChannel_SelectSendPacket	-	-	? auto: bsp_names
-fn	0xA3AAB0	network::BSP_NetworkConsoleChannel_WriteAckHeader	-	-	? auto: bsp_names
-fn	0xA3AB30	network::BSP_NetworkConsoleChannel_AppendReceived	-	-	? auto: bsp_names
 fn	0xA3ABA0	network::BSP_NetworkConsoleChannel_TakeQueuedPacket	-	-	? auto: bsp_names
 fn	0xA3AC80	network::BSP_NetworkConsoleSend_SetOption150	-	-	? auto: bsp_names
 fn	0xA3AD10	network::BSP_NetworkConsoleChannel_Reset	-	-	? auto: bsp_names
@@ -12015,14 +12003,11 @@ fn	0xA3AEF0	network::BSP_NetworkConsoleChannel_EstimateLatency	-	-	? auto: bsp_n
 fn	0xA3B150	network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset	-	-	? auto: bsp_names
 fn	0xA3B210	network::BSP_NetworkConsoleChannel_QueuePacket	-	-	? auto: bsp_names
 fn	0xA3B420	network::BSP_NetworkConsoleChannel_ProcessAcks	-	-	? auto: bsp_names
-fn	0xA3B5F0	network::BSP_NetworkConsoleChannel_ClassifyReceived	-	-	? auto: bsp_names
-fn	0xA3B6E0	network::BSP_NetworkClient_StopThreads	-	-	? auto: bsp_names
 fn	0xA3B7F0	network::BSP_NetworkConsoleSend_RegisterSocket	-	-	? auto: bsp_names
 fn	0xA3B870	network::BSP_NetworkConsoleSend_ResetForSocket	-	-	? auto: bsp_names
 fn	0xA3BAA0	network::BSP_NetworkConsoleSend_ActivateFirstFreeChannel	-	-	? auto: bsp_names
 fn	0xA3BB30	network::BSP_NetworkConsoleSend_FindChannelByIpv4	-	-	? auto: bsp_names
 fn	0xA3BBB0	network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4	-	-	? auto: bsp_names
-fn	0xA3BC60	network::BSP_NetworkConsoleSend_RemoveChannelByIpv4	-	-	? auto: bsp_names
 fn	0xA3BDA0	network::BSP_NetworkConsoleSend_EstimateLatencyByIpv4	-	-	? auto: bsp_names
 fn	0xA3BE60	network::BSP_NetworkConsoleSend_GetProfileValueByIpv4	-	-	? auto: bsp_names
 fn	0xA3BEE0	network::BSP_NetworkConsoleSend_GetPendingCountByIpv4	-	-	? auto: bsp_names
@@ -12031,14 +12016,7 @@ fn	0xA3C080	network::BSP_NetworkConsoleSend_RecvFromLocked	-	-	? auto: bsp_names
 fn	0xA3C140	network::BSP_NetworkConsoleSend_SendToLocked	-	-	? auto: bsp_names
 fn	0xA3C1A0	network::BSP_NetworkConsoleSend_EnqueuePacket	-	-	? auto: bsp_names
 fn	0xA3C3C0	network::BSP_NetworkConsoleSend_ReceivePacket	-	-	? auto: bsp_names
-fn	0xA3C5E0	network::BSP_NetworkConsoleSend_SendWorker	-	-	? auto: bsp_names
-fn	0xA3CAF0	network::BSP_NetworkConsoleSend_ReceiveWorker	-	-	? auto: bsp_names
-fn	0xA3CE60	network::BSP_NetworkConsoleChannel_Construct	-	-	? auto: bsp_names
-fn	0xA3CEC0	network::BSP_NetworkConsoleSend_SendThreadEntry	-	-	? auto: bsp_names
-fn	0xA3CEE0	network::BSP_NetworkConsoleSend_ReceiveThreadEntry	-	-	? auto: bsp_names
-fn	0xA3CF00	network::BSP_NetworkConsoleSendBase_Construct	-	-	? auto: bsp_names
 fn	0xA3CFA0	network::BSP_NetworkConsoleSendBase_Destroy	-	-	? auto: bsp_names
-fn	0xA3D060	network::BSP_NetworkConsoleSend_Construct	-	-	? auto: bsp_names
 fn	0xA3D480	network::BSP_cNetworkServer_Open	-	-	? auto: bsp_names
 fn	0xA3D540	network::BSP_cNetworkServer_AnswerLanProbes	-	-	? auto: bsp_names
 fn	0xA3D6F0	network::BSP_cNetworkServer_Update	-	-	? auto: bsp_names
@@ -12162,7 +12140,6 @@ fn	0xA47560	network::fn_A47560	-	-	? auto: generated.tsv
 fn	0xA47EE0	network::BSP_XLiveSystem_Construct	-	-	? auto: bsp_names
 fn	0xA48450	network::BSP_XLiveSystem_RefreshSessionRecords	-	-	? auto: bsp_names
 fn	0xA48F00	network::fn_A48F00	-	-	? auto: generated.tsv
-fn	0xA48F10	sound::BSP_XLiveVoice_Construct	-	-	? auto: bsp_names
 fn	0xA48F60	sound::BSP_XLiveVoice_ApplyMuteListToRemoteTalkers	-	-	? auto: bsp_names
 fn	0xA49000	sound::BSP_XLiveVoice_GetLocalChatData	-	-	? auto: bsp_names
 fn	0xA49040	sound::BSP_XLiveVoice_SubmitIncomingChatData	-	-	? auto: bsp_names
@@ -12184,7 +12161,6 @@ fn	0xA497E0	sound::BSP_XLiveVoice_SetTalkerGameMuteFlag	-	-	? auto: bsp_names
 fn	0xA49840	sound::BSP_XLiveVoice_IsRemoteTalking	-	-	? auto: bsp_names
 fn	0xA49920	network::BSP_XLiveMatchmaking_RemoveResultAt	-	-	? auto: bsp_names
 fn	0xA49990	network::BSP_XLiveHostQos_RemoveEntryAt	-	-	? auto: bsp_names
-fn	0xA499D0	network::BSP_XLiveSession_Construct	-	-	? auto: bsp_names
 fn	0xA49A00	network::BSP_XLiveSession_FlagRestart_Provisional	-	-	? auto: bsp_names
 fn	0xA49A50	network::BSP_XLiveSession_ArbitrationRegister	-	-	? auto: bsp_names
 fn	0xA49B00	network::BSP_XLiveSession_Start	-	-	? auto: bsp_names
@@ -12192,10 +12168,8 @@ fn	0xA49B30	network::BSP_XLiveSession_End	-	-	? auto: bsp_names
 fn	0xA49B90	network::BSP_XLiveSession_JoinRemotePlayer	-	-	? auto: bsp_names
 fn	0xA49C10	network::BSP_XLiveSession_StartQosListen	-	-	? auto: bsp_names
 fn	0xA49C80	network::BSP_XLiveSession_StopQosListen	-	-	? auto: bsp_names
-fn	0xA49CF0	network::BSP_XLiveMatchmaking_Construct	-	-	? auto: bsp_names
 fn	0xA49D20	network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults	-	-	? auto: bsp_names
 fn	0xA49DF0	network::BSP_XLiveMatchmaking_PollSearch	-	-	? auto: bsp_names
-fn	0xA4A380	network::BSP_XLiveHostQos_Construct	-	-	? auto: bsp_names
 fn	0xA4A3D0	network::BSP_XLiveHostQos_FinishIfComplete	-	-	? auto: bsp_names
 fn	0xA4A420	network::BSP_XLiveHostQos_ReleaseAndRelinkEntries	-	-	? auto: bsp_names
 fn	0xA4A4E0	network::BSP_XLiveHostQos_Poll	-	-	? auto: bsp_names

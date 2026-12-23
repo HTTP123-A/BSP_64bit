@@ -64,6 +64,10 @@ inline void showRowHelp(NativeString* help, uint32_t textTable, int32_t row) {
 }
 inline void destroyString(NativeString* s) { releaseString(*s); }
 
+// help tables of options pages the game does not have (x64 menu/options/video_page.cpp: 8 Graphics and effects, 9 Realism): guest address of a
+// table of text pointers, one per row; 0 = none. The same inline variable is declared word for word in video_page.cpp.
+inline uint32_t g_extraHelpTables[16] = {};
+
 // another row is selected: its help text, and the test buttons of the volumes.
 // self = the base class at +08h
 inline void __fastcall onOptionsListActivate(uint32_t* self, int /*edx*/, uint32_t /*not used*/, const GuiListbox* list) {
@@ -103,10 +107,17 @@ inline void __fastcall onOptionsListActivate(uint32_t* self, int /*edx*/, uint32
         showRowHelp(&help, game::kLanguagePageHelp, row);
         destroyString(&help);
         break;
-    default:
+    default: {
+        const int32_t page = global<int32_t>(game::kOptionsPage);
+        if (page >= 0 && page < 16 && g_extraHelpTables[page]) {
+            showRowHelp(&help, g_extraHelpTables[page], row);
+            destroyString(&help);
+            break;
+        }
         game::nativeStringAssign<void*>(&help, "");
         setHelpLine(&help);
         destroyString(&help);
+    }
     }
 }
 

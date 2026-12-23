@@ -8,6 +8,8 @@
 #include "../racks/racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
+#include "../torpedo_sight.h"
+#include "../clock.h"
 
 namespace weapons::parts {
 using namespace weapons::racks;
@@ -144,10 +146,25 @@ struct Torpedo : Entity {
 };
 FIELD_AT(Torpedo, depth, 0x47C); FIELD_AT(Torpedo, swimSeconds, 0x498);
 Vec3 placeIn(const Vec3& v, const Matrix& m) { return turned(v, m) + m.place; }
+constexpr s32 kBubbles = 4;                                                  // the bubbles part of a torpedo's wake (its foam trail)
+void firstBubbles(Effect* wake, Counted<Effect>& part) { call(exe::fn::effect::childOfKind, wake, {&part, kBubbles}); }
+void retireBubbles(Effect* wake, Counted<Effect>& part) {                 // every bubbles part let go, from the one in hand: retire, ask again
+    while (part) {
+        call(exe::fn::effect::retireChild, wake, {part});                    // lets go of our hold
+        part.address = 0;
+        firstBubbles(wake, part);
+    }
+}
 void updateWakeOf(Torpedo* torpedo, float seconds) {
-    constexpr s32 kBubbles = 4;
     torpedo->swimSeconds += seconds;
     if (!torpedo->flight.swims()) return;
+    const torpedo_sight::Settings& sight = torpedo_sight::settings();
+    const torpedo_sight::Drive drive = sight.wake || sight.detect ? torpedo_sight::driveOfClass(torpedo->flight.cls.get()) : torpedo_sight::Drive::kSteam;
+    if (sight.detect && torpedo->flight.side >= 0) {                      // ours [realism] torpedo_detect: the list of running torpedoes (torpedo_sight.h);
+        const Matrix& world = worldOf(torpedo);                           // a shot without a side stays out of it (the game's rule)
+        torpedo_sight::report(torpedo, torpedo->flight.side, world.place.x, world.place.y, world.place.z, world.forward.x, world.forward.z,
+                              drive, ::weapons::gameTime());
+    }
     Effect* wake = torpedo->flight.waterTrail.get();
     if (!wake) return;
     const Vec3 place = placeIn(torpedo->flight.trailPlace, worldOf(torpedo->flight.entity.get()));
@@ -155,16 +172,19 @@ void updateWakeOf(Torpedo* torpedo, float seconds) {
     at<float>(wake, 0x54) = callVirtualFloat(torpedo, 14);                // speed
     at<Vec3>(wake, 0x68) = worldOf(torpedo).forward;
     at<u32>(wake, 0x2C) = 0;
+    if (sight.wake) {                                                     // ours [realism] torpedo_wake (torpedo_sight.h)
+        if (!torpedo_sight::keepsTrail(drive, torpedo->swimSeconds)) {   // oxygen after its launch bubbles, electric: no foam trail
+            Counted<Effect> trail{};
+            firstBubbles(wake, trail);
+            retireBubbles(wake, trail);
+            return;                                                       // not the rule below: it stops the whole wake (sound, bubbles) without a trail
+        }
+    }
     if (!(at<float>(torpedo->flight.cls.get(), 0xF4) > 0.0f)) return;
     Counted<Effect> bubbles{};
-    call(exe::fn::effect::childOfKind, wake, {&bubbles, kBubbles});
-    if (2.0f * torpedo->depth > worldOf(torpedo).place.y) {
-        while (bubbles) {
-            call(exe::fn::effect::retireChild, wake, {bubbles});                   // lets go of our hold
-            bubbles.address = 0;
-            call(exe::fn::effect::childOfKind, wake, {&bubbles, kBubbles});
-        }
-    } else if (!bubbles) {
+    firstBubbles(wake, bubbles);
+    if (2.0f * torpedo->depth > worldOf(torpedo).place.y) retireBubbles(wake, bubbles);
+    else if (!bubbles) {
         call(exe::fn::pointEffect::stopAllParts, wake);
         call(exe::fn::effect::stop, wake);
     }
@@ -231,11 +251,27 @@ s32 pointsLeft(ScoreTable* table, s32 kind, s32 level) {
 
 #define ROW(ADDRESS, NAME, F) {ADDRESS, "weapon_devices", NAME, GAME_MEMBER(F)}
 x32::Rep rows[] = {
-    ROW(0x810D80, "maySpend", maySpend), ROW(0x810DA0, "spend", spend), ROW(0x953A60, "lastLaunched", lastLaunched), ROW(0x74A8D0, "isRocketPlane", isRocketPlane),
-    ROW(0x7F6CA0, "hasNoFiringSector", hasNoFiringSector), ROW(0x70C0B0, "flakRange", flakRange), ROW(0x857C80, "initTorpedoBoat", initTorpedoBoat), ROW(0x953A80, "replaceFlyingBomb", replaceFlyingBomb),
-    ROW(0x6EB660, "setPlanes", setPlanes), ROW(0x6ECBE0, "initCatapult", initCatapult), ROW(0x8571F0, "updateWake", updateWake), ROW(0x732210, "startSteadyEffect", startSteadyEffect),
-    ROW(0x47B850, "isBomberOnDeck", isBomberOnDeck), ROW(0x864BA0, "seesPlace", seesPlace), ROW(0x472520, "idOfClass", idOfClass), ROW(0x470350, "setShot", setShot),
-    ROW(0x4704E0, "shooterOf", shooterOf), ROW(0x9ABA30, "kamikazeAim", kamikazeAim), ROW(0x9ADDB0, "dropResult", dropResult), ROW(0x7B6D00, "rocketHits", rocketHits), ROW(0x7B7270, "rocketWaits", rocketWaits),
+    ROW(0x810D80, "maySpend", maySpend),
+    ROW(0x810DA0, "spend", spend),
+    ROW(0x953A60, "lastLaunched", lastLaunched),
+    ROW(0x74A8D0, "isRocketPlane", isRocketPlane),
+    ROW(0x7F6CA0, "hasNoFiringSector", hasNoFiringSector),
+    ROW(0x70C0B0, "flakRange", flakRange),
+    ROW(0x857C80, "initTorpedoBoat", initTorpedoBoat),
+    ROW(0x953A80, "replaceFlyingBomb", replaceFlyingBomb),
+    ROW(0x6EB660, "setPlanes", setPlanes),
+    ROW(0x6ECBE0, "initCatapult", initCatapult),
+    ROW(0x8571F0, "updateWake", updateWake),
+    ROW(0x732210, "startSteadyEffect", startSteadyEffect),
+    ROW(0x47B850, "isBomberOnDeck", isBomberOnDeck),
+    ROW(0x864BA0, "seesPlace", seesPlace),
+    ROW(0x472520, "idOfClass", idOfClass),
+    ROW(0x470350, "setShot", setShot),
+    ROW(0x4704E0, "shooterOf", shooterOf),
+    ROW(0x9ABA30, "kamikazeAim", kamikazeAim),
+    ROW(0x9ADDB0, "dropResult", dropResult),
+    ROW(0x7B6D00, "rocketHits", rocketHits),
+    ROW(0x7B7270, "rocketWaits", rocketWaits),
     ROW(0x910500, "pointsLeft", pointsLeft), {0x904400, "weapon_devices", "hitsOnLine", GAME_STDCALL(hitsOnLine)},
 };
 extern "C" const x32::Fn k3a_0047B850 = (GAME_MEMBER(isBomberOnDeck)); extern "C" void k3_0047B850(x32::Cpu& c) { k3a_0047B850(c); }   // K3 direct target

@@ -80,4 +80,5 @@ struct RepairOrders {
 void appendRepairFailure(void* shell, void* record);
 void clearRepairSpots(const void* vehicle);
 RepairOrders& vehicleRepair(const void* vehicle);
+float waterCrewSpeed(Ship* ship);                                           // [sinking] damage control (hydro.cpp): 1 water first, 0.5 otherwise, 0 no crew
 }

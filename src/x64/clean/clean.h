@@ -4,6 +4,7 @@
 // Switches, clean/replace.ini:   00A6A1D0=0/1 (one function), then lua=0/1 (module), then all=0/1; 0 = the translation runs
 #pragma once
 #include "../runtime/guest.h"
+#include "win_long.h"
 namespace x32 {
 struct Rep { u32 va; const char* module; const char* name; Fn fn; Rep* next; Rep(u32 v, const char* m, const char* n, Fn f); };
 Rep* rep_list(); bool rep_has(u32 va); bool rep_own(Rep* r);   // rep_own: a REPLACE() body goes before every row of the module tables and hooks

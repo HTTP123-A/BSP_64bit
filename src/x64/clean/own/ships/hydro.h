@@ -8,6 +8,7 @@
 #include "../physics/physics_types.h"
 #include "../shared/vectors.h"
 #include "ship_memory.h"
+#include "sinking.h"
 
 namespace ships::hydro {
 using game::physics::Body; using game::physics::Motion; using game::Pose; using game::Turn;
@@ -42,6 +43,8 @@ struct HullInWater {
     const float* waterHeights;                                               // one per element
     s32 count;
     float meanAbove, meanHeight;                                             // of the elements: deck above the water (below 0: under it), deck - keel
+    float floodList = 0.0f, floodTrim = 0.0f;                                // [sinking] physics=1: the list and trim the water stands the hull at (rad,
+    bool hasFlood = false;                                                   // signs of sinking.h); heel2 uses them only when hasFlood
 };
 
 // ---- heel.cpp
@@ -53,7 +56,11 @@ struct HeelLaw { bool isOn, subFade; bool sea = false; };
 const HeelLaw& heelLaw();                                                    // [heel] model=1: HEEL2; sub_waveroll=1: the wave roll of a diving submarine fades;
                                                                              // sea=1 (with model=1): heel2 rolls and pitches by sea_motion.h, waveRoll is not used
 Vec3 heel2(HullBody* controller, Ship* ship, const HullInWater& hull);       // HEEL2: the lean of a real ship in a turn, by kind
+const sinking::Settings& sinkingSettings();                                  // [sinking] of bsp_ultra.ini, read once; isOn = physics=1 and [heel] model=1
+sinking::Kind sinkingKindOf(s32 unitKind, bool isSubmarine, float length);  // heel2's kind of a ship (unitKind = kindOf), as sinking.h counts them
 void setHeelLawForTest(const HeelLaw& law);                                  // tests/ships/hydro_test.cpp: the exe has the first law
+void startBowSprays(float now);                                                       // [heel] spray=1: the bow sprays heel2 asked for in the physics jobs, made on the
+                                                                             // main step (scene/step_jobs.cpp, after the buoyancy step)
 
 inline u32 simulationStep() { return static_cast<u32>(stepNumber()); }
 }  // namespace ships::hydro

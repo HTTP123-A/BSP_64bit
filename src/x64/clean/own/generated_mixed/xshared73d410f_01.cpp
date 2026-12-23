@@ -217,11 +217,6 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
         exe::XLiveSystem_Initialize(allocate13, 0, 0);
     }
     g_F8ABE8->field_18 = kFunction_XLiveApplication_ApplyProfileName;
-    if (g_F8ABDC == 0) {
-        auto* allocate14 = as<FileBlock>(allocate(0x4003F0u));
-        string3.length = addressOf(allocate14);
-        if (allocate14) exe::NetworkConsoleSend_Construct(allocate14);
-    }
     const s32 value9 = (g_F8899D != 0 ? 2048 : 0) + 2048;
     auto* allocate15 = as<FileBlock>(allocate(44u));
     string3.length = addressOf(allocate15);
@@ -231,11 +226,6 @@ void Application_Initialize(Application* self, s32 arg1, String* string) {
     string2.characters.address = global_F8D394;
     string2.characters.address = bitsOf(g_F889E4);
     callVirtual(pointer<void>(global_F8D394), 60, {string2.characters});
-    if (g_F871B4 == 0) {
-        auto* allocate16 = as<FileBlock>(allocate(0x7649B4u));
-        string3.length = addressOf(allocate16);
-        if (allocate16) exe::NetworkPacketStatistics_Construct(allocate16);
-    }
     exe::function_8D88E0();
     auto* allocate17 = as<FileBlock>(allocate(248u));
     string3.length = addressOf(allocate17);

@@ -202,10 +202,6 @@ u32 online_tail_73dc70(E& e, const Regs& R, u32 ebp, u32 f18, u32 f20, u32 f2c, 
     call_v(e, 0xA40DF0, R.eax, {0x735510, 0x735520});   // XLiveSystem_Initialize
     e.w32(e.r32(0xF8ABE8) + 0x18, 0x737D60);
     u32 p;
-    if (e.r32(0xF8ABDC) == z) {
-        p = newp(0x4003F0);
-        if (p != z) call_v(e, 0xA3D060, p, {});         // NetworkConsoleSend_Construct
-    }
     const u32 sz = e.r8(0xF8899D) ? 0x1000u : 0x800u;
     p = newp(0x2C);
     if (p != z) call_v(e, 0xA8FE30, p, {sz, sz});         // ShadowDepthTarget_Construct
@@ -213,10 +209,6 @@ u32 online_tail_73dc70(E& e, const Regs& R, u32 ebp, u32 f18, u32 f20, u32 f2c, 
     {
         const u32 o = e.r32(0xF8D394);
         vcall(e, o, 0xF0, {xcopy(e.r32(0xF889E4))}, RET_VOID);   // fld/fstp dword
-    }
-    if (e.r32(0xF871B4) == z) {
-        p = newp(0x7649B4);
-        if (p != z) call_v(e, 0x78C400, p, {});         // NetworkPacketStatistics_Construct
     }
     p = newp(0xF8);
     if (p != z) call_v(e, 0xA982D0, p, {});             // InputDeviceManager_Construct

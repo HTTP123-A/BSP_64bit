@@ -39,8 +39,6 @@ Rep rows[]={
  {0x007556A0,"strip_metrics","MetricsSystem_ReportMissionEnd",none<0,0>},
  {0x00757CE0,"strip_metrics","MetricsSystem_UploadTick",none<4,0>},
  {0x0053C510,"strip_stats","FrameStats_Accumulate",none<0,0>},
- {0x00787AA0,"strip_stats","NetworkPacketStatistics_RecordReceived",none<12,0>},
- {0x00787B00,"strip_stats","NetworkPacketStatistics_RecordSent",none<12,0>},
  {0x0078A430,"strip_stats","NetworkPacketStatistics_FrameUpdate",none<0,0>},
  {0x00B0CCB0,"strip_stats","RenderFrameCounters_PublishAndClear",none<0,0>},
  {0x00B13030,"strip_stats","RenderDiagnostics_SetCommandLabel",none<4,0>},

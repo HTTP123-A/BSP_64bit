@@ -1,0 +1,223 @@
+id	name	key	kind	quality	tonnes	shp	kn	L_m	sub_tonnes	sub_shp	sub_kn	source
+1	Lexington 1944	Essex	CV	hist	36380	150000	33	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+2	Hornet 1942	Yorktown	CV	hist	25500	120000	32.5	235	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+3	Hermes	Hermes	CV	hist	13700	40000	25	170	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+4	Kaiten Suicide torpedo	Kaiten	SS	hist	8.3	550	30	14.7	8.3	550	30	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Kaiten Type 1: 8.3 t, Type 93 torpedo engine 550 hp, 30 kn
+7	South Dakota 1945	SouthDakota	BB	hist	44519	130000	27.5	204	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+8	I400	I400	SS	hist	5223	7700	18.75	120	6560	2400	6.5	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: I-400 class: 6,560 t submerged, motors 2,400 shp, 6.5 kn
+9	King George V 1942	KGV	BB	hist	42076	110000	28	225	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+10	Renown 1941	Renown	BC	hist	36080	120000	30.75	240	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+11	Allen M. Sumner 1945	Sumner	DD	hist	3515	60000	34	113	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+12	LSM	LSM	LS	hist	1095	2800	13.2	62	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+13	New York 1942	NewYork	BB	hist	29000	28100	21	173	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+14	Akizuki 1944	Akizuki	DD	hist	3700	52000	33	132	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+15	Iowa 1944	Iowa	BB	hist	57540	212000	33	262	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+17	Atlanta 1942	Atlanta	CL	hist	8340	75000	32.5	165	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+18	Cleveland 1945	Cleveland	CL	hist	14131	100000	32.5	186	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+19	Northampton 1941	Northampton	CA	hist	12000	107000	32.7	177	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+20	DeRuyter 1935	DeRuyter	CL	hist	7822	66000	32	168	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+21	York 1942	York	CA	hist	10350	80000	32.25	171	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+23	Fletcher 1943	Fletcher	DD	hist	2924	60000	36.5	112	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+24	Bogue 1942	Bogue	CV	hist	13890	8500	18	141	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+25	Clemson 1930	Clemson	DD	hist	1308	26500	35	95	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+27	Elco PT 80'	ElcoPT	PT	hist	56	4050	41	24	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+30	Gato	Gato	SS	hist	1525	5400	21	93	2424	2740	8.75	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Gato class: 2,424 t submerged, 4 x GE motors 2,740 shp, 8.75 kn
+31	Cachalot	Cachalot	SS	hist	1110	3070	17	81	1650	1600	8	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Cachalot class: 1,650 t submerged, motors 1,600 shp, 8 kn
+35	US Tanker	T2	AK	hist	21880	6000	14.6	150	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+37	US Cargo Ship	C2	AK	hist	13000	6000	15.5	140	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+39	Hospital Ship	Haven	AK	hist	15400	9000	17.5	158	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+40	Higgins (us small landing craft)	LCVP	LS	hist	13.5	225	12	11	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+41	LST	LST	LS	hist	4080	1700	11.6	100	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+43	Kamikaze Boat	Shinyo	PT	hist	1.35	67	23	5.1	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+48	ASW Fletcher 1943	Fletcher	DD	hist	2924	60000	36.5	112	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+50	Akagi 1941	Akagi	CV	hist	42750	133000	31.2	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+51	Kaga 1942	Kaga_CV	CV	hist	42540	127400	28.3	240	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+52	Hiryu 1941	Hiryu	CV	hist	20570	153000	34.3	222	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+53	Soryu 1941	Soryu	CV	hist	19800	152000	34.5	222	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+57	Zuiho 1944	Zuiho	CV	hist	14200	52000	28	192	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+58	Shimakaze 1943	Shimakaze	DD	hist	3400	79240	39	126	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+59	Yamato 1942	Yamato	BB	hist	72800	150000	27	256	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+60	Kongo 1942	Kongo	BC	hist	36600	136000	30.3	219	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+61	Fuso 1943	Fuso	BB	hist	39154	75000	24.7	210	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+67	Mogami 1935	Mogami	CA	hist	13668	152000	35	198	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+68	Tone 1944	Tone	CA	hist	15443	152000	35	198	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+69	Takao 1944	Takao	CA	hist	15781	133100	34.25	201	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+70	Kuma 1938	Kuma	CL	hist	5832	90000	36	159	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+71	Agano 1945	Agano	CL	hist	8534	100000	35	172	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+73	Fubuki 1944	Fubuki	DD	hist	2400	50000	38	115	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+75	Minekaze 1920	Minekaze	DD	hist	1650	38500	39	100	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+77	Gyoriatei	Gyoraitei	PT	est	18	1840	33	18	0	0	0	ship_hist.tsv est (estimate)
+81	Type B - Kaiten version	TypeB	SS	hist	2584	12400	23.6	106	3654	2000	8	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Type B1 (I-15): 3,654 t submerged, motors 2,000 shp, 8 kn
+83	Minisub Type A	KoHyoteki	SS	hist	46	600	23	23.9	46	600	19	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Ko-hyoteki Type A: 46 t, one 600 hp motor, 19 kn submerged (ship_hist)
+85	Japanese Tanker	JpTanker	AK	est	16000	5000	16	150	0	0	0	ship_hist.tsv est (estimate)
+87	Japanese Cargo Ship	JpCargo	AK	est	10000	2500	13	132	0	0	0	ship_hist.tsv est (estimate)
+90	Daihatsu (jp small landing craft)	Daihatsu	LS	hist	21	150	8.5	14.6	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+91	SB Boat (japanese LST)	SB_LST	LS	hist	1500	2500	16	78	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+93	Type B - Normal (Seaplane) version	TypeB	SS	hist	2584	12400	23.6	106	3654	2000	8	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Type B1 (I-15): 3,654 t submerged, motors 2,000 shp, 8 kn
+193	German Type VII Submarine	TypeVII	SS	hist	769	3200	17.7	65	871	750	7.6	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Type VIIC: 871 t submerged, 2 x AEG motors 750 shp, 7.6 kn
+224	Jap Troop Transport (Strafeable)	JpTransport	AK	est	10000	6000	16	135	0	0	0	ship_hist.tsv est (estimate)
+234	US Troop Transport (Strafeable)	APA	AK	hist	14800	8500	17.7	138	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+243	Prinz Eugen 1945	PrinzEugen	CA	hist	18750	132000	32.5	200	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+252	Brooklyn 1942	Brooklyn	CL	hist	12700	100000	32.5	182	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+253	North Carolina 1945	NorthCarolina	BB	hist	44800	121000	28	217	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+254	Nagato 1944	Nagato	BB	hist	43580	82000	25	222	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+255	Yamato 1945	Yamato	BB	hist	72800	150000	27	256	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+256	Essex 1944	Essex	CV	hist	36380	150000	33	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+257	Zuikaku 1942	Zuikaku	CV	hist	32105	160000	34.2	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+258	Aoba 1943	Aoba	CA	hist	10822	102000	33.4	183	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+259	Colorado 1945	Colorado	BB	hist	35000	28900	21	190	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+260	California 1941	California	BB	hist	33190	26800	21	190	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+261	Pennsylvania 1941	Pennsylvania	BB	hist	36500	31500	21	183	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+263	Leander 1942	Leander	CL	hist	9740	72000	32.5	166	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+265	Tribal 1941	Tribal	DD	hist	2519	44000	36	112	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+266	Illustrious 1943	Illustrious	CV	hist	28600	111000	30.5	220	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+267	Queen Elizabeth 1941	QueenElizabeth	BB	hist	36500	80000	24	195	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+268	Furutaka 1942	Furutaka	CA	hist	10507	103340	33	183	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+270	Zao 1944	JapanCApaper	CA	proxy:Mogami	13668	145579	34.5	198	0	0	0	ship_hist.tsv proxy:Mogami: hull of Mogami, power by admiralty law at the game speed
+271	Taiho 1945	Taiho	CV	hist	37866	160000	33.3	253	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+273	Hayate 1945	Akizuki	DD	hist	3700	52000	33	132	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+274	Ishikari 1942	JapanCLpaper	CL	proxy:Agano	8534	83819	33	172	0	0	0	ship_hist.tsv proxy:Agano: hull of Agano, power by admiralty law at the game speed
+275	Akatsuki 1943	Akatsuki	DD	hist	2400	50000	38	115	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+276	Kagero 1944	Kagero	DD	hist	2750	52000	35	116	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+277	Harugumo 1945	Akizuki	DD	hist	3700	52000	33	132	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+278	Azuma 1945	B65	BC	hist	34800	170000	33	240	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+279	Yoshino 1945	B65	BC	hist	34800	170000	33	240	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+284	Izumo 1945	JapanSuperBB	BB	proxy:Yamato	80000	183219	27.2	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+287	Hizen 1945	JapanMidBB	BB	proxy:Nagato	45000	186583	28.2	225	0	0	0	ship_hist.tsv proxy:Nagato: hull of Nagato, power by admiralty law at the game speed
+288	Farragut 1934	Farragut	DD	hist	2335	42800	36.5	102	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+289	Shiratsuyu 1945	Shiratsuyu	DD	hist	2200	42000	34	108	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+290	Yugumo 1941	Yugumo	DD	hist	2800	52000	35	117	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+291	Hakuryu 1942	Hakuryu	CV	proxy:Malta	57000	200000	33	260	0	0	0	ship_hist.tsv proxy:Malta: hull of Malta, power by admiralty law at the game speed
+292	Ishizuchi 1943	JapanMidBB	BB	proxy:Nagato	45000	173030	27.5	225	0	0	0	ship_hist.tsv proxy:Nagato: hull of Nagato, power by admiralty law at the game speed
+293	Myoko 1945	Myoko	CA	hist	15933	130000	34	201	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+294	New Orleans 1944	NewOrleans	CA	hist	12463	107000	32.7	176	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+295	Baltimore 1944	Baltimore	CA	hist	17031	120000	33	202	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+296	Gleaves 1945	Gleaves	DD	hist	2575	50000	35	105	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+297	Pensacola 1944	Pensacola	CA	hist	11512	107000	32.5	177	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+298	Independence 1945	Independence	CV	hist	15100	100000	31.6	183	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+299	Somers 1940	Somers	DD	hist	2767	52000	37	114	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+300	Ryujo 1944	Ryujo	CV	hist	12732	65000	29	176	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+301	Admiral 1941	Hood	BC	hist	47430	144000	31	262	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+302	Midway 1945	Midway	CV	hist	59901	212000	33	274	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+304	Ise 1945	Ise	BB	hist	40444	80000	25.3	216	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+305	Miya 1945	JapanCLpaper	CL	proxy:Agano	8534	83819	33	172	0	0	0	ship_hist.tsv proxy:Agano: hull of Agano, power by admiralty law at the game speed
+306	Hatsuharu 1933	Hatsuharu	DD	hist	2000	42000	36.5	107	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+307	Siegfried 1945	O_class	BC	hist	35700	176000	33.5	248	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+308	Gearing 1945	Gearing	DD	hist	3460	60000	35	116	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+309	Mahan 1941	Mahan	DD	hist	2103	49000	36.5	102	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+310	Colorado 1944	Colorado	BB	hist	35000	28900	21	190	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+311	Amagi 1944	AmagiBC	BC	hist	47000	131200	30	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+314	Nevada 1941	Nevada	BB	hist	30500	25000	20.5	175	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+315	Colorado 1941	Colorado	BB	hist	35000	28900	21	190	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+321	South Dakota 1920	US_BBslow	BB	proxy:Colorado	35000	48760	25	190	0	0	0	ship_hist.tsv proxy:Colorado: hull of Colorado, power by admiralty law at the game speed
+332	Yamazakura 1945	Shiratsuyu	DD	hist	2200	42000	34	108	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+335	Maya 1944	Takao	CA	hist	15781	133100	34.25	201	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+337	Kano 1945	JapanCLpaper	CL	proxy:Agano	8534	100001	35	172	0	0	0	ship_hist.tsv proxy:Agano: hull of Agano, power by admiralty law at the game speed
+338	Austin 1945	Atlanta	CL	hist	8340	75000	32.5	165	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+345	LST (Strafeable)	LST	LS	hist	4080	1700	11.6	100	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+346	Shimotsuke 1945	JapanSuperBB	BB	proxy:Yamato	80000	180000	27	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+347	Haruna 1945	Kongo	BC	hist	36600	136000	30.3	219	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+348	Lexington 1945	US_BBfast	BB	proxy:Iowa	57540	212002	33	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+349	Otenjo 1943	JapanCLpaper	CL	proxy:Agano	8534	95775	34.5	172	0	0	0	ship_hist.tsv proxy:Agano: hull of Agano, power by admiralty law at the game speed
+351	Tajima 1944	JapanMidBB	BB	proxy:Nagato	45000	130000	25	225	0	0	0	ship_hist.tsv proxy:Nagato: hull of Nagato, power by admiralty law at the game speed
+352	Kamikaze 1944	Kamikaze	DD	hist	1720	38500	37.25	100	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+353	Fletcher 1945	Fletcher	DD	hist	2924	60000	36.5	112	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+355	Des Moines 1945	DesMoines	CA	hist	20934	120000	33	213	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+356	Z39 1944	Z1936A	DD	hist	3691	70000	36	121	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+357	Karasawa 1945	Myoko	CA	hist	15933	130000	34	201	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+358	Myogi 1944	JapanMidBB	BB	proxy:Nagato	45000	173030	27.5	225	0	0	0	ship_hist.tsv proxy:Nagato: hull of Nagato, power by admiralty law at the game speed
+359	Sakawa 1945	Agano	CL	hist	8534	100000	35	172	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+360	Hyuga 1943	Ise	BB	hist	40444	80000	25.3	216	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+362	Mutsuki 1944	Mutsuki	DD	hist	1772	38500	37.25	100	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+363	Ibuki 1944	Ibuki	CA	hist	14828	152000	35	198	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+364	Sims 1941	Sims	DD	hist	2313	50000	35	104	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+365	Wichita 1944	Wichita	CA	hist	13015	100000	33	182	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+366	Benham 1941	Benham	DD	hist	2250	50000	36	102	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+367	Benson 1941	Gleaves	DD	hist	2575	50000	35	105	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+368	Omaha 1942	Omaha	CL	hist	9508	90000	35	169	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+369	Shinano 1944	JapanSuperBB	BB	proxy:Yamato	80000	246913	30	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+372	Kaga 1944	TosaBB	BB	hist	44000	91000	26.5	232	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+373	Oyodo 1945	Oyodo	CL	hist	11433	110000	35	189	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+374	Kurama	JapanCApaper	CA	proxy:Mogami	13668	145579	34.5	198	0	0	0	ship_hist.tsv proxy:Mogami: hull of Mogami, power by admiralty law at the game speed
+377	Buffalo 1944	Baltimore	CA	hist	17031	120000	33	202	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+378	Phelps 1944	Porter	DD	hist	2597	50000	37	114	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+380	Portland 1945	Portland	CA	hist	12775	107000	32.7	180	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+381	Fletcher 1943	Fletcher	DD	hist	2924	60000	36.5	112	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+382	Louisiana 1945	US_BBfast	BB	proxy:Iowa	57540	193309	32	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+383	Nagara 1944	Nagara	CL	hist	5800	90000	36	159	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+384	Sendai 1938	Sendai	CL	hist	6500	90000	35.3	159	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+386	Adatara	JapanMidBB	BB	proxy:Nagato	45000	272630	32	225	0	0	0	ship_hist.tsv proxy:Nagato: hull of Nagato, power by admiralty law at the game speed
+387	Tilman 1945	US_BBslow	BB	proxy:Colorado	35000	48760	25	190	0	0	0	ship_hist.tsv proxy:Colorado: hull of Colorado, power by admiralty law at the game speed
+388	Shikishima 1945	JapanSuperBB	BB	proxy:Yamato	80000	246913	30	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+389	Montana 1945	Montana	BB	hist	70965	172000	28	274	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+390	Alaska 1944	Alaska	BC	hist	34253	150000	33	241	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+391	Kitakami 1945	Kuma	CL	hist	5832	90000	36	159	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+547	United States 1955	UnitedStates	CV	hist	83250	280000	33	312	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+794	Maine 1945	US_BBfast	BB	proxy:Iowa	57540	212002	33	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+812	Shinano 1945	Shinano_CV	CV	hist	71890	150000	27	256	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+814	Type B - No Seaplane version	TypeB	SS	hist	2584	12400	23.6	106	3654	2000	8	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Type B1 (I-15): 3,654 t submerged, motors 2,000 shp, 8 kn
+839	Roma 1943	Roma	BB	hist	45963	128000	30	224	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+840	Piemonte 1964	Piemonte	CA	proxy:Zara	14300	119051	34.5	180	0	0	0	ship_hist.tsv proxy:Zara: hull of Zara, power by admiralty law at the game speed
+841	I400	I400	SS	hist	5223	7700	18.75	120	6560	2400	6.5	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: I-400 class: 6,560 t submerged, motors 2,400 shp, 6.5 kn
+842	Richelieu 1945	Richelieu	BB	hist	47548	150000	30	242	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+843	Jean Bart 1955	Richelieu	BB	hist	47548	150000	30	242	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+870	Graf Spee 1939	GrafSpee	CA	hist	16020	54000	28.5	181	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+872	Clausewitz 1945	Clausewitz	BC	proxy:Alaska	34253	136775	32	241	0	0	0	ship_hist.tsv proxy:Alaska: hull of Alaska, power by admiralty law at the game speed
+873	Friedrich Der Grosse 1940	H39	BB	hist	62600	165000	30	266	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+874	Zerstorer 1938A/Ac 1945	Z1936A	DD	hist	3691	70000	36	121	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+875	Graf Zeppelin 1945	GrafZeppelin	CV	hist	33550	200000	33.8	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+879	Grosser Kurfurst 1945	H41	BB	proxy:H39	76000	164999	30	275	0	0	0	ship_hist.tsv proxy:H39: hull of H39, power by admiralty law at the game speed
+880	Hindenburg 1945	Hindenburg	CA	proxy:PrinzEugen	18750	120187	31.5	200	0	0	0	ship_hist.tsv proxy:PrinzEugen: hull of PrinzEugen, power by admiralty law at the game speed
+881	Type 1934 1945	Z1934	DD	hist	3156	70000	38	114	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+882	Nurnberg 1943	Nurnberg	CL	hist	8380	66000	32	170	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+883	Raiju 1945	US_BBfast	BB	proxy:Iowa	57540	193305	32	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+884	Scharnhorst 1943	Scharnhorst	BC	hist	38100	160000	31	226	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+885	German Type XXI Submarine	TypeXXI	SS	hist	1621	4000	15.6	75	1819	4400	17.2	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Type XXI: 1,819 t submerged, 2 x SSW GU365 4,400 PS, 17.2 kn; surfaced shp = submerged plant x (kn / sub_kn)^3 x 2 (wave-limited hull, not the plant)
+886	Louisiana 1945	US_BBfast	BB	proxy:Iowa	57540	212002	33	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+888	Moskva 1948	Stalingrad	BC	hist	42300	280000	35	260	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+889	Hannover 1946	H41	BB	proxy:H39	76000	164999	30	275	0	0	0	ship_hist.tsv proxy:H39: hull of H39, power by admiralty law at the game speed
+890	Yorktown 1944	Essex	CV	hist	36380	150000	33	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+940	Iowa 1945	Iowa	BB	hist	57540	212000	33	262	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+941	Lothringen 1944	Lothringen	CV	proxy:Essex	36000	150000	33	245	0	0	0	ship_hist.tsv proxy:Essex: hull of Essex, power by admiralty law at the game speed
+942	Bismarck 1942	Bismarck	BB	hist	50300	150170	30	241	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+943	JS SakojoHime 1962	JapanSuperBB	BB	proxy:Yamato	80000	180000	27	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+944	Sovetsky Soyuz 1949	SovetskySoyuz	BB	hist	65150	201000	28	260	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+945	Aki 1945	JapanSuperBB	BB	proxy:Yamato	80000	180000	27	270	0	0	0	ship_hist.tsv proxy:Yamato: hull of Yamato, power by admiralty law at the game speed
+946	Charles F. Adams 1962	CFAdams	DDG	hist	4526	70000	33	131	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+947	Georgia 1945	US_BBfast	BB	proxy:Iowa	57540	193309	32	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+948	Ushakov 1950	SovetskySoyuz	BB	hist	65150	201000	28	260	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+950	Henri IV 1957	HenriIV	CA	proxy:Algerie	13900	101330	33	186	0	0	0	ship_hist.tsv proxy:Algerie: hull of Algerie, power by admiralty law at the game speed
+951	Gneisenau 1942	Scharnhorst	BC	hist	38100	160000	31	226	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+952	Tirpitz 1942	Bismarck	BB	hist	50300	150170	30	241	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+953	Type 1936C 1944	Z1936A	DD	hist	3691	70000	36	121	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+954	Weser 1943	Weser	CV	proxy:Yorktown	25000	120000	32.5	210	0	0	0	ship_hist.tsv proxy:Yorktown: hull of Yorktown, power by admiralty law at the game speed
+955	Arkansas 1945	Arkansas	BB	hist	26100	28000	21	171	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+956	Puerto Rico 1949	PuertoRico	BC	proxy:Alaska	34253	150001	33	241	0	0	0	ship_hist.tsv proxy:Alaska: hull of Alaska, power by admiralty law at the game speed
+957	Enterprise 1945	Essex	CV	hist	36380	150000	33	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+958	Java 1933	Java	CL	hist	8208	73000	31	153	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+959	Vampire 1939	Vampire	DD	hist	1490	27000	34	94	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+960	Renown 1944	Renown	BC	hist	36080	120000	30.75	240	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+961	Conqueror class 1945	US_BBfast	BB	proxy:Iowa	57540	212000	33	262	0	0	0	ship_hist.tsv proxy:Iowa: hull of Iowa, power by admiralty law at the game speed
+962	Malta class 1945	Malta	CV	est	57700	200000	33	270	0	0	0	ship_hist.tsv est (estimate)
+963	Yubari 1944	Yubari	CL	hist	4000	57900	35.5	137	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+964	Katori 1940	Katori	CL	hist	6180	8000	18	130	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+965	Hosho 1945	Hosho	CV	hist	10797	30000	25	165	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+966	Haruna 1945	Kongo	BC	hist	36600	136000	30.3	219	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+967	Akagi 1941	Akagi	CV	hist	42750	133000	31.2	250	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+968	Liberty Ship	Liberty	AK	hist	14245	2500	11	134	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+969	Arleigh Burke DDG-51	ArleighBurke	DDG	hist	9200	100000	31	143	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+971	Burke missile test	ArleighBurke	DDG	hist	9200	100000	31	143	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+974	Typhoon (Project 941)	Typhoon	SS	hist	23200	100000	22.2	170	48000	100000	27	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Project 941: 48,000 t submerged, 2 x OK-650 plants 100,000 shp, 27 kn; surfaced shp = submerged plant x (kn / sub_kn)^3 x 2 (wave-limited hull, not the plant)
+975	Liberty Troop Transport	Liberty	AK	hist	14245	2500	11	134	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+976	Liberty Tanker	Liberty	AK	hist	14245	2500	11	134	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+977	Project 1164 Slava	Slava	CG	hist	11490	110000	32	176	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+978	Ticonderoga CG-47	Ticonderoga	CG	hist	9800	80000	32.5	161	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+979	Type 055 Nanchang	Type055	DDG	est	13000	150000	30	170	0	0	0	ship_hist.tsv est (estimate)
+982	Project 1144 Kirov	Kirov	CG	hist	28000	140000	32	230	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+984	Iowa 1984 New Jersey	Iowa	BB	hist	57540	212000	33	262	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+985	Oliver Hazard Perry FFG-7	Perry	FFG	hist	4100	41000	29	125	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+986	Akula (Project 971)	Akula	SS	hist	8140	2006	10	108	12770	43000	35	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Project 971: 12,770 t submerged, OK-650B plant 43,000 shp, 35 kn (ship_hist); surfaced shp = submerged plant x (kn / sub_kn)^3 x 2 (wave-limited hull, not the plant)
+987	Kilo (Project 877)	Kilo	SS	hist	2300	2402	10	70	3950	5900	17	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %); submerged: Project 877: 3,950 t submerged, main motor 5,900 shp, 17 kn; surfaced shp = submerged plant x (kn / sub_kn)^3 x 2 (wave-limited hull, not the plant)
+1012	Kongo DDG-173	KongoDDG	DDG	hist	9485	100000	30	150	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+1022	Sa'ar 5 INS Lahav	Saar5	FFG	hist	1227	30000	33	80	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)
+1023	Steregushchiy (Project 20380)	Steregushchiy	FFG	hist	2220	24000	26	96	0	0	0	ship_hist.tsv hist (Wikipedia / navypedia / NavWeaps, +-5 %)

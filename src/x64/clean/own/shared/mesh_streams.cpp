@@ -61,7 +61,7 @@ void releaseAll(void* mesh) {                                             // as 
     const s32 n = std::min(s->count, kMaxVertexStreams);
     for (s32 i = 0; i < std::min(n, kInlineVertexStreams); ++i) {        // B73EC0: one user less, the slot keeps its word (the object ends)
         auto* stream = s->inside[i].get();
-        if (stream && _InterlockedDecrement(reinterpret_cast<long*>(&stream->users)) == 0) callVirtual(stream, 0);
+        if (stream && _InterlockedDecrement(reinterpret_cast<WinLong*>(&stream->users)) == 0) callVirtual(stream, 0);
     }
     if constexpr (kExtra > 0) {
         Extra mine;

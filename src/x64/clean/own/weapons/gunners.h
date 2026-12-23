@@ -3,7 +3,10 @@
 #include "aiming.h"
 #include "own/ships/unit_state.h"
 #include "own/weapons/director/state/settings.h"
+#include "realism.h"
 #include "sectors.h"
+#include "aa/aa_gun.h"
+#include "missiles/missile_flight.h"
 
 namespace weapon_cpp::gunners {
 using namespace aiming;
@@ -58,10 +61,85 @@ inline bool isWorthFiring(const Gun* gun, float distance, const Angles& wanted) 
     if (distance >= gun->ammunition->shot->range * 0.9f) return false;
     return gapBetween(gun->now.yaw, wanted.yaw) + gapBetween(gun->now.pitch, wanted.pitch) < 5.0f * kDegree;
 }
+// ---- ours ([aa] ciws=1, aa/aa_rules.h): a CIWS is its own fire control, whoever steers the ship. It looks at the enemy's missiles in flight
+// (missile_flight.h) and the enemy planes its side sees, takes the most dangerous one in its reach (missiles first, soonest there), aims
+// exactly (radar: no crew error) and fires; after a change of target it waits ciws_switch seconds. The kill of a missile stays the
+// SmartCIWS script's (smartweapons.lua luaCIWSControl): this gun shows it and shoots at planes.
+struct CiwsMemory { std::atomic<uint64_t> key{0}; std::atomic<float> since{0.0f}; };
+inline CiwsMemory& ciwsMemoryOf(const Gun* gun) {
+    static CiwsMemory memory[aafire::kSlots];
+    return memory[aafire::slotOf(reinterpret_cast<uintptr_t>(gun))];
+}
+inline bool isFlyingEnemy(const Actor* other, int32_t side) {
+    return other != nullptr && other->dead == 0 && isKind(other, kUnit) && (isKind(other, kPlane) || isKind(other, kFlyingE) || isKind(other, kFlyingC)) &&
+           areHostile(side, other->side);
+}
+inline aafire::V3 v3(const Vec3& v) { return {v.x, v.y, v.z}; }
+inline void ciwsStep(Gun* gun, Unit* unit) {
+    const ShotClass* const shot = gun->ammunition->shot;
+    if (shot == nullptr || unit == nullptr) return;
+    const aafire::Settings& s = aafire::settings();
+    const float reach = shot->range * 0.9f;
+    const Vec3 here = positionOf(gun);
+    constexpr int kMost = 96;
+    aafire::Threat threats[kMost];
+    Vec3 points[kMost];
+    uint64_t keys[kMost];
+    int n = 0;
+    weapons::missile::ShotView views[48];
+    const int missiles = weapons::missile::missilesInFlight(views, 48);
+    for (int i = 0; i < missiles && n < kMost; ++i) {
+        const weapons::missile::ShotView& m = views[i];
+        if (!areHostile(unit->side, m.side)) continue;
+        const Vec3 at{m.x, m.y, m.z}, gap = at - here;
+        const float flat2 = m.fx * m.fx + m.fz * m.fz, d = lengthOf(gap);
+        const Vec3 velocity = flat2 > 1e-6f ? Vec3{m.fx, 0.0f, m.fz} * (s.ciwsMissileSpeed / rootOf(flat2)) : Vec3{0, 0, 0};
+        threats[n] = {true, d, aafire::timeToArrive(v3(gap), v3(velocity))};
+        points[n] = at + velocity * (shot->speed > 1.0f ? d / shot->speed : 0.0f);
+        keys[n++] = 0x8000000000000000ull | static_cast<uint64_t>(m.id);
+    }
+    for (const SeenNode* node = knowledgeOf(unit->side)->flying; node != nullptr && n < kMost; node = node->next) {
+        Actor* const other = node->seen->unit;
+        if (!isFlyingEnemy(other, unit->side)) continue;
+        const Vec3 gap = positionOf(other) - here;
+        if (lengthOf(gap) > reach * 1.5f) continue;
+        const Aim aim = aimAhead(gun, unit, other);
+        threats[n] = {false, aim.distance, aafire::timeToArrive(v3(gap), v3(velocityOf(other) - velocityOf(unit)))};
+        points[n] = aim.point;
+        keys[n++] = reinterpret_cast<uintptr_t>(other);
+    }
+    const int pick = aafire::ciwsPick(threats, n, reach);
+    if (pick < 0) { trigger(gun, false); return; }
+    CiwsMemory& memory = ciwsMemoryOf(gun);
+    const float now = gameTime();
+    if (memory.key.exchange(keys[pick]) != keys[pick]) memory.since.store(now);
+    Angles wanted = anglesFromMuzzle(gun, points[pick]);
+    if (wanted.pitch < -0.05f) wanted.pitch = -0.05f;                        // sea skimmers: not into the water
+    const bool turned = setTarget(gun, wanted);
+    const bool settled = !(now >= memory.since.load()) || now - memory.since.load() >= s.ciwsSwitch;
+    const bool onTarget = gapBetween(gun->now.yaw, wanted.yaw) + gapBetween(gun->now.pitch, wanted.pitch) < 3.0f * kDegree;
+    trigger(gun, turned && settled && onTarget && !isLocked(gun, kLockGuns));
+}
+inline float threatSecondsAt(const void* unit, const void* target) {
+    Entity* const u = static_cast<Entity*>(const_cast<void*>(unit));
+    Entity* const t = static_cast<Entity*>(const_cast<void*>(target));
+    if (u == nullptr || t == nullptr) return 1.0e9f;
+    return aafire::timeToArrive(v3(positionOf(t) - positionOf(u)), v3(velocityOf(t) - velocityOf(u)));
+}
+inline bool isCiwsGunAt(const void* gun) { return gun != nullptr && aafire::settings().ciws && isCiwsGun(static_cast<const Gun*>(gun)); }
+inline const bool kAaHooks = [] {
+    aafire::hooks().settings = &aafire::iniSettings;
+    aafire::hooks().log = &aafire::logLine;
+    aafire::hooks().threatSeconds = &threatSecondsAt;
+    aafire::hooks().isCiws = &isCiwsGunAt;
+    return true;
+}();
+
 inline void __fastcall bulletCrewStep(BulletCrew* crew, Edx, float dt) {
     dropBadTarget(crew);
     Gun* const gun = crew->gun;
     rest(crew, dt, gun);
+    if (gun != nullptr && aafire::settings().ciws && isCiwsGun(gun)) { ciwsStep(gun, crew->unit); return; }   // ours: whoever steers
     if (!computerAims(crew) || gun == nullptr) return;
     Actor* const target = targetOf(crew);
     if (target == nullptr) return;
@@ -92,6 +170,14 @@ inline float overTheWaves(float pitch, const Actor* target) {
     if (isKind(target, kPlane)) return 0.0f;
     return pitch < kLow ? pitch - (pitch - kLow) * 0.5f : pitch;
 }
+// ours ([realism] open_fire=1, realism.h): the share of its range at which the AI's guns of this ship open fire on ships (1 = all of it)
+inline float openFireShare(const Unit* unit, const Actor* target) {
+    if (!realism::settings().openFire || unit == nullptr || target == nullptr || !isKind(target, kShip)) return 1.0f;
+    const bool cruiser = isKind(unit, realism::kCruiserKind);
+    const uint8_t* const cls = reinterpret_cast<const uint8_t*>(static_cast<const UnitClass*>(unit->cls));
+    const bool heavy = cruiser && cls != nullptr && cls[0x808] != 0;                     // VehicleClass +808h (ai/units.h isHeavyCruiser, ?)
+    return realism::openFireShare(realism::typeOf(isKind(unit, realism::kDestroyerKind), cruiser, heavy, isKind(unit, realism::kBattleShipKind)));
+}
 inline void __fastcall shellCrewStep(ShellCrew* crew, Edx, float dt) {
     dropBadTarget(crew);
     Gun* const gun = crew->gun;
@@ -105,7 +191,7 @@ inline void __fastcall shellCrewStep(ShellCrew* crew, Edx, float dt) {
     setTarget(gun, wanted);
     if (gun->lastShotTime > crew->errorSince) newError(crew);                // another one after every shot
     const ShotClass* const shell = gun->ammunition->shot;
-    const bool inRange = aim.distance > shell->minRange && aim.distance < shell->range;
+    const bool inRange = aim.distance > shell->minRange && aim.distance < shell->range * openFireShare(crew->unit, target);
     const bool onTarget = gapBetween(gun->now.yaw, wanted.yaw) < kDegree && gapBetween(gun->now.pitch, wanted.pitch) < kDegree;
     trigger(gun, inRange && onTarget && !isLocked(gun, kLockGuns));
 }

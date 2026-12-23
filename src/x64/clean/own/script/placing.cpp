@@ -1,5 +1,6 @@
 // placing.cpp - script functions that put units somewhere, take them away, select them, ask about the border of the map, and the repair of ships.
 #include "own/scene/map_edge.h"
+#include "own/weapons/scale_fire.h"
 #include "own/ships/repair_orders.h"
 #include "../shared/owners.h"
 #include "call.h"
@@ -189,7 +190,7 @@ void getBorderZone(Call& call) {
 }
 // GetBorderCross(unit or place, direction in degrees) -> where the way leaves the map. With a unit the direction counts from its heading
 void getBorderCross(Call& call) {
-    constexpr float kFar = 50000.0f;                                         // metres
+    const float kFar = ::scale_fire::settings().bigMap ? ::scale_fire::kBigBorderReach : ::scale_fire::kBorderReach;   // metres; ours [scale_fire] big_map: maps up to 200 km
     const Vec3 from = placeArgument(call, 0);
     float angle = call.number(1) * kRadians;
     if (Unit* const unit = call.isUnit(0) ? call.object(0) : nullptr) {

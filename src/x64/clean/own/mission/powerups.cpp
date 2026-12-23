@@ -19,7 +19,7 @@ void refreshMenu() {
 
 // ---- classes
 static void drop(Ref<game::CountedObject>& picture) {
-    if (game::CountedObject* shown = picture.get(); shown && _InterlockedDecrement(reinterpret_cast<long*>(&shown->users)) == 0) callVirtual(shown, 0);
+    if (game::CountedObject* shown = picture.get(); shown && _InterlockedDecrement(reinterpret_cast<WinLong*>(&shown->users)) == 0) callVirtual(shown, 0);
     picture = {};
 }
 void PowerupClass::Party::destroy() {

@@ -2,6 +2,8 @@
 // a LightningModel makes its flashes itself: short branches that go on from each other, and a bolt down to the horizon below them.
 #include "effect_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../../../renderer/src/host_dx11/weather_fx_packet.h"   // V4 (22/12): the flash for the renderer (weatherfx::g_flash), thunder delay
+namespace ultra { int IniInt(const char*, const char*, int); }
 
 namespace effects {
 namespace {
@@ -270,11 +272,45 @@ bool stepStorm(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) { 
     if (storm->sinceFlash > storm->flashSeconds) storm->hide();
     return strikes;
 }
-void destroyStorm(Storm* storm) { storm->destroy(); }
+// ---- V4 (22/12, visual_realism_1222.md brief 4): the flash for the renderer and thunder that comes distance / 343 m/s after it
+// The game played the thunder at the moment of the strike, 200-1500 m away whatever the distance of the flash (500-2000 m). Now stepStorm keeps
+// the strike's thunder (where it sounds, as before) and lets the caller play it only when sound from the flash would arrive: 1.5-5.8 s later.
+// [weather] thunder_delay=0 in bsp_ultra.ini: as before (at once). The flash itself (brightness, direction, age) goes to weatherfx::g_flash.
+weatherfx::ThunderQueue<Vec3> g_thunder;                                  // a strike comes every few seconds: 8 waiting is plenty
+bool thunderDelayed() { static const bool on = ultra::IniInt("weather", "thunder_delay", 1) != 0; return on; }
+void noteFlash(const Storm& storm, const StormCamera& camera, float brightness) {
+    const Vec3 eye = camera.world().place.v, at = storm.node()->world().place.v;
+    Vec3 way = at - eye;
+    const float metres = length(Vec3{way.x, 0.0f, way.z});
+    way.y += 400.0f;                                                      // the light is the cloud base above the strike (showLight: 500 m above it)
+    const Vec3 dir = unitOrNothing(way);
+    auto& f = weatherfx::g_flash;
+    f.peak = std::clamp(brightness, 0.0f, 1.0f); f.age = 0.0f; f.dirX = dir.x; f.dirY = dir.y; f.dirZ = dir.z; f.distance = metres; ++f.count;
+}
+bool stepStormDelayed(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) {
+    weatherfx::g_flash.age += seconds; ++weatherfx::g_flash.steps;
+    const u32 before = storm->flashesLeft;
+    Vec3 strikeSound{};
+    const bool strikes = stepStorm(storm, camera, seconds, &strikeSound);
+    if (strikes) {
+        noteFlash(*storm, *camera, 1.0f);
+        if (!thunderDelayed()) { *sound = strikeSound; return true; }
+        const Vec3 eye = camera->world().place.v, at = storm->node()->world().place.v;
+        g_thunder.push(storm, length(Vec3{at.x - eye.x, 0.0f, at.z - eye.z}), strikeSound);
+    } else if (storm->flashesLeft < before) {                             // a flicker of the same strike (only that branch counts down): dimmer each time (showLight 4 - 0.5 k)
+        noteFlash(*storm, *camera, (4.0f - static_cast<float>(Storm::kFlashes - static_cast<int>(before)) * 0.5f) / 4.0f);
+    }
+    return thunderDelayed() && g_thunder.due(storm, seconds, sound);
+}
+void destroyStorm(Storm* storm) {
+    g_thunder.drop(storm);
+    weatherfx::g_flash.peak = 0.0f;
+    storm->destroy();
+}
 
 x32::Rep rows[] = {
     {0xBC04C0, "weather_lightning", "destroyStorm", GAME_MEMBER(destroyStorm)},
-    {0xBC0510, "weather_lightning", "stepStorm", GAME_MEMBER(stepStorm)},
+    {0xBC0510, "weather_lightning", "stepStorm", GAME_MEMBER(stepStormDelayed)},
     {0xBC66B0, "weather_lightning", "writeFlash", GAME_STDCALL(writeFlash)},
     {0xBC6FA0, "weather_lightning", "drawLightning", GAME_MEMBER(drawLightning)},
     {0xBC7170, "weather_lightning", "stepAndDraw", GAME_MEMBER(stepAndDraw)},
@@ -285,7 +321,7 @@ x32::Rep rows[] = {
     {0xBC93E0, "weather_lightning", "constructLightning", GAME_MEMBER(constructLightning)},
 };
 extern "C" const x32::Fn k3a_00BC93E0 = GAME_MEMBER(constructLightning); extern "C" void k3_00BC93E0(x32::Cpu& c) { k3a_00BC93E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BC0510 = GAME_MEMBER(stepStorm); extern "C" void k3_00BC0510(x32::Cpu& c) { k3a_00BC0510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC0510 = GAME_MEMBER(stepStormDelayed); extern "C" void k3_00BC0510(x32::Cpu& c) { k3a_00BC0510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC8380 = GAME_MEMBER(destroyLightning); extern "C" void k3_00BC8380(x32::Cpu& c) { k3a_00BC8380(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

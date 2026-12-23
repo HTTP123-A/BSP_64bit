@@ -1,6 +1,7 @@
 // markers.cpp - the marks that the HUD draws around units: a box around a unit in view, an arrow at the edge of the screen for the others, with name, distance and health.
 #include "../../shared/owners.h"
 #include "marker_types.h"
+#include "../../weapons/scale_fire.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -64,7 +65,7 @@ void writeDistance(void*, String* to, const Unit* unit) {                 // "3.
     float distance = distanceTo(unit, owners::playerObject<hot::Ref<Unit>>().get());
     if (distance == 0) return;
     const bool inMiles = global<u8>(exe::var::settingsObject + 8) != 0;
-    distance /= inMiles ? 185.2f : 100.0f;
+    distance /= ::scale_fire::tenthDivisor(inMiles);                       // the game's 100 / 185.2; ours [scale_fire] shown_metres_per_km=500: 50 / 92.6
     const s32 all = static_cast<s32>(distance);
     s32 whole = all / 10, tenths = all % 10;
     if (distance - static_cast<float>(all) > 0.5f) ++tenths;

@@ -456,26 +456,69 @@ u32 tick(State* self, float seconds) {
 // than the push-over distance, then turns back in. Only the heading command is ours before the glide; height and power stay the exe's.
 constexpr char kModule[] = "ai_bot_state_dive_bomb_aim_glide_tick";
 struct DiveTask {                                                       // BotTaskDiveBomb (9C7710)
-    u8 unknown000[0x310]; u32 state;                                    // 310 the state that runs now (its address)
+    u8 unknown000[0x2E4]; s32 phaseShown; u8 unknown2E8[0x28]; u32 state;   // 2E4; 310 the state that runs now (its address)
     u8 unknown314[0xE4]; u8 approach[0xF8];                             // 3F8 the approach block, the Bot of the states (+4 plane, +18 steering, +1C controls)
-    u8 leader[0x3C]; u8 wingman[0x208];                                 // 4F0, 52C the first state (BotTaskDiveBomb_Construct: by the flight leader test)
+    u8 leader[0x3C]; u8 wingman[0x98]; u8 lost[0xA0]; u8 unknown664[0xD0];   // 4F0, 52C the first state (BotTaskDiveBomb_Construct: by the flight leader test); 5C4
     u8 aimDive[0x20]; u8 glide[0x24]; u8 flyAbove[0x24]; u8 turnDown[0x20]; u8 attackRun[4];   // 734 aimdive, 754 aimglide, 778 flyabove, 79C turndown, 7BC attackrun
 };
 static_assert(offsetof(DiveTask, state) == 0x310 && offsetof(DiveTask, approach) == 0x3F8 && offsetof(DiveTask, aimDive) == 0x734);
 static_assert(offsetof(DiveTask, leader) == 0x4F0 && offsetof(DiveTask, wingman) == 0x52C);
+static_assert(offsetof(DiveTask, phaseShown) == 0x2E4 && offsetof(DiveTask, lost) == 0x5C4);
+struct DiveApproach {                                                   // the approach block (task + 3F8), as the dive task's tick 9C8790 uses it
+    u8 unknown00[0x2C]; s32 rounds; u8 unknown30[0x7C]; float rangeHi; u8 unknownB0[4]; float rangeOut;   // 2C (424), AC (4A4), B4 (4AC)
+    u8 unknownB8[0x14]; s32 phase; u8 inRange;                         // CC (4C4), D0 (4C8): the approach's "attack" flag of the transition rule
+};
+static_assert(offsetof(DiveApproach, rounds) == 0x2C && offsetof(DiveApproach, rangeHi) == 0xAC && offsetof(DiveApproach, rangeOut) == 0xB4);
+static_assert(offsetof(DiveApproach, phase) == 0xCC && offsetof(DiveApproach, inRange) == 0xD0 && sizeof(DiveApproach) <= 0xF8);
+struct PlaneStores { u8 unknown000[0x72C]; u8 stores[4]; };            // the plane's stores: an object with a table, slot 14 the tail's test
 static_assert(offsetof(DiveTask, glide) == 0x754 && offsetof(DiveTask, flyAbove) == 0x778 && offsetof(DiveTask, turnDown) == 0x79C);
 static_assert(offsetof(DiveTask, attackRun) == 0x7BC);
 struct Approach { u32 table; Ref<Plane> plane; u8 unknown08[0x10]; Ref<Steering> steering; u32 controls; u8 unknown20[0x28]; Ref<Target> ship; };   // 4, 18, 1C, 48
 static_assert(offsetof(Approach, plane) == 4 && offsetof(Approach, steering) == 0x18 && offsetof(Approach, controls) == 0x1C);
 static_assert(offsetof(Approach, ship) == 0x48);
 struct PushMemo { float time, x, z, vx, vz; bool extend, back; };
+template <size_t N> bool is(u32 state, const u8 (&part)[N]) { return state == addressOf(part); }   // the task runs this state
+constexpr int kTickSlot = 3, kStoresSlot = 14;                         // table slots: a state's tick (+C); the stores' test of the tail (+38)
+constexpr s32 kPhaseNone = 255;                                         // the exe's tick writes it before the approach update
+constexpr double kRangeBand = 100.0;                                    // the exe's D7A220: the formation's near range = far - 100
+
+// 9C8790 as the exe's, for our glide: the approach update, the formation's ranges, the transition rule with the approach's attack flag
+// held, the state's tick, the tail. The exe's rule takes an attacking state back to the formation when the approach's flag is off,
+// which it is beyond ~1100-1200 m from the target: ATK_B24a, every Kate pushed at ~1900 m (or extending from too close) was put back
+// into the formation the next tick, before our glide's tick ran, and dived nowhere in 6 min. The rule's other ways out (target lost,
+// the states' own ends) stay.
+void glideTick(DiveTask* self, float seconds, Plane* plane) {
+    DiveApproach* approach = reinterpret_cast<DiveApproach*>(self->approach);   // the block inside the task (game memory)
+    approach->phase = kPhaseNone;
+    call(fn::render::BotTaskDiveBombApproach_Update, self->approach, {seconds, 1u});   // 1: a diving state
+    const float far = approach->rangeHi, near = float(double(far) - kRangeBand);
+    call(fn::other::BSP_BotStateMoveTo_SetRanges, self->leader, {near, far, approach->rangeOut});
+    approach->inRange = 1;
+    call(fn::weapons::BSP_BotTaskDiveBomb_UpdateStateTransition, self, {seconds});
+    callVirtual(x32::gp<u32>(self->state), kTickSlot, {seconds});
+    self->phaseShown = approach->phase;
+    const u32 state = self->state;
+    const bool attacking = is(state, self->aimDive) || is(state, self->glide) || is(state, self->attackRun) ||
+                           is(state, self->flyAbove) || is(state, self->turnDown) || is(state, self->lost);
+    if (approach->rounds > 0 && !attacking && callVirtual<bool>(reinterpret_cast<PlaneStores*>(plane)->stores, kStoresSlot)) {
+        call<s32>(fn::planes::releaseOrdnance, plane);
+        --approach->rounds;
+    }
+}
 std::unordered_map<const DiveTask*, PushMemo>& pushMemos() { static std::unordered_map<const DiveTask*, PushMemo> m; return m; }
 
 // 9C8790 (the dive task's tick: approach, transition, the state's tick) and then our push-over
 void diveTaskTick(DiveTask* self, float seconds) {
     static const x32::Fn beside = attack_ctl::rowBeside(fn::weapons::BSP_BotTaskDiveBomb_TickArm, kModule);
+    Approach* approach = reinterpret_cast<Approach*>(self->approach);   // the block inside the task (game memory)
+    {
+        Plane* plane = approach->plane.get();
+        if (plane && ctlRow(plane) && is(self->state, self->glide) && approach->ship.get()) {
+            glideTick(self, seconds, plane);                    // our glide (ctlTick) runs on to its own end
+            return;
+        }
+    }
     attack_ctl::callRow(beside, self, {seconds});
-    Approach* approach = x32::gp<Approach>(addressOf(self->approach));
     Plane* plane = approach->plane.get();
     if (!plane) return;
     const attack_ctl::Row* row = ctlRow(plane);
@@ -484,10 +527,11 @@ void diveTaskTick(DiveTask* self, float seconds) {
     // target and then hand over through fly-above (one tick) to the glide (ATK_B22: every plane); our push-over watches them too, so a
     // class with a shallow dive (B5N gamma 0.48: push-over ~2.6 km out) begins its dive in time. No extension from the formation: the
     // glide (ctlTick) extends when it begins too close.
-    const bool formation = state == addressOf(self->leader) || state == addressOf(self->wingman);
-    const bool before = formation || state == addressOf(self->attackRun) || state == addressOf(self->flyAbove);
-    const bool late = state == addressOf(self->turnDown) || state == addressOf(self->aimDive);
-    if (!row || !(before || late)) return;
+    const bool formation = is(state, self->leader) || is(state, self->wingman);
+    const bool before = formation || is(state, self->attackRun) || is(state, self->flyAbove);
+    const bool late = is(state, self->turnDown) || is(state, self->aimDive);
+    if (!row) return;
+    if (!(before || late)) return;
     if (late) {
         if (attack_trace::listener) attack_trace::listener->event(reinterpret_cast<uintptr_t>(plane), "event=gate gate=pushover class=%u from=late", row->cls);
         call(fn::weapons::BSP_BotTaskDiveBomb_SetState, self, {addressOf(self->glide)});
@@ -536,9 +580,9 @@ void diveTaskTick(DiveTask* self, float seconds) {
     if (attack_trace::listener && (!formation || push || toQ < 2.0 * height / std::tan(gamma)))
         attack_trace::listener->event(reinterpret_cast<uintptr_t>(plane), "event=gate gate=pushover class=%u formation=%d height=%.9g dist=%.9g los_q=%.9g gamma=%.9g heading_error=%.9g extend=%d back=%d push=%d",
             row->cls, formation, height, dist, losQ, gamma, headingError, memo.extend, memo.back, push);
-    if (push) {                                                 // from the formation through the exe's own next state, fly-above (it
-        // leaves the formation there); our gate sees fly-above next tick and enters the glide
-        call(fn::weapons::BSP_BotTaskDiveBomb_SetState, self, {formation ? addressOf(self->flyAbove) : addressOf(self->glide)});
+    if (push) {                                                 // straight into the glide, from the formation too (ATK_B24a: a plane set to
+        // fly-above from the formation stayed in the formation); glideTick keeps it there
+        call(fn::weapons::BSP_BotTaskDiveBomb_SetState, self, {addressOf(self->glide)});
         return;
     }
     if (!memo.extend) return;                                   // the exe's heading (the bearing to the target) until the push-over

@@ -43,47 +43,6 @@ void NetEntity_WriteReplicationState(NetEntity* self, Object_13* object) {
     callVirtual(object, 2);
 }
 
-// 77C2A0
-void Session_RouteMessage(Session* self, Object_15* object, u32 arg2, s32* to) {
-    auto* object_3 = g_E188A8.get();
-    if (object_3 && object_3->field_5D4 >= 10) {
-        if (callVirtual<bool>(self, 23, {5}) && self->field_528 >= 0 && callVirtual<bool>(self, 23, {28})) callVirtual(object, 3, {211});
-        u32 value = arg2 != 0u ? arg2 : g_E0AF1C;
-        auto* object_32 = g_E188A8.get();
-        if (value != 4u || object_32->field_1EF0.role == 1) {
-            const s32 role = object_32->field_1EF0.role;
-            if (role == 0) {
-                value = 1u;
-            }
-            else if (value & 2 && !(value & 1)) {
-                if (exe::SessionMessage_IsPrivilegedKind(object) || g_E188A8->field_1EF0.role == 1) value = u8(value | 1);
-            }
-            else if (value & 4 && role == 2) {
-                object->field_1A = 1;
-                value = u8(exe::SessionMessage_IsPrivilegedKind(object) + 2);
-            }
-            if (g_E18DB7 != 0 && callVirtual<bool>(object, 3, {73})) object->field_1C = 1;
-            if (g_E188A8->field_1EF0.role == 2 && value & 2) exe::Session_SendMessageToHost(self, object);
-            if (g_E188A8->field_1EF0.role == 1 && value & 4) {
-                auto* child_0 = self->field_2A4.field_4->field_0.get();
-                auto* object2 = &self->field_2A4;
-                for (;;) {
-                    auto* child_4 = object2->field_4.get();
-                    if (child_0 == child_4) break;
-                    Object_18* object3 = pointer<Object_18>(part<s32>(child_0->items_8, 0));
-                    object->field_18 = self->field_174;
-                    exe::Session_SendMessageToNonlocalPeer(&g_E188A8->field_1EF0, object3->field_50, object);
-                    child_0 = child_0->field_0.get();
-                }
-            }
-            if (value & 1) {
-                exe::Session_EnqueueIncomingMessage(&g_E188A8->field_1EF0, object, self);
-                if (to) *to = 0;
-            }
-        }
-    }
-}
-
 // 77C710
 void Session_DeliverEntitySyncMessage(Session* self, Object_19* object) {
     if (self->field_5E != 0) return;
@@ -298,7 +257,6 @@ void NetEntity_AddPeerHolder(NetEntity* self, s32 arg1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetEntityPeerHolder_BuyNode), "auto_network", "NetEntityPeerHolder_BuyNode", GAME_STDCALL(NetEntityPeerHolder_BuyNode)},
     {EXE_ROW(fn::other::BSP_NetEntity_WriteReplicationState), "auto_network", "NetEntity_WriteReplicationState", GAME_MEMBER(NetEntity_WriteReplicationState)},
-    {EXE_ROW(fn::message::sendToHost), "auto_network", "Session_RouteMessage", GAME_MEMBER(Session_RouteMessage)},
     {EXE_ROW(fn::network::BSP_Session_DeliverEntitySyncMessage), "auto_network", "Session_DeliverEntitySyncMessage", GAME_MEMBER(Session_DeliverEntitySyncMessage)},
     {EXE_ROW(fn::unit::sendToOthers), "auto_network", "SessionOwner_BroadcastMessage", GAME_MEMBER(SessionOwner_BroadcastMessage)},
     {EXE_ROW(fn::hud::BSP_SessionMessage_SETGUINAME_Construct), "auto_network", "SessionMessage_SETGUINAME_Construct", GAME_MEMBER(SessionMessage_SETGUINAME_Construct)},
@@ -308,7 +266,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_77E4C0), "auto_network", "function_77E4C0", GAME_MEMBER(function_77E4C0)},
     {EXE_ROW(fn::network::BSP_NetEntity_AddPeerHolder), "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
 };
-extern "C" const x32::Fn k3a_0077C2A0 = GAME_MEMBER(Session_RouteMessage); extern "C" void k3_0077C2A0(x32::Cpu& c) { k3a_0077C2A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077BA60 = GAME_STDCALL(NetEntityPeerHolder_BuyNode); extern "C" void k3_0077BA60(x32::Cpu& c) { k3a_0077BA60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077C160 = GAME_MEMBER(NetEntity_WriteReplicationState); extern "C" void k3_0077C160(x32::Cpu& c) { k3a_0077C160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077C710 = GAME_MEMBER(Session_DeliverEntitySyncMessage); extern "C" void k3_0077C710(x32::Cpu& c) { k3a_0077C710(c); }   // K3 direct target

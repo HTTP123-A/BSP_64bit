@@ -156,11 +156,12 @@ void Settings_CompleteProfileRestore() {
     auto* object_19 = g_109CECC.get();
     if (object_19->field_8 == 0) {
         auto* luaStateOwner = &object_19->field_38;
-        Object_18 local{};
+        OnGameStack<Object_18, 20> local_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+        Object_18& local = *local_.get();
         exe::LuaStateOwner_GetGlobals(luaStateOwner, &local);
         struct { LuaReader part; u8 rest[16]; } luaReader_{};
         LuaReader& luaReader = luaReader_.part;
-        exe::LuaReader_Construct(&luaReader, local.field_0, local.field_4, local.field_8, local.field_C, local.field_10);
+        exe::LuaReader_Construct_placed(&luaReader, &local);
         exe::Settings_ReadArchive(&g_F88980, &luaReader);
         const s32 value_30 = object_19->field_30;
         if (value_30 != 0) {

@@ -18,6 +18,8 @@ local.json
 !/tools/mod/bounds/bounds.py
 !/tools/mod/bounds/node_bounds.py
 !/tools/mod/validate/
+!/tools/mod/flaps/
+!/tools/mod/fire_team/
 
 # ---- added for the first local commit (see docs/git_scan.md) ----
 # private: machine names, IPs, ssh, owner's notes and agent prompts; backups of local settings
@@ -76,3 +78,6 @@ obj/
 !/tools/saves/offline.cpp
 !/tools/saves/build.cmd
 !/tools/saves/*.tsv
+
+# machine file with host names (a .example may be tracked)
+/tools/win4060/machines/lenovo.env

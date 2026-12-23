@@ -2,6 +2,8 @@
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
 #include "own/ai/zone_search.h"
+#include "own/weapons/scale_fire.h"
+#include "own/weapons/torpedo_sight.h"
 #include "own/ai/ranges.h"
 #include "own/ai/driver_state.h"
 #include "own/ai/ship_navigation.h"
@@ -900,6 +902,7 @@ u32 prePass(Cpu& c, Brain& b, float seconds) {
                 const u32 shotAt = entry->item;
                 ShotView& shot = *x32::gp<ShotView>(shotAt);
                 if (!(callVirtual(c, &shot.flight, kFlightIsTracked) & 0xFF) || !callVirtual(c, &shot.flight, kFlightMoves) || shot.isSpent || shot.shooter == b.ship.address) continue;
+                if (::torpedo_sight::knownTo(b.ship->side, &shot) == ::torpedo_sight::Known::kUnknown) continue;   // ours [realism] torpedo_detect: an enemy torpedo its side has not detected
                 if (!shot.worldIsFresh) callGame(c, exe::fn::entity::refreshWorld, {}, shotAt);
                 const float dx = R(p(double(shipX) - shot.x)), dz = R(p(double(shipZ) - shot.z));
                 const u32 shipAt = b.ship.address;
@@ -2266,7 +2269,14 @@ float groundHeight(Cpu& c) {
     c.eax = eax;
     return word1;
 }
+// ours [scale_fire] big_map=1: a point outside the grid is sea (0 m); the game stretches the edge cells outwards, so a plane far out
+// over a big map met "ghost hills" where the edge of the grid has land
+bool outsideGround(Cpu& c) {
+    const HeightGridView& grid = *self<HeightGridView>(c);
+    return ::scale_fire::outsideGrid(argument<float>(c, 0), argument<float>(c, 1), grid.origin, grid.cellSize, grid.width);
+}
 void groundHeightRow(Cpu& c) {
+    if (::scale_fire::settings().bigMap && outsideGround(c)) { leaveFloat(c, 2, 0.0f); return; }
     const float height = groundHeight(c);
     leaveFloat(c, 2, height);
 }

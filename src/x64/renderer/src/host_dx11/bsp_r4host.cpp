@@ -50,9 +50,15 @@
 #include "ocean_v5/v5_ocean_wake_noat_ps.h"
 #include "ocean_v5/v5_ocean_wake_ps.h"   // ship wake S1: PS_OceanV5 with V5_WAKE=1 (g_psOceanV5Wake), bound only with ocean_v5_wake=1 and ships
 #include "ship_wake_packet.h"   // ship wake S0: OP_SHIP_WAKE from clean\own\fx\ship_wake.cpp
+#include "sea_scene_packet.h"   // J3: OP_SEA_SCENE (the mission's scene for the sea colours) from clean\own\fx\ship_wake.cpp
+#include "ocean_v5/sea_presets_src.h"   // J3: g_seaPresetsSrc = ocean_v5/sea_presets.tsv as text (renderer/build.py)
+#include "splash_foam_packet.h"   // V6 22/12: OP_SPLASH_FOAM from clean\own\fx\splash_foam.cpp (splash foam seeds of the wake foam history)
+#include "hull_decal_packet.h"   // hull damage decals: OP_HULL_DECALS from clean\own\fx\hull_decals.cpp
+#include "night_light_packet.h"   // night lights 22/12: OP_NIGHT_LIGHT from clean\own\fx\night_light.cpp (star shells, searchlights)
 #include "shared/r4_vini.h"   // L 10/12: [v] host keys + [r7] modes, shared with native64 (DX11 item 11)
 #include "shared/particle_packet.h"   // particles64_1412
-#include "fp_host_core.h"   // parallel_frame_1312: frame packet core (Shader::fpRead below; the rest in bsp_r4host_fp.inl)
+#include "fp_host_core.h"
+#include "temporal/temporal_core.h"   // taa 22/12: upscaler words, availability, jitter, matrices, object tracker (header only)   // parallel_frame_1312: frame packet core (Shader::fpRead below; the rest in bsp_r4host_fp.inl)
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "d3dcompiler.lib")
@@ -103,6 +109,29 @@ static void pickAnalysisDir(const fs::path& exeFolder, bool fromArg) {
 // Where the host WRITES (DX11 review 10/12): r4_dump, r5trace, whiterect, r4_unknown_shaders, and r4_probe.txt (tools write it).
 // env BSP_ANALYSIS_OUT > the dev MOD\analysis if that folder exists (trace_bench, n3_ref_trace, claude3 look there) > g_analysis.
 // Every other read (shaders, overlays, textures_hd) stays on g_analysis.
+// B20.9: shader blobs the host compiles while the game runs (cso_v4 / cso misses, cso_int variants, cso_thin) are written to the USER's
+// cache, never under g_analysis: in an installed package that folder is the package's own (Linux: the next start's self-test refused
+// "in the folder but not in the manifest"; Windows: Program Files may be read-only). Reads look in the package first, then here.
+// env BSP_RUNTIME_CACHE > %LOCALAPPDATA%\BSP\shader_cache (Linux: $XDG_CACHE_HOME/bsp/shader_cache or ~/.cache/bsp/shader_cache).
+// Check: tools/checks/runtime_writes.py (every blob write of the host takes its path from userCache; plant: a write under g_analysis).
+static const fs::path& userCacheDir() {
+    static const fs::path d = [] {
+        if (const char* e = getenv("BSP_RUNTIME_CACHE"); e && *e) return fs::path(e);
+#ifdef _WIN32
+        if (const wchar_t* a = _wgetenv(L"LOCALAPPDATA"); a && *a) return fs::path(a) / L"BSP" / L"shader_cache";
+#else
+        if (const char* x = getenv("XDG_CACHE_HOME"); x && *x) return fs::path(x) / "bsp" / "shader_cache";
+        if (const char* h = getenv("HOME"); h && *h) return fs::path(h) / ".cache" / "bsp" / "shader_cache";
+#endif
+        std::error_code ec; return fs::temp_directory_path(ec) / "bsp_shader_cache";
+    }();
+    return d;
+}
+static fs::path userCache(const fs::path& shipped) {   // <analysis>/shaders_sm5/cso_thin/x.cso -> <user cache>/shaders_sm5/cso_thin/x.cso
+    fs::path rel = shipped.lexically_relative(g_analysis);
+    if (rel.empty() || *rel.begin() == "..") rel = shipped.filename();
+    return userCacheDir() / rel;
+}
 static fs::path g_out;
 static const char* g_outFrom = "analysis dir";
 static void pickOutDir() {
@@ -110,7 +139,7 @@ static void pickOutDir() {
     if (const wchar_t* a = _wgetenv(L"BSP_ANALYSIS_OUT"); a && *a) { g_out = a; g_outFrom = "env BSP_ANALYSIS_OUT"; return; }
     const fs::path dev = BSP_DEV_ANALYSIS;
     if (fs::is_directory(dev, ec)) { g_out = dev; g_outFrom = "dev path"; return; }
-    g_out = g_analysis; g_outFrom = "analysis dir";
+    g_out = userCacheDir().parent_path() / "out"; g_outFrom = "user folder (B20.9: never the package's analysis dir)";
 }
 static ComPtr<ID3D11Device> dev;
 static ComPtr<ID3D11DeviceContext> ctx;
@@ -120,20 +149,27 @@ struct VSIn { std::string sem; int idx; };
 struct Shader {
     uint32_t stage = 0; std::string name; bool tried = false, ok = false; uint8_t pass = 0; uint32_t top = 256;   // pass: GPU profile bucket (passes.tsv); top: constants 0 .. top-1 are all it reads (multiple of 16)
     uint8_t prof = 254;   // gpuprof group of a pixel shader (gpu_detail.inl profGroup), 254 = not decided yet
+    uint8_t flagRole = 255;   // vflag: bsp_r4host_flags.inl flagsh::roleOf (255 = not decided yet)
     uint8_t v5 = 0;   // V5 ocean pass (ocean_v5=1): 1 = ocean PS replaced by PS_OceanV5, 2 = oceanheightmapgen PS (wave tile + scales)
     ComPtr<ID3D11VertexShader> vs; ComPtr<ID3D11PixelShader> ps; ComPtr<ID3DBlob> blob;
     std::vector<VSIn> inputs; uint32_t cmpMask = 0;   // PS/VS registers declared SamplerComparisonState
     fph::ShaderRead fpRead;   // frame packet: constant registers / samplers the DX9 bytecode reads (fph::ScanShaderReads)
     std::map<std::string, std::pair<ComPtr<ID3D11VertexShader>, ComPtr<ID3DBlob>>> intVariants;
+    bool thinCov = false, thinAny = false; uint8_t thinVsOk = 0; std::map<std::string, ComPtr<ID3D11VertexShader>> thinVs;   // thinaa: PS reads the wire coverage (t7); VS of a thin family (1 yes, 2 no) + its world-position variants by integer-input key
 };
 static std::unordered_map<uint64_t, std::string> g_shaderByHash;
 static std::vector<fs::path> g_overlayDirs;   // <name>.cso here replaces the R3 translation (later dirs win); see parseV / --overlay
 static std::unordered_map<uint32_t, Shader> g_shaders;
+static int g_rtProbe = 0;   // RT phase 2 (rt_vk): rt_probe=N logs the draws of frame N (targets, depth, textures, shaders) -> bsp_r4host_rt.inl
+static struct RtOpt { int mode = 0, q = 0, mix = 1, foliage = 1, sunSign = 1, check = 0, budget = 24, trisM = 8, dbg = 0, biasCm = 15, biasPerKmCm = 60, plant = 0, temporal = 1, alphaPct = 15, farM = 2000, objMotion = 1, worker = 1, eflush = 1, dyn = 0, dynMax = 64, dynTrisK = 200; } g_rtOpt; static bool g_rtSkipAtlas = false; static bool g_rtPalDirty = true;   // RT phase 5: rt_worker=1|0 (geometry on a worker thread); palette rows (c77+) set since the last RT snapshot   // rt=1 rt_mix=0 with RT really on: no cascade atlas draws   // rt=, rt_q=, rt_mix=, rt_foliage=, rt_sunsign=, rt_check=, rt_budget=, rt_tris= (bsp_r4host_rt.inl)
+namespace rtg { static void onDraw(const DrawIdxRec& d); static void publish(); }
+static void rtgProbeDraw(const Shader* vs, const Shader* ps, uint32_t prim);
 static uint32_t g_shaderGen;               // bumped when shaders / objects are created or destroyed (draw memos)
 
+#include "shader_cache.inl"   // linux_native R2: bspCompile (D3DCompile through the shader cache), bspReadBlob, shaderInputs / shaderTexMask / shaderScan
 static ComPtr<ID3DBlob> compileSrc(const std::string& src, const char* target, const std::string& name) {
     ComPtr<ID3DBlob> b, err;
-    HRESULT hr = D3DCompile(src.data(), src.size(), name.c_str(), nullptr, nullptr, "main", target, D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_ENABLE_STRICTNESS, 0, &b, &err);
+    HRESULT hr = bspCompile(src.data(), src.size(), name.c_str(), nullptr, "main", target, D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_ENABLE_STRICTNESS, &b, &err);
     if (FAILED(hr)) { Log("compile failed %s: %s", name.c_str(), err ? (const char*)err->GetBufferPointer() : "?"); return nullptr; }
     return b;
 }
@@ -152,7 +188,9 @@ static ComPtr<ID3DBlob> compileCached(const std::string& file, const char* targe
                           file == "airfield7F3.pso.hlsl" || file == "airfield7T3.pso.hlsl";
     if (airfield) cache += ".coverage1";
     std::error_code ec; ComPtr<ID3DBlob> b;
-    if (fs::exists(cache, ec) && fs::last_write_time(cache, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(D3DReadFileToBlob(cache.c_str(), &b))) return b;
+    if (fs::exists(cache, ec) && fs::last_write_time(cache, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(bspReadBlob(cache, &b))) return b;
+    const fs::path mine = userCache(cache);
+    if (fs::exists(mine, ec) && fs::last_write_time(mine, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(bspReadBlob(mine, &b))) return b;
     std::string source = readText(src);
     if (ps) source = patchAlphaTest(std::move(source));
     if (airfield) {
@@ -162,13 +200,18 @@ static ComPtr<ID3DBlob> compileCached(const std::string& file, const char* targe
         source.insert(at, "oC0.w = saturate(oC0.w); ");
     }
     b = compileSrc(source, target, file);
-    if (b) { fs::create_directories(cache.parent_path(), ec); D3DWriteBlobToFile(b.Get(), cache.c_str(), TRUE); }
+    if (b) { fs::create_directories(mine.parent_path(), ec); bspWriteBlob(b.Get(), mine); }
     return b;
 }
 static void loadShaderDB() {
     fs::path bin = g_analysis / "shaders_bin" / "bin";
     std::error_code ec; int n = 0;
-    for (auto& e : fs::directory_iterator(bin, ec)) { auto b = readBin(e.path()); g_shaderByHash[fnv(b.data(), b.size())] = e.path().filename().string(); n++; }
+    // linux_native 21.12: in name order on every system (NTFS lists by name, ext4 does not). Identical DX9 shaders (bush6T3 / bush6F3) share a
+    // hash and the last name wins: Linux took other names than Windows, so other HLSL texts (first line names the file) and other cache keys.
+    std::vector<fs::path> files; for (auto& e : fs::directory_iterator(bin, ec)) files.push_back(e.path());
+    auto up = [](const fs::path& p) { std::string s = p.filename().string(); for (char& c : s) c = (char)toupper((unsigned char)c); return s; };   // NTFS order: case-blind
+    std::sort(files.begin(), files.end(), [&](const fs::path& a, const fs::path& b) { return up(a) < up(b); });
+    for (auto& p : files) { auto b = readBin(p); g_shaderByHash[fnv(b.data(), b.size())] = p.filename().string(); n++; }
     Log("shader DB: %d DX9 shaders from %s", n, bin.string().c_str());
 }
 
@@ -198,12 +241,22 @@ static void loadPassMap() {
 // ------------------------------------------------------------------ luong V: visual options, all off unless asked for
 // --v "preset=3,aniso=16,..." (bsp_ultra.dll builds it from the ini section [v]; bsp_r4replay passes its own --v through).
 // Presets: 0 off, 1 Low, 2 Med, 3 High, 4 Laptop. Named keys take precedence.
-struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft = false; int tonemap = 0; bool a2c = false; uint32_t msaa = 0; int aa = 0; bool skipHidden = true; int ocean = 0; bool shadowCull = false; float shadowMinPx = 2.f;
+struct VCfg {
+    bool postSun = false;
+    int sunGlare = 100, sunRays = 100, sunSea = 100;
+    bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft = false; int tonemap = 0; bool a2c = false; uint32_t msaa = 0; int aa = 0; bool skipHidden = true; int ocean = 0; bool shadowCull = false; float shadowMinPx = 2.f;
                     bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
                     int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
+                    int thin = 0, thinWire = 0, thinMode = 0, thinAlpha = 0, thinSpec = 0, thinWorld = 40, thinDebug = 0, thinWeight = 150;   // thinaa 22/12: thin details (thin_aa.inl)
                     int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
                     int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeRate = 0, oceanV5WakeLog = 0;   // ship wake S2/S3 (bsp_r4host_wake.inl)
-                    int oceanV5WakeBufN = 3, oceanV5WakeBufTex = 768, oceanV5WakeBufNear = 50, oceanV5WakeBufAa = 100;   // wakebuf 19/12: world-space wake buffer (bsp_r4host_wake.inl wakeh::buf*)   // V5.1: foam cover, sun visibility
+                    int oceanV5Region = 0, oceanV5RegionForce = 0, oceanV5Shore = 0;   // J3 22/12: sea colour by scene (ocean_v5/sea_presets.tsv), shallow tint + shore foam
+                    int oceanV5WakeBufN = 3, oceanV5WakeBufTex = 768, oceanV5WakeBufNear = 50, oceanV5WakeBufAa = 100;   int oceanV5WakeTex = 768, oceanV5WakeTexel = 200, oceanV5WakeSmooth = 1;   // J1 22/12: foam history size, texel (cm), smooth read   // wakebuf 19/12: world-space wake buffer (bsp_r4host_wake.inl wakeh::buf*)   // V5.1: foam cover, sun visibility
+                    int rainRings = 2, rainSea = 1, lightningFx = 2, lightningKick = 80, rainForce = -1, flashForce = 0, flashForceDir = 0;   // V4 rain / lightning (bsp_r4host_rainfx.inl, weather_fx_logic.h)
+                    int islandWind = 1, islandBirds = 1;   // island life (bsp_r4host_birds.inl): foliage sway from the packet's wind, the birds' draw
+                    int oceanV5SplashFoam = 0;   // V6 22/12: ocean_v5_splash_foam, splash foam seeds in the wake foam history (bsp_r4host_wake.inl wakeh::onSplash)
+                    int hullDecals = 1, hullDecalsAttach = 1, hullDecalsDbg = 0;   // hull damage decals (bsp_r4host_hulldecal.inl, hull_decal_packet.h)
+                    int nightLights = 8, nightBeam = 100, nightSteps = 12, nightProbe = 0;   // night lights 22/12 (bsp_r4host_night.inl)
                     int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
 static int g_lean;                  // see resC()
 static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
@@ -223,6 +276,7 @@ static bool scaleDims(uint32_t w, uint32_t h, uint32_t& w11, uint32_t& h11) {
     }
     return false;
 }
+static bool g_flagsPending;   // vflag: the main view's sea was just drawn: the GPU flags follow (bsp_r4host_flags.inl flagsh::after)
 static bool g_aaPending;   // V4: the draw just issued was the game's hdrfinalpass -> run the post AA on its target
 static bool g_directResolve = true;   // StretchRect MSAA -> same-size texture: ResolveSubresource into it (--v direct_resolve=0)
 static bool g_resolveCache = false; static uint32_t g_resolves, g_resolvesSaved;   // MSAA resolve cache (see resolve())
@@ -232,12 +286,15 @@ struct Res;
 namespace wrg { extern int g_every, g_heal, g_test, g_minSide, g_minPx, g_fillPct, g_frameDump, g_dumpSmall, g_attr; extern bool g_recTex, g_attrOn, g_attrPending; void noteDraw(const char* psName); void attrNote(const char* psName); void attrAfterDraw(); void onPresent(Res* bb, ID3D11ShaderResourceView* srv); void summary(); }   // white-rect guard: bsp_r4host_wrg.inl   // R7.4b post (OCEAN-64): bsp_r4host_post.inl
 static int g_scLevel; static uint32_t g_scFrame0;   // [v] r7_synth_check (2 = second trace), r7_synth_check_frame0
 namespace r7gh { extern uint32_t g_synthTailGroups; extern void (*g_scOut)(const void*, uint32_t); extern uint8_t g_mode[r7g::G_COUNT]; extern bool g_synth, g_synthCheck, g_on; extern uint32_t g_every; extern int g_mutate, g_strict, g_useTail; void load(); }   // B2: bsp_r4host_r7g.inl
+// taa 22/12: temporal foundation (bsp_r4host_temporal.inl): jitter, motion vectors, reactive mask, TAA, upscaler backends with availability probes
+namespace tmp { extern int g_run, g_quality; int configure(int want, int quality, int probeFail, int alphaPct, int reactivePct, int objects); }
+static inline bool tmpOn() { return tmp::g_run >= temporal::U_TAA; }   // a temporal backend runs (never with upscaler=off: the picture as before)
 static void parseV(const std::string& s) {
-    std::map<std::string, int> kv;
+    std::map<std::string, int> kv; std::map<std::string, std::string> raw;   // raw: the words of upscaler= / upscaler_quality= (taa 22/12)
     for (size_t i = 0; i < s.size();) {
         size_t e = s.find(',', i); if (e == std::string::npos) e = s.size();
         const std::string t = s.substr(i, e - i); const size_t q = t.find('=');
-        if (q != std::string::npos) kv[t.substr(0, q)] = atoi(t.c_str() + q + 1);
+        if (q != std::string::npos) { kv[t.substr(0, q)] = atoi(t.c_str() + q + 1); raw[t.substr(0, q)] = t.substr(q + 1); }
         i = e + 1;
     }
     auto get = [&](const char* k, int def) { auto it = kv.find(k); return it == kv.end() || it->second < 0 ? def : it->second; };
@@ -276,11 +333,26 @@ static void parseV(const std::string& s) {
     g_v.oceanV5Foam2 = std::clamp(get("ocean_v5_foam2", 0), 0, 1);   // DX11 10/12: 1 = foam without tile rows + soft textured edges (native64 GameFrame)
     g_v.oceanV5FoamCov = get("ocean_v5_foamcov", -1) >= 0 ? std::clamp(get("ocean_v5_foamcov", -1), 0, 300) : -1;
     g_v.oceanV5SunVis = get("ocean_v5_sunvis", 0) != 0;
+    // J3 (22/12, visual_realism_1222.md): ocean_v5_region=1 = the colours of the sea come from the scene of the mission (ocean_v5/sea_presets.tsv, built
+    //   in; the game sends the scene at mission start, OP_SEA_SCENE) instead of ocean_v5_preset; ocean_v5_region_force=N = the N-th preset row of the
+    //   table for every scene (replay / judging). ocean_v5_shore=1 = shallow tint over a bed 0 .. 20 m down (lagoon, reef, beach) + shore foam
+    //   (was #define V5_SHORE 0), colours from the scene's preset (fixed tropical colours without ocean_v5_region). Debug 12 / 13 = tint / shore foam.
+    g_v.oceanV5Region = g_v.oceanV5 && get("ocean_v5_region", 0) != 0; g_v.oceanV5RegionForce = std::clamp(get("ocean_v5_region_force", 0), 0, 16);
+    g_v.oceanV5Shore = g_v.oceanV5 && get("ocean_v5_shore", 0) != 0;
     // ship wake S1 (BSP_Source docs/proposals/ship_wake_design.md): ocean_v5_wake=1 = bow foam, side foam, stern wash and Kelvin lines from the
     //   ship list of the module ship_wake (needs ocean_v5=1); ocean_v5_wake_oldtrail N = share of the game's 2D trail in % (50), ocean_v5_wake_gain N = slope x N/100 (200),
     //   S1b: ocean_v5_wake_ships N = nearest ships that get a wake (8), ocean_v5_wake_foam N = foam % (100)
     //   S2/S3 (16/12): ocean_v5_wake_vs=0|1 = the water is lifted by the wake height in the ocean VS (1); the game's ship trails are stopped at their source by the
     //   module ship_wake, so oldtrail now defaults to 100 (it only scales what is left: torpedo and periscope trails); gain is the normal gain of the exact gradient (100)
+    // V4 rain / lightning (22/12, visual_realism_1222.md brief 4; weather_fx_logic.h): rain_rings 0-3 (off / low / medium / high: ring layers and reach),
+    //   rain_sea 0|1 (rougher, choppier sea in rain), lightning_fx 0-2 (off / sea + exposure kick / + sky and clouds), lightning_kick N (% exposure at a full flash)
+    g_v.rainRings = std::clamp(get("rain_rings", 2), 0, 3); g_v.rainSea = std::clamp(get("rain_sea", 1), 0, 1); g_v.lightningFx = std::clamp(get("lightning_fx", 2), 0, 2); g_v.lightningKick = std::clamp(get("lightning_kick", 80), 0, 400); g_v.rainForce = std::clamp(get("rain_force", -1), -1, 100); g_v.flashForce = std::max(get("flash_force", 0), 0); g_v.flashForceDir = get("flash_force_dir", 0);   // test keys (replay): bsp_r4host_rainfx.inl forced()
+    // island life (J8, 22/12; bsp_r4host_birds.inl): island_wind=0 = no foliage sway even when the module sends the wind; island_birds=0 = the birds are never drawn
+    g_v.islandWind = get("island_wind", 1) != 0; g_v.islandBirds = get("island_birds", 1) != 0;
+    // hull damage decals (ideas_other_games_1222.md idea 4; bsp_r4host_hulldecal.inl): hull_decals 0|1 (1: this renderer draws them, the game sends
+    //   them only then and only with [damage_fx] hull_decals=1), hull_decals_attach 0|1 (1: follow the hull as drawn this frame; 0: the physics body
+    //   alone, test), hull_decals_dbg 0-2 (1: tint the draws matched to a damaged ship, 2: magenta rims of the decal boxes)
+    g_v.hullDecals = std::clamp(get("hull_decals", 1), 0, 1); g_v.hullDecalsAttach = std::clamp(get("hull_decals_attach", 1), 0, 1); g_v.hullDecalsDbg = std::clamp(get("hull_decals_dbg", 0), 0, 2);
     g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 100), 0, 100);
     g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
     //   ocean_v5_wake_rate N (replay, tools/render_replay): the wake clock = game ocean time / (N / 1000) instead of the real clock (0); N = the
@@ -288,6 +360,9 @@ static void parseV(const std::string& s) {
     g_v.oceanV5WakeRate = std::clamp(get("ocean_v5_wake_rate", 0), 0, 100000);
     g_v.oceanV5WakeLog = std::max(get("ocean_v5_wake_log", 0), 0);   // N: log the nearest ship's wake constants every N frames (replay diagnosis)
     g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
+    // V6 (22/12, visual_realism_1222.md J6): ocean_v5_splash_foam=0|1 (1) = shell splashes of the module splash_foam (OP_SPLASH_FOAM) leave a white
+    //   disc in the wake foam history (CS_WakeFoam, cbSplash at b5), which ages like the wake foam. Needs ocean_v5_wake=1; does nothing unless the game sends seeds
+    g_v.oceanV5SplashFoam = g_v.oceanV5Wake && get("ocean_v5_splash_foam", 1) != 0;
     // wakebuf 19/12 (ocean step 3, MOD\docs\perf\OCEAN_OPT_1219.md), the only wake path: CS_WakeBuf (ocean_v5/wake_buf_cs.hlsl) evaluates the
     //   per-ship wake terms (height, arms, near foam, flow, far wash) once per texel of N camera-centred cascades, only in the 8 x 8 tiles
     //   the sea PS can read this frame, and the sea PS (V5_WAKE=1) samples them (no loop over the ships per pixel, no ini switch).
@@ -296,9 +371,16 @@ static void parseV(const std::string& s) {
     g_v.oceanV5WakeBufN = std::clamp(get("ocean_v5_wakebuf_n", 3), 1, 3);
     g_v.oceanV5WakeBufTex = std::clamp(get("ocean_v5_wakebuf_tex", 768), 256, 2048) / 8 * 8; g_v.oceanV5WakeBufNear = std::clamp(get("ocean_v5_wakebuf_near", 50), 5, 1000);
     g_v.oceanV5WakeBufAa = std::clamp(get("ocean_v5_wakebuf_aa", 100), 0, 1000);
+    // J1 (22/12, owner: blocky / pixelated battleship foam; MOD\docs\proposals\visual_realism_1222.md section 2): the foam history (CS_WakeFoam,
+    //   ocean_v5/wake_foam_cs.hlsl) was a constexpr 768 texels x 2 m. ocean_v5_wake_tex S = texels per side (768, 256..2048, multiple of 8),
+    //   ocean_v5_wake_texel N = texel in cm (200, 50..400); memory 2 x S^2 x 4 bytes (768: 4.7 MB, 1024: 8.4 MB, 2048: 33.6 MB), CS cost ~ S^2.
+    //   Keep S x texel >= ~1500 m (the far wash takes over past the history's edge). Tiers: 768/200 (GTX 1650, default), 1024/150, 2048/75 (3080).
+    //   ocean_v5_wake_smooth 0|1 = cubic B-spline read + world-fixed warp of the history in the sea PS (1); the course axis is always blended.
+    g_v.oceanV5WakeTex = std::clamp(get("ocean_v5_wake_tex", 768), 256, 2048) / 8 * 8; g_v.oceanV5WakeTexel = std::clamp(get("ocean_v5_wake_texel", 200), 50, 400);
+    g_v.oceanV5WakeSmooth = get("ocean_v5_wake_smooth", 1) != 0;
     if (g_v.oceanV5Wake) Log("ship wake buffer: %d cascades of %d x %d, texel %.2f m x 4^c, bake aa %d%%", g_v.oceanV5WakeBufN, g_v.oceanV5WakeBufTex, g_v.oceanV5WakeBufTex,
                              g_v.oceanV5WakeBufNear / 100.0, g_v.oceanV5WakeBufAa);
-    if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
+    if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, foam %d%%, vertex height %d, splash foam %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs, g_v.oceanV5SplashFoam);
     if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
                        Log("V5 ocean pass (V5.1): preset %d, mix %d%%, debug %d, foam bias %d, foam cover %d, sun %d%%, sunvis %d, haze %d, macro %d%%", g_v.oceanV5Preset, g_v.oceanV5Mix, g_v.oceanV5Dbg, g_v.oceanV5Foam, g_v.oceanV5FoamCov, g_v.oceanV5Sun, g_v.oceanV5SunVis, g_v.oceanV5Haze, g_v.oceanV5Macro); }
     if (g_v.ocean) g_overlayDirs.push_back(g_analysis / "shader_overlays" / kOcean[g_v.ocean]);
@@ -308,8 +390,17 @@ static void parseV(const std::string& s) {
         g_rscale = pct / 100.f; g_vSharp = std::clamp(get("sharp", 50), 0, 100) / 100.f;
         //   upscaler=1: FidelityFX FSR 1 (EASU upscale + RCAS sharpen, sharp 0..100 -> 2..0 stops) instead of the own Catmull-Rom + sharpen
         //   cas=N (1..100): FidelityFX CAS sharpening of the frame when there is no render scale (N = CAS sharpness 0.01..1)
-        g_v.upscaler = std::clamp(get("upscaler", g_v.preset == 4 ? 1 : 0), 0, 1); g_v.cas = std::clamp(get("cas", 0), 0, 100);
-        if (pct < 100) Log("V7: render scale %d%%, sharpen %.2f, upscaler %s", pct, g_vSharp, g_v.upscaler ? "FSR1 EASU+RCAS" : "own Catmull-Rom");
+        //   taa 22/12: upscaler=off|fsr1|taa|fsr2|dlss (word or 0..4), upscaler_quality=native|quality|balanced|performance|ultra; a temporal
+        //   backend is probed first (tmp::configure) and falls back dlss -> fsr2 -> taa -> fsr1 -> off; g_v.upscaler = the one that runs
+        const int upWant = raw.count("upscaler") ? temporal::parseUpscaler(raw["upscaler"].c_str()) : -1;
+        g_v.upscaler = upWant >= 0 ? upWant : g_v.preset == 4 ? 1 : 0; g_v.cas = std::clamp(get("cas", 0), 0, 100);
+        if (g_v.upscaler >= temporal::U_TAA) {
+            const int q = raw.count("upscaler_quality") ? temporal::parseQuality(raw["upscaler_quality"].c_str()) : -1;
+            g_v.upscaler = tmp::configure(g_v.upscaler, q >= 0 ? q : temporal::Q_QUALITY, get("upscaler_probe_fail", 0), get("taa_alpha", 10), get("taa_reactive", 200), get("taa_object_px", 10));   // taa_object_px N: object vectors from N/100 px of own motion, 0 = none
+            if (tmpOn()) g_rscale = 1.f / temporal::qualityRatio(tmp::g_quality);
+        }
+        if (tmpOn()) Log("V7: render scale %.0f%% (upscaler %s, quality %s), sharpen %.2f", g_rscale * 100.f, temporal::upscalerName(g_v.upscaler), temporal::qualityName(tmp::g_quality), g_vSharp);
+        else if (pct < 100) Log("V7: render scale %d%%, sharpen %.2f, upscaler %s", pct, g_vSharp, g_v.upscaler ? "FSR1 EASU+RCAS" : "own Catmull-Rom");
         else if (g_v.cas) Log("V7: CAS sharpen %d at native size", g_v.cas);
     }
     if (get("shipmetal", 0) > 0) g_overlayDirs.push_back(g_analysis / "shader_overlays" / "v_shipmetal");   // ships/guns: GGX + sky/sea reflection (per_pixel_shadow_metal)
@@ -341,10 +432,36 @@ static void parseV(const std::string& s) {
     // deck blur (08/12): dof=0 = sharp hdrfinalpass_dof (blur weight c81.z / c82.x forced to 0 for that draw only);
     //   lodbias=N = mip LOD bias -N/10 on the samplers the host upgrades to anisotropic (aniso>0, world/ocean/sky passes)
     wrg::g_every = std::max(0, get("white_guard", 30)); wrg::g_heal = get("white_heal", 0); wrg::g_test = get("white_test", 0); wrg::g_minSide = std::clamp(get("white_min_side", 4), 1, 64); wrg::g_minPx = std::max(1, get("white_min_px", 16)); wrg::g_fillPct = std::clamp(get("white_fill", 95), 1, 100); wrg::g_frameDump = get("white_dump", 1); wrg::g_dumpSmall = std::max(0, get("white_dump_small", 0)); wrg::g_attr = get("white_attr", 0); g_nanWatch = std::max(0, get("nan_watch", 0));   // DX11 09/12: white-rect guard (bsp_r4host_wrg.inl)
+    // night lights 22/12 (bsp_r4host_night.inl): night_lights=0..8 most lights drawn (0 = off: the game sends none), night_beam=0..300 % glow / beams
+    //   in the air, night_steps=4..32 steps per beam, night_probe=1 log lines of the first records / passes
+    g_v.nightLights = std::clamp(get("night_lights", 8), 0, 8); g_v.nightBeam = std::clamp(get("night_beam", 100), 0, 300);
+    g_v.nightSteps = std::clamp(get("night_steps", 12), 4, 32); g_v.nightProbe = get("night_probe", 0);
+    if (g_v.nightLights != 8 || g_v.nightBeam != 100 || g_v.nightSteps != 12) Log("night lights: %d lights, beam %d%%, %d steps", g_v.nightLights, g_v.nightBeam, g_v.nightSteps);
     g_v.magenta = get("magenta", 1) != 0;   // DX11 09/12: missing textures drawn magenta + logged (missingTexSrv)
+    g_v.postSun = get("post_sun", 0) != 0;
+    g_v.sunGlare = std::clamp(get("sun_glare", 100), 0, 300);
+    g_v.sunRays = std::clamp(get("sun_rays", 100), 0, 300);
+    g_v.sunSea = std::clamp(get("sun_sea", 100), 0, 300);
+    g_rtProbe = std::max(0, get("rt_probe", 0));   // RT phase 2: draw log of one frame
+    g_rtOpt.mode = get("rt", 0) ? 1 : 0; g_rtOpt.q = get("rt_q", 0); g_rtOpt.mix = get("rt_mix", 1) ? 1 : 0; g_rtOpt.foliage = get("rt_foliage", 1); g_rtOpt.check = get("rt_check", 0);
+    g_rtOpt.budget = get("rt_budget", 24); g_rtOpt.trisM = get("rt_tris", 8); g_rtOpt.dbg = get("rt_dbg", 0); g_rtOpt.biasCm = get("rt_bias", 15); g_rtOpt.biasPerKmCm = get("rt_biasd", 60); g_rtOpt.plant = get("rt_plant", 0); g_rtOpt.temporal = get("rt_temporal", 1); g_rtOpt.alphaPct = get("rt_alpha", 15); g_rtOpt.farM = get("rt_far", 2000); g_rtOpt.objMotion = get("rt_motion", 1); g_rtOpt.worker = get("rt_worker", 1); g_rtOpt.eflush = get("rt_eflush", 1); g_rtOpt.dyn = get("rt_dyn", 0); g_rtOpt.dynMax = get("rt_dyn_max", 64); g_rtOpt.dynTrisK = get("rt_dyn_tris", 200); { auto it = kv.find("rt_sunsign"); g_rtOpt.sunSign = it != kv.end() && it->second == 0 ? -1 : 1; }   // rt_sunsign=0 flips (get() maps negatives to the default)
+    rtg::publish();   // RT availability for the Video menu (R4Header::reserved[35]), probed once, also with rt=0
     r7post::g_mode = std::clamp(get("post_native", 0), 0, 9);   // R7.4b: native post chain (bsp_r4host_post.inl), 0 off
     g_v.dof = get("dof", 1) != 0 ? 1 : 0; g_v.lodbias = std::clamp(get("lodbias", 0), 0, 20);
     if (!g_v.dof || g_v.lodbias) Log("V: dof %d, aniso-pass LOD bias -%.1f", g_v.dof, g_v.lodbias / 10.f);
+    {   // thinaa 22/12 (thin_aa.inl): wires, railings, antennas, mast edges that vanish or crawl at distance / grazing angles.
+        //   thin = 0 off, 1 Low (alpha-tested mips keep their coverage + specular AA of the ship gloss), 2 Medium (+ thin parts of ships, guns,
+        //   planes and ropes at least 1 px wide, their true coverage through MSAA / TAA), 3 High (min width 1.5 px). Presets: Low 1, Med/High 2, Laptop 1.
+        //   thin_wire=N min width N/10 px (0 = off), thin_alpha=N alpha x (1 + mip level x N%), thin_spec=0|1, thin_mode=0 auto|1 MSAA mask|2 stochastic
+        //   (for a temporal upscaler)|3 opaque, thin_weight=N coverage x N% (150), thin_world=N thickest part taken as thin in cm, thin_debug=1 paints the widened triangles magenta
+        static const int kThin[5] = {0, 1, 2, 2, 1};
+        g_v.thin = std::clamp(get("thin", kThin[g_v.preset]), 0, 3);
+        g_v.thinWire = std::clamp(get("thin_wire", g_v.thin >= 3 ? 15 : g_v.thin >= 2 ? 10 : 0), 0, 30);
+        g_v.thinAlpha = std::clamp(get("thin_alpha", g_v.thin >= 1 ? 25 : 0), 0, 100);
+        g_v.thinSpec = get("thin_spec", g_v.thin >= 1 ? 1 : 0) != 0;
+        g_v.thinMode = std::clamp(get("thin_mode", 0), 0, 3); g_v.thinWorld = std::clamp(get("thin_world", 40), 1, 200); g_v.thinDebug = get("thin_debug", 0) != 0;
+        g_v.thinWeight = std::clamp(get("thin_weight", 150), 50, 400);   // wire coverage x N% (MSAA / stochastic modes)
+    }
     if (g_v.dbgShadowOff || g_v.dbgShadowBias || g_v.dbgShadowSlope > 0 || g_v.dbgShadowZBias > 0) Log("V debug: shadow_off %d, shadow bias +%d, slope +%.1f, zbias %.4f", (int)g_v.dbgShadowOff, g_v.dbgShadowBias, g_v.dbgShadowSlope, g_v.dbgShadowZBias);
     {   // B2 render passes (09/12): r7_terrain / r7_weather / r7_gui / r7_post = 0 off, 1 shadow, 2 replace; r7_synth=1 offline
         static const char* kR7[r7g::G_COUNT] = {nullptr, "r7_terrain", "r7_weather", "r7_gui", "r7_post"};
@@ -457,6 +574,7 @@ static void gpuFrameEnd(uint32_t frame) {
 }
 #include "hitch_host_pre.inl"
 namespace wakeh { static bool patchVs(Shader& s); }   // ship wake S2 (bsp_r4host_wake.inl)
+namespace thin { static bool patchPs(Shader& s); }   // thinaa: thin details (thin_aa.inl)
 static bool prepareShader(Shader& s) {
     if (s.tried) return s.ok;
     s.tried = true;
@@ -465,27 +583,25 @@ static bool prepareShader(Shader& s) {
     std::string file = s.name + ".hlsl";
     for (auto it = g_overlayDirs.rbegin(); it != g_overlayDirs.rend() && !s.blob; ++it) {   // T4/V: SM5 built from edited .shfx (R8), same contract
         const fs::path p = *it / (s.name + ".cso"); std::error_code ec;
-        if (fs::exists(p, ec) && SUCCEEDED(D3DReadFileToBlob(p.c_str(), &s.blob))) { s.top = 256; Log("shader %s from overlay %s", s.name.c_str(), it->string().c_str()); }
+        if (fs::exists(p, ec) && SUCCEEDED(bspReadBlob(p, &s.blob))) { s.top = 256; Log("shader %s from overlay %s", s.name.c_str(), it->string().c_str()); }
     }
     if (g_v.oceanV5 && s.stage == 1) {   // V5 ocean pass: the four ocean PS have the same code (same contract: DX9V, b0, b1, t0..t6)
         if (s.name == "ocean0F3.pso" || s.name == "ocean0T3.pso" || s.name == "ocean_vertexsampler0F3.pso" || s.name == "ocean_vertexsampler0T3.pso") {
             s.blob.Reset(); s.v5 = 1; s.top = 256;
-            if (SUCCEEDED(D3DCreateBlob(sizeof g_psOceanV5, &s.blob))) memcpy(s.blob->GetBufferPointer(), g_psOceanV5, sizeof g_psOceanV5);
+            if (SUCCEEDED(bspCreateBlob(sizeof g_psOceanV5, &s.blob))) memcpy(s.blob->GetBufferPointer(), g_psOceanV5, sizeof g_psOceanV5);
             Log("V5 ocean pass: %s -> PS_OceanV5 (%zu bytes)", s.name.c_str(), sizeof g_psOceanV5);
         } else if (s.name.rfind("oceanheightmapgen", 0) == 0) s.v5 = 2;
     }
     if (g_v.oceanV5Wake && g_v.oceanV5WakeVs && s.stage == 0 && (s.name == "ocean_vertexsampler0F3.vso" || s.name == "ocean_vertexsampler0T3.vso"))
         if (wakeh::patchVs(s)) s.v5 = 3;   // ship wake S2: the sea VS lifts the water by the wake height (no prewarm / cache for it)
+    if (!s.blob && !s.v5 && s.stage == 1) thin::patchPs(s);   // thinaa: wire coverage / alpha mip scale / specular AA (own cache cso_thin)
     if (!s.blob && !s.v5 && hh::prewarmTake(s)) return true;   // counts its own hit
     hh::noteCreate(s.name);
     if (!s.blob) s.blob = compileCached(file, s.stage ? "ps_5_0" : "vs_5_0");
     if (!s.blob) return false;
     if (s.stage == 0) {
         if (FAILED(dev->CreateVertexShader(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), nullptr, &s.vs))) return false;
-        ComPtr<ID3D11ShaderReflection> rf;
-        if (FAILED(D3DReflect(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), IID_PPV_ARGS(&rf)))) return false;
-        D3D11_SHADER_DESC sd; rf->GetDesc(&sd);
-        for (UINT i = 0; i < sd.InputParameters; i++) { D3D11_SIGNATURE_PARAMETER_DESC p; rf->GetInputParameterDesc(i, &p); s.inputs.push_back({p.SemanticName, (int)p.SemanticIndex}); }
+        if (!shaderInputs(s.blob.Get(), s.inputs, s.name)) return false;
     } else if (FAILED(dev->CreatePixelShader(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), nullptr, &s.ps))) return false;
     std::string src = readText(g_analysis / "shaders_sm5" / file);
     s.cmpMask |= hh::cmpMaskFast(src);
@@ -597,6 +713,8 @@ struct Res {
     FmtMap fm; bool isBuf = false; uint32_t bytes = 0, ibFmt = 0, uploads = 0, copiesIn = 0;
     std::vector<uint8_t> cpu;               // R6: CPU copy of a static buffer (null device), served by OP_READBACK
     uint64_t upMask = 0;                    // levels that received an upload (diagnostic: sampled but never filled)
+    uint32_t rtCpuFrame = 0;                // RT phase 5: frame from which a DYNAMIC buffer's uploads are mirrored in cpu (RT asked for it: instance rows)
+    std::vector<uint64_t> rtCov;            // RT 23.12: 256-byte blocks of a mirrored DYNAMIC buffer written since its mirror started (a dynamic vertex range is traced only when covered)
     bool warnedNoUp = false;
     uint32_t samples = 1;                   // MSAA surfaces (render targets / depth): no SRV, read through resolve()
     ComPtr<ID3D11Texture2D> resolved; ComPtr<ID3D11ShaderResourceView> resolvedSrv;
@@ -637,6 +755,7 @@ static Res* surfRes(uint32_t sid, SurfRef* out = nullptr) {
 // min(asked, [r4] msaa via the header), lowered until D3D11 supports it for the format.
 static uint32_t g_msaaMax = 8;
 static uint32_t msaaCount(uint32_t d3d9Type, DXGI_FORMAT f) {
+    if (tmpOn()) return 1;   // taa 22/12: the temporal pass replaces MSAA (single-sample depth is read by the motion vector pass)
     uint32_t n = d3d9Type == 1 ? 4 : d3d9Type;               // D3DMULTISAMPLE_NONMASKABLE -> 4
     n = std::min(n, g_msaaMax);
     while (n > 1) { UINT q = 0; if (SUCCEEDED(dev->CheckMultisampleQualityLevels(f, n, &q)) && q) break; n /= 2; }
@@ -664,7 +783,7 @@ static void clearNew(Res* r) {
         if (d.SampleDesc.Count > 1) break;
     }
 }
-static bool nativeScreen() { return g_v.upscaler == 1 && g_rscale < 1.f; }
+static bool nativeScreen() { return (g_v.upscaler == 1 && g_rscale < 1.f) || tmpOn(); }   // taa 22/12: a temporal upscaler always resolves at the screen pass
 static bool createTexture(uint32_t id, const TexRec& t) {
     g_resGen++;
     auto r = std::make_unique<Res>();
@@ -1025,23 +1144,23 @@ static ComPtr<ID3D11Texture2D> g_vUp[2]; static ComPtr<ID3D11ShaderResourceView>
 static void initFixed() {
     auto mkcb = [](UINT n, ComPtr<ID3D11Buffer>& b) { D3D11_BUFFER_DESC d{n, D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER, 0, 0, 0}; dev->CreateBuffer(&d, nullptr, &b); };
     auto mkdyn = [](UINT n, ComPtr<ID3D11Buffer>& b) { D3D11_BUFFER_DESC d{n, D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &b); };
-    mkdyn(4096, cbVS); mkdyn(4096, cbPS); mkdyn(112, cbFixVS); mkdyn(16, cbFixPS); mkcb(48, cbBlit);   // VS cbFix: g_fix + g_clip[6]
+    mkdyn(4096, cbVS); mkdyn(4096, cbPS); mkdyn(128, cbFixVS); mkdyn(16, cbFixPS); mkcb(48, cbBlit);   // VS cbFix: g_fix + g_clip[6] + g_life (island life)
     { float z[16] = {}; D3D11_BUFFER_DESC d{64, D3D11_USAGE_IMMUTABLE, D3D11_BIND_VERTEX_BUFFER, 0, 0, 0}; D3D11_SUBRESOURCE_DATA s{z}; dev->CreateBuffer(&d, &s, &zeroVB); }
     { D3D11_BUFFER_DESC d{kUpBytes, D3D11_USAGE_DYNAMIC, D3D11_BIND_VERTEX_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &upVB); }
     { D3D11_BUFFER_DESC d{kUpBytes, D3D11_USAGE_DYNAMIC, D3D11_BIND_INDEX_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &upIB); }
     std::string s = kBlit;
     ComPtr<ID3DBlob> b, e;
-    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "vs", "vs_5_0", 0, 0, &b, &e); dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitVS);
-    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "ps", "ps_5_0", 0, 0, &b, &e); dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitPS);
-    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "fill", "ps_5_0", 0, 0, &b, &e); dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &fillPS);
+    if (SUCCEEDED(bspCompile(s.data(), s.size(), "blit", nullptr, "vs", "vs_5_0", 0, &b, &e))) dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitVS);
+    if (SUCCEEDED(bspCompile(s.data(), s.size(), "blit", nullptr, "ps", "ps_5_0", 0, &b, &e))) dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitPS);
+    if (SUCCEEDED(bspCompile(s.data(), s.size(), "blit", nullptr, "fill", "ps_5_0", 0, &b, &e))) dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &fillPS);
     {   std::string f = kFxaa; ComPtr<ID3DBlob> fb, fe;
-        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "fxaa", nullptr, nullptr, "fxaa", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &fxaaPS);
+        if (SUCCEEDED(bspCompile(f.data(), f.size(), "fxaa", nullptr, "fxaa", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &fxaaPS);
         else Log("fxaa compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?"); }
     {   std::string f = kUpscale; ComPtr<ID3DBlob> fb, fe;
-        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "upscale", nullptr, nullptr, "up", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &upPS);
+        if (SUCCEEDED(bspCompile(f.data(), f.size(), "upscale", nullptr, "up", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &upPS);
         else Log("upscale compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?");
         fb.Reset(); fe.Reset();
-        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "upscale", nullptr, nullptr, "sharpen", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &sharpPS);
+        if (SUCCEEDED(bspCompile(f.data(), f.size(), "upscale", nullptr, "sharpen", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &sharpPS);
         else Log("sharpen compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?"); }
     {   // V7 FidelityFX (precompiled)
         dev->CreatePixelShader(g_psEasu, sizeof g_psEasu, nullptr, &easuPS); dev->CreatePixelShader(g_psRcas, sizeof g_psRcas, nullptr, &rcasPS);
@@ -1252,7 +1371,7 @@ static std::vector<D3DVERTEXELEMENT9> fvfDecl(uint32_t fvf) {
     }
     return e;
 }
-struct Layout { ComPtr<ID3D11InputLayout> il; ID3D11VertexShader* vs = nullptr; uint32_t streamMask = 0; bool zero = false; };
+struct Layout { ComPtr<ID3D11InputLayout> il; ID3D11VertexShader* vs = nullptr; uint32_t streamMask = 0; bool zero = false; std::string ikey; std::map<std::string, const char*> ints; };   // ikey/ints: integer inputs of the VS variant (thin_aa.inl builds its VS the same way)
 static std::unordered_map<std::string, Layout> g_layouts;
 static Layout* layoutFor(Shader& vs, const std::vector<D3DVERTEXELEMENT9>& decl, uint32_t declKey, bool fvf, uint32_t instMask) {
     std::string k = key(curVS, declKey, (uint32_t)fvf, instMask);
@@ -1277,6 +1396,7 @@ static Layout* layoutFor(Shader& vs, const std::vector<D3DVERTEXELEMENT9>& decl,
     }
     ID3DBlob* blob = vs.blob.Get(); L.vs = vs.vs.Get();
     if (!ints.empty()) L.vs = vsVariant(vs, ikey, ints, &blob);
+    L.ikey = ikey; L.ints = ints;
     if (!L.vs || !blob || FAILED(dev->CreateInputLayout(el.data(), (UINT)el.size(), blob->GetBufferPointer(), blob->GetBufferSize(), &L.il))) {
         WARN_ONCE("il" + vs.name, "input layout failed for %s", vs.name.c_str());
         g_layouts[k] = Layout{}; return nullptr;
@@ -1454,16 +1574,19 @@ static bool alphaTestPassesOne() {   // same rule as the PS (g_fix.x = func, g_f
     return f == 0 || f == 8 || (f == 2 && a < r) || (f == 3 && a == r) || (f == 4 && a <= r) || (f == 5 && a > r) || (f == 6 && a != r) || (f == 7 && a >= r);
 }
 static bool oceanPsCheck(const void* bc, size_t n, bool wantDiscard, const char* name) {
-    ComPtr<ID3DBlob> dis; if (FAILED(D3DDisassemble(bc, n, 0, nullptr, &dis)) || !dis) { Log("BSPCHECK ocean_ps FAIL %s: cannot disassemble", name); return false; }
-    const std::string t((const char*)dis->GetBufferPointer(), dis->GetBufferSize());
-    const bool perSample = t.find("SV_SampleIndex") != std::string::npos || t.find("linear sample") != std::string::npos || t.find("constant sample") != std::string::npos;
-    const bool discard = t.find("discard") != std::string::npos;
+    bool perSample = false, discard = false;
+    if (!shaderScan(bc, n, perSample, discard, name)) { Log("BSPCHECK ocean_ps FAIL %s: cannot disassemble", name); return false; }
     const bool ok = !perSample && discard == wantDiscard;
     Log("BSPCHECK ocean_ps %s %s: per-sample %d, discard %d (want %d)", ok ? "ok" : "FAIL", name, (int)perSample, (int)discard, (int)wantDiscard);
     return ok;
 }
 static const float* oceanViewProj();   // wakebuf v2: cViewProjMat of the sea draw (defined after loadVsRegs)
+namespace nightl { static bool pending; static void noteDraw(const std::string& psName); static void draw(); static bool wanted(); static void onRecord(const Rec* r); static void summary(); }   // night lights 22/12: bsp_r4host_night.inl
 #include "bsp_r4host_wake.inl"   // ship wake S1 (namespace wakeh), used by v5::beforeDraw
+#include "bsp_r4host_rainfx.inl"   // V4 rain / lightning (namespace rainfx): cbRainFx for the sea draw, flash kick in prepareDraw
+#include "bsp_r4host_birds.inl"   // island life J8 (namespace islandh): foliage wind (cbFix.g_life) + birds after the sea draw
+#include "flag_packet.h"   // vflag: GPU flags (OP_FLAG_INST / OP_FLAG_TEX from clean\own\fx\flags.cpp)
+namespace flagsh { static void onDraw(Shader& vs, Shader& ps); static void onQuickDraw(Shader* vs); static void after(); static void onRecord(const Rec* r); static void summary(); }   // bsp_r4host_flags.inl
 
 // ------------------------------------------------------------------ V5 ocean pass (ocean_v5=1, ban patch 09/12)
 // The game draws the sea once per frame with ocean_vertexsampler0T3 (or ocean0*): that PS is replaced by PS_OceanV5, which
@@ -1471,6 +1594,26 @@ static const float* oceanViewProj();   // wakebuf v2: cViewProjMat of the sea dr
 // and changes the shading (Fresnel with roughness, roughness over distance, dark water body + per-channel absorption, crest SSS,
 // GGX sun, Jacobian foam). Extra inputs, bound only for that draw: b2 = cbV5, t12 = the game's 64x64 wave tile (the HeightMap
 // of oceanheightmapgen), t13 = slope / J / foam (CS_SurfaceV5, once per frame, ping-pong for the foam decay), s12 = linear wrap.
+namespace sunpost {
+static bool pending;
+static uint32_t frame;
+static float u, v, fade;
+static void capture(const float* m, const float* light, const float* color, float& spec) {
+    fade = 0;
+    // Weak direct light is the overcast proxy.
+    if (!m || !(light[1] > 0 && color[0] + color[1] + color[2] > 0.45f)) return;
+    auto project = [&](int i) {
+        return m[i*4] * light[0] + m[i*4+1] * light[1] + m[i*4+2] * light[2];
+    };
+    const float x = project(0), y = project(1), w = project(3);
+    if (!(w > 0 && fabsf(x) < w && fabsf(y) < w)) return;
+    frame = g_frame;
+    u = 0.5f + 0.5f * x / w;
+    v = 0.5f - 0.5f * y / w;
+    fade = std::min(1.f, 12.f * (1.f - std::max(fabsf(x), fabsf(y)) / w)) * std::min(1.f, 20.f * light[1]);
+    spec *= 1.f + fade * std::max(0.f, 1.f - 2.f * light[1]) * g_v.sunSea * 0.008f;
+}
+}
 namespace v5 {
 static ComPtr<ID3D11PixelShader> psNoAT; static unsigned g_v5NoATDraws = 0;
 // oceanopt 19/12 hash lattice: 513 x 513 R32F, entry (x + 256, y + 256) = hash21(x, y) (ocean_v5_game.hlsl), filled once by CS_HashLattice at
@@ -1506,8 +1649,8 @@ static bool latticeInit() {
         ok ? "ok" : "FAIL", exact, nearN, worst, nonzero);
     return ok;
 }   // oceanopt 19/12: PS_OceanV5 without discard; draws that could use it
-struct Cb { float scatter[4], sss[4], absorb[4], rough[4], foam[4], tile[4], sun[4], sunCol[4], haze[4], mix[4], foam2[4], ext[4]; };   // ext: V5.1 (cbV5.v5Ext); foam2: DX11 10/12
-static_assert(sizeof(Cb) == 192, "cbV5");
+struct Cb { float scatter[4], sss[4], absorb[4], rough[4], foam[4], tile[4], sun[4], sunCol[4], haze[4], mix[4], foam2[4], ext[4], shoreA[4], shoreB[4]; };   // ext: V5.1 (cbV5.v5Ext); foam2: DX11 10/12; shoreA/B: J3 22/12
+static_assert(sizeof(Cb) == 224, "cbV5");
 struct Preset { float scatter[4], sss[4], absorb[4], rough[4], foam[3], haze[4], skyGain, sunSpec, sunMax, csBias, csScale, csDecay, foamCov, specRough; };
 // MOD\migrate\ocean\v5_proto\README.md (presets): 1 deep Pacific, 2 tropical coast, 3 overcast. absorb.w = share of the game's grey C28.x
 static const Preset kPreset[3] = {
@@ -1515,6 +1658,67 @@ static const Preset kPreset[3] = {
     {{0.f, 0.018f, 0.035f, 1.f}, {0.10f, 0.62f, 0.52f, 1.2f}, {0.45f, 0.090f, 0.060f, 0.5f},     {0.06f, 0.28f, 3000.f, 0.0204f}, {0.6f, 0.60f, 0.85f}, {1.f, 6000.f, 1.f, 500.f}, 0.92f, 1.2f, 4.f, 0.30f, 2.0f, 0.7f, 0.025f, 0.10f},
     {{0.004f, 0.016f, 0.020f, 1.f}, {0.12f, 0.40f, 0.36f, 0.5f}, {0.40f, 0.10f, 0.08f, 0.5f},    {0.12f, 0.42f, 2200.f, 0.0204f}, {1.0f, 0.55f, 0.80f}, {1.f, 2600.f, 1.f, 600.f}, 0.85f, 0.4f, 2.f, 0.40f, 1.6f, 0.4f, 0.040f, 0.16f},   // V5.1: p3 = default since DX11 09/12 -> foam cover kept at 4% like p1 (user has not seen Jacobian foam yet)
 };
+// J3 (22/12, [v] ocean_v5_region=1): the sea colour of each scene. ocean_v5/sea_presets.tsv, built in as g_seaPresetsSrc: preset rows = a base
+// kPreset (roughness, sun, foam cover, haze) with their own body colour (scatter), absorption, crest light, shallow tint and shore foam; scene rows =
+// the preset of each scene, "*" = every scene not listed. The game sends the mission's scene (OP_SEA_SCENE) at mission start. Checked by
+// tools/checks/sea_presets.py (every scene of the game data has a row; the shallow tint's depth rule on WARP).
+struct SeaPreset { std::string name; int base = 3; float scatter[3] = {}, absorb[3] = {}, sss[3] = {}, nearC[3] = {}, deepC[3] = {}, shallowMax = 0.f, shoreFoam = 0.f; };
+struct SeaRow { int preset = -1; std::string region, time, weather; };
+static std::vector<SeaPreset> g_seaP; static std::map<std::string, SeaRow> g_seaRows; static bool g_seaParsed = false;
+static int g_seaCur = -1; static std::string g_seaKey; static std::vector<uint8_t> g_seaRec;   // the scene's row; the last OP_SEA_SCENE (a trace starts with it)
+static uint32_t g_seaScenes = 0, g_seaUnknown = 0;
+static std::string seaKey(const char* path) {   // = key() of tools/checks/sea_presets.py: lower case, '/', after "scenes/", no "realistic/", no ".scn"
+    std::string p(path); for (char& ch : p) ch = ch == '\\' ? '/' : (char)tolower((unsigned char)ch);
+    const size_t i = p.rfind("scenes/"); if (i != std::string::npos) p = p.substr(i + 7);
+    if (p.rfind("realistic/", 0) == 0) p = p.substr(10);
+    if (p.size() > 4 && p.compare(p.size() - 4, 4, ".scn") == 0) p.resize(p.size() - 4);
+    return p;
+}
+static void seaParse() {
+    if (g_seaParsed) return;
+    g_seaParsed = true;
+    std::map<std::string, int> idx; std::vector<std::pair<std::string, std::vector<std::string>>> scenes; int lineNo = 0, bad = 0;
+    for (const char* s = g_seaPresetsSrc; *s;) {
+        const char* e = strchr(s, '\n'); if (!e) e = s + strlen(s);
+        std::string line(s, e); s = *e ? e + 1 : e; lineNo++;
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        if (line.empty() || line[0] == '#') continue;
+        std::vector<std::string> c; for (size_t a = 0;;) { const size_t b = line.find('\t', a); c.push_back(line.substr(a, b == std::string::npos ? std::string::npos : b - a)); if (b == std::string::npos) break; a = b + 1; }
+        auto tri = [](const std::string& t, float* v) { return sscanf_s(t.c_str(), "%f %f %f", v, v + 1, v + 2) == 3; };
+        if (c[0] == "preset" && c.size() >= 10 && g_seaP.size() < 16) {
+            SeaPreset p; p.name = c[1]; p.base = std::clamp(atoi(c[2].c_str()), 1, 3);
+            if (tri(c[3], p.scatter) && tri(c[4], p.absorb) && tri(c[5], p.sss) && tri(c[6], p.nearC) && tri(c[7], p.deepC)) {
+                p.shallowMax = std::clamp((float)atof(c[8].c_str()), 0.f, 1.f); p.shoreFoam = std::clamp((float)atof(c[9].c_str()), 0.f, 1.f);
+                idx[p.name] = (int)g_seaP.size(); g_seaP.push_back(p);
+            } else bad++;
+        } else if (c[0] == "scene" && c.size() >= 7) scenes.push_back({c[1], c});
+        else bad++;
+    }
+    for (auto& [k, c] : scenes) { auto it = idx.find(c[6]); if (it == idx.end()) { bad++; continue; } g_seaRows[k] = SeaRow{it->second, c[3], c[4], c[5]}; }
+    Log("sea presets: %zu presets, %zu scenes (sea_presets.tsv, %d lines, %d bad rows)%s", g_seaP.size(), g_seaRows.size(), lineNo, bad, g_seaRows.count("*") ? "" : ", NO default row");
+}
+static void seaOnRecord(const Rec* r) {
+    const uint32_t n = r->size - (uint32_t)sizeof(Rec);
+    if (n < sizeof(seasc::Scene)) { WARN_ONCE("searec", "sea scene: record of %u bytes", n); return; }
+    seasc::Scene sc; memcpy(&sc, r + 1, sizeof sc); sc.path[sizeof sc.path - 1] = 0;
+    g_seaRec.assign((const uint8_t*)r, (const uint8_t*)r + r->size);
+    const std::string k = seaKey(sc.path);
+    if (k == g_seaKey) return;
+    seaParse(); g_seaKey = k; g_seaScenes++;
+    auto it = g_seaRows.find(k); const bool known = it != g_seaRows.end();
+    if (!known) { g_seaUnknown++; it = g_seaRows.find("*"); }
+    g_seaCur = it != g_seaRows.end() ? it->second.preset : -1;
+    if (g_seaCur >= 0) Log("sea: scene %s -> preset %s (%s, %s, %s)%s", sc.path, g_seaP[g_seaCur].name.c_str(), it->second.region.c_str(), it->second.time.c_str(),
+                           it->second.weather.c_str(), known ? "" : " - scene not in sea_presets.tsv: default row");
+    else Log("sea: scene %s: no row and no default row in sea_presets.tsv, kPreset %d", sc.path, g_v.oceanV5Preset);
+}
+static const SeaPreset* seaCurrent() {   // nullptr = the old fixed kPreset[ocean_v5_preset]
+    if (!g_v.oceanV5Region) return nullptr;
+    seaParse();
+    if (g_v.oceanV5RegionForce > 0) return g_v.oceanV5RegionForce <= (int)g_seaP.size() ? &g_seaP[g_v.oceanV5RegionForce - 1] : nullptr;
+    if (g_seaCur < 0) { auto it = g_seaRows.find("*"); return it != g_seaRows.end() ? &g_seaP[it->second.preset] : nullptr; }   // before the first scene (menu)
+    return &g_seaP[g_seaCur];
+}
 static ComPtr<ID3D11ComputeShader> cs; static ComPtr<ID3D11Buffer> cb, csCb; static ComPtr<ID3D11SamplerState> smp;
 static ComPtr<ID3D11Texture2D> surf[2]; static ComPtr<ID3D11ShaderResourceView> surfSrv[2]; static ComPtr<ID3D11UnorderedAccessView> surfUav[2];
 static int cur = 0; static bool ready = false, failed = false;
@@ -1617,7 +1821,8 @@ static void onHeightGen() {
 static void beforeDraw() {
     if (!init()) return;
     ++g_v5Draws;
-    const Preset& P = kPreset[g_v.oceanV5Preset - 1];
+    const SeaPreset* R = seaCurrent();   // J3: the scene's preset (ocean_v5_region=1), else none
+    const Preset& P = kPreset[(R ? R->base : g_v.oceanV5Preset) - 1];
     Res* t = tileId ? res(tileId) : nullptr;
     const bool tileOk = t && t->srv && t->w == 64 && t->h == 64 && tileL > 0.f;
     if (!tileOk) noTile++;
@@ -1645,6 +1850,12 @@ static void beforeDraw() {
     }
     Cb c{};
     memcpy(c.scatter, P.scatter, 16); memcpy(c.sss, P.sss, 16); memcpy(c.absorb, P.absorb, 16); memcpy(c.rough, P.rough, 16);
+    if (R) { memcpy(c.scatter, R->scatter, 12); memcpy(c.sss, R->sss, 12); memcpy(c.absorb, R->absorb, 12); }   // J3: the scene's colours over the base preset
+    if (g_v.oceanV5Shore) {   // J3: shallow tint + shore foam (PS: v5ShoreA.w = 0 -> off); without a scene preset the tropical colours of the old V5_SHORE
+        static const SeaPreset kOld = [] { SeaPreset p; const float n[3] = {0.10f, 0.55f, 0.50f}, d[3] = {0.04f, 0.28f, 0.40f}; memcpy(p.nearC, n, 12); memcpy(p.deepC, d, 12); p.shallowMax = 0.6f; p.shoreFoam = 0.8f; return p; }();
+        const SeaPreset& S = R ? *R : kOld;
+        memcpy(c.shoreA, S.nearC, 12); c.shoreA[3] = S.shallowMax; memcpy(c.shoreB, S.deepC, 12); c.shoreB[3] = S.shoreFoam;
+    }
     c.foam[0] = P.foam[0]; c.foam[1] = P.foam[1]; c.foam[2] = P.foam[2]; c.foam[3] = tileOk ? 1.f : 0.f;
     c.tile[0] = tileL; c.tile[1] = tileL > 0.f ? 1.f / tileL : 0.f; c.tile[2] = P.skyGain; c.tile[3] = (waveScale[1] < 0.f ? -1.f : 1.f) / 0.46f;
     {   // sun: cDirLightWorldSpaceDir c52 = direction TO the sun (building0F3: Phong with reflect(-c52, N)), cDirLightDiffuseColor c44;
@@ -1652,6 +1863,10 @@ static void beforeDraw() {
         float L[3] = {PSC[52][0], PSC[52][1], PSC[52][2]}; const float n = sqrtf(L[0] * L[0] + L[1] * L[1] + L[2] * L[2]);
         if (n > 1e-4f) { c.sun[0] = L[0] / n; c.sun[1] = L[1] / n; c.sun[2] = L[2] / n; } else { c.sun[0] = 0.f; c.sun[1] = 0.5f; c.sun[2] = 0.866f; }
         c.sun[3] = P.sunSpec * g_v.oceanV5Sun / 100.f; memcpy(c.sunCol, PSC[44], 12); c.sunCol[3] = P.sunMax;
+        if (g_v.postSun) {
+            sunpost::fade = 0;
+            if (n > 1e-4f) sunpost::capture(oceanViewProj(), c.sun, c.sunCol, c.sun[3]);
+        }
     }
     memcpy(c.haze, P.haze, 16); c.haze[0] = g_v.oceanV5Haze ? 1.f : 0.f;
     c.mix[0] = g_v.oceanV5Mix / 100.f; c.mix[1] = simTime; c.mix[2] = (float)g_v.oceanV5Dbg; c.mix[3] = g_v.oceanV5Macro / 100.f;
@@ -1665,14 +1880,18 @@ static void beforeDraw() {
     g_texDirty = true;   // the next draw rebinds the game's t12/t13/s12 if it uses them
     { ID3D11ShaderResourceView* l = latOk ? latSrv.Get() : nullptr; ctx->PSSetShaderResources(11, 1, &l); g_b.srv[11] = l; if (!l && latUnbound++ == 0) Log("BSPCHECK ocean_hash FAIL: sea draw without the hash lattice (noise reads 0)"); }
     g_v5NoAT = alphaTestPassesOne(); if (g_v5NoAT) ++g_v5NoATDraws;
+    rainfx::beforeOcean(simTime);   // V4: b5 = rain rings / rain sea / flash, or unbound (dry and dark)
     const bool wakePs = wakeh::beforeOcean(PSC[6], oceanViewProj());   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
+    islandh::noteOcean(PSC[6], oceanViewProj());   // island life: the birds are drawn right after this sea draw (afterDraw)
     if (!wakePs && g_v5NoAT && psNoAT) { ctx->PSSetShader(psNoAT.Get(), nullptr, 0); g_b.ps = psNoAT.Get(); }   // oceanopt: early Z (the next draw binds its own PS again)
     if (draws++ < 2) Log("V5 ocean pass: draw %u frame %u: sun dir %.3f %.3f %.3f col %.3f %.3f %.3f | C6 eye %.1f %.1f %.1f, C28 %g, C34 %g %g, C74 %.3f %.3f %.3f, C87 %.3f %.3f %.3f, C89 %g %g %g, C90 %g %g %g %g, C91 %g %g %g %g, tile %s",
         draws, g_frame, c.sun[0], c.sun[1], c.sun[2], c.sunCol[0], c.sunCol[1], c.sunCol[2], PSC[6][0], PSC[6][1], PSC[6][2], PSC[28][0], PSC[34][0], PSC[34][1],
         PSC[74][0], PSC[74][1], PSC[74][2], PSC[87][0], PSC[87][1], PSC[87][2], PSC[89][0], PSC[89][1], PSC[89][2], PSC[90][0], PSC[90][1], PSC[90][2], PSC[90][3],
         PSC[91][0], PSC[91][1], PSC[91][2], PSC[91][3], tileOk ? "ok" : "missing (no foam / SSS height)");
 }
-static void summary() { if (g_v.oceanV5) Log("V5 ocean pass: %u draws without the alpha-test discard (early Z; PS %s), hash lattice %s, %u draws without it", g_v5NoATDraws, psNoAT ? "ok" : "not built: discard kept", latOk ? "ok" : "FAILED", latUnbound);
+static void summary() {
+    if (g_v.oceanV5Region) Log("sea: %u scenes, %u not in sea_presets.tsv (default row), last preset %s, shore %s", g_seaScenes, g_seaUnknown, seaCurrent() ? seaCurrent()->name.c_str() : "none", g_v.oceanV5Shore ? "on" : "off");
+    if (g_v.oceanV5) Log("V5 ocean pass: %u draws without the alpha-test discard (early Z; PS %s), hash lattice %s, %u draws without it", g_v5NoATDraws, psNoAT ? "ok" : "not built: discard kept", latOk ? "ok" : "FAILED", latUnbound);
     if (g_v.oceanV5) Log("V5 ocean pass: %u ocean draws, CS %u runs, %u draws without the wave tile, foam bias %s %.3f scale %.2f (%u readbacks; J p1 %.3f p50 %.3f)",
     draws, csRuns, noTile, autoN ? "auto" : "preset", autoBias, autoScale, autoN, jP[1], jP[3]);
     if (g_v.oceanV5 && autoN) Log("V5 ocean pass: foam %.1f%% of the wave tile at the last readback (seeds %.2f%%)", foamFrac * 100.f, covSeed * 100.f); }
@@ -1687,6 +1906,8 @@ static inline long long qpc() { LARGE_INTEGER q; QueryPerformanceCounter(&q); re
 static void nanWatchDraw(const Shader& vs, const Shader& ps);
 static bool screenPass;
 static ID3D11ShaderResourceView* screenColour();
+namespace tmp { void onDraw(const Shader& vs, const Shader& ps, D3D11_VIEWPORT& v); void afterDrawIdx(const DrawIdxRec& d, uint32_t inst); ID3D11ShaderResourceView* resolve(Res* scene); void screenMiss(Res* scene); void noteFinal(); bool screenByShape(); void screenNote(); void endFrame(); void summary(); }   // taa 22/12
+#include "thin_aa.inl"   // thinaa 22/12: wires / railings / antennas at distance (namespace thin)
 static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset, uint32_t& instances) {
     instances = 1;
     const bool clock = !g_lean; const long long q0 = clock ? qpc() : 0;
@@ -1697,11 +1918,12 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
     if (mGen != g_shaderGen) { mGen = g_shaderGen; mVS = mPS = ~0u; }
     if (curVS != mVS) { auto it = g_shaders.find(curVS); pVS = it == g_shaders.end() ? nullptr : &it->second; mVS = curVS; }
     if (curPS != mPS) { auto it = g_shaders.find(curPS); pPS = it == g_shaders.end() ? nullptr : &it->second; mPS = curPS; }
+    if (g_rtProbe && g_frame == (uint32_t)g_rtProbe) rtgProbeDraw(pVS, pPS, primType);
     if (!pVS || !pPS) { skip(curVS && curPS ? "shader not created" : "fixed function (no shader)"); return false; }
     Shader& vs = *pVS; Shader& ps = *pPS;
     if (!prepareShader(vs)) { skip("vs " + (vs.name.empty() ? std::string("not in shaders.bin") : vs.name)); return false; }
     if (!prepareShader(ps)) { skip("ps " + (ps.name.empty() ? std::string("not in shaders.bin") : ps.name)); return false; }
-    auto* colour = screenPass ? screenColour() : nullptr;
+    auto* colour = screenPass || (nativeScreen() && tmp::screenByShape()) ? screenColour() : nullptr;   // taa 22/12: no program sends "screen begin" (render_scene=0): by shape, FSR1 and temporal
     uint32_t instMask = 0;
     if (!upStride && (FREQ[0] & D3DSTREAMSOURCE_INDEXEDDATA)) {
         instances = std::max(1u, FREQ[0] & 0x3FFFFFFF);
@@ -1739,7 +1961,8 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
     const long long q2 = clock ? qpc() : 0;
     const bool all = !g_b.valid;
     {   // V7: viewport / scissor in the target's D3D11 pixels (identical to VP / SCISSOR without render scale); memo on the scaled values
-        const D3D11_VIEWPORT v = (g_vsx == 1.f && g_vsy == 1.f) ? VP : scaledVP(VP);
+        D3D11_VIEWPORT v = (g_vsx == 1.f && g_vsy == 1.f) ? VP : scaledVP(VP);
+        if (tmpOn()) tmp::onDraw(vs, ps, v);   // taa 22/12: sub-pixel jitter of scene draws, camera, depth, opaque copy
         const D3D11_RECT s = (g_vsx == 1.f && g_vsy == 1.f) ? SCISSOR : scaledRect(SCISSOR, g_vsx, g_vsy);
         if (all || memcmp(&g_b.vp, &v, sizeof v)) { ctx->RSSetViewports(1, &v); g_b.vp = v; }
         if (all || memcmp(&g_b.sc, &s, sizeof s)) { ctx->RSSetScissorRects(1, &s); g_b.sc = s; }
@@ -1764,13 +1987,15 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
         if (all || g_b.vb[s] != b || g_b.vst[s] != st || g_b.vof[s] != of) { ctx->IASetVertexBuffers(s, 1, &b, &st, &of); g_b.vb[s] = b; g_b.vst[s] = st; g_b.vof[s] = of; }
     }
     if (L->zero && (all || g_b.vb[16] != zeroVB.Get())) { UINT st = 0, of = 0; ctx->IASetVertexBuffers(16, 1, zeroVB.GetAddressOf(), &st, &of); g_b.vb[16] = zeroVB.Get(); }
-    if (all || g_b.vs != L->vs) { ctx->VSSetShader(L->vs, nullptr, 0); g_b.vs = L->vs; }
+    ID3D11VertexShader* vsBind = g_v.thin ? thin::onDraw(vs, ps, *L, g_b.vp, all) : L->vs;   // thinaa: the wire GS + its VS variant on scene draws of ships / guns / planes / ropes
+    if (all || g_b.vs != vsBind) { ctx->VSSetShader(vsBind, nullptr, 0); g_b.vs = vsBind; }
     if (all || g_b.ps != ps.ps.Get()) { ctx->PSSetShader(ps.ps.Get(), nullptr, 0); g_b.ps = ps.ps.Get(); }
     auto cbWrite = [](ID3D11Buffer* b, const void* p, size_t n) {   // dynamic constant buffer: rename, never stall
         D3D11_MAPPED_SUBRESOURCE ms; if (SUCCEEDED(ctx->Map(b, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) { memcpy(ms.pData, p, n); ctx->Unmap(b, 0); }
     };
     float dofSave[2]; const bool dofOff = !g_v.dof && ps.name.rfind("hdrfinalpass_dof", 0) == 0;   // [v] dof=0: sharp final pass
     if (dofOff) { dofSave[0] = PSC[81][2]; dofSave[1] = PSC[82][0]; PSC[81][2] = PSC[82][0] = 0.f; pscDirty = true; g_pscTop = std::max(g_pscTop, 96u); }
+    const int rfKick = rainfx::kickBefore(vs.name, ps.name);   // V4 lightning: exposure / sky / cloud lift of this draw during a flash (0 = none)
     if (g_cbOffsets) {
         // registers the game never set read as 0 beyond the bound range (D3D11.1 rule), which is their value anyway
         if (g_lean) {                                                          // only what the two shaders read; a change above that stays noted for a later shader
@@ -1797,14 +2022,16 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
         if (all || g_b.pcb[0] != cbPS.Get()) { ctx->PSSetConstantBuffers(0, 1, cbPS.GetAddressOf()); g_b.pcb[0] = cbPS.Get(); }
     }
     if (dofOff) { PSC[81][2] = dofSave[0]; PSC[82][0] = dofSave[1]; pscDirty = true; WARN_ONCE("dofoff", "V: hdrfinalpass_dof drawn sharp (dof=0)"); }   // uploaded already: the next draw gets the game's values back
+    if (rfKick) rainfx::kickAfter();
     // D3D9 samples pixel centres at integer viewport coordinates, D3D11 at +0.5: move geometry half a pixel right/down
-    float fixVS[28] = {VP.Width > 0 ? 1.f / (VP.Width * g_vsx) : 0.f, VP.Height > 0 ? -1.f / (VP.Height * g_vsy) : 0.f, 0, 0};   // in D3D11 pixels (V7)
+    float fixVS[32] = {VP.Width > 0 ? 1.f / (VP.Width * g_vsx) : 0.f, VP.Height > 0 ? -1.f / (VP.Height * g_vsy) : 0.f, 0, 0};   // in D3D11 pixels (V7)
     for (int i = 0; i < 6; i++) if (RS[D3DRS_CLIPPLANEENABLE] & (1u << i)) memcpy(&fixVS[4 + 4 * i], CLIPPLANE[i], 16);   // off = 0 plane
+    islandh::life(&fixVS[28]);   // island life: g_life (clock, wind, colour) for the patched foliage shaders; 0 = stock picture
     // alpha test, except when the alpha-to-coverage driver hack replaces it (as DXVK and the D3D9 drivers do)
     const bool sharpA2C = !atocActive() && vA2C();   // V4: shader writes alpha = coverage around ref instead of discarding
     const float fixPS[4] = {RS[D3DRS_ALPHATESTENABLE] && !atocActive() ? (float)RS[D3DRS_ALPHAFUNC] : 0.f, (RS[D3DRS_ALPHAREF] & 255) / 255.f, sharpA2C ? 1.f : 0.f, 0};
     {   // only when changed
-        static float lastVS[28], lastPS[4]; static bool init;
+        static float lastVS[32], lastPS[4]; static bool init;
         if (!init || memcmp(lastVS, fixVS, sizeof fixVS)) { cbWrite(cbFixVS.Get(), fixVS, sizeof fixVS); memcpy(lastVS, fixVS, sizeof fixVS); }
         if (!init || memcmp(lastPS, fixPS, sizeof fixPS)) { cbWrite(cbFixPS.Get(), fixPS, sizeof fixPS); memcpy(lastPS, fixPS, sizeof fixPS); }
         init = true;
@@ -1866,7 +2093,7 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
     if (all || g_b.rs != rst) { ctx->RSSetState(rst); g_b.rs = rst; }
     }
     g_b.valid = true;
-    g_quick = {g_stateGen, primType, L, std::min(g_vscTop, vs.top), std::min(g_pscTop, ps.top)}; g_quickVs = &vs; g_quickPs = &ps; if (upStride || instances != 1 || dofOff || g_dump || wrg::g_recTex || wrg::g_attrOn || g_nanWatch > 0 || !g_cbOffsets || !g_lean || (g_gpuProf && !audit::frames)) g_quick.gen = 0;
+    g_quick = {g_stateGen, primType, L, std::min(g_vscTop, vs.top), std::min(g_pscTop, ps.top)}; g_quickVs = &vs; g_quickPs = &ps; if (upStride || instances != 1 || dofOff || rfKick || g_dump || wrg::g_recTex || wrg::g_attrOn || g_nanWatch > 0 || !g_cbOffsets || !g_lean || (g_gpuProf && !audit::frames)) g_quick.gen = 0;
     const long long q5 = clock ? qpc() : 0;
     g_seg[0] += q1 - q0; g_seg[1] += q2 - q1; g_seg[2] += q3 - q2; g_seg[3] += q4 - q3; g_seg[4] += q5 - q4; g_segN++;
     g_drawn++; g_frameDraws++;
@@ -1880,7 +2107,8 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
             g_frameDraws, primType, vs.name.c_str(), ps.name.c_str(), texDesc(surfRes(RT[0]) ? g_surf[RT[0]].res : 0).c_str(), texDesc(surfRes(DS) ? g_surf[DS].res : 0).c_str(),
             VP.TopLeftX, VP.TopLeftY, VP.Width, VP.Height, RS[D3DRS_ALPHABLENDENABLE], RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_ZENABLE], RS[D3DRS_ZWRITEENABLE],
             RS[D3DRS_CULLMODE], RS[D3DRS_ALPHATESTENABLE], RS[D3DRS_ALPHAREF], RS[D3DRS_SRGBWRITEENABLE], RS[D3DRS_COLORWRITEENABLE], tx.c_str());
-        { char b[640]; sprintf_s(b, "draw %u prim %u vs %s ps %s blend %u(%u,%u) srgbw %u textures%s", g_frameDraws, primType, vs.name.c_str(), ps.name.c_str(), RS[D3DRS_ALPHABLENDENABLE], RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_SRGBWRITEENABLE], tx.c_str()); g_lastDrawDesc = b; }
+        { char b[160]; snprintf(b, sizeof b, "draw %u prim %u vs ", g_frameDraws, primType); char c[64]; snprintf(c, sizeof c, " blend %u(%u,%u) srgbw %u textures", RS[D3DRS_ALPHABLENDENABLE], RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_SRGBWRITEENABLE]);   // 21.12: no fixed buffer for the texture list (12 textures = 700+ chars: sprintf_s fail-fast 0xC0000409 in dump frames)
+          g_lastDrawDesc = std::string(b) + vs.name + " ps " + ps.name + c + tx; }
         {   // samplers (08/12, blurry carrier deck): D3D9 filters min/mag/mip, max aniso, LOD bias, max mip level + the host's V1 aniso
             std::string sm; const uint32_t an = g_v.aniso && vAnisoPass(ps.pass) ? g_v.aniso : 0;
             for (int i = 0; i < 16; i++) if (TEX[i]) { float lb; memcpy(&lb, &SS[i][D3DSAMP_MIPMAPLODBIAS], 4); char b[96];
@@ -1919,8 +2147,13 @@ static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset,
             Log("  draw %u gui decl%s | vb %u (%u bytes, usage %X) off %u stride %u:%s", g_frameDraws, dl.c_str(), STREAM[0].id, vb ? vb->bytes : 0, vb ? vb->usage : 0, STREAM[0].off, STREAM[0].stride, vx.c_str());
         }
     }
+    if (g_v.postSun && sunpost::frame == g_frame && sunpost::fade > 0 &&
+        (g_v.sunGlare || g_v.sunRays) && ps.name.rfind("hdrfinalpass", 0) == 0) sunpost::pending = true;
+    if (g_v.nightLights) { nightl::noteDraw(ps.name); if (nightl::wanted() && ps.name.rfind("hdrfinalpass", 0) == 0) nightl::pending = true; }   // night lights: collect depth, pass after hdrfinalpass
     if (g_v.aa == 1 && ps.name.rfind("hdrfinalpass", 0) == 0) g_aaPending = true;   // V4: FXAA on this target after the draw
+    if (nativeScreen() && ps.name.rfind("hdrfinalpass", 0) == 0) tmp::noteFinal();   // taa 22/12: its target is what the screen pass samples
     if (ps.v5 == 1) v5::beforeDraw(); else if (ps.v5 == 2) v5::onHeightGen();   // V5 ocean pass (ocean_v5=1 only)
+    flagsh::onDraw(vs, ps);   // vflag: world registers for the flag pass, its place after the main sea draw
     return true;
 }
 static void unbindInputs() { ID3D11ShaderResourceView* z[16] = {}; ctx->PSSetShaderResources(0, 16, z); ctx->VSSetShaderResources(0, 4, z); g_b.srvValid = false; }
@@ -1930,7 +2163,7 @@ static void fsQuad(ID3D11PixelShader* ps, ID3D11ShaderResourceView* srv, ID3D11S
     float cb[12] = {uv[0], uv[1], uv[2], uv[3], color[0], color[1], color[2], color[3], z, 0, 0, 0};
     ctx->UpdateSubresource(cbBlit.Get(), 0, nullptr, cb, 0, 0);
     ctx->IASetInputLayout(nullptr); ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    ctx->VSSetShader(blitVS.Get(), nullptr, 0); ctx->PSSetShader(ps, nullptr, 0);
+    thin::unbindGs(); ctx->VSSetShader(blitVS.Get(), nullptr, 0); ctx->PSSetShader(ps, nullptr, 0);
     ctx->VSSetConstantBuffers(0, 1, cbBlit.GetAddressOf()); ctx->PSSetConstantBuffers(0, 1, cbBlit.GetAddressOf());
     ctx->PSSetShaderResources(0, 1, &srv); ctx->PSSetSamplers(0, 1, &smp);
     ctx->RSSetState(rsBlit.Get());
@@ -1969,8 +2202,12 @@ static void snapshotTarget(uint32_t surfId, uint32_t resId = 0, const char* toPa
     }
     ctx->Unmap(stg.Get(), 0);
     if (g_dumpDir.empty()) { g_dumpDir = (g_out / "r4_dump").string(); std::error_code ec; fs::create_directories(g_dumpDir, ec); }
-    char p[MAX_PATH]; sprintf_s(p, "%s\\%06u_%03d_r%u_f%u_%ux%u.png", g_dumpDir.c_str(), g_frame, g_dumpShot++, g_surf.count(surfId) ? g_surf[surfId].res : surfId, r->fmt, w, h);
-    if (toPath) strcpy_s(p, toPath);
+    char p[1024]; snprintf(p, sizeof p, "%s\\%06u_%03d_r%u_f%u_%ux%u.png", g_dumpDir.c_str(), g_frame, g_dumpShot++, g_surf.count(surfId) ? g_surf[surfId].res : surfId, r->fmt, w, h);   // 21.12: snprintf (a long dump folder must not fail-fast)
+    if (toPath) snprintf(p, sizeof p, "%s", toPath);
+#ifndef _WIN32   // linux_native R3: no WIC on Linux
+    if (bsppng::writeBGRA(p, w, h, px.data())) Log("  snapshot %s", p); else Log("  snapshot %s: cannot write", p);
+    return;
+#else
     ComPtr<IWICImagingFactory> f; if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f)))) return;
     std::string ps(p); std::wstring wp(ps.begin(), ps.end());
     DeleteFileW(wp.c_str());   // 13/12: copies of the game share files by hard link: a new file, never a write into the shared one
@@ -1980,6 +2217,7 @@ static void snapshotTarget(uint32_t surfId, uint32_t resId = 0, const char* toPa
     WICPixelFormatGUID pf = GUID_WICPixelFormat32bppBGRA; fr->SetPixelFormat(&pf);
     fr->WritePixels(h, w * 4, (UINT)px.size(), px.data()); fr->Commit(); enc->Commit();
     Log("  snapshot %s", p);
+#endif
 }
 // Debug (dump frame): <analysis>\r4_probe.txt = "x y" -> after every draw, log the pixel (x, y) of render target 0 when
 // it changed. Finds the draw that writes a wrong pixel.
@@ -2196,6 +2434,27 @@ static R4Header* H; static uint8_t* g_data;
 static HWND g_ownTop;   // x64_s2s3_1312: BSP.exe's top-level window: the swap chain is made on it directly (no child window, the UI thread owns it)
 static uint8_t* g_rbView; static uint32_t g_rbServed;   // R6 read-back mapping (null device only)
 static UINT g_scFlags;                                   // swap chain flags (P-a: DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING when supported)
+// fpscap 22/12: the sync word of the in-process renderer (r4_sync, d3d9/video_pace.cpp): low byte = DXGI sync interval 0..4,
+// 0x100 = adaptive (a frame later than its vblank budget is shown at once, with tearing where allowed, instead of waiting a whole
+// extra refresh). The host process (null device) reads the same word from R4Header.syncInterval.
+static volatile uint32_t g_syncWord = 1;
+namespace syncpace {
+static double periodMs;   // one refresh of the monitor under the window, ms (0 = unknown: adaptive then never tears)
+static long long lastCall;
+static double qpcMs() { static const double f = [] { LARGE_INTEGER q; QueryPerformanceFrequency(&q); return (double)q.QuadPart / 1000.0; }(); LARGE_INTEGER t; QueryPerformanceCounter(&t); return (double)t.QuadPart / f; }
+static void probe(HWND w) {   // refresh of the monitor the window is on (Wine: the X screen's RandR rate)
+    periodMs = 0; HMONITOR m = MonitorFromWindow(w ? w : GetDesktopWindow(), MONITOR_DEFAULTTOPRIMARY); MONITORINFOEXW mi{}; mi.cbSize = sizeof mi;
+    DEVMODEW d{}; d.dmSize = sizeof d;
+    if (m && GetMonitorInfoW(m, &mi) && EnumDisplaySettingsW(mi.szDevice, ENUM_CURRENT_SETTINGS, &d) && d.dmDisplayFrequency > 1) periodMs = 1000.0 / d.dmDisplayFrequency;
+    Log("present: monitor refresh %s", periodMs > 0 ? std::to_string((int)(1000.0 / periodMs + 0.5)).append(" Hz").c_str() : "unknown");
+}
+// interval for this Present: adaptive drops to 0 when the time since the last Present call is more than the budget of `n` refreshes
+static UINT pick(UINT n, bool adaptive) {
+    const double t = qpcMs(); const double last = (double)lastCall / 1000.0; lastCall = (long long)(t * 1000.0);
+    if (!n || !adaptive || periodMs <= 0 || last <= 0) return n;
+    return t - last > n * periodMs * 1.08 ? 0u : n;
+}
+}
 static void resizeSwap() {
     if (!g_sc) return;
     g_scRTV.Reset(); ctx->OMSetRenderTargets(0, nullptr, nullptr);
@@ -2227,7 +2486,8 @@ static bool createSwap() {
         WARN_ONCE("tearing", "present: tearing %s", g_scFlags ? "supported (used when sync interval is 0)" : "not supported by the system");
     }
     HRESULT hr = f->CreateSwapChain(dev.Get(), &sd, &g_sc);
-    if (FAILED(hr)) { Log("CreateSwapChain failed 0x%08lX", (unsigned long)hr); return false; }
+    if (FAILED(hr)) { Log("CreateSwapChain failed 0x%08X", (unsigned)hr); return false; }
+    syncpace::probe(g_wnd);
     f->MakeWindowAssociation(g_wnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
     resizeSwap();
     return true;
@@ -2272,6 +2532,9 @@ static bool savePNG(Res* r, const std::string& path) {
     std::vector<uint8_t> px((size_t)td.Width * td.Height * 4);
     for (UINT y = 0; y < td.Height; y++) { memcpy(&px[(size_t)y * td.Width * 4], (uint8_t*)ms.pData + (size_t)y * ms.RowPitch, td.Width * 4); for (UINT x = 0; x < td.Width; x++) px[((size_t)y * td.Width + x) * 4 + 3] = 255; }
     ctx->Unmap(stg.Get(), 0);
+#ifndef _WIN32   // linux_native R3: no WIC on Linux
+    return bsppng::writeBGRA(path, td.Width, td.Height, px.data());
+#else
     ComPtr<IWICImagingFactory> f; if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f)))) return false;
     std::wstring wp(path.begin(), path.end());
     DeleteFileW(wp.c_str());   // 13/12: copies of the game share files by hard link: a new file, never a write into the shared one
@@ -2281,6 +2544,7 @@ static bool savePNG(Res* r, const std::string& path) {
     WICPixelFormatGUID pf = GUID_WICPixelFormat32bppBGRA; fr->SetPixelFormat(&pf);
     fr->WritePixels(td.Height, td.Width * 4, (UINT)px.size(), px.data()); fr->Commit(); enc->Commit();
     return true;
+#endif
 }
 // V7: back buffer rendered at render scale -> full size: Catmull-Rom upscale into g_vUp[0], sharpen into g_vUp[1]
 static ComPtr<ID3D11ShaderResourceView> screenGamma;
@@ -2389,8 +2653,8 @@ void summary() { line(" session", all); }
 // The final effect samples tone-mapped colour at slot zero. Leave its other inputs alone.
 static ID3D11ShaderResourceView* screenColour() {
     Res* scene = res(TEX[0]);
-    if (!scene || !scene->tex || scene->w != g_bbW || scene->h != g_bbH || scene->w11 == scene->w) return nullptr;
-    auto* colour = v7Upscale(scene);
+    if (!scene || !scene->tex || scene->w != g_bbW || scene->h != g_bbH || (scene->w11 == scene->w && !tmpOn())) { if (tmpOn()) tmp::screenMiss(scene); return nullptr; }
+    auto* colour = tmpOn() ? tmp::resolve(scene) : v7Upscale(scene);   // taa 22/12: temporal resolve (also at 100 %), output in g_vUp[1] as FSR1's
     if (!colour || !SS[0][D3DSAMP_SRGBTEXTURE] || !scene->srvSrgb) return colour;
     if (screenGamma) return screenGamma.Get();
     D3D11_SHADER_RESOURCE_VIEW_DESC desc{};
@@ -2403,6 +2667,7 @@ static ID3D11ShaderResourceView* screenColour() {
 static void presentFrame(bool dropped) {
     screenPass = false;
     Res* bb = res(kIdBackBuffer);
+    if (tmpOn()) tmp::endFrame();   // taa 22/12: previous camera, object tracker, next jitter
     ftime::tick();
     dsplit::tick();
     r4perfh::frameStart();
@@ -2421,6 +2686,9 @@ static void presentFrame(bool dropped) {
     }
     if (!g_capturePath.empty()) { Log("capture -> %s : %s", g_capturePath.c_str(), savePNG(bb, g_capturePath) ? "ok" : "FAILED"); g_capturePath.clear(); }
     if (g_saveNext) { g_saveNext = false; char p[64]; sprintf_s(p, "r4_frame_%05u.png", g_frame); Log("saved %s : %d", p, savePNG(bb, p)); }
+#ifndef _WIN32   // linux_p L4: off screen (no SDL window given): nothing to show, no window and no swap chain to make (they failed every frame before)
+    if (!g_ownTop) { if (r7post::g_mode) r7post::onFrameEnd(); g_frame++; g_frameDraws = 0; return; }
+#endif
     const HWND gw = (HWND)(intptr_t)(int32_t)H->gameWindow;   // USER handle: sign-extend the 32 significant bits
     if (g_ownTop) {   // x64_s2s3_1312: BSP.exe's own window; its size is looked at once per frame
         if (!g_sc && !g_presentFailed) {
@@ -2471,7 +2739,8 @@ static void presentFrame(bool dropped) {
 #endif
         r4perfh::beforePresent(v, (int)cr.right, (int)cr.bottom);   // perf panel over the blit (restores the state it touches)
         // R5: the game's D3D9 Present waits for vsync. R5b null device: nothing else does, the host's Present paces the game.
-        const UINT interval = H->nullDevice ? std::min(4u, (uint32_t)H->syncInterval) : g_benchVsync ? 1 : 0;
+        const uint32_t sw = H->nullDevice ? (uint32_t)H->syncInterval : g_benchVsync ? std::max(1u, (uint32_t)g_syncWord & 0xFFu) | ((uint32_t)g_syncWord & 0x100u) : 0u;   // fpscap: low byte interval, 0x100 adaptive
+        const UINT interval = syncpace::pick(std::min(4u, sw & 0xFFu), (sw & 0x100u) != 0);
         const long long pq0 = r4perfh::now(), gq0 = g_gpuProf ? gpuQpc() : 0;
         const HRESULT hr = g_sc->Present(interval, interval == 0 && g_scFlags ? DXGI_PRESENT_ALLOW_TEARING : 0);
         r4perfh::afterPresent(pq0);
@@ -2481,7 +2750,7 @@ static void presentFrame(bool dropped) {
                 if (!H->hostPresenting) Log("present: frame %u shown in the game window", g_frame);
                 H->framesPresented = H->framesPresented + 1; MemoryBarrier(); H->hostPresenting = 1;
             } else {
-                Log("present: Present failed 0x%08lX - the game draws itself again", (unsigned long)hr); H->hostPresenting = 0;
+                Log("present: Present failed 0x%08X - the game draws itself again", (unsigned)hr); H->hostPresenting = 0;
                 if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) g_quit = true;
             }
         }
@@ -2968,6 +3237,7 @@ static void traceBegin() {
     for (auto& [id, r] : g_shShader) traceAppend(r.data(), (uint32_t)r.size());
     for (auto& [id, r] : g_shDecl) traceAppend(r.data(), (uint32_t)r.size());
     ocTraceSnapshot();   // R9 ocean spectra
+    if (!v5::g_seaRec.empty()) traceAppend(v5::g_seaRec.data(), (uint32_t)v5::g_seaRec.size());   // J3: the scene of the sea colours
     {   // host passes' own state (tools/render_replay): a replay starts from what the game had (foam histories, clocks, ship paths)
         std::vector<uint8_t> st;
         for (uint32_t kind : {(uint32_t)HOST_STATE_WAKE, (uint32_t)HOST_STATE_V5}) {
@@ -3308,16 +3578,18 @@ void onD3d(uint32_t type, const DrawIdxRec* d, uint32_t start, uint32_t count) {
 // B2 (09/12): the two D3D9 draw kinds as functions, so the r7g path can issue the same draw from an engine op
 #include "frame_audit.inl"
 #include "gpu_detail.inl"   // guest64: labels of the GPU time stamps
+#include "bsp_r4host_rt.inl"   // RT phase 2 (rt_vk): ray-traced sun shadows into the game's ShadowTexture (Linux / DXVK)
 static void execDraw(uint32_t prim, uint32_t start, uint32_t count) {
-    if (g_v.dbgShadowOff && isShadowAtlasDraw()) return;
+    if ((g_v.dbgShadowOff || g_rtSkipAtlas) && isShadowAtlasDraw()) return;
     gpuDraw(curPS);
     uint32_t inst; if (!prepareDraw(prim, 0, 0, inst)) return;
     if (audit::frames) audit::rows[audit::view].draw(prim,count);
     ctx->Draw(vertsFor(prim, count), start);
 }
 // The usual case in a battle: since the last draw only constants, streams and the index buffer changed. Everything else is bound already.
+#include "bsp_r4host_hulldecal.inl"   // hull damage decals (namespace hdecal): the decal pass after a ship's colour draw
 static bool quickDraw(const DrawIdxRec& d, Res* ib) {
-    if (g_quick.gen != g_stateGen || g_quick.prim != d.type || !g_b.valid || !g_b.srvValid || !g_tm.valid || g_texDirty || g_texSlots || g_v.cullStat || g_v.sceneCull && g_v.cullAll || g_v.shadowCull || g_v.dbgShadowOff) return false;
+    if (g_quick.gen != g_stateGen || g_quick.prim != d.type || !g_b.valid || !g_b.srvValid || !g_tm.valid || g_texDirty || g_texSlots || g_v.cullStat || g_v.sceneCull && g_v.cullAll || g_v.shadowCull || g_v.dbgShadowOff || g_rtSkipAtlas) return false;
     if (g_vscTop > g_quick.vNeed || g_pscTop > g_quick.pNeed) { g_quick.vNeed = std::min(g_vscTop, g_quickVs->top); g_quick.pNeed = std::min(g_pscTop, g_quickPs->top); }
     const Layout* L = g_quick.L; static ResSlot kept[16];
     for (uint32_t m = L->streamMask & 0xFFFF; m; m &= m - 1) {
@@ -3326,10 +3598,14 @@ static bool quickDraw(const DrawIdxRec& d, Res* ib) {
         if (g_b.vb[s] != b || g_b.vst[s] != st || g_b.vof[s] != of) { ctx->IASetVertexBuffers(s, 1, &b, &st, &of); g_b.vb[s] = b; g_b.vst[s] = st; g_b.vof[s] = of; }
     }
     if (audit::frames) { gpuDraw(curPS); audit::indexed(d,1); }
-    writeConstants(g_quick.vNeed, g_quick.pNeed); bindConstants(false); markTargetsWritten(); g_drawn++; g_frameDraws++; g_segN++; g_quickDraws++;
-    bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0); ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex); return true;
+    writeConstants(g_quick.vNeed, g_quick.pNeed); bindConstants(false); markTargetsWritten(); g_drawn++; g_frameDraws++; g_segN++; g_quickDraws++; flagsh::onQuickDraw(g_quickVs);
+    bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0); ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex);
+    if (tmpOn()) tmp::afterDrawIdx(d, 1);   // taa 22/12: object velocity of a moved mesh
+    if (hdecal::g_active) hdecal::afterDraw(d, 1);   // hull damage decals of this draw (nothing without a damaged ship)
+    return true;
 }
 static void execDrawIdx(const DrawIdxRec& d) {
+    if (g_rtOpt.mode) rtg::onDraw(d);   // RT phase 2: geometry, collect pass, RT shadows before ShadowTexture is first read
     static ResSlot kept; Res* ib = resC(curIB, kept);
     if (!ib || !ib->buf) { skip("index buffer missing"); return; }
     if (g_quickCall && quickDraw(d, ib)) return;
@@ -3337,7 +3613,7 @@ static void execDrawIdx(const DrawIdxRec& d) {
     scull::Why sw = scull::W_NONE;   // B1 scene cull: engine draws only
     if (g_v.cullStat) scull::stat(d);
     if (g_v.sceneCull && (scull::g_paired || g_v.cullAll)) { scull::g_paired = false; sw = scull::test(d); if (sw) { scull::counted(sw, d); if (g_v.sceneCull == 2) return; } }
-    if (g_v.dbgShadowOff && isShadowAtlasDraw()) return;
+    if ((g_v.dbgShadowOff || g_rtSkipAtlas) && isShadowAtlasDraw()) return;
     gpuDraw(curPS);
     uint32_t inst; if (!prepareDraw(d.type, 0, 0, inst)) return;
     bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0);
@@ -3346,8 +3622,12 @@ static void execDrawIdx(const DrawIdxRec& d) {
     if (inst > 1) ctx->DrawIndexedInstanced(vertsFor(d.type, d.primCount), inst, d.startIndex, d.baseVertex, 0);
     else ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex);
     if (sq) scull::end(sq);
+    if (tmpOn()) tmp::afterDrawIdx(d, inst);   // taa 22/12
+    if (hdecal::g_active) hdecal::afterDraw(d, inst);   // hull damage decals of this draw (nothing without a damaged ship)
 }
+#include "bsp_r4host_night.inl"  // night lights 22/12 (star shells, searchlights): after the game's hdrfinalpass
 #include "bsp_r4host_post.inl"  // R7.4b post chain (owner OCEAN-64), asked by r7gh::onD3dDraw for G_POST in replace mode
+#include "bsp_r4host_temporal.inl"   // taa 22/12: jitter, motion vectors, reactive mask, TAA, upscaler backends (off unless upscaler= names one)
 #include "bsp_r4host_r7g.inl"   // B2 render passes: r7gh (engine group ops, shadow / replace)
 #include "bsp_r4host_wrg.inl"   // white-rect guard (exact-white solid box on the shown frame -> log, dump, r7g replace off)
 #include "bsp_r4host_fp.inl"    // frame packet (OP_FP_FRAME / OP_FP_RANGE / OP_FP_CASCADE; parallel_frame_1312, render64_e2_1312), CHUA THU
@@ -3424,7 +3704,7 @@ static void dispatch(const Rec* rec) {
         static std::vector<uint8_t> zeros; if (zeros.size() < d.ByteWidth) zeros.resize(d.ByteWidth, 0);
         const D3D11_SUBRESOURCE_DATA zi{zeros.data(), 0, 0};
         if (FAILED(dev->CreateBuffer(&d, d.ByteWidth ? &zi : nullptr, &r->buf))) Log("CreateBuffer %u bytes failed", b.bytes);
-        if ((audit::frames || g_rbView || g_v.shadowCull || g_v.sceneCull) && !(b.usage & D3DUSAGE_DYNAMIC)) r->cpu.assign(b.bytes, 0);   // R6 read-back / R7.1 caster bounds
+        if ((audit::frames || g_rbView || g_v.shadowCull || g_v.sceneCull || g_rtOpt.mode) && !(b.usage & D3DUSAGE_DYNAMIC)) r->cpu.assign(b.bytes, 0);   // R6 read-back / R7.1 caster bounds; RT: static buffers here, dynamic ones only once RT reads them (rtg::snap, phase 5: every dynamic upload was copied, ~3.6 MB a frame)
         g_res[b.id] = std::move(r); g_resGen++;
     } break;
     case OP_UPLOAD_BUF: {
@@ -3435,6 +3715,8 @@ static void dispatch(const Rec* rec) {
             D3D11_BOX box{b.offset, 0, 0, b.offset + b.bytes, 1, 1}; ctx->UpdateSubresource(r->buf.Get(), 0, &box, p + sizeof(UploadBufRec), 0, 0);
         }
         if (r && b.offset < r->cpu.size()) memcpy(r->cpu.data() + b.offset, p + sizeof(UploadBufRec), std::min<size_t>(b.bytes, r->cpu.size() - b.offset));
+        if (r && !r->rtCov.empty() && b.bytes && b.offset < r->cpu.size()) { const size_t e = std::min<size_t>((size_t)b.offset + b.bytes, r->cpu.size()) - 1;   // RT: blocks written since the mirror started
+            for (size_t k = b.offset / 256; k <= e / 256 && k / 64 < r->rtCov.size(); k++) r->rtCov[k / 64] |= 1ull << (k % 64); }
     } break;
     case OP_READBACK: {   // R6: copy the bytes for the game, then publish the request as done (the game is waiting)
         auto& q = *(const ReadbackRec*)p; Res* r = res(q.id); uint32_t st = 0;
@@ -3480,7 +3762,7 @@ static void dispatch(const Rec* rec) {
     case OP_VIEWPORT: { float z[2]; memcpy(z, p + 16, 8); VP = {(float)u[0], (float)u[1], (float)u[2], (float)u[3], z[0], z[1]}; } break;
     case OP_SCISSOR: { const int32_t* r = (const int32_t*)p; SCISSOR = {r[0], r[1], r[2], r[3]}; } break;
     case OP_CLEAR: { gpuMark(PG_CLEAR); auto& c = *(const ClearRec*)p; doClear(c, (const int32_t*)(p + sizeof(ClearRec))); } break;
-    case OP_SET_VSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(VSC[u[0]], p + 8, n * 16); vscDirty = true; g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
+    case OP_SET_VSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(VSC[u[0]], p + 8, n * 16); vscDirty = true; if (u[0] + n > 77) g_rtPalDirty = true; g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
         if (g_v.dbgShadowZBias > 0)   // debug: receivers compare z = row 2 of cShadowMapMat0..3 (c53/57/61/65) -> pull the reference towards the light
             for (uint32_t r = 55; r <= 67; r += 4) if (r >= u[0] && r < u[0] + n) VSC[r][3] -= g_v.dbgShadowZBias; } break;
     case OP_SET_PSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(PSC[u[0]], p + 8, n * 16); pscDirty = true; g_pscTop = std::max(g_pscTop, (u[0] + n + 15) & ~15u); } break;
@@ -3541,6 +3823,7 @@ static void dispatch(const Rec* rec) {
         std::string s((const char*)p, strnlen((const char*)p, rec->size - sizeof(Rec)));
         if (nativeScreen() && (s == "screen begin" || s == "screen end")) {
             screenPass = s == "screen begin";
+            if (screenPass && tmpOn()) tmp::screenNote();   // taa 22/12: counted (the shape rule is only for programs that send no note)
             invalidateBinds();
         }
         else if (s.rfind("audit ",0)==0 && !audit::frames) audit::open(s.substr(6));
@@ -3564,9 +3847,10 @@ static void dispatch(const Rec* rec) {
     } break;
     default: WARN_ONCE("op" + std::to_string(rec->op), "unknown op %u", rec->op); break;
     }
+    if (g_flagsPending) flagsh::after();
     if (g_probePending) probeAfterDraw("draw");
     if (wrg::g_attrPending) wrg::attrAfterDraw();
-    if (g_aaPending) { g_aaPending = false; postAA(); }
+    if (sunpost::pending) sunpost::draw(); if (nightl::pending) nightl::draw(); if (g_aaPending) { g_aaPending = false; postAA(); }
 }
 
 // ------------------------------------------------------------------ main
@@ -3575,6 +3859,7 @@ static long long g_opTime[OP_COUNT]; static uint32_t g_opCount[OP_COUNT], g_prof
 #include "overlay_lib.inl"   // the one on-screen line (17/12: the old own-process host panel bsp_r4host_perf.inl is gone, the lib is the only renderer)
 #ifdef BSP_R4_LIB
 #include "ui_layer.inl"   // profile screen of the xlive replacement (16.12): the boot program's 2D layer
+#include "bsp_r4host_flags.inl"   // vflag 22/12: GPU flags (namespace flagsh; uses r4ui::readAll)
 #endif
 static void precompileAll() {
     fs::path dir = g_analysis / "shaders_sm5"; int ok = 0, bad = 0; std::error_code ec;
@@ -3612,7 +3897,7 @@ static void r7sSummary() {
 // the in-process lib (BSP_R4_LIB, native64 N3, 09/12) both go through here, so the lib renders exactly what the host does.
 static void routeRecInner(const Rec* r);
 #include "bsp_r4host_pt.inl"   // particles64_1412: particle records -> vertices
-static inline void afterDraw() { if (g_probePending) probeAfterDraw("draw"); if (wrg::g_attrPending) wrg::attrAfterDraw(); if (g_aaPending) { g_aaPending = false; postAA(); } }
+static inline void afterDraw() { if (g_flagsPending) flagsh::after(); if (islandh::g_pending) islandh::afterOcean(); if (g_probePending) probeAfterDraw("draw"); if (wrg::g_attrPending) wrg::attrAfterDraw(); if (sunpost::pending) sunpost::draw(); if (nightl::pending) nightl::draw(); if (g_aaPending) { g_aaPending = false; postAA(); } }
 // the records a battle consists of; false = dispatch() does it (everything rare, and all of them while a recording, a dump or an engine-record mode runs)
 static bool fastRec(const Rec* r) {
     if (g_traceOn || g_dump || fphost::g_live || r7gh::g_on || g_v.skipHidden && H->presentEvery > 1) return false;
@@ -3623,7 +3908,7 @@ static bool fastRec(const Rec* r) {
     case OP_SET_TEX: { const uint32_t s = u[0] >= D3DVERTEXTEXTURESAMPLER0 ? 16 + (u[0] - D3DVERTEXTEXTURESAMPLER0) : u[0]; if (s < 20 && TEX[s] != u[1]) { TEX[s] = u[1]; g_texSlots |= 1u << s; } } break;
     case OP_SET_VSC: {
         if (u[0] >= 256) break; const uint32_t n = std::min(u[1], 256 - u[0]); if (!memcmp(VSC[u[0]], p + 8, n * 16)) break;
-        memcpy(VSC[u[0]], p + 8, n * 16); g_vscPart = true; g_vscLow = std::min(g_vscLow, u[0]); g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
+        memcpy(VSC[u[0]], p + 8, n * 16); g_vscPart = true; if (u[0] + n > 77) g_rtPalDirty = true; g_vscLow = std::min(g_vscLow, u[0]); g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
         if (g_v.dbgShadowZBias > 0) for (uint32_t k = 55; k <= 67; k += 4) if (k >= u[0] && k < u[0] + n) VSC[k][3] -= g_v.dbgShadowZBias;
     } break;
     case OP_SET_PSC: { if (u[0] >= 256) break; const uint32_t n = std::min(u[1], 256 - u[0]); if (!memcmp(PSC[u[0]], p + 8, n * 16)) break; memcpy(PSC[u[0]], p + 8, n * 16); g_pscPart = true; g_pscLow = std::min(g_pscLow, u[0]); g_pscTop = std::max(g_pscTop, (u[0] + n + 15) & ~15u); } break;
@@ -3671,6 +3956,13 @@ static void routeRecInner(const Rec* r) {
         }
         if (r->op == pt::OP_PT_DEF || r->op == pt::OP_PT_QUADS) { pthost::onRecord(r); return; }
         if (r->op == wake::OP_SHIP_WAKE) { if (g_traceRec) traceAppend(r, r->size); wakeh::onRecord(r); return; }
+        if (r->op == seasc::OP_SEA_SCENE) { if (g_traceRec) traceAppend(r, r->size); v5::seaOnRecord(r); return; }   // J3: the mission's scene (sea colours)
+        if (r->op == weatherfx::OP_WEATHER_FX) { if (g_traceRec) traceAppend(r, r->size); rainfx::onRecord(r); return; }   // V4 rain / lightning
+        if (r->op == island::OP_ISLAND_LIFE) { if (g_traceRec) traceAppend(r, r->size); islandh::onRecord(r); return; }   // island life J8
+        if (r->op == splash::OP_SPLASH_FOAM) { if (g_traceRec) traceAppend(r, r->size); wakeh::onSplash(r); return; }   // V6 22/12: splash foam seeds
+        if (r->op == hulldecal::OP_HULL_DECALS) { if (g_traceRec) traceAppend(r, r->size); hdecal::onRecord(r); return; }   // hull damage decals
+        if (r->op == nl::OP_NIGHT_LIGHT) { if (g_traceRec) traceAppend(r, r->size); nightl::onRecord(r); return; }   // night lights 22/12
+        if (r->op == flagpk::OP_FLAG_INST || r->op == flagpk::OP_FLAG_TEX) { if (g_traceRec) traceAppend(r, r->size); flagsh::onRecord(r); return; }   // vflag
         if (r->op == OP_HOST_STATE) {   // trace only (traceBegin): restore a host pass's state
             const uint8_t* p = (const uint8_t*)(r + 1); const size_t n = r->size - sizeof(Rec); uint32_t kind = 0; if (n >= 4) memcpy(&kind, p, 4);
             if (kind == HOST_STATE_WAKE) wakeh::stateLoad(p + 4, n - 4); else if (kind == HOST_STATE_V5) v5::stateLoad(p + 4, n - 4);
@@ -3725,7 +4017,14 @@ static bool hostInitDevice(const std::string& vArg, ID3D11Device* ext) {
     else {
         D3D_FEATURE_LEVEL fl = D3D_FEATURE_LEVEL_11_0;
         ComPtr<IDXGIAdapter1> pick = hostPickAdapter();   // null = the old behaviour (default adapter), logged
+#ifndef _WIN32
+        {   // RT phase 2: DXVK enables the ray-query extensions only when asked before the device (patched DXVK, renderer/rt_vk/dxvk_rt_patch.py)
+            const std::string o = "," + vArg; const size_t at = o.find(",rt=");
+            if (at != std::string::npos && at + 4 < o.size() && o[at + 4] >= '1' && o[at + 4] <= '9') setenv("DXVK_BSP_RT", "1", 0);
+        }
+#endif
         if (FAILED(D3D11CreateDevice(pick.Get(), pick ? D3D_DRIVER_TYPE_UNKNOWN : D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT, &fl, 1, D3D11_SDK_VERSION, &dev, nullptr, &ctx))) { Log("D3D11CreateDevice failed"); return false; }
+#ifdef _WIN32   // linux_native R3: on Linux dxgi is DXVK-native's libdxvk_dxgi.so, linked by the build
         // DX11 10/12: dxgi.dll must be the system one (a wrapper next to the game exe = log it and stop, never die silently)
         wchar_t dp[MAX_PATH] = {}, sys[MAX_PATH] = {};
         if (HMODULE dm = GetModuleHandleW(L"dxgi.dll")) GetModuleFileNameW(dm, dp, MAX_PATH);
@@ -3733,10 +4032,12 @@ static bool hostInitDevice(const std::string& vArg, ID3D11Device* ext) {
         const fs::path dpp(dp);
         Log("dxgi=%ls", dp[0] ? dp : L"(not loaded)");
         if (!dp[0] || _wcsicmp(dpp.parent_path().c_str(), sys) != 0) { Log("dxgi.dll is not the System32 one (%ls): stop, the DLL falls back to D3D9", dp); return false; }
+#endif
     }
     loadShaderDB(); loadPassMap(); initFixed(); initCbRing(); resetState(true);
     if (hh::g_prewarmOn) hh::prewarmStart();
     if (!vArg.empty()) parseV(vArg);
+    thin::init();   // after parseV: probe + log line
     if (g_v.shadowCull || g_v.cullAll || g_v.cullStat) loadVsRegs();
     return true;
 }
@@ -3745,12 +4046,15 @@ static bool hostInitDevice(const std::string& vArg, ID3D11Device* ext) {
 static void hostExit() {
     pthost::logLine(true);
     fphost::exitSummary();   // frame packet: BSPCHECK fp_host_* line, hostOpen = 0, caps bit cleared
+    thin::summary();
     if (g_traceRec) traceEnd();
     scClose();
     if (g_gpuProf) { gpuFlush(true); if (g_gpuOverflow) Log("gpuprof: %u stamps over the %u/frame limit (charged to the previous pass)", g_gpuOverflow, kGpuMaxStamps); }
     H->hostPresenting = 0; MemoryBarrier(); H->hostReady = 0;
     r7post::summary();
+    tmp::summary();
     wrg::summary();
+    nightl::summary();
     if (audit::frames) audit::summary();
     ftime::summary(); scull::statReport(); if (g_lean) Log("lean: %llu of %u draws took the quick way", (unsigned long long)g_quickDraws, g_drawn);
     r7gh::summary(true);   // B2 (own line: keeps the next lines identical to upstream / ocean_v5)
@@ -3766,7 +4070,8 @@ static void hostExit() {
     }
     for (auto& s : g_skipWhy) Log("  skip %-50s %d", s.first.c_str(), s.second);
     if (g_v.sceneCull == 1) scull::frameEnd(true);
-    oc::summary(true); r7h::summary(true); r7sSummary(); thd::report(); v5::summary(); wakeh::summary();
+    oc::summary(true); r7h::summary(true); r7sSummary(); thd::report(); v5::summary(); wakeh::summary(); rainfx::summary(); islandh::summary(); hdecal::summary(); flagsh::summary();
+    sc::report();   // linux_native R2: shader cache line (only when BSP_SHADER_CACHE is set, or on Linux)
 }
 
 #ifndef BSP_R4_LIB
@@ -3838,6 +4143,13 @@ static int hostMain(int argc, char** argv) {
     }
     g_r7sDec.init(&g_r7sSink);
     if (g_v.oceanV5Wake) H->reserved[r7s::kHostCapsIndex] |= wake::kHostCapShipWake;   // ship wake: the module sends its list only to a host that draws it
+    if (g_v.oceanV5Region) H->reserved[r7s::kHostCapsIndex] |= seasc::kHostCapSeaScene;   // J3: the module sends the scene only to a host that colours the sea by it
+    if (rainfx::on()) H->reserved[r7s::kHostCapsIndex] |= weatherfx::kHostCapWeatherFx;   // V4 rain / lightning: ring.cpp sends the weather only then
+    H->reserved[r7s::kHostCapsIndex] |= islandh::caps();   // island life: wind (foliage) / birds, as the keys and the device allow
+    if (g_v.oceanV5SplashFoam) H->reserved[r7s::kHostCapsIndex] |= splash::kHostCapSplashFoam;   // V6 22/12: splash foam seeds only to a host that writes them
+    if (hdecal::on()) H->reserved[r7s::kHostCapsIndex] |= hulldecal::kHostCapHullDecals;   // hull damage decals: the game sends its decals only then
+    if (g_v.nightLights) H->reserved[r7s::kHostCapsIndex] |= nl::kHostCapNightLight;   // night lights 22/12: lights only to a host that draws them
+    H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: this host draws the flags the module "flags" sends ([flags] flags_gpu=1)
     H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;   // R7.3: this host expands SOP_* (r7s_ipc.h handshake); R7.4a (DX11 09/12): + SD_STATE material state
     fphost::tryOpen();   // frame packet: + fp::kHostCapFramePacket only when the DLL made "Local\bsp_fp_<pid>" (retried at frame ends)
     H->hostPid = GetCurrentProcessId(); MemoryBarrier(); H->hostReady = 1;

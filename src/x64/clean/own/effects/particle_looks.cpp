@@ -127,7 +127,7 @@ bool ParticleKind::loadPictures(const char* texture) {
         const OwnedString file(texture);
         auto* loaded = callVirtual<CountedObject*>(owners::renderer<Ref<void>>().get(), 25, {&file, 0});
         addPicture({0.0f, 0.0f}, {1.0f, 1.0f});
-        if (loaded && _InterlockedDecrement(reinterpret_cast<long*>(&loaded->users)) == 0) callVirtual(loaded, 0);
+        if (loaded && _InterlockedDecrement(reinterpret_cast<WinLong*>(&loaded->users)) == 0) callVirtual(loaded, 0);
     }
     const PictureSeries series(texture);
     const int count = series.count();
@@ -207,7 +207,7 @@ static void forgetModelsOf(ObjectKind* kind) {
         Ref<Counted<CountedObject>> place;
         place.address = kind->models.items.address + static_cast<u32>(kind->models.count) * 4u - 4u;
         if (CountedObject* model = place->get()) {
-            if (_InterlockedDecrement(reinterpret_cast<long*>(&model->users)) == 0) callVirtual(model, 0);
+            if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&model->users)) == 0) callVirtual(model, 0);
             place->address = 0;
         }
         if (kind->models.count != 0) --kind->models.count;                            // read again: the deleted model may have changed it
@@ -238,8 +238,9 @@ void ObjectKind::loadModels(const char* file) {
     if (digits == 0) { load(stem + extension); return; }
     const std::string front = stem.substr(0, stem.size() - digits);
     char number[32];
-    for (long n = std::strtol(stem.c_str() + stem.size() - digits, nullptr, 10);; ++n) {
-        std::snprintf(number, sizeof(number), "%0*ld", static_cast<int>(std::min<size_t>(digits, 20)), n);
+    const long long first = std::strtoll(stem.c_str() + stem.size() - digits, nullptr, 10);   // strtol of Windows: 32 bits, saturating
+    for (int32_t n = first > INT32_MAX ? INT32_MAX : static_cast<int32_t>(first);; ++n) {
+        std::snprintf(number, sizeof(number), "%0*d", static_cast<int>(std::min<size_t>(digits, 20)), n);
         if (!load(front + number + extension)) return;
     }
 }

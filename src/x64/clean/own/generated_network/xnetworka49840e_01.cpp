@@ -45,16 +45,6 @@ void XLiveHostQos_RemoveEntryAt(XLiveHostQos* self, u32 index) {
     }
 }
 
-// A499D0
-XLiveSession* XLiveSession_Construct(XLiveSession* self) {
-    self->field_158 = 0;
-    self->field_160 = 0;
-    self->field_130 = 0;
-    self->field_15C = 0;
-    self->field_C0 = 0;
-    return self;
-}
-
 // A49A00
 s32 XLiveSession_FlagRestart_Provisional(XLiveSession* self) {
     const s32 value_158 = self->field_158;
@@ -133,16 +123,6 @@ s32 XLiveSession_StopQosListen(XLiveSession* self) {
     return xNetQosListen;
 }
 
-// A49CF0
-XLiveMatchmaking* XLiveMatchmaking_Construct(XLiveMatchmaking* self) {
-    self->field_1808 = 0u;
-    self->field_193C = 0;
-    self->field_1940 = 1;
-    self->field_1938 = 0;
-    self->field_1960 = 0;
-    return self;
-}
-
 // A49D20
 // to polish: 3 places without a name
 s32 XLiveMatchmaking_ReleaseQosAndRelinkResults(XLiveMatchmaking* self) {
@@ -181,14 +161,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sound::BSP_XLiveVoice_IsRemoteTalking), "auto_network", "XLiveVoice_IsRemoteTalking", GAME_MEMBER(XLiveVoice_IsRemoteTalking)},
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_RemoveResultAt), "auto_network", "XLiveMatchmaking_RemoveResultAt", GAME_MEMBER(XLiveMatchmaking_RemoveResultAt)},
     {EXE_ROW(fn::network::BSP_XLiveHostQos_RemoveEntryAt), "auto_network", "XLiveHostQos_RemoveEntryAt", GAME_MEMBER(XLiveHostQos_RemoveEntryAt)},
-    {EXE_ROW(fn::network::BSP_XLiveSession_Construct), "auto_network", "XLiveSession_Construct", GAME_MEMBER(XLiveSession_Construct)},
     {EXE_ROW(fn::network::BSP_XLiveSession_FlagRestart_Provisional), "auto_network", "XLiveSession_FlagRestart_Provisional", GAME_MEMBER(XLiveSession_FlagRestart_Provisional)},
     {EXE_ROW(fn::network::BSP_XLiveSession_Start), "auto_network", "XLiveSession_Start", GAME_MEMBER(XLiveSession_Start)},
     {EXE_ROW(fn::network::BSP_XLiveSession_End), "auto_network", "XLiveSession_End", GAME_MEMBER(XLiveSession_End)},
     {EXE_ROW(fn::network::BSP_XLiveSession_JoinRemotePlayer), "auto_network", "XLiveSession_JoinRemotePlayer", GAME_MEMBER(XLiveSession_JoinRemotePlayer)},
     {EXE_ROW(fn::network::BSP_XLiveSession_StartQosListen), "auto_network", "XLiveSession_StartQosListen", GAME_MEMBER(XLiveSession_StartQosListen)},
     {EXE_ROW(fn::network::BSP_XLiveSession_StopQosListen), "auto_network", "XLiveSession_StopQosListen", GAME_MEMBER(XLiveSession_StopQosListen)},
-    {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Construct), "auto_network", "XLiveMatchmaking_Construct", GAME_MEMBER(XLiveMatchmaking_Construct)},
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults), "auto_network", "XLiveMatchmaking_ReleaseQosAndRelinkResults", GAME_MEMBER(XLiveMatchmaking_ReleaseQosAndRelinkResults)},
 };
 extern "C" const x32::Fn k3a_00A49840 = GAME_MEMBER(XLiveVoice_IsRemoteTalking); extern "C" void k3_00A49840(x32::Cpu& c) { k3a_00A49840(c); }   // K3 direct target
@@ -200,9 +178,7 @@ extern "C" const x32::Fn k3a_00A49B90 = GAME_MEMBER(XLiveSession_JoinRemotePlaye
 extern "C" const x32::Fn k3a_00A49C10 = GAME_MEMBER(XLiveSession_StartQosListen); extern "C" void k3_00A49C10(x32::Cpu& c) { k3a_00A49C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49C80 = GAME_MEMBER(XLiveSession_StopQosListen); extern "C" void k3_00A49C80(x32::Cpu& c) { k3a_00A49C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49D20 = GAME_MEMBER(XLiveMatchmaking_ReleaseQosAndRelinkResults); extern "C" void k3_00A49D20(x32::Cpu& c) { k3a_00A49D20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A499D0 = GAME_MEMBER(XLiveSession_Construct); extern "C" void k3_00A499D0(x32::Cpu& c) { k3a_00A499D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49A00 = GAME_MEMBER(XLiveSession_FlagRestart_Provisional); extern "C" void k3_00A49A00(x32::Cpu& c) { k3a_00A49A00(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A49CF0 = GAME_MEMBER(XLiveMatchmaking_Construct); extern "C" void k3_00A49CF0(x32::Cpu& c) { k3a_00A49CF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -2,6 +2,24 @@
 #   References: menu_ref\*.png, cut from B10.104b (21/12/2026, every button worked). Called by MENU_MOUSE.sh.
 import sys,os,subprocess,time
 from PIL import Image,ImageChops,ImageStat
+import io
+def png_whole(b):   # 22/12 ("OSError: image file is truncated" on every menu flight): a shot fetched while the renderer still wrote it; whole = IEND chunk at the end and PIL reads every row
+    if not b or not b.startswith(b'\x89PNG\r\n\x1a\n') or b'IEND' not in b[-16:]: return None
+    try: im=Image.open(io.BytesIO(b)); im.load(); return im
+    except Exception: return None
+import re as _re
+def b64_payload(line):   # 22/12 (n1r6b: every shot 'not whole'): PowerShell's progress records (CLIXML <Objs>...</Objs>, merged from stderr by Wr) land INSIDE the long base64 line; cut them out
+    return _re.sub(r'<Objs\b.*?</Objs>|#< CLIXML|\s', '', line)
+if '--selftest' in sys.argv:   # plants: a cut file, a file without its end chunk, garbage; the whole picture passes
+    buf=io.BytesIO(); Image.new('RGB',(64,48),(10,20,30)).save(buf,'PNG'); good=buf.getvalue()
+    cut=good[:len(good)//2]; noend=good[:-12]; junk=b'not a png'
+    assert png_whole(good) is not None, 'a whole PNG was refused'
+    for name,b in (('cut in half',cut),('no IEND',noend),('junk',junk),('empty',b'')): assert png_whole(b) is None, 'plant not caught: '+name
+    import base64 as _b; e=_b.b64encode(good).decode(); k=len(e)//2
+    mixed=e[:k]+'<Objs Version="1.1.0.1" xmlns="x"><Obj S="progress" RefId="0"><AV>Preparing modules for first use.</AV></Obj></Objs>'+e[k:]
+    assert png_whole(_b.b64decode(b64_payload(mixed))) is not None, 'a shot with a progress record inside its base64 was refused'
+    assert png_whole(_b.b64decode(_re.sub(r'[^A-Za-z0-9+/=]', '', mixed))) is None, 'plant not caught: progress text decoded into the picture'
+    print('menu_mouse selftest: whole PNG read (also with a progress record inside the base64), 5 plants refused'); sys.exit(0)
 import os; H=os.path.dirname(os.path.abspath(__file__)).replace(chr(92),'/'); MH=H if os.path.exists(H+'/machine.sh') else os.path.dirname(H); G=os.path.abspath(H+'/../../..').replace(chr(92),'/'); M,RUN=sys.argv[1:3]; RD=H+'/menu_ref'; OUT=G+'/out/w4060/%s_look'%RUN   # machine.sh (MH): beside this file (w4t copy) or one folder up (tools/win4060)
 os.makedirs(RD,exist_ok=True); os.makedirs(OUT,exist_ok=True)
 ROOT={'lg':'C:\\BSP_hidden','win4060':'D:\\test\\w4060'}[M]
@@ -11,11 +29,19 @@ def ps(t): return sh("Wr \"%s\""%t.replace('\\','\\\\').replace('$','\\$').repla
 def post(steps):      # the runner reads the file at the same time: try again until the line is in
     r=ps("foreach ($i in 1..20) { try { Add-Content '%s\\runs\\%s\\steps.txt' -Encoding ASCII -Value ('%s' -split ';') -EA Stop; 'posted'; break } catch { Start-Sleep -Milliseconds 150 } }"%(ROOT,RUN,steps))
     if 'posted' not in r: print('step not posted:',steps,r.strip()[:200],flush=True)
-def look(name):
-    f=ps("(gci '%s\\runs\\%s\\shots\\*.png' | sort LastWriteTime | select -Last 2 | select -First 1).Name"%(ROOT,RUN)).strip().splitlines()
-    if not f: return None
-    p=OUT+'/'+name+'.png'; sh('GET "$M_RF/runs/%s/shots/%s" "%s"'%(RUN,f[-1].strip(),p))
-    return Image.open(p).convert('L').resize((620,465)) if os.path.exists(p) else None
+def look(name):   # 22/12 (sshd flood): ONE ssh call per picture (the newest-but-one png comes back as base64), was a name call + a copy call
+    import base64
+    for k in range(4):   # a picture still being written (or cut on the way) is fetched again, at most 4 times
+        o=ps("$ProgressPreference='SilentlyContinue'; $f=(gci '%s\\runs\\%s\\shots\\*.png' | sort LastWriteTime | select -Last 2 | select -First 1); if ($f) { 'PNG ' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName)) }"%(ROOT,RUN))
+        l=[x for x in o.splitlines() if x.startswith('PNG ')]
+        if not l: return None
+        try: b=base64.b64decode(b64_payload(l[-1][4:]))
+        except Exception: b=b''
+        im=png_whole(b)
+        if im is not None:
+            open(OUT+'/'+name+'.png','wb').write(b); return im.convert('L').resize((620,465))
+        print(name,'picture not whole (%d bytes), again'%len(b),flush=True); time.sleep(1.0)
+    return None
 def same(a,b): return ImageStat.Stat(ImageChops.difference(a,b)).mean[0]
 def at(x,y): return 'move:-5000:-5000;w:0.2;move:%d:%d;w:0.6;'%(x,y)
 C='click:150'

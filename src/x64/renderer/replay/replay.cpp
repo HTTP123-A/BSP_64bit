@@ -23,7 +23,8 @@ static std::map<std::string, std::string> g_arg; static FILE* g_out; static bool
 namespace x32 {
 void glog(const char* f, ...) { char b[4096]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); for (FILE* o : {stdout, g_out}) if (o) { fprintf(o, "%s\n", b); fflush(o); } }
 void quit_add(const char*, void (*)(), u32) {}                          // runtime/quit.cpp is not part of this program: it ends by itself
-namespace gfx { std::string cfg_text(const char* k) { auto i = g_arg.find(k); return i == g_arg.end() ? "" : i->second; } int cfg(const char* k, int d) { const std::string s = cfg_text(k); return s.empty() ? d : atoi(s.c_str()); } }
+namespace gfx { std::string cfg_text(const char* k) { auto i = g_arg.find(k); return i == g_arg.end() ? "" : i->second; } int cfg(const char* k, int d) { const std::string s = cfg_text(k); return s.empty() ? d : atoi(s.c_str()); }
+    int cfg_in(const char*, const char* k, int d) { return cfg(k, d); } }   // [perf] threads of ring.cpp perfStart: replay threads=1 = the helpers
 }
 static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM a, LPARAM b) { if (m == WM_CLOSE || (m == WM_KEYDOWN && a == VK_ESCAPE)) { g_quit = true; return 0; } return DefWindowProcW(w, m, a, b); }
 static void messages() { MSG m; while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { if (m.message == WM_KEYDOWN && m.wParam == VK_ESCAPE) g_quit = true; TranslateMessage(&m); DispatchMessageW(&m); } }

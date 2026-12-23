@@ -1,4 +1,4 @@
-// xmenu5f7050b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// xmenu5f7050b_01.cpp (5F7310 OptionsScreen_Update by hand 22.12: one line, Back on our options pages 8 / 9 / 10) - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5f7050b_calls.h"
 #include "../auto/plain_support.h"
@@ -709,6 +709,7 @@ at5F79E4:
     enter(c, esp, game::exe::fn::input::actionRepeats, game::exe::fn::other::BSP_OptionsScreen_Update + 0x6E1);  // FrontEnd_ActionEdgeOrRepeat
     if (u8(eax) == 0) goto at5F7A2F;
     eax = memory<u32>(game::exe::var::data::optionsPage);
+    if (eax >= 8u && eax <= 10u) goto at5F7A28;   // by hand 22.12: Back on our pages (menu/options/video_page.h) returns to the list (the game's table stops at 7)
     if (eax > 7) goto at5F7A2F;
     ecx = memory<u8>(eax + game::exe::fn::other::BSP_OptionsScreen_Update + 0x910);
     switch (ecx) {

@@ -1,0 +1,112 @@
+# input_keys.tsv - for input_test (plan P2): SDL2's own name of a key (SDL_GetScancodeFromName; sc:N = scancode N, SDL has no name) -> the DirectInput key
+# the Windows player gives for it (dik.tsv). Written by hand from the key caps, not from native_input.cpp's table, so the test checks that table.
+A	DIK_A
+B	DIK_B
+C	DIK_C
+D	DIK_D
+E	DIK_E
+F	DIK_F
+G	DIK_G
+H	DIK_H
+I	DIK_I
+J	DIK_J
+K	DIK_K
+L	DIK_L
+M	DIK_M
+N	DIK_N
+O	DIK_O
+P	DIK_P
+Q	DIK_Q
+R	DIK_R
+S	DIK_S
+T	DIK_T
+U	DIK_U
+V	DIK_V
+W	DIK_W
+X	DIK_X
+Y	DIK_Y
+Z	DIK_Z
+1	DIK_1
+2	DIK_2
+3	DIK_3
+4	DIK_4
+5	DIK_5
+6	DIK_6
+7	DIK_7
+8	DIK_8
+9	DIK_9
+0	DIK_0
+Return	DIK_RETURN
+Escape	DIK_ESCAPE
+Backspace	DIK_BACK
+Tab	DIK_TAB
+Space	DIK_SPACE
+-	DIK_MINUS
+=	DIK_EQUALS
+[	DIK_LBRACKET
+]	DIK_RBRACKET
+\	DIK_BACKSLASH
+#	DIK_BACKSLASH
+;	DIK_SEMICOLON
+'	DIK_APOSTROPHE
+`	DIK_GRAVE
+,	DIK_COMMA
+.	DIK_PERIOD
+/	DIK_SLASH
+CapsLock	DIK_CAPITAL
+F1	DIK_F1
+F2	DIK_F2
+F3	DIK_F3
+F4	DIK_F4
+F5	DIK_F5
+F6	DIK_F6
+F7	DIK_F7
+F8	DIK_F8
+F9	DIK_F9
+F10	DIK_F10
+F11	DIK_F11
+F12	DIK_F12
+F13	DIK_F13
+F14	DIK_F14
+F15	DIK_F15
+PrintScreen	DIK_SYSRQ
+ScrollLock	DIK_SCROLL
+Pause	DIK_PAUSE
+Insert	DIK_INSERT
+Home	DIK_HOME
+PageUp	DIK_PRIOR
+Delete	DIK_DELETE
+End	DIK_END
+PageDown	DIK_NEXT
+Right	DIK_RIGHT
+Left	DIK_LEFT
+Down	DIK_DOWN
+Up	DIK_UP
+Numlock	DIK_NUMLOCK
+Keypad /	DIK_DIVIDE
+Keypad *	DIK_MULTIPLY
+Keypad -	DIK_SUBTRACT
+Keypad +	DIK_ADD
+Keypad Enter	DIK_NUMPADENTER
+Keypad 0	DIK_NUMPAD0
+Keypad 1	DIK_NUMPAD1
+Keypad 2	DIK_NUMPAD2
+Keypad 3	DIK_NUMPAD3
+Keypad 4	DIK_NUMPAD4
+Keypad 5	DIK_NUMPAD5
+Keypad 6	DIK_NUMPAD6
+Keypad 7	DIK_NUMPAD7
+Keypad 8	DIK_NUMPAD8
+Keypad 9	DIK_NUMPAD9
+Keypad .	DIK_DECIMAL
+Keypad =	DIK_NUMPADEQUALS
+sc:100	DIK_OEM_102
+sc:101	DIK_APPS
+Left Ctrl	DIK_LCONTROL
+Left Shift	DIK_LSHIFT
+Left Alt	DIK_LMENU
+Left GUI	DIK_LWIN
+Right Ctrl	DIK_RCONTROL
+Right Shift	DIK_RSHIFT
+Right Alt	DIK_RMENU
+Right GUI	DIK_RWIN

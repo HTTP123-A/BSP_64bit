@@ -30,104 +30,7 @@ void OptionsScreen_RefreshGamePageRows(OptionsScreen* self) {
     advance(&string, 8)->destroy();
 }
 
-// 5F54F0
-// to polish: 7 places without a name, block left with break
-void OptionsScreen_BuildMainList(OptionsScreen* self, s32 extra) {
-    self->field_252 = 0;
-    String string{};
-    part<u8>(string.length, 0) = g_E188A8->hudOff;
-    exe::MainMenuCommandOwner_SetHelpVariant(g_E1930C, string.length);
-    if (self->field_78 != 0) {
-        self->field_78 = 0;
-        exe::FrontEndManager_PushInterfaceRequest(g_E198B8, 14, 0);
-        return;
-    }
-    exe::OptionsSettings_CopyAssign(&self->field_D8, game::exe::var::settingsObject);
-    g_E19650 = 0;
-    auto* controlLayout_44 = g_E198B8->controlLayout_44.get();
-    exe::ControlLayout_GetButtonFlags(controlLayout_44, advance(&self->field_118, 1), advance(&self->field_118, 2), advance(&self->field_118, 3), &self->field_118);
-    exe::GuiListbox_SetListener(self->listB, 0);
-    exe::GuiListbox_ClearRows(self->listB);
-    String string2{};
-    if (g_E188A8->hudOff == 0) {
-        exe::NativeString_Assign(&string2, kText_FE_opt_title_main);
-        exe::FrontEndFrame_SetTitle(&string2, extra);
-    }
-    else {
-        exe::NativeString_Assign(&string2, kText_FE_opt_title_main);
-        exe::FrontEndFrame_Select(0, 0, 0, &string2);
-    }
-    string2.destroy();
-    u32 value = 0u;
-    String string3{};
-    String string4{};
-    s32 value2{};
-    GuiText* cloneSubtree{};
-    s32 value3{};
-    char* singleton{};
-    Object_12* object_12{};
-    char* characters{};
-    s32 value4{};
-    Object_13* object_13{};
-    do {
-        do {
-            if (value != 6u || g_E188A8->hudOff == 0) {
-                cloneSubtree = exe::GuiWidget_CloneSubtree(self->guiWidget_8C, 0);
-                string.construct(pointer<char>(kText_Text));
-                string2.construct(pointer<char>(kText_Elem));
-                characters = string2.characters.get();
-                callVirtual(cloneSubtree, 11 /* AssignNodeName */, {exe::NativeString_Concat(exe::NativeString_ConcatInt(&string2, &string4, u16(value)), &string3, &string)});
-                string3.destroy();
-                string4.destroy();
-                if (characters) {
-                    value2 = string2.length + 1;
-                    singleton = exe::SizedStoragePool_GetSingleton(0);
-                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value2, 1);
-                }
-                string.destroy();
-                cloneSubtree->field_D8 = value;
-                exe::GuiListbox_InsertRow(self->listB, cloneSubtree, 0, 0);
-                callVirtual(cloneSubtree, 13 /* SetVisible */, {1});
-                exe::GuiText_SetLocalisedCString(cloneSubtree, value, table_E08A48[s32(value)], 1);
-                if (value == 5u) {
-                    object_12 = g_E198AC.get();
-                    if (object_12 && object_12->field_74 != 0) callVirtual(cloneSubtree, 31 /* SetFlag77 */, {1});
-                }
-                else {
-                    if (value == 6u) {
-                        object_13 = g_F8A304.get();
-                        if (object_13) {
-                            value4 = at<s32>(pointer<u8>(cloneSubtree->table), 124);
-                            value3 = (addressOf(object_13) & 0xFFFFFF00u) | (object_13->field_8 == 0);
-                            call(u32(value4), cloneSubtree, {value3});
-                            break;
-                        }
-                        value3 = 1;
-                    }
-                    else {
-                        if (value != 4u) break;
-                        value3 = self->field_188 == 0;
-                    }
-                    value4 = at<s32>(pointer<u8>(cloneSubtree->table), 124);
-                    call(u32(value4), cloneSubtree, {value3});
-                }
-            }
-        } while (false);
-        ++value;
-    } while (value < 7u);
-    exe::GuiListbox_ResetHighlight(self->listB, 1, 1);
-    exe::OptionsScreen_RefreshHelpLine();
-    exe::GuiListbox_SetListener(self->listB, &self->listListener);
-    exe::GuiListbox_SelectIndex(self->listB, self->field_A8);
-    callVirtual(self->listB.get(), 32 /* RefreshSelection */, {1});
-    callVirtual(self->speechTest.get(), 13, {0});
-    callVirtual(self->effectsTest.get(), 13, {0});
-    callVirtual(self->list.get(), 13, {0});
-    callVirtual(self->field_254.get(), 13, {0});
-    callVirtual(self->field_258.get(), 13, {0});
-    auto* listB = self->listB.get();
-    exe::GuiListbox_ClearOtherTwo(listB, listB, self->list);
-}
+// 5F54F0 OptionsScreen_BuildMainList: by hand in menu/options/options_root.cpp (22.12, the Options list in our order)
 
 // 5F58F0 OptionsScreen_BuildGamePage: by hand in menu/options/perf_overlay_option.cpp (17/12, the row of the performance overlay)
 
@@ -277,13 +180,11 @@ void OptionsScreen_SyncProfileValues(OptionsScreen* self) {
 }
 
 // ---- functions whose arguments come in registers
-void enter_5F54F0(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_BuildMainList(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
 void enter_5F5E60(Cpu& c) { enterPrivate(c, 0, [&] { return OptionsScreen_ReturnToList(incoming<OptionsScreen*>(c.ecx), incoming<s32>(c.ebx), incoming<s32>(c.edi)); }); }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_5F4AD0), "auto_menu", "function_5F4AD0", GAME_CDECL(function_5F4AD0)},
     {EXE_ROW(fn::menu::OptionsScreen_RefreshGamePageRows), "auto_menu", "OptionsScreen_RefreshGamePageRows", GAME_MEMBER(OptionsScreen_RefreshGamePageRows)},
-    {s32(game::exe::fn::optionsScreen::buildMainList), "auto_menu", "OptionsScreen_BuildMainList", enter_5F54F0},
     {EXE_ROW(fn::menu::function_5F5AF0), "auto_menu", "function_5F5AF0", GAME_MEMBER(function_5F5AF0)},
     {EXE_ROW(fn::menu::function_5F5B30), "auto_menu", "function_5F5B30", GAME_STDCALL(function_5F5B30)},
     {EXE_ROW(fn::menu::OptionsScreen_Enter), "auto_menu", "OptionsScreen_Enter", GAME_MEMBER(OptionsScreen_Enter)},

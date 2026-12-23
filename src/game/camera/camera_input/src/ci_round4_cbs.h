@@ -5,6 +5,7 @@
 // Native strings are {len, char*}; a pool block is len+1 bytes, returned with PoolReturn(ptr, len+1, 1).
 #pragma once
 #include "ci_round3.h"
+#include "own/menu/binding_guard.h"
 
 namespace ci {
 enum : u32 {
@@ -155,6 +156,44 @@ template <class E> void CbsListboxListener04_55FCA0(E& e, u32 L, u32 ev, u32 lb)
     e.release(mk);
 }
 
+template <class E, unsigned N> bool CbsNameIs(E& e, u32 key, const char (&name)[N]) {
+    if (e.r32(key) != N - 1) return false;
+    const u32 text = e.r32(key + 4);
+    for (unsigned i = 0; i < N - 1; ++i)
+        if (e.r8(text + i) != name[i]) return false;
+    return true;
+}
+
+template <class E> bool CbsGuardEnabled(E& e, u32 settings) {
+    for (u32 i = e.r32(settings + 0x18); i < e.r32(settings + 0x1C); i += 8) {
+        if (!CbsNameIs(e, i, ::game::binding::section)) continue;
+        const u32 dev = e.call(kCbs4DeviceMapIndex, settings + 8, {i});
+        for (u32 key = e.r32(dev + 0x44); key < e.r32(dev + 0x48); key += 8) {
+            if (!CbsNameIs(e, key, ::game::binding::option)) continue;
+            const u32 value = e.call(::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, dev + 0x24, {key});
+            return ::game::binding::enabled(e.rf(value));
+        }
+        break;
+    }
+    return ::game::binding::enabled(1.0f);
+}
+
+template <class E> void CbsShowRefusal(E& e, u32 screen, u32 other) {
+    // Separate the literal prefix from the localized action and section.
+    constexpr char prefix[] = "Key already used by |";
+    const u32 text = e.local(sizeof(prefix));
+    for (unsigned i = 0; i < sizeof(prefix); ++i) e.w8(text + i, prefix[i]);
+    const u32 start = e.local(8), message = e.local(8);
+    e.w32(start, sizeof(prefix) - 1);
+    e.w32(start + 4, text);
+    e.call(kStrConcat, start, {message, other});
+    const u32 widget = e.r32(screen + 0x34);
+    e.v(widget, 0x34, {1});
+    e.call(kCbs4TextSetSource, widget, {message, 1});
+    e.call(kCbs4StrDestroy, message);
+    e.call(kCbs4StrDestroy, other);
+}
+
 // 00560430 thiscall(screen, unused) ret 4: per-frame update. The stack argument is overwritten with dt = [E188A8]+21ECh.
 //  +10h (cooldown) -= dt, floored at 0. Pending preset save (+E4h, async handle +44h != 3E5h and the Win32 wait (A4D42E, 3 args)
 //  returns 0): sanitize the wide name +60h, mkdir "Presets" when the VFS lacks it, write "Presets/<name>.preset" through a
@@ -294,6 +333,18 @@ template <class E> void CbsUpdate_560430(E& e, u32 s, u32 unusedArg) {
         if (refresh && e.r32(ev) == 0 && e.r32(ev + 0xC) == 1) rebind = false;
         if (rebind) {
             const u32 r = e.call(kCbs4ActionAt, st + 0x14, {e.r32(s + 0x16C)});
+            if (!e.r8(st + 0x50) && e.r32(ev) != 0xFFFFFFFFu && CbsGuardEnabled(e, st)) {
+                const u32 other = e.local(8);
+                e.w32(other, 0); e.w32(other + 4, 0);
+                if (InputSettingsFindBindingConflict_6AAC50(e, st, r, s + 0x184, e.r32(s + 0x180), other, ev, e.rf(fv) < 0)) {
+                    e.call(kCbs4RefreshPage, s, {2});
+                    e.call(kCbs4UpdateRowText, s);
+                    CbsShowRefusal(e, s, other);
+                    e.call(kCbs4StrDestroy, sD);
+                    e.release(mk);
+                    return;
+                }
+            }
             e.call(kCbs4DeviceMapIndex, st + 8, {r});
             e.call(kCbs4SetBindingSlot, st, {r, s + 0x184, e.r32(s + 0x180), ev, k::FldCopy(e.r32(fv))});
             const u32 tx = e.local(8);
@@ -541,7 +592,10 @@ template <class E> void CbsBuildSettingsList_55D380(E& e, u32 s) {
             e.w8(w + 0x78, 0);
             const u32 wv = Cbs4Find(e, r, int(::game::exe::var::text::var_Text), 8);    // var_Text
             const u32 p = e.call(kCbs4FloatMapLookup, dev + 0x24, {key});
-            e.call(kCbs4TextSetCStr, wv, {e.rf(p) > 0.0f ? ::game::exe::var::text::FE_opt_normal : ::game::exe::var::text::FE_opt_inverted, 1});
+            const u32 label = CbsNameIs(e, key, ::game::binding::option)
+                ? (::game::binding::enabled(e.rf(p)) ? ::game::exe::var::text::globals_yes : ::game::exe::var::text::globals_no)
+                : (e.rf(p) > 0 ? ::game::exe::var::text::FE_opt_normal : ::game::exe::var::text::FE_opt_inverted);
+            e.call(kCbs4TextSetCStr, wv, {label, 1});
             e.w8(wv + 0x78, 0);
             e.call(kCbs4ListInsertRow, e.r32(s + 0x20), {r, 0, 0});
             ++cnt;

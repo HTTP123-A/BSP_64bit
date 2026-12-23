@@ -8,11 +8,12 @@ namespace {
 void StationaryClass_ReadLuaFields(StationaryClass* self, s32 stationaryClass, s32 row) {
     s32 local{};
     local = row;
-    LuaObject luaObject2{};
+    OnGameStack<LuaObject, 20> luaObject2_;   // built in the argument slot (exe): the callee destroys it there; B66DE0 finds objects by address, a 5-word copy left this one listed (USN06)
+    LuaObject& luaObject2 = *luaObject2_.get();
     exe::LuaObject_CopyConstruct(&luaObject2, local);
     struct { LuaReader part; u8 rest[12]; } luaReader_{};
     LuaReader& luaReader = luaReader_.part;
-    exe::LuaReader_Construct(&luaReader, luaObject2.table, luaObject2.kind, luaObject2.index, luaObject2.accuracy20percentRange, luaObject2.tracked);
+    exe::LuaReader_Construct_placed(&luaReader, &luaObject2);
     exe::LuaReader_ReadField(&luaReader, 0, kText_Mesh, 0, &self->field_10);
     exe::LuaReader_ReadFieldOrDefault(&luaReader, 0, kText_HPBlack, 2, &self->field_20, 2, 0);
     exe::LuaReader_ReadFieldOrDefault(&luaReader, 0, kText_Armor, 2, &self->field_24, 2, 0);

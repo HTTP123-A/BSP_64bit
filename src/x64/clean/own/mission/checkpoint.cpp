@@ -45,7 +45,7 @@ void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value)
         explicit GameString(u32 text) { call(fn::other::BSP_NativeString_Assign, &s, {text}); }
         ~GameString() { call(fn::other::BSP_NativeString_DestroyStorage, &s); }
     };
-    struct Slot { u8 bytes[0x24]; ~Slot() { call(fn::lua::end, this); } };   // a script object of the exe's stack, ended by the game
+    struct Slot { u8 bytes[0x24] = {}; ~Slot() { call(fn::lua::end, this); } };   // a script object of the exe's stack, ended by the game
     const auto typeOf = [](const ScriptValue& v) { return call<s32>(fn::mission::valueType, &v); };
     const auto whole = [](const ScriptValue& v) { return call<s32>(fn::scriptArgs::toInteger, &v); };
     const auto number = [](const ScriptValue& v) { return game::callFloat(fn::scriptArgs::toNumber, &v); };

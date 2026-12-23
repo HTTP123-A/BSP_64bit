@@ -7,11 +7,26 @@ sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
 SRC = os.path.join(C, 'own', 'weapons', 'missiles')
 # fault -> (text in vls_lid.h, planted text)
 PLANTS = {
-    'lid never closes': ('    if (now < m.closeAt) return openingShare(m, now);', '    if (true) return openingShare(m, now);'),
+    'lid never closes': ('    if (now < m.closeAt) return openingShare(m, now, k);', '    if (true) return openingShare(m, now, k);'),
     'missile waits forever': ('if (now < openAt && age < kMostWaitSeconds)', 'if (now < openAt)'),
     'missile does not wait for the lid': ('if (now < openAt && age < kMostWaitSeconds)', 'if (now < openAt && age < 0.0f)'),
     'lid walk stops at the first child': ('        if (n->firstChild != nullptr) { n = n->firstChild; continue; }', ''),
     'lid walk never ends on a broken tree': ('        if (steps >= kMostModelNodes) return false;', ''),
+    'a busy lid is chosen again in a salvo': ('        if (!busy[i] && sq <= freeSq) { freeSq = sq; bestFree = i; }', '        if ((busy[i] || true) && sq <= freeSq) { freeSq = sq; bestFree = i; }'),
+    'tags ignored': ('inline bool mayOpen(const Spec& k, int32_t vehicle, bool steep, bool anyLid) { return anyLid || (k.vehicle == 0 ? steep : k.vehicle == vehicle); }',
+                     'inline bool mayOpen(const Spec& k, int32_t vehicle, bool steep, bool anyLid) { (void)k; (void)vehicle; return anyLid || steep; }'),
+    'open time suffix ignored': ('        if (bit == 4u) { if (v < 50 || v > 5000) return 0; k.openSeconds = static_cast<float>(v) * 0.001f; }', '        if (bit == 4u) { if (v < 50 || v > 5000) return 0; }'),
+    'bad suffix taken as a lid': ('        if (bit == 0 || (seen & bit) != 0) return 0;', '        if (false) return 0;'),
+    'reach suffix ignored': ('        if (sq > specs[i].reachMeters * specs[i].reachMeters) continue;     // out of this lid\'s reach',
+                             '        if (sq > kLidReachMeters * kLidReachMeters) continue;'),
+    'no reach limit': ('        if (sq > specs[i].reachMeters * specs[i].reachMeters) continue;     // out of this lid\'s reach', ''),
+    'a repeated device keeps only its first copy': ('            if (numberOf[i] == k) lids[count++] = seen[i];',
+                                                    '            if (numberOf[i] == k) { lids[count++] = seen[i]; break; }'),
+    'elevation suffix ignored': ('        if (bit == 32u) { if (v < 1 || v > 89) return 0; k.launchDegrees = static_cast<float>(v); }', '        if (bit == 32u) { if (v < 1 || v > 89) return 0; }'),
+    'shot leaves flat along the lid': ('Place d{forward.x * c + up.x * s, forward.y * c + up.y * s, forward.z * c + up.z * s};', 'Place d{forward.x, forward.y, forward.z}; (void)c; (void)s; (void)up;'),
+    'shot starts at the hinge': ('return Along{Place{hinge.x + d.x * middleMeters, hinge.y + d.y * middleMeters, hinge.z + d.z * middleMeters}, d};', 'return Along{hinge, d}; (void)middleMeters;'),
+    'a lid on a wrecked device is chosen': ('if (!mayOpen(specs[i], vehicle, steep, anyLid) || (gone != nullptr && gone[i])) continue;', 'if (!mayOpen(specs[i], vehicle, steep, anyLid) || (gone != nullptr && false)) continue;'),
+    'shot starts below its lid': ('return cellHeight > lidMiddleHeight ? cellHeight : lidMiddleHeight; }', 'return (void)lidMiddleHeight, cellHeight; }'),
 }
 def build(name, include):
     out = os.path.join(C, 'obj', 't', 'vls_lid', name); os.makedirs(out, exist_ok=True)

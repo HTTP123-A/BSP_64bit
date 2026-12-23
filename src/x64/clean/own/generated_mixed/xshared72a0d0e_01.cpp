@@ -160,13 +160,9 @@ void Application_Shutdown(Application* self) {
         callVirtual(game_14, 0 /* ReceiveContactWorldPoints */, {1});
         self->game_14.address = 0;
     }
-    auto* networkClient = g_F8ABDC.get();
-    if (networkClient) exe::NetworkClient_StopThreads(networkClient);
     auto* object_19 = g_F8ABE8.get();
     if (object_19) callVirtual(object_19, 0, {1});
     exe::function_A4D476();
-    auto* object_20 = g_F871B4.get();
-    if (object_20) callVirtual(object_20, 0, {1});
     auto* singleton = exe::DebugFeatureOwner_GetSingleton(0);
     exe::DebugFeatureOwner_ShutdownHookRet();
     exe::Singleton_Destroy(singleton);

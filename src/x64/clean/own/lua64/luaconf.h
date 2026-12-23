@@ -711,8 +711,9 @@
 
 #else
 
-#define LUA_INTFRMLEN		"l"
-#define LUA_INTFRM_T		long
+/* LP64 (23.12): string.format("%d") as the game's MSVC Lua, whose long is 32 bits; int is 32 bits on Windows and Linux alike */
+#define LUA_INTFRMLEN		""
+#define LUA_INTFRM_T		int
 
 #endif
 

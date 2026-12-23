@@ -151,7 +151,7 @@ u32 TextFile::load(const char* path) {                                     // AF
         data.address = 0;
         return 0;
     }
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&file->users)) == 0) callVirtual(file, 0);
+    if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&file->users)) == 0) callVirtual(file, 0);
     return got;
 }
 void TextFile::destroy() {

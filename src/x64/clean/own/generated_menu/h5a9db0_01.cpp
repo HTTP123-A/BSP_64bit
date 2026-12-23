@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h5a9db0_calls.h"
+#include "own/weapons/realism.h"
 #include "own/auto/checked_iterators.h"
 #include "own/weapons/director/state/orders.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -128,7 +129,8 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
                     auto* child_21C4 = g_E188A8->field_21C4.get();
                     const double value9 = float(double(child_21C4->field_74) * object2->field_8);
                     if (at<s32>(child_54, value3) == 0) {
-                        const double value10 = value9 / 5000.0;
+                        const auto day = ::realism::dayOf(*child_21C4);
+                        const double value10 = ::realism::visionRing(float(value9), pointer<HudMapArrowWidget>(value_10)->classId, day) / 5000.0;
                         at<double>(&local, 0) = value10;
                         exe::HudMapScreen_AcquireLineModel(self, &local2.field_80, float(value10 + value_8), 7);
                         exe::HudMapScreen_AcquireLineModel(self, &local2.field_80, at<double>(&local, 0), 9);

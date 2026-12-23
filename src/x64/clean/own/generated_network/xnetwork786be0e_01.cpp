@@ -59,43 +59,6 @@ String* NetworkPacketStatistics_FormatField(NetworkPacketStatistics* self, Strin
     return out;
 }
 
-// 78C0E0
-void* function_78C0E0(Object_21* self, s32* to) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = child_4->field_4.get();
-    if (child_42->field_21 == 0) {
-        const s32 to2 = *to;
-        do {
-            if (child_42->field_C >= to2) {
-                auto* child_0 = child_42->field_0.get();
-                child_4 = child_42;
-                child_42 = child_0;
-            }
-            else {
-                child_42 = child_42->field_8.get();
-            }
-        } while (child_42->field_21 == 0);
-    }
-    u32 local[2]{};
-    Object_14 local2{};
-    Object_22 local3{};
-    if (child_4 == self->field_4.get() || *to < child_4->field_C) {
-        local2.field_4 = 0u;
-        local2.field_8 = 0;
-        local2.field_C = 0;
-        local3.field_0 = *to;
-        exe::function_78B400(&local3.field_4, &local2);
-        auto* result = exe::function_78BEA0(self, local, self, child_4, &local3);
-        self = result->field_0.get();
-        child_4 = result->field_4.get();
-        const s32 value_4 = local3.field_4.field_4;
-        if (value_4 != 0) exe::free(value_4);
-        const u32 value_42 = local2.field_4;
-        if (value_42 != 0u) exe::free(value_42);
-    }
-    return &child_4->field_10;
-}
-
 // 7B0BF0
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
 void enter_7B0BF0(Cpu& c) {
@@ -204,13 +167,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_GamePeerRows_RemovePeer), "auto_network", "GamePeerRows_RemovePeer", GAME_MEMBER(GamePeerRows_RemovePeer)},
     {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_FormatTypeColumn), "auto_network", "NetworkPacketStatistics_FormatTypeColumn", GAME_MEMBER(NetworkPacketStatistics_FormatTypeColumn)},
     {EXE_ROW(fn::network::BSP_NetworkPacketStatistics_FormatField), "auto_network", "NetworkPacketStatistics_FormatField", GAME_MEMBER(NetworkPacketStatistics_FormatField)},
-    {EXE_ROW(fn::network::fn_78C0E0), "auto_network", "function_78C0E0", GAME_MEMBER(function_78C0E0)},
     {EXE_ROW(fn::network::SessionMessage_PATH_CREATE_Write), "auto_network", "SessionMessage_PATH_CREATE_Write", enter_7B0BF0},
     {EXE_ROW(fn::network::BSP_SessionMessage_PATH_CREATE_Construct), "auto_network", "SessionMessage_PATH_CREATE_Construct", GAME_MEMBER(SessionMessage_PATH_CREATE_Construct)},
 };
 extern "C" const x32::Fn k3a_00786BE0 = GAME_MEMBER(GamePeerRows_RemovePeer); extern "C" void k3_00786BE0(x32::Cpu& c) { k3a_00786BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00788380 = GAME_MEMBER(NetworkPacketStatistics_FormatField); extern "C" void k3_00788380(x32::Cpu& c) { k3a_00788380(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0078C0E0 = GAME_MEMBER(function_78C0E0); extern "C" void k3_0078C0E0(x32::Cpu& c) { k3a_0078C0E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B2950 = GAME_MEMBER(SessionMessage_PATH_CREATE_Construct); extern "C" void k3_007B2950(x32::Cpu& c) { k3a_007B2950(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
