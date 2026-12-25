@@ -1,5 +1,6 @@
 #pragma once
 #include "frame_counts.h"
+#include "../runtime/frame_scope.h"
 #include <chrono>
 #include <map>
 #include <tuple>
@@ -29,9 +30,10 @@ inline void change(Phase next) {
     phase=next;
 }
 struct Timer {
+    x32::whose::Scope owner;               // the same places also name the owner of a long frame ("hitch:" line), always on
     Phase previous=Idle;
     bool active;
-    explicit Timer(Phase p) : active(enabled) {
+    explicit Timer(Phase p) : owner(p==Step ? x32::whose::Step : p==Lua ? x32::whose::Script : x32::whose::Draw), active(enabled) {
         if (active) { previous=phase; change(p); }
     }
     ~Timer() { if (active) change(previous); }

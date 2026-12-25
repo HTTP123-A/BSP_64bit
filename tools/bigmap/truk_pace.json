@@ -1,0 +1,78 @@
+{
+ "id": "WW2TRUK",
+ "log_id": "ww2_truk",
+ "holds": true,
+ "what": "The planned pacing curve of 'Truk: Operation Hailstone' for pace_judge.py. planned_min = the PLAYER's minutes; the figures come from the mock and from tests/estimate_truk.py, not from a flight; tolerances are first proposals.",
+ "stages": [
+  {
+   "n": 1,
+   "name": "Skate at the North Pass",
+   "pace": "quiet",
+   "planned_min": 4.5,
+   "tol": 0.6
+  },
+  {
+   "n": 2,
+   "name": "The fighter sweep",
+   "pace": "battle",
+   "planned_min": 3.5,
+   "tol": 0.6
+  },
+  {
+   "n": 3,
+   "name": "The strikes",
+   "pace": "battle",
+   "planned_min": 7.8,
+   "tol": 0.6
+  },
+  {
+   "n": 4,
+   "name": "The hunt",
+   "pace": "quiet",
+   "planned_min": 9.5,
+   "tol": 0.6
+  },
+  {
+   "n": 5,
+   "name": "The rafts",
+   "pace": "quiet",
+   "planned_min": 5,
+   "tol": 0.6
+  },
+  {
+   "n": 6,
+   "name": "Torpedo planes in the night",
+   "pace": "battle",
+   "planned_min": 4,
+   "tol": 0.6
+  },
+  {
+   "n": 7,
+   "name": "The general attack",
+   "pace": "battle",
+   "planned_min": 5,
+   "tol": 0.6
+  }
+ ],
+ "total_min": 39,
+ "total_tol": 0.25,
+ "min_compressed_share": 0.4,
+ "contact_delay_s": 5,
+ "min_rate_gain": 1.3,
+ "checkpoints": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 5,
+  "5": 6,
+  "6": 7
+ },
+ "effects": [
+  "air",
+  "fuel",
+  "base"
+ ],
+ "courses": [],
+ "ms_mean_max": 16.7,
+ "ms_worst10_max": 20.0
+}

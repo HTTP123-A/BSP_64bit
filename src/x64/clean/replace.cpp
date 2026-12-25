@@ -9,6 +9,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include "call_check.h"
+#include "frame_parts.h"
 #include "../tests/argcount/argcheck.h"
 namespace x32 {
 void time_calls_install();                                                // time_calls.cpp
@@ -160,6 +161,7 @@ void replace_install() {
     std::string l; for (auto& [m, k] : per) l += m + " " + std::to_string(k) + "  ";
     if (on) glog("clean C++ on: %s", l.c_str());
     k3_check();                                                           // after every row and hook is in, before time/count wraps
+    frame_parts_install();                                                // whose time a long frame was (the "hitch:" line)
     time_calls_install();
     count_calls_install();
     capture_calls_install();

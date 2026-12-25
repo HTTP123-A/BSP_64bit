@@ -3,6 +3,7 @@
 // The factor multiplies the frame's step (game+21F0h) behind Game_ScaleFrameDelta, where the game's own x10 and x30 keys and the test speed do it.
 // The simulation then runs more of its fixed steps of 0.05 s in the frame (Game_RunFixedSimulationSteps), never longer ones.
 // It goes round whatever body runs at that address (wrap_fn), and the functions come into every Lua state when its libraries are opened (lua64.cpp).
+#include "own/shared/mission_end.h"
 #include "call.h"
 #include "time_compression.h"
 
@@ -33,6 +34,7 @@ struct Flow {                                                                 //
 Flow* flow() { return owners::game<Ref<Flow>>().get(); }
 
 time_compression::Pace pace;
+const ::game::mission_end::Registered kMissionEnd("time compression", nullptr, +[] { pace = {}; });
 x32::Fn next = nullptr;
 
 bool showsFilm(const Flow& game) {

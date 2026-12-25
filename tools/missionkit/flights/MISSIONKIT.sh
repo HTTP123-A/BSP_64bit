@@ -41,7 +41,7 @@ judge() {                                      # engine.log mode runner-line -> 
     careful|average|careless)          # the mission's own bot plays a whole mission: it must come to an end, the careful player must win; what it was like is in the line
          [ $((won + lost)) = 1 ] || w="$w no end (won $won lost $lost);"; [ "$md" != careful ] || [ "$won" = 1 ] || w="$w the careful player does not win;"
          [ "$(grep -ac "BOT ERROR" "$E")" = 0 ] || w="$w BOT ERROR;"; [ "$(grep -ac "BOT $md t" "$E")" -ge 3 ] || w="$w the bot gave no orders;"
-         last="$([ "$won" = 1 ] && echo WON || echo LOST) $(grep -a "NORM end\|BOT count" "$E" | tail -1 | tr -d '\r' | cut -c1-200)";;
+         last="$([ "$won" = 1 ] && echo WON || echo LOST) $(grep -a "NORM end\|TRUK end\|BOT count" "$E" | tail -1 | tr -d '\r' | cut -c1-200)";;
     soak) [ "${tmax:-0}" -ge 600 ] 2>/dev/null || w="$w clock only to ${tmax:-none} s;";;
     *) w="$w unknown mode;";;
   esac

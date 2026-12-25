@@ -59,6 +59,13 @@ struct Table {
     std::atomic<int> live{0};                  // runs.size(), read without the lock
 };
 inline Table& table() { static Table t; return t; }
+inline const ::game::mission_end::Registered kMissionEnd("arrest runs", nullptr, +[] {
+    auto& t = table();
+    std::lock_guard guard(t.lock);
+    t.runs.clear();
+    t.live = 0;
+    t.traps = 0; t.barriers = 0; t.touchdowns = 0; t.tracedRuns = 0;
+});
 inline u32 stepNow() { return static_cast<u32>(::weapons::missionStep()); }   // weapons/clock.h: the one reader of the step counter
 inline u32 logId(const Plane* p) { return addressOf(p); }                  // the plane in the log lines: its game address (ARREST.sh reads them)
 

@@ -5,4 +5,5 @@
 #include <cstdint>
 namespace mission_end {
 inline std::atomic<uint32_t> worldsEnded{0};
+inline std::atomic<uint32_t> classesEnded{0};   // class tables can outlast the units that use them
 }  // namespace mission_end

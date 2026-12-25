@@ -5,6 +5,7 @@
 #include "live.h"
 #include <xinput.h>
 #include <share.h>
+#include <atomic>
 #include <map>
 #include <mutex>
 using namespace x32;
@@ -23,7 +24,7 @@ namespace {
 constexpr u32 kPause = 0xC5, kSysRq = 0xB7, kNumLock = 0x45;   // DIK_*
 // cur = the player's key now, rep = what the last poll told the game, n = changes the game has not seen yet (at most 4): a tap between two polls is not lost
 struct Latch { bool cur, rep; u8 n; void set(bool d) { if (d != cur) { cur = d; n = n < 4 ? n + 1 : 3; } } bool take() { if (n) { rep = !rep; --n; } return rep; } void idle() { rep = false; n = cur ? 1 : 0; } };
-std::mutex g_mx; Latch g_key[256], g_btn[8]; s32 g_x, g_y, g_wheel; bool g_active, g_skip45, g_haveAbs; LONG g_absX, g_absY; HWND g_wnd; bool g_started; u32 g_events;
+std::mutex g_mx; Latch g_key[256], g_btn[8]; s32 g_x, g_y, g_wheel; bool g_active, g_skip45, g_haveAbs; LONG g_absX, g_absY; std::atomic<HWND> g_wnd{nullptr}; bool g_started; u32 g_events;
 
 void active(bool on) {   // lock held. Going away lifts everything
     if (on == g_active) return; g_active = on; g_skip45 = g_haveAbs = false; if (on) return;
@@ -53,7 +54,7 @@ void mouse(const RAWMOUSE& m) {
     if (m.usButtonFlags & RI_MOUSE_WHEEL) g_wheel += (SHORT)m.usButtonData;               // +-120 per notch, as DirectInput's lZ
 }
 LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
-    if (m == WM_INPUT) { alignas(8) BYTE b[sizeof(RAWINPUT) + 64]; UINT n = sizeof b; if (GetRawInputData((HRAWINPUT)l, RID_INPUT, b, &n, sizeof(RAWINPUTHEADER)) != (UINT)-1) feed(b, GetForegroundWindow() == g_wnd); }
+    if (m == WM_INPUT) { alignas(8) BYTE b[sizeof(RAWINPUT) + 64]; UINT n = sizeof b; if (GetRawInputData((HRAWINPUT)l, RID_INPUT, b, &n, sizeof(RAWINPUTHEADER)) != (UINT)-1) feed(b, GetForegroundWindow() == g_wnd.load()); }
     return DefWindowProcW(h, m, w, l);
 }
 DWORD WINAPI listener(void*) {   // own thread with a message-only window: the guest's message loop never sees the input messages of a 1000 Hz mouse
@@ -74,8 +75,8 @@ bool take(int device, void* out, u32 bytes, bool inFront) {
     for (u32 i = 0; i < 8; ++i) { const bool d = inFront && g_btn[i].take(); if (!inFront) g_btn[i].idle(); if (12 + i < bytes) o[12 + i] = d ? 0x80 : 0; } return inFront;
 }
 void window(HWND h) {   // the guest's main window came up
-    g_wnd = h; if (g_started || !live("input", 0)) return; g_started = true;
-    g_di_state = [](int dev, void* out, u32 n) { return take(dev, out, n, g_wnd && GetForegroundWindow() == g_wnd); };
+    g_wnd.store(h); if (g_started || !live("input", 0)) return; g_started = true;
+    g_di_state = [](int dev, void* out, u32 n) { const HWND target = g_wnd.load(); return take(dev, out, n, target && GetForegroundWindow() == target); };
     CloseHandle(CreateThread(nullptr, 0, listener, nullptr, 0, nullptr));
 }
 // posted=1 with window=0 (hidden test runs, tools/win4060): no OS input at all; a test driver in the same session posts WM_KEYDOWN/WM_KEYUP (wParam = virtual key),
@@ -98,7 +99,7 @@ DWORD WINAPI posted_listener(void*) {
 }
 }
 void posted(HWND h) {   // window=0: the guest's main window came up (hidden)
-    g_wnd = h; if (g_started || !live("posted", 0) || live("window", 0)) return; g_started = true;
+    g_wnd.store(h); if (g_started || !live("posted", 0) || live("window", 0)) return; g_started = true;
     g_di_state = [](int dev, void* out, u32 n) { return take(dev, out, n, true); };
     CloseHandle(CreateThread(nullptr, 0, posted_listener, nullptr, 0, nullptr));
 }

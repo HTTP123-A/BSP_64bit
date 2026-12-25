@@ -45,7 +45,7 @@ def starts(log):
     pairs = [(float(a), float(b)) for a, b in re.findall(r'OKT t ([\d.]+) game ([\d.]+)', log)]; out = []
     for n, t in re.findall(r'OKT play stage (\d+) .*? t ([\d.]+)', log):
         off = min(pairs, key=lambda p: abs(p[0] - float(t))) if pairs else (0, 0); out.append((int(n), float(t) + off[1] - off[0] - 0.6))
-    return out
+    return list(dict.fromkeys(out))      # engine.log and guest64.log carry the same lines: each stage once (25.12.: the sheet had stages 1 to 6 twice)
 
 
 def series(d): return sorted((int(RX.search(f)[1]) / 10, os.path.join(d, f)) for f in (os.listdir(d) if os.path.isdir(d) else []) if RX.search(f))
@@ -75,12 +75,13 @@ def selftest():
                          ('no page: the flight ended before it', pages(('300', 'ship'), ('320_clock150', 'ship')), (None, 0)),
                          ('no page: only pictures of the clock', pages(('320_clock150', 'ship')), (None, None))):
         print(n, got, 'ok' if got == want else 'WRONG'); bad += got != want
+    one = 'OKT t 10.0 game 12.0\nOKT play stage 1 battle t 5.0\nOKT play stage 2 quiet t 90.0\n'; g = [n for n, _ in starts(one + one)]; print('two logs with the same stages', g, 'ok' if g == [1, 2] else 'WRONG'); bad += g != [1, 2]
     shutil.rmtree(d); print('SHOTS SELFTEST', 'FAIL' if bad else 'PASS'); return bad
 
 
 def main():
     if '--selftest' in sys.argv: return selftest()
-    ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--after', type=float, default=6); a = ap.parse_args(); out = os.path.join(a.dir, 'stages'); os.makedirs(out, exist_ok=True); got, bad, all_ = [], 0, 0
+    ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--after', type=float, default=6); a = ap.parse_args(); out = os.path.join(a.dir, 'stages'); os.makedirs(out, exist_ok=True); got, bad, all_, weak = [], 0, 0, 0
     for run in ('run', 'run2'):
         s = series(os.path.join(a.dir, 'shots', run)) or (series(os.path.join(a.dir, 'shots')) if run == 'run' else []); all_ += len(s)
         if not s: continue
@@ -97,7 +98,10 @@ def main():
                 ok, why = look(p); c_.append(((edges(p) if aimed else view(p) * 1.5 / 1.4) if ok else 0, c, p, why, u[0] if aimed else "the player's view"))
             if c_ and max(c_)[0] >= 1.5:
                 r, c, p, why, u = max(c_); q = os.path.join(out, '%sstage%d_%ds.jpg' % ('load_' if run == 'run2' else '', n, c)); save(p, q); got.append((q, n, c, u + (' (after the load)' if run == 'run2' else ''))); print('stage %d from %.0f s: %s on %s (middle %.1f x the sides, %s)' % (n, t, os.path.basename(p), u, r, why))
-            else: bad += 1; print('stage %d from %.0f s: NO picture with a unit in it (%s)' % (n, t, ', '.join('%.1f' % x[0] for x in c_) or 'no picture in the stage'))
+            else:
+                bad += 1; b = max((x for x in c_ if x[0] > 0), default=None)
+                if b: q = os.path.join(out, '%sstage%d_%ds.jpg' % ('load_' if run == 'run2' else '', n, b[1])); save(b[2], q); weak += 1; got.append((q, n, b[1], 'NO UNIT FOUND, look yourself'))      # a dark or quiet stage stays on the sheet
+                print('stage %d from %.0f s: NO picture with a unit in it (%s)' % (n, t, ', '.join('%.1f' % x[0] for x in c_) or 'no picture in the stage'))
         end = re.search(r'MK \S+ (won|lost)\b', log); p, k = page(os.path.join(a.dir, 'shots', run))
         if not end: pass
         elif p: save(p, os.path.join(out, '%sresult_page.jpg' % ('load_' if run == 'run2' else ''))); print('result page (%s in the log): %s, LOOK AT IT: it must name the same end' % (end[1], os.path.basename(p)))
@@ -108,7 +112,7 @@ def main():
         w, h = 640, 360; k = (len(got) + 1) // 2; sh = Image.new('RGB', (2 * w, k * h)); d = ImageDraw.Draw(sh)
         for i, (q, n, c, u) in enumerate(got): x, y = i % 2 * w, i // 2 * h; sh.paste(Image.open(q).convert('RGB').resize((w, h)), (x, y)); d.rectangle((x, y, x + 260, y + 14), fill=(0, 0, 0)); d.text((x + 4, y + 2), 'stage %d  %d s  %s' % (n, c, u), fill=(255, 255, 255))
         sh.save(os.path.join(out, 'sheet.jpg'), quality=88)
-    print('SHOTS %d pictures, %d stages shown, %d without' % (all_, len(got), bad)); return 1 if bad or not got else 0
+    print('SHOTS %d pictures, %d stages shown, %d without' % (all_, len(got) - weak, bad)); return 1 if bad or not got else 0
 
 
 def save(p, q):

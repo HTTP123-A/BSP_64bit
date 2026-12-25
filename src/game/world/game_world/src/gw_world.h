@@ -12,6 +12,8 @@
 // include\frame_clock.h / frame_owner.h, [frameloop] replace bit 1 or [frame] replace=1), see HOOK_NOTES.md.
 #pragma once
 #include "gw_env.h"
+#include <algorithm>
+#include <vector>
 
 namespace gw {
 
@@ -68,6 +70,39 @@ void world_flush_activations_903670(E& e, u32 s) {
     }
 }
 
+inline void (*grid_log)(const char* fmt, ...) = nullptr;          // ultra::Log in the game (gw_game32.cpp), none in the offline tests: the lines of the grid and of the removed nodes
+
+// memreview: the end of a removed node and its parts. A part leaves the lists of the world when the removal queue tells it (0x9273A0, vt[80h]), and the queue holds
+// the parts that hung there when the parent was marked (0x926D90, +5Fh). One that came between the mark and the kill (a bomb that a rack of a doomed plane hung
+// up) was killed with its parent but never told: it was freed while it stood in the lists, and every later walk over the world read its memory (Normandy 25.12:
+// the support map stopped the game minutes after a bomber group had left). Such a part is told here, as the queue does it, before its memory goes.
+template <class E>
+void note_parts(E& e, u32 n, std::vector<u32>& out) {
+    out.push_back(n);
+    for (u32 c = e.r32(n + 0x48); c; c = e.r32(c + 0x44)) note_parts(e, c, out);
+}
+template <class E>
+void parts_listed(E& e, u32 s, const std::vector<u32>& parts, std::vector<u32>& out) {   // the parts (sorted) that stand in the list of everything
+    out.clear();
+    for (u32 l = e.r32(s + 0x28); l; l = e.r32(l + 4)) if (std::binary_search(parts.begin(), parts.end(), e.r32(l + 8))) out.push_back(e.r32(l + 8));
+}
+template <class E>
+void release_node(E& e, u32 s, u32 n) {
+    static std::vector<u32> parts, listed; static i32 said = 0;          // one thread runs the steps of the world
+    parts.clear(); note_parts(e, n, parts); std::sort(parts.begin(), parts.end());
+    parts_listed(e, s, parts, listed);
+    const bool late = !listed.empty();
+    for (const u32 c : listed) {
+        if (grid_log && said++ < 20) grid_log("world: part %08X (table %08X) came to %08X after its removal had begun: it leaves the lists now", c, e.r32(c), n);
+        call_v(e, ::game::exe::fn::other::BSP_ObserverEndpoint_NotifySlot04IfAny, c, {});
+        call_v(e, vfn(e, c, 0x80), c, {});
+    }
+    while (e.r32(n + 0x50)) call_v(e, ::game::exe::fn::other::BSP_SceneNode_DestroySubtree, e.r32(n + 0x48), {});
+    call_v(e, vfn(e, n, 0), n, {1});
+    if (late) parts_listed(e, s, parts, listed);
+    if (late && !listed.empty() && grid_log) grid_log("world: FREED IN LIST %08X and %u more, parts of %08X: a later walk reads their memory", listed[0], static_cast<u32>(listed.size()) - 1, n);
+}
+
 // 0x903610 World_ReleaseExpiredObjects (thiscall world), ret 0. Expiry counter +6Ch: > 0 -> +1; reaching 3 -> destroy
 // the children (0x9035E0 on +48h while +50h != 0), vt[0](1) (scalar deleting dtor), restart from the predecessor's
 // next (or the list head). The predecessor (EDI) only advances over nodes whose counter was > 0 and stayed < 3.
@@ -88,8 +123,7 @@ void world_release_expired_903610(E& e, u32 s) {
             n = e.r32(n + 0x38);
             continue;
         }
-        while (e.r32(n + 0x50)) call_v(e, ::game::exe::fn::other::BSP_SceneNode_DestroySubtree, e.r32(n + 0x48), {});
-        call_v(e, vfn(e, n, 0), n, {1});
+        release_node(e, s, n);
         n = prev ? e.r32(prev + 0x38) : e.r32(e.r32(s + 4));
     }
 }
@@ -251,7 +285,6 @@ inline float grid_cell_for(float borderX, float borderY) {        // the cell si
 }
 struct GridState { float cell = kGridCell; u32 borderX = 0, borderY = 0; u32 outside = 0, rebins = 0, moved = 0; };
 inline GridState g_grid;
-inline void (*grid_log)(const char* fmt, ...) = nullptr;          // ultra::Log in the game (gw_game32.cpp), none in the harness
 inline u32 cell_in_grid(i32 c, float p) {
     if (c >= 0 && c < kGridCells) return static_cast<u32>(c);
     if (++g_grid.outside <= 8 && grid_log) grid_log("spatial grid: point %.0f m lies outside the grid (cell %.0f m, %d cells): put in the edge cell", p, g_grid.cell, kGridCells);

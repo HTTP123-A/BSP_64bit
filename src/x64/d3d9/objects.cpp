@@ -1,6 +1,7 @@
 // objects.cpp - the guest objects: reference counts, memory of levels and buffers, Lock / Unlock, uploads. Rules taken from r4null.cpp (32-bit null device).
 #include "facade.h"
 #include "ring.h"
+#include "../runtime/frame_scope.h"
 #include "formats.h"
 #include <deque>
 #include <algorithm>
@@ -11,7 +12,9 @@ u32 g_frame; volatile LONG64 g_low, g_high;
 static volatile LONG g_owner; static int g_depth;
 Lock::Lock() {
     const LONG me = (LONG)GetCurrentThreadId(); if (g_owner == me) { ++g_depth; return; }
-    for (u32 i = 0; g_owner || _InterlockedCompareExchange(&g_owner, me, 0); ++i) { if (i < 200) YieldProcessor(); else if (i < 400) SwitchToThread(); else Sleep(1); }
+    for (u32 i = 0; i < 200; ++i) { if (!g_owner && !_InterlockedCompareExchange(&g_owner, me, 0)) return; YieldProcessor(); }
+    const whose::Scope in(whose::Locks);
+    for (u32 i = 0; g_owner || _InterlockedCompareExchange(&g_owner, me, 0); ++i) { if (i < 200) SwitchToThread(); else Sleep(1); }
 }
 Lock::~Lock() { if (g_depth) { --g_depth; return; } _InterlockedExchange(&g_owner, 0); }
 // ---- guest blocks. A released block is used again only after 4,096 others: a late call through an old pointer stops with a clear message

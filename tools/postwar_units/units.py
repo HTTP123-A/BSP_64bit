@@ -62,11 +62,12 @@ UNITS = [
              'zh-TW': ('米高揚-格列維奇 MiG-17F (解放軍空軍)', '1958年台海上空的解放軍空軍MiG-17F：一門37毫米與兩門23毫米機砲。'),
              'th': ('มิโคยัน-กูเรวิช MiG-17F (กองทัพ|อากาศ|จีน)', 'MiG-17F ของ|กองทัพ|อากาศ|จีน|เหนือ|ช่องแคบ|ไต้หวัน 1958 ปืน|ใหญ่ 37 มม. 1 กระบอก|และ 23 มม. 2 กระบอก'),
              'vi': ('Mikoyan-Gurevich MiG-17F (Không quân Trung Quốc)', 'MiG-17F của không quân Trung Quốc trên eo biển Đài Loan, 1958: một pháo 37 mm và hai pháo 23 mm.')}),
-    # template AD2.MMOD, class 339 (AD-2 Skyraider): 4 x 20 mm = wing gun slots 1/2 + two new slots 5/6 inboard (fix_models.py)
+    # template AD2.MMOD, class 339 (AD-2 Skyraider): 4 x 20 mm = wing gun slots 1/2 + two new slots 5/6 inboard (fix_models.py); six single HVAR rockets on new slots 20..25 under the wings like the F9F's (libfix 25.12:
+    # device 127, the 8-rocket Corsair launcher, needs the nodes 20..27 of the Corsair's model: its default loadout stopped the game when the plane was placed, guest fault C0000005 at 0x4C)
     dict(unit='seafury_fb11', kind='plane', id=1954, enum='SeaFuryFB11', template=339, mmod='models/planes/raf/seafury_fb11.mmod',
          race=3, en='Hawker Sea Fury FB.11', short='Sea Fury', unitlib='UK - Hawker Sea Fury FB.11', unitlib_after=339, carrier=True,
-         guns={1: 96, 2: 96, 5: 96, 6: 96}, equip=[{50: 127, 51: 127}, {50: 78, 51: 78}], default_equip=1,
-         add_slots={5: (1, 0.45), 6: (2, -0.45)},
+         guns={1: 96, 2: 96, 5: 96, 6: 96}, equip=[{20: 59, 21: 59, 22: 59, 23: 59, 24: 59, 25: 59}, {50: 78, 51: 78}], default_equip=1,
+         add_slots={5: (1, 0.45), 6: (2, -0.45), 20: (50, -0.55), 21: (50, -0.9), 22: (50, -1.25), 23: (51, 0.55), 24: (51, 0.9), 25: (51, 1.25)},
          d='Royal Navy carrier fighter-bomber of the Korean War: four 20 mm cannon, rockets or two 1,000 lb bombs.',
          tr={'ja': ('ホーカー シーフューリー FB.11', '朝鮮戦争の英海軍艦上戦闘爆撃機。20mm機関砲4門、ロケットまたは1,000ポンド爆弾2発。'),
              'zh-TW': ('霍克 海怒 FB.11', '韓戰時期英國皇家海軍艦載戰鬥轟炸機：四門20毫米機砲，可掛火箭或兩枚1,000磅炸彈。'),

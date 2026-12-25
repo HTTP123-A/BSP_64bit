@@ -187,9 +187,10 @@ static void calibrate() { if (!g_tkRead) { g_tkRead = ~0ull; for (int i = 0; i <
 
 struct VsInfo { std::string name; bool excluded, alphaT, bush; const VsRegs* R; const SkinRegs* SK; const SkinW* SW; };
 struct DeclInfo { bool pos = false, bi = false, bw = false, tc = false; int tIdx = -1; D3DVERTEXELEMENT9 pe{}, be{}, we{}, te{}; std::vector<D3DVERTEXELEMENT9> rowCand; };
-static std::deque<VsInfo> g_vsInfo; static std::deque<DeclInfo> g_declInfo;   // never erased: records point at them
+static std::deque<VsInfo> g_vsInfo; static std::deque<DeclInfo> g_declInfo;   // records point at them until drained
 static const VsInfo* vsInfo(uint32_t id, const Shader* vs) {
     static std::unordered_map<uint32_t, const VsInfo*> m; static uint32_t lastId = ~0u, lastGen = ~0u; static const VsInfo* last;
+    if (!vs) { m.clear(); last = nullptr; lastId = lastGen = ~0u; g_vsInfo.clear(); return nullptr; }
     if (id == lastId && lastGen == g_shaderGen) return last;
     auto it = m.find(id);
     if (it == m.end() || it->second->name != vs->name) {
@@ -200,8 +201,9 @@ static const VsInfo* vsInfo(uint32_t id, const Shader* vs) {
     }
     lastId = id; lastGen = g_shaderGen; return last = it->second;
 }
-static const DeclInfo* declInfo(uint32_t id) {
+static const DeclInfo* declInfo(uint32_t id, bool forget = false) {
     static std::unordered_map<uint32_t, const DeclInfo*> m; struct Last { uint32_t id = ~0u; const DeclInfo* i = nullptr; }; static std::array<Last, 64> last; Last& L = last[id & 63];   // (24.12: the last one alone missed for every second draw)
+    if (forget) { last = {}; m.clear(); g_declInfo.clear(); return nullptr; }
     if (id == L.id) return L.i;
     auto it = m.find(id);
     if (it == m.end()) {
@@ -687,13 +689,42 @@ static void buildMesh(const GRec& g, MeshRec& rec) {
     }
     rec.tris = g_tris - trisBefore; rec.pieces = std::move(pieces); rec.w = vw; rec.vbUp = vb->uploads; rec.ibUp = ib->uploads; rec.content = contentOf(g, vb, ib);
 }
+struct Cls { bool collectPs, noGeo; const VsInfo* vi; };   // (no Shader pointers: a handle can be released and its id reused)
+static std::unordered_map<uint64_t, Cls> cls;
+static void releasePieces(const MeshRec& mesh) {
+    for (const auto& piece : mesh.pieces) {
+        rtvk::removeMesh(piece.second);
+        g_meshBox.erase(piece.second);
+        g_meshVs.erase(piece.second);
+    }
+}
+static void forgetWorld() {
+    drain();
+    for (auto& fb : g_bufs) {
+        fb.inst.clear(); fb.misses.clear(); fb.verifies.clear();
+        fb.dynRecs.clear(); fb.nDyn = 0; fb.lastPal = nullptr;
+    }
+    // Host bumped g_shaderGen before entering here, invalidating onDraw's fast slots.
+    cls.clear();
+    g_skR.m.clear(); g_skW.m.clear();
+    vsInfo(0, nullptr);
+    declInfo(0, true);   // no queued record can still read its declaration
+    for (const auto& entry : g_mesh) releasePieces(entry.second);
+    g_mesh.clear(); g_tris = 0;
+    g_prevW.clear(); g_curW.clear();
+    g_instKeys.clear(); g_meshOcc.clear();
+    g_recent = {}; g_wFrame = ~0u;
+    g_histFrame = ~0u - 1;
+    g_haveCollect = g_done = false;
+    g_rtPalDirty = true;
+}
 // start of a frame (worker drained): content checks and new meshes of the frame just finished
 static void resolve(FrameBuf& pb) {
     for (const MissRec& v : pb.verifies) {
         auto it = g_mesh.find(v.key); if (it == g_mesh.end() || it->second.pending) continue;
         MeshRec& M = it->second; M.verify = false; const GRec& g = pb.at(v.rec); Res* vb = res(g.vbId); Res* ib = res(g.ib);
         if (vb && ib && contentOf(g, vb, ib) == M.content) { M.vbUp = vb->uploads; M.ibUp = ib->uploads; g_reuseSame++; }
-        else { for (auto& pc : M.pieces) rtvk::removeMesh(pc.second); g_tris -= M.tris; g_mesh.erase(it); g_rebuilt++; }
+        else { releasePieces(M); g_tris -= M.tris; g_mesh.erase(it); g_rebuilt++; }
     }
     for (const MissRec& m : pb.misses) {
         auto it = g_mesh.find(m.key); if (it == g_mesh.end() || !it->second.pending) continue;
@@ -976,7 +1007,7 @@ static void frameStart() {   // first draw of a frame: the worker is drained, th
     }
     resolve(*g_fb);   // new meshes and content checks of the frame just finished (rtvk + Res::cpu: renderer thread)
     if (g_frame % 300 == 0) {   // meshes not drawn for 20 s: BLAS freed (rtvk frees them once no frame in flight uses them)
-        for (auto e = g_mesh.begin(); e != g_mesh.end();) if (!e->second.pending && g_frame - e->second.last > 1200) { for (auto& pc : e->second.pieces) rtvk::removeMesh(pc.second); g_tris -= e->second.tris; e = g_mesh.erase(e); g_evicted++; } else ++e;
+        for (auto e = g_mesh.begin(); e != g_mesh.end();) if (!e->second.pending && g_frame - e->second.last > 1200) { releasePieces(e->second); g_tris -= e->second.tris; e = g_mesh.erase(e); g_evicted++; } else ++e;
     }
     // the other record buffer for this frame (the finished frame's records stay until its misses are decoded, next frame start)
     g_fbIdx ^= 1; g_fb = &g_bufs[g_fbIdx]; FrameBuf& fb = *g_fb;
@@ -996,8 +1027,7 @@ static void onDraw(const DrawIdxRec& d) {
     const uint64_t tc0 = samp ? tsc() : 0;
     auto clsDone = [&]() { if (samp) { const uint64_t t = tsc() - tc0; g_tkCls += t - std::min(t, g_tkRead); g_clsN++; } };
     // per shader pair, decided once (IJN11 has ~5000 foliage draws a frame: no string searches per draw); the last pair is kept
-    struct Cls { bool collectPs, noGeo; const VsInfo* vi; };   // (no Shader pointers: a handle can be released and its id reused)
-    static std::unordered_map<uint64_t, Cls> cls; const uint64_t ck = (uint64_t)curVS << 32 | curPS;
+    const uint64_t ck = (uint64_t)curVS << 32 | curPS;
     static uint64_t lCk = ~0ull; static uint32_t lGen = ~0u; static const Shader *lV, *lP; static const Cls* lC;
     // 24.12: the game changes the pair about every second draw: the last 256 pairs keep their answers (three hash look-ups before)
     struct Last { uint64_t ck = ~0ull; uint32_t gen = ~0u; const Shader *V, *P; const Cls* C; uint32_t rt = 0, rgen = 0; bool atlas = false; }; static std::array<Last, 256> last;

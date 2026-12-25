@@ -111,6 +111,7 @@ inline constexpr MissionDate kMissionDates[] = {
     {"missions/ijn/ijn_26_phil_sea", 19431229},  // IJN25: Battle of the Bismarck Sea
     {"missions/cotp-ijn/prcpijn/ijn_14_invasion_of_havaii", 19440101},  // JM16: Invasion of Hawaii
     {"missions/cotp-usn/us_fiji", 19440103},  // USNFJ: Retaking the Fijis
+    {"missions/newmis/ww2_truk", 19440217},  // WW2TRUK
     {"missions/usn/usn_13_truk", 19440217},  // USN13: Raid on Truk
     {"missions/cotp-usn/sol_strike", 19440327},  // USNSS: Solomons Strike
     {"missions/cotp-usn/us_southpac", 19440420},  // USNCV: Battle of the South Pacific

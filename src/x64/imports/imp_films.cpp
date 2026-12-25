@@ -54,4 +54,8 @@ BINK_(vol, "_BinkSetVolume@12", 3, if (f->track >= 0 && f->b.tracks[f->track].id
 BINK_(copy, "_BinkCopyToBuffer@28", 7,   // film, destination, bytes per line, lines, x, y, kind: 3 = B G R 0
     const u32 w = f->b.width * 4, n = std::min(A(3), f->b.height); if ((int)A(2) < (int)w || (A(6) & 15) != 3 || A(4) || A(5)) gstop(&c, "BinkCopyToBuffer: pitch %d, %u lines, at %u,%u, flags %X: not written", A(2), A(3), A(4), A(5), A(6)); if (f->last) for (u32 y = 0; y < n; ++y) memcpy(AP(u8, 1) + (size_t)y * A(2), f->pix[f->front].data() + (size_t)y * w, w);)
 BINK_(real, "_BinkGetRealtime@12", 3, u32* o = AP(u32, 1); memset(o, 0, 56); o[0] = f->last ? f->last : 1; o[1] = f->b.rate; o[2] = f->b.rateDiv; o[3] = A(2);)   // BINKREALTIME, 14 words; the exe uses the first three
-IMPN(binkw32, close, "_BinkClose@4", 1) { std::lock_guard l(g_m); if (g_blank.erase(A(0))) { gfree(A(0)); RET32(0); } Film* f = film(c, "_BinkClose@4"); if (!f) RET32(0); glog("BinkClose: %u pictures, %.1f ms mean, %.1f ms worst, on the film's thread%s", f->made, f->msSum / std::max(1u, f->made), f->msMax, f->failed ? ", BROKEN frames" : ""); g_f.erase(A(0)); gfree(A(0)); RET32(0); }
+IMPN(binkw32, close, "_BinkClose@4", 1) { std::lock_guard l(g_m); if (g_blank.erase(A(0))) { gfree(A(0)); RET32(0); } Film* f = film(c, "_BinkClose@4"); if (!f) RET32(0); // The decoder may be finishing a picture. Copy its counters before logging or joining.
+    uint32_t made; double sum, worst; bool failed;
+    { std::lock_guard stats(f->m); made = f->made; sum = f->msSum; worst = f->msMax; failed = f->failed; }
+    glog("BinkClose: %u pictures, %.1f ms mean, %.1f ms worst, on the film's thread%s", made, sum / std::max(1u, made), worst, failed ? ", BROKEN frames" : "");
+    g_f.erase(A(0)); gfree(A(0)); RET32(0); }

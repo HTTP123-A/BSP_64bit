@@ -203,6 +203,7 @@ def sheet_faults(sheets):
     for n in PICTURES:
         for s, cell in (('_l', BIG), ('_s', SMALL)):
             hits = sheets.at.get(key(PREFIX + n + s)) or []; pic = sheets.picture('common/icons/payload/' + n + s + '.tga')
+            hits = {os.path.basename(h[0]).lower() for h in hits}   # the same sheet in both folders (the overlay is looked at twice) is one sheet
             if len(hits) != 1: bad.append('%s%s is in %d sheets' % (n, s, len(hits)))
             elif pic.size != (cell, cell): bad.append('%s%s is %dx%d, the stock pictures are %dx%d' % ((n, s) + pic.size + (cell, cell)))
     return bad

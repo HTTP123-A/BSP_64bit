@@ -1,0 +1,10 @@
+the game's own wait (100 ms before the first look)	own/files/loading_queue.cpp	    for (;;) {\n        call(exe::fn::files::BSP_VFS_TickProviders	    for (;;) {\n        call(global<u32>(exe::var::import::kernel32_Sleep), 0, {100});\n        call(exe::fn::files::BSP_VFS_TickProviders
+100 ms between two looks	own/files/loading_queue.cpp	kLookAgainMs = 1;	kLookAgainMs = 100;
+gives up after the first look	own/files/loading_queue.cpp	if (queue->jobs.count == 0) break;	break;
+the job is not cancelled	own/files/loading_queue.cpp	cancelled = 1;	cancelled = 0;
+the last job is cancelled	own/files/loading_queue.cpp	queue->jobs[0]	queue->jobs[queue->jobs.count - 1]
+files are not brought	own/files/loading_queue.cpp	call(exe::fn::files::BSP_VFS_TickProviders, global<Ref<void>>(exe::var::mission::fileSystem).get());	
+the line of the log is gone	own/files/loading_queue.cpp	call(exe::fn::planes::complain, 0, {exe::var::text::GIAchievements_StopLoadingThread});	
+an empty queue stops the renderer too	own/files/loading_queue.cpp	if (queue->jobs.count == 0) return;	
+the renderer hears no end	own/files/loading_queue.cpp	kAfterLoadIsStopped = 7;	kAfterLoadIsStopped = 6;
+the step comes before the files	own/files/loading_queue.cpp	    for (;;) {\n	    for (;;) {\n        call(exe::fn::other::BSP_LoadingQueue_Update, queue);\n

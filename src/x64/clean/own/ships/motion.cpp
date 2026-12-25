@@ -5,11 +5,17 @@
 #include "own/ships/depth_speed.h"
 #include "own/ships/sub_realism.h"
 #include "own/ships/sub_oxygen.h"
+#include "own/ships/sonar_arc.h"
 #include "own/shared/mission_end.h"
 #include "../shared/exe_fields.h"
 
 namespace ships {
 namespace {
+const ::game::mission_end::Registered kSonarEnd("sonar", nullptr, +[] {
+    auto& contacts = ::sonar_arc::contacts();
+    std::lock_guard guard(contacts.lock);
+    contacts.of.clear();
+});
 // a boat of the next mission at an old one's address would start with its used air: the clock runs on over RESTART MISSION
 const ::game::mission_end::Registered kMissionEnd("sub_oxygen", nullptr, +[] { auto& st = ::sub_oxygen::store(); std::lock_guard<std::mutex> g(st.lock); st.boats.clear(); });
 constexpr u32 kVehiclePart = offsetof(exe_fields::Unit, vehiclePart);

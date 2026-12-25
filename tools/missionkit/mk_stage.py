@@ -278,7 +278,7 @@ def s_checks(o, all_ms, pl):
     fleet = {str(r['class_id']): str(r['count']) for r in m['unit_select']['rows']}
     got = {c: n for c, n in zip(ids, num) if not (pl(int(c)) and c not in fleet)}
     if got != fleet: bad.append('S1 unit rows %s, the fleet is %s' % (sorted(set(got.items()) ^ set(fleet.items()))[:4], 'different'))
-    number = 1 + [x['tree_id'] for _, x in released()].index(m['tree_id']) if m.get('release') else 0
+    number = C.subtitle_number(m)
     if number and 'LoadMessageMap("mkdlg", %d)' % number not in o['lua']: bad.append('S6 the script does not load its subtitles: LoadMessageMap("mkdlg", %d)' % number)
     if number and o['messages'] != message_map(released()): bad.append('S6 %s is not what the JSON files give' % MESSAGES)
     keys = set(re.findall(r'"((?:FE|%s)\.[\w.]+)"' % C.GROUP, seg)) | set(re.findall(r'"(%s\.\w+)"' % C.GROUP, o['lua']))
@@ -347,6 +347,7 @@ def run_checks(stage, plant=False, only=None):
                  'not_listed': ('S', lambda x: x.__setitem__('tsv', [l.replace('+' + LAYER, '') for l in x['tsv']])),
                  'script_edited': ('S', lambda x: x.__setitem__('lua', x['lua'] + '\n-- edited by hand\n')),
                  'other_message_map': ('S', lambda x: x.__setitem__('lua', re.sub(r'LoadMessageMap\("mkdlg", \d+\)', 'LoadMessageMap("mkdlg", 99)', x['lua']))),
+                 'message_map_of_another': ('S', lambda x: x.__setitem__('lua', re.sub(r'(LoadMessageMap\("mkdlg", )(\d+)', lambda y: y.group(1) + str(int(y.group(2)) + 1), x['lua']))),
                  'no_message_map': ('S', lambda x: x.__setitem__('lua', re.sub(r'\tLoadMessageMap\("mkdlg"[^\n]*\n', '', x['lua']))),
                  'lua_syntax': ('C1', lambda x: x.__setitem__('lua', x['lua'] + '\nfunction luaBroken( end\n')),
                  'unit_moved': ('C5', lambda x: x.__setitem__('scene', C.plant_stray(x)))}

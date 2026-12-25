@@ -5,8 +5,13 @@
 #   run  : (internal) the flight itself
 # One flight = one game process (mode ckpt: two, the second on the first one's profile with resume=1 = "continue from checkpoint: yes"), private Xvfb
 # (display 200 and up), nice 19, the least loaded A40 card with 11 GB free, silent sound device. Everything stays inside RUN_DIR = /dev/shm/<job folder>/flights/<name>; the package copy lies in the job folder.
+place() {   # PKG JOB_FOLDER: prints the path of the job folder's copy, made once. One flight copies, the others wait (25.12.: four starts at once spoilt each other's .part). NOLOCK=1: the plant of place_test.sh
+  local k; k=$2/pkg_$(sha256sum < "$1/MANIFEST.tsv" | cut -c1-12); mkdir -p "$2"
+  ( [ -n "$NOLOCK" ] || flock 8; [ -x "$k/bsp.sh" ] || { rm -rf "${k:?}.part" "${k:?}"; cp -r "$1" "$k.part" && mv "$k.part" "$k"; } ) 8> "$2/.pkg.lock" >&2 && [ -x "$k/bsp.sh" ] && echo "$k"
+}
 main() {
 [ "$(hostname)" = PowerEdge-R760xa ] && [ "$(nproc --all)" = 112 ] || { echo "REFUSED: this is $(hostname), not the A40"; exit 97; }
+[ "$1" != place ] || { place "$2" "$3"; exit $?; }
 W=$1; R=$2; [[ $R =~ ^/dev/shm/[A-Za-z0-9_-]+/flights/[A-Za-z0-9_-][A-Za-z0-9_.-]*$ ]] || { echo "INFRA run folder $R is not /dev/shm/<job>/flights/<name>"; exit 2; }
 cd "$R" || exit 2; . ./flight.conf                       # ID LOGID PKG DATA PLAY SPEED MODE CKPT PLAY_B SHOT_CLOCK W_ H_ LIMIT EXTRA_TEST EXTRA_D3D9 MAXLOAD
 case $W in
@@ -21,7 +26,7 @@ G=${R%/flights/*}
 [ "$(df --output=avail -BG /dev/shm | tail -1 | tr -dc 0-9)" -ge 20 ] || { echo "INFRA /dev/shm has less than 20 GB free"; exit 2; }
 # the package: an own copy in /dev/shm, made once per content (another job may clean its folder away while we fly)
 [ -x "$PKG/bsp.sh" ] || { echo "INFRA no package $PKG"; exit 2; }
-K=$G/pkg_$(sha256sum < "$PKG/MANIFEST.tsv" | cut -c1-12); [ -x "$K/bsp.sh" ] || { rm -rf "${K:?}.part"; cp -r "$PKG" "$K.part" && mv "$K.part" "$K"; } || exit 2
+K=$(place "$PKG" "$G") || { echo "INFRA the package copy failed"; exit 2; }
 L=$(cut -d. -f1 /proc/loadavg); [ "$L" -lt "${MAXLOAD:-95}" ] || { echo "INFRA load $L of 112: too busy, try later"; exit 2; }      # after the copy: a flight that waits for a free machine keeps its package (T5, 24.12.: the ENGINE job replaced pkg2 meanwhile)
 S=$("$K/bsp.sh" --selftest 2>&1 | tail -1); case "$S" in *"SELFTEST PASS"*) ;; *) echo "INFRA package self-test: $S"; exit 2;; esac
 echo "PK=$K" >> flight.conf; mkdir -p save shots && tar xf ov.tar -C save && rm -f ov.tar || exit 2

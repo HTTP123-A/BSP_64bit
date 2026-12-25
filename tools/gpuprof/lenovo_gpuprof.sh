@@ -1,10 +1,10 @@
 # gpuprof (18/12, perf lane): GPU time per draw group on the Lenovo, visible window, the common Lenovo lock (tour.py takes it per flight).
-# Usage: TR=<train> [TRV=<train with the msl overlay>] [SCENES="usn17 salvo"] bash tools/gpuprof/lenovo_gpuprof.sh  -> D:/BSP_gpuprof/<TR>_<scene>/
+# Usage: TR=<train> [TRV=<train with the msl overlay>] [SCENES="usn17 salvo"] bash tools/gpuprof/lenovo_gpuprof.sh  -> D:/BSP_work/gpuprof/<TR>_<scene>/
 #   usn17 = the lane B fps flight (wake.sh: the player's Iowa full ahead, camera moves) without screen grabs, ~3 min;
 #   salvo = TRN9 Burke with the msl overlay, the Lua missile salvo (gate stage salvo) without screen grabs, ~3 min.
 # The renderer writes gpu.csv (frame,pass,gpu_ms,draws,frame_ms,present_ms) between mission clock GPU_FROM and GPU_TO ([d3d9] gpu_file/gpu_clock/gpu_until).
 TR=${TR:?train}; TRV=${TRV:-${TR}v}; SCENES=${SCENES:-usn17 salvo}
-AT="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/autotrain"; OUT=${OUT:-D:/BSP_gpuprof}; FAR=D:/BSP_test/autotrain/pkg/out
+AT="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/autotrain"; OUT=${OUT:-D:/BSP_work/gpuprof}; FAR=D:/BSP_test/autotrain/pkg/out
 Q="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/LENOVO_QUEUE.txt"; cd "$AT"
 PICK=(w:4 front "until:screen open:90" w:2 key:13 "until:signed in as:30" w:4 key:13 w:7)
 END=(w:2 altf4 w:3 key:37 key:13 w:8)

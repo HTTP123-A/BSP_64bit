@@ -1,0 +1,46 @@
+# FILE below src/x64	CODE, a piece of the line without white space	THREAD	WHEN	WHY. See fixed_sleeps.py. "game" = the main thread of the game: such a line needs a reason why no frame of play waits for it
+clean/own/generated_render/xrenderb28a90e_01.cpp	kernel32_Sleep	game	loading	100 ms, renderer stops the thread that draws the loading screen (B28A90, renderer slot 71, asked for by the render queue of the loading screen AA4040/AA2B80): gives that thread time to leave its frame. To shorten it, wait for the thread itself
+clean/own/generated_sound/xsound4c87f0e_01.cpp	call(u32(global_CE2230),0,{10});	game	end of a mission	5 x 10 ms, 4CD610: the place of the listener is told five times when the mission is decided or left: one frame of 50 ms and more, once. Why five times is not known
+clean/own/render/d3d9renderer_process_device_reset.cpp	call(u32(global_CE2230),0,{100});	game	other screen mode, lost device	2 or 3 x 100 ms (B2ABD0) around Reset of Direct3D 9: only when the player changes the screen or the graphics card was reset
+clean/own/generated_render/xrenderb57680e_01.cpp	call(imported(kImport_Sleep),0,{10});	game	end of the program	steps of 10 ms until the thread that writes captured pictures has ended (B5E050); that thread is made by B23C50 only (capture of the picture, a tool of the developers)
+clean/own/generated_render/xrenderb5e0c0e_01.cpp	call(imported(kImport_Sleep),0,{10});	picture writer / game	never in the shipped game	B5E0C0 is the writer thread itself; B5E380 waits for a free place of five: only while pictures are captured for a film
+clean/own/generated_physics/h407000_01.cpp	kernel32_Sleep	game	start of the program	the clock of the processor is measured once (407000, called before main)
+clean/own/runtime_library/locks.cpp	kernel32_Sleep	any	never	1 s more after each try when Windows has no memory; _maxwait is 0 in the game: it gives up at once
+clean/own/profile/notifications.cpp	exe::Sleep(200);	game	never	an update of the game was downloaded by Games for Windows Live: the program ends right after it; the service is gone
+clean/own/profile/notifications.cpp	kernel32_Sleep	game	never	as above, the text of the machine kept for the checks
+clean/own/profile/notifications_calls.h	kernel32_Sleep	game	never	the function that notifications.cpp calls
+d3d9/device.cpp	if(ring::gone()){Sleep(10);	game	the renderer is gone	10 ms a frame while there is no picture at all
+d3d9/device.cpp	Sleep((DWORD)((next.QuadPart	game	renderer=0 (tests)	60 frames a second when nobody draws: the rest of the frame only
+d3d9/ring.cpp	while(!H->hostReady)	game	start of the program	the renderer as a program of its own (renderer=1, tests)
+imports/imp_xlive.cpp	sleep_until	game	play	the limit of frames a second on Linux: to the end of the frame, never longer
+clean/own/generated_render/hb33c20_01.cpp	{10}	loading screen	loading	the thread that draws the loading screen waits for a lost device
+clean/own/generated_menu/xmenu4258d0y_01.cpp	{1000}	watchdog of the auto test	never	4258D0, only with a test name on the command line
+clean/own/generated_network/xnetworka4b7f0e_01.cpp	{14897}	Live pipe	never	thread of Games for Windows Live (A4C000)
+clean/capture_calls.cpp	Sleep(200);	no game thread	tests	snapshot thread
+clean/linux/boot/input_script_linux.cpp	duration<double>(most)	no game thread	tests	time limit of a scripted flight
+clean/linux/boot/main_linux.cpp	seconds(sec>0?sec:2)	no game thread	tests	profiler thread
+clean/linux/boot/quit_linux.cpp	seconds(20)	no game thread	end of the program	last resort when the end hangs
+clean/linux/boot/quit_linux.cpp	Sleep(s);	any	when the game sleeps	the game's own Sleep, in pieces of 20 ms so that the end of the program is seen; the callers stand in this table
+clean/linux/boot/quit_linux.cpp	seconds(g_sec)	no game thread	tests	time limit
+clean/linux/boot/threads_linux.cpp	Sleep(1000);	no game thread	always	names a thread that does not start
+clean/linux/media/media_rt.cpp	seconds(1)	no game thread	end of the program	a thread parked for ever
+clean/own/shared/retired_watch.cpp	Sleep(2000);	no game thread	tests	watcher thread
+clean/own/shared/retired_watch.cpp	Sleep(5000);	no game thread	tests	watcher thread, its start
+d3d9/short_many.h	Sleep(500);	no game thread	tests	a planted late helper (g_testLate)
+eh/threads.cpp	Sleep(1000);	no game thread	always	names a thread that does not start
+imports/audio/media_os.h	sleep_for	no game thread	always	the function that imp_fmod.cpp calls
+imports/imp_fmod.cpp	media::sleep_ms(5)	no game thread	tests without a sound card	mixer thread
+imports/imp_kernel32_file.cpp	quit_sleep(A(0))	any	when the game sleeps	the game's own Sleep; its callers stand in this table
+imports/linux/k32_posix.cpp	quit_sleep(A(0))	any	when the game sleeps	the game's own Sleep; its callers stand in this table
+renderer/src/shared/perf_overlay.h	Sleep(10);	game	tests	TestRefreshNow, called by the test of the overlay only
+runtime/async_log.h	Sleep(ms);	no game thread	always	nap(): the calls stand in this table
+runtime/async_log.h	nanosleep	no game thread	always	nap(): the calls stand in this table
+runtime/async_log.h	nap(50);	no game thread	always	writer thread of the logs
+runtime/async_log.h	nap(10);	no game thread	always	writer and console threads of the logs
+runtime/quit.cpp	Sleep(INFINITE);	any	end of the program	a thread parked for ever
+runtime/quit.cpp	Sleep(20000);	no game thread	end of the program	last resort when the end hangs
+runtime/quit.cpp	Sleep(5);	any	end of the program	until the threads of the game are parked, 3 s at most
+runtime/quit.cpp	{Sleep(ms);return;}	any	when the game sleeps	the game's own Sleep
+watch/word_watch.cpp	Sleep(10000);	no game thread	tests	counter thread
+runtime/frame_owner.h	Sleep(ms);	game / renderer	never without G64_HITCH_PLANT	planted delay
+runtime/frame_owner.h	nanosleep	game / renderer	never without G64_HITCH_PLANT	planted delay

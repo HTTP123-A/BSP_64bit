@@ -17,7 +17,8 @@
 #include <unistd.h>
 #include <csignal>
 #include <chrono>
-#include <execinfo.h>
+#include <atomic>
+#include <ucontext.h>
 #include <pthread.h>
 #include <thread>
 #include <sys/mman.h>
@@ -46,12 +47,35 @@ const Words kWords[] = {
 int import_words(const char* key, bool& cd) { for (const Words& w : kWords) if (!std::strcmp(w.key, key)) { cd = w.is_cdecl; return w.words; } return -1; }
 }
 using namespace x32;
-// G64_SAMPLE=<seconds> (debug): every so often the main guest thread writes its host call stack to stderr ("SAMPLE" + addresses for addr2line)
-static pthread_t g_main_pt;
-static void sample_sig(int) { void* b[48]; const int n = backtrace(b, 48); char line[1024]; int k = snprintf(line, sizeof line, "SAMPLE"); for (int i = 2; i < n && k < 1000; ++i) k += snprintf(line + k, sizeof line - k, " %lx", (unsigned long)b[i]); line[k++] = '\n'; (void)!write(2, line, k); }
+// G64_SAMPLE: capture the interrupted x86-64 PC only. The sampler owns all I/O.
+static std::atomic<uintptr_t> sample_pc{0};
+static_assert(std::atomic<uintptr_t>::is_always_lock_free);
+static void sample_sig(int, siginfo_t*, void* context) {
+    sample_pc.store(static_cast<ucontext_t*>(context)->uc_mcontext.gregs[REG_RIP], std::memory_order_relaxed);
+}
 static void sample_start() {
-    const char* s = std::getenv("G64_SAMPLE"); if (!s || !*s) return; const int sec = std::atoi(s); g_main_pt = pthread_self(); signal(SIGUSR2, sample_sig);
-    std::thread([sec] { for (;;) { std::this_thread::sleep_for(std::chrono::seconds(sec > 0 ? sec : 2)); pthread_kill(g_main_pt, SIGUSR2); } }).detach();
+    const char* s = std::getenv("G64_SAMPLE");
+    if (!s || !*s) return;
+    const int sec = std::atoi(s);
+    struct sigaction action{};
+    action.sa_sigaction = sample_sig;
+    action.sa_flags = SA_SIGINFO | SA_RESTART;
+    sigemptyset(&action.sa_mask);
+    if (sigaction(SIGUSR2, &action, nullptr)) return;
+    std::thread([sec, mainThread = pthread_self()] {
+        for (;;) {
+            std::this_thread::sleep_for(std::chrono::seconds(sec > 0 ? sec : 2));
+            sample_pc.store(0);  // discard late samples from the previous interval
+            if (pthread_kill(mainThread, SIGUSR2)) return;
+            for (int i = 0; i < 100; ++i) {
+                if (auto pc = sample_pc.exchange(0)) {
+                    std::fprintf(stderr, "SAMPLE %lx\n", static_cast<unsigned long>(pc));
+                    break;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+        }
+    }).detach();
 }
 // KUSER_SHARED_DATA at 0x7FFE0000, as Windows maps it into every process: the exe reads it directly (patch CACHEGUARD at 00CE1C00 takes
 // InterruptTime at 0x7FFE0008 as its clock). The page is a segment of this program (boot.mk --section-start): the kernel maps it before it places the

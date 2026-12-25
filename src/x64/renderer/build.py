@@ -63,7 +63,7 @@ def cc(src,flags,dep=()):
     o=O+'/'+os.path.basename(src)[:-4]+'.obj'
     compile_kept(o,[tool('cl.exe'),'/nologo','/c',src,'/Fo'+o]+flags,src,dep)
     return o
-F=['/Z7','/Brepro','/O2','/EHsc','/W3','/utf-8','/MT']; oc=S+'/modules/ocean'; hs=glob.glob(R+'/host_dx11/**/*.*',recursive=True)+glob.glob(R+'/fsr2/**/*.*',recursive=True)+glob.glob(S+'/shared/*.h')+glob.glob('d3d9/*.h')+['runtime/async_log.h']
+F=['/Z7','/Brepro','/O2','/EHsc','/W3','/utf-8','/MT']; oc=S+'/modules/ocean'; hs=glob.glob(R+'/host_dx11/**/*.*',recursive=True)+glob.glob(R+'/fsr2/**/*.*',recursive=True)+glob.glob(S+'/shared/*.h')+glob.glob('d3d9/*.h')+['runtime/async_log.h','runtime/frame_scope.h','runtime/frame_owner.h','runtime/hitch_line.h']
 SES=['/FI'+os.path.abspath('renderer/r4session.h')]; hs=hs+['renderer/r4session.h']+glob.glob(O+'/gen/**/*.h',recursive=True)   # + the fxc/text headers r4core includes (-I O/gen)   # G6.3: the renderer's globals in .r4d/.r4b, its initialisers run by r4session.cpp (reset without a second load)
 ocean=[cc('%s/src/ocean_%s.cpp'%(oc,n),F+SES+['/std:c++17','/fp:precise','/D_CRT_SECURE_NO_WARNINGS','/I'+oc+'/include']+(['/arch:AVX2'] if n=='avx2' else []),['renderer/r4session.h']) for n in('scalar','sse2','avx2','foam','host')]
 DL=os.environ.get('BSP_DLSS_SDK','').replace(chr(92),'/'); DL=DL if DL and os.path.exists(DL+'/include/nvsdk_ngx.h') and os.path.exists(DL+'/lib/Windows_x86_64/x64/nvsdk_ngx_s.lib') else ''   # taa 22/12: DLSS only with the NVIDIA SDK on this machine (outside git; main PC E:/BSP_cold/thirdparty/dlss)

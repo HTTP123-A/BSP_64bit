@@ -123,7 +123,7 @@ Lock g_lock;
 int g_logged = 0;
 constexpr int kLogLines = 200;
 // the page goes with its mission and the next one may stand at its address: the test of updateHud would then keep the freed box
-const game::mission_end::Registered kMissionEnd("aam lock", +[] { g_box = Box{}; g_lock = Lock{}; });
+const game::mission_end::Registered kMissionEnd("aam lock", +[] { g_box = Box{}; g_lock = Lock{}; publish(0, 0, -1.0f); });
 
 void showReticle(const PlaneHudView* hud, const Colour& c) { for (Cross k : kReticleCrosses) setColour(hud->crosses[kCrossRocket][k], c); }
 void hideBox() { setVisible(g_box.widget, false); }

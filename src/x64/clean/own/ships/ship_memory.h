@@ -9,6 +9,10 @@ namespace ships::hydro {
 // ---- per ship memory of the laws (HEEL2, turn loss): one slot per controller, only the step of that controller writes it
 template <class T> class ShipMemory {
 public:
+    void clear() {
+        std::unique_lock writing(lock);
+        for (auto& slot : slots) slot = {};
+    }
     T& of(const HullBody* controller, const Ship* ship, std::uint32_t now, bool& isNew);
 private:
     struct Slot { const HullBody* controller; const Ship* ship; std::uint32_t lastStep; T value; };
@@ -23,7 +27,7 @@ template <class T> T& ShipMemory<T>::of(const HullBody* controller, const Ship* 
         for (std::uint32_t k = 0; k < kSlots; ++k) {
             Slot& slot = slots[(home + k) % kSlots];
             if (slot.controller == controller) {
-                if (slot.ship != ship) break;                               // the controller was used again by another ship
+                if (slot.ship != ship || now < slot.lastStep) break;                               // the controller was used again by another ship
                 slot.lastStep = now; isNew = false;
                 return slot.value;
             }

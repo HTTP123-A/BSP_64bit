@@ -1,5 +1,6 @@
 // launch.cpp - how shots and flying bombs come into the world: their classes from the Lua table Bullets, the objects themselves, planes that are bombs.
 #include "own/ai/ranges.h"
+#include <atomic>
 #include "../../shared/exe_fields.h"
 #include "../own_functions.h"
 #include "../../shared/owners.h"
@@ -50,9 +51,8 @@ FIELD_AT(ShotOrder, target, 0x20);
 // the class of a bomb / torpedo made now must be finished (6EAFE0: its look at +A8h): BombProjectile_Activate reads [[cls + A8h] + 0Ch].
 // An unfinished one is told (BSPCHECK, the flight judges fail on it) before that read stops the game; keepFinished is the way to a kept class.
 void tellUnfinished(const ShotClass* cls) {
-    static int told = 0;
-    if (!cls || reinterpret_cast<const u8*>(cls)[0xC8] != 0 || told >= 8) return;
-    ++told;
+    static std::atomic<unsigned> told{0};
+    if (!cls || reinterpret_cast<const u8*>(cls)[0xC8] != 0 || told.fetch_add(1, std::memory_order_relaxed) >= 8) return;
     x32::glog("BSPCHECK shot class unfinished: class %08X kind %d id %d fired without BulletClass_AcquireAndFinalise (no look at +A8h)", addressOf(cls),
               cls->kind, *reinterpret_cast<const s32*>(cls->unknown0C));
 }

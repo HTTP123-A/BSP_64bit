@@ -314,7 +314,9 @@ function N.PilotLand(u, b) local s = unit(u, "PilotLand"); go(s, b, 50, "land", 
 function N.JoinFormation(u, l) local s, t = unit(u, "JoinFormation"), unit(l, "JoinFormation"); if s and t and s ~= t then s.lead = t.lead and not t.lead.Dead and t.lead or l; t.lead = s.lead; s.dx, s.dz = s.x - t.x, s.z - t.z; if s.dx ^ 2 + s.dz ^ 2 > 4e6 then s.dx, s.dz = 300, 300 end elseif s then s.lead = s.lead or u end end
 function N.LeaveFormation(u) local s = unit(u, "LeaveFormation"); if s then s.lead = nil end end
 function N.DisbandFormation(u) local s = unit(u, "DisbandFormation"); if s then for _, o in ipairs(order) do if o.lead == (s.lead or u) then o.lead = nil end end end end
-local function leader(s) if not s then return nil end if s.lead and s.lead.Dead then local old, new = s.lead, nil; for _, o in ipairs(order) do if o.lead == old and not o.e.Dead then new = new or o.e; o.lead = new end end end return s.lead end
+local function leader(s) if not s then return nil end if s.lead and s.lead.Dead then local old, new = s.lead, nil; for _, o in ipairs(order) do if o.lead == old and not o.e.Dead then new = new or o.e; o.lead = new end end
+	local was, now = S[old.ID], new and S[new.ID]; if was and now and not (now.to or now.path) then for _, k in ipairs({ "to", "stop", "path", "at", "circle", "command" }) do now[k] = was[k] end end end   -- the game hands the leadership over with the course (UnitGroup_HandOverLeadership 77BD70)
+	return s.lead end
 function N.IsInFormation(u) return leader(unit(u, "IsInFormation")) ~= nil end
 function N.GetFormationLeader(u) return leader(unit(u, "GetFormationLeader")) end
 function N.IsFormationLeader(u) return leader(unit(u, "IsFormationLeader")) == u end
@@ -633,6 +635,7 @@ local function bound_out(s)                                                    -
 	return false
 end
 local function sail(s)
+	if s.lead and s.lead.Dead then leader(s) end
 	if s.lead and s.lead ~= s.e and not s.lead.Dead then
 		local l = S[s.lead.ID]
 		if l and not l.gone and not s.path then s.x, s.z = l.x + s.dx, l.z + s.dz end

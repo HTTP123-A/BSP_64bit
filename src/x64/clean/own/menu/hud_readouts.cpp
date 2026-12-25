@@ -25,6 +25,7 @@
 // A widget the layout does not have is left out; without the switch nothing is written and the added widgets stay empty or see-through.
 #include "menu.h"
 #include "hud_readouts.h"
+#include "own/shared/mission_end.h"
 #include "hud_aim.h"
 #include "../shared/exe_fields.h"
 #include "../planes/ceilings.h"
@@ -178,6 +179,13 @@ static_assert(offsetof(Needle, top) == 0x18);
 struct AltitudeDigits { u32 screen, speedDigits, digits; };                 // the exe patch ALTHUD (tools/mod_tools/scripts/althud_build.py): whose digits, the counter
 constexpr float kLowNeedleTop = 50.0f;
 PlaneWatch g_plane;
+const ::game::mission_end::Registered kMissionEnd("HUD readouts", nullptr, +[] {
+    g_sub = {};
+    g_plane = {};
+    hud_aim::publish(nullptr, 0.0f, -1.0f);
+    hud_aim::g_wayUnit.store(nullptr);
+    for (auto& mark : hud_aim::g_ways) mark.time.store(-1.0f);
+});
 
 // the game has just written its needles and digits with the height in the machine: write them again with the altitude the player reads
 void altitudeGauge(u32 screen, u32 unit) {

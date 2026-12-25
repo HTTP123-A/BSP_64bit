@@ -20,7 +20,7 @@ PRCP01	blow	1 hidden1[?]	the Junyo appears 23 km away and her kill listener come
 CHG05	dead	1 primary1?	the airfield launches the next Zeros; none left = the script ends it ("You ran out of Zeroes!")
 CHG06	dead	1 hidden1? primary1?	two airfields launch the next planes; Force Z at the exit = lost
 CHG08	spent	1 primary1?	a submarine with 28 and more torpedoes and a deck gun
-CHG09	spent	1 hidden1? primary1? secondary1?	two submarines with many torpedoes and deck guns
+CHG09	spent	1 hidden1? primary1? secondary1?	three submarines with many torpedoes and deck guns
 ESMP01	dead	- hidden1[?+] primary1[?+]	nothing of the enemy goes for the Shokaku and the Zuikaku before primary 2 is given; from then on their loss ends the mission
 ESMP03	guns	- hidden1- hidden2[?] primary1+ primary2+ primary3+ primary4+ primary5+ primary6[?] secondary1+	two destroyers with 28 torpedoes each against a Hornet that lies still; both sunk = lost
 ESMP04	blow	-	the Kirishima comes after 240 s; the fleets start 29 km apart, nobody can sink the South Dakota before

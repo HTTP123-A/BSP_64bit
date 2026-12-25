@@ -102,7 +102,6 @@ struct Beam {
     float signalUntil = 0.0f;     // > now: the lamp flashes Morse (a look; the light still shows the ship)
 };
 constexpr float kBeamHold = 2.5f;                                     // a beam not wanted again within this goes out
-constexpr float kClockBack = 1.0f;                                    // the game clock went back this far: a new mission (or a load)
 
 // ---- star shells
 inline bool mayFire(const Settings& s, bool night, int side, float now, float lastShot) {
@@ -155,9 +154,9 @@ inline int flareCap(const Settings& s) {
 }
 // ends what is over; a clock jump back (new mission / load) clears everything
 inline void sweep(const Settings& s, Sky& k, float now) {
-    if (k.lastNow >= 0.0f && now + kClockBack < k.lastNow) { for (Flare& f : k.flares) f.live = false; for (Beam& b : k.beams) b.live = false; }
+    if (k.lastNow >= 0.0f && now < k.lastNow) { for (Flare& f : k.flares) f.live = false; for (Beam& b : k.beams) b.live = false; }
     k.lastNow = now;
-    for (Flare& f : k.flares) { float y; if (f.live && flareLight(s, f, now, &y) <= 0.0f && now - f.start > 1.0f) { f.live = false; ++k.ended; } }
+    for (Flare& f : k.flares) { float y; if (f.live && (now < f.start || (flareLight(s, f, now, &y) <= 0.0f && now - f.start > 1.0f))) { f.live = false; ++k.ended; } }
     for (Beam& b : k.beams) if (b.live && !(now >= b.refreshed && now - b.refreshed < kBeamHold)) b.live = false;
 }
 // a new flare: a free slot, else the oldest (counted); returns the slot or -1
@@ -196,7 +195,7 @@ inline bool holdBeam(Sky& k, uintptr_t owner, int side, const float* lamp, const
 }
 inline void dropBeam(Sky& k, uintptr_t owner) { for (Beam& b : k.beams) if (b.live && b.owner == owner) b.live = false; }
 inline bool beamUser(const Sky& k, uintptr_t unit, float now) {
-    for (const Beam& b : k.beams) if (b.live && b.owner == unit && now - b.refreshed < kBeamHold) return true;
+    for (const Beam& b : k.beams) if (b.live && b.owner == unit && now >= b.refreshed && now - b.refreshed < kBeamHold) return true;
     return false;
 }
 inline bool beamOf(const Settings& s, const Beam& b, float* dir, float* length) {
@@ -231,7 +230,7 @@ inline float litAt(const Settings& s, const Sky& k, float x, float y, float z, f
     }
     const float cosHalf = std::cos(s.beamHalfDeg * 3.14159265f / 180.0f * 1.5f);   // detection: the lit spot is a little wider than the core
     for (const Beam& b : k.beams)
-        if (b.live && now - b.refreshed < kBeamHold && b.signalUntil <= now && inBeam(s, b, x, y, z, cosHalf)) return 1.0f;   // a Morse lamp lights nothing
+        if (b.live && now >= b.refreshed && now - b.refreshed < kBeamHold && b.signalUntil <= now && inBeam(s, b, x, y, z, cosHalf)) return 1.0f;   // a Morse lamp lights nothing
     return best;
 }
 // the vision range factor on a target: `now` = the factor night / weather / lookouts / flash already give (1 = day range);
@@ -253,7 +252,7 @@ inline float aaScatterAt(const Settings& s, const Sky& k, float x, float y, floa
     if (!s.searchlights) return 1.0f;
     const float cosHalf = std::cos(s.beamHalfDeg * 3.14159265f / 180.0f * 1.5f);
     for (const Beam& b : k.beams) {
-        if (!b.live || now - b.refreshed >= kBeamHold || b.signalUntil > now) continue;
+        if (!b.live || now < b.refreshed || now - b.refreshed >= kBeamHold || b.signalUntil > now) continue;
 #if NIGHT_LIGHT_PLANT == 8
         return s.aaLitScatter;                                        // plant: every plane
 #endif
@@ -276,6 +275,7 @@ inline bool playerLamp(const Settings& s, PlayerLamp& p, bool pressed, bool nigh
 #if NIGHT_LIGHT_PLANT == 6
     pressed = false;                                                  // plant: the key does nothing
 #endif
+    if (now < p.lastPress) p = {};
     if (pressed && s.searchlights) {
         if (p.on && now - p.lastPress < s.signalTapS) p.signalUntil = now + s.signalS;   // double press: Morse
         else p.on = !p.on;
@@ -321,7 +321,7 @@ inline int lightsFor(const Settings& s, const Sky& k, float now, const float* ey
     }
     const float cosHalf = std::cos(s.beamHalfDeg * 3.14159265f / 180.0f);
     for (const Beam& b : k.beams) {
-        if (!b.live || now - b.refreshed >= kBeamHold) continue;
+        if (!b.live || now < b.refreshed || now - b.refreshed >= kBeamHold) continue;
         float dir[3], len;
         if (!beamOf(s, b, dir, &len)) continue;
         // carbon arc: cold white

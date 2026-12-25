@@ -10,6 +10,7 @@
 #include "player_root.h"
 #include "../runtime/quit.h"
 #include "../runtime/async_log.h"
+#include "../runtime/frame_owner.h"   // whose time a frame was: the "hitch:" line of the renderer
 #include "../renderer/src/host_dx11/weather_fx_packet.h"   // V4 rain / lightning: OP_WEATHER_FX
 #include "../renderer/src/host_dx11/msaa_use.h"
 #ifndef NOMINMAX
@@ -95,6 +96,7 @@ static std::atomic<bool> g_worker, g_closing; static std::atomic<int> g_running;
 static std::condition_variable g_doneCv; static u32 g_framesQueued, g_framesDone; static LONG g_batchesDone; static size_t g_waitingBytes; static std::atomic<u32> g_sync{~0u};   // g_sync: the sync word the renderer takes next, ~0 = none
 static const size_t kEnd = AlignUp((u32)sizeof(Rec) + 8);        // OP_FRAME_END, the last record of a frame: run alone, its time is the last pass on the picture, Present and waiting for the graphics card
 static double run(const u8* p, size_t len, bool end) {            // -> ms of the last record
+    const whose::InRenderer in; if (end && len >= kEnd) whose::g.shown = *(const u32*)(p + len - kEnd + sizeof(Rec));   // the frame whose record belongs to this picture
     double present = 0; const size_t a = end && len > kEnd ? len - kEnd : len; size_t n = r4_submit(p, a); if (n == a && a < len) { const double t = now(); n += r4_submit(p + a, kEnd); present = now() - t; } if (n != len) glog("ring: the renderer took %zu of %zu bytes", n, len); return present;
 }
 static void set_sync(u32 word) { if (!r4_sync) return; if (g_worker) g_sync = word; else r4_sync(word); }
@@ -102,6 +104,7 @@ static bool thread_gone() { return g_worker && g_evClosed && WaitForSingleObject
 // waits until done() (called under g_queueLock) or the picture is off. The renderer's window is a child of the game's on Windows: it sends messages to this thread meanwhile, so there the wait is for the event
 // and lets them through, 5 ms at most (two threads may wait for the one event). Linux has no such messages: every batch wakes every waiter, the 100 ms are for a thread that has ended.
 template <class Done> static void wait_renderer(Done done) {
+    const whose::Wait in(whose::Renderer, 0);
     const double t = now(); double said = t; std::unique_lock l(g_queueLock); LONG seen = g_batchesDone;
     while (on && !done()) {
         const LONG had = g_batchesDone;
@@ -138,12 +141,12 @@ static void render_loop() {
     }
 }
 static void submit(bool end = false) {                             // hands the records over; without a renderer thread: runs them
-    if (!g_len) return; g_bytes += g_len; if (g_worker) return hand_over(end); Inside in; ++g_running; if (on) { const double present = run(g_buf, g_len, end); std::lock_guard l(g_queueLock); g_present += present; } --g_running; g_len = 0;
+    if (!g_len) return; g_bytes += g_len; if (g_worker) return hand_over(end); const whose::Scope mine(whose::Renderer); Inside in; ++g_running; if (on) { const double present = run(g_buf, g_len, end); std::lock_guard l(g_queueLock); g_present += present; } --g_running; g_len = 0;
 }
 // loading: the game may record faster than the renderer works. More than 128 MB waiting: the recording thread waits, 2 s at most, then goes on (it holds the lock of the facade; the game's thread may want it)
 static size_t g_full = 128u << 20;
 static void throttle() {                                           // no window messages here: we are in the middle of a call of the game
-    std::unique_lock l(g_queueLock); g_doneCv.wait_for(l, std::chrono::seconds(2), [] { return !on || g_gone || g_waitingBytes <= g_full; });
+    const whose::Wait in(whose::Renderer, 0); std::unique_lock l(g_queueLock); g_doneCv.wait_for(l, std::chrono::seconds(2), [] { return !on || g_gone || g_waitingBytes <= g_full; });
 }
 static u8* lib_room(u32 need) {
     if (g_len > (8u << 20) && (g_worker || GetCurrentThreadId() == g_owner)) { submit(); if (g_worker) throttle(); }
@@ -216,13 +219,22 @@ void (*game_vsync_hook)(u32 game_interval) = nullptr;
 void reset_info(u32 window, u32 interval) { if (!on) return; static int seen = -1; if (seen >= 0 && (int)interval != seen && game_vsync_hook) game_vsync_hook(interval); seen = (int)interval; g_gameInterval = interval; g_syncWindow = window; const u32 n = sync_word(window, interval); if (g_mode == 2) set_sync(n); if (H) { H->gameWindow = window; H->syncInterval = n; } }
 void resync() { if (!on) return; const u32 n = sync_word(g_syncWindow, g_gameInterval); if (g_mode == 2) set_sync(n); if (H) H->syncInterval = n; }
 // game time of the running mission in seconds (state 0Dh of the game object, as boot/autostart.cpp reads it), -1 = none
-float mission_clock() {
+static bool game_here() {
 #ifdef _WIN32
-    static const bool game = [] { MEMORY_BASIC_INFORMATION m{}; return VirtualQuery((void*)0xE188A8, &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }(); if (!game) return -1;
+    static const bool game = [] { MEMORY_BASIC_INFORMATION m{}; return VirtualQuery((void*)0xE188A8, &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }();
 #else
-    static const bool game = d3d9p_mapped((void*)0xE188A8) && d3d9p_mapped((void*)0x1090AB0); if (!game) return -1;
-#endif   // renderer/replay: no game in this process
+    static const bool game = d3d9p_mapped((void*)0xE188A8) && d3d9p_mapped((void*)0x1090AB0);
+#endif
+    return game;                                                   // renderer/replay: no game in this process
+}
+float mission_clock() {
+    if (!game_here()) return -1;
     static float first = -1; const u32 g = m32(0xE188A8), p = m32(0x1090AB0); if (g < 0x10000 || p < 0x10000 || m32(g + 0x5D4) != 0x0D) { first = -1; return -1; } const float t = *gp<float>(p + 4); if (first < 0) first = t; return t - first;
+}
+// for the "hitch:" line. The state of the game object: 10 and 11 load a mission (scene/h4dfb70_01.cpp beginLoadingScreen), 12 ends the loading, 13 plays; below: menus
+static whose::Phase frame_phase() {
+    if (!game_here()) return whose::Menu; const u32 g = m32(0xE188A8), state = g < 0x10000 ? 0 : m32(g + 0x5D4);
+    return state == 0x0D ? whose::Play : state >= 0x0A && state <= 0x0C ? whose::Loading : whose::Menu;
 }
 static void shots() {                                              // shots=300,600 and shot_dir=<folder>: these frames as PNG (renderer=2), taken from the finished back buffer, window or not
     static const std::string list = "," + cfg_text("shots") + ",", dir = out_path(cfg_text("shot_dir")); static const u32 each = (u32)cfg("shot_every", 0);
@@ -351,7 +363,8 @@ void frame_end(u32 draws) {
     if (hooks.end) hooks.end(); if (!on) return; measure(); probes(); ops_watch(); times(draws); shots();
     weather_fx();
     if (frameaudit::enabled) auditFrame();
-    put(OP_FRAME_END, {g_frame, drop ? 1u : 0u}); ++g_frame; g_draws = draws; if (g_trace) trace();
+    put(OP_FRAME_END, {g_frame, drop ? 1u : 0u}); whose::frame_done(g_frame, frame_phase()); ++g_frame;   // the record before the hand-over: frame_owner.h says why
+    g_draws = draws; if (g_trace) trace();
     if (g_mode == 2) {                                             // a Present from another thread leaves the records for the next one of the owner
         const size_t kb = g_len >> 10; if (g_worker || GetCurrentThreadId() == g_owner) submit(true); else { static int n; if (!n++) glog("ring: Present comes from thread %lu, not from the owner of the window", GetCurrentThreadId()); }
         if (g_frame % 1800 == 1) glog("ring: frame %u, %u draws, %zu KB of records", g_frame, draws, kb); return;
@@ -370,7 +383,7 @@ static u32 turns(u32 ahead) {
     return block & 1 ? ahead : 0;
 }
 void pace() {                                                      // mode 2 waits inside the renderer's own Present (vsync)
-    struct After { ~After() { if (hooks.start) hooks.start(); } } after; if (g_worker) { static const u32 ahead = (u32)std::clamp(cfg("render_lead", 1), 0, 2); const u32 lead = turns(ahead); u32 f; { std::lock_guard l(g_queueLock); f = g_framesQueued; } wait_renderer([&] { return (s32)(f - g_framesDone) <= (s32)lead; }); return; } Inside in; if (g_mode == 2) { ++g_running; if (on && GetCurrentThreadId() == g_owner) { r4_pump(); lost(g_frame); } --g_running; return; }
+    struct After { ~After() { if (hooks.start) hooks.start(); } } after; if (g_worker) { static const u32 ahead = (u32)std::clamp(cfg("render_lead", 1), 0, 2); const u32 lead = turns(ahead); u32 f; { std::lock_guard l(g_queueLock); f = g_framesQueued; } wait_renderer([&] { return (s32)(f - g_framesDone) <= (s32)lead; }); return; } const whose::Scope mine(whose::Renderer); Inside in; if (g_mode == 2) { ++g_running; if (on && GetCurrentThreadId() == g_owner) { r4_pump(); lost(g_frame); } --g_running; return; }
     const ULONGLONG t = GetTickCount64(); while (on && g_frame - H->framesConsumed > g_lead && GetTickCount64() - t < 100) WaitForSingleObject(g_evSpace, 2);
 }
 // ---- start
@@ -448,7 +461,7 @@ static bool start_lib(u32 window, u32 again = 0) {                              
         while (!begun) { MSG m; Sleep(1); PeekMessageW(&m, nullptr, 0, 0, PM_NOREMOVE | (QS_SENDMESSAGE << 16)); } g_worker = ok;
     } else ok = begin_lib();
     if (!ok) { glog("ring: the renderer did not start, see bsp_r4lib.log beside the exe"); return false; }
-    if (caps_fn) g_caps = (volatile u32*)caps_fn(); g_owner = GetCurrentThreadId(); 
+    if (caps_fn) g_caps = (volatile u32*)caps_fn(); g_owner = GetCurrentThreadId(); whose::adopt();
 #ifdef _WIN32
     if (GetWindowThreadProcessId((HWND)(intptr_t)(s32)window, nullptr) != g_owner) glog("ring: window %08X belongs to another thread", window);
 #endif

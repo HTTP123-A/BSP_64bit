@@ -42,7 +42,7 @@ static void fault(int sig, siginfo_t* si, void* ucv) {
     // the same frame as on Windows (eh/seh.cpp): record + context below the guest's esp
     const Cpu old = c; const u32 low = std::min(c.esp, m32(g_fs)), gap = code == EXC_STACK ? 0x100 : 0x2000; u32 top = (low - gap - sizeof(G_Rec) - sizeof(G_Ctx)) & ~15u;
     if (top < t->stack + 0x3000) top = t->stack + 0x9000;
-    const u32 r = top, x = r + sizeof(G_Rec); auto* q = gp<G_Rec>(r); memset(q, 0, sizeof *q); q->code = code; q->addr = m32(old.esp);
+    const u32 r = top, x = r + sizeof(G_Rec); auto* q = gp<G_Rec>(r); memset(q, 0, sizeof *q); q->code = code; q->addr = m32(old.esp); t_fault_ip = ip;
     if (code == EXC_ACCESS) { q->n = 2; q->info[0] = write ? 1 : 0; q->info[1] = (u32)at; }
     saves_off("guest fault");
     static std::atomic<int32_t> shown{0}; if (++shown <= 40) glog("guest fault %08X at address %08X, host %p, last guest call from %08X", code, (u32)at, (void*)ip, q->addr);

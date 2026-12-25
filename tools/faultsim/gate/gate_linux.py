@@ -1,5 +1,6 @@
 """Local setup for U4."""
 import os, shutil
+import judge_host
 
 def find_bash():
     if os.name != 'nt': return shutil.which('bash')
@@ -11,6 +12,13 @@ def find_bash():
     for d in dirs:
         p = os.path.realpath(os.path.join(d.strip('"'), 'bash.exe'))
         if not p.lower().endswith(r'\system32\bash.exe') and os.path.isfile(p): return p
+
+def clean_env(env):
+    env.pop('BSP_SRC', None); return env   # 25.12: U1p of the gate process sets it to the judge's folder; port.py then found no source at all, gen.tgz was empty and U4 failed as "build" without having judged anything
+
+def selftest():
+    assert 'BSP_SRC' not in clean_env({'BSP_SRC': 'planted', 'PATH': 'x'}), 'planted: BSP_SRC of the gate process reached linux_sim.sh'
+    print('gate_linux ok: 1 plant caught'); return 0
 
 def run(tree, sh):
     bash = find_bash()
@@ -25,11 +33,14 @@ def run(tree, sh):
         game = os.path.join(os.path.dirname(r.stdout.strip()), 'out/game').replace('\\', '/')
     if not os.path.isfile(os.path.join(game, 'scripts/datatables/autoload/vehicleclasses.lua')):
         return 2, 'no game data in ' + game
-    env = dict(os.environ, GAME=os.path.abspath(game).replace('\\', '/'))
+    env = dict(os.environ, GAME=os.path.abspath(game).replace('\\', '/'), LH_HOST=os.environ.get('LH_HOST') or 'judge', LH_J=os.environ.get('LH_J') or str(min(14, judge_host.threads())),
+               LH_EXTRA=os.environ.get('LH_EXTRA') or 'player')   # 25.12: the judge machine, not the owner's play machine; every source of the player: the short list of linux_sim.sh no longer links (37 functions missing since B20.12)
+    clean_env(env)
     bindir = os.path.dirname(bash)
     usr = os.path.join(os.path.dirname(bindir), 'usr', 'bin')
     env['PATH'] = os.pathsep.join([bindir, usr, env.get('PATH', '')])
     try: r = sh([bash, lx, 'gate'], cwd=tree, env=env)
     except OSError as e: return 2, 'bash not runnable: %s' % e
     last = (r.stdout.strip() or r.stderr.strip() or 'exit %s' % r.returncode).splitlines()[-1][:200]
+    if r.returncode not in (0, 1): last = next((l for l in reversed(r.stdout.splitlines()) if 'INFRA' in l and 'no verdict' not in l), last)[:200]   # the reason, not the closing line
     return (r.returncode if r.returncode in (0, 1) else 2), last

@@ -181,7 +181,7 @@ public:
     }
     void hand(int frame, uint64_t digest, const float* xyzk, int count) {
         std::unique_lock<std::mutex> l(m);
-        if (!ready) return;
+        if (!ready || stop) return;
         ++gameFrames;
         next.clear();
         if (!blank) for (int i = 0; i < count; ++i) next.push_back({xyzk[4 * i], xyzk[4 * i + 2], static_cast<int>(xyzk[4 * i + 3])});
@@ -225,6 +225,8 @@ private:
                 cv.wait_for(l, std::chrono::milliseconds(16), [this] { return pending || stop; });
                 if (!pending && stop) break;
                 if (!pending) { l.unlock(); if (open && !platform->pump()) { open = false; std::printf("native: window closed by the user\n"); } continue; }
+                // Async producers can post again during drawing. Only synchronous callers wait for completion.
+                if (!sync) pending = false;
                 dots.swap(next); frame = nextFrame; digest = nextDigest;
             }
             const auto f0 = std::chrono::steady_clock::now();
@@ -247,7 +249,7 @@ private:
             if (ok) ++shown;
             lastFrame = frame; lastDigest = digest;
             if (open && !platform->pump()) { open = false; std::printf("native: window closed by the user\n"); }
-            { std::lock_guard<std::mutex> l(m); pending = false; } cv.notify_all();
+            if (sync) { { std::lock_guard<std::mutex> l(m); pending = false; } cv.notify_all(); }
         }
         std::printf("native: end: %d game frames handed, %d shown (%.2f ms a frame to draw and show), last frame %d digest %016llx, %d key presses, %d not shown\n",
                     gameFrames, shown, shown ? drawMs / shown : 0.0, lastFrame, static_cast<unsigned long long>(lastDigest), platform->keys(), failed);

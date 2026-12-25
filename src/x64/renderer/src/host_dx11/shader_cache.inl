@@ -76,6 +76,8 @@ static std::mutex g_mu; static unsigned g_compiled, g_hits, g_misses, g_dumped, 
 static const char* kModeName[] = {"off", "dump", "verify", "read"};
 struct Row { std::string name, entry, target, defs; unsigned flags = 0; size_t bytes = 0; uint64_t blob = 0, src = 0; bool hashed = false; };
 struct Asked { Row r; const char* answer = ""; };
+// ng2_hitch 25/12: texts of the host itself, compiled ahead on the shader threads (t_keep) and taken by the pass that asks for the same key (M_OFF only: Windows)
+static std::map<uint64_t, ComPtr<ID3DBlob>> g_ahead; static thread_local bool t_keep; static std::atomic<unsigned> g_compiles; static std::atomic<long long> g_compileQ;   // g_ahead under g_mu
 static std::map<uint64_t, Row> g_index; static std::map<uint64_t, Asked> g_asked; static bool g_oldIndex;   // both under g_mu
 static std::string hex(uint64_t k) { char b[24]; snprintf(b, sizeof b, "%016llx", (unsigned long long)k); return b; }
 static std::string rowText(uint64_t k, const Row& r) {
@@ -190,7 +192,12 @@ static HRESULT bspCompile(const void* src, size_t n, const char* name, const D3D
     sc::init(); *out = nullptr; if (err) *err = nullptr;
     if (sc::g_mode == sc::M_OFF) {
 #ifdef _WIN32
-        return D3DCompile(src, n, name, defs, nullptr, entry, target, flags, 0, out, err);
+        const uint64_t ka = sc::key(src, n, defs, entry, target, flags);
+        { std::lock_guard<std::mutex> l(sc::g_mu); auto it = sc::g_ahead.find(ka); if (it != sc::g_ahead.end()) { *out = it->second.Get(); (*out)->AddRef(); return S_OK; } }
+        LARGE_INTEGER q0, q1; QueryPerformanceCounter(&q0); const HRESULT hr = D3DCompile(src, n, name, defs, nullptr, entry, target, flags, 0, out, err); QueryPerformanceCounter(&q1);
+        sc::g_compileQ += q1.QuadPart - q0.QuadPart; sc::g_compiles++;
+        if (sc::t_keep && SUCCEEDED(hr) && *out) { std::lock_guard<std::mutex> l(sc::g_mu); sc::g_ahead[ka] = *out; }
+        return hr;
 #endif
     }
     const uint64_t k = sc::key(src, n, defs, entry, target, flags);

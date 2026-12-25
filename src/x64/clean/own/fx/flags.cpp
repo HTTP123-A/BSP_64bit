@@ -197,18 +197,20 @@ flagw::V3 velocityOf(u32 id, flagw::V3 p, float t) {
         else { const flagw::V3 v = flagw::mul(d, 1.0f / dt); k.v = flagw::add(k.v, flagw::mul(flagw::sub(v, k.v), dt > 0.25f ? 1.0f : dt * 4.0f)); }
         k.p = p; k.t = t;
     }
+    const flagw::V3 velocity = k.v;  // clear destroys the node containing k
     if (m.size() > 4 * flagpk::kMaxInst) m.clear();
-    return k.v;
+    return velocity;
 }
 
 // a cloth of the next mission at an old one's address would be drawn in the old one's frame (place on the staff, size, corners of the picture)
 // both tables are kept by address: another flag of the next mission may lie there (its clock is behind ours: it would keep the old ship's speed)
+std::unordered_map<u32, u32>& flagTimes() { static std::unordered_map<u32, u32> times; return times; }
 void forgetOldWorld() {
     static u32 known = 0;
     const u32 ended = ::mission_end::worldsEnded.load();
     if (known == ended) return;
     known = ended;
-    rests().clear(); tracks().clear();
+    rests().clear(); tracks().clear(); flagTimes().clear();
 }
 void sendInstance(u32 self, float fadeArg, float opacity, bool seen) {
     const double t0 = now();
@@ -244,7 +246,7 @@ void sendInstance(u32 self, float fadeArg, float opacity, bool seen) {
                   std::sqrt(in.down[0] * in.down[0] + in.down[1] * in.down[1] + in.down[2] * in.down[2]), flagw::len(rel), in.amp, in.freq, in.droop);
     }
     if (cfg().stats) {                                                    // each flag once, at its 60th record (its ship's speed is known then): where it stands, a close-up can be compared with it
-        static std::unordered_map<u32, u32> times;
+        auto& times = flagTimes();
         if (times.size() < 64 || times.count(self))
             if (++times[self] == 60)
                 x32::glog("flags: flag %u model %08X slot %u at %.1f %.1f %.1f, fly %.2f m toward (%.2f %.2f %.2f), staff %.2f m, ship %.1f m/s (%.1f %.1f), relative wind %.1f m/s (%.1f %.1f), amp %.2f m, %.2f Hz, phase %.2f, fade %.2f, %s", u32(times.size()), self, in.slot,

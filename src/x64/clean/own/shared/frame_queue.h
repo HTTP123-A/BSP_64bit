@@ -1,6 +1,7 @@
 #pragma once
 #include "os_sync.h"
 #include "../../perf_threads.h"
+#include "../../../runtime/frame_scope.h"
 #include <atomic>
 #include <intrin.h>
 #include <algorithm>
@@ -57,6 +58,7 @@ struct Queue {
         else if (sleepers) for (int i = 0; i < wanted; ++i) os::WakeByAddressSingle(&epoch);
         take(number, job);
         if (!left.load()) return;
+        const x32::whose::Scope in(x32::whose::Jobs);
         const auto until = now() + budget();
         while (left.load() && now() < until) _mm_pause();
         waiting.store(true);

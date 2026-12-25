@@ -253,6 +253,12 @@ struct SavedState {
 };
 }  // namespace
 
+// the panel's two shaders, made before play by the renderer (hh::beforePlay) and not when the player first shows the line
+static struct Ready { ID3D11VertexShader* vs = nullptr; ID3D11PixelShader* ps = nullptr; ~Ready() { rel(vs); rel(ps); } } g_ready;
+static bool MakeShaders(ID3D11Device* dev) {
+    return (g_ready.vs || SUCCEEDED(dev->CreateVertexShader(g_perfovVS, sizeof g_perfovVS, nullptr, &g_ready.vs))) && (g_ready.ps || SUCCEEDED(dev->CreatePixelShader(g_perfovPS, sizeof g_perfovPS, nullptr, &g_ready.ps)));
+}
+
 struct Overlay::Impl {
     Config cfg;
     ID3D11Device* dev = nullptr;
@@ -280,7 +286,7 @@ struct Overlay::Impl {
     bool keyWas = false;
     // sampler thread
     std::mutex mu; Snapshot snap; uint32_t seenSeq = 0;
-    ProcWatch proc[2]; DWORD gpuPid = 0;
+    ProcWatch proc[2]; std::atomic<DWORD> gpuPid{0};
     HANDLE hideEv = nullptr;   // DX11 11/12: Local\BSP_PERF_HIDE (manual reset), set by screen_grab.ps1: no panel on screen grabs
     std::thread th; HANDLE wake = nullptr; std::atomic<bool> quit{false};
     Pdh pdh; bool pdhTried = false; double pdhOpenMs = 0;
@@ -339,7 +345,8 @@ struct Overlay::Impl {
         if (cfg.pdh) {
             if (!pdhTried) { pdhTried = true; pdh.open(); const long long to = qpcNow(); pdhOpenMs = 1000.0 * (to - t1) / qpcFreq(); t1 = to; }   // PdhAddCounter: ~0.8 s once
             double a = -1, b = -1, c = -1;
-            if (pdh.read(gpuPid ? gpuPid : GetCurrentProcessId(), a, b, c)) { s.gpuPct = a; s.gpu3dPct = b; s.gpuAllPct = c; }
+            const DWORD pid = gpuPid.load();
+            if (pdh.read(pid ? pid : GetCurrentProcessId(), a, b, c)) { s.gpuPct = a; s.gpu3dPct = b; s.gpuAllPct = c; }
             s.pdhOk = pdh.ok;
         }
 #ifndef _WIN32   // no PDH. Not from timestamps: the first one runs right after the last Present, so they count the card's idle time as work
@@ -406,7 +413,7 @@ struct Overlay::Impl {
     bool initGpu() {
         if (gpuReady) return true;
         if (gpuFailed || !dev) return false;
-        bool ok = SUCCEEDED(dev->CreateVertexShader(g_perfovVS, sizeof g_perfovVS, nullptr, &vs)) && SUCCEEDED(dev->CreatePixelShader(g_perfovPS, sizeof g_perfovPS, nullptr, &ps));
+        bool ok = MakeShaders(dev); if (ok && !vs) { (vs = g_ready.vs)->AddRef(); (ps = g_ready.ps)->AddRef(); }
         const D3D11_INPUT_ELEMENT_DESC ie[3] = {{"POSITION", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
                                                 {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 8, D3D11_INPUT_PER_VERTEX_DATA, 0},
                                                 {"COLOR", 0, DXGI_FORMAT_R8G8B8A8_UNORM, 0, 16, D3D11_INPUT_PER_VERTEX_DATA, 0}};

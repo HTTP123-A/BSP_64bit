@@ -1,4 +1,5 @@
 // field.cpp - the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read.
+#include "own/shared/mission_end.h"
 #include "../shared/owners.h"
 #include "ocean_types.h"
 #include "own/shared/exe_frame.h"
@@ -20,6 +21,13 @@ enum SpectrumFunction { kAdvance = 2, kFrameEnds = 3, kRefreshPictures = 6 };
 // The spread of the 64 x 64 heights is averaged over about 256 frames (the sea of a fixed seed breathes by about 15 %); the match scales the
 // field's waveScale, which is the same as the spectrum amplitude times its square, for the picture and for the heights ships and planes read.
 struct PictureMatch { float spread = 0.0f, heightScale = 0.0f, hs = 0.0f; int frames = 0; float scale = 1.0f; };
+PictureMatch match;
+const ::game::mission_end::Registered kSeaEnd("sea state", nullptr, +[] {
+    match = {};
+    sea_state::isKnown.store(false);
+    sea_state::shipsHs.store(0.0f);
+    sea_state::tellShownSea(0.0f);
+});
 bool isMatchOn() { static const bool on = ::ultra::IniInt("ocean", "sea_match", 0) != 0; return on; }
 float matchedScale(PictureMatch& m, const Spectrum* spectrum, float heightScale) {
     const float hs = sea_state::shipsHs.load(std::memory_order_relaxed);
@@ -115,7 +123,6 @@ void update(WaveField* self, Camera* camera, float time) {
     call(::game::exe::fn::ocean::projector, self, {camera});
     computeCorners(self);
     updateRings(self);
-    static PictureMatch match;
     const float heightScale = isMatchOn() && spectrum->height.size() >= kCells ? self->heightScale * matchedScale(match, spectrum, self->heightScale) : self->heightScale;
     const float flat = heightScale * spectrum->smallHeight;
     self->waveScale = {flat, heightScale, flat};

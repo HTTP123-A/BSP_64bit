@@ -2,6 +2,7 @@
 #include "../shared/owners.h"
 #include "ship_calls.h"
 #include "../shared/exe_fields.h"
+#include "own/shared/mission_end.h"
 #include "damage_model.h"
 #include "class_name.h"
 #include "../weapons/under_keel.h"
@@ -62,15 +63,21 @@ void rollFromTorpedo(Ship* ship, const Hit* hit) {                           // 
 }
 // ours [damage_model] fire_cap (slice 4, damage_model.h fireToAdd): the seconds of fire this hit may add. The ship's pool (Repair +34h, read by
 // 939F70) and what hits of this same moment added (their messages may not have arrived yet)
+struct FireNote { float time, base, added; };
+std::mutex fireLock;
+std::unordered_map<uintptr_t, FireNote> fireNotes;
+const ::game::mission_end::Registered kFireEnd("fire cap", nullptr, +[] {
+    { std::lock_guard g(fireLock); fireNotes.clear(); }
+    auto& book = ::gunnery_log::book();
+    std::lock_guard guard(book.lock);
+    ::gunnery_log::reset(book);
+});
 float cappedFire(Ship* ship, float one) {
     const int cap = damage_model::settings().fireCap;
     if (!damage_model::settings().enabled || cap <= 0) return one;
-    struct Note { float time, base, added; };
-    static std::mutex lock;
-    static std::unordered_map<uintptr_t, Note> notes;
     const float now = gameTime(), burning = thiscall<float, ::game::exe::fn::shared::fn_939F70>(&ship->repair);
-    std::lock_guard g(lock);
-    Note& n = notes[reinterpret_cast<uintptr_t>(ship)];
+    std::lock_guard g(fireLock);
+    FireNote& n = fireNotes[reinterpret_cast<uintptr_t>(ship)];
     if (n.time != now) n = {now, burning, 0.0f};
     const float add = static_cast<float>(damage_model::fireToAdd(std::max(burning, n.base + n.added), one, cap));
     n.added += add;

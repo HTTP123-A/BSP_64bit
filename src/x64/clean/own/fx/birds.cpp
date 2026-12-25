@@ -19,6 +19,7 @@
 //     (billboards; middle) are land points; birds.h makes 250 m anchors of them.
 //   bursts: every effect the game starts on a node (0x8687C0 Effect_StartOnNode: muzzle flashes, hits on units, fires) or at a place
 //     (0x84B6F0 Weapon_EndEffect: shell / bomb splashes and impacts on the ground) within 3 km of the camera.
+#include "own/shared/mission_end.h"
 #include "../shared/owners.h"
 #include "../shared/exe_fields.h"
 #include "../shared/game.h"
@@ -72,6 +73,16 @@ struct State {
     bool told = false, toldWind = false;
 };
 State& state() { static State s; return s; }
+const ::game::mission_end::Registered kBirdEnd("island birds", nullptr, +[] {
+    auto& st = state();
+    std::lock_guard guard(st.lock);
+    st.bursts.clear();
+    st.hasEye = false;
+    st.sim = Sim{};
+    st.time = st.nextGather = 0;
+    st.signature = st.gathers = 0;
+    st.lastFrame = ~0u;
+});
 
 // ---- land: the foliage of the scene
 void treeLeaves(const game::TreeCell* cell, float gx, float gy, float gz, std::vector<LandPoint>& out, int depth) {

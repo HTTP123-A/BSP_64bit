@@ -33,6 +33,13 @@ Windows has the compiler, so nothing is lost without a blob, but each compile is
 name made from its text (`compileByText`); no file date counts. `pack_player.py` calls `package_blobs.py` (`stage`, then `check`: a package with a blob of another
 text is refused). An older package: `package_blobs.py check|stage FOLDER`. A new patch in `compileCached` needs a line in its `class Host`; until then it stops.
 
+## Made before play (ng2_hitch, 25.12)
+Every shader of a session is made by threads from the start of the renderer, with the functions the draws use (`shader_prewarm.inl`, `hitch_host_pre.inl`); the first scene of a mission waits for the rest while the loading screen stands.
+- `prewarm_check.py OUT r4test.exe` (part of dump.py and linux_sweep.sh): the list equals what the draws ask for, 5 sets of options, 2 plants. No device.
+- `r4test.exe --prewarm <analysis> <log> "<[v] options>"`: the same draws in a session on this card.
+- `static_check.py` rule 4: a pass that makes a shader at its first draw is refused; name it in `hh::beforePlay`.
+- each session ends with `BSPCHECK shaders_in_play ok` or `FAIL: N created in play after loading: names`. Plant: env `BSP_SHADER_PREWARM_PLANT=ocean_vertexsampler0T3.pso`.
+
 ## A new shader or option in the renderer
 Add it to `shader_sweep.inl` and its `kSwept` line, run `static_check.py`, `dump.py`. Example: `g_fogSkirt` (branch skyband) changes the text of two fogsurface
 pixel shaders in `compileCached`: the sweep has to ask with it on and off.

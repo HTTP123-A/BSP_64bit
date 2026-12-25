@@ -5,6 +5,7 @@
 #include "aa_rules.h"
 #include <atomic>
 #include <cstdio>
+#include <mutex>
 
 namespace aafire {
 // what other modules ask of the game, filled in by gunners.h (weapon_cpp, aa_ini.h): nullptr until then; a module or test without them gets
@@ -29,7 +30,11 @@ struct State {
     std::atomic<int> tracerSecond{-1}, tracersUsed{0}, puffSecond{-1}, puffsUsed{0};
     std::atomic<uint64_t> fired[kBands], drawn[kBands], planeHits[kBands], bursts[kBands], burstsDrawn[kBands];
     std::atomic<float> lastLog{0.0f};
-    State() {
+    State() { reset(); }
+    void reset() {
+        tracerSecond = puffSecond = -1;
+        tracersUsed = puffsUsed = 0;
+        lastLog = 0.0f;
         for (auto& r : rounds) r.store(0, std::memory_order_relaxed);
         for (auto& p : lastPuff) p.store(-1.0f, std::memory_order_relaxed);
         for (int b = 0; b < kBands; ++b) fired[b] = drawn[b] = planeHits[b] = bursts[b] = burstsDrawn[b] = 0;
@@ -76,18 +81,29 @@ inline void maybeLog(float now) {
     if (hooks().log != nullptr) hooks().log(line);
 }
 inline bool isCiwsAt(const void* gun) { return gun != nullptr && hooks().isCiws != nullptr && hooks().isCiws(gun); }   // false while [aa] ciws=0
-// the band of a bullet class, kept by the class's address (names are read once)
-inline Band bandOfClass(const void* shotClass, const char* name) {
-    static std::atomic<int8_t> known[kSlots];                               // 0 = not yet, else band + 1 (the table starts zeroed)
-    const uint32_t slot = slotOf(reinterpret_cast<uintptr_t>(shotClass));
-    static std::atomic<const void*> owner[kSlots];
-    if (owner[slot].load(std::memory_order_relaxed) == shotClass) {
-        const int8_t k = known[slot].load(std::memory_order_relaxed);
-        if (k > 0) return static_cast<Band>(k - 1);
+// A collision must replace the class and its band together. Independent atomic
+// stores can leave one gun using another class's band even after both jobs finish.
+class ClassBands {
+    struct Entry { const void* owner = nullptr; Band band = kBands; };
+    Entry entries[kSlots]{};
+    std::mutex locks[64];
+public:
+    Band get(const void* shotClass, const char* name) {
+        const uint32_t slot = slotOf(reinterpret_cast<uintptr_t>(shotClass));
+        const std::lock_guard<std::mutex> guard(locks[slot % 64]);
+        Entry& entry = entries[slot];
+        if (entry.owner != shotClass || entry.band == kBands)
+            entry = {shotClass, bulletBand(name)};
+        return entry.band;
     }
-    const Band b = bulletBand(name);
-    known[slot].store(static_cast<int8_t>(b + 1), std::memory_order_relaxed);
-    owner[slot].store(shotClass, std::memory_order_relaxed);
-    return b;
-}
+    void clear() {
+        for (uint32_t slot = 0; slot < kSlots; ++slot) {
+            const std::lock_guard<std::mutex> guard(locks[slot % 64]);
+            entries[slot] = Entry{};
+        }
+    }
+};
+inline ClassBands& bands() { static ClassBands b; return b; }
+inline void forgetClasses() { bands().clear(); }   // the class addresses are gone with the mission
+inline Band bandOfClass(const void* shotClass, const char* name) { return bands().get(shotClass, name); }
 }  // namespace aafire

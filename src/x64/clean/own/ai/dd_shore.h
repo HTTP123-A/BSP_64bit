@@ -87,6 +87,13 @@ class Tally {
         return nullptr;
     }
 public:
+    void clear() {
+        last = 0.0f;
+        for (auto& row : rows) {
+            row.target = 0;
+            for (auto& count : row.count) count = 0;
+        }
+    }
     void add(uint32_t target, Event e) { if (Row* const r = rowOf(target)) r->count[e].fetch_add(1); }
     uint32_t of(uint32_t target, Event e) { Row* const r = rowOf(target); return r ? r->count[e].load() : 0; }
     template <class Write> void report(float now, Write write) {             // sums since the start, every 30 s of the game

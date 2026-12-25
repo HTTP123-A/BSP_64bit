@@ -762,6 +762,7 @@ CHANGED = args[args.index('--changed') + 1] if '--changed' in args else None
 DEFAULT_SCOPE = ('src/', 'vendor/', 'assets/ref/', 'tools/checks/', 'tools/native64/', 'tools/lifter/', 'tools/faultsim/abi/')
 SCOPE = {'privacy': ('',), 'dlss_linux': ('src/x64/renderer/', 'tools/checks/dlss_linux_check.py'), 'menu_render_keys': ('src/x64/clean/own/menu/', 'src/x64/renderer/src/host_dx11/', 'src/shared/r4_vini.h', 'tools/linux_pkg/bsp.sh', 'tools/checks/menu_render_keys.py'), 'loc_words': ('data/loc/', 'tools/loc/'), 'hardcoded_text': ('data/loc/', 'tools/loc/', 'tools/newmis/', 'src/shared/', 'src/x64/clean/own/', 'src/game/', 'src/x64/d3d9/'), 'player_text': ('src/shared/player_text.h', 'src/x64/clean/own/menu/localization_resolve_key.cpp', 'src/x64/clean/own/generated_effects/xeffects60abd0f_01.cpp', 'src/x64/clean/tests/player_text/'), 'capital_letters': ('src/x64/clean/own/text/', 'src/x64/clean/own/menu/widgets/text_lines.cpp', 'src/x64/clean/own/menu/localization_resolve_key.cpp', 'tools/loc/layout.py', 'src/x64/clean/tests/capital_letters/'), 'objective_rows': ('src/x64/clean/own/menu/objective_', 'src/x64/clean/own/generated_menu/xmenu603120o_01.cpp', 'src/x64/clean/own/generated_menu/xmenu62c2c0f_01.cpp', 'src/game/ui/gui/menu_parts/command_bar.h', 'tools/loc/objective_', 'src/x64/clean/tests/objective_rows/'), 'objective_stage': ('tools/loc/objective_stage.py',), 'sea_presets': ('src/x64/renderer/src/host_dx11/ocean_v5/', 'tools/checks/sea_shore/'), 'ocean_ps_check': ('src/x64/renderer/', 'vendor/src32/', 'src/x64/clean/own/ocean'),
          'attack_dive_gate': ('tools/attack/',), 'attack_ctl_table': ('tools/attack_ctl/', 'src/x64/clean/own/attack'),
+         'mission_state': ('src/x64/d3d9/', 'src/x64/clean/own/', 'src/shared/', 'src/x64/renderer/', 'src/x64/runtime/', 'tools/checks/mission_state'),
          'mission_scripts': ('tools/checks/mission_counts.py', 'src/game/script'), 'hud_group_dots': ('src/x64/clean/own/hud', 'src/x64/clean/own/weapons/parts/weapon_groups', 'src/game/weapons/weapon/src/weapon_more4.h', 'src/x64/clean/own/lanec_scene/xscene428d30_01.cpp'), 'hud_group_dots_selftest': ('src/x64/clean/own/hud', 'src/x64/clean/own/weapons/parts/weapon_groups', 'src/game/weapons/weapon/src/weapon_more4.h', 'src/x64/clean/own/lanec_scene/xscene428d30_01.cpp'), 'binoc_view': ('src/game/camera/camera64/', 'src/game/features/camera64_exe', 'src/x64/clean/tests/binoc_view/', 'config/game/bsp_ultra.ini', 'tools/mod/validate/mmodio.py'), 'fire_fx': ('src/x64/clean/own/fx/fire_fx', 'src/x64/clean/tests/fx/fire_fx'), 'fire_layer': ('tools/fx/fire/', 'src/x64/clean/own/fx/fire_fx', 'src/x64/clean/own/effects/kept_effects.h'),
          'unit_key': ('tools/build/',), 'pch_key': ('tools/build/',), 'inputs': ('tools/build/', 'src/x64/clean/modules.json'), 'keys': ('tools/keys/', 'tools/msl_groups/inputs_patch.lua', 'src/x64/clean/own/'), 'night_light': ('src/x64/clean/own/fx/night_light', 'src/x64/clean/tests/fx/night_light'), 'msaa': ('src/x64/clean/own/menu/options/', 'src/x64/clean/tests/msaa/', 'src/x64/renderer/src/host_dx11/', 'src/x64/d3d9/ring.cpp', 'tools/linux_pkg/bsp.sh'), 'video_menu': ('src/x64/clean/own/menu/', 'src/x64/clean/tests/video_menu/', 'src/x64/renderer/src/host_dx11/bsp_r4host.cpp', 'src/x64/d3d9/ring.cpp', 'config/game/bsp_ultra.ini', 'src/game/features/settings.cpp', 'src/game/ui/gui/pause_options/'), 'dispersion': ('src/x64/clean/own/weapons/dispersion.h', 'src/x64/clean/own/weapons/gun_fire.h', 'src/x64/clean/tests/dispersion/'), 'k3_names': ('tools/build/', 'src/x64/k3/'),
          'lx_parity': ('src/x64/', 'tools/linux_pkg/bsp.sh', 'tools/checks/lx_parity'), 'lx_start': ('tools/linux_pkg/bsp.sh', 'src/x64/boot/launcher.cpp', 'src/x64/clean/tests/lx_start/'), 'lx_boot': ('src/x64/clean/linux/boot/', 'src/x64/clean/tests/lx_boot/'), 'lx_stage': ('src/x64/', ),
@@ -769,6 +770,9 @@ SCOPE = {'privacy': ('',), 'dlss_linux': ('src/x64/renderer/', 'tools/checks/dls
          'lx_country': ('src/x64/imports/linux/', 'src/x64/clean/tests/lx_country/'), 'lx_picture': ('src/x64/d3d9/', 'src/x64/renderer/', 'src/x64/tests/lx_picture/'), 'host_paths': ('src/x64/runtime/', 'src/x64/imports/', 'src/x64/clean/', 'src/x64/clean/tests/host_paths/'),
          'profile_screen': ('src/x64/imports/', 'src/x64/clean/tests/profile_screen/'), 'jobs': ('src/x64/clean/jobs', 'src/x64/clean/late_fault.h', 'src/x64/d3d9/short_many.h', 'src/x64/clean/own/shared/os_sync.h', 'src/x64/clean/tests/jobs'),
          'table_cache': ('tools/checks/table_cache/', 'src/x64/clean/own/exe/', 'src/game/exe/'), 'grade_retarget': ('tools/checks/grade_retarget.py',), 'arrest': ('tools/checks/arrest_check.py', 'src/shared/entry/plane_kernel.h', 'src/shared/entry/motion_kernel.h', 'src/x64/clean/own/planes/arrest', 'src/x64/clean/tests/arrest/'),
+         'frame_threads': ('tools/checks/frame_threads.py', 'tools/checks/frame_statics.tsv', 'src/x64/imports/imp_live.cpp', 'src/x64/clean/own/', 'src/x64/clean/linux/boot/main_linux.cpp', 'src/x64/renderer/src/host_dx11/', 'src/game/core/app_core/src/appc_jobs.h'),
+         'thread_order': ('tools/checks/thread_order.py', 'src/shared/perf_overlay.h', 'src/x64/renderer/src/shared/perf_overlay.h', 'src/x64/imports/imp_films.cpp', 'src/x64/imports/imp_fmod.cpp', 'src/x64/renderer/src/host_dx11/bsp_r4host.cpp', 'src/x64/runtime/', 'src/x64/clean/linux/'),
+         'step_lifetime': ('tools/checks/step_lifetime.py', 'src/x64/clean/own/', 'src/game/world/game_world/src/'),
          'row_import_blocks': ('tools/checks/row_import_blocks.py', 'src/x64/clean/own'),
          'star_shell_look': ('src/x64/renderer/src/host_dx11/night_light', 'src/x64/renderer/src/host_dx11/bsp_r4host_night.inl', 'src/x64/renderer/tests/night_light', 'tools/checks/star_shell_look.py', 'tools/checks/searchlight_look.py'),
          'searchlight_look': ('src/x64/renderer/src/host_dx11/night_light', 'src/x64/renderer/tests/night_light', 'tools/checks/searchlight_look.py', 'tools/win4060/flights/searchlight_judge.py'),
@@ -796,7 +800,7 @@ def changed_files(base):
     return sorted(f for f in out if f)
 SCOPE['film_zoom'] = ('tools/visuals/film_zoom', 'src/game/camera/', 'src/x64/clean/pre_x64.h')
 SCOPE['own_includes'] = ('src/x64/clean/', 'tools/checks/own_includes.py')
-SCOPE['port_sites'] = ('src/', 'tools/checks/port_sites')
+SCOPE['port_sites'] = ('src/', 'tools/checks/port_sites', 'tools/linux_pkg/bsp.sh')
 SCOPE['port_defines'] = ('src/x64/', 'tools/checks/port_defines.py', 'tools/build/player.py')
 SCOPE['night_gates'] = ('tools/checks/night_gates.py', 'src/x64/clean/tests/day_clock/', 'src/x64/clean/own/mission/day_clock.h')
 SCOPE['big_write'] = ('tools/newmis/', 'tools/missionkit/flights/', 'tools/win4060/flights/PW', 'tools/lookrender/', 'tools/linuxfly/')
@@ -809,6 +813,7 @@ def scoped(jobs, files):
         (run if hit else skip).append((name, cmd) if hit else name)
     return run, skip
 SCOPE['async_log'] = ('src/x64/runtime/async_log.h', 'src/x64/tests/async_log/', 'src/x64/renderer/r4session.h')
+SCOPE['frame_owner'] = ('src/x64/runtime/frame_scope.h', 'src/x64/runtime/frame_owner.h', 'src/x64/runtime/hitch_line.h', 'src/x64/runtime/import_parts.h', 'src/x64/tests/frame_owner/')
 SCOPE['names_guard'] = ('tools/build/',)
 SCOPE['lua_unprotected'] = ('src/x64/clean/own/lua64', 'src/x64/clean/tests/lua_handles/', 'tools/checks/lua_handles.py')
 SCOPE['gone_units'] = ('src/x64/clean/own/lua64', 'src/x64/clean/own/script/screens.cpp', 'src/x64/clean/own/generated_', 'src/x64/clean/tests/dead_units/', 'src/x64/clean/tests/lua_handles/lua_host', 'src/x64/clean/tests/script_data.inc', 'tools/checks/lua_handles.py')
@@ -828,6 +833,7 @@ def checks(steps, missions, strict):
         jobs.append(('check_pool', [REPO + '/tools/build/test_check_pool.py']))   # 24.12: the list of these jobs = its EXPECTED (a job lost or added in a merge is named), failures stop a build, cache, order
         jobs.append(('guest_field_addr', [REPO + '/tools/checks/guest_field_addr.py']))
         jobs.append(('msl_rule_drift', [REPO + '/tools/checks/msl_rule_drift.py']))
+        jobs.append(('hud_lifetime', [REPO + '/tools/checks/hud_lifetime.py', '--selftest']))
         jobs.append(('hud_group_dots_selftest', [REPO + '/tools/checks/hud_group_dots.py', '--selftest']))
         jobs.append(('hud_group_dots', [REPO + '/tools/checks/hud_group_dots.py']))
         jobs.append(('binoc_view', [REPO + '/tools/checks/binoc_view.py', '--plant']))   # binoculars: no own superstructure in front of the eye, eye on the line of sight (owner 23.12); 4 plants
@@ -859,6 +865,7 @@ def checks(steps, missions, strict):
         jobs.append(('sea_presets', [REPO + '/tools/checks/sea_presets.py', '--selftest']))   # J3: every scene has a sea preset; shallow tint only over a bed 0 .. 20 m (WARP); 6 plants
         jobs.append(('readback_wait', [REPO + '/tools/checks/readback_wait.py']))   # no Map in play that waits for the GPU (Linux: every 30th frame 13-67 ms late); 2 plants
         jobs.append(('frame_io', [REPO + '/tools/checks/frame_io_check.py']))   # no file write, flush or open reached from a frame function (one frame of 329 ms was a log line); in every build, also --no-checks; 7 plants
+        jobs.append(('fixed_sleeps', [REPO + '/tools/checks/fixed_sleeps.py']))   # every fixed sleep over 2 ms is in a table with its thread and reason (78 long frames of the owner were one Sleep(100) in the unit gallery); 6 plants
         jobs.append(('windows_macros', [REPO + '/tools/checks/windows_macros.py']))   # a name in our headers that windows.h makes a macro (near, far, small): fine on Linux, no Windows build
         jobs.append(('insert_answers', [REPO + '/tools/checks/insert_answers.py']))   # an insertion of the game answers 12 bytes; 8 bytes for it = a write over the caller's saved registers (25.12: 1 start of 16 stopped)
         jobs.append(('insert_answers_plant', [REPO + '/tools/checks/insert_answers.py', '--plant']))
@@ -867,7 +874,9 @@ def checks(steps, missions, strict):
         jobs.append(('runtime_writes', [REPO + '/tools/checks/runtime_writes.py', '--plant']))   # B20.9: the renderer host writes no file under g_analysis (the installed package; Linux self-test 'not in the manifest'); 4 plants
         jobs.append(('depth_pack', [REPO + '/tools/checks/depth_pack.py', '--plant']))   # horizonline 24.12: no depth shader stores 20 km and more as distance 0 (smoke and clouds cut out in a strip); 3 plants
         jobs.append(('cb_slots', [REPO + '/tools/checks/cb_slots.py', '--plant']))   # shimmer 25.12: one owner per pixel shader constant slot
+        jobs.append(('groundbias', [REPO + '/tools/scale_release_stage/groundbias_layer.py', '--selftest']))   # runwayfix 25.12: no runway or road close over the terrain without lift or depth bias (BSM06, Midway flickered from 700 m on); 6 plants
         jobs.append(('depth_from_w', [REPO + '/tools/checks/depth_from_w.py', '--plant']))   # shimmer7 25.12: the game's vertex shaders make z from w with one rounding (z = a*w + b); 3 plants
+        jobs.append(('shadow_plane', [REPO + '/tools/checks/shadow_plane.py']))   # shimmer8 25.12: a hull side the sun grazes does not shadow itself; the patched lookup runs on WARP, 3 plants
         jobs.append(('shader_static', [REPO + '/tools/shader_cache/static_check.py', '--selftest']))   # Linux has no HLSL compiler: every compiler call and text option of the renderer is in the sweep that makes the Linux shader cache; 3 plants
         jobs.append(('shader_cache', [REPO + '/tools/shader_cache/shcache.py', 'selftest']))   # the checks of that cache: missing, damaged, stale entry, a flight with a miss; 7 plants
         jobs.append(('package_blobs', [REPO + '/tools/shader_cache/package_blobs.py', 'selftest']))   # a package's compiled shaders belong to its texts by content, no blob of the renderer is chosen by a file date (24.12: palms stood still); 7 plants
@@ -915,8 +924,12 @@ def checks(steps, missions, strict):
         jobs.append(('arrest', [REPO + '/tools/checks/arrest_check.py', '--selftest']))   # carrier wires: catch only low and on the deck, planned run-out per class and in the game's flight law with the throttle open, N landings all stop (not fewer than the old wire), pendant pays back; 6 plants
         if missions:
             jobs.append(('mission_scripts', [REPO + '/tools/checks/mission_counts.py', '--selftest']))
+        jobs.append(('mission_state', [REPO + '/tools/checks/mission_state.py', '--selftest']))
         jobs.append(('menu_maps', [REPO + '/tools/checks/menu_maps.py', '--plant']))   # B20.11b dlcmap: listener 5966F0 looks up map icons on the map its page shows, every mission of the page's group has an icon (B20.11 side campaign pages read address 0 at icon 31); 4 plants
         jobs.append(('data_limits', [REPO + '/tools/checks/data_limits.py', '--plant']))   # memguard 23.12: data counts vs fixed code tables (menu icons, formation slots 24, profile names 250, class ids 4096, attack lists, squadron roster 7); 11 plants
+        jobs.append(('frame_threads', [REPO + '/tools/checks/frame_threads.py', '--selftest']))
+        jobs.append(('step_lifetime', [REPO + '/tools/checks/step_lifetime.py', '--selftest']))
+        jobs.append(('thread_order', [REPO + '/tools/checks/thread_order.py', '--selftest']))
         jobs.append(('row_import_blocks', [REPO + '/tools/checks/row_import_blocks.py', '--selftest']))   # memguard 24.12: a frame block handed to an import / exe function that fills a known structure must hold it (LuaObject 20, SceneTokenizer 0x838: 91 places were short, ASan found them); 3 plants
         jobs.append(('check_runner', [REPO + '/tools/scale_release_stage/check_runner.py', '--selftest']))   # build_release.py --check runs every check: a failure / crash of one hides no other (8 plants)
         jobs.append(('model_textures', [REPO + '/tools/checks/model_textures.py', '--with-layer', '--plant']))   # errskin 24.12: every texture name in every model is found by the game's lookup (ZeroHD without extension = ERROR on every Zero and SBD, B20.8c .. B20.11c); 4 plants. A finished overlay: --layer OVERLAY without --with-layer
@@ -1036,6 +1049,7 @@ def checks(steps, missions, strict):
         jobs.append(('host_paths', [REPO + '/src/x64/clean/tests/host_paths/run.py', '--plant']))   # game and save folders with accents, files opened with '\\'; Linux only; 4 plants
         jobs.append(('profile_screen', [REPO + '/src/x64/clean/tests/profile_screen/run.py', '--plant']))   # the profile screen on Linux; 3 plants
         jobs.append(('async_log', [REPO + '/src/x64/tests/async_log/run.py']))   # no game thread waits for a log write (runtime/async_log.h): order, full ring, crash, STOP, hang, stopped thread, dead console; both systems; 12 plants
+        jobs.append(('frame_owner', [REPO + '/src/x64/tests/frame_owner/run.py']))   # whose time a long frame was (the "hitch:" line): parts, sum, threads, which frame, file names, lines a session, cost; both systems; 13 plants
         jobs.append(('jobs', [REPO + '/src/x64/clean/tests/jobs/run.py', '--plant']))   # helper threads, a late helper's fault; both systems; 2 plants
         jobs.append(('video_menu', [REPO + '/src/x64/clean/tests/video_menu/run.py']))   # Options > Graphics and effects / Realism: rows write real keys, defaults = shipped, presets never pick a missing feature, round trip, Low = laptop config; 5 plants
         jobs.append(('unit_key', [REPO + '/tools/build/test_unit_key.py']))

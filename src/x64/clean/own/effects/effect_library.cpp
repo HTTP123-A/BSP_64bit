@@ -4,6 +4,7 @@
 #include "../mission/script_value.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "effect_parts.h"
+#include <atomic>
 #include <mutex>
 #include <set>
 #include <string>
@@ -125,8 +126,8 @@ Ref<EffectKind>* effectKind(EffectKinds* all, Ref<EffectKind>* out, s32 number, 
     return out;
 }
 void tellUnused(s32 number) {                                             // IJN01 on 15 Dec 2026: the splashes of falling pieces were wanted again after their last user had gone
-    static int told = 0;
-    if ((number == 9 || number == 52) && told++ < 20) x32::glog("effects: number %d has no user left", number);
+    static std::atomic<unsigned> told{0};
+    if ((number == 9 || number == 52) && told.fetch_add(1, std::memory_order_relaxed) < 20) x32::glog("effects: number %d has no user left", number);
 }
 void destroyEffectKind(EffectKind* kind) {
     tellUnused(kind->number);

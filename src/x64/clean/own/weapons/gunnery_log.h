@@ -32,8 +32,12 @@ template <class T> const T& seenAs(const void* object) { return *static_cast<con
 struct Shooter { int side, type; std::uint32_t id; int classId; };              // type: realism::ShipType
 inline const char* nameOf(int side) { return side == 1 ? "J" : "A"; }
 
+inline void reset(Book& b) {
+    for (auto& side : b.all) for (Tally& t : side) t = {};
+    b.fired.clear(); b.told = 0.0f; b.last = -1.0f;
+}
 inline void tell(Book& b, float now) {                                       // under the lock
-    if (now < b.last - 1.0f) { for (auto& side : b.all) for (Tally& t : side) t = {}; b.fired.clear(); b.told = 0.0f; }
+    if (now < b.last) reset(b);
     b.last = now;
     if (now < b.told + 60.0f) return;
     b.told = now;

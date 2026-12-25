@@ -61,7 +61,7 @@ u8 InGameInterface_ApplyPendingInterface(InGameInterface* self, s32 arg1, Plane*
                 }
                 return 1;
             }
-            exe::FrontEndScreens_SetLevel1Set(41, 73, 68);
+            exe::FrontEndScreens_SetLevel1Set(41, 73, 68, 53, 0);
             exe::GameInputContexts_PushLevel(g_E188A8, 4, 17, 18, 12, 11, 0);
             child_0 = self->field_104.field_0.get();
             soundReference = &self->field_104;

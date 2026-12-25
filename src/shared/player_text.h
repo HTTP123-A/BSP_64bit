@@ -67,6 +67,22 @@ inline void expand(const Unit* format, std::size_t length, std::size_t count, Ch
     }
 }
 
+// a text no table has that is really the name of a table entry: "missionglobals.mk_okin_dlg_s1b", "FE.opt_game", or what the game makes of a message the
+// loaded message map does not have, "<missionglobals...>". The player would read the name itself: the log says so and the flight judge fails
+// (tools/linuxfly/player/text_judge.py). One word, letters first, a dot, at least three more characters: "U.S.S", "No.2", "20.15" are texts.
+inline bool looksLikeKey(const char* s, std::size_t n) {
+    if (n > 2 && s[0] == '<' && s[n - 1] == '>') { ++s; n -= 2; }
+    const auto letter = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); };
+    std::size_t dot = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+        if (s[i] == '.' && !dot) dot = i;
+        else if (!letter(s[i]) && !(s[i] >= '0' && s[i] <= '9') && s[i] != '_' && s[i] != '.' && s[i] != '-') return false;
+    }
+    if (dot < 2 || dot + 4 > n || !letter(s[0]) || s[n - 1] == '.') return false;
+    for (std::size_t i = dot + 1; i < n; ++i) if (letter(s[i])) return true;
+    return false;
+}
+
 // the text in English with its values, for the log
 inline std::string inEnglish(const std::string& s) {
     const Pieces p = piecesOf(s.data(), s.size());

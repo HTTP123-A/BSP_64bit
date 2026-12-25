@@ -13,7 +13,7 @@ import csv, os, re, sys
 
 from PIL import Image, ImageDraw
 
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.environ.get('BSP_REPO') or os.path.dirname(os.path.dirname(HERE))
 STAGE = os.environ.get('BSP_STAGE_OUT') or HERE
 GAME = os.environ.get('BSP_GAME') or r'C:\BSP\BSP_Source\out\game'
 OUT, BEFORE, INPUT = (os.path.join(STAGE, d) for d in ('overlay', 'before', 'bombsight_input'))

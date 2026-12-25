@@ -154,7 +154,5 @@ src/x64/clean/own/weapons/shell_kinds.h	SAP	abbreviation of a shell kind, the sa
 src/x64/clean/own/menu/options/perf_overlay_option.cpp	Local\BSP_PERF_SHOW_%u	name of the event shared with the renderer, never shown
 src/x64/clean/own/menu/options/video_page.cpp	 (grey)	mark of a greyed row in the log line "video_page: page N rows"
 src/x64/clean/own/weapons/bomb_sight.cpp	 %d: %.0f right %.0f back %.0f up;	part of the line "bomb_sight: formation" of the log, never on the screen
-src/x64/clean/own/weapons/bomb_sight.cpp	bomb sight	name in the log line "mission end"
 src/x64/clean/own/menu/loadout_line.cpp	Support Manager	name in the log line "loadout_line: .. update wrapped", never shown
 src/x64/clean/own/menu/loadout_line.cpp	Power-up Manager	name in the log line "loadout_line: .. update wrapped", never shown
-src/x64/clean/own/menu/aids/aa_aids.cpp	aa aids	name in the log line "mission end"

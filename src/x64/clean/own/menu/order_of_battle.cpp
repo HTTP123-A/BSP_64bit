@@ -12,6 +12,7 @@
 //                   and, when the page changed, the "order_of_battle layout" line: every rectangle as drawn + the verdict of oob::layoutFault
 //   afterArrows()   the arrows (5162B0 puts them beside every row from the rows' places) of hidden rows hidden too
 // The rules and the numbers: order_of_battle_rules.h (offline test: tests/order_of_battle/run.py --plant).
+#include "own/shared/mission_end.h"
 #include "menu.h"
 #include "order_of_battle_rules.h"
 #include "../planes/airgroup.h"
@@ -102,6 +103,7 @@ struct Plan {
     int titleRow[3] = {-1, -1, -1};                        // the first row of each section (fixed, changeable, bonus), -1 = no section
 };
 Plan g_plan;
+const ::game::mission_end::Registered kPlanEnd("order of battle", nullptr, +[] { g_plan = {}; });
 
 Widget* rowWidget(u32 node) { return object<Widget>(node + 8); }
 float localY(Widget* w) { return call<const Vec3*>(exe::fn::hud::BSP_GuiWidget_GetLocalPosition, w)->y; }

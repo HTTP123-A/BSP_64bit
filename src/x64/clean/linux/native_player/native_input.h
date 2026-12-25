@@ -27,5 +27,6 @@ void setPadOpen(PadOpen f, int (*instanceOf)(void* controller));
 using RumbleFn = void (*)(void* controller, uint16_t low, uint16_t high);
 void setRumble(RumbleFn f);
 uint32_t padSet(uint32_t slot, const void* xinputVibration);              // XInputSetState; 1167 for an empty slot
+void padEnable(bool on);
 void hold(bool on);                                                        // true: keys, mouse and pads reach nobody (xlive profile screen, as imp_live.cpp hold)
 }  // namespace native::input

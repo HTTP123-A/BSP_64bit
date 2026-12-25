@@ -7,6 +7,7 @@
 //   3. Each gun takes the last target in the list that it accepts (in its arc and range, a free line of fire).
 // Ours: [aa] spread (weapons/aa/aa_rules.h) shares the planes among the AA guns, [ddshore] (dd_shore.h) lets dual-purpose guns that bombard the shore take
 // the planes that attack first.
+#include "own/shared/mission_end.h"
 #include "gunnery_ai.h"
 #include "gunnery_candidates.h"
 #include "dd_shore.h"
@@ -16,6 +17,7 @@
 
 namespace ai_gunnery_step {
 namespace {
+const ::game::mission_end::Registered kTraceEnd("shore tally", nullptr, +[] { ddshore::tally().clear(); });
 using namespace ::game;
 using namespace ::game::ai;
 namespace fn = ::game::exe::fn;

@@ -1,16 +1,21 @@
 """faultsim.py - flight data -> fault sim cases (16.12.2026). Every failure seen in flight is reproduced here before it is fixed, and the fix is proven here.
   python tools/faultsim/faultsim.py ingest DIR [BUILD]   DIR = MOD\\agents\\sub\\faultsim_data\\<build> (or any tour folder): reads guest64.log (STOP, guest fault,
         the clean: chain of our rows, guest return addresses, registers), probe.txt, boot\\captures\\cap_*.bin; writes DIR\\fs_cases.tsv and sends captures +
-        cases to big (~/bsp_ci/agents/faultsim/ingest/<build>/)
+        cases to the judge machine (~/bsp_ci/agents/faultsim/ingest/<build>/)
   python tools/faultsim/faultsim.py list DIR             the cases of an ingested flight
-  python tools/faultsim/faultsim.py repro DIR CASE [N]   runs one case on big: the rows of the failure chain (and every captured row for "cap" cases) in the
+  python tools/faultsim/faultsim.py repro DIR CASE [N]   runs one case there: the rows of the failure chain (and every captured row for "cap" cases) in the
         guarded-heap judge, starting from the flight's captured states when there are any (ORA_CAPTURE), else from made-up states; prints verdicts and heap findings
 Case kinds: stop (STOP line: heap free failure, missing import ...), fault (guest fault C0000005), cap (a captured row: replay of its real calls).
 Capture switch for the gates: put boot\\capture_calls.txt beside the program (see src/x64/clean/capture_calls.cpp), e.g. the lines  *  per=3  mb=512"""
 _OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import sys, os, re, glob, subprocess, shutil
-H = os.path.dirname(os.path.abspath(__file__)); UB = r'C:/BSP/Battlestation Pacifics/MOD/tools/autotest/ub.sh'; BASH = r'C:\Program Files\Git\bin\bash.exe'
-def ub(cmd, *files): return subprocess.run([BASH, UB, 'big', 'faultsim', cmd, *[f.replace('\\', '/') for f in files]], capture_output=True, text=True, errors='replace').stdout
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(H, 'gate')); import judge_host
+def ub(cmd, *folders):   # 25.12: FOLDERS go to the judge machine (gate/judge_host.py), then CMD runs there
+    for d in folders:
+        r = judge_host.put([(os.path.join(d, x), os.path.basename(d) + '/' + x) for x in sorted(os.listdir(d))], judge_host.R)
+        if r.returncode: raise SystemExit('faultsim: upload failed: ' + r.stderr[-200:])
+    return judge_host.ssh('cd %s\n%s' % (judge_host.R, cmd)).stdout
 def parse_log(p):
     L = open(p, encoding='latin1', errors='replace').read().split('\n'); cases = []
     for i, l in enumerate(L):
@@ -55,7 +60,7 @@ def ingest(d, build=None):
     for k, cp in enumerate(caps): shutil.copy(cp, tmp + '/cap_%d.bin' % k)
     shutil.copy(out, tmp + '/cases.tsv')
     r = ub('rm -rf ingest/%s; mkdir -p ingest; mv fs_ingest_%s ingest/%s; ls ingest/%s | wc -l' % (build, build, build, build), tmp)
-    print('%s: %d logs, %d probe files, %d capture files (%d rows captured), %d cases -> %s ; on big: ingest/%s (%s files)' % (build, len(logs), len(probes), len(caps), len(capvas), len(rows), out, build, r.strip()))
+    print('%s: %d logs, %d probe files, %d capture files (%d rows captured), %d cases -> %s ; there: ingest/%s (%s files)' % (build, len(logs), len(probes), len(caps), len(capvas), len(rows), out, build, r.strip()))
 def cases(d):
     d = home(d); p = os.path.join(d, 'fs_cases.tsv')
     return {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and l[0] != '#'}

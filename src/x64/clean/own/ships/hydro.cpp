@@ -16,6 +16,7 @@
 // death the ship's fate (even, capsize, bow or stern first) is decided once; heel2 stands the hull at that pose and a flooded ship loses speed in drive.
 // A submarine under water keeps the game's flood torque (its dive owns the pitch there).
 // Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
+#include "own/shared/mission_end.h"
 #include "hydro.h"
 #include "leak_curve.h"
 #include "../shared/geometry.h"
@@ -533,6 +534,12 @@ float yawOfHelm(HullBody* controller, Ship* ship, float wanted) {
 // step (= the fewer frames per second). So the share that is left of what was set is measured per ship, and the spin is set that much higher.
 struct SpinState { float set, share; };
 ShipMemory<SpinState> spinStates;
+const ::game::mission_end::Registered kHydroEnd("hull motion", nullptr, +[] {
+    sinkingStates.clear();
+    turnLossStates.clear();
+    accelStates.clear();
+    spinStates.clear();
+});
 float spinFor(HullBody* controller, Ship* ship, float left, float wanted, float seconds) {
     constexpr float kLeastShare = 0.75f, kLeastSpin = 0.003f, kLearnRate = 2.0f;   // a ship that something holds (a shore, another hull) does not push harder and harder
     const float damping = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(bodyOf(controller)->motion.get()) + 188);   // hex 0xBC: spinDamping of the physics' Motion

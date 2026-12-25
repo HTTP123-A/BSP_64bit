@@ -7,6 +7,7 @@
 // ([v] ocean_v5=1, ocean_v5_wake=1, ocean_v5_splash_foam=1). Read only: nothing of the game is written. No allocation after start.
 #include "../shared/owners.h"
 #include "splash_foam.h"
+#include "own/shared/mission_end.h"
 #include "../shared/game.h"
 #include "../../../renderer/src/host_dx11/splash_foam_packet.h"
 #include <atomic>
@@ -41,6 +42,11 @@ struct Pending {
     u32 count = 0;
 };
 Pending& pending() { static Pending p; return p; }
+const ::game::mission_end::Registered kMissionEnd("splash_foam", nullptr, +[] {
+    auto& queue = pending();
+    std::lock_guard guard(queue.lock);
+    queue.count = 0;
+});
 std::atomic<unsigned> g_sent{0}, g_dropped{0};
 u32 g_packets = 0, g_refused = 0, g_update = 0;
 bool g_told = false;

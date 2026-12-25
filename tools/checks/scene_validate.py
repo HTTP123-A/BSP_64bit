@@ -431,7 +431,7 @@ def generated(data, languages):
         src = layer['rd'](layer['lua_src'](m))
         data.over[layer['lua_rel'](m).lower()] = layer['staged_lua'](m, src)
         template = 'universe/scenes/' + m['template'].lower() + '.scn'
-        yield layer['scn_rel'](m).lower(), layer['scene_text'](m, data.text(template))
+        yield layer['scn_rel'](m).lower(), layer['scene_text'](m, data.text(template), lambda s: data.text('universe/scenes/' + s.lower() + '.scn'))      # the scene whose light a mission takes (donor)
 
 
 def old_terrain(folder, root):

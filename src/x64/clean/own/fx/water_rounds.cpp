@@ -9,6 +9,7 @@
 #include "../shared/owners.h"
 #include "water_rounds.h"
 namespace effects { bool loadedEffect(void* kindSlot, int number); }   // own/effects/part_kinds.cpp: Effects[number] if this mission loaded it
+#include "own/shared/mission_end.h"
 #include "../shared/game.h"
 #include "../shared/containers.h"
 #include <atomic>
@@ -58,6 +59,11 @@ struct Cuts {
     int count = 0;
 };
 Cuts& cuts() { static Cuts c; return c; }
+const ::game::mission_end::Registered kMissionEnd("water_rounds", nullptr, +[] {
+    auto& queue = cuts();
+    std::lock_guard guard(queue.lock);
+    queue.count = 0;
+});
 int readBubbleEffect() {                                                  // clean\replace.ini: water_rounds_bubbles=N (0 = no puffs), read once as replace.cpp reads it
     int number = kDefaultBubbleEffect;
     if (FILE* f = _fsopen("clean\\replace.ini", "r", 0x40)) {

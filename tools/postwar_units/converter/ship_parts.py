@@ -241,14 +241,14 @@ def vnormals(P, T):
     return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
 
 
-def wreck(ep, plane, H, fz_box, uv_scale=5.0):
-    """crushed / leaning / dented copy of the intact part (top lowered to 65 %, leans to port by up to 22 % of its height, pitched aft,
+def wreck(ep, plane, H, fz_box, uv_scale=5.0, lean=0.22):
+    """crushed / leaning / dented copy of the intact part (top lowered to 65 %, leans to port by up to `lean` of its height, pitched aft,
     smooth dents up to 0.15 m that fade to 0 at the deck so the base stays on the deck), without the debris box; triplanar UVs for destroyed.dds."""
     m = box_parts(ep, np.asarray(fz_box[0], float), np.asarray(fz_box[1], float))[0] if fz_box is not None else ep
     if len(m['T']) == 0: return m
     a, b = plane; P = m['P'].copy(); h = np.maximum(P[:, 1] - (a + b * P[:, 2]), 0); r = np.clip(h / max(H, 1e-3), 0, 1.5)
     P[:, 1] = (a + b * P[:, 2]) + h * (1 - 0.35 * r)
-    P[:, 0] += -0.22 * H * r ** 2
+    P[:, 0] += -lean * H * r ** 2
     P[:, 2] += -0.06 * H * r ** 2
     P += _field(m['P'], 0.15) * np.clip(h / 1.0, 0, 1)[:, None]
     T = np.asarray(m['T'], int); N = vnormals(P, T)

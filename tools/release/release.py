@@ -16,7 +16,8 @@ import bundle, flights, grades, kit, linux
 from kit import cfg, git, refuse
 STEPS = ('tree', 'player', 'freeze', 'pack', 'imports', 'gate')
 PICK = 'until:profile: screen open:120;w:2;key:13;until:signed in as:30;w:4;key:13;until:MISSION start:180'
-MSL = PICK + ';until:MISSION played 10.0 s:240;w:3;key:53;w:1;key:71;w:2;key:88;w:2;click:1500;w:4;click:1500;w:2;key:54;w:2;key:88;w:2;click:1500;w:4;click:1500;w:2;key:9;w:2;key:9;until:MISSION RESULT:240'
+# 25.12: SAMs first (they take an aircraft by themselves), then T = the target under the crosshair (X until 22.12) and the anti-ship shots: without a target they are refused now
+MSL = PICK + ';until:MISSION played 10.0 s:240;w:3;key:54;w:2;click:1500;w:4;click:1500;w:3;key:53;w:1;key:71;w:2;key:84;w:2;click:1500;w:4;click:1500;w:2;key:9;w:2;key:9;until:MISSION RESULT:240'
 FLIGHTS = {'smoke': ('IJN12', 60, '', None), 'usn10': ('USN10', 170, '', grades.usn10), 'msl3': ('TRN9', 75, MSL, grades.msl3)}
 # the fixed flights of every release that are scripts of their own (tools/win4060/flights/NAME.sh: own package, own judge, one summary line "NAME PASS|FAIL ...")
 # kind: (script, its arguments after the package, W4060_SPEED unless the caller set one). W4060_BURST passes through as it is. 21.12: battles on win4060 at 4x (same verdict and sinks as 1x).

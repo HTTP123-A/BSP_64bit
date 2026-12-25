@@ -3,15 +3,20 @@
 // addresses of their locals to the game), a dispatcher that reaches the rows of the included files by themselves, and stubs for the rest.
 //   #include "guest_test.h"            first
 //   #include "../../own/....cpp"       the unit under test
+//   together(8, 2000, [&](int thread, int round) { ... })   the same rows from several threads at once, each with a guest stack and registers of its own
 //   TEST("what must hold") { u32 a = block(0x838); stub(0x46CF40, [](Cpu& c) { c.eax = 1; }); ... CHECK(x == 1); }
 // A call of a game function without row or stub ends the test with its address. One process = one test (run.py), so a fault names its test.
 #pragma once
 #define K3_VIA_DISPATCHER
+#include <atomic>
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <mutex>
+#include <thread>
+#include <vector>
 #include <map>
 #include <pthread.h>
 #include <string>
@@ -34,7 +39,9 @@ inline std::function<void(Cpu&)> stubsOf(u32 function) { return stubs()[function
 inline int logged = 0; inline std::string lastLog;                         // glog lines
 constexpr u32 kRoom = 0x30000000, kRoomBytes = 0x4000000;                 // blocks: poisoned until block() gives them out
 inline u32 used = kRoom + 0x1000;
+inline std::recursive_mutex& heapLock() { static std::recursive_mutex m; return m; }
 inline u32 block(u32 bytes) {                                             // zeroed; 64 bytes before and after it are poisoned
+    const std::lock_guard<std::recursive_mutex> hold(heapLock());
     const u32 at = used; used += ((bytes + 15) & ~15u) + 64;
     if (used > kRoom + kRoomBytes) { printf("the test asks for too much memory (%u)\n", bytes); exit(3); }
     ASAN_UNPOISON_MEMORY_REGION(reinterpret_cast<void*>(uintptr_t(at)), bytes);
@@ -42,9 +49,10 @@ inline u32 block(u32 bytes) {                                             // zer
     return at;
 }
 inline std::map<u32, u32>& sizes() { static std::map<u32, u32> s; return s; }
-inline u32 take(u32 bytes) { const u32 a = block(bytes); sizes()[a] = bytes; return a; }   // the game's heap: give() makes the block unreadable
+inline u32 take(u32 bytes) { const std::lock_guard<std::recursive_mutex> hold(heapLock()); const u32 a = block(bytes); sizes()[a] = bytes; return a; }   // the game's heap: give() makes the block unreadable
 inline void give(u32 at) {
     if (!at) return;
+    const std::lock_guard<std::recursive_mutex> hold(heapLock());
     const auto f = sizes().find(at);
     if (f == sizes().end()) { printf("FAIL give back of %08X, which is no block (or a second time)\n", at); fflush(stdout); abort(); }
     ASAN_POISON_MEMORY_REGION(reinterpret_cast<void*>(uintptr_t(at)), f->second); sizes().erase(f);
@@ -69,6 +77,26 @@ inline void* place(u32 at, u32 bytes) {
     return p;
 }
 inline const char* wanted = nullptr;
+// 25.12 (USN09, a table of the bomb sight without a lock): the workers of the frame run one hook for several objects at once. Every thread starts its rounds together
+// with the others; a table that is not safe is read in pieces, used after its memory moved (the sanitizer names it) or gives a wrong answer (CHECK). No proof: a race
+// can be missed, so a plant without the lock must be caught (plants.tsv)
+inline void together(int threads, int rounds, const std::function<void(int, int)>& work) {
+    constexpr u32 kHost = 0x24000000, kGuest = 0x2A000000, kEach = 0x200000;
+    static const bool laid = [] { place(kHost, 16 * kEach); place(kGuest, 16 * kEach); return true; }(); (void)laid;
+    struct Job { int n, rounds; const std::function<void(int, int)>* work; std::atomic<int>* ready; int threads; };
+    std::atomic<int> ready{0}; std::vector<Job> jobs(threads); std::vector<pthread_t> ids(threads);
+    for (int i = 0; i < threads; ++i) {
+        jobs[i] = {i, rounds, &work, &ready, threads};
+        pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstack(&a, reinterpret_cast<void*>(uintptr_t(kHost + i * kEach)), kEach);   // low, as the game's threads
+        if (pthread_create(&ids[i], &a, [](void* p) -> void* {
+            const Job& j = *static_cast<Job*>(p); x32::cur()->esp = kGuest + (j.n + 1) * kEach - 0x1000; x32::g_fs = block(16);
+            j.ready->fetch_add(1); while (j.ready->load() < j.threads) std::this_thread::yield();
+            for (int r = 0; r < j.rounds; ++r) (*j.work)(j.n, r);
+            return nullptr; }, &jobs[i])) { puts("no thread"); exit(3); }
+        pthread_attr_destroy(&a);
+    }
+    for (pthread_t t : ids) pthread_join(t, nullptr);
+}
 inline void* body(void*) {
     static Cpu dummy; (void)dummy;
     x32::cur()->esp = 0x2FFF0000u - 0x10000u; x32::g_fs = block(16);
@@ -77,7 +105,7 @@ inline void* body(void*) {
 }
 }
 namespace x32 {
-Cpu* cur() { static Cpu c{}; return &c; }
+Cpu* cur() { static thread_local Cpu c{}; return &c; }
 thread_local u32 g_fs = 0;                                                // where the rows keep their chain of handlers: body() gives it a place
 void glog(const char* f, ...) { char b[1024]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); ++guest_test::logged; guest_test::lastLog = b; }
 void gstop(Cpu*, const char* f, ...) { va_list a; va_start(a, f); printf("STOP "); vprintf(f, a); va_end(a); printf("\n"); fflush(stdout); _Exit(4); }

@@ -5,6 +5,7 @@
 #include "../shared/owners.h"
 #include "scene_walk.h"
 #include "visibility.h"
+#include "../mission/worlds_ended.h"
 #include "sprite_bounds.h"
 #include <unordered_map>
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -92,6 +93,12 @@ void append(Cpu& c, EntryList& list, DrawEntry& entry, u32 reserve, s32 least) {
 bool unitShader(const Shader& shader) {
     struct Seen { const Shader* shader; bool unit; };
     static thread_local Seen seen[256]{};
+    static thread_local uint32_t shaderWorld;
+    const auto world = ::mission_end::worldsEnded.load();
+    if (shaderWorld != world) {
+        for (auto& entry : seen) entry = {};
+        shaderWorld = world;
+    }
     Seen& slot = seen[(reinterpret_cast<uintptr_t>(&shader) >> 4) & 255];
     if (slot.shader != &shader) slot = {&shader, shader.name && ::scale_fire::unitMaterial(shader.name.get(), shader.nameLength)};
     return slot.unit;
@@ -225,7 +232,12 @@ const game::MeshLevel* stableLevel(const Walk& walk, const Look& look, const Mes
     if (!look.node || levels.size() < 2) return found;
     struct Choice { const Mesh* mesh; size_t index; };
     static thread_local std::unordered_map<const Camera*, std::unordered_map<const Node*, Choice>> views;
-    if (views.size() > 64) views.clear();
+    static thread_local uint32_t viewWorld;
+    const auto world = ::mission_end::worldsEnded.load();
+    if (viewWorld != world || views.size() > 64) {
+        views.clear();
+        viewWorld = world;
+    }
     auto& history = views[walk.sizeCamera.get()];
     if (history.size() > 65536) history.clear();
     auto& last = history[look.node];

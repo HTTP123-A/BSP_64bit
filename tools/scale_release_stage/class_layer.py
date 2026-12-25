@@ -20,6 +20,7 @@ STAGE = os.environ.get('BSP_STAGE_OUT') or HERE
 GAME = os.environ.get('BSP_GAME') or r'C:\BSP\BSP_Source\out\game'
 OUT, BEFORE, INPUT = (os.path.join(STAGE, d) for d in ('overlay', 'before', 'classes_input'))
 LAYER, TSV, AUTO = 'classes', 'classes_changes.tsv', 'scripts/datatables/autoload/'
+OWN_VALUES = {AUTO + 'zz_zz_gun_arcs.lua'}      # measured on each class's own model after this layer: a restored class and its sister differ there on purpose (gunarcs_stage_layer.py checks them)
 NEW = AUTO + 'zz_restored_classes.lua'
 
 
@@ -173,7 +174,7 @@ def run_classes(data):
     """C3: every file of the autoload folder in the order of the names, then the restored classes against their sisters"""
     if not vm(): return ['C3 no Lua VM (BSP_LUA)']
     with tempfile.TemporaryDirectory(prefix='classes_') as d:
-        d = d.replace('\\', '/'); names = data.names('scripts/', '.lua'); order = ['scripts/fundamentals.lua', 'scripts/global/luamw_init.lua', *('scripts/datatables/%sglobals.lua' % n for n in ('', 'ship', 'plane'))] + [n for n in names if n.startswith(AUTO)]; rows = []
+        d = d.replace('\\', '/'); names = data.names('scripts/', '.lua'); order = ['scripts/fundamentals.lua', 'scripts/global/luamw_init.lua', *('scripts/datatables/%sglobals.lua' % n for n in ('', 'ship', 'plane'))] + [n for n in names if n.startswith(AUTO) and n not in OWN_VALUES]; rows = []
         for k, n in enumerate(['gamemode.lua', 'unlocks.lua'] + [n for n in names if '/missions/' not in n]):
             wr('%s/%d.lua' % (d, k), data.text(n)); rows.append('["%s"]="%s/%d.lua"' % (n, d, k))
         want = ','.join('[%d]={sister=%d,want={["[Comment]"]="%s",%s}}' % (i, s, n, ','.join('["%s"]=%s' % (''.join('[%s]' % k for k in p), '"\\0nil"' if v is None else lua(v)) for p, v in vals)) for i, (n, s, vals) in RESTORED.items())

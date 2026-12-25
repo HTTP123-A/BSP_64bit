@@ -276,6 +276,9 @@ constexpr u32 kClassId = offsetof(exe_fields::VehicleClass, number);
 // place i and never reads the rest. Our posts take those places first; only then new ones are pushed.
 bool intact(const ClassPlan& p, u32 cls) { return recordCount(cls) == p.total && placeCount(cls) == std::max(p.total, p.points); }
 const ClassPlan* planOf(u32 cls) {
+    static u32 knownClasses = 0;
+    const u32 ended = ::mission_end::classesEnded.load();
+    if (knownClasses != ended) { g_classes.clear(); knownClasses = ended; }
     const auto it = g_classes.find(cls);
     if (it == g_classes.end() || it->second.id != at<s32>(cls + kClassId)) return nullptr;
     return intact(it->second, cls) ? &it->second : nullptr;
@@ -1267,6 +1270,8 @@ Cost g_costSaid;                                                           // si
 // by then (25.12, PRCP06 with burning ships > PRCP02). The ships are gone too, so all that is kept by a ship's address goes.
 void missionEnds() {
     std::lock_guard<std::recursive_mutex> hold(g_lock);
+    g_ticked = false;
+    g_rowMissingSaid = 0;
     int effects = 0;
     for (const auto& [ship, f] : g_fireShips) for (int h = 0; h < fire_team::kMostHoses; ++h) effects += f.effectCount[h];
     g_groups.clear(); g_ships.clear(); g_paths.clear(); g_ranker = Ranker{}; g_cap = Cap{};

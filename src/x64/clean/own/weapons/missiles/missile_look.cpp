@@ -8,6 +8,7 @@
 // Threads: step() runs in job wave 3 of the fixed step, where the game itself starts the effect of the motor (Rocket_AirStep -> 809F20 -> 6E1CD0; the
 // trails of bullets are made in a job too, 6E7250): making and stopping an effect take the game's effect lock (866440). picture() runs in the interpolation job
 // before the picture; the walk over the scene and the jobs of the particles come after it, so levels and marks are written while nobody reads them.
+#include "own/shared/mission_end.h"
 #include "../../camera_input/lens.h"
 #include "../../exe/addresses.h"
 #include "../../mission/day_clock.h"
@@ -315,6 +316,9 @@ void end(uint32_t rocket) {                                              // noth
     const std::lock_guard<std::mutex> guard(taking);
     s = Shot{};
 }
+const ::game::mission_end::Registered kLookEnd("missile pictures", +[] {
+    for (const Shot& shot : shots) if (shot.rocket) end(shot.rocket);
+});
 const bool isHeard = [] {
     onStep.store(step, std::memory_order_release);
     onPicture.store(picture, std::memory_order_release);

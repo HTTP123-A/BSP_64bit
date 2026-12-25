@@ -1101,10 +1101,10 @@ void tendFleets(float now) {
         ++it;
     }
 }
+float g_lastMerge = 0;
 void autoMerge(float now) {
-    static float last = 0;
-    if (!config().autoMerge || now - last < 10.0f) return;
-    last = now;
+    if (!config().autoMerge || (now >= g_lastMerge && now - g_lastMerge < 10.0f)) return;
+    g_lastMerge = now;
     const int ps = playerSide();
     const u32 pu = playerUnit();
     std::vector<tactics::GroupView> views;
@@ -1237,6 +1237,9 @@ void logBombers(float now) {
 float g_last = -1, g_nextDecision = 0, g_nextFleet = 0;
 void reset() {
     g_state.clear(); g_hurt.clear(); g_closedUp.clear(); g_air.clear(); g_fleets.clear(); g_bombers.clear(); tactics_range::clear();
+    g_seen.clear(); g_index.clear(); g_groups.clear(); g_peers.clear(); g_peerIndex.clear(); g_company.clear();
+    for (auto& side : g_known) side.clear();
+    g_lastMerge = 0;
     g_mark = 0; g_nextDecision = 0; g_nextFleet = 0; g_missionStart = -1; g_testDone = 0;
 }
 const mission_end::Registered kMissionEnd("aitactics", nullptr, +[] { reset(); g_last = -1; });   // the clock runs on over RESTART MISSION: the test in step() does not see it
@@ -1245,7 +1248,7 @@ void step() {
     const Game* game = owners::game<Ref<Game>>().get();
     if (!game || !game->world) return;
     const float now = gameTime();
-    if (now < g_last - 0.5f) { reset(); say("aitactics: the mission clock went back (a new mission or a load): state cleared"); }
+    if (now < g_last) { reset(); say("aitactics: the mission clock went back (a new mission or a load): state cleared"); }
     g_last = now;
     if (g_missionStart < 0) g_missionStart = now;
     const Config& cfg = config();

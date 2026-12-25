@@ -344,7 +344,7 @@ static void summary() {
     Log("hull decals: moving parts: %llu draws with parts that moved (%llu part poses with marks, %llu left out), %llu draws without any mark on them, %llu before their mesh was read; meshes read %u (%u different, %u again, %u forgotten), refused %u, %.1f MB -> BSPCHECK hull_mesh %s; "
         "marks tested against a part %llu, taken over between levels of detail %llu", (unsigned long long)g_partDraws, (unsigned long long)g_partGroups, (unsigned long long)g_partLeft, (unsigned long long)g_partSkipped,
         (unsigned long long)g_partUnknown, g_meshRead, (unsigned)g_meshes.size(), g_meshAgain, g_meshForgot, g_meshRefused, g_geoBytes / 1048576.0, g_geoFull ? "FAIL" : "ok", (unsigned long long)tests, (unsigned long long)taken);
-    Log("hull decals: %llu ship draws whose vertex shader gave no place, %u shaders without it -> BSPCHECK hull_place %s", (unsigned long long)g_noPlace, thin::g_placeFailed, g_noPlace || thin::g_placeFailed ? "FAIL" : "ok");
+    Log("hull decals: %llu ship draws whose vertex shader gave no place, %u shaders without it -> BSPCHECK hull_place %s", (unsigned long long)g_noPlace, thin::g_placeFailed.load(), g_noPlace || thin::g_placeFailed ? "FAIL" : "ok");
     if (g_v.hullDecalsProbe) Log("hull decals: shake meter: %llu ship frames without a hull reference (another ship within reach of the marks): %llu samples, most %.3f px, not in the two figures below; %llu draws before their triangles were read or refused",
                                  (unsigned long long)g_shake.noReference, (unsigned long long)g_shake.strange.samples, g_shake.strange.most, (unsigned long long)g_unmeasured);
     if (g_v.hullDecalsProbe) for (const ShakeStats* t : {&g_shake.hull, &g_shake.parts}) {

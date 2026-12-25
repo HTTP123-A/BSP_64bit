@@ -14,9 +14,9 @@ for p in range(o0,o0+0x8E1000):
         if t in(0xC0F700,0xBF9410): sites.append((p-o0+0x401000,t))
 # function starts: out_fn.txt of the register test
 starts=sorted(int(l,16) for l in open(sys.argv[1]))   # starts.txt (function starts of the register test), given on the command line
-reg={l.split('\t')[0]:l.rstrip('\n').split('\t')[1] for l in open('D:/BSP_k5/reg1/out_registered.txt')}
+reg={l.split('\t')[0]:l.rstrip('\n').split('\t')[1] for l in open('D:/BSP_work/k5/reg1/out_registered.txt')}
 win={}
-for l in open('D:/BSP_k5/reg1/out_rows.txt'):
+for l in open('D:/BSP_work/k5/reg1/out_rows.txt'):
     a,m,_,on=l.rstrip('\n').split('\t'); 
     if on=='1': win.setdefault(a,[]).append(m)
 res={}

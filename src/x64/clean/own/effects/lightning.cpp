@@ -1,5 +1,6 @@
 // lightning.cpp - thunderstorms: a storm shows one of seven ready-made models of a flash now and then, with a light that flickers (Storm);
 // a LightningModel makes its flashes itself: short branches that go on from each other, and a bolt down to the horizon below them.
+#include "own/shared/mission_end.h"
 #include "effect_parts.h"
 #include <utility>
 #include "own/shared/owners.h"
@@ -311,11 +312,11 @@ void forgetStorm(const void* storm) {
     g_thunder.drop(storm);
     weatherfx::g_flash.peak = 0.0f;
 }
+float lastFlashStep = -1.0f;
 void ageFlash(float seconds) {                                             // a storm may have models and pictures: once for each picture
-    static float last = -1.0f;
     const float now = global<float>(exe::var::gameTime);
-    if (now == last) return;
-    last = now;
+    if (now == lastFlashStep) return;
+    lastFlashStep = now;
     weatherfx::g_flash.age += seconds; ++weatherfx::g_flash.steps;
 }
 bool stepStormDelayed(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) {
@@ -345,6 +346,14 @@ constexpr float kFarPeak = 0.45f, kThunderPause = 3.0f, kThunderHeard = 1500.0f;
 float g_sinceThunder = kThunderPause;
 bool g_farThunder;                                                        // thunder_delay=0: sounds at once
 Vec3 g_farSound;
+const ::game::mission_end::Registered kStormEnd("lightning", nullptr, +[] {
+    g_struck = {};
+    g_thunder = {};
+    g_sinceThunder = kThunderPause;
+    g_farThunder = false;
+    lastFlashStep = -1.0f;
+    weatherfx::g_flash.peak = 0.0f;   // count and steps are process counters for the renderer
+});
 void stepAndDraw(LightningModel* model, const SceneNode* camera, float seconds) {
     stepLightning(model, 0, seconds);
     drawLightning(model);

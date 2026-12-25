@@ -4,6 +4,7 @@
 // a channel; sound=2: the same without a sound card. Engine ids = our handles (master group 1). Error numbers, vtable and headers: fmod_abi.h / fsb.h, copies from BSP_Source src/audio64.
 #include "imp.h"
 #include "../runtime/quit.h"
+#include "../runtime/frame_scope.h"
 #include "live.h"
 #define AU_FSB_MP3
 #include "audio/au_engine.h"
@@ -32,7 +33,7 @@ u32 g_ns, g_nc, g_ng, g_nd; std::atomic<u32> g_evstarts; u32 g_evs, g_speaker = 
 // ---- the mixer. Order of the locks: g_mx, then E->mu (EL). LoadSoundBytes takes E->mu itself
 au::Engine* E; int g_out; FILE* g_wav; double g_last;   // g_last: seconds, mixed up to there (sound=2)
 #define EL std::lock_guard el(E->mu)
-volatile bool g_stop; std::thread* g_th[2];   // g_th: the sound thread, the mixing thread of sound=2 (never freed: no join at exit when nobody called sound_stop)
+std::atomic<bool> g_stop{false}; std::thread* g_th[2];   // g_th: the sound thread, the mixing thread of sound=2 (never freed: no join at exit when nobody called sound_stop)
 // sound=2 meter (plan M4: sound on without a sound card): every 5 s of mixed sound its rms, peak and a hash of the samples (16 bit), the event
 // starts and channels so far, the peak before the master limiter (au_limiter.h) and its limited frames. m4_check.py reads it. (The buffer here is after the limiter.)
 void meter(const float* b, size_t n) {
@@ -201,6 +202,7 @@ u32 start_channel(u32 sh, bool paused) {   // lock held
 }
 // ---- event system object: words per slot (with this) from `ret N` of fmod_event.dll 4.18.4 (fmod_abi.h kEvSysArgs)
 template <int S> void evs(Cpu& c) {
+    const whose::Scope in(whose::Sound);                                  // a method of an object, no import: import_parts.h does not see it
     u32 r = OK;
     switch (S) {
         case EVS_GETSYSTEM: put(A(1), SYS); break;

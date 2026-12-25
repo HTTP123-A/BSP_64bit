@@ -23,7 +23,7 @@ static std::u16string shown(const std::string& s, const std::map<std::string, st
     return out;
 }
 int main() {
-    using text::playerText; using text::inEnglish;
+    using text::playerText; using text::inEnglish; using text::looksLikeKey;
     same("key of a text", std::to_string(text::literalKey("a", 1)), std::to_string(0xAF63DC4C8601EC8Cull));   // the published FNV-1a 64 value
     const std::string slot = playerText("Slot %1: rearming, ready in %2", {"3", "2:10"});
     same("bytes", slot, "Slot %1: rearming, ready in %2\x02" "3\x02" "2:10");
@@ -55,6 +55,11 @@ int main() {
     }
     same("no name in it", weapon("WEAPON: NO BOMBS ON BOARD"), "WEAPON: NO BOMBS ON BOARD");
     same("no room", weapon("WEAPON SELECTED: BOMBS (12)", 30), "WEAPON SELECTED: BOMBS (12)");
+    const auto key = [](std::string s) { return PLANT == 3 ? s[0] == '<' : looksLikeKey(s.data(), s.size()); };
+    for (const char* s : {"<missionglobals.mk_okin_dlg_s1b>", "missionglobals.mk_rplate_dlg_pocket", "FE.opt_game", "usn01.obj_p1", "FE.mtree_ww2okin_obj_p1.text"})
+        if (!key(s)) { ++g_bad; std::printf("FAIL the name of a text is not seen: %s\n", s); }
+    for (const char* s : {"", "<>", ".", "Go to the USS Phoenix!", "U.S.S", "No.2", "20.15", "B20.15", "St.Lo", "Yamato", "Sink her.", "<C Ptr>", "1.5 km", "Lt.Cmdr. Evans", "a.b", "1,234.567", "ended."})
+        if (key(s)) { ++g_bad; std::printf("FAIL a text taken for a name: %s\n", s); }
     std::printf("player_text: %s (%d wrong)\n", g_bad ? "FAIL" : "ok", g_bad);
     return g_bad != 0;
 }

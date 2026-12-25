@@ -31,8 +31,10 @@ _core = re.search(r'CORE=\$\{CORE:-\$HOME/bsp_ci/agents/faultsim/(core_\w+)\}', 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'judge')); import core_pin
 _BIG = _acc.R + '/'
 assert core_pin.check(_BIG + _core) == [], 'the default judge core %s must equal the tree lifter in every FLRET function' % _core
-assert core_pin.check(_BIG + 'core_g2e6daa8a7b7_1216') == ['00C083D5', '0125162A'], 'planted: the 16.12 core (lifted before c644657e9) must be refused'
-try: core_pin.require(_BIG + 'core_g2e6daa8a7b7_1216'); raise AssertionError('an old judge core was accepted')
+def _old_core(c, timeout=None):   # 25.12: planted without the old core on the judge machine: the 16.12 core (lifted before c644657e9) lacked one line of each FLRET function
+    import judge_host; _r = judge_host.ssh(c); _l = _r.stdout.split('\n'); return _R(_r.returncode, '\n'.join(_l[:len(_l) // 2] + _l[len(_l) // 2 + 1:]))
+assert core_pin.check(_BIG + _core, _old_core) == ['00C083D5', '0125162A'], 'planted: a core lifted by an older lifter must be refused'
+try: core_pin.require(_BIG + _core, _old_core); raise AssertionError('an old judge core was accepted')
 except SystemExit: pass
 import disk_space
 disk_space.selftest()                                                       # 21.12: the free space of big before an upload (planted full disks)
@@ -170,12 +172,12 @@ else:
                 _, _address, _name, *_ = _line.split('\t')
                 _names[_name] = '%08X' % int(_address, 16)
     # (22.12 H1 B2b: the observer chain 925C90 -> 696340 -> 695F90 became host code, own/shared/observers.cpp; the movie skip chain stands in:
-    # 4F8960 jumps to the movie skip AB04A0, written by hand (filmSkip), which jumps to the checked AB00C0)
-    _caller = _names['menu::fn_4F8960']
+    # 25.12: that chain is gone too, clearSubtitles walks its list by its size now. The thunk of the unit class reader stands in: one jump)
+    _caller = _names['script::VehicleClass_ReadLuaFieldsThunk']
     _chain = _ic[:-1] + [_caller]
     _ok = subprocess.run(_chain, capture_output=True, text=True)
     assert _ok.returncode == 0 and '0 without' in _ok.stdout, _ok.stdout
-    _lost = subprocess.run(_chain + ['--plant', _names['guiMovie::clearSubtitles']], capture_output=True, text=True)
+    _lost = subprocess.run(_chain + ['--plant', _names['script::BSP_VehicleClass_ReadLuaFields']], capture_output=True, text=True)
     assert _lost.returncode == 1 and _caller in _lost.stdout, _lost.stdout
     for _va in ('0050B440', '0050B730', '00A9E400', '00ABE1D0', '004A5B30', '0048A5A0'):
         assert not any(l.startswith(_va + '\t') for l in open(os.path.join(_here, 'iter_baseline.tsv'), encoding='utf-8')), _va + ' is fixed: it must not sit in iter_baseline.tsv'
@@ -214,7 +216,7 @@ for _t in ('getenv("ORA_PRESET")', '!ps || !*ps || g_search_', 'struct SG_ { SG_
 assert any(l.startswith('o4fs40\t') and 'patch_preset.py' in l for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8')), 'judge/o4fs.txt: the o4fs40 recipe lost patch_preset.py (merged into one line at B10.97)'
 # poison1219 19.12: the gate's judge carries the TREE's judge rules (judge_pin: objects dir = build_judge.sh default, SOURCE.txt = the tree's eps patches; 5 planted stale judges fail)
 import judge_pin as _jp; _jp_r = subprocess.run([_sys.executable, '-B', os.path.join(_here, 'judge_pin.py'), '--selftest'], capture_output=True, text=True); assert _jp_r.returncode == 0, 'judge_pin selftest: ' + _jp_r.stdout + _jp_r.stderr
-for _t in ("BJ = os.path.join(os.environ.get('TEMP', '.'), 'bj_%s.sh' % rev)", "bash bj_%s.sh %s 14 > /dev/null 2>&1", "PIN = judge_pin.problems(_bj, _jc, _src, _exp, judge_pin.starts_sum(_sf))", "    if PIN: okj = False"):
+for _t in ("BJ = os.path.join(os.environ.get('TEMP', '.'), 'bj_%s.sh' % rev)", "bash bj_%s.sh %s {n} > /dev/null 2>&1", "PIN = judge_pin.problems(_bj, _jc, _src, _exp, judge_pin.starts_sum(_sf))", "    if PIN: okj = False; _why1"):
     assert _t in g, 'gate.py lost the judge pin (U1 builds with the tree\'s build_judge.sh and checks it): ' + _t[:50]
 # poison1219: the fresh-memory poison rule of o4fs31 judges like for like (patch_poisonexe.py). Its rule lines must stay in the patch named by the recipe; the run proof
 # (plants M2 dropped isNil -> 71 rows flagged, M3 C++-only read of a fresh word -> 71 rows flagged, 0 excused; the 23 gate1095 rows equal) is in MOD/agents/claude2/poison1219/REPORT.md.
@@ -564,7 +566,9 @@ def _keepedge_plant():   # 21.12: the made-up edge edit (fs_edge_madeup) must dr
     body = new.split('fs_edge_madeup')[1]
     assert body.index('return kept_(w, 4); }), W.end());') < body.index('if (W.empty()) return;') and 'g_keep_skips +=' in body and 'ORA_KEEP_DBG' in body, 'patch_keepedge: fs_edge_madeup still edits a kept word (no kept filter before the pick)'
 _keepedge_plant()
-assert 'O=${O4FS:-$JD/o4fs57}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs57 (o4fs56 + patch_keepedge; the patch_keep texts below stay in it)'
+_rc58 = [l.rstrip('\n').split('\t')[2].split() for l in open(os.path.join(_here, '..', 'judge', 'o4fs.txt'), encoding='utf-8') if l.startswith('o4fs58\t')]
+assert len(_rc58) == 1 and _rc58[0] == _rc57[0] + ['patch_stopcounts.py'], 'o4fs.txt: o4fs58 must be o4fs57 + patch_stopcounts.py'
+assert 'O=${O4FS:-$JD/o4fs58}' in open(os.path.join(_here, '..', 'judge', 'build_judge.sh'), encoding='utf-8').read(), 'build_judge.sh: the default judge is not o4fs58 (o4fs56 + patch_keepedge; the patch_keep texts below stay in it)'
 for _t in ('if (kept_(a, (u32)e.bytes)) {', 'return kept_(w, (u32)e.bytes); }), W.end());', '&& !fixed_(z[0])) {', 'g_kept.clear();'):
     assert _t in _wread('tools', 'faultsim', 'judge', 'eps', 'patch_keep.py'), 'patch_keep.py lost its rule: ' + _t
 assert 'inline void keep(u32 at, u32 bytes) { g_kept.push_back({at, bytes}); }' in _wread('tools', 'faultsim', 'judge', 'starts', 'setup.h'), 'setup.h: keep() is gone'
@@ -720,7 +724,7 @@ _D19 = [   # file, text that must be there, old text (the plant; None = the line
     ('script/placing.cpp', 'for (uint32_t i = 0; i < count(); ++i) {', 'fire < unit->firesEnd.get(); ++fire'),
     ('script/devices.cpp', '(static_cast<uint32_t>(i) <= 4 ? squadron->planes[i].get() : nullptr)', 'for (const Ref<Plane>& plane : *squadron)'),
     ('script/devices.cpp', '    nameTrigger(trigger, function, hasFunction, name);\n    Unit* const unit = call.object(0);\n', 'nameTrigger(trigger, function, hasFunction, Text(call, 2));'),
-    ('script/mission.cpp', 'static_cast<uint32_t>(slot) * 4u)->get();', None),
+    ('script/mission.cpp', 'slot >= 0 && slot < kPlayers', None),   # 24.12 e6f2ea8ef: a slot outside the table answers nil (the exe read past it)
     ('script/screens.cpp', '    const Vec3 to = sceneCamera().world.place;\n    const Vec3& from = unit->place();\n', 'const Vec3 &from = unit->place(), &to = sceneCamera().world.place;'),
     ('script/units.cpp', 'return static_cast<float>(T(v.x) * inverse.right[2] + T(v.y) * inverse.up[2]', 'return speed(unit) + v.x * inverse.right[2]'),
     ('script/units.cpp', 'if (!(speed > 0.001)) return', 'if (!(speed > 0.001f)) return'),
@@ -893,17 +897,17 @@ def _reads_mod(g, w): return "weigh.known_links(" in g and "badrows.append(['LIN
 assert _reads_mod(_gm, _wm), 'the gate does not read MOD_CHANGES'
 assert not _reads_mod(_gm.replace("badrows.append(['LINK'", "pass  # ("), _wm) and not _reads_mod(_gm, _wm.replace('ok, why = deliberate(', 'ok, why = (False, ""); (')), 'planted: the MOD_CHANGES reading taken out is not caught'
 assert not _wg.known_links(open(os.path.join(_here, 'known.tsv'), encoding='utf-8').read(), _wg.mod_lines(open(os.path.join(_here, '..', '..', '..', 'src', 'x64', 'clean', 'MOD_CHANGES.tsv'), encoding='utf-8').read())), 'known.tsv points at a MOD_CHANGES line that is not there'
-def _asks(g): return all(x in g for x in ('weigh.new_rows(badrows', 'weigh.ledger(', "all stay red", 'HELD = new_', 'if l.split(\'\\t\')[0] not in HELD])', 'if SMALLTXT: verdict += SMALLTXT'))
+def _asks(g): return all(x in g for x in ('weigh.new_rows(badrows', 'weigh.ledger(', "all stay red", 'HELD = new_', 'if l.split(\'\\t\')[0] not in HELD])', 'verdict_text(), SMALLTXT'))
 _gw = open(os.path.join(_here, 'gate.py'), encoding='utf-8').read(); assert _asks(_gw), 'gate.py does not weigh the red rows of U3'
-for _x in ('weigh.ledger(', 'HELD = new_', 'if SMALLTXT: verdict += SMALLTXT'): assert not _asks(_gw.replace(_x, '')), _x
+for _x in ('weigh.ledger(', 'HELD = new_', 'verdict_text(), SMALLTXT'): assert not _asks(_gw.replace(_x, '')), _x
 _gt = open(os.path.join(_here, 'gate.py'), encoding='utf-8').read()
 for _t in ('ACC = _acc.marked(); knownrows -= ACC', "_okk, _txtk = _acc.check(BUILD)", "step('U3k', _okk, _txtk[:900])", "_acc.captured(l) if l.split('\\t')[0] in ACC"): assert _t in _gt, 'gate.py lost a part of step U3k: ' + _t
 # 20.12 U0: a tree without the commit of the last installed package is refused (planted: a tree beside it, an install line of something else behind it, a package whose commit nobody wrote down, an empty log)
 import gate_verdicts as _gv0
 _il = '20/12/2026 14:57 B10.101 (exe 339feb096a9c) -> out\\game.\n20/12/2026 22:36 B10.104b (exe d580f36224d3) -> out\\game.\n20/12/2026 22:40 BUNDLE6B_20261220: 20 replaced\n'; _ad = 'B10.101 b947c79b4 FAIL x\nB10.104b aaaaaaaaa FAIL x\nB10.104b 2e86b6190 FAIL x\n'
-assert _gv0.last_installed(_il, _ad) == ('B10.104b', '2e86b6190') and _gv0.contains_installed(_il, _ad, lambda c: c == '2e86b6190')[0]
+assert _gv0.last_installed(_il, _ad) == ('B10.104b', '2e86b6190') and _gv0.last_installed(_il + '24/12/2026 09:04 B20.11c (g6 layout, boot.exe bb62141e91c0) -> out\\game. x\n', _ad + 'B20.11c a19a6c594 INFRA x\n') == ('B20.11c', 'a19a6c594') and _gv0.contains_installed(_il, _ad, lambda c: c == '2e86b6190')[0]
 for _l, _d, _h in ((_il, _ad, lambda c: c != '2e86b6190'), (_il, 'B10.101 b947c79b4 FAIL x\n', lambda c: True), ('', _ad, lambda c: True)): assert not _gv0.contains_installed(_l, _d, _h)[0], 'a tree without the installed package passes'
-assert "step('U0', _ok0, _txt0)" in _gt and "if not _ok0: print('GATE REFUSED" in _gt and _gt.index("step('U0'") < _gt.index("run_L()"), 'gate.py: U0 must refuse before any work'
+assert "step('U0', _ok0, _txt0)" in _gt and "if not _ok0: finish('GATE REFUSED" in _gt and _gt.index("step('U0'") < _gt.index("run_L()"), 'gate.py: U0 must refuse before any work'
 # 21.12 (siege on map 11 crashed at A371A0): a pointer to an exe function must become a GuestFn. subst_guestfn.py reads the calling convention; a type without one ((*)()) stayed a raw jump
 # to an address where the 64-bit process has no code. Rule over every source that reaches the overlay; planted with the old line of coord.cpp.
 def _raw_exe_calls(text):
@@ -932,6 +936,8 @@ _gsrc = _wread('tools', 'faultsim', 'gate', 'gate.py')
 assert not _port_problems(_gsrc), _port_problems(_gsrc)
 assert _port_problems(_gsrc.replace("new = port.port(rel.replace('/', '\\\\'), data.decode('latin1')).encode('latin1')", "new = data")), 'planted: src/game without the SUBST rules must FAIL'
 import port_same as _ps; assert _ps.selftest() == 0
+import gate_linux as _gl; assert _gl.selftest() == 0   # 25.12: BSP_SRC of U1p must not reach the Linux host build
+import threads_gate as _tg; assert _tg.selftest() == 0   # 25.12: a table where threads meet with no thread test is named
 import select_changed as _sc; assert _sc.selftest() == 0   # 21.12 owner: the default gate judges changed rows (+ callers, suspicious, smoke); a changed row is in, an unchanged one out
 assert "os.environ.get('GATE_SEL') == 'changed' and P" in open(os.path.join(_here, 'fastlist.py'), encoding='utf-8').read() and "'GATE_SEL=changed ' if SEL == 'changed'" in open(os.path.join(_here, 'gate.py'), encoding='utf-8').read(), 'the gate no longer passes its changed selection to fastlist.py'
 print("test_rules port of src/game ok")

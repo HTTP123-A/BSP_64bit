@@ -8,7 +8,7 @@
 #        the verdict must then FAIL; the script turns that into "PLANT CAUGHT" (exit 0) or "PLANT MISSED" (exit 1).
 #        NP_PROFILE=1: count the translated targets of the frame; the verdict fails if any is left (default 0).
 #        LH_NAME (build folder on big, default linux_p), LH_CORE (core.a on big), NP_KEEP (runs kept on the A40, default 6),
-#        NP_OUT (where the logs come back, default /e/bsp_linux_native/a40/NAME).
+#        NP_OUT (where the logs come back, default /e/BSP_cold/old_roots/bsp_linux_native/a40/NAME).
 # Steps: (1) big links bsp_native_a40 in LH_NAME (native_run.sh must have built the host there) and refuses it if objdump shows a GLIBC_2.36+
 #        symbol; (2) ships it and the data it reads to a40 ~/bsp_farm/native_runs/cur (rsync of what changed; files equal to ~/bsp_farm/linux_native
 #        are hard links to them, not copies: /E is shared and nearly full); (3) runs under flock slot<N>.lock, nice 19, timeout; logs to
@@ -24,7 +24,7 @@ case "$MODE" in gpu|xvfb|both) ;; *) echo "MODE: gpu, xvfb or both"; exit 2;; es
 SLOT=${NP_SLOT:-0}; case "$SLOT" in 0|1|2) ;; *) echo "NP_SLOT: 0, 1 or 2"; exit 2;; esac
 PROF=${NP_PROFILE:-0}; case "$PROF" in 0|1) ;; *) echo "NP_PROFILE: 0 or 1"; exit 2;; esac
 PLANT=${NP_PLANT:-}; LH=${LH_NAME:-linux_p}; CORE="${LH_CORE:-\$HOME/bsp_ci/agents/faultsim/core_g2e6daa8a7b7_1216/core.a}"
-OUT=${NP_OUT:-/e/bsp_linux_native/a40/$NAME}; X="ssh -o BatchMode=yes -o ConnectTimeout=20"
+OUT=${NP_OUT:-/e/BSP_cold/old_roots/bsp_linux_native/a40/$NAME}; X="ssh -o BatchMode=yes -o ConnectTimeout=20"
 say() { echo "$(date +%T) $*"; }
 G=${G:-C:/BSP/g2d_wt}; read BIG A40 < $G/out/a40_ssh.txt || { say "INFRA: no $G/out/a40_ssh.txt (big = the jump host, the A40's alias there)"; exit 2; }
 rm -rf "$OUT"; mkdir -p "$OUT"

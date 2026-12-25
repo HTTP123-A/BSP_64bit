@@ -102,6 +102,11 @@ void padsCase() {
     uint16_t buttons; int16_t ly; std::memcpy(&buttons, s + 4, 2); std::memcpy(&ly, s + 10, 2);
     std::printf("pads: slot 0 answer %u, buttons %04X, left trigger %u, right trigger %u, left stick y %d; slot 1 answer %u\n", r, buttons, s[6], s[7], ly, native::input::padGet(1, s));
     expect(r == 0 && buttons == 0x1001 && s[7] == 255 && ly == -32767, "pads: XINPUT_STATE wrong (want A + dpad up = 1001, RT 255, LY -32767)");
+    native::input::padEnable(false);
+    expect(native::input::padGet(0, s) == 0, "disabled pad stays connected");
+    for (int i = 4; i < 16; ++i) expect(!s[i], "disabled pad must be neutral");
+    native::input::padEnable(true);
+    expect(native::input::padGet(0, s) == 0 && s[7] == 255, "enable restores trigger");
     expect(native::input::padGet(1, s) == native::input::kNotConnected, "pads: slot 1 connected");
     push(Event(0x654).put<int32_t>(8, 7)); pump();
     expect(native::input::padGet(0, s) == native::input::kNotConnected, "pads: removed pad still connected");
@@ -328,6 +333,13 @@ void rumbleCase() {
     push(Event(0x653).put<int32_t>(8, 5)); pump();
     expect(usr::padSet(0, vib) == 0 && last.ctl == reinterpret_cast<void*>(0x1005) && last.lo == 40000 && last.hi == 1000, "rumble: XInputSetState(0, 40000, 1000) must reach SDL_GameControllerRumble(controller, 40000, 1000)");
     expect(usr::padSet(1, vib) == native::input::kNotConnected, "rumble: slot 1 not connected");
+    native::input::padEnable(false);
+    expect(!last.lo && !last.hi, "disable must stop both motors");
+    const int stopped = last.n;
+    uint16_t pending[2] = {17, 23};
+    expect(usr::padSet(0, pending) == 0 && last.n == stopped, "disabled vibration stays pending");
+    native::input::padEnable(true);
+    expect(last.lo == 17 && last.hi == 23, "enable restores latest vibration");
     const int before = last.n;
     push(Event(0x200).put<uint8_t>(12, 13)); pump();
     expect(last.n == before + 1 && last.lo == 0 && last.hi == 0, "rumble: the motors must stop when the window loses the focus");

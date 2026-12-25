@@ -522,12 +522,13 @@ bool shipHasRoom(int32_t ownerNumber, int32_t vehicle) {
         RoomAsk* found = nullptr;
         RoomAsk* free = nullptr;
         for (RoomAsk& r : g_rooms) {
+            if (t < r.asked || t < r.at) r = RoomAsk{};
             if (r.owner == ownerNumber && r.vehicle == vehicle) { found = &r; break; }
             if (!free && (r.owner == 0 || t - r.asked > kRoomAskedLately)) free = &r;
         }
         if (!found && free) { *free = RoomAsk{ownerNumber, vehicle, t}; found = free; }
         if (found) found->asked = t;
-        if (!sam) return found && t - found->at <= kRoomFresh && msl::salvo::take(found->room, grantedOf(found->side));   // not worked out yet: it holds one step
+        if (!sam) return found && t >= found->at && t - found->at <= kRoomFresh && msl::salvo::take(found->room, grantedOf(found->side));   // not worked out yet: it holds one step
         if (found) { samCap = found->samCap; capFrom = found->capFrom; if (found->name[0]) std::snprintf(name, sizeof name, "%s", found->name); }
     }
     const int inUse = guidedBy(ownerNumber, true);
@@ -536,7 +537,7 @@ bool shipHasRoom(int32_t ownerNumber, int32_t vehicle) {
     if (!ok) {                                                             // crews ask every step: one refused line per ship every kRefusedEvery
         const std::lock_guard<std::mutex> guard(g_roomLock);
         for (RoomAsk& r : g_rooms)
-            if (r.owner == ownerNumber && r.vehicle == vehicle && t - r.refusedSaid >= kRefusedEvery) { r.refusedSaid = t; say = true; }
+            if (r.owner == ownerNumber && r.vehicle == vehicle && (t < r.refusedSaid || t - r.refusedSaid >= kRefusedEvery)) { r.refusedSaid = t; say = true; }
     }
     if (say)
         x32::glog("FC %s SAM channels in use %d/cap %d (cap from %s) %s at t=%.1f", name[0] ? name : "ship", inUse, samCap,
@@ -550,7 +551,7 @@ void refreshRooms(lua::State* L) {
     {
         const std::lock_guard<std::mutex> guard(g_roomLock);
         for (const RoomAsk& r : g_rooms)
-            if (r.owner != 0 && t - r.asked <= kRoomAskedLately && t - r.at > kRoomFresh / 2) asks[n++] = r;
+            if (r.owner != 0 && t >= r.asked && t - r.asked <= kRoomAskedLately && (t < r.at || t - r.at > kRoomFresh / 2)) asks[n++] = r;
     }
     for (int i = 0; i < n; ++i) {
         unsigned granted[3];                                               // before the counts below: a launch in between counts twice for a moment, never not at all

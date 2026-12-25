@@ -2,7 +2,7 @@
 and build it on big with core_gc644657e9_1221 (+ O4FS dir name, default o4fs55), nice 10, 12 jobs. Runs the build in the background (nohup) and returns."""
 import io, os, subprocess, sys, tarfile, tempfile, importlib.util
 TREE, REV, NAME = sys.argv[1:4]; O4 = sys.argv[4] if len(sys.argv) > 4 else 'o4fs55'
-BIG = os.environ['BSP_BIG']; R = 'bsp_ci/agents/faultsim'   # BSP_BIG = user@host of the judge machine (not in the tree)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import judge_host; R = 'bsp_ci/agents/faultsim'   # the judge machine: judge_host.py
 def git(*a, **k): return subprocess.run(['git', '-C', TREE] + list(a), capture_output=True, **k)
 full = git('rev-parse', REV, text=True).stdout.strip(); assert len(full) == 40, full
 J = git('rev-parse', os.environ.get('JREV', REV), text=True).stdout.strip(); SWFROM = os.environ.get('SWFROM')   # JREV: commit of the judge parts (starts, build_judge.sh); SWFROM: sw.ini path on big
@@ -40,7 +40,7 @@ open(mk, 'w', newline='\n').write(
     'export CORE=$HOME/%s/core_gc644657e9_1221; export O4FS=$HOME/bsp_ci/agents/autocpp_judge/%s; nice -n 10 bash bj_%s.sh %s 12 >/dev/null 2>&1; nice -n 10 bash cov_build.sh %s 12 > %s/cov.log 2>&1; nice -n 10 bash bj_%s.sh %s 12 > %s/last.log 2>&1; rm -f bj_%s.sh; date > %s/built.done\n'
     % (R, O4, NAME, NAME, NAME, NAME, NAME, NAME, NAME, NAME, NAME))
 open(os.path.join(T, '%s.info' % NAME), 'w', newline='\n').write('rev %s judge-parts %s\nmaker judge2 (mkj)\n' % (full[:9], J[:9]))
-up = subprocess.run(['scp', '-q'] + tars + [bj, sw, mk, os.path.join(T, '%s.info' % NAME), BIG + ':' + R + '/builds/'])
-if up.returncode: sys.exit('scp failed')
-r = subprocess.run(['ssh', '-o', 'BatchMode=yes', BIG, 'cd ~/%s/builds && mv %s.info g_info_tmp && mv g_info_tmp %s.info; nohup bash mk_%s.sh > mk_%s.log 2>&1 < /dev/null & echo started' % (R, NAME, NAME, NAME, NAME)], capture_output=True, text=True)
+up = judge_host.put(tars + [bj, sw, mk, os.path.join(T, '%s.info' % NAME)], '~/' + R + '/builds')
+if up.returncode: sys.exit('upload failed: ' + up.stderr[-200:])
+r = judge_host.ssh('cd ~/%s/builds && mv %s.info g_info_tmp && mv g_info_tmp %s.info; nohup bash mk_%s.sh > mk_%s.log 2>&1 < /dev/null & echo started' % (R, NAME, NAME, NAME, NAME))
 print(r.stdout.strip(), r.stderr.strip(), 'rev', full[:9], 'name', NAME, O4)

@@ -88,6 +88,10 @@ Example of a landing in stages: `missions/ww2_normandy.json` (craft the script b
 `tests/test_normandy.py STAGE WORKDIR [--quick]`, balance estimate in `tests/estimate_normandy.py`. It brings its own bot, `flights/bot_ww2_normandy.lua`: the modes
 `careful`, `average`, `careless` of `MISSIONKIT.sh`, `mk_linux.sh` and (as `kit:careful` ..) `tools/bigmap/fly/a40_fly.sh` play the whole mission by orders and by what the Enter key calls (a press from a script reaches no input listener).
 
+Example of a base reduced step by step: `missions/ww2_truk.json` (seven stages; the player chooses the main target with one key and what falls first changes the later stages; a submarine,
+fighters, bombers, a battleship and a destroyer in turn; a search by reported bearings, rafts to stop beside), checks in `tests/test_truk.py STAGE WORKDIR [--quick]`, balance estimate in
+`tests/estimate_truk.py STAGE` (the flight's bot in four styles with the rough fight of `tests/fight_truk.lua`; `--plan` = its order of targets, `--set rule=value` = another rule for a trial).
+
 ## Into the release
 
 `"release": true` in the JSON. The layer `missionkit` (`tools/scale_release_stage/missionkit_layer.py`, code in `mk_stage.py`) compiles every released

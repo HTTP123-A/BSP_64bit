@@ -263,7 +263,9 @@ static int RunSeed(const std::string& sw, const std::string& world, unsigned see
             lua_settop(L, copy);
             const std::vector<msl::Cmd> recL = TakeRec(L);
             const msl::StepDiff dd = drySkip ? msl::StepDiff{} : msl::CompareStep(dry.cmds, recC, fd, fc, spec, nspec, 0);
-            const msl::StepDiff dl = msl::CompareStep(recC, recL, fc, fl, spec, nspec, 1e-12);
+            std::vector<msl::Cmd> said = recC;                                  // the C++ says "%1 MISS" + the name apart (player_text.h), the script the whole text
+            for (msl::Cmd& c : said) if (c.kind == msl::kCmdNarr) c.s = text::inEnglish(c.s);
+            const msl::StepDiff dl = msl::CompareStep(said, recL, fc, fl, spec, nspec, 1e-12);
             if (msl::StepDiffAny(dd) || (!drySkip && okD != okC)) ++T.dryDiff;
             if (msl::StepDiffAny(dl)) { ++T.luaDiff; if (sam) ++T.samDiff; if (aam) ++T.aamDiff; if (torp) ++T.torpDiff; }
             if (torp) { lua_pushnil(L); CallWorld(L, "setSide", 1, 0); }

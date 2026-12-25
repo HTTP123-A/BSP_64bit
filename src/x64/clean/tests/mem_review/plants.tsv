@@ -495,3 +495,11 @@ missile_list	own/weapons/missiles/missile_flight.cpp	    selectNoMissiles();\n  
 elevator_save	src/game/world/scene_data/src/scd_port.h	    e.call_object(::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, s + 0x20, 24, ::game::exe::vtable::Watcher,	    { const u32 obj = e.local(24); call_v(e, ::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, obj, {s + 0x20}); u32 args[8] = {0, ::game::exe::var::text::cargoEntity}; for (u32 i = 0; i < 6; ++i) args[2 + i] = e.r32(obj + 4 * i); e.call(::game::exe::fn::other::BSP_SaveWriter_WriteObserverRef, ref, args, 8, RET_VOID); }\n    if (false) e.call_object(::game::exe::fn::other::BSP_FollowObserverMember_CopyConstruct, s + 0x20, 24, ::game::exe::vtable::Watcher,
 convoy_land	src/game/units/unit_entity/src/ue_l3_e.h	        e.w32(s + 0x344, 0);\n	        \n
 convoy_land	src/game/units/unit_entity/src/ue_l3_e.h	par = land ? e.r32(land + 0x3D0) : 0;	par = e.r32(land + 0x3D0);
+two_threads	own/weapons/bomb_sight.h	        const std::lock_guard<std::mutex> guard(lock_);\n        if (all_.size()	        if (all_.size()
+shared_bands	own/weapons/aa/aa_settings.h	        const std::lock_guard<std::mutex> guard(locks[slot % 64]);\n        Entry&	        Entry&
+shared_models	own/menu/aids/aa_aids.cpp	        std::shared_lock guard(lock);\n	
+flag_tracks	own/fx/flags.cpp	    return velocity;	    return k.v;
+late_parts	src/game/world/game_world/src/gw_world.h	        call_v(e, vfn(e, c, 0x80), c, {});	;
+late_parts	src/game/world/game_world/src/gw_world.h	note_parts(e, c, out);	;
+late_parts	src/game/world/game_world/src/gw_world.h	        call_v(e, ::game::exe::fn::other::BSP_ObserverEndpoint_NotifySlot04IfAny, c, {});	;
+late_parts	src/game/world/game_world/src/gw_world.h	if (late) parts_listed(e, s, parts, listed);	listed.clear();

@@ -30,7 +30,7 @@
 namespace thin {
 static bool g_gsOk; static ComPtr<ID3D11GeometryShader> g_gs; static ComPtr<ID3D11Buffer> g_cb;
 static bool g_gsBound; static float g_cbLast[16]; static bool g_cbValid;
-static uint64_t g_drawsGs, g_drawsPs, g_psPatched, g_vsPatched, g_psFailed, g_vsFailed, g_alphaClips, g_specPatched;
+static uint64_t g_drawsGs, g_drawsPs; static std::atomic<uint64_t> g_psPatched, g_vsPatched, g_psFailed, g_vsFailed, g_alphaClips, g_specPatched;   // atomic: patchPs / vsFor run on the shader threads
 static int g_modeUsed[4];
 
 static const char* kCb =
@@ -135,7 +135,7 @@ static int patchAlphaClips(std::string& s) {
     return n;
 }
 
-// PS (prepareShader, before the prewarm): coverage of widened wires + alpha mip scale + specular AA. Not for overlay / V5 shaders.
+// PS (makeShader): coverage of widened wires + alpha mip scale + specular AA. Not for overlay / V5 shaders.
 static bool patchPs(Shader& s) {
     if (s.stage != 1 || s.blob || s.v5 || !g_v.thin) return false;
     const uint8_t pass = passOf(s.name);
@@ -177,13 +177,13 @@ static bool patchPs(Shader& s) {
 
 // VS variant of a wire family with t7 = world position, and of every ship colour shader with t8 = place from the camera and bone (hull marks,
 // hull_decal_vs.h); same integer-input variant as the layout's VS (vsVariant)
-static std::unordered_set<ID3D11VertexShader*> g_placeVs; static uint32_t g_placeFailed;
+static std::unordered_set<ID3D11VertexShader*> g_placeVs; static std::atomic<uint32_t> g_placeFailed;   // g_placeVs: the renderer's thread only (hh::adopt)
 static ID3D11VertexShader* vsFor(Shader& vs, const Layout& L) {
     if (vs.thinVsOk == 2) return nullptr;
     if (!vs.thinVsOk) vs.thinVsOk = famWire(vs.name) ? 1 : hulldecal::drawClass(vs.name) ? 3 : 2;   // 3: only the place, no wire GS
     if (vs.thinVsOk == 2) return nullptr;
     auto it = vs.thinVs.find(L.ikey); if (it != vs.thinVs.end()) return it->second.Get();
-    ComPtr<ID3D11VertexShader> out; const bool wire = vs.thinVsOk == 1; const int marks = hulldecal::drawClass(vs.name);
+    hh::Making _mk("thin:" + vs.name); ComPtr<ID3D11VertexShader> out; const bool wire = vs.thinVsOk == 1; const int marks = hulldecal::drawClass(vs.name);
     std::string src = vsText(vs.name + ".hlsl");
     for (auto& t : L.ints) { std::regex re("float4 (v\\d+) : " + t.first + ";"); src = std::regex_replace(src, re, std::string(t.second) + " $1 : " + t.first + ";"); }
     static const std::regex reW(R"(= dot\((r\d+)\.xyzw, C\[15\]\.xyzw\);)");
@@ -200,7 +200,7 @@ static ID3D11VertexShader* vsFor(Shader& vs, const Layout& L) {
         ComPtr<ID3DBlob> b = wire || place ? compileKept(src, "vs_5_0", vs.name + (L.ikey.empty() ? "" : "_i" + std::to_string(fnv(L.ikey.data(), L.ikey.size()) & 0xFFFF))) : nullptr;
         if (b && !dev) return nullptr;   // no device: shader_sweep.inl only wants the request
         if (b && SUCCEEDED(dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &out))) {
-            ++g_vsPatched; if (place) g_placeVs.insert(out.Get());
+            ++g_vsPatched; if (place) { vs.thinPlace.push_back(out.Get()); if (!hh::t_pre) g_placeVs.insert(out.Get()); }
             Log("thin: %s VS writes %s%s%s", vs.name.c_str(), wire ? "its world position (wire GS)" : "", place ? wire ? " and its place for the hull marks" : "its place for the hull marks" : "", L.ikey.empty() ? "" : " (integer inputs)"); }
         else { ++g_vsFailed; if (place) ++g_placeFailed; WARN_ONCE("thinvs" + vs.name, "thin: patched VS %s did not compile / create: no wire widening and no hull marks with it", vs.name.c_str()); out.Reset(); }
     } else { if (marks) ++g_placeFailed; WARN_ONCE("thinvsx" + vs.name, "thin: VS %s has no world position line: no wire widening and no hull marks with it", vs.name.c_str()); }

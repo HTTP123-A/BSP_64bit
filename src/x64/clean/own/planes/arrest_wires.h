@@ -6,6 +6,7 @@
 // Heights: the drawn deck of the class (arrest_core.h deckAt). Only the kShips nearest carriers within kFarM. A wire with a plane in it is taken
 // away until its pendant is back at rest (a strip cannot be stretched into the V).
 #pragma once
+#include "own/shared/mission_end.h"
 #include <cstring>
 #include "../auto/auto_support.h"
 #include "../shared/memory.h"
@@ -48,18 +49,25 @@ inline u32 start(u32 node, const float* frame) {                           // 0 
     letGoOf(description);
     return *made.get();                                                     // one user: ours
 }
-inline void end(Shown& s, int wire, bool stop) {                            // stop = false: the effects of a mission that is over, only let go of
+inline void end(Shown& s, int wire) {
     if (s.count[wire] == 0) return;
     const Guard guard(effectsLock());
     for (int k = 0; k < s.count[wire]; ++k) {
         const u32 e = s.effects[wire][k];
         if (!plausible(e)) continue;
-        if (stop) { call(::game::exe::fn::pointEffect::stopAllParts, e); mem<u8>(e + kEffectOver) = 1; }
+        call(::game::exe::fn::pointEffect::stopAllParts, e); mem<u8>(e + kEffectOver) = 1;
         letGoOf(e);
     }
     s.count[wire] = 0;
 }
-inline void endAll(Shown& s, bool stop) { for (int i = 0; i <= ::arrest::kMostWires; ++i) end(s, i, stop); s = Shown{}; }
+inline void endAll(Shown& s) { for (int i = 0; i <= ::arrest::kMostWires; ++i) end(s, i); s = Shown{}; }
+inline const ::game::mission_end::Registered kMissionEnd("arresting wires", +[] {
+    auto& s = state();
+    std::lock_guard guard(s.lock);
+    for (Shown& ship : s.ships) endAll(ship);
+    s.at = -1.0f;
+    s.rowMissing = s.said = false;
+});
 inline void lay(Shown& s, const Wanted& w, int wire) {
     ::arrest::Strip strips[::arrest::kMostStrips];
     const int n = ::arrest::stripsOf(w.layout, w.deck, wire, strips);
@@ -77,7 +85,7 @@ template <class FIND> inline void tick(float now, FIND find) {
     State& s = state();
     const std::unique_lock<std::mutex> hold(s.lock, std::try_to_lock);
     if (!hold.owns_lock()) return;
-    if (now < s.at) { for (Shown& x : s.ships) endAll(x, false); s.rowMissing = false; s.at = -1.0f; }   // a new mission
+    if (now < s.at) { for (Shown& x : s.ships) endAll(x); s.rowMissing = false; s.at = -1.0f; }   // a new mission
     if (s.rowMissing || (s.at >= 0.0f && now - s.at < kLookS)) return;
     s.at = now;
     Wanted wanted[kShips];
@@ -85,7 +93,7 @@ template <class FIND> inline void tick(float now, FIND find) {
     for (Shown& x : s.ships) {
         bool stays = false;
         for (int k = 0; k < n; ++k) stays |= x.ship == wanted[k].ship && x.node == wanted[k].node;
-        if (x.ship && !stays) endAll(x, true);
+        if (x.ship && !stays) endAll(x);
     }
     for (int k = 0; k < n; ++k) {
         Shown* mine = nullptr;
@@ -96,7 +104,7 @@ template <class FIND> inline void tick(float now, FIND find) {
         int strips = 0;
         for (int i = 0; i <= wanted[k].layout.n && !s.rowMissing; ++i) {
             const bool show = (wanted[k].free >> i & 1u) != 0;
-            if (!show) end(*mine, i, true);
+            if (!show) end(*mine, i);
             else if (mine->count[i] == 0) lay(*mine, wanted[k], i);
             strips += mine->count[i];
         }

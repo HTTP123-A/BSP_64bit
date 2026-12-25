@@ -139,6 +139,7 @@ end
 
 function luaPlateNearest(u, set)
 	local best, bd = nil, nil
+	if u.Dead then return nil, nil end								-- a unit that is gone has no place: asked for one the script breaks off
 	for _, r in ipairs(set) do
 		if not r.Dead then
 			local d = luaGetDistance(u, r)

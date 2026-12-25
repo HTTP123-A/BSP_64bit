@@ -20,7 +20,7 @@ AROUND = {'luaGetShipsAround', 'luaGetShipsAroundCoordinate', 'luaGetPlanesAroun
 LISTS = {'pairs', 'ipairs', 'table.getn', 'table.insert', 'table.remove', 'next', 'unpack', 'luaRemoveDeadsFromTable'}
 STD = set('assert error getfenv getmetatable ipairs loadstring next pairs pcall print rawequal rawget rawset select setfenv setmetatable tonumber tostring type unpack xpcall _G string table math os io debug dofile'.split())
 # registered in the exe, not in the lists of mk_mock.natives()
-EXE = {'DoFile', 'AddAirBasePlanes', 'AddPowerup', 'AddUntouchableUnit', 'SetSimplifiedReconMultiplier'}
+EXE = {'DoFile', 'AddAirBasePlanes', 'AddPowerup', 'AddUntouchableUnit', 'SetSimplifiedReconMultiplier', 'SetTimeCompression', 'GetTimeCompression'}      # the last two: own/script/time_compression.cpp
 CALLBACK = {'SetThink': 1, 'CreateScript': 0, 'Blackout': 1, 'AddProximityTrigger': 2, 'SetSkipMovie': 0, 'Countdown': 3}
 LATER = {'LobbySettings': 'made in a multiplayer session', 'MultiScore': 'made in a multiplayer session', 'recon': 'made by the game each step'}
 LOST = re.compile(r'(luaMissionFailed|luaMissionFailedNew)$')
@@ -302,7 +302,7 @@ def usual_nations(t):
 def undefined(w, r, t, fns):
     """F11"""
     have = w.known(r, w.real); usual = usual_nations(t)
-    return [('F11', l, '%s %s' % (n, at)) for n, l, at in w.of(r).values if n not in have and n not in LATER and not TELLS.match(at) and not ((n, l) in usual and at.lower() == '["race"]')]
+    return [('F11', l, '%s %s' % (n, at)) for n, l, at in w.of(r).values if n not in have and n not in LATER and n not in EXE and not TELLS.match(at) and not ((n, l) in usual and at.lower() == '["race"]')]
 
 
 def faults(w, r):

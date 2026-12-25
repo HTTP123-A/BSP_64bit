@@ -283,7 +283,7 @@ void tick() {
     {
         std::lock_guard g(st.lock);
         Sky& k = st.sky;
-        if (k.lastNow >= 0.0f && now + kClockBack < k.lastNow) { st.inFlight = 0; st.watch.clear(); g_lamp = PlayerLamp{}; }   // a new mission
+        if (k.lastNow >= 0.0f && now < k.lastNow) { st.inFlight = 0; st.watch.clear(); g_lamp = PlayerLamp{}; }   // a new mission
         sweep(s, k, now);
         if (playerUnit && haveCamera) {
             const float px = rd<float>(playerUnit, kPlaceAt), py = rd<float>(playerUnit, kPlaceY), pz = rd<float>(playerUnit, kPlaceZ);
@@ -318,7 +318,7 @@ void tick() {
         // the smoke trail of the flares near enough to see it
         for (Flare& f : k.flares) {
             float y;
-            if (flareLight(s, f, now, &y) <= 0.0f || now - f.lastPuff < kPuffEvery) continue;
+            if (flareLight(s, f, now, &y) <= 0.0f || (now >= f.lastPuff && now - f.lastPuff < kPuffEvery)) continue;
             f.lastPuff = now;
             const float dx = f.x - eye[0], dy = y - eye[1], dz = f.z - eye[2], d = std::sqrt(dx * dx + dy * dy + dz * dz);
             if (d < kCullPuffM && nfx < (int)(sizeof fx / sizeof fx[0])) fx[nfx++] = {d < kNearPuffM ? kSmokeRow : kSmokeFarRow, f.x, y + 4.0f, f.z};

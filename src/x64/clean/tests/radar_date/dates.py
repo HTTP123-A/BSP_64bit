@@ -7,7 +7,8 @@ DATA = os.environ.get('RADAR_DATE_DATA') or 'D:/BSP_work/b2011/data_B2011'; TABL
 # reviewed: where the date of the tree is not the day of the battle. id -> (date, why)
 REVIEWED = {'PRCP02': (19421112, 'the tree says 12.2.1942; the battles for the field were fought in October and November 1942')}
 # missions of a branch that is not in the data yet (newmis3 16c9d3872: tools/newmis/r3_*.py), as its tree will have them; their row is here before they are
-AHEAD = [('WW2JAVA', 'missions/newmis/ww2_java_sea', 19420227, ''), ('WW2CESP', 'missions/newmis/ww2_cape_esperance', 19421011, ''), ('WW2KMDR', 'missions/newmis/ww2_komandorski', 19430326, '')]
+AHEAD = [('WW2JAVA', 'missions/newmis/ww2_java_sea', 19420227, ''), ('WW2CESP', 'missions/newmis/ww2_cape_esperance', 19421011, ''), ('WW2KMDR', 'missions/newmis/ww2_komandorski', 19430326, ''),
+         ('WW2TRUK', 'missions/newmis/ww2_truk', 19440217, '')]
 AHEAD_SHIPS = {('missions/newmis/ww2_cape_esperance', 'Helena'): 'Brooklyn', ('missions/newmis/ww2_cape_esperance', 'Boise'): 'Brooklyn', ('missions/newmis/ww2_komandorski', 'Richmond'): 'Omaha'}
 def not_dated(ident, scene):
     """missions that are no battle of a day; their dates in the tree are fillers (1940-09-08, 2007-02-10, 1942-05-04)"""

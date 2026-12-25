@@ -10,7 +10,9 @@ if not os.environ.get('CCW_ON') or os.environ.get('CCW_OFF') or '-c' not in a or
 C = os.environ.get('CCW_DIR') or os.path.expanduser('~/bsp_ci/agents/faultsim/objcache'); os.makedirs(C, exist_ok=True)
 oi = a.index('-o'); out = a[oi + 1]; line = a[:oi] + a[oi + 2:]; ci = line.index('-c'); src = line[ci + 1]
 md = lambda b: hashlib.md5(b).hexdigest()
+T = os.path.expanduser('~/bsp_ci/agents/faultsim/tool')   # 25.12: the compiler's own /usr when it runs from a copy (toolbin.sh): its headers are not at /usr of this machine, so nothing was ever kept
 def fmd(p):
+    if p.startswith('/usr/') and os.path.exists(T + p): p = T + p
     try: return md(open(p, 'rb').read())
     except OSError: return None
 try: key = md(('\0'.join(line)).encode() + b'\0' + open(src, 'rb').read())

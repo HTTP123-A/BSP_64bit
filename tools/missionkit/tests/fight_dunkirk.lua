@@ -35,7 +35,7 @@ function FIGHTTick(dt)
 	for _, n in ipairs(names) do
 		local a = Mission.Air[n]; local u = a.u
 		for _, x in ipairs(ships) do
-			if not u.Dead then
+			if not u.Dead and not x.u.Dead then
 				local d = luaGetDistance(x.u, u)
 				local p = x.s.kind == "own" and (d < F.near and F.aa_near or d < F.far and F.aa_far or 0) or (x.s.kind == "ferries" or x.s.kind == "coasters") and d < F.near and F.aa_other or 0
 				if p > 0 and x.u == sel then p = p * F.player end
@@ -66,7 +66,7 @@ function FIGHTTick(dt)
 		for _, g in ipairs(set) do for _, b in ipairs(luaDunkGroup(g)) do
 			local sub = string.sub(g, 1, 3) == "Sub"
 			for _, x in ipairs(ships) do
-				if x.s.kind == "own" and not b.Dead then
+				if x.s.kind == "own" and not b.Dead and not x.u.Dead then
 					local d = luaGetDistance(x.u, b); local mine = x.u == sel
 					local p = sub and d < (mine and 2700 or 700) and (mine and F.sub_kill * F.player or F.sub_ai) or not sub and d < 3500 and F.boat_kill * (mine and F.player or 0.7) or 0
 					if FIGHTRnd(p * dt) then Kill(b) end
@@ -84,7 +84,7 @@ function FIGHTTick(dt)
 		local c = MK_Unit("CoastGun_" .. i)
 		if c and not c.Dead and t - (FIGHT.t[c.Name] or -99) > F.gun_every then
 			FIGHT.t[c.Name] = t; local near, bd = nil, F.gun_range
-			for _, x in ipairs(ships) do local d = luaGetDistance(c, x.u); if d < bd then near, bd = x.u, d end end
+			for _, x in ipairs(ships) do if not x.u.Dead then local d = luaGetDistance(c, x.u); if d < bd then near, bd = x.u, d end end end			-- sunk a moment ago: no place any more
 			if near and FIGHTRnd(F.gun_hit) then FIGHTHurt(near, F.gun_hurt * (Mission.Ships[near.Name].kind == "boats" and 6 or 1), c.Name) end
 		end
 	end

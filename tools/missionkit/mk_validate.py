@@ -325,6 +325,13 @@ def v3(c):
             if (w.get('how') or 'GenerateObject') == 'GenerateObject':
                 vis = [n for n in names if n in U and not U[n].get('hidden') and not U[n].get('removed')]
                 if vis: out.append(('FAIL', 'wave %s (GenerateObject): %d unit(s) not hidden at start: %s' % (g['id'], len(vis), ', '.join(vis[:8]))))
+    first = {}                                             # an order is given once, at the start of its stage: a wave that comes then or later is not there yet and never sails
+    for s in st:
+        for w in s.get('waves', []): first.setdefault(w.get('group'), s.get('n'))
+    for s in st:
+        for o in s.get('orders', []):
+            if o.get('path') and o.get('group') in first and first[o['group']] >= s.get('n'):
+                out.append(('FAIL', 'stage %s: order for %s, but this wave comes in stage %s, after the order: give the group its `path` and `mode`' % (s.get('n'), o['group'], first[o['group']])))
     for o in js.get('objectives', []):
         if o.get('stage') is not None and o['stage'] not in ns: out.append(('FAIL', 'objective %s/%d: stage %r does not exist' % (o['level'], o['n'], o['stage'])))
     out += pace_checks(c)
@@ -394,6 +401,13 @@ def p3b(js, c):
     s2 = copy.deepcopy(s1); s2['n'] = (s1.get('n') or 1) + 100; s2['waves'] = []
     s1['start'] = {'after': s2['n']}; s2['start'] = {'after': s1['n']}
     js['stages'].append(s2); return js
+
+
+@plant('V3', 'order_before_wave')
+def p3o(js, c):
+    s, w = next(((s, w) for s in js['stages'] for w in s.get('waves', [])), (js['stages'][0], None))
+    if not w: w = dict(group=js['groups'][0]['id'], side=js['groups'][0]['side'], at={'t': 60}, how='SpawnNew'); s['waves'] = [w]
+    s.setdefault('orders', []).append(dict(group=w['group'], path='way', mode='simple')); return js
 
 
 @plant('V3', 'visible_wave')

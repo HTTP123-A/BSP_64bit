@@ -73,6 +73,7 @@ void paths_init(const wchar_t* base, const wchar_t* overlay);
 
 // ---- log / stop
 void glog(const char* fmt, ...);                                     // boot/guest64.log
+extern __declspec(thread) u64 t_fault_ip; std::string fault_place();  // the place in the program of the last guest fault of this thread, with its callers
 [[noreturn]] void gstop(Cpu* c, const char* fmt, ...);               // log + guest stack + host stack + end of process
 extern volatile xlong32 g_saves_off;                                  // 16/12: set at a guest fault or a STOP: no profile / save file is written after it (imp_kernel32_file.cpp)
 void saves_off(const char* why);

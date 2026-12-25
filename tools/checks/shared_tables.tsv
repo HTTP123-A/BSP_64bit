@@ -1,0 +1,527 @@
+# tree/file	name (@ = manually tracked)	thread class	line	path and lifetime notes. UNVERIFIED entries are provisional, not safety findings.
+game/ai/a3_tasks/adapter32/a3replace.cpp	g_fs	one thread	150	UNVERIFIED SkipCase, Differ, Matched, ReplaceCall at 403,415,444,697,730,774
+game/ai/a3_tasks/adapter32/a3replace.cpp	g_fn	one thread	152	UNVERIFIED Differ, ReplaceCall, StartShadow, EntryC at 421,698,729,773,1100,1109
+game/ai/a3_tasks/adapter32/a3replace.cpp	g_port	one thread	278	UNVERIFIED Install at 363,1232,1234,1251
+game/ai/a3_tasks/adapter32/a3replace.cpp	g_rport	one thread	665	UNVERIFIED ReplaceCall, TestSetReplace, Install at 705,1192,1233,1235,1280
+game/ai/a4_s2/hook/a4s2replace.cpp	g_st	one thread	64	UNVERIFIED Summary, A4s2EntryC, A4s2CheckEndC, Install at 400,409,448,450,606
+game/ai/a4_s2/hook/a4s2replace.cpp	g_back	one thread	65	UNVERIFIED Summary, A4s2EntryC, A4s2CheckEndC at 399,418,430,452
+game/ai/a4_s2/hook/a4s2replace.cpp	g_cnt	one thread	66	UNVERIFIED A4s2EntryC at 420
+game/ai/a4_s2/hook/a4s2replace.cpp	g_on	one thread	68	UNVERIFIED Install at 606,608
+game/ai/a4_s2/hook/a4s2replace.cpp	g_tramp	one thread	69	UNVERIFIED __declspec, Install at 479,592
+game/ai/ai/a3_tasks/a3mem.h	crc32_update::t	one thread	269	UNVERIFIED take, crc32_update at 214,275,280
+game/ai/ai64/adapter32/ai64.cpp	g_pairs	locked	47	AI pair jobs 143-160 g_pairLock
+game/ai/ai64/adapter32/ai64.cpp	g_pairIdx	locked	48	AI pair jobs 143-160 g_pairLock
+game/ai/ai64/adapter32/ai64.cpp	g_pairMsg	locked	49	AI pair jobs 143-160 g_pairLock
+game/ai/ai64/adapter32/ai64.cpp	g_pairAsked	locked	50	AI pair jobs 143-160 g_pairLock
+game/ai/ai64/adapter32/ai64.cpp	g_whyN	locked	53	AI pair jobs 143-160 g_pairLock
+game/ai/ai64/adapter32/gun_choice.cpp	g_guns	locked	41	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_gunAt	locked	42	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_rows	locked	44	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_asked	locked	45	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_classes	locked	46	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_message	locked	47	AI guns 122-131 g_lock, other accesses unverified
+game/ai/ai64/adapter32/gun_choice.cpp	g_whyCount	locked	50	AI guns 122-131 g_lock, other accesses unverified
+game/alloc/hook/allochook.cpp	g_h	one thread	91	UNVERIFIED Comp, ImplStrAlloc, ImplGameAlloc, ImplStrFree at 244,495,502,508,516,570
+game/anim/adapter32/anim64.cpp	g_vt	locked	136	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	g_vtN	locked	137	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	g_tripOut	locked	236	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	g_pBuf	locked	516	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	g_pExp	locked	517	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	g_posted	locked	519	animation 233-301 g_clLock, 513-519 g_pLock and g_postLock
+game/anim/adapter32/anim64.cpp	PoseHook::item	thread_local	657	PoseHook
+game/anim/adapter32/anim_replace.cpp	g_rep	one thread	40	UNVERIFIED Check, DriveRBody, BSPSH_ENTRY, RepReportThread at 68,73,89,105,125,129
+game/anim/adapter32/anim_shadow.cpp	g_st	one thread	77	UNVERIFIED BSPSH_ENTRY, DriveBody, InstallDrive, InstallPose at 311,377,419,455,472,496
+game/anim/drive/anim_drive.cpp	trap::scratch	thread_local	11	trap
+game/camera/hook/shadow_env.h	g_st	one thread	133	UNVERIFIED Begin, Finish, Report, X87Room at 140,148,182,262,447
+game/core/lift_lab/bsp_lift_lab.h	g_va	one thread	9	UNVERIFIED Has at 11
+game/core/lift_lab/bsp_lift_lab.h	g_force	one thread	14	UNVERIFIED Force at 23
+game/core/x32common/src/dcall.cpp	g_tab	one thread	57	UNVERIFIED Find, dcall_reset, dcall_build, dcall_count at 69,172,181,232,243,248
+game/core/x32common/src/dcall.cpp	g_keys	one thread	58	UNVERIFIED Find, dcall_reset, dcall_build at 68,172,181,230,232
+game/core/x32common/src/dcall.cpp	g_rows	one thread	61	UNVERIFIED dcall_add_lift, dcall_add_entry, dcall_add_body, dcall_build at 162,165,168,185,205,206
+game/core/x32common/src/slot_watch.cpp	selftest::dummy	one thread	66	UNVERIFIED selftest at 67,68
+game/core/x32common/src/x32host_x86.cpp	pres_log::seen	one thread	536	UNVERIFIED pres_log at 538,541
+game/core/x32common/src/x32rt.cpp	g_tables	one thread	9	UNVERIFIED register_table, find at 12,14,25
+game/dll/arrestor/arrestor_game32.cpp	g_sv	one thread	354	UNVERIFIED ShipEntry at 394,395
+game/dll/arrestor/arrestor_game32.cpp	g_pv	one thread	451	UNVERIFIED PlaneEntry at 478,479
+game/dll/features/ailand.cpp	g_trans	one thread	29	UNVERIFIED RuleHook at 76,91
+game/dll/features/anim_cpp_install.cpp	g_count	one thread	23	UNVERIFIED replace, compare, Report, Install at 38,40,41,45,89,97
+game/dll/features/autostart.cpp	g_missionReq	locked	91	command queue g_cs:84, individual lifetimes unverified
+game/dll/features/autostart.cpp	g_inj	locked	108	command queue g_cs:84, individual lifetimes unverified
+game/dll/features/autostart.cpp	g_exeDir	locked	110	command queue g_cs:84, individual lifetimes unverified
+game/dll/features/autostart.cpp	g_q	locked	118	command queue g_cs:84, individual lifetimes unverified
+game/dll/features/autostart.cpp	g_docs	locked	959	command queue g_cs:84, individual lifetimes unverified
+game/dll/features/binkdiag.cpp	g_watch	one thread	182	UNVERIFIED SlotFor, onClose at 186,187,188,223
+game/dll/features/cam_lift_install.cpp	g_calls	one thread	33	UNVERIFIED Comp, Install at 48,98,108
+game/dll/features/cam_lift_install.cpp	Install::active	filled at start only	64	initialization only
+game/dll/features/camera64.cpp	g_steps	one thread	25	UNVERIFIED cameraStep, movieStep, report at 69,80,99
+game/dll/features/ckpt.cpp	g_rings	one thread	22	UNVERIFIED NewRing, Dump at 40,93,96
+game/dll/features/ckpt.cpp	g_sample	one thread	26	UNVERIFIED Rec, Install at 48,61
+game/dll/features/ckpt.cpp	g_dir	one thread	28	UNVERIFIED Install, Dump at 62,63,71,76
+game/dll/features/ckpt.cpp	Dump::path	one thread	74	UNVERIFIED Dump at 75,77,79,82,85
+game/dll/features/crt_param.cpp	Report::line	one thread	21	UNVERIFIED Report at 22,27,34,35,42,44
+game/dll/features/d3d_census.cpp	g_orig	one thread	43	UNVERIFIED PatchSlot at 81,97
+game/dll/features/d3d_census.cpp	g_name	one thread	44	UNVERIFIED PatchSlot, Dump at 98,119,122
+game/dll/features/d3d_census.cpp	g_total	one thread	45	UNVERIFIED CensusRecord, Dump at 55,119
+game/dll/features/d3d_census.cpp	g_cell	one thread	48	UNVERIFIED CensusRecord, Dump at 58,121,122
+game/dll/features/d3d_census.cpp	g_out	one thread	51	UNVERIFIED Dump, Install at 125,129,159,160,179
+game/dll/features/d3d_census.cpp	g_dbuf	one thread	108	UNVERIFIED Dump at 114,115,128
+game/dll/features/docs_path.cpp	g_logged	one thread	19	UNVERIFIED LogOnce at 28
+game/dll/features/effect_cpp_install.cpp	g_count	one thread	20	UNVERIFIED replace, compare, Report, Install at 35,37,38,42,86,94
+game/dll/features/effect_guard.cpp	g_fxDefined	one thread	127	UNVERIFIED DefinitionOk at 129,144,145
+game/dll/features/effect_guard.cpp	RegistryPreload::logged	one thread	151	UNVERIFIED RegistryPreload at 152
+game/dll/features/entry_pad.cpp	g_last	one thread	27	UNVERIFIED SnapAnswer at 37,38
+game/dll/features/fast_leaves.cpp	g_checked	one thread	23	UNVERIFIED fl_compare, Report, Install at 174,227,230,248
+game/dll/features/fast_leaves.cpp	g_old	one thread	24	UNVERIFIED Old, Install at 32,246
+game/dll/features/frame_cost_calls.cpp	g_checked	one thread	42	UNVERIFIED fcc_compare, Report, Install at 86,155,159,199
+game/dll/features/frame_cost_calls.cpp	g_mode	one thread	43	UNVERIFIED Install at 168,169,170,177,212,213
+game/dll/features/geom2_entries.h	g_count	one thread	33	UNVERIFIED constexpr, LogSnap, Replace, Diff at 34,55,204,209,220,222
+game/dll/features/gui_cpp_install.cpp	g_count	one thread	18	UNVERIFIED replace, compare, Report, Install at 33,35,36,40,84,92
+game/dll/features/heapcheck.cpp	g_last	one thread	28	UNVERIFIED Check at 294
+game/dll/features/heapcheck.cpp	g_wtPage	one thread	144	UNVERIFIED WtProtected, WtArm at 154,230,244,248,251
+game/dll/features/heapcheck.cpp	g_wtEip	one thread	148	UNVERIFIED WtHandler, WtReport at 178,180,181,183,185,260
+game/dll/features/heapcheck.cpp	g_wtChunk	one thread	211	UNVERIFIED WtArm at 220,222
+game/dll/features/heapcheck.cpp	g_tracePath	one thread	266	UNVERIFIED RawTrace, Install at 277,686,687
+game/dll/features/heapcheck.cpp	g_ioPend	one thread	390	UNVERIFIED IoRemember, IoRecheck at 392,396
+game/dll/features/hitch_probe.cpp	g_main	one thread	42	UNVERIFIED Charge, ResetFrame, FrameEnd at 69,118,174,187
+game/dll/features/hitch_probe.cpp	g_cnt	one thread	44	UNVERIFIED ResetFrame, CountSlow, FrameEnd at 119,134,199
+game/dll/features/hitch_probe.cpp	g_bg	one thread	46	UNVERIFIED Charge, ResetFrame, FrameEnd at 69,117,202
+game/dll/features/hitch_probe.cpp	g_cntBg	one thread	47	UNVERIFIED CountSlow, FrameEnd at 134,205,211
+game/dll/features/hitch_probe.cpp	g_win	one thread	52	UNVERIFIED WinMedian, WinPush at 105,112
+game/dll/features/hitch_probe.cpp	g_last	one thread	53	UNVERIFIED Emit, LastLine at 97,124
+game/dll/features/jetland.cpp	g_back	one thread	25	UNVERIFIED Install at 69,70,71,72,73,74
+game/dll/features/load_cache.cpp	g_root	filled at start only	52	Install > Normalize:81 and SaveList, immutable paths
+game/dll/features/load_cache.cpp	g_rootW	filled at start only	53	Install > Normalize:81 and SaveList, immutable paths
+game/dll/features/load_cache.cpp	@g_recording	locked	279	open hooks 335-346 > control thread 459, g_recordLock, key/files/seen handed off
+game/dll/features/load_cache.cpp	@g_finished	locked	281	open hooks 335-346 > control thread 459, g_recordLock, key/files/seen handed off
+game/dll/features/load_prof.cpp	g_namesPath	one thread	43	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_what	one thread	49	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_phaseName	one thread	53	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_phaseQ	one thread	54	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_mods	one thread	62	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_exec	one thread	64	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_fnStart	one thread	114	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_fnName	one thread	115	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_symCache	one thread	178	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_keyName	one thread	232	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_dxOrig	locked	355	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_dxStat	locked	357	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_slow	locked	360	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_need	locked	364	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_texEx	locked	578	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_texWhat	locked	582	draw profiling 365,579 SRW
+game/dll/features/load_prof.cpp	g_spKeyEmu	one thread	1064	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_spKeyPart	one thread	1074	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_spFr	one thread	1089	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_spName	one thread	1109	sampler 224,1074,1088. Other users unverified
+game/dll/features/load_prof.cpp	g_spStepAll	one thread	1111	sampler 224,1074,1088. Other users unverified
+game/dll/features/lua_cpp_install.cpp	g_count	one thread	22	UNVERIFIED replace, compare, Report, Install at 37,39,40,44,109,117
+game/dll/features/objtab.cpp	g_regVt	one thread	28	UNVERIFIED Register, DumpTable, Scan, Install at 56,115,131,171
+game/dll/features/objtab.cpp	g_regTick	one thread	29	UNVERIFIED Register, DumpTable, Scan, Install at 56,115,131,171
+game/dll/features/objtab.cpp	g_flagged	one thread	30	UNVERIFIED Register, Scan at 56,124,128
+game/dll/features/objtab.cpp	g_dump	one thread	97	UNVERIFIED DumpAppend, DumpTable at 100,102,104,119
+game/dll/features/objtab.cpp	g_dumpPath	one thread	98	UNVERIFIED DumpTable, Install at 118,159,160
+game/dll/features/ocean.cpp	g_sh	one thread	52	UNVERIFIED AdvanceHook at 505,509,515,522
+game/dll/features/ocean.cpp	g_sims	one thread	114	UNVERIFIED SimFor, HostShadow, PostEarly, SnapAdvance at 230,232,233,234,254,334
+game/dll/features/ocean.cpp	g_snH	one thread	143	UNVERIFIED SnapAdvance at 408,419,443,451,452
+game/dll/features/ocean.cpp	g_posts	one thread	165	UNVERIFIED PostEarly, FindPost at 340,343,344,369,370
+game/dll/features/ocean.cpp	g_posted	one thread	166	UNVERIFIED PostEarly, SnapLog at 345,390,396
+game/dll/features/ocean.cpp	g_learnHit	one thread	167	UNVERIFIED Learn, SnapLog at 355,356,391,397
+game/dll/features/ocean.cpp	HostShadow::body	one thread	272	UNVERIFIED HostShadow at 273,274,275,276
+game/dll/features/particles64.cpp	g_why	locked	50	atomic elements, no mutex
+game/dll/features/particles64.cpp	g_kind	locked	51	atomic elements, no mutex
+game/dll/features/particles64.cpp	Refuse::seen	locked	57	particle jobs 57,70 SRW locks
+game/dll/features/particles64.cpp	g_def	locked	71	particle jobs 57,70 SRW locks
+game/dll/features/phy_game32.cpp	g_calls	one thread	39	UNVERIFIED Count, Comp, Install at 82,86,247,298
+game/dll/features/phy_game32.cpp	g_hashSlot	one thread	50	UNVERIFIED IndexFast, BuildHash at 55,64,65
+game/dll/features/phy_game32.cpp	g_dcPhyRows	one thread	437	UNVERIFIED phy32_dcall_register at 455,457
+game/dll/features/phy_lift_install.cpp	g_calls	one thread	38	UNVERIFIED Comp, Install at 67,132,153
+game/dll/features/phy_lift_install.cpp	Install::entries	filled at start only	95	initialization only
+game/dll/features/plane_law.cpp	g_slot	one thread	38	UNVERIFIED Suspend, Second, Answer at 75,82,108,122,130
+game/dll/features/plane_law.cpp	g_in	one thread	38	UNVERIFIED Suspend, WaveGroup, Answer, Law at 74,99,125,163
+game/dll/features/plane_law.cpp	g_out	one thread	38	UNVERIFIED WaveGroup, Answer, Law at 102,135,163
+game/dll/features/r4null.cpp	Fmt::logged	one thread	65	UNVERIFIED Fmt at 66,67,509,2372
+game/dll/features/r4null.cpp	g_chunkTag	one thread	118	UNVERIFIED CellAlloc, FreeMem, FenceAlloc, FenceVeh at 140,206,232,268,429,505
+game/dll/features/r4null.cpp	g_cellFree	locked	120	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	g_slabFree	locked	152	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	g_fenceRecs	locked	195	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	g_held	locked	383	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	g_catch	one thread	454	UNVERIFIED LateCatch, LogCaught at 482,513,514
+game/dll/features/r4null.cpp	g_live	locked	610	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	g_liveIx	locked	611	draw allocator 119,152,195,383,610 SRW or g_liveCs
+game/dll/features/r4null.cpp	WriteCrashDump::jobs	one thread	2017	UNVERIFIED WriteCrashDump at
+game/dll/features/r4null.cpp	g_uhPath	one thread	2171	UNVERIFIED OurUnhandled, RawExitLine, InstallUnhandledHook, OnProcessDetach at 2197,2236,2267,2268,2283,2302
+game/dll/features/r4null.cpp	g_uhBuf	one thread	2172	UNVERIFIED OurUnhandled at 2189,2196,2198
+game/dll/features/r4null.cpp	g_exBuf	one thread	2223	UNVERIFIED RawExitLine at 2227,2229,2237
+game/dll/features/r4null.cpp	OnProcessDetach::line	one thread	2284	UNVERIFIED CrashOut, OnProcessDetach at 957,2046,2047,2053,2287,2290
+game/dll/features/r4shadow.cpp	g_obj	locked	374	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_surf	locked	375	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_decl	locked	376	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_sh	locked	376	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_locks	locked	377	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_rsKnown	locked	379	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_ss	locked	380	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_volLevel	locked	751	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_rbWatch	locked	947	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_bufLocks	locked	956	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_bufLockers	locked	957	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_vsShadow	locked	1648	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r4shadow.cpp	g_tintSeen	locked	1648	legacy draw g_cs:69, individual accesses unverified
+game/dll/features/r7groups.cpp	g_saved	one thread	36	UNVERIFIED Save, Uninstall at 336,397
+game/dll/features/r7groups.cpp	g_st	locked	37	atomic elements, no mutex
+game/dll/features/r7groups.cpp	g_ph	one thread	51	UNVERIFIED PhSlot, PhLog at 57,58,59,60,275,277
+game/dll/features/r7groups.cpp	g_eff	one thread	99	UNVERIFIED EffPut, EffGet at 104,117
+game/dll/features/r7groups.cpp	g_world	locked	252	atomic elements, no mutex
+game/dll/features/render_rest_install.cpp	g_popSeen	one thread	47	UNVERIFIED LogRrPop, LogLiftPop at 51,66
+game/dll/features/render_rest_install.cpp	ProfReport::used	one thread	141	UNVERIFIED ProfReport at 142,147,149,155,157
+game/dll/features/sampler.cpp	g_watched	one thread	23	diagnostic thread worker, initialization before collection assumed
+game/dll/features/sampler.cpp	g_seen	one thread	26	diagnostic thread worker, initialization before collection assumed
+game/dll/features/sampler.cpp	g_buffer	one thread	28	diagnostic thread worker, initialization before collection assumed
+game/dll/features/sampler.cpp	g_textPath	one thread	31	diagnostic thread worker, initialization before collection assumed
+game/dll/features/sampler.cpp	ChooseThreads::now	one thread	51	diagnostic thread ChooseThreads, initialization before collection assumed
+game/dll/features/sampler.cpp	Sample::stack	one thread	102	diagnostic thread Sample, initialization before collection assumed
+game/dll/features/scd_lift_install.cpp	g_calls	one thread	35	UNVERIFIED Comp, Install at 52,79,86
+game/dll/features/ship_law.cpp	g_slot	one thread	36	UNVERIFIED Suspend, Second, Force at 121,129,151,235
+game/dll/features/ship_law.cpp	g_in	one thread	36	UNVERIFIED Suspend, Force, WaveGroup at 120,156,169,188,222,228
+game/dll/features/ship_law.cpp	g_pool	one thread	36	UNVERIFIED Suspend, Force, WaveGroup at 120,156,173,222
+game/dll/features/shipstuck.cpp	g_track	one thread	50	UNVERIFIED TrackFor, TrackOfUnit at 68,72,104
+game/dll/features/speed.cpp	g_clk	one thread	45	UNVERIFIED Rebase, FakeQpc, FakeTick, FakeFileTime at 73,74,143,149,154,220
+game/dll/features/speed.cpp	g_levels	one thread	50	UNVERIFIED LevelIndex, LevelUp, LevelDown, Tick at 114,117,118,200,201,235
+game/dll/features/status.cpp	g_path	one thread	15	diagnostic thread worker, initialization before collection assumed
+game/dll/features/view_cull.cpp	g_limit	one thread	27	UNVERIFIED Skip, Install at 91,125,141
+game/dll/features/view_cull.cpp	g_oceanCam	one thread	28	UNVERIFIED Skip, Submit at 77,107
+game/dll/features/view_cull.cpp	g_cam	one thread	30	UNVERIFIED Slot, Report at 35,36,37,38,46
+game/dll/features/world_exe.h	g_noVel	one thread	76	UNVERIFIED NoVelInit, NoVel, GatherChain at 96,97,98,100,229
+game/dll/features/world_exe.h	g_velFaultsKind	one thread	77	UNVERIFIED GatherChain at 229
+game/dll/features/world_flight.cpp	g_node	one thread	26	UNVERIFIED Run, Take at 84,87,88,122
+game/dll/features/world_motion.cpp	g_vel	locked	27	motion 151-153 interlocked batch gate
+game/dll/features/world_motion.cpp	g_pos	locked	27	motion 151-153 interlocked batch gate
+game/dll/features/world_publish.cpp	g_keyTab	one thread	71	UNVERIFIED KeysPublish, KeyPublished at 76,77,89
+game/dll/features/world_shots_publish.cpp	g_perReason	one thread	20	UNVERIFIED LogRefusal at 27,28
+game/dll/features/wpn.cpp	g_vk	one thread	174	UNVERIFIED KeysWithExtra, Keys, Install at 376,400,647,690
+game/dll/hook.cpp	g_owner	one thread	82	UNVERIFIED NoteOwner, HookOwner at 88,89,90,91,92,102
+game/dll/log.cpp	g_path	filled at start only	12	path initialized before async writes, lifetime process
+game/dll/log.cpp	callSites	locked	21	log callers and writer 7,23,130 critical sections and callLock
+game/dll/log.cpp	WriteCallList::folder	filled at start only	58	path initialized before async writes, lifetime process
+game/dll/log.cpp	g_abuf	locked	127	log callers and writer 7,23,130 critical sections and callLock
+game/dll/log.cpp	g_aout	locked	140	log callers and writer 7,23,130 critical sections and callLock
+game/dll/main.cpp	ComputeSelfMd5::buf	filled at start only	25	ComputeSelfMd5 during startup
+game/effects/effect/src/fx_game32.cpp	g_dhash	filled at start only	21429	direct_build > DFind and call_direct, read-only after setup
+game/effects/effect/src/fx_game32.cpp	direct_keep	filled at start only	21440	direct_build > DFind and call_direct, read-only after setup
+game/fast_scene/src/cascade_walk.cpp	g_doneCtx	one thread	33	UNVERIFIED CascadeWalk at 216,253
+game/fast_scene/src/cascade_walk.cpp	g_kind	one thread	44	UNVERIFIED IsPointLight at 47,49
+game/fast_scene/src/fast_scene.cpp	g_views	one thread	21	UNVERIFIED ViewOf at 84,85
+game/features/coord.cpp	g_rs	one thread	67	UNVERIFIED Back, IsCheck, Summary, Comp at 69,73,74,184,186,192
+game/features/frame_packet_core.cpp	g_label	one thread	238	UNVERIFIED LabelSlot, BindEntry, Bind, LogStats at 1244,1245,1384,1588,1692,1798
+game/features/frame_packet_core.cpp	g_fullBy	one thread	332	UNVERIFIED RequestFull, LogStats at 333,1704
+game/features/frame_packet_core.cpp	LogRefused::left	one thread	393	UNVERIFIED LogRefused, AnalyzePass, Elems at 394,395,463,632,634,645
+game/features/frame_packet_core.cpp	g_staleAt	one thread	1115	UNVERIFIED NoteStale, LogStats, Reset at 1136,1721,1789
+game/features/gunbot.cpp	g_off	one thread	62	UNVERIFIED Summary, RouteFor, CheckDone at 74,75,90,99
+game/features/gunbot.cpp	g_seq	one thread	63	UNVERIFIED RouteFor at 92
+game/features/gunbot.cpp	g_rep	one thread	64	UNVERIFIED Summary, Comp, ScoreHook, BetterHook at 74,78,225,247,308
+game/features/last3.cpp	g_checked	one thread	34	UNVERIFIED l3_compare, Report at 66,146,149
+game/features/last3.cpp	g_mode	one thread	35	UNVERIFIED FlightLawExe, Install at 154,161,169,172,173,175
+game/features/last46.cpp	g_checked	one thread	40	UNVERIFIED l46_compare, Report at 118,200,206
+game/features/last46.cpp	g_mode	one thread	41	UNVERIFIED Report, Install at 201,214,215,216,223,242
+game/features/last46.cpp	Report::s_last	one thread	204	UNVERIFIED Report at 205
+game/features/lift_lab.cpp	Load::skip	one thread	58	UNVERIFIED Load at 65,80,86
+game/features/luabridge.cpp	g_regs	one thread	10	UNVERIFIED OpenUltra, Add at 56,77,78
+game/features/msl.cpp	g_slot	one thread	23	UNVERIFIED ResetAll, Find, PeekSlot at 27,33,104
+game/features/settings.cpp	IniPath::path	filled at start only	13	ini bootstrap 13-56,197, static text returned, requires paths initialized before worker reads
+game/features/settings.cpp	UserIniPath::path	filled at start only	26	ini bootstrap 13-56,197, static text returned, requires paths initialized before worker reads
+game/features/settings.cpp	UserValue::keys	filled at start only	36	ini bootstrap 13-56,197, static text returned, requires paths initialized before worker reads
+game/features/settings.cpp	UserValue::names	filled at start only	39	ini bootstrap 13-56,197, static text returned, requires paths initialized before worker reads
+game/features/settings.cpp	g_seen	locked	170	settings 176-190 g_seenLock, bool copy
+game/features/settings.cpp	IniAudit::names	filled at start only	197	ini bootstrap 13-56,197, static text returned, requires paths initialized before worker reads
+game/features/settings.cpp	g_comp	one thread	246	UNVERIFIED CompPrintAll, CompRegister at 251,344
+game/features/settings.cpp	CpuMhz::buf	one thread	271	UNVERIFIED InIni, CpuMhz, IniFloat, LogReplaceAll at 162,163,164,274,275,366
+game/features/settings.cpp	CpuReport::kids	one thread	284	UNVERIFIED CpuReport, Process32Next at 287,292,297,298,301,318
+game/features/subai.cpp	g_cw	one thread	51	UNVERIFIED Summary, HydroSnap at 69,297
+game/features/subai.cpp	g_off	one thread	60	UNVERIFIED Summary, RouteFor, CheckDone at 72,87,97
+game/features/subai.cpp	g_seq	one thread	61	UNVERIFIED RouteFor at 90
+game/features/subai.cpp	g_rep	one thread	62	UNVERIFIED Summary, Comp, AirHook, CrushHook at 72,75,172,203,469
+game/flight/fast/adapter/lg_flight_fast.cpp	g_pending	locked	47	flight workers g_lock:38
+game/frame64/adapter32/frame64.cpp	Install::why	filled at start only	467	initialization only
+game/fxcam64/adapter32/fxcam64.cpp	g_id	one thread	82	UNVERIFIED R_curve, CamCheck, CamCheckBytes, ExeMode at 309,468,470,474,487,494
+game/logic64/adapter32/lg_flight.cpp	g_pcCalls	one thread	36	UNVERIFIED Summary, IntegrateHook, ShadowCall at 123,172,187,232
+game/logic64/adapter32/lg_flight.cpp	g_threads	one thread	39	UNVERIFIED Summary, ShadowCall at 125,126,236,237,238
+game/lua_bindhot/adapter32/lua_bind_hot_feature.cpp	g_b	one thread	147	UNVERIFIED Report, Call, Comp, Install at 267,279,347,374
+game/mission/adapter32/capture_hook.h	Hooks::h	one thread	47	UNVERIFIED Hooks, caphook_EntryC, Install at 14,15,19,60,61,68
+game/mission/mission_rules/src/mr_spawn_ending.h	waiting::all	one thread	26	game spawn queue 28-34, Waiting& until vector changes
+game/mission/replace/missionreplace.cpp	g_offWhy	one thread	96	UNVERIFIED SetOff, Report at 123,542
+game/mission/replace/missionreplace.cpp	g_libs	locked	97	library load 524 and file check 334-380 g_lk
+game/mission/replace/missionreplace.cpp	g_file	filled at start only	98	install 563-567 > mission reader 272-274
+game/mission/replace/missionreplace.cpp	g_gameDir	filled at start only	98	install 563-567 > mission reader 272-274
+game/mission/replace/replace_hook.h	Hooks::h	one thread	58	UNVERIFIED Hooks, rhook_EntryC, Install, Uninstall at 17,18,67,74,80,81
+game/mmod/mmod.cpp	parseVertexFormat::named	filled at start only	546	initialization only
+game/mmod_hook/mmodload.cpp	g_cat	one thread	66	UNVERIFIED MaybeReport, OnLoadExit, GetTotals at 194,195,290,686
+game/mmod_hook/mmodload_core.cpp	VtMap::m	locked	64	file resource check 222-226 g_vtLock, iterator stays inside
+game/model_anim/lift/src/fx_game32.cpp	g_dhash	filled at start only	15571	direct_build > DFind and call_direct, read-only after setup
+game/model_anim/lift/src/fx_game32.cpp	direct_keep	filled at start only	15582	direct_build > DFind and call_direct, read-only after setup
+game/model_anim/src/ma_model.cpp	g_table	one thread	610	UNVERIFIED add_kinds, build, ma_table, ma_call at 613,662,665,673,679
+game/physics/physics/hook/shipphys.cpp	g_heel	one thread	68	UNVERIFIED HeelFind at 243,257
+game/physics/physics_port/src/phy_phyc.h	g_phyc_fn_diff	locked	29	atomic elements, no mutex
+game/render/dispatch.cpp	costs	one thread	25	dispatch caller 503-559 > 26,55,63 or accounting. Multiple callers unverified
+game/render/dispatch.cpp	running	one thread	88	dispatch caller 503-559 > 26,55,63 or accounting. Multiple callers unverified
+game/render/dispatch.cpp	listAcc	locked	108	worker 116-123,163 Interlocked claims, stable pointers
+game/render/dispatch.cpp	pools	locked	155	worker 116-123,163 Interlocked claims, stable pointers
+game/render/dispatch.cpp	accSize	one thread	367	dispatch caller 503-559 > 26,55,63 or accounting. Multiple callers unverified
+game/render/dispatch.cpp	accFn	one thread	368	dispatch caller 503-559 > 26,55,63 or accounting. Multiple callers unverified
+game/render/short_path.cpp	g_diffLines	one thread	117	UNVERIFIED DiffLine, LogStats, Reset at 903,905,1310,1364
+game/render/short_path.cpp	g_shape	thread_local	127	per-thread storage
+game/render/short_path.cpp	g_lastCopy	one thread	381	UNVERIFIED Bind at 1174,1178
+game/render/short_path.cpp	g_skinClass	one thread	588	UNVERIFIED SkinKind, LearnSkin at 591,598
+game/render/short_path.cpp	g_half	one thread	1027	UNVERIFIED Configure, OnFrame, LogStats, Reset at 1102,1103,1244,1315,1325,1328
+game/render/short_path.cpp	LogStats::tmp	one thread	1320	UNVERIFIED LogStats at 1321,1322,1323
+game/render_rest/src/rr_game32.cpp	g_dhash	filled at start only	424	direct_build > DFind and call_direct, read-only after setup
+game/render_rest/src/rr_game32.cpp	direct_keep	filled at start only	435	direct_build > DFind and call_direct, read-only after setup
+game/save/tests/exe_host.h	g_files	one thread	20	test harness, unverified
+game/save/tests/exe_host.h	g_open	one thread	21	test harness, unverified
+game/save/tests/exe_host.h	xGetProcAddress::ok	filled at start only	59	initialization only
+game/save/tests/exe_host.h	Imports::real	filled at start only	66	initialization only
+game/save/tests/save_exe32.cpp	g_groups	one thread	20	test harness, unverified
+game/save/tests/save_exe32.cpp	g_manager	one thread	74	test harness, unverified
+game/save/tests/save_exe32.cpp	g_reader	one thread	106	test harness, unverified
+game/save/tests/save_exe32.cpp	g_readerVt	one thread	106	test harness, unverified
+game/save/tests/save_exe32.cpp	g_text	one thread	107	test harness, unverified
+game/save/tests/save_exe32.cpp	kFolder	filled at start only	111	initialization only
+game/save/tests/save_exe32.cpp	g_settings	one thread	257	test harness, unverified
+game/save/tests/save_exe32.cpp	g_languages	one thread	259	test harness, unverified
+game/save/tests/save_exe32.cpp	kOptions	filled at start only	260	initialization only
+game/save/tests/save_exe32.cpp	g_card	one thread	341	test harness, unverified
+game/save/tests/save_exe32.cpp	g_tail	one thread	345	test harness, unverified
+game/save/tests/save_exe32.cpp	g_game	one thread	442	test harness, unverified
+game/save/tests/save_exe32.cpp	ExeScore::state	one thread	453	test harness, unverified
+game/save/tests/save_test.cpp	g_case	one thread	47	test harness, unverified
+game/script/lua/lua_sys_feature.cpp	g_stat	one thread	19	UNVERIFIED Report, int, Comp at 29,40,62
+game/script/lua/sys64/luasys64_kernels.h	Loopback::learn	one thread	36	UNVERIFIED Loopback at 38
+game/ui/gui/pause_options/options_menu.h	g_extraHelpTables	one thread	69	UNVERIFIED onOptionsListActivate at 112,113
+game/units/vehicle_device/replace/vdclass_replace.cpp	g_reasons	one thread	80	UNVERIFIED CountReason, ReportThread at 85,86,88,89,344
+game/vfs/hook/ftab_client.h	g_notes	locked	23	load_cache.cpp:219,231 > 93-108 and vfs_hook.cpp:280 > 114-122 SRW, copies. Dirty 61-76
+game/vfs/hook/ftab_client.h	g_dirty	locked	25	load_cache.cpp:219,231 > 93-108 and vfs_hook.cpp:280 > 114-122 SRW, copies. Dirty 61-76
+game/vfs/hook/vfs_hook.cpp	g_ctx	locked	72	file hooks 326-329,478-482 map lock, trace 184-187,617-622. Ctx lifetime separate
+game/vfs/hook/vfs_hook.cpp	g_why	locked	92	file hooks 326-329,478-482 map lock, trace 184-187,617-622. Ctx lifetime separate
+game/vfs/hook/vfs_hook.cpp	g_trBuf	locked	148	file hooks 326-329,478-482 map lock, trace 184-187,617-622. Ctx lifetime separate
+game/vfs/hook/vfs_hook.cpp	g_trMap	locked	149	file hooks 326-329,478-482 map lock, trace 184-187,617-622. Ctx lifetime separate
+game/vfs/hook/vfs_link_client.cpp	g_win	locked	32	file 141-183 g_winLk, holds 292,493,516 interlocked
+game/vfs/hook/vfs_link_client.cpp	g_root	filled at start only	34	Attach:258 > NameOf
+game/vfs/hook/vfs_link_client.cpp	g_myHolds	locked	36	file 141-183 g_winLk, holds 292,493,516 interlocked
+game/vfs/src/bspvfs.cpp	Crc32::T	filled at start only	32	file Crc32:32-42 call_once, immutable thereafter
+game/weapons/adapter32/bal_replace.cpp	g_rep	one thread	51	UNVERIFIED Check, RGate, BulletRBody, BSPSH_ENTRY at 59,64,90,91,95,104
+game/weapons/adapter32/bal_shadow.cpp	g_st	one thread	113	UNVERIFIED BulletBody, BSPSH_ENTRY, Entry, Install at 271,304,343,376,418,436
+game/weapons/collide/hook/hook/dmgq.cpp	g_snap	one thread	66	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_pred	one thread	67	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_stack	one thread	75	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_buf64	one thread	441	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_pItems	one thread	442	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_pParts	one thread	443	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_pRes	one thread	444	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dmgq.cpp	g_pIdx	one thread	445	damage queue 86-88,119,522,545 thread ID gates. Check exception at 603
+game/weapons/collide/hook/hook/dyncap.cpp	g_p0	one thread	52	game substep 12 > capture 342,498
+game/weapons/collide/hook/hook/dyncap.cpp	g_hullSeen	one thread	53	game substep 12 > capture 342,498
+game/weapons/collide/hook/hook/dyncap.cpp	g_terrSeen	one thread	53	game substep 12 > capture 342,498
+game/weapons/collide/hook/hook/dyncap.cpp	g_staticBoxes	one thread	352	game substep 12 > capture 342,498
+game/weapons/collide/hook/hook/lg_dyn_adapter.cpp	g_lib	one thread	50	dyncap.cpp:12 substep > 187,212,263,311. Pending nodes stay with caller
+game/weapons/collide/hook/hook/lg_dyn_adapter.cpp	g_libAt	one thread	51	dyncap.cpp:12 substep > 187,212,263,311. Pending nodes stay with caller
+game/weapons/collide/hook/hook/lg_dyn_adapter.cpp	g_sent	one thread	52	dyncap.cpp:12 substep > 187,212,263,311. Pending nodes stay with caller
+game/weapons/collide/hook/hook/lg_dyn_adapter.cpp	g_pend	one thread	67	dyncap.cpp:12 substep > 187,212,263,311. Pending nodes stay with caller
+game/weapons/collide/hook/hook/lg_dyn_adapter.cpp	OnPre::need	one thread	224	dyncap.cpp:12 substep > 187,212,263,311. Pending nodes stay with caller
+game/weapons/guns/fast/guns_fast_game32.cpp	g_fcalls	one thread	26	UNVERIFIED Count, guns32_fast_report at 52,70
+game/weapons/guns/src/guns_game32.cpp	g_calls	one thread	60	UNVERIFIED Count, guns32_shadow_report at 125,171
+game/weapons/guns/src/guns_game32.cpp	g_fcalls	one thread	61	UNVERIFIED FastF, FastCheck, guns32_shadow_report at 84,90,173
+game/weapons/guns/src/guns_game32.cpp	g_rcalls	one thread	62	UNVERIFIED EnterPc, guns32_shadow_report at 71,172
+game/weapons/guns/src/guns_game32.cpp	g_tot	one thread	63	UNVERIFIED EnterPc, guns32_entry_counter, guns32_comp_stats at 70,166,184
+game/world/game_world/src/gw_world.h	grid_rebin::nodes	one thread	280	game grid_rebin:277-298 local scratch
+own/ai/attack_ctl_torpedo_run.cpp	memos::m	locked	115	jobs 268 > 147,224 memoLock, copy
+own/ai/bomb_dodge.cpp	g_sticks	locked	51	drop and captain 98,212 > g_lock, values
+own/ai/bomb_dodge.cpp	aims::a	locked	57	drop and captain 98,212 > g_lock, values
+own/ai/bomb_dodge.cpp	helms::h	locked	139	drop and captain 98,212 > g_lock, values
+own/ai/bot_state_dive_bomb_aim_glide_tick.cpp	memos::m	locked	187	jobs 600-601 > 204,241,549,577 memoLock, copy
+own/ai/bot_state_dive_bomb_aim_glide_tick.cpp	pushMemos::m	locked	508	jobs 600-601 > 204,241,549,577 memoLock, copy
+own/ai/helm_law.cpp	@hard	locked	60	watchBefore:656 > watchOrder:552,562,591 g_lock, nested in escaped Memory
+own/ai/helm_law.cpp	@watch	locked	61	navigation 656 > 538, watch hard-turn samples
+own/ai/helm_law.cpp	memories::m	locked	65	navigation jobs 471,656,702 > 67-86 g_mapLock or 656 g_lock. Memory& escapes at 71, requires one job per navigation and quiescent clear
+own/ai/helm_law.cpp	courses::m	locked	76	navigation jobs 471,656,702 > 67-86 g_mapLock or 656 g_lock. Memory& escapes at 71, requires one job per navigation and quiescent clear
+own/ai/helm_law.cpp	lastHits::m	locked	77	navigation jobs 471,656,702 > 67-86 g_mapLock or 656 g_lock. Memory& escapes at 71, requires one job per navigation and quiescent clear
+own/ai/helm_law.cpp	tested::t	locked	726	navigation jobs 471,656,702 > 67-86 g_mapLock or 656 g_lock. Memory& escapes at 71, requires one job per navigation and quiescent clear
+own/ai/squadron_targets.cpp	@pairs	locked	326	gunnery jobs 327-329 mutex, keys hold external string views
+own/ai/tactics.cpp	g_seen	one thread	103	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_index	one thread	104	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_known	one thread	105	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_air	one thread	182	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_groups	one thread	220	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	@focused	one thread	303	game 1289 > 1264 > 1270, group and fleet records
+own/ai/tactics.cpp	@places	one thread	319	game 1289 > 1264 > 1270, group and fleet records
+own/ai/tactics.cpp	g_state	one thread	323	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_hurt	one thread	373	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_closedUp	one thread	523	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_peers	one thread	611	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_company	one thread	612	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_peerIndex	one thread	613	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	@orders	one thread	940	game 1289 > 1264 > 1270, group and fleet records
+own/ai/tactics.cpp	@shapes	one thread	941	game 1289 > 1264 > 1270, group and fleet records
+own/ai/tactics.cpp	@joined	one thread	945	game 1289 > 1264 > 1270, group and fleet records
+own/ai/tactics.cpp	g_fleets	one thread	947	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_down	one thread	1129	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics.cpp	g_bombers	one thread	1205	game 1289 > 1264 > 1270 step, unlocked
+own/ai/tactics_range.h	g_rows	one thread	16	game tactics.cpp:1264 > set:17, gun ring > bound:25, value
+own/crt/crt2008_fmt.cpp	strerror::buf	thread_local	514	strerror
+own/crt/crt2008_math.c	crt_scratch	thread_local	42	per-thread storage
+own/crt/crt2008_math.c	crt_rp::m1	one thread	122	test mutation only 121-132, pointer returned, assumes serial tests
+own/crt/crt2008_math.c	crt_rp::m4	one thread	128	test mutation only 121-132, pointer returned, assumes serial tests
+own/effects/camera_particles.cpp	drawStore::scratch	thread_local	139	drawStore
+own/effects/curve_pool_twin.cpp	registerRows::rows	filled at start only	169	initialization only
+own/effects/effect_library.cpp	tellMissing::told	locked	85	game and jobs 84-98,369-372 local mutex, insert result only
+own/effects/effect_library.cpp	tellMissingInJob::told	locked	96	game and jobs 84-98,369-372 local mutex, insert result only
+own/effects/effect_library.cpp	x64_effect_missing::told	locked	370	game and jobs 84-98,369-372 local mutex, insert result only
+own/effects/rain_streaks.h	@drops	one thread	46	rain draw, caller serialization unverified
+own/fx/birds.cpp	@bursts	locked	65	effect 140 vs sky 185 mutex
+own/fx/birds.h	@anchors_	one thread	120	sky step birds.cpp:183-185, producer inbox separate
+own/fx/birds.h	@bursts_	one thread	121	sky step birds.cpp:183-185, producer inbox separate
+own/fx/fire_fx.cpp	g_missing	one thread	98	step_jobs.cpp:138 > 164-193 after physics, reset 150 assumes quiescence
+own/fx/fire_fx.cpp	step::ships	one thread	164	step_jobs.cpp:138 > 164-193 after physics, reset 150 assumes quiescence
+own/fx/flags.cpp	@seen	one thread	91	render 287 > 298 > 118
+own/fx/flags.cpp	rests::m	one thread	123	main view 325 > 287 > 302 > 214-230, no lock, velocity copied 200
+own/fx/flags.cpp	slotOf::names	one thread	169	main view 325 > 287 > 302 > 214-230, no lock, velocity copied 200
+own/fx/flags.cpp	tracks::m	one thread	187	main view 325 > 287 > 302 > 214-230, no lock, velocity copied 200
+own/fx/flak_splash.h	@classes	locked	208	effect class cache lock:207
+own/fx/muzzle_blast.h	@calibres	locked	12	gun effects guard:11
+own/fx/night_light.cpp	@watch	locked	109	observer 173 and frame 284,356,381 state mutex
+own/fx/ship_wake.cpp	courses::m	one thread	144	game gw_world3.h:988 > 309 > 252-254 > 194 > 221,229-230, unlocked, local node references
+own/fx/ship_wake.cpp	@ships	locked	163	game 233-235 vs foam 280-282 mutex, vector swap, no borrowed nodes
+own/fx/ship_wake.cpp	@last	one thread	173	game 254 > 196 > 173-191
+own/fx/ship_wake.cpp	send::nearby	one thread	209	game gw_world3.h:988 > 309 > 252-254 > 194 > 221,229-230, unlocked, local node references
+own/lua64.cpp	lua64_unprotected_text	one thread	87	Lua error text 196-197, assumes single VM owner
+own/lua64.cpp	t_catchers	thread_local	160	per-thread storage
+own/lua64.cpp	g_native	filled at start only	220	native function registration > 223
+own/menu/aids/aa_aids.cpp	@g_puffs	locked	214	sky 417 > 382 > 280 vs scene_walk.cpp:275 > 243, level copy. Burst 217 vs 283 puff lock
+own/menu/aids/aa_aids.cpp	@models	locked	225	sky 417 > 382 > 280 vs scene_walk.cpp:275 > 243, level copy. Burst 217 vs 283 puff lock
+own/menu/aids/aa_aids.cpp	g_newModels	one thread	251	sky 417 > 382 > 261-280 producer scratch
+own/menu/aids/aa_aids.cpp	sendMarks::marks	one thread	268	sky 417 > 382 > 261-280 producer scratch
+own/menu/aids/aa_aids.cpp	g_held	locked	304	sensor and HUD 317,347,394 g_heldLock, no iterator escapes
+own/menu/aids/aa_aids.cpp	say::text	one thread	327	game warning text
+own/menu/aids/aa_aids.h	@told_	one thread	132	HUD warnings, call path unverified
+own/menu/hud_aim.h	g_ways	locked	25	sight and HUD 27-39 per-field atomics, no coherent snapshot guarantee
+own/menu/hud_readouts.cpp	ciwsLine::line	one thread	232	menu or HUD ciwsLine, no lock observed, thread assumption
+own/menu/loadout_line.cpp	@g_shown	one thread	111	menu loadout, unlocked
+own/menu/loadout_line.cpp	g_shorter	one thread	112	menu or HUD , no lock observed, thread assumption
+own/menu/options/video_page.cpp	g_extraHelpTables	one thread	20	menu or HUD , no lock observed, thread assumption
+own/menu/options/video_page.cpp	guestText::texts	one thread	39	menu or HUD guestText, no lock observed, thread assumption
+own/menu/options/video_page.cpp	@g_values	one thread	192	options page, Values alias video_model.h:253
+own/menu/options/video_page.cpp	mainHelp::original	one thread	250	menu or HUD mainHelp, no lock observed, thread assumption
+own/mission/storage.cpp	profileIsSound::looked	one thread	173	profileIsSound:172-176 before file I/O, caller serialization unverified
+own/physics/collide.cpp	collideOnHelpers::found	one thread	91	fixed step step_jobs.cpp:135 > collideOnHelpers:91, caller scratch
+own/planes/airgroup.cpp	@missionLimit	locked	115	slots and panel 355,443 base lock
+own/planes/airgroup.cpp	g_bases	locked	120	jobs 464-465 > 355,360 and HUD 442-452 g_basesLock, helper returns pointer to locked caller
+own/planes/airgroup.h	@carriers	locked	319	airgroup.cpp:355,443 base lock
+own/planes/arrest.h	@runs	locked	57	plane jobs 98,110,160,168 mutex
+own/planes/flaps.h	@planes	locked	71	plane jobs 213,272,278 mutex
+own/planes/flaps.h	@lines	locked	72	plane jobs 213,272,278 mutex
+own/render/batches.cpp	sortBatch::keys	thread_local	76	sortBatch
+own/render/order_check.h	@unsorted_	one thread	28	draw scene_render.cpp:27,64-66 > order_check.cpp:74
+own/render/order_check.h	@sorted_	one thread	29	draw scene_render.cpp:27,64-66 > order_check.cpp:74
+own/render/order_check.h	@now_	one thread	29	draw scene_render.cpp:27,64-66 > order_check.cpp:74
+own/render/order_check.h	@pairs_	one thread	30	draw scene_render.cpp:27,64-66 > order_check.cpp:74
+own/render/order_check.h	@entriesOf_	one thread	32	draw scene_render.cpp:27,64-66 > order_check.cpp:74
+own/scene/scene_walk.cpp	append::recent	thread_local	79	append
+own/scene/scene_walk.cpp	unitShader::seen	thread_local	94	unitShader
+own/scene/scene_walk.cpp	stableLevel::views	thread_local	227	stableLevel
+own/scene/sprite_bounds.h	buffers	thread_local	29	per-thread storage
+own/shared/frame_jobs.cpp	g_boards	locked	34	game 73 and workers 92 > boardOf:35, atomic claims, stable Board pointer
+own/shared/handles.h	ownerResetters::all	locked	341	owner registration 449-456 ownerSetsMutex, vectors by reference to caller
+own/shared/handles.h	ownerSets::all	locked	342	owner registration 449-456 ownerSetsMutex, vectors by reference to caller
+own/shared/handles.h	@table_	locked	360	OwnerIndex:366-374 atomic reads. Owners writes under mutex, returned owner lifetime external
+own/shared/mesh_levels.h	@lists_	locked	46	load 31-36 mutex, draw 39-40 immortal immutable span escapes
+own/shared/mesh_streams.cpp	extra	locked	15	mesh load and draw 27-33 > 46, slot pointer escapes, mesh lifetime required
+own/shared/mission_end.cpp	entries::all	filled at start only	11	registration 11, mission end reads registry by reference
+own/shared/observers.cpp	all::links	locked	21	watch and notify 82-136 lockOfLinks, callbacks under guest lock, link pointers internal
+own/shared/observers.cpp	telling::links	locked	22	watch and notify 82-136 lockOfLinks, callbacks under guest lock, link pointers internal
+own/shared/observers.cpp	hosts::hear	locked	23	watch and notify 82-136 lockOfLinks, callbacks under guest lock, link pointers internal
+own/shared/retired_watch.cpp	ranges::list	filled at start only	31	registration 263-266 > 270 or 294, handlers 121,237 read unlocked, requires registration complete
+own/shared/retired_watch.cpp	logPath::path	filled at start only	195	registration 263-266 > 270 or 294, handlers 121,237 read unlocked, requires registration complete
+own/ships/damage_model.h	@byClass	locked	488	damage jobs 511-513,535-537,565-569,597-613 per-cache mutex
+own/ships/damage_model.h	@byClass#2	locked	509	damage jobs 511-513,535-537,565-569,597-613 per-cache mutex
+own/ships/damage_model.h	@byClass#3	locked	533	damage jobs 511-513,535-537,565-569,597-613 per-cache mutex
+own/ships/damage_model.h	@known	locked	563	damage jobs 511-513,535-537,565-569,597-613 per-cache mutex
+own/ships/damage_model.h	@byShip	locked	595	damage jobs 511-513,535-537,565-569,597-613 per-cache mutex
+own/ships/deck_crew.cpp	@rings	locked	126	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	@walkers	locked	127	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	@own	locked	141	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	@walks	locked	143	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	@mounts	locked	153	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	@posts	locked	154	postsTick 1322 and pathInView 1395, g_lock
+own/ships/deck_crew.cpp	g_groups	locked	160	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_ships	locked	161	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_paths	locked	162	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_classes	locked	266	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_sections	locked	867	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_fireShips	locked	868	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.cpp	g_fireSets	locked	869	jobs 1322, traffic 1360, path 1395 g_lock, repair 944,996 g_sectionLock. Internal refs, callbacks inside existing lock
+own/ships/deck_crew.h	@seen	locked	152	deck_crew.cpp:1322,1395 g_lock
+own/ships/deck_crew.h	@rank	locked	153	deck_crew.cpp:1322,1395 g_lock
+own/ships/deck_crew.h	@ships	locked	178	deck_crew.cpp:1322,1395 g_lock
+own/ships/detection.cpp	entriesNow::list	thread_local	54	entriesNow returns a borrowed span at 82
+own/ships/detection.cpp	@pairs	locked	101	detection jobs 104 mutex
+own/ships/heel.cpp	@items	locked	255	step_jobs.cpp:137 reads spray requests queued at 261 under lock 332
+own/ships/hits.cpp	fireNotes	locked	70	hit 93 > cappedFire:65-73 mutex, float copy
+own/ships/hydro.cpp	waterForces::heights	thread_local	406	waterForces
+own/ships/radar_date.cpp	@scene	filled at start only	12	mission load 20-30 before units, then read by jobs
+own/ships/radar_date.cpp	@most	filled at start only	15	mission load 20-30 before units, then read by jobs
+own/ships/settlements.h	@all	locked	12	moveWave step_jobs.cpp:38 > 14-15 mutex, Value* escapes, one job per craft required
+own/ships/sonar_arc.h	@of	locked	103	sonar jobs Contacts mutex:103
+own/ships/sub_oxygen.h	@boats	locked	52	sub jobs 61,74 mutex
+own/ships/sub_realism.h	@of	locked	88	sub jobs Boats mutex:88
+own/weapons/aa/aa_layers.cpp	scene	locked	42	AA jobs lookAtDay:41-50 local mutex
+own/weapons/aa/aa_settings.h	@rounds	locked	28	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@lastPuff	locked	29	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@fired	locked	31	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@drawn	locked	31	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@planeHits	locked	31	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@bursts	locked	31	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@burstsDrawn	locked	31	gun jobs 43,55,74 per-field atomics, approximate counters
+own/weapons/aa/aa_settings.h	@entries	locked	84	ai/gunnery_step.cpp:226 > 188 > gunners.h:204,199 > aa_gun.h:27 and gun_fire.h:326 > aa_gun.h:19, striped mutex 89, Band copy
+own/weapons/aa/ciws_state.h	table::slots	locked	20	gun jobs 34-55 atomic claims only, Slot* escapes, mount assumes single writer
+own/weapons/bomb_sight.h	@all_	locked	149	formation jobs bomb_sight.cpp:378 > 352 > 166 vs 157, mutex 136,145, copy
+own/weapons/gun_path.h	@rows	locked	81	gun jobs 87,99,110 mutex and value copies, log counters atomic
+own/weapons/gun_path.h	@told	locked	127	gun jobs 87,99,110 mutex and value copies, log counters atomic
+own/weapons/gunnery_log.h	@fired	locked	25	gun jobs Book mutex:25
+own/weapons/gunnery_log.h	@all	locked	25	gun log Book mutex:25
+own/weapons/missiles/aam_lock.cpp	updateHud::contacts	one thread	164	HUD or Lua updateHud, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	g_list	locked	103	missile update and Lua, g_listLock or g_roomLock, ownership unverified
+own/weapons/missiles/missile_flight.cpp	missionEnds::launches	one thread	194	HUD or Lua missionEnds, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	missionEnds::steps	one thread	195	HUD or Lua missionEnds, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	drainInbox::launches	one thread	392	HUD or Lua drainInbox, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	drainInbox::steps	one thread	393	HUD or Lua drainInbox, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	g_rooms	locked	504	missile update and Lua, g_listLock or g_roomLock, ownership unverified
+own/weapons/missiles/missile_flight.cpp	g_granted	locked	505	missile update and Lua, g_listLock or g_roomLock, ownership unverified
+own/weapons/missiles/missile_flight.cpp	luaMissilesInFlight::views	one thread	649	HUD or Lua luaMissilesInFlight, scratch, caller serialization assumed
+own/weapons/missiles/missile_flight.cpp	luaShotPosition::views	one thread	691	HUD or Lua luaShotPosition, scratch, caller serialization assumed
+own/weapons/missiles/missile_map.cpp	withTorpedoes::seen	one thread	110	HUD or Lua withTorpedoes, scratch, caller serialization assumed
+own/weapons/missiles/missile_map.cpp	drawTacticalMap::views	one thread	154	HUD or Lua drawTacticalMap, scratch, caller serialization assumed
+own/weapons/missiles/missile_map.cpp	drawMinimap::views	one thread	197	HUD or Lua drawMinimap, scratch, caller serialization assumed
+own/weapons/missiles/rail_arm_nodes.h	@arms	locked	60	launcher and reset 66,104,213,282,302,314 registry mutex
+own/weapons/missiles/vls_lid_nodes.h	@ships	locked	48	launcher and reset 96,173,196,213 registry mutex
+own/weapons/night_fire.h	@row	filled at start only	31	load before loaded flag, isOn acquire
+own/weapons/parts/weapon_groups.cpp	sayOnPlane::text	one thread	445	HUD sayOnPlane borrowed text, assumes one display thread
+own/weapons/parts/weapon_groups.cpp	artilleryHudText::line	one thread	528	HUD artilleryHudText borrowed text, assumes one display thread
+own/weapons/parts/weapon_groups.cpp	missileHudText::said	one thread	543	HUD missileHudText borrowed text, assumes one display thread
+own/weapons/parts/weapon_groups.h	chosenTypes::table	one thread	448	input weapon_groups.cpp:230-267 and HUD :538 > 650 > 468, unlocked map reference, thread assumption
+own/weapons/parts/weapon_groups.h	missileLine::line	one thread	647	input weapon_groups.cpp:230-267 and HUD :538 > 650 > 468, unlocked map reference, thread assumption
+own/weapons/realism.h	@openFire	filled at start only	133	loaded flag 132, read by crews
+own/weapons/realism.h	@submerged	filled at start only	134	loaded flag 132, read by crews
+own/weapons/realism.h	@radarSize	filled at start only	135	loaded flag 132, read by crews
+own/weapons/realism.h	@lookout	filled at start only	135	loaded flag 132, read by crews
+own/weapons/realism.h	@nightSize	filled at start only	136	loaded flag 132, read by crews
+own/weapons/realism.h	@longOf	locked	138	class load and AI jobs mutex 137
+own/weapons/realism.h	@firesLong	locked	139	class load and AI jobs mutex 137
+own/weapons/shell_kinds.h	@families	locked	74	gun jobs 79-99 mutex
+own/weapons/shell_kinds.h	@guns	locked	75	gun jobs 79-99 mutex
+own/weapons/shell_kinds.h	@chosen	locked	76	gun jobs 79-99 mutex
+own/weapons/shell_trails.h	@classes	locked	101	shell jobs mutex 100
+own/weapons/torpedo_sight.cpp	look::observers	one thread	55	mission update > look:55-59 scratch
+own/weapons/torpedo_sight.h	@tracks	locked	160	mission and torpedo jobs 166-183 mutex
+own/weapons/torpedo_sight.h	@classes	locked	161	mission and torpedo jobs 166-183 mutex
+game/world/game_world/src/gw_world.h	release_node::parts	one thread	91	the steps of the world run on the main thread, scratch of one call
+game/world/game_world/src/gw_world.h	release_node::listed	one thread	91	the steps of the world run on the main thread, scratch of one call
+own/fx/flags.cpp	flagTimes::times	one thread	207	as sendInstance::times before it moved: main view only, emptied with the old world
+own/fx/ship_wake.cpp	runouts::m	one thread	199	send once a picture and the end of the mission, main thread
+own/menu/localization_resolve_key.cpp	reportKey::told	one thread	26	the texts of the menu and the HUD are resolved on the game thread only (comment there), one line of the log per key

@@ -46,6 +46,11 @@ for f in ([] if FNI else changed):
     nm = subprocess.run(['nm', '-C', B + '/o/' + f], capture_output=True, text=True, errors='replace').stdout
     names |= {m.split('::')[-1] for m in re.findall(r'x32::FnT<.+?>::adapt<\(x32::Conv\)\d+, &(.+?)>\(x32::Cpu&\)', nm)}
 ch = {v for n in names for v in byname.get(n, [])}
+# 25.12 (judge/wraps.py): a row of a "src" module is registered under a text, not under the name of its function, so the function names above never find it: every row of a module whose wrap object changed
+_wm = {f[5:-2] for f in changed if f.startswith('wrap_')}
+if _wm:
+    import json; _mj = json.load(open(B + '/clean/modules.json', encoding='utf-8')); _wm = {_mj.get(n, {}).get('module', n) for n in _wm}
+    ch |= {p[0] for p in rows if p[1] in _wm}
 ALL = set(allva)
 # (2) impact: rows that reach a changed row through the call graph (recipes.txt callees, depth IMPACT_DEPTH=2): the caller's result depends on the callee
 callers = collections.defaultdict(set)
@@ -85,7 +90,9 @@ hot = [l.split('\t')[0] for l in open(HERE + 'hot_rows.tsv') if l[:1] != '#'] if
 if os.environ.get('GATE_SEL') == 'changed' and P:   # 21.12 owner: by default only the rows that changed against the INSTALLED package (+ callers, suspicious, smoke); select_changed.py
     sys.path.insert(0, HERE); import select_changed as _sc
     ever_ = sorted(v for v, p in state.items() if p[1] in ('crash', 'diff', 'abi', 'died'))
-    S = _sc.selection(allva, ch, imp, ever_ + ob, hot, int(os.environ.get('SMOKE', _sc.SMOKE))); NL = int(os.environ.get('FAST_NLOW', '12'))
+    S = _sc.selection(allva, ch, imp, ever_ + ob, hot, int(os.environ.get('SMOKE', _sc.SMOKE)))
+    if os.environ.get('GATE_ONLY'): S = _sc.only(S)   # gate.py --select diff
+    NL = int(os.environ.get('FAST_NLOW', '12'))
     L = sorted(v for v, w in S.items() if w != 'impact') + ['%s@%d' % (v, NL) for v, w in sorted(S.items()) if w == 'impact']
     open(out, 'w').write('\n'.join(L) + '\n'); open(out[:-4] + '.sel', 'w').write(''.join('%s\t%s\n' % x for x in sorted(S.items())))
     c_ = collections.Counter(S.values())

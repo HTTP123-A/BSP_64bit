@@ -24,7 +24,7 @@ inline s32 GeneratedModel_GetCurrentType() { return callVia<s32>(k3_00B74310, ga
 inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return callVia<s32>(k3_00B74390, game::exe::fn::render::modelBounds, self, {a1}); }
 inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<MeshObject*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
 inline u32 GeneratedModel_HasGeometry(Word self) { return callVia<u32>(k3_00B74650, game::exe::fn::menu::hasGeometry, self); }
-inline s32 ResourceManager_LoadAndCache(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B80720, game::exe::fn::effects::loadResource, self, {a1, a2}); }
+inline s32 ResourceManager_LoadAndCache(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::loadResource, self, {a1, a2}); }   // not K3: wrapped by clean/frame_parts.h
 inline bool ResourceManager_RegisterTypeParser(Word self, Word a1) { return callVia<bool>(k3_00B80A50, game::exe::fn::scene::registerParser, self, {a1}); }
 inline s32 MeshElement_SetBounds(Word self, Word a1) { return callVia<s32>(k3_00B855B0, game::exe::fn::models::BSP_MeshElement_SetBounds, self, {a1}); }
 inline s32 ResourceItem_DestroyReferenceBase(Word self) { return callVia<s32>(k3_00B86890, game::exe::fn::physics::endResource, self); }

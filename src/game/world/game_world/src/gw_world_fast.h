@@ -15,9 +15,6 @@ template <class E> void fast_world_flush(E& e, u32 s) {               // 0x90367
     fast_lists::world_flush(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) { call_v(e, ::game::exe::fn::other::BSP_SceneNode_Kill, n, {}); });
 }
 template <class E> void fast_world_release(E& e, u32 s) {             // 0x903610
-    fast_lists::world_release(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) {
-        while (e.r32(n + 0x50)) call_v(e, ::game::exe::fn::other::BSP_SceneNode_DestroySubtree, e.r32(n + 0x48), {});
-        call_v(e, vfn(e, n, 0), n, {1});
-    });
+    fast_lists::world_release(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) { release_node(e, s, n); });
 }
 }  // namespace gw

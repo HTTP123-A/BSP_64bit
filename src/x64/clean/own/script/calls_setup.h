@@ -3,6 +3,9 @@
 #include "../shared/owners.h"
 #include "calls_screens.h"
 #include "../shared/limits.h"
+#include "sky_look.h"
+
+namespace x32 { void glog(const char* format, ...); }
 
 namespace script {
 // ---- loading
@@ -46,7 +49,50 @@ inline void needClassFor(int32_t number, int32_t side) { fastcall<void, ::game::
 
 // ---- light, sky, water
 inline void ensureLight() { thiscall<void, ::game::exe::fn::scene::ensureDefaultLighting>(owners::game<Ref<Game>>().get()); }
-inline void setSky(const String& name) { thiscall<void, ::game::exe::fn::atmosphere::replaceSkyBox>(owners::game<Ref<Game>>().get()->atmosphere.get(), &name); }
+// SetSky: what to give the new sky, the fog and the sea stands in sky_look.h
+struct Colour4 { float x, y, z, w; };
+struct WaterLook {                                                                                        // ocean_types.h WaveField
+    union {
+        FIELD(0x34, float, reflectionMultiplier);
+        FIELD(0x350, Colour4, skyReflection);
+        FIELD(0x36C, Colour4, localReflection);
+        FIELD(0x37C, Colour4, reflection);
+        FIELD(0x38C, Colour4, refraction);
+        FIELD(0x3DC, Colour4, spray);
+        FIELD(0x3FC, Colour4, refractionShine);
+    };
+};
+struct FogSides { Colour4 of[4]; };
+struct Sea { union { FIELD(0x34, Colour4, fog); FIELD(0x44, FogSides, sides); FIELD(0xA8, Ref<WaterLook>, water); FIELD(0xB4, Ref<void>, fogBelow); }; };        // the camera takes its fog from here at every picture (0x78CFF0)
+struct SkyOfGame {
+    void* atmosphere = owners::game<Ref<Game>>().get()->atmosphere.get();
+    void* sky() const { return thiscall<void*, ::game::exe::fn::ocean::BSP_Atmosphere_GetSkyBox>(atmosphere); }
+    void newSky(std::string_view name) const { const game::OwnedString text(name); thiscall<void, ::game::exe::fn::atmosphere::replaceSkyBox>(atmosphere, static_cast<const String*>(&text)); }
+    void turn(float degrees) const { thiscall<void, ::game::exe::fn::ocean::BSP_SkyBox_SetRotationDegrees>(sky(), degrees); }
+    void brightness(float b) const { thiscall<void, ::game::exe::fn::ocean::BSP_SkyBox_SetLuminance>(sky(), b); }
+    void unknown(std::string_view name) const { x32::glog("script: SetSky(\"%.*s\"): no stock scene has this sky; brightness %.1f, fog and sea stay", static_cast<int>(name.size()), name.data(), sky_look::kDayBrightness); }
+    static void put(Colour4& to, const sky_look::Colour& c) { to.x = c.r; to.y = c.g; to.z = c.b; }          // the fourth value stays
+    void fogAndSea(const sky_look::Look& look) const {
+        Sea* sea = owners::game<Ref<Game>>().get()->sea.get();
+        if (sea == nullptr) return;
+        sea->fog = {look.fog.r, look.fog.g, look.fog.b, look.fogLight};
+        for (int i = 0; i < 4; ++i) sea->sides.of[i] = {look.fogSides[i].r, look.fogSides[i].g, look.fogSides[i].b, 1.0f};
+        if (void* below = sea->fogBelow.get()) {
+            thiscall<void, ::game::exe::fn::ocean::fogColour>(below, &sea->fog);
+            for (int i = 0; i < 4; ++i) thiscall<void, ::game::exe::fn::ocean::fogDirection>(below, &sea->sides.of[i], i);
+        }
+        WaterLook* water = sea->water.get();
+        if (water == nullptr) return;
+        put(water->localReflection, look.localReflection);
+        put(water->reflection, look.reflection);
+        put(water->refraction, look.refraction);
+        put(water->refractionShine, look.refractionShine);
+        put(water->spray, look.spray);
+        water->skyReflection = {look.skyReflection[0], look.skyReflection[1], look.skyReflection[2], look.skyReflection[3]};
+        water->reflectionMultiplier = look.reflectionMultiplier;
+    }
+};
+inline void setSky(const String& name) { const SkyOfGame game; sky_look::changeSky(game, name.view(), owners::linearLight()); }
 inline void setShallowWater(void* water, const String& name) { thiscall<void, ::game::exe::fn::forward::handle>(water, &name); }
 inline void setRainDrops(float share) { stdcall_<void, ::game::exe::fn::rain::setDropNumPercent>(share); }
 inline uint32_t cloudKind() { return cdecl_<uint32_t, ::game::exe::fn::script::cloudKindCall>(); }

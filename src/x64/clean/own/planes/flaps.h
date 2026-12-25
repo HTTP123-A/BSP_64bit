@@ -12,6 +12,7 @@
 // model moves (the gear clip of several community models already lowers their flaps) is left to it. A model without such nodes: one log
 // line, its flaps are still counted in the flight model.
 #pragma once
+#include "own/shared/mission_end.h"
 #include "planes_types.h"
 #include "../shared/exe_fields.h"
 #include "../shared/owners.h"
@@ -77,6 +78,13 @@ struct Registry {
 enum Line { kTakeoffLine, kTouchdownLine, kDiveLine, kDiveEndLine, kCruiseLine, kFinalLine };
 constexpr int kLinesPerClass = 12;
 inline Registry& registry() { static Registry r; return r; }
+inline const ::game::mission_end::Registered kMissionEnd("flaps", nullptr, +[] {
+    auto& r = registry();
+    std::lock_guard guard(r.lock);
+    r.planes.clear();
+    for (auto& lines : r.lines) lines.clear();
+    r.modelLines = 0;
+});
 inline bool mayWrite(Registry& r, Line line, u32 cls) { return r.lines[line][cls]++ < kLinesPerClass; }
 
 inline u32 keyOf(const void* plane) { return static_cast<u32>(reinterpret_cast<uintptr_t>(plane)); }

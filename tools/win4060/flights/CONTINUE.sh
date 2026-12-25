@@ -12,14 +12,13 @@ rm -rf "${T:?}"; mkdir -p "$(dirname "$T")"; if [ -f tools/win4060/pkg_variant.p
 mkdir -p "$T/BSP64/user/$(dirname $S)"; rm -f "$T/BSP64/user/$S"; cp "$T/SHA256.txt" "$T/SHA256.new"; rm -f "$T/SHA256.txt"; mv "$T/SHA256.new" "$T/SHA256.txt"   # the copy may be hard links: write no file in place
 cat "$GAME/$S" $P/continue_tail.lua > "$T/BSP64/user/$S"; echo "cont $(sha256sum < "$T/BSP64/user/$S" | cut -c1-16)" >> "$T/SHA256.txt"                             # the script is part of the package hash
 n() { local s=""; for _ in $(seq "$1"); do s="$s$2;w:0.35;"; done; printf %s "$s"; }
-at() { awk "BEGIN { printf \"at:%.3f:%.3f;w:0.6;\", $1 / 620, $2 / 465 }"; }                                      # x,y of a 620x465 picture of the 4:3 menu
-top=$(n 12 key:38)
 BEGIN="until:profile: screen open:300;w:2;key:13;until:signed in as:30;w:14;key:13;w:9;"
-ROW="$top""key:13;w:7;$top$(n 2 key:40)key:13;w:7;$(n 42 key:38)$(n 10 key:40)w:3;"                               # Single Player, side missions Japan & Axis, the row of JM05 (rows stand by date)
-ACCEPT="$(at 90 420)click:150;w:4;click:150;w:4;key:13;"                                                          # objectives and units: CONTINUE; difficulty: Enter
+PAGE="key:13;w:7;$(n 2 key:40)key:13;w:7;"                                                                          # Single Player, side missions Japan & Axis (these lists open at their first row)
+UP="$(n ${ROWS_UP:-7} key:38)w:3;"                                                                                   # the missions open at the last one the profile played: the test profile's is row 17 (Solomons Skirmish), JM05 is row 10; once JM05 was played the page opens at it
+ACCEPT="key:13;w:5;key:13;w:5;key:13;"                                                                               # from the objectives: units, difficulty, start (Enter = CONTINUE)
 PLAY="w:75;key:13;w:3;key:13;"                                                                                    # the loading screen, its Enter, the start message
-LEAVE="key:27;w:3;$(n 12 key:40)$(n 1 key:38)key:13;w:3;key:37;w:1;key:13;w:20;"                                  # pause: the last row is EXIT GAME, the one above it QUIT MISSION
-FIRST="$BEGIN$ROW""key:13;w:6;key:13;w:4;$ACCEPT$PLAY""w:150;$LEAVE$ROW""key:13;w:4;"
+LEAVE="key:27;w:3;$(n 2 key:38)key:13;w:3;key:37;w:1;key:13;w:20;"                                                # pause: up from RESUME comes EXIT PROGRAM, then QUIT MISSION
+FIRST="$BEGIN$PAGE$UP""key:13;w:6;key:13;w:5;$ACCEPT$PLAY""w:150;$LEAVE$PAGE$UP""w:3;key:13;w:4;"
 fly() {   # NAME STEPS BEGINNINGS
   case " $ONLY " in *" $1 "*) ;; *) return;; esac; local r=out/w4060/CONT_$1 w="" k l; rm -rf "${r:?}"
   W4060_HR_ARGS="-Shots 999999999 -ShotClock 20 -D3d9Extra 'shot_every=150'" bash $H/w4060_run.sh CONT_$1 "$T" NONE 60 "$FIRST$2" 1500 > $O/r_CONT_$1.txt 2>&1
@@ -30,7 +29,7 @@ fly() {   # NAME STEPS BEGINNINGS
   grep -a "CONT " $r/engine.log 2>/dev/null | cut -c1-240; [ -z "$w" ] || bad=1; echo "CONTINUE $1 $([ -z "$w" ] && echo PASS || echo FAIL) $(basename "$PK") on $M |$w"; }
 ONLY=${ONLY:-yes no}
 fly yes "key:37;w:1;key:13;$PLAY""w:40;end" 1
-fly no "key:39;w:1;key:13;w:6;key:13;w:4;$ACCEPT$PLAY""w:120;end" 2
+fly no "key:13;w:6;key:13;w:4;$ACCEPT$PLAY""w:120;end" 2
 rm -rf "${T:?}"; return $bad
 }
 main "$@"; exit $?

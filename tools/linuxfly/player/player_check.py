@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); TREE = os.path.dirname(os.pat
 sys.path.insert(0, os.path.join(TREE, BOOT))
 from m6_check import mask, unpack
 
-BAD = re.compile(r'guest fault|unhandled|STOP:|import without shim|gstop|found problems|terminate called|Segmentation|NOT closed in time|not finished after|effects outlive the mission|call of [0-9A-F]{8}\b')
+BAD = re.compile(r'guest fault|unhandled|STOP:|import without shim|gstop|found problems|terminate called|Segmentation|NOT closed in time|not finished after|effects outlive the mission|TEXT KEY without a text, shown to the player: (?!FE\.taclib_nounlock\s*$|[^\s<>]+_pc\s*$)|call of [0-9A-F]{8}\b')
 LOST = re.compile(r'INPUT .*(NOT reached|NOT there|did not get there|push failed|does not open|unknown step|no SDL scancode)|INPUT quit: the game is still there')
 END = re.compile(r"QUIT: code (\d+), (ExitProcess|the game's entry point returned)")
 FIELD = re.compile(r'(\t+)\["?([^"\]]*)"?\] = (\{|"(?:[^"\\]|\\.)*",|-?[\d.]+(?:e[-+]?\d+)?,|true,|false,)$')
@@ -203,6 +203,8 @@ def selftest():
             return judge(log, rc, script, wants, d)
     assert run() == [], run()
     assert run(log.replace('ExitProcess\n', "the game's entry point returned\n")) == []
+    # no text key fault (train 8): the stock placeholder of a hidden field of the library page; NAME_pc, asked first by the game, which then takes NAME (a NAME without a text has its own line)
+    assert run(log + 'TEXT KEY without a text, shown to the player: FE.taclib_nounlock\nTEXT KEY without a text, shown to the player: hints.unit_hint_fighter_pc\n') == []
     assert run(log.replace('QUIT: code 0, ExitProcess', 'QUIT: code 98, asked from outside (SIGTERM)'), 98, 'rc 98') == []
     dead = log.split('ExitProcess(0)')[0]; assert run(dead, 137, 'rc 137; twice INPUT mark') == []
     other = pack(quick.replace('0.4', '0.5')); two = lambda first: lambda f: (f.update({'../1/quick': other}), first and f.update({'quick': f.pop('quick')}))      # another profile's settings, older / newer
@@ -213,6 +215,8 @@ def selftest():
         'the game did not end': run(log.replace('QUIT: code 0, ExitProcess', 'INPUT quit: the game is still there after 60 s\nQUIT: code 5, the game did not end by itself'), 5),
         'a stop on the way out': run(log + 'STOP: call of 00BF5B81 (no code there)\n', 3), 'the stop, code lost': run(log + 'call of 00C2B50F\n'), 'fault': run(log + 'guest fault C0000005 at 0\n'),
         'an effect of the old mission': run(log + 'BSPCHECK effects outlive the mission: 1 of 16, FireHoseStream (Effects[1172]), 1 users\n'),
+        'the name of a text whose _pc twin is asked first': run(log + 'TEXT KEY without a text, shown to the player: hints.new_hint_pc\nTEXT KEY without a text, shown to the player: hints.new_hint\n'),
+        'the name of a text instead of the text': run(log + 'TEXT KEY without a text, shown to the player: <missionglobals.mk_okin_dlg_s1b>\n'),
         'a thread did not close': run(log.replace('sound closed', 'sound NOT closed in time')), 'exit hangs': run(log + 'QUIT: not finished after 20 s: _exit\n'), 'crash after the end': run(rc=139),
         'killed, but it was a quit': run(log, 137, 'rc 137'), 'dead without being killed': run(dead, 137), 'only once': run(wants='twice mark QUIT'),
         'the settings of the profile played last': run(change=two(False)),

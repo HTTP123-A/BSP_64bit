@@ -174,9 +174,9 @@ if [ -z "$G64_D3D9_INI" ]; then
       put analysis "$ROOT/game/analysis"; put options "$ALLOPT${BSP_RENDER_OPTIONS:+,$BSP_RENDER_OPTIONS}"
       [ -n "$CAP" ] && put msaa "$CAP"; [ "$POV" = 1 ] && put overlay 1
       # the renderer beside the game on its own thread, no frame packet (no renderer of today opens one: every draw was offered in vain), as on Windows.
-      # short_path / short_many (the launcher: 1 and 5) only when the player writes them: no Linux flight has compared them yet (short_many_check=1)
+      get short_path 1; put short_path "$G"; get short_many 5; put short_many "$G"
       get render_thread 1; put render_thread "$G"; get packet 0; put packet "$G"
-      for n in short_path short_many short_many_check same_sets lose_frame upscaler upscaler_quality post_sun sun_glare sun_rays sun_sea; do has $n && put $n "${K[$n]}"; done
+      for n in short_many_check same_sets lose_frame upscaler upscaler_quality post_sun sun_glare sun_rays sun_sea; do has $n && put $n "${K[$n]}"; done
       [ -n "$EX" ] && printf '%s\n' "$EX"
       if [ $PLAYER = 1 ] && ! grep -q '^\[video\]' <<< "$EX"; then get fps_cap 60; printf '[video]\nfps_cap=%s\nvsync=%s\n' "$G" "$VS"; fi
       true; } > "$RUN/d3d9.ini"

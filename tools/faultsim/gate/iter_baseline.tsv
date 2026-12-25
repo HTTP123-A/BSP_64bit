@@ -159,6 +159,7 @@
 009F5B70	4	lanec_shared_ai/xai419930_01.cpp
 00A38DA0	3	generated_network/xnetwork9d6650e_01.cpp
 00A3DB10	9	generated_network/xnetworka3d740e_01.cpp
+00A3DCF0	7	generated_network/xnetworka3d740e_01.cpp	ON PURPOSE (25.12, needs the yes of the coordinator): 52dc3b00e (N1 step 5d) took out the loop over the remote clients, which held all seven tests of the exe; a game alone has no remote client; what is left frees the list with the exe's own unchecked loop
 00A3FA70	7	generated_network/xnetworka3eb20e_01.cpp
 00A40020	2	generated_network/xnetworka40020e_01.cpp
 00A41210	8	generated_network/xnetworka40020e_01.cpp

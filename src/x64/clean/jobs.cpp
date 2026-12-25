@@ -3,6 +3,7 @@
 #include "jobs.h"
 #include "perf_threads.h"
 #include "own/shared/os_sync.h"
+#include "../runtime/frame_scope.h"
 #include <algorithm>
 #include <atomic>
 #if defined(_WIN32)
@@ -87,6 +88,7 @@ void start(int helpers) {
 }
 static bool all_left(int ms) {                                            // a helper that woke late looks at a closed piece and leaves
     if (g_inside.load() == 0) return true;
+    const x32::whose::Scope in(x32::whose::Jobs);
     for (const unsigned long long from = milliseconds(); g_inside.load() != 0; _mm_pause()) if (milliseconds() - from > static_cast<unsigned long long>(ms)) return false;
     return true;
 }
@@ -106,7 +108,7 @@ bool open(int count, int grain, void (*work)(void*, int, int), void* what) {
 }
 void close() {
     g_next.store(0x40000000);                                             // whoever comes now finds nothing
-    while (g_inside.load() != 0) _mm_pause();
+    if (g_inside.load() != 0) { const x32::whose::Scope in(x32::whose::Jobs); while (g_inside.load() != 0) _mm_pause(); }
     g_busy.store(false, std::memory_order_release);
 }
 bool close_in_time() {

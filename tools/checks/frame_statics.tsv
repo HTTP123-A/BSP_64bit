@@ -1,0 +1,1218 @@
+file	declaration	access rule or open question
+ai/attack_ctl_bomb_choice.cpp	const bool on = x32::rep_on("attack_ctl")	Const storage initialized once. Referents and initializer side effects excluded.
+ai/attack_ctl_bomb_choice.cpp	const x32::Fn beside = attack_ctl::rowBeside(fn::unit::attackCommandApplies, kModule)	Const storage initialized once. Referents and initializer side effects excluded.
+ai/attack_ctl_torpedo_run.cpp	const bool on = x32::rep_on("attack_ctl")	Const storage initialized once. Referents and initializer side effects excluded.
+ai/attack_ctl_torpedo_run.cpp	const x32::Fn beside = attack_ctl::rowBeside(fn::weapons::BSP_BotTaskTorpedo_TickArm, kModule)	Const storage initialized once. Referents and initializer side effects excluded.
+ai/attack_ctl_torpedo_run.cpp	std::unordered_map<const TorpedoTask*, Memo> m	memoLock protects memo lookup/update.
+ai/bomb_dodge.cpp	auto& a = *new std::unordered_map<u32, Aim>	OPEN - reachability or exclusive access unverified
+ai/bomb_dodge.cpp	auto& h = *new std::unordered_map<const void*, Helm>	OPEN - reachability or exclusive access unverified
+ai/bomb_dodge.cpp	const Settings s{ultra::IniInt("bomb_dodge", "dodge", 1) != 0, ultra::IniFloat("bomb_dodge", "spread", 1.0f), ultra::IniFloat("bomb_dodge", "crew_aim", 1.0f),	Const storage initialized once. Referents and initializer side effects excluded.
+ai/bomb_dodge.cpp	std::atomic<int> lines{0}	Atomic object. Does not publish related fields by itself.
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	const bool on = x32::rep_on("attack_ctl")	Const storage initialized once. Referents and initializer side effects excluded.
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	const x32::Fn beside = attack_ctl::rowBeside(fn::weapons::BSP_BotTaskDiveBomb_TickArm, kModule)	Const storage initialized once. Referents and initializer side effects excluded.
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	std::atomic<bool> told{false}	Atomic object. Does not publish related fields by itself.
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	std::unordered_map<const DiveTask*, PushMemo> m	OPEN - reachability or exclusive access unverified
+ai/bot_state_dive_bomb_aim_glide_tick.cpp	std::unordered_map<const State*, Memo> m	OPEN - reachability or exclusive access unverified
+ai/dd_shore.h	Tally t	OPEN - reachability or exclusive access unverified
+ai/dd_shore.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ai/dd_shore.h	constexpr int kTargets = 24	Constant expression, no writes to this object.
+ai/gun_ring.h	constexpr s32 kSlots = 60	Constant expression, no writes to this object.
+ai/gun_ring.h	constexpr s32 kSlots = GunRing::kSlots	Constant expression, no writes to this object.
+ai/gun_ring_owner.h	Owners<Native> pool	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ai/gunnery_candidates.h	constexpr size_t kOfTheExe = 80	Constant expression, no writes to this object.
+ai/helm_law.cpp	auto& m = *new std::unordered_map<const void*, Memory>	OPEN - reachability or exclusive access unverified
+ai/helm_law.cpp	auto& m = *new std::unordered_map<u16, Course>	OPEN - reachability or exclusive access unverified
+ai/helm_law.cpp	auto& m = *new std::unordered_map<u32, float>	OPEN - reachability or exclusive access unverified
+ai/helm_law.cpp	auto& t = *new std::unordered_map<const void*, Tested>	OPEN - reachability or exclusive access unverified
+ai/helm_law.cpp	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ai/ports/task_ports.cpp	const A3Fn& d = *row(kPorts[I].va)	OPEN - reachability or exclusive access unverified
+ai/squadron_targets.cpp	const bool logs = ultra::IniInt("realism", "detection_log", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ai/squadron_targets.cpp	struct { std::mutex lock	OPEN - reachability or exclusive access unverified
+ai/submarine_attack.cpp	Owners<TubeCache> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ai/tactics.cpp	const Config c = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ai/tactics.cpp	double sum = 0, most = 0	OPEN - reachability or exclusive access unverified
+ai/tactics.cpp	float last = 0	OPEN - reachability or exclusive access unverified
+ai/tactics.cpp	float saidAt = 0	OPEN - reachability or exclusive access unverified
+ai/tactics.cpp	int frames = 0, works = 0	OPEN - reachability or exclusive access unverified
+ai/tactics.h	const char* const n[] = {"CV", "BB", "CA", "CL", "DD", "PT", "SS", "AP", "ship", "shore gun", "base", "-"}	OPEN - reachability or exclusive access unverified
+ai/tactics.h	const char* const n[] = {"free", "approach", "hold", "bombard", "close"}	OPEN - reachability or exclusive access unverified
+ai/tactics.h	const char* const n[] = {"free", "stand off", "press home", "close in"}	OPEN - reachability or exclusive access unverified
+ai/tactics.h	const float v[] = {1.5f, 10.0f, 7.0f, 5.5f, 3.5f, 3.0f, 4.0f, 0.3f, 1.0f, 6.0f, 4.0f, 0.0f}	Const storage initialized once. Referents and initializer side effects excluded.
+ai/tactics.h	const float v[] = {10.0f, 9.0f, 6.5f, 5.5f, 3.5f, 2.0f, 4.0f, 4.5f, 2.0f, 3.0f, 2.5f, 0.0f}	Const storage initialized once. Referents and initializer side effects excluded.
+camera_input/bindings.cpp	Owners<Codes> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+camera_input/bindings.cpp	game::Owners<NativeInputBindingVector> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+camera_input/camera_node.h	constexpr u32 kChangedWithLens = 2 | kPlanes | kProjection | kViewProjection | kInverse | kBit80	Constant expression, no writes to this object.
+camera_input/camera_node.h	constexpr u32 kChangedWithPlace = kPlanes | kViewProjection | kInverse | kBit80 | kAxes	Constant expression, no writes to this object.
+camera_input/camera_owner/view.h	constexpr float pi = 3.14159274f	Constant expression, no writes to this object.
+camera_input/camera_owner/view.h	int tag	OPEN - reachability or exclusive access unverified
+camera_input/vehicle_camera.cpp	Owners<T> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+crt.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+crt.cpp	const bool patched = (k::SetFmodFprem(x32::m8(0xBF857A) == 0xE9), true)	Const storage initialized once. Referents and initializer side effects excluded.
+crt.cpp	const x32::Fn f = x32::core_fn(VA)	Const storage initialized once. Referents and initializer side effects excluded.
+crt.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+crt/crt2008_fmt.cpp	thread_local char buf[134]	One copy per thread. No pointee lifetime guarantee.
+crt/crt2008_shim.cpp	std::atomic<bool> g_fprem{false}	Atomic object. Does not publish related fields by itself.
+crt/crt2008_shim.cpp	std::atomic<uint32_t> g_mask{CRT2008_SHIM_DEFAULT_MASK}	Atomic object. Does not publish related fields by itself.
+crt/crt2008_shim.cpp	thread_local int t_pc = 53	One copy per thread. No pointee lifetime guarantee.
+crt/crt2008_shim.cpp	thread_local uint32_t t_holdrand = 1	One copy per thread. No pointee lifetime guarantee.
+crt/crt2008_sse2.inc	const unsigned char crt_ro[0x10000] = {	Const storage initialized once. Referents and initializer side effects excluded.
+crt/crt2008_tables.inc	const unsigned short kCtypeC[257] = {	Const storage initialized once. Referents and initializer side effects excluded.
+crt/crt2008_tables_fmt.inc	const char* const kSysErrList[44] = {	OPEN - reachability or exclusive access unverified
+crt/crt2008_tables_fmt.inc	const unsigned short kWctypeC[256] = {	Const storage initialized once. Referents and initializer side effects excluded.
+crt/crt2008_x87hw.h	const unsigned char	Const storage initialized once. Referents and initializer side effects excluded.
+crt/vm64_i10tab.h	const unsigned char i10_neg[29][12] = { /* exe 0xE16D68: 10^(+-(k%7+1)*8^(k/7)), _LDBL12 */	OPEN - reachability or exclusive access unverified
+crt/vm64_i10tab.h	const unsigned char i10_pos[29][12] = { /* exe 0xE16C08: 10^(+-(k%7+1)*8^(k/7)), _LDBL12 */	OPEN - reachability or exclusive access unverified
+effects/camera_particles.cpp	const x32::Fn row = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+effects/camera_particles.cpp	thread_local std::vector<Prepared> scratch	One copy per thread. No pointee lifetime guarantee.
+effects/cloud_puffs.cpp	Owners<CloudPuffs> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+effects/clouds.cpp	constexpr float kCorners[4][4] = {{-1, 1, 0, 0}, {1, 1, 1, 0}, {1, -1, 1, 1}, {-1, -1, 0, 1}}	Constant expression, no writes to this object.
+effects/clouds.h	constexpr int kSort = 23	Constant expression, no writes to this object.
+effects/clouds.h	constexpr int kWrite = 2	Constant expression, no writes to this object.
+effects/curve_pool_twin.cpp	FsTwinRow original{}	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	FsTwinRow rows[N]	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	bool imported = false	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	bool registerRows(const Row (&entries)[N]) {	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	constexpr auto name = "CurvePool"	Constant expression, no writes to this object.
+effects/curve_pool_twin.cpp	constexpr auto name = "WeakPool"	Constant expression, no writes to this object.
+effects/curve_pool_twin.cpp	int checkGive(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return checkShell(self, true, known, why, whyBytes)	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	int checkRow(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return checkShell(self, false, known, why, whyBytes)	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	int checkShell(std::uint32_t given, bool givesSelf, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	int importGive(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return importShell(self, true, known, why, whyBytes)	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	int importRow(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return importShell(self, false, known, why, whyBytes)	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	int importShell(std::uint32_t given, bool givesSelf, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+effects/curve_pool_twin.cpp	native64::TwinExtension extra{Address, [](FsTwinRow& row) {	OPEN - reachability or exclusive access unverified
+effects/effect_library.cpp	constexpr Made all[] = {	Constant expression, no writes to this object.
+effects/effect_library.cpp	std::atomic<unsigned> told{0}	Atomic object. Does not publish related fields by itself.
+effects/effect_library.cpp	std::mutex lock	Function-local lock initialized once. Users must take it.
+effects/effect_library.cpp	std::mutex lock	Function-local lock initialized once. Users must take it.
+effects/effect_library.cpp	std::mutex lock	Function-local lock initialized once. Users must take it.
+effects/effect_library.cpp	std::recursive_mutex lock	Function-local lock initialized once. Users must take it.
+effects/effect_library.cpp	std::set<s32> told	Each diagnostic set uses its adjacent lock.
+effects/effect_library.cpp	std::set<s32> told	Each diagnostic set uses its adjacent lock.
+effects/effect_library.cpp	std::set<std::string> told	Each diagnostic set uses its adjacent lock.
+effects/effect_parts.h	constexpr int kCreate = 6	Constant expression, no writes to this object.
+effects/effect_parts.h	constexpr int kStop = 12	Constant expression, no writes to this object.
+effects/lightning.cpp	const bool on = ultra::IniInt("weather", "thunder_delay", 1) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+effects/lightning.cpp	constexpr int kModels = 7, kUsedModels = 6, kFlashes = 6	Constant expression, no writes to this object.
+effects/lightning.cpp	constexpr s32 kMost = 49	Constant expression, no writes to this object.
+effects/lightning.cpp	float last = -1.0f	OPEN - reachability or exclusive access unverified
+effects/lightning.cpp	u32 told	OPEN - reachability or exclusive access unverified
+effects/lightning.cpp	u32 told	OPEN - reachability or exclusive access unverified
+effects/material_construct.cpp	constexpr int kMostTextures = 11	Constant expression, no writes to this object.
+effects/material_construct.cpp	constexpr int kMostTextures = 9	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr const auto& kCurves = kAreaCurves	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr const auto& kCurves = kConeCurves	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr const auto& kCurves = kSphereCurves	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr u32 kCleared = 0	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr u32 kCleared = 0x1F	Constant expression, no writes to this object.
+effects/particle_files.cpp	constexpr u32 kCleared = 0xC	Constant expression, no writes to this object.
+effects/particle_files.cpp	std::atomic<int> told{0}	Atomic object. Does not publish related fields by itself.
+effects/particle_kinds.h	constexpr s32 kMostEmitters = 4, kMostParticles = 5	Constant expression, no writes to this object.
+effects/particle_kinds.h	constexpr s32 kMostEmitters = 8, kMostLayers = 8	Constant expression, no writes to this object.
+effects/particle_model.h	constexpr u32 kWorldIsFresh = 2	Constant expression, no writes to this object.
+fx/birds.cpp	State s	OPEN - reachability or exclusive access unverified
+fx/birds.cpp	const Settings s = read()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/birds.h	const int k[4] = {0, 48, 96, 160}	Const storage initialized once. Referents and initializer side effects excluded.
+fx/fire_fx.cpp	ShipView ships[kMostNotes]	Requires single step/mission-end owner. State planning uses g_lock.
+fx/fire_fx.cpp	Starts out	Requires single step/mission-end owner. State planning uses g_lock.
+fx/fire_fx.cpp	Starts out	Requires single step/mission-end owner. State planning uses g_lock.
+fx/fire_fx.cpp	const Setup u = readSetup()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/fire_fx.cpp	const bool registered = (ultra::AddFlush(&summary), true)	Requires single step/mission-end owner. State planning uses g_lock.
+fx/fire_fx.h	constexpr Caps k[3] = {	Constant expression, no writes to this object.
+fx/fire_fx.h	constexpr float k[4] = {0.0f, 300.0f, 550.0f, 800.0f}	Constant expression, no writes to this object.
+fx/flags.cpp	LARGE_INTEGER f{}	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	Stats s	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	const Config c = readConfig()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/flags.cpp	std::unordered_map<u32, ClothRest> m	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	std::unordered_map<u32, Track> m	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	std::unordered_map<u32, u32> times	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	std::vector<std::string> names	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	u32 k	OPEN - reachability or exclusive access unverified
+fx/flags.cpp	u32 known = 0	OPEN - reachability or exclusive access unverified
+fx/flak_splash.cpp	Released out	OPEN - reachability or exclusive access unverified
+fx/flak_splash.cpp	const bool registered = registerSummary()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/flak_splash.cpp	std::atomic<int> told{0}	Atomic object. Does not publish related fields by itself.
+fx/flak_splash.h	State s	OPEN - reachability or exclusive access unverified
+fx/flak_splash.h	const char* const kNames[kKinds] = {"flak", "splash"}	OPEN - reachability or exclusive access unverified
+fx/flak_splash_ini.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/hull_decals.cpp	Store s	OPEN - reachability or exclusive access unverified
+fx/hull_decals.cpp	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/hull_decals.cpp	const int most = ultra::IniInt("damage_fx", "log_marks", 0)	Const storage initialized once. Referents and initializer side effects excluded.
+fx/hull_decals.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+fx/hull_decals.cpp	volatile unsigned none = 0	OPEN - reachability or exclusive access unverified
+fx/night_light.cpp	State s	OPEN - reachability or exclusive access unverified
+fx/night_light.cpp	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/night_light.cpp	const bool registered = registerSummary()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/night_light.cpp	volatile unsigned none = 0	OPEN - reachability or exclusive access unverified
+fx/night_light.h	const unsigned char kPattern[] = {1,0,1,1,1,0,0,0,1,0,1,1,1,0,0,0,0,0,0}	Const storage initialized once. Referents and initializer side effects excluded.
+fx/ship_wake.cpp	Pool pool	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	Snapshot s	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	State s	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	char last[sizeof(seasc::Scene::path)] = {}	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	const bool logged = (glog("fx: muzzle_blast=%d", level), true)	Const storage initialized once. Referents and initializer side effects excluded.
+fx/ship_wake.cpp	const bool on = readSwitch()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/ship_wake.cpp	const int level = fx::blast::mode()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/ship_wake.cpp	const int level = quality(ultra::IniInt("fx", "muzzle_blast", 1))	Const storage initialized once. Referents and initializer side effects excluded.
+fx/ship_wake.cpp	std::unordered_map<u32, Course> m	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	std::unordered_map<u32, Runout> history	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	std::vector<Near> nearby	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	u32 lastFrame = 0	OPEN - reachability or exclusive access unverified
+fx/ship_wake.cpp	volatile unsigned none = 0	OPEN - reachability or exclusive access unverified
+fx/splash_foam.cpp	Pending p	p.lock guards seed append and flush snapshot.
+fx/splash_foam.cpp	volatile unsigned none = 0	OPEN - reachability or exclusive access unverified
+fx/water_rounds.cpp	Cuts c	OPEN - reachability or exclusive access unverified
+fx/water_rounds.cpp	const int number = readBubbleEffect()	Const storage initialized once. Referents and initializer side effects excluded.
+fx/water_rounds.cpp	int inSecond = 0	OPEN - reachability or exclusive access unverified
+fx/water_rounds.cpp	std::chrono::steady_clock::time_point second{}, notBefore{}	OPEN - reachability or exclusive access unverified
+input/actions.cpp	game::Owners<InputActionListener> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+input/devices.cpp	game::Owners<State> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+legacy/islands.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+legacy/islands.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+lua64.cpp	Native g_native[kN]	OPEN - reachability or exclusive access unverified
+lua64.cpp	char lua64_unprotected_text[1024] = "Lua error outside of a protected call"	OPEN - reachability or exclusive access unverified
+lua64.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+lua64.cpp	const struct { u32 va	Const storage initialized once. Referents and initializer side effects excluded.
+lua64.cpp	const u32 kLo = ::game::exe::fn::lua::firstLibraryFunction, kN = (0xA67230 - kLo) >> 4	Const storage initialized once. Referents and initializer side effects excluded.
+lua64.cpp	const u32 unwind = x32::import_address("kernel32", "RtlUnwind")	Const storage initialized once. Referents and initializer side effects excluded.
+lua64.cpp	constexpr NativeRow kNativeByHand[] = {{::game::exe::fn::lua::math_pow, &math_pow_exe}}	Constant expression, no writes to this object.
+lua64.cpp	constexpr NativeRow kNative[] = {	Constant expression, no writes to this object.
+lua64.cpp	double lua64_fmod(double x, double y)	OPEN - reachability or exclusive access unverified
+lua64.cpp	int lua64_callC(lua_State* L, u32 f)	OPEN - reachability or exclusive access unverified
+lua64.cpp	thread_local Catcher t_catchers[kCatchers]	One copy per thread. No pointee lifetime guarantee.
+lua64.cpp	thread_local int t_catching	One copy per thread. No pointee lifetime guarantee.
+lua64.cpp	void lib_row(Cpu& c)	OPEN - reachability or exclusive access unverified
+lua64.cpp	void lua64_callhook(lua_State* L, u32 hook, lua_Debug* ar)	OPEN - reachability or exclusive access unverified
+lua64.cpp	void lua64_throw(lua_State* L, int code)	OPEN - reachability or exclusive access unverified
+lua64.cpp	void lua64_unprotected(lua_State* L, int code)	OPEN - reachability or exclusive access unverified
+lua64.cpp	void* lua64_alloc(u32 f, void* ud, void* p, unsigned osize, unsigned nsize)	OPEN - reachability or exclusive access unverified
+lua64/dead_units.h	bool said[std::size(kGone)]	OPEN - reachability or exclusive access unverified
+lua64/dead_units.h	constexpr GoneRow kGone[] = {	Constant expression, no writes to this object.
+lua64/dead_units.h	constexpr auto kGoneAt = [] {	Constant expression, no writes to this object.
+lua64/dead_units.h	constexpr u32 kGoneFirst = 0x88B000, kGoneEnd = 0x94D000	Constant expression, no writes to this object.
+lua64/table_cache.h	const unsigned maxTableBytes = 32 * 1024 * 1024	OPEN - reachability or exclusive access unverified
+lua64/vm64_i10tab.h	const unsigned char i10_neg[29][12] = { /* exe 0xE16D68: 10^(+-(k%7+1)*8^(k/7)), _LDBL12 */	OPEN - reachability or exclusive access unverified
+lua64/vm64_i10tab.h	const unsigned char i10_pos[29][12] = { /* exe 0xE16C08: 10^(+-(k%7+1)*8^(k/7)), _LDBL12 */	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	GuestText said, empty	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	GunsInHand g	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	bool some = false	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	char text[256]	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+menu/aids/aa_aids.cpp	float next = -1.0f, last = 0.0f	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	float told = -1.0f	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	float told = -1.0f	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	int turn = 0	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	std::atomic<int> told{0}	Atomic object. Does not publish related fields by itself.
+menu/aids/aa_aids.cpp	std::vector<farmk::Mark> marks	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	u32 before = 0	OPEN - reachability or exclusive access unverified
+menu/aids/aa_aids.cpp	u32 lastFrame = ~0u, sent = 0	OPEN - reachability or exclusive access unverified
+menu/airgroup_panel.cpp	const bool v = ultra::IniInt("airgroup", "on", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+menu/binding_guard.cpp	const bool fallback = ultra::IniInt("input", "no_duplicate_keys", 1) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+menu/hud/counter_messages.cpp	constexpr u32 kSession = 7920	Constant expression, no writes to this object.
+menu/hud_binoculars_step_input_axes.cpp	const ZoomCfg c = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+menu/hud_readouts.cpp	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+menu/hud_readouts.cpp	int shown = -1	OPEN - reachability or exclusive access unverified
+menu/hud_readouts.cpp	std::string line	OPEN - reachability or exclusive access unverified
+menu/loadout_line.cpp	bool said = false	OPEN - reachability or exclusive access unverified
+menu/objective_pages.h	FrameOfLayout layout{}	OPEN - reachability or exclusive access unverified
+menu/options/perf_overlay_option.cpp	ShowState s = [] {	OPEN - reachability or exclusive access unverified
+menu/options/perf_overlay_option.cpp	const HANDLE event = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+menu/options/video_caps.inl	const Caps c = probe()	Const storage initialized once. Referents and initializer side effects excluded.
+menu/options/video_model.h	const char* const kText[] = {"", "needs DXVK", "no Vulkan", "no RT extensions", "no RT features", "under 6 GB", "restart to apply",	OPEN - reachability or exclusive access unverified
+menu/options/video_page.cpp	std::map<std::string, u32> texts	OPEN - reachability or exclusive access unverified
+menu/options/video_page.cpp	u32 original[7]	OPEN - reachability or exclusive access unverified
+menu/order_of_battle.cpp	const float v = ultra::IniInt("oob", "band_bottom", 0) / 1000.0f	Const storage initialized once. Referents and initializer side effects excluded.
+menu/order_of_battle.cpp	const float v = ultra::IniInt("oob", "band_top", 183) / 1000.0f	Const storage initialized once. Referents and initializer side effects excluded.
+menu/screens/menu_screens.cpp	constexpr s32 kAnswers[] = {1, 0, 2, 3}	Constant expression, no writes to this object.
+menu/screenshot_key.cpp	bool said	OPEN - reachability or exclusive access unverified
+menu/screenshot_key.cpp	u32 last = ~0u	OPEN - reachability or exclusive access unverified
+menu/support_double_click.cpp	double_click::Presses<Choice> presses	OPEN - reachability or exclusive access unverified
+menu/support_double_click.cpp	int lines = 0	OPEN - reachability or exclusive access unverified
+menu/widgets/shape_drawing.cpp	constexpr bool kRight[6] = {false, true, true, false, true, false}, kDown[6] = {false, false, true, false, true, true}	Constant expression, no writes to this object.
+menu/widgets/shape_drawing.cpp	constexpr u8 kForwards[6] = {0, 3, 1, 0, 2, 3}, kBackwards[6] = {0, 1, 3, 0, 3, 2}	Constant expression, no writes to this object.
+menu/widgets/shape_drawing.cpp	constexpr u8 kOrder[9][2] = {{0, 0}, {2, 0}, {0, 2}, {2, 2}, {1, 0}, {0, 1}, {2, 1}, {1, 2}, {1, 1}}	Constant expression, no writes to this object.
+menu/widgets/text_lines.cpp	const u16 nothing = 0	Const storage initialized once. Referents and initializer side effects excluded.
+menu/widgets/text_lines.cpp	constexpr u16 kMarks[] = {u'\u3001', u'\u3002', u'\uFF0C', u'\uFF0E', u'\uFF1A', u'\uFF1B', u'\uFF01', u'\uFF1F', u'\u300D', u'\u300F', u'\uFF09',	Constant expression, no writes to this object.
+menu/widgets/text_lines.cpp	constexpr u16 kTwoTriangles[6] = {0, 1, 2, 0, 2, 3}	Constant expression, no writes to this object.
+menu/widgets/widget_classes.cpp	constexpr u32 kMakers[] = {::game::exe::fn::guiLayer::createInstance, ::game::exe::fn::guiGroup::create, ::game::exe::fn::guiText::defaultOrCopyFactory, ::game::exe::fn::guiLine::defaultOrCopyFactory, ::game::exe::fn::guiProgbar::defaultOrCopyFactory, ::game::exe::fn::guiIcon::defaultOrCopyFactory, ::game::exe::fn::guiScrollbar::defaultOrCopyFactory, ::game::exe::fn::guiGrid::defaultOrCopyFactory, ::game::exe::fn::guiModel::defaultOrCopyFactory, ::game::exe::fn::guiMovie::defaultOrCopyFactory, ::game::exe::fn::guiListbox::createOrCopy, ::game::exe::fn::guiAnimIcon::defaultOrCopyFactory, ::game::exe::fn::guiCurve::defaultOrCopyFactory, ::game::exe::fn::guiSound::defaultOrCopyFactory, ::game::exe::fn::guiButton::defaultOrCopyFactory, ::game::exe::fn::guiClipBox::defaultOrCopyFactory, ::game::exe::fn::guiSection::defaultOrCopyFactory, ::game::exe::fn::guiFrameBox::allocateAndConstruct}	Constant expression, no writes to this object.
+menu/widgets/widget_tree.cpp	constexpr struct { const char* name	Constant expression, no writes to this object.
+mission/debriefing.cpp	constexpr const char* kNames[kGroups] = {"primary", "secondary", "hidden"}	Constant expression, no writes to this object.
+mission/game_flow.cpp	constexpr Folder kFolders[] = {{"/IJN/", "/ijn/", kJapan}, {"/Multi/", "/multi/", kMultiplayer}, {"/USN/", "/usn/", kUsa}, {"/TrainingGrounds/", "/traininggrounds/", kTraining}}	Constant expression, no writes to this object.
+mission/game_flow.cpp	constexpr s32 kPanels[] = {13, 14, 15, 40, 60, 61, 83, 85, 87, 88, 89, 92, 93, 25, 94, 12}	Constant expression, no writes to this object.
+mission/languages.cpp	constexpr Entry kEntries[] = {{"lanfile", &Language::textFile}, {"lockit_id", &Language::id}, {"voice_dir", &Language::voiceFolder}, {"fontpath", &Language::fontFolder}}	Constant expression, no writes to this object.
+mission/languages.cpp	constexpr std::string_view kShipped[] = {"lockit/french.lng", "lockit/italian.lng", "lockit/german.lng", "lockit/spanish.lng", "lockit/englishauthentic.lng"}	Constant expression, no writes to this object.
+mission/objectives.h	u32 removeKey(Tree<Ref<Unit>>* units, const Unit* unit)	OPEN - reachability or exclusive access unverified
+mission/score_points.cpp	constexpr KillBadge kKillBadges[] = {	Constant expression, no writes to this object.
+mission/settings_load.cpp	constexpr Pair kPairs[] = {	Constant expression, no writes to this object.
+mission/settings_load.cpp	constexpr std::string_view kBlanks = " \t\r\n"	Constant expression, no writes to this object.
+mission/storage.cpp	std::set<std::string> looked	OPEN - reachability or exclusive access unverified
+motion.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+motion.cpp	const struct Const { shk::Tuning t	Const storage initialized once. Referents and initializer side effects excluded.
+motion.cpp	std::atomic<int> n	Atomic object. Does not publish related fields by itself.
+motion.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+native64/embedded.h	Owners<State> table	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+native64/marshal.h	FsTwinRow rows[std::size(M::kRows)]	OPEN - reachability or exclusive access unverified
+native64/marshal.h	FsTwinRow rows[std::size(M::kRows)]	OPEN - reachability or exclusive access unverified
+native64/marshal.h	FsTwinRow rows[std::size(M::kRows)]	OPEN - reachability or exclusive access unverified
+native64/marshal.h	KnownBlocks known = nullptr	OPEN - reachability or exclusive access unverified
+native64/marshal.h	constexpr bool kAny = false	Constant expression, no writes to this object.
+native64/marshal.h	constexpr bool kAny = true	Constant expression, no writes to this object.
+native64/marshal.h	constexpr bool kMeets = M::kContainerCount == 0	Constant expression, no writes to this object.
+native64/marshal.h	inline bool taken = false	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int checkMaking(std::uint32_t, int (*)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return FIXED::checkFixed(why, whyBytes)	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int checkRow(std::uint32_t, int (*)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) { return checkFixed(why, whyBytes)	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int checkShell(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int checkShell(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int importMaking(std::uint32_t, int (*)(std::uint32_t, std::uint32_t), char*, std::uint32_t) { FIXED::importFixed()	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int importRow(std::uint32_t, int (*)(std::uint32_t, std::uint32_t), char*, std::uint32_t) { importFixed()	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int importShell(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+native64/marshal.h	int importShell(std::uint32_t self, int (*known)(std::uint32_t, std::uint32_t), char* why, std::uint32_t whyBytes) {	OPEN - reachability or exclusive access unverified
+native64/marshal.h	watch::Layout layout	OPEN - reachability or exclusive access unverified
+native64/marshal_airframe.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr Span kIgnored[] = {{0, 2300}, {2302, 2}, {2309, 3}, {2320, 100}, {2456, 43}, {2500, 7}, {2508, 16}, {2528, 60}, {2592, 8}, {2604, 113}, {2718, 2}, {2724, 352}, {3084, 8}, {3101, 3}, {3108, 1}, {3110, 2}, {3116, 40}, {3164, 8}, {3212, 356}, {3569, 7}, {3581, 3}, {3712, 12}}	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr const char* kNotes = "ignore +0..+8FB: shared_plane	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr const char* kType = "Airframe"	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr int kIgnoredCount = 22	Constant expression, no writes to this object.
+native64/marshal_airframe.h	constexpr std::uint32_t kSize = 3732	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr Span kIgnored[] = {{0, 40}, {64, 32}}	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr const char* kNotes = "ignore +0..+27: observer and world position	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr const char* kType = "BotAim"	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_bot_aim.h	constexpr std::uint32_t kSize = 100	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr Span kContainers[] = {{4, 16}}	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr Span kIgnored[] = {{0, 4}}	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr const char* kNotes = "ignore +0..+3: virtual table"	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr const char* kType = "BotStates"	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr int kContainerCount = 1	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_bot_states.h	constexpr std::uint32_t kSize = 20	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr Span kIgnored[] = {{0, 376}, {376, 4}, {380, 8}, {392, 60}, {456, 12}, {476, 608}}	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr const char* kNotes = "ignore +0..+177: node	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr const char* kType = "CameraLens"	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr int kIgnoredCount = 6	Constant expression, no writes to this object.
+native64/marshal_camera_lens.h	constexpr std::uint32_t kSize = 1088	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr Span kIgnored[] = {{0, 448}, {460, 236}, {760, 140}}	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr const char* kNotes = "ignore +0..+1BF: scene	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr const char* kType = "CameraMover"	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_camera_mover.h	constexpr std::uint32_t kSize = 900	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr Span kIgnored[] = {{0, 448}, {460, 236}, {760, 140}, {900, 28}}	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr const char* kNotes = "ignore +0..+1BF: scene	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr const char* kType = "CameraZoom"	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr int kIgnoredCount = 4	Constant expression, no writes to this object.
+native64/marshal_camera_zoom.h	constexpr std::uint32_t kSize = 940	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr Span kContainers[] = {{28, 12}}	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr Span kIgnored[] = {{0, 28}, {40, 104}}	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr const char* kNotes = "ignore +0..+1B: class table, users, name, kind of sky: shared with other code, lives in the shell only	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr const char* kType = "CloudPuffs"	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr int kContainerCount = 1	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_cloud_puffs.h	constexpr std::uint32_t kSize = 144	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr Span kIgnored[] = {{0, 56}, {80, 8}}	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr const char* kNotes = "ignore +0..+37: the step node, the observer part, the skill table and the level stay in the shell	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr const char* kType = "CrewTarget"	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_crew_target.h	constexpr std::uint32_t kSize = 88	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr Span kIgnored[] = {{0, 2692}}	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr const char* kNotes = "ignore +0..+A83: parent fields before this record"	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr const char* kType = "Crowding"	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_crowding.h	constexpr std::uint32_t kSize = 2704	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr Span kIgnored[] = {{0, 4}, {4, 4}, {8, 4}}	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr const char* kNotes = "ignore +0..+3: dispatch stays with the device	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr const char* kType = "DeviceHistory"	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_device_history.h	constexpr std::uint32_t kSize = 524	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr Span kIgnored[] = {{0, 84}, {460, 88}}	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr const char* kNotes = "ignore +0..+53: progress, links, switches and base parts are not orders	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr const char* kType = "DirectorOrders"	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_director_orders.h	constexpr std::uint32_t kSize = 548	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr Span kIgnored[] = {{0, 48}, {52, 12}, {69, 3}, {77, 3}, {84, 464}}	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr const char* kNotes = "ignore +0..+2F: orders, links, switches and base parts are not progress	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr const char* kType = "DirectorProgress"	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr int kIgnoredCount = 5	Constant expression, no writes to this object.
+native64/marshal_director_progress.h	constexpr std::uint32_t kSize = 548	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr Span kIgnored[] = {{0, 60}, {62, 398}}	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr const char* kNotes = "ignore +0..+3B: orders, links and base parts stay in the shell	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr const char* kType = "DirectorSettings"	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_director_settings.h	constexpr std::uint32_t kSize = 548	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr Span kIgnored[] = {{0, 576}, {588, 4}}	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr const char* kNotes = "ignore +0..+23F: the base director, the watched target and the ship stay in the shell	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr const char* kType = "DirectorShipSettings"	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_director_ship_settings.h	constexpr std::uint32_t kSize = 592	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr Span kIgnored[] = {{0, 552}, {553, 3}}	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr const char* kNotes = "ignore +0..+227: the base director and the link to the squadron are not the squadron state	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr const char* kType = "DirectorSquadron"	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_director_squadron.h	constexpr std::uint32_t kSize = 556	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr Span kIgnored[] = {{0, 572}, {574, 2}}	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr const char* kNotes = "ignore +0..+23B: the base director and the watched target stay in the shell	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr const char* kType = "DirectorTargetRule"	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_director_target_rule.h	constexpr std::uint32_t kSize = 576	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr Span kIgnored[] = {{0, 52}}	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr const char* kNotes = "ignore +0..+33: the links, the finder and the order switch stay in the shell"	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr const char* kType = "DirectorTargetSearch"	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_director_target_search.h	constexpr std::uint32_t kSize = 64	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr Span kIgnored[] = {{0, 2056}, {2057, 3}, {2077, 3}, {2101, 3}, {2121, 3}, {2145, 3}, {2165, 3}, {2189, 3}, {2209, 3}, {2233, 3}, {2253, 3}, {2277, 3}, {2297, 3}, {2321, 3}, {2341, 3}, {2365, 3}, {2385, 3}, {2409, 3}, {2429, 3}, {2453, 3}, {2473, 3}, {2497, 3}, {2517, 3}, {2541, 3}, {2561, 3}}	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr const char* kNotes = "ignore +0..+807: parent fields before this record	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr const char* kType = "DriveSectors"	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr int kIgnoredCount = 25	Constant expression, no writes to this object.
+native64/marshal_drive_sectors.h	constexpr std::uint32_t kSize = 2596	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr Span kIgnored[] = {{0, 24}, {40, 12}, {64, 24}, {92, 40}, {136, 40}, {180, 40}, {224, 36}}	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr const char* kNotes = "ignore +0..+17: component_and_sound_state	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr const char* kType = "EnginePower"	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr int kIgnoredCount = 7	Constant expression, no writes to this object.
+native64/marshal_engine_power.h	constexpr std::uint32_t kSize = 260	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr Span kIgnored[] = {{17, 3}}	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr const char* kNotes = "ignore +11..+13: padding"	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr const char* kType = "Estimate"	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_estimate.h	constexpr std::uint32_t kSize = 80	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr Span kIgnored[] = {{0, 4}, {5, 19}, {48, 208}}	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr const char* kNotes = "ignore +0..+3: table	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr const char* kType = "FlightMotion"	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_flight_motion.h	constexpr std::uint32_t kSize = 256	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr Span kIgnored[] = {{0, 524}, {524, 4}, {528, 4}, {532, 4}}	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr const char* kNotes = "ignore +0..+20B: shared device base with separate history owner	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr const char* kType = "GamepadInputDevice"	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr int kIgnoredCount = 4	Constant expression, no writes to this object.
+native64/marshal_gamepad_input_device.h	constexpr std::uint32_t kSize = 544	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr Span kIgnored[] = {{0, 4}, {4, 12}, {16, 4}, {20, 16}, {36, 4}, {40, 20}, {60, 4}, {64, 20}, {84, 4}, {88, 4}, {92, 1}, {93, 1}, {94, 2}, {96, 1}, {97, 19}, {116, 84}, {200, 1}, {201, 3}, {204, 64}, {268, 1}, {269, 3}, {272, 64}, {336, 4}, {340, 24}, {364, 4}, {368, 4}, {372, 12}, {384, 4}, {388, 4}, {392, 36}, {428, 4}, {432, 52}, {484, 4}, {488, 296}, {784, 4}, {788, 16}, {804, 4}, {808, 28}, {836, 16}, {852, 4}, {856, 4}, {860, 4}, {864, 4}, {868, 12}, {880, 4}, {884, 24}, {908, 4}, {912, 4}, {916, 4}, {920, 4}, {924, 4}, {928, 4}, {932, 4}, {936, 4}, {940, 4}, {944, 4}, {948, 4}, {952, 1}, {953, 3}, {956, 4}, {960, 4}, {964, 4}, {968, 4}, {972, 4}, {976, 4}, {980, 4}, {984, 4}, {988, 4}, {992, 4}, {996, 4}, {1000, 4}, {1004, 4}, {1008, 4}, {1012, 4}, {1016, 4}, {1020, 4}, {1024, 4}, {1028, 4}, {1032, 12}, {1044, 4}, {1048, 4}, {1052, 4}, {1060, 4}, {1064, 4}, {1068, 4}, {1072, 4}, {1076, 4}, {1080, 4}, {1084, 4}, {1088, 4}, {1092, 4}, {1096, 4}, {1100, 4}, {1104, 4}, {1108, 1}, {1109, 3}, {1112, 4}, {1116, 16}, {1132, 4}, {1136, 1}, {1137, 3}, {1140, 4}, {1148, 4}}	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr const char* kNotes = "ignore +0..+3: vtable stays with the shared device	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr const char* kType = "Gun"	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr int kIgnoredCount = 103	Constant expression, no writes to this object.
+native64/marshal_gun.h	constexpr std::uint32_t kSize = 1152	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr Span kIgnored[] = {{4, 4560}, {4567, 1}, {4618, 2}, {4636, 12}, {5280, 12}}	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr const char* kNotes = "ignore +4..+11D3: each heading uses RingSlotMarshal	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr const char* kType = "GunRing"	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr int kIgnoredCount = 5	Constant expression, no writes to this object.
+native64/marshal_gun_ring.h	constexpr std::uint32_t kSize = 5292	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr Span kIgnored[] = {{65, 3}}	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr const char* kNotes = "ignore +41..+43: padding"	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr const char* kType = "History"	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_history.h	constexpr std::uint32_t kSize = 176	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr Span kIgnored[] = {{0, 4}, {4, 4}, {8, 1}, {9, 1}, {10, 1}, {11, 1}, {12, 1}, {13, 1}, {14, 1}, {15, 1}, {16, 1}}	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr const char* kNotes = "ignore +0..+3: dispatch	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr const char* kType = "InputActionListener"	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr int kIgnoredCount = 11	Constant expression, no writes to this object.
+native64/marshal_input_action_listener.h	constexpr std::uint32_t kSize = 36	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr Span kIgnored[] = {{0, 4}}	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr const char* kNotes = "ignore +0..+3: allocator stays with the caller"	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr const char* kType = "InputCodeVector"	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_input_code_vector.h	constexpr std::uint32_t kSize = 12	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr Span kIgnored[] = {{0, 524}, {780, 4}}	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr const char* kNotes = "ignore +0..+20B: shared device base with separate history owner	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr const char* kType = "KeyboardDevice"	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_keyboard_device.h	constexpr std::uint32_t kSize = 784	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr Span kIgnored[] = {{0, 4}, {37, 3}}	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr const char* kNotes = "ignore +0..+3: class table stays in the shared shell	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr const char* kType = "LeakCurve"	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_leak_curve.h	constexpr std::uint32_t kSize = 64	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr Span kIgnored[] = {{0, 104}}	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr const char* kNotes = "ignore +0..+67: colours"	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr const char* kType = "LensFog"	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_lens_fog.h	constexpr std::uint32_t kSize = 148	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr Span kIgnored[] = {{337, 3}, {357, 3}}	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr const char* kNotes = "ignore +151..+153: padding	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr const char* kType = "LeverRates"	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_lever_rates.h	constexpr std::uint32_t kSize = 360	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr Span kIgnored[] = {{0, 28956}}	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr const char* kNotes = "ignore +0..+711B: other words of the game object"	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr const char* kType = "MapEdge"	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_map_edge.h	constexpr std::uint32_t kSize = 28980	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr Span kIgnored[] = {{0, 524}, {524, 4}, {528, 1}, {529, 3}, {532, 12}, {544, 8}, {564, 1}, {565, 1}, {566, 2}, {568, 4}}	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr const char* kNotes = "ignore +0..+20B: device history has its own owner	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr const char* kType = "MouseTravel"	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr int kIgnoredCount = 10	Constant expression, no writes to this object.
+native64/marshal_mouse_travel.h	constexpr std::uint32_t kSize = 572	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr Span kIgnored[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr const char* kNotes = ""	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr const char* kType = "NativeInputBindingVector"	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr int kIgnoredCount = 0	Constant expression, no writes to this object.
+native64/marshal_native_input_binding_vector.h	constexpr std::uint32_t kSize = 12	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr Span kIgnored[] = {{0, 20}, {20, 4}, {24, 4}, {28, 4}, {106, 2}, {118, 2}}	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr const char* kNotes = "ignore +0..+13: the watch on the ship, kept by the game: it empties +14 when the ship ends	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr const char* kType = "Neighbour"	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr int kIgnoredCount = 6	Constant expression, no writes to this object.
+native64/marshal_neighbour.h	constexpr std::uint32_t kSize = 144	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr Span kContainers[] = {{1540, 516}}	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr Span kIgnored[] = {{0, 1540}}	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr const char* kNotes = "ignore +0..+603: parent fields before this record"	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr const char* kType = "Neighbours"	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr int kContainerCount = 1	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_neighbours.h	constexpr std::uint32_t kSize = 2056	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr Span kIgnored[] = {{0, 4}, {4, 4}}	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr const char* kNotes = "ignore +0..+3: class table: stays in the shell, the C++ writes it there itself and lifted code reads it	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr const char* kType = "OcclusionQuery"	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_occlusion_query.h	constexpr std::uint32_t kSize = 20	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr Span kIgnored[] = {{0, 292}, {296, 880}, {1184, 364}, {1552, 172}}	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr const char* kNotes = "ignore +0..+123: shared with other code: lives in the shell only	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr const char* kType = "OceanLife"	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr int kIgnoredCount = 4	Constant expression, no writes to this object.
+native64/marshal_ocean_life.h	constexpr std::uint32_t kSize = 1724	Constant expression, no writes to this object.
+native64/marshal_ocean_settings.h	constexpr FixedWord kFixed[] = {	Constant expression, no writes to this object.
+native64/marshal_ocean_settings.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_ocean_settings.h	constexpr const char* kNotes = "fixed words: ocean::hasHalfFloats, ocean::quality"	Constant expression, no writes to this object.
+native64/marshal_ocean_settings.h	constexpr const char* kType = "OceanSettings"	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr Span kIgnored[] = {{0, 4}, {14, 2}, {21, 3}, {51, 1}, {70, 2}}	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr const char* kNotes = "ignore +0..+3: the exe's function table, set when the node is made	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr const char* kType = "PathNode"	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr int kIgnoredCount = 5	Constant expression, no writes to this object.
+native64/marshal_path_node.h	constexpr std::uint32_t kSize = 84	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr Span kIgnored[] = {{0, 4}, {40, 4}, {72, 4}}	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr const char* kNotes = "ignore +0..+3: the exe's function table, set when the plan is made	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr const char* kType = "PathPlan"	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_path_plan.h	constexpr std::uint32_t kSize = 104	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr Span kIgnored[] = {{0, 756}}	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr const char* kNotes = "ignore +0..+2F3: parent fields before this record"	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr const char* kType = "PlanChoice"	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_plan_choice.h	constexpr std::uint32_t kSize = 764	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr Span kIgnored[] = {{0, 4}, {4, 4}, {8, 12}, {20, 4}, {24, 4}, {28, 4}, {32, 1}, {34, 2}, {36, 4}, {40, 4}, {44, 12}, {56, 12}, {68, 1}, {69, 1}, {70, 2}, {72, 12}, {84, 4}, {88, 4}, {92, 1}, {93, 3}, {96, 12}, {108, 12}, {145, 3}, {148, 4}, {152, 4}, {156, 12}, {168, 1}, {169, 3}, {172, 4}, {176, 2}, {178, 2}, {180, 4}, {184, 12}, {196, 1}, {197, 3}, {200, 4}, {204, 4}, {208, 4}}	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr const char* kNotes = "ignore +0..+3: table for virtual calls	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr const char* kType = "Projectile"	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr int kIgnoredCount = 38	Constant expression, no writes to this object.
+native64/marshal_projectile.h	constexpr std::uint32_t kSize = 212	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr Span kIgnored[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr const char* kNotes = ""	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr const char* kType = "RangeCurve"	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr int kIgnoredCount = 0	Constant expression, no writes to this object.
+native64/marshal_range_curve.h	constexpr std::uint32_t kSize = 240	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr Span kIgnored[] = {{71, 1}, {85, 3}, {101, 3}, {117, 3}}	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr const char* kNotes = "ignore +47..+47: padding	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr const char* kType = "RepairOrders"	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr int kIgnoredCount = 4	Constant expression, no writes to this object.
+native64/marshal_repair_orders.h	constexpr std::uint32_t kSize = 120	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr Span kIgnored[] = {{65, 3}}	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr const char* kNotes = "ignore +41..+43: padding"	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr const char* kType = "RingSlot"	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_ring_slot.h	constexpr std::uint32_t kSize = 76	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr Span kIgnored[] = {{0, 488}, {488, 156}, {649, 3}, {657, 3}, {664, 24}, {688, 20}, {714, 2}, {738, 2}, {753, 3}}	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr const char* kNotes = "ignore +0..+1E7: other words of the object	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr const char* kType = "RoleState"	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr int kIgnoredCount = 9	Constant expression, no writes to this object.
+native64/marshal_role_state.h	constexpr std::uint32_t kSize = 784	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr Span kIgnored[] = {{0, 4}, {4, 48}}	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr const char* kNotes = "ignore +0..+3: the class table D08E74, written by 805A70	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr const char* kType = "Sighting"	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_sighting.h	constexpr std::uint32_t kSize = 52	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr Span kIgnored[] = {{0, 4}}	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr const char* kNotes = "ignore +0..+3: virtual table"	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr const char* kType = "SquadronLinks"	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_squadron_links.h	constexpr std::uint32_t kSize = 12	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr Span kIgnored[] = {{0, 40}, {41, 19}, {63, 1}}	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr const char* kNotes = "ignore +0..+27: director and filters	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr const char* kType = "SquadronOrders"	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_squadron_orders.h	constexpr std::uint32_t kSize = 64	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr Span kIgnored[] = {{0, 952}, {953, 7}, {1004, 24}, {1032, 4}}	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr const char* kNotes = "ignore +0..+3B7: unit_orders_and_landing	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr const char* kType = "SquadronRecord"	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr int kIgnoredCount = 4	Constant expression, no writes to this object.
+native64/marshal_squadron_record.h	constexpr std::uint32_t kSize = 1036	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr Span kIgnored[] = {{0, 908}, {935, 1}}	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr const char* kNotes = "ignore +0..+38B: parent fields before this record	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr const char* kType = "Station"	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_station.h	constexpr std::uint32_t kSize = 936	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr Span kIgnored[] = {{0, 452}, {485, 3}}	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr const char* kNotes = "ignore +0..+1C3: parent fields before this record	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr const char* kType = "Steering"	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_steering.h	constexpr std::uint32_t kSize = 500	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr Span kIgnored[] = {{0, 500}, {548, 388}}	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr const char* kNotes = "ignore +0..+1F3: parent fields before this record	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr const char* kType = "SteeringBackup"	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_steering_backup.h	constexpr std::uint32_t kSize = 964	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr Span kIgnored[] = {{0, 20}}	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr const char* kNotes = "ignore +0..+13: observer links"	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr const char* kType = "Threat"	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_threat.h	constexpr std::uint32_t kSize = 292	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr Span kIgnored[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr const char* kNotes = ""	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr const char* kType = "ThrottleCosts"	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr int kIgnoredCount = 0	Constant expression, no writes to this object.
+native64/marshal_throttle_costs.h	constexpr std::uint32_t kSize = 66	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr Span kContainers[] = {{2764, 16}, {2780, 16}}	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr Span kIgnored[] = {{0, 2760}, {2761, 3}}	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr const char* kNotes = "ignore +0..+AC7: parent fields before this record	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr const char* kType = "TubeCache"	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr int kContainerCount = 2	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_tube_cache.h	constexpr std::uint32_t kSize = 2800	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr Span kIgnored[] = {{0, 868}, {872, 444}, {1320, 260}, {1581, 3}, {1605, 147}, {1756, 16}, {1780, 4}, {1804, 28}}	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr const char* kNotes = "ignore +0..+363: other words of the unit	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr const char* kType = "UnitState"	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr int kIgnoredCount = 8	Constant expression, no writes to this object.
+native64/marshal_unit_state.h	constexpr std::uint32_t kSize = 1836	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr Span kIgnored[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr const char* kNotes = ""	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr const char* kType = "VehicleCameraLimits"	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr int kIgnoredCount = 0	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_limits.h	constexpr std::uint32_t kSize = 16	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr Span kIgnored[] = {{0, 4}, {4, 4}, {89, 3}}	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr const char* kNotes = "ignore +0..+3: name length managed by the string library	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr const char* kType = "VehicleCameraRow"	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr int kIgnoredCount = 3	Constant expression, no writes to this object.
+native64/marshal_vehicle_camera_row.h	constexpr std::uint32_t kSize = 92	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr Span kIgnored[] = {{0, 6660}}	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr const char* kNotes = "ignore +0..+1A03: other words of the game object"	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr const char* kType = "ViewKind"	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_view_kind.h	constexpr std::uint32_t kSize = 6664	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr Span kIgnored[] = {{0, 4}, {973, 3}}	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr const char* kNotes = "ignore +0..+3: table used by vehicle teardown	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr const char* kType = "Wake"	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_wake.h	constexpr std::uint32_t kSize = 988	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr Span kIgnored[] = {{0, 2876}}	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr const char* kNotes = "ignore +0..+B3B: parent fields before this record"	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr const char* kType = "WarningClock"	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_warning_clock.h	constexpr std::uint32_t kSize = 2884	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr Span kIgnored[] = {{0, 1188}, {1189, 3}}	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr const char* kNotes = "ignore +0..+4A3: class table, chain pointers and list headers	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr const char* kType = "World"	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr int kIgnoredCount = 2	Constant expression, no writes to this object.
+native64/marshal_world.h	constexpr std::uint32_t kSize = 1197	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr Span kContainers[] = {{0, 0}}	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr Span kIgnored[] = {{1, 3}}	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr TwinRowSpec kRows[] = {	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr const char* kNotes = "ignore +1..+3: padding"	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr const char* kType = "ZoneSearch"	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr const char* kUncovered = "exe bytes no rule covers: none"	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr int kContainerCount = 0	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr int kIgnoredCount = 1	Constant expression, no writes to this object.
+native64/marshal_zone_search.h	constexpr std::uint32_t kSize = 32	Constant expression, no writes to this object.
+net/offline_stub.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+net/offline_stub.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+net/session_queue.h	std::mutex m	Function-local lock initialized once. Users must take it.
+no_online.cpp	const bool g_reg = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+no_online.cpp	const u32 block[] = {	Const storage initialized once. Referents and initializer side effects excluded.
+no_online.cpp	constexpr u32 ctor[] = {	Constant expression, no writes to this object.
+no_online.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+ocean/field.cpp	PictureMatch match	OPEN - reachability or exclusive access unverified
+ocean/field.cpp	const bool on = ::ultra::IniInt("ocean", "sea_match", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ocean/field_life_bridge.cpp	OceanSettings one	OPEN - reachability or exclusive access unverified
+ocean/field_life_bridge.cpp	Owners<OceanLife> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ocean/sea_state.h	const float value = ::ships::sea::clampedTo(::ultra::IniFloat("heel", "sea_hs", ::ships::sea::SeaSettings{}.hsPerSize), 0.0f, 10.0f)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/broad_phase.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/broad_phase.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/broken_part.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/broken_part.cpp	x32::Rep rows[] = {{0x92AAE0, "physics", "make_broken_part", GAME_MEMBER(makeBrokenPart)}}	Registration table. Requires installation before dispatch.
+physics/clip.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/clip.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/collide.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/collide.cpp	std::vector<Found> found	One fixed-step coordinator sizes scratch. Contact helpers own separate outputs until join.
+physics/collide.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/contacts.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/contacts.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/convex.cpp	constexpr int kSides[4][4] = {{0, 1, 2, 3}, {0, 2, 3, 1}, {0, 3, 1, 2}, {1, 3, 2, 0}}	Constant expression, no writes to this object.
+physics/convex_file.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/convex_file.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/creation.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/creation.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/engine.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/engine.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/fragments.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/fragments.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/groups.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/groups.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/hull_building.cpp	const bool installed = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/hull_building.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/physics_entry.h	constexpr size_t kInRegisters = sizeof...(R)	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr float kHoleHeight = -1000.0f	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr int kKinds = 6	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr s32 kMost = 4	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr s32 kPage = 1000	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr u16 kHole = 0xFFFF	Constant expression, no writes to this object.
+physics/physics_types.h	constexpr u32 kLow = 1	Constant expression, no writes to this object.
+physics/ray.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/ray.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/shapes.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/shapes.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/solver.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/solver.cpp	x32::Rep rows[] = {{0x403720, "physics", "solve_task", GAME_MEMBER(solveTask)}}	Registration table. Requires installation before dispatch.
+physics/touch_ball.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/touch_ball.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/touch_brick.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/touch_brick.cpp	x32::Rep rows[] = {{0xC49A30, "physics", "bricks", GAME_MEMBER(bricksEntry)}}	Registration table. Requires installation before dispatch.
+physics/touch_convex.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/touch_convex.cpp	x32::Rep rows[] = {{0xC535E0, "physics", "convex", GAME_MEMBER(convexEntry)}}	Registration table. Requires installation before dispatch.
+physics/touch_terrain.cpp	bool swapped(bool (*test)(const Solid&, const Solid&, Touches&), const Solid& a, const Solid& b, Touches& found) {	OPEN - reachability or exclusive access unverified
+physics/touch_terrain.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/touch_terrain.cpp	x32::Rep rows[] = {{0xC53630, "physics", "terrain", GAME_MEMBER(terrainEntry)}}	Registration table. Requires installation before dispatch.
+physics/trace.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/trace.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+physics/world.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+physics/world.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+planes/airframe.h	constexpr int capacity = 8	Constant expression, no writes to this object.
+planes/airgroup.cpp	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+planes/airgroup.h	constexpr Family kFallback = {"", {{0, 0, 0}, {65, 20, 15}, {30, 40, 30}}}	Constant expression, no writes to this object.
+planes/arrest.h	Table t	OPEN - reachability or exclusive access unverified
+planes/arrest.h	const ::arrest::Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+planes/arrest_wires.h	State s	OPEN - reachability or exclusive access unverified
+planes/flaps.h	Registry r	OPEN - reachability or exclusive access unverified
+planes/flaps.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+planes/flight_controller.cpp	Owners<FlightMotion> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/loadout_number.h	int said = 0	OPEN - reachability or exclusive access unverified
+planes/loadout_text.h	constexpr const char* kFormats[2][7] = {	Constant expression, no writes to this object.
+planes/neighbours.cpp	constexpr float Vec3::* kAxes[] = {&Vec3::x, &Vec3::y, &Vec3::z}	Constant expression, no writes to this object.
+planes/plane_body.cpp	constexpr u32 copied[][2] = {{::game::exe::var::planes::makeWandererValue3, 0x1C0}, {::game::exe::var::planes::makeWandererValue4, 0x1C4}, {::game::exe::var::planes::makeWandererValue5, 0x1CC}, {::game::exe::var::planes::makeWandererValue6, 0x1D0}, {::game::exe::var::planes::makeWandererValue7, 0x1C8}, {::game::exe::var::planes::makeWandererValue8, 0x1D4}, {::game::exe::var::planes::makeWandererValue9, 0x1D8}, {::game::exe::var::planes::makeWandererValue10, 0x1DC}, {::game::exe::var::planes::makeWandererValue11, 0x1E0}, {::game::exe::var::planes::makeWandererValue12, 0x1E4},	Constant expression, no writes to this object.
+planes/plane_control.cpp	Owners<History> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/plane_control.cpp	TwinExtension extra{::game::exe::fn::planes::BSP_PlaneUnitInstance_Destruct, [](FsTwinRow& row) {	OPEN - reachability or exclusive access unverified
+planes/plane_control.cpp	constexpr Pair types[] = {	Constant expression, no writes to this object.
+planes/plane_control.cpp	constexpr auto kRows = [] {	Constant expression, no writes to this object.
+planes/plane_fx_component_step.cpp	Owners<EnginePower> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/plane_fx_component_step.cpp	Owners<FlightMist> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/plane_fx_component_step.cpp	const air_fx::Settings settings{	Const storage initialized once. Referents and initializer side effects excluded.
+planes/plane_state.cpp	Owners<Airframe> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/plane_state.cpp	constexpr auto kRows = [] {	Constant expression, no writes to this object.
+planes/plane_trails.cpp	constexpr int kSetOpacity = 5	Constant expression, no writes to this object.
+planes/squadron_record.h	constexpr int capacity = 7	Constant expression, no writes to this object.
+planes/squadron_world.cpp	Owners<SquadronRecord> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+planes/squadron_world.cpp	constexpr u32 clocks[][2] = {{0x380, 0x38D}, {0x37C, 0x38C}, {0x384, 0x38E}, {0x388, 0x38F}}	Constant expression, no writes to this object.
+render/order_check.cpp	const bool on = x32::rep_on("render_scene_check")	Const storage initialized once. Referents and initializer side effects excluded.
+render/order_check.h	bool isOn()	OPEN - reachability or exclusive access unverified
+render/order_check.h	void look(std::vector<Seen>& seen, const Batch& batch, s32 kind)	OPEN - reachability or exclusive access unverified
+render/passes.cpp	Owners<QueryOwner> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+render/passes.cpp	const Rule rules[] = {	Const storage initialized once. Referents and initializer side effects excluded.
+render/render_entries.h	const x32::s32 most = x32::s32(x32::m32(::game::exe::var::render::entryRoom)) - 1	Const storage initialized once. Referents and initializer side effects excluded.
+render/render_types.h	constexpr int kMostTextures = 9, kMostParameters = 32	Constant expression, no writes to this object.
+runtime_library/locale.cpp	constexpr u32 kHeader = 8, kOnStack = 1024	Constant expression, no writes to this object.
+scene/animation.cpp	constexpr const char* names[kTrackCount] = {"Position.X", "Position.Y", "Position.Z", "Rotation.H", "Rotation.P", "Rotation.B", "Scale.X", "Scale.Y", "Scale.Z", "ZoomFactor", "Dissolve"}	Constant expression, no writes to this object.
+scene/camera.cpp	game::Owners<T> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+scene/points_or_middle.h	const x32::u32 standIns = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+scene/pools.h	constexpr u32 kNone = 0xFFFFFFFF	Constant expression, no writes to this object.
+scene/property_or_zero.h	constinit unsigned char none[0x40] = {}	OPEN - reachability or exclusive access unverified
+scene/resources.cpp	constexpr s32 kNotAsked = -2, kNoBone = -1	Constant expression, no writes to this object.
+scene/scene_tokenizer.cpp	constexpr size_t kTokenLetters = sizeof(SceneTokenizer::token) - 1	Constant expression, no writes to this object.
+scene/scene_walk.cpp	constexpr float kColour[kColours][4] = {{1, 0, 0, 1}, {0, 1, 0, 1}, {0, 0, 1, 1}, {1, 1, 0, 1}, {1, 0, 1, 1}}	Constant expression, no writes to this object.
+scene/scene_walk.cpp	thread_local Hint recent[64]{}	One copy per thread. No pointee lifetime guarantee.
+scene/scene_walk.cpp	thread_local Seen seen[256]{}	One copy per thread. No pointee lifetime guarantee.
+scene/scene_walk.cpp	thread_local std::unordered_map<const Camera*, std::unordered_map<const Node*, Choice>> views	One copy per thread. No pointee lifetime guarantee.
+scene/textures.h	constexpr int kAddRef = 1, kRelease = 2	Constant expression, no writes to this object.
+scene/textures.h	constexpr int kCreateTexture = 23, kCreateVolumeTexture = 24, kCreateCubeTexture = 25, kCreateRenderTarget = 28	Constant expression, no writes to this object.
+scene/textures.h	constexpr int kLevelCount = 13, kLevelDescription = 17, kLevelSurface = 18, kLock = 19, kUnlock = 20	Constant expression, no writes to this object.
+scene/textures.h	constexpr int kSurfaceDescription = 12	Constant expression, no writes to this object.
+scene/textures.h	constexpr u32 kInvalidCall = 0x8876017C, kOutOfMemory = 0x8007000E	Constant expression, no writes to this object.
+scene/textures.h	constexpr u32 kPoolMask = 0xF, kNotKept = 1	Constant expression, no writes to this object.
+scene/textures.h	constexpr u32 kRenderTarget = 0x10, kDepthSurface = 0x100	Constant expression, no writes to this object.
+script/call.h	const bool done_##module = x32::gui_register(#module, rows, sizeof rows / sizeof rows[0])	Const storage initialized once. Referents and initializer side effects excluded.
+script/calls_screens.h	constexpr uint8_t kKind = 231	Constant expression, no writes to this object.
+script/dead_unit.h	const int one = 1	Const storage initialized once. Referents and initializer side effects excluded.
+script/dead_unit.h	int said = 0	OPEN - reachability or exclusive access unverified
+script/handle_table.h	constexpr std::uint32_t kGenerationBits = 12, kMostLives = (1u << kGenerationBits) - 1	Constant expression, no writes to this object.
+script/handle_table.h	constexpr std::uint32_t kMostSlots = 1u << (32 - kGenerationBits)	Constant expression, no writes to this object.
+script/heap_exchange.h	constexpr std::size_t kMostObjects = 1u << 20	Constant expression, no writes to this object.
+script/heap_exchange.h	constexpr std::uint32_t kBehindLast = 6	Constant expression, no writes to this object.
+script/lua_slot_patches.cpp	OwnerList list	OPEN - reachability or exclusive access unverified
+script/lua_values.cpp	const bool isAsked = (hasObject = [](unsigned word) { return objectOf(word) != nullptr	Const storage initialized once. Referents and initializer side effects excluded.
+script/orders.cpp	const bool on = x32::rep_on("attack_ctl", 0)	Const storage initialized once. Referents and initializer side effects excluded.
+script/replace.h	const bool done_##module = game::install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+script/scoring.cpp	FsTwinRow row{game::exe::fn::script::BSP_LuaScoring_GetTotalMissionScore,	OPEN - reachability or exclusive access unverified
+script/spawning.cpp	constexpr int32_t kSteps = 256	Constant expression, no writes to this object.
+script/time_compression.cpp	const char* lastRefusal = nullptr	OPEN - reachability or exclusive access unverified
+script/types.h	constexpr int32_t kMostPlanes = 5	Constant expression, no writes to this object.
+shared/answer_places.h	thread_local T* const ring = static_cast<T*>(Allocate(sizeof(T) * kPlaces))	One copy per thread. No pointee lifetime guarantee.
+shared/answer_places.h	thread_local unsigned next = 0	One copy per thread. No pointee lifetime guarantee.
+shared/block_ring.h	constexpr u32 kPlaces = 0x80000, kPlaceMask = kPlaces - 1	Constant expression, no writes to this object.
+shared/containers.h	constexpr int kColour = library::kElement + sizeof(T)	Constant expression, no writes to this object.
+shared/containers.h	constexpr u32 kMaxSize = 0xFFFFFFFFu / sizeof(T)	Constant expression, no writes to this object.
+shared/frame_queue.h	const auto ticks = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+shared/geometry.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+shared/geometry.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+shared/handles.h	OwnerSink sink = nullptr	OPEN - reachability or exclusive access unverified
+shared/handles.h	const HANDLE heap = ownerHeapMade()	Const storage initialized once. Referents and initializer side effects excluded.
+shared/handles.h	const auto band = ownerGuardHeld(kOwnerLimit, kOwnerLimit) ? reinterpret_cast<void*>(kOwnerLimit) : ownerMap(kOwnerLimit, kOwnerLimit, false)	OPEN - reachability or exclusive access unverified
+shared/handles.h	const auto low = ownerGuardHeld(kOwnerLow, kOwnerWindow) ? reinterpret_cast<void*>(kOwnerLow) : ownerMap(kOwnerLow, kOwnerWindow, false)	OPEN - reachability or exclusive access unverified
+shared/handles.h	const bool first = (ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(block), true)	Const storage initialized once. Referents and initializer side effects excluded.
+shared/handles.h	const bool said = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+shared/handles.h	constexpr std::uint64_t kTaken = std::uint64_t(1) << 32	Constant expression, no writes to this object.
+shared/handles.h	std::atomic<std::uintptr_t> next{0}	Atomic object. Does not publish related fields by itself.
+shared/handles.h	std::atomic<std::uintptr_t> next{2 * kOwnerLimit}	Atomic object. Does not publish related fields by itself.
+shared/handles.h	std::mutex m	Function-local lock initialized once. Users must take it.
+shared/handles.h	std::uintptr_t first = 0	OPEN - reachability or exclusive access unverified
+shared/handles.h	std::vector<void (*)(void*)> all	ownerSetsMutex serializes registration, removal and reset.
+shared/handles.h	std::vector<void*> all	ownerSetsMutex serializes registration, removal and reset.
+shared/handles.h	thread_local OwnerDrain drain	One copy per thread. No pointee lifetime guarantee.
+shared/k3_direct.cpp	const K3Target k3_list[] = {	Const storage initialized once. Referents and initializer side effects excluded.
+shared/mesh_levels.h	constexpr u32 kMost = 1 << 16	Constant expression, no writes to this object.
+shared/mesh_streams.h	const char* name()	OPEN - reachability or exclusive access unverified
+shared/mission_end.cpp	std::vector<Entry> all	OPEN - reachability or exclusive access unverified
+shared/observers.cpp	std::unordered_map<u32, Hear> hear	OPEN - reachability or exclusive access unverified
+shared/observers.cpp	std::unordered_map<u32, Links> links	OPEN - reachability or exclusive access unverified
+shared/observers.cpp	std::vector<Link*> links	OPEN - reachability or exclusive access unverified
+shared/place_pool.h	Owner* instance = nullptr	OPEN - reachability or exclusive access unverified
+shared/place_pool.h	const bool registered = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+shared/place_pool.h	constexpr std::uint32_t kPlaces = 128, kPlaceBytes = 16, kSlabBytes = 2308, kNone = 0xFFFFFFFFu, kFirstRoom = 32	Constant expression, no writes to this object.
+shared/place_pool.h	std::mutex lock	Function-local lock initialized once. Users must take it.
+shared/retired_watch.cpp	FromFn from = dbghelp ? reinterpret_cast<FromFn>(GetProcAddress(dbghelp, "SymFromAddr")) : nullptr	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	HMODULE dbghelp = LoadLibraryA("dbghelp.dll")	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	InitFn init = dbghelp ? reinterpret_cast<InitFn>(GetProcAddress(dbghelp, "SymInitialize")) : nullptr	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	OptionsFn options = dbghelp ? reinterpret_cast<OptionsFn>(GetProcAddress(dbghelp, "SymSetOptions")) : nullptr	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	char path[512] = ""	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	const bool ready = init && options && from && (options(SYMOPT_UNDNAME | SYMOPT_DEFERRED_LOADS), init(GetCurrentProcess(), nullptr, TRUE))	OPEN - reachability or exclusive access unverified
+shared/retired_watch.cpp	std::mutex m	Function-local lock initialized once. Users must take it.
+shared/retired_watch.cpp	std::vector<Range> list	OPEN - reachability or exclusive access unverified
+shared/tick_order.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+shared/tick_order.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+ships/assault.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/bow_and_stern_waves.cpp	const bool installed = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+ships/bow_and_stern_waves.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+ships/crew_places.h	Tuning t	OPEN - reachability or exclusive access unverified
+ships/crew_places.h	const float kAfter[kMostCrew] = {0.0f, 0.9f, -0.9f, 1.6f}	Const storage initialized once. Referents and initializer side effects excluded.
+ships/damage_model.h	ClassIds r	OPEN - reachability or exclusive access unverified
+ships/damage_model.h	Fires f	OPEN - reachability or exclusive access unverified
+ships/damage_model.h	HitCache c	OPEN - reachability or exclusive access unverified
+ships/damage_model.h	Registry r	OPEN - reachability or exclusive access unverified
+ships/damage_model.h	TorpedoIds r	OPEN - reachability or exclusive access unverified
+ships/damage_model.h	const Model m	Const storage initialized once. Referents and initializer side effects excluded.
+ships/damage_model.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/damage_model.h	constexpr int kRows = 90	Constant expression, no writes to this object.
+ships/damage_model.h	thread_local Relay r	One copy per thread. No pointee lifetime guarantee.
+ships/deck_crew.cpp	const char* const kSailor[] = {"stand_idle_matroz", "walk_unarmed_matroz", "run_unarmed_matroz"}	OPEN - reachability or exclusive access unverified
+ships/deck_crew.cpp	u32 known = 0	OPEN - reachability or exclusive access unverified
+ships/deck_crew.h	Tuning t	OPEN - reachability or exclusive access unverified
+ships/deck_crew.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+ships/detection.cpp	Told told	OPEN - reachability or exclusive access unverified
+ships/detection.cpp	const bool on = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/detection.cpp	const bool on = ultra::IniInt("realism", "detection_log", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ships/detection.cpp	constexpr const char* kBy[] = {"eye", "radar", "sonar"}	Constant expression, no writes to this object.
+ships/detection.cpp	thread_local std::vector<Entry> list	One copy per thread. No pointee lifetime guarantee.
+ships/fire_team.h	Tuning t	OPEN - reachability or exclusive access unverified
+ships/fire_team.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+ships/gun_crew.h	Tuning t	OPEN - reachability or exclusive access unverified
+ships/gun_crew.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+ships/heel.cpp	HeelSetup s = readHeelSetup()	Requires settings frozen after initialization.
+ships/heel.cpp	SprayAsks a	a.lock guards append and snapshot/reset.
+ships/heel.cpp	SprayCounts c	Atomic statistics, no coherent multi-field snapshot.
+ships/heel.cpp	Tally sprays, greens	startBowSprays on fixed-step owner after buoyancy returns.
+ships/heel.cpp	bool toldMissing[2] = {}	startBowSprays on fixed-step owner after buoyancy returns.
+ships/heel.cpp	const char* const kKeys[kHeelKinds] = {"type_BB", "type_CA", "type_CL", "type_DD", "type_CV", "type_AP", "type_LS", "type_PT", "type_SS", "type_SSDIVE"}	Constant pointers to literals.
+ships/heel.cpp	const char* const kKeys[sinking::kKinds] = {"type_BB", "type_CA", "type_CL", "type_DD", "type_CV", "type_AP", "type_LS", "type_PT", "type_SS"}	Constant pointers to literals.
+ships/heel.cpp	const sinking::Settings s = readSinkingSetup()	Const storage initialized once. Referents and initializer side effects excluded.
+ships/heel.cpp	constexpr Kind kKinds[] = {Kind::Submarine, kTorpedoBoat, kLandingShip, kCargo, Kind::AirfieldShip, kBattleship, kCruiser, kDestroyer}	Constant expression, no writes to this object.
+ships/heel.cpp	float lastTold = -1.0f	startBowSprays on fixed-step owner after buoyancy returns.
+ships/heel.cpp	sea::SprayRoom rooms[2]	startBowSprays on fixed-step owner after buoyancy returns.
+ships/helm.cpp	game::Owners<Estimate> table	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ships/helm.cpp	game::Owners<LeverRates> table	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+ships/hits.cpp	std::mutex lock	Function-local lock initialized once. Users must take it.
+ships/hits.cpp	std::unordered_map<uintptr_t, Note> notes	OPEN - reachability or exclusive access unverified
+ships/hydro.cpp	const TurnLossSetup s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/hydro.cpp	const accel_power::Tune s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/hydro.cpp	const bool on = ultra::IniInt("helm", "real_rudder", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ships/hydro.cpp	const bool trace = ultra::IniInt("sinking", "trace", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ships/leaks.cpp	Owners<LeakCurve> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ships/lever_rates.h	void backfill(Ring& ring, float power, float steering,	OPEN - reachability or exclusive access unverified
+ships/network_correction.cpp	const bool installed = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+ships/network_correction.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+ships/radar_contact.h	const bool on = ultra::IniInt("realism", "radar_contact", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+ships/repair.cpp	constexpr Entry kNames[] = {{"all", 0}, {"hull", 1}, {"firefighting", 2}, {"engine and steering", 3}, {"engine", 3}, {"steering", 3}, {"weapons", 4}, {"spec", 5},	Constant expression, no writes to this object.
+ships/repair.cpp	game::Owners<RepairOrders> table	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+ships/role_state.cpp	bool said = false	OPEN - reachability or exclusive access unverified
+ships/ship_memory.h	constexpr std::uint32_t kSlots = game::limits::kShipsRemembered	Constant expression, no writes to this object.
+ships/ship_types.h	constexpr int kOrders = game::limits::kHelmOrders	Constant expression, no writes to this object.
+ships/sonar_arc.h	Contacts c	OPEN - reachability or exclusive access unverified
+ships/sonar_arc.h	Tuning t	OPEN - reachability or exclusive access unverified
+ships/sonar_arc.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/sub_oxygen.h	Store s	OPEN - reachability or exclusive access unverified
+ships/sub_oxygen.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/sub_realism.h	Boats b	OPEN - reachability or exclusive access unverified
+ships/sub_realism.h	EventCounts c	OPEN - reachability or exclusive access unverified
+ships/sub_realism.h	Numbers n	OPEN - reachability or exclusive access unverified
+ships/sub_realism.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+ships/wake.cpp	game::Owners<Wake> table	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+text/library_string.h	C* allocateCharacters(u32 count)	OPEN - reachability or exclusive access unverified
+text/library_string.h	constexpr u32 kAll = 0xFFFFFFFFu	Constant expression, no writes to this object.
+text/library_string.h	constexpr u32 kInside = 16 / sizeof(C)	Constant expression, no writes to this object.
+text/library_string.h	constexpr u32 kMost = 0xFFFFFFFFu / sizeof(C) - 1	Constant expression, no writes to this object.
+text/wide_string.h	constexpr u16 kNothing = 0	Constant expression, no writes to this object.
+units/equipment.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/equipment.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/failures.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/failures.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/land.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/land.cpp	constexpr u32 kAt = 0x310	Constant expression, no writes to this object.
+units/land.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/mission_things.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/mission_things.cpp	constexpr float kBlack[4] = {0, 0, 0, 1}	Constant expression, no writes to this object.
+units/mission_things.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/paratroopers.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/paratroopers.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/power_ups.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/power_ups.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/soldiers.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/soldiers.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/supply.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/supply.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+units/unit_life.cpp	const bool registered = install(rows)	Const storage initialized once. Referents and initializer side effects excluded.
+units/unit_life.cpp	x32::Rep rows[] = {	Registration table. Requires installation before dispatch.
+weapons/aa/aa_ini.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/aa/aa_layers.cpp	std::atomic<float> last{-1.0f}	Atomic object. Does not publish related fields by itself.
+weapons/aa/aa_layers.cpp	std::mutex lock	Function-local lock initialized once. Users must take it.
+weapons/aa/aa_layers.cpp	std::string scene = "?"	OPEN - reachability or exclusive access unverified
+weapons/aa/aa_layers_ini.h	const Ceilings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/aa/aa_layers_shots.h	Known k	OPEN - reachability or exclusive access unverified
+weapons/aa/aa_layers_shots.h	thread_local Listing l	One copy per thread. No pointee lifetime guarantee.
+weapons/aa/aa_rules.h	const char* const names[kBands] = {"mg", "light", "medium", "heavy", "ciws"}	OPEN - reachability or exclusive access unverified
+weapons/aa/aa_settings.h	Hooks h	OPEN - reachability or exclusive access unverified
+weapons/aa/aa_settings.h	State s	OPEN - reachability or exclusive access unverified
+weapons/aa/aa_settings.h	const Settings defaults	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/aa/aa_settings.h	std::atomic<const void*> owner[kSlots]	Atomic object. Does not publish related fields by itself.
+weapons/aa/aa_settings.h	std::atomic<int8_t> known[kSlots]	Atomic object. Does not publish related fields by itself.
+weapons/aa/ciws_state.h	Slot slots[kMounts]	OPEN - reachability or exclusive access unverified
+weapons/approach.h	constexpr float kAtNight = 420.0f	Constant expression, no writes to this object.
+weapons/approach.h	constexpr float kLook = 30.0f, kPatience = 120.0f	Constant expression, no writes to this object.
+weapons/bomb_sight.cpp	const Settings s{ultra::IniInt("bomb_sight", "enabled", 1) != 0, ultra::IniFloat("bomb_sight", "aim_rate", 4.0f)}	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/bomb_spread.h	float s = 1.0f	OPEN - reachability or exclusive access unverified
+weapons/crews/crew_base.cpp	Owners<T> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+weapons/director/director_owner.cpp	Owners<T> all	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+weapons/director/director_queue.cpp	const OrderTarget target = OrderTarget::none()	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/director/director_types.h	constexpr int kShellSlots = 10	Constant expression, no writes to this object.
+weapons/director/state/orders.h	OrderTarget of(Entity* e)	OPEN - reachability or exclusive access unverified
+weapons/director/state/orders.h	constexpr int kSlots = ::game::limits::kOrdersInQueue	Constant expression, no writes to this object.
+weapons/dispersion.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/dispersion.h	std::atomic<uint32_t> state{kStreamStart}	CAS retries from the winning draw. No two writers lose a transition.
+weapons/gun_bridge.cpp	Owners<Gun> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+weapons/gun_bridge.cpp	constexpr Tables types[] = {	Constant expression, no writes to this object.
+weapons/gun_path.h	Memory m	OPEN - reachability or exclusive access unverified
+weapons/gun_path.h	constexpr const char* kNames[] = {"low", "thrown", "reduced", "none"}	Constant expression, no writes to this object.
+weapons/gun_path.h	constexpr size_t kGuns = 1024, kEach = 6	Constant expression, no writes to this object.
+weapons/gun_path.h	std::atomic<int> told[std::size(kNames)]	Atomic object. Does not publish related fields by itself.
+weapons/gunnery_log.h	Book one	OPEN - reachability or exclusive access unverified
+weapons/gunnery_log.h	const bool on = ultra::IniInt("realism", "gunnery_log", 0) != 0	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/missiles/aam_lock.cpp	Contact contacts[kMostContacts]	OPEN - reachability or exclusive access unverified
+weapons/missiles/aam_lock.h	Handoff h	Atomic plane, target and timestamp. Coherence across fields unverified.
+weapons/missiles/missile_flight.cpp	LaunchRequest launches[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	LaunchRequest launches[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	ShotView views[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	ShotView views[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	StepRequest steps[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	StepRequest steps[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.cpp	constexpr u32 kWorldAt = offsetof(exe_fields::Game, world)	Constant expression, no writes to this object.
+weapons/missiles/missile_flight.cpp	msl::GuideState spare	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_flight.h	std::atomic<bool (*)(uint32_t, uint32_t)> hook{nullptr}	Atomic object. Does not publish related fields by itself.
+weapons/missiles/missile_host.h	PlanEnv e	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_inbox.cpp	MissileInbox inbox	ShotInbox holds lock_ for both queue lengths and payloads, drops atomic.
+weapons/missiles/missile_look_marks.h	constexpr int kAnyRow = -1	Constant expression, no writes to this object.
+weapons/missiles/missile_look_marks.h	constexpr uint32_t kGoneAddress = 1	Constant expression, no writes to this object.
+weapons/missiles/missile_look_marks.h	constexpr uint64_t kEmpty = 0, kGone = static_cast<uint64_t>(kGoneAddress) << 32	Constant expression, no writes to this object.
+weapons/missiles/missile_map.cpp	ShotView views[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_map.cpp	ShotView views[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/missile_map.cpp	torpedo_sight::Shown seen[game::limits::kMissilesInFlight]	OPEN - reachability or exclusive access unverified
+weapons/missiles/player_shot.h	FiredByHand f	OPEN - reachability or exclusive access unverified
+weapons/missiles/player_shot.h	MissilesSelected s	OPEN - reachability or exclusive access unverified
+weapons/missiles/player_shot.h	PlayerHold hold	OPEN - reachability or exclusive access unverified
+weapons/missiles/player_shot.h	thread_local PlayerShot shot	One copy per thread. No pointee lifetime guarantee.
+weapons/missiles/rail_arm_nodes.h	Registry r	OPEN - reachability or exclusive access unverified
+weapons/missiles/rail_arm_nodes.h	thread_local Release r	One copy per thread. No pointee lifetime guarantee.
+weapons/missiles/shot_inbox.h	std::atomic<std::thread::id> id{}	Atomic object. Does not publish related fields by itself.
+weapons/missiles/shot_inbox.h	std::atomic<uint32_t> n{0}	Atomic object. Does not publish related fields by itself.
+weapons/missiles/target_rule.h	std::atomic<Refusal> n{Refusal::None}	Atomic object. Does not publish related fields by itself.
+weapons/missiles/vls_lid.h	CellWaits waits	OPEN - reachability or exclusive access unverified
+weapons/missiles/vls_lid_nodes.h	Registry r	OPEN - reachability or exclusive access unverified
+weapons/missiles/vls_lid_script.h	std::atomic<OpenNearFn> fn{nullptr}	Atomic object. Does not publish related fields by itself.
+weapons/night_fire.h	Table one	OPEN - reachability or exclusive access unverified
+weapons/night_look.h	constexpr float kKeep = 0.25f	Constant expression, no writes to this object.
+weapons/parts/devices.cpp	constexpr Matrix kNoTurn = {{1, 0, 0}, 0, {0, 1, 0}, 0, {0, 0, 1}, 0, {0, 0, 0}, 1}	Constant expression, no writes to this object.
+weapons/parts/weapon_groups.cpp	GuestText said, empty	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.cpp	char line[96]	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.cpp	char said[192]	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.cpp	char text[256]	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.cpp	constexpr KeyRow kKeys[] = {{kAntiShipAction, PlaneKey::AntiShip}, {kSamAction, PlaneKey::Sam}, {kCycleMissileAction, PlaneKey::Cycle},	Constant expression, no writes to this object.
+weapons/parts/weapon_groups.cpp	constexpr char kGroup[] = "^ingame.selector_atrillery"	Constant expression, no writes to this object.
+weapons/parts/weapon_groups.cpp	float lastTime = -1.0f	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.cpp	u32 lastAction = 0	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.h	char line[192]	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.h	std::map<u32, s32> table[2]	OPEN - reachability or exclusive access unverified
+weapons/parts/weapon_groups.h	u32 known = 0	OPEN - reachability or exclusive access unverified
+weapons/projectile_bridge.cpp	Owners<Projectile> owners	handles.h Owners locks mutation. OPEN - lookup does not pin returned object.
+weapons/projectile_identity.h	constexpr Pair types[] = {	Constant expression, no writes to this object.
+weapons/racks/launch.cpp	std::atomic<unsigned> told{0}	Relaxed fetch_add allocates distinct diagnostic tickets.
+weapons/realism.h	Tables t	OPEN - reachability or exclusive access unverified
+weapons/realism.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/scale_fire.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/scale_fire.h	const char* const kUnits[] = {"ship", "shipvcindexed", "gun", "gunindexed", "gunvc", "gunvcindexed"}	OPEN - reachability or exclusive access unverified
+weapons/shell_fire.h	std::atomic<int> logged{0}	Atomic object. Does not publish related fields by itself.
+weapons/shell_kinds.h	State s	OPEN - reachability or exclusive access unverified
+weapons/shell_trails.h	State s	OPEN - reachability or exclusive access unverified
+weapons/shell_trails_ini.h	const Settings s = readSettings()	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/shots/flight.cpp	std::atomic<int> told{0}	Atomic object. Does not publish related fields by itself.
+weapons/shots/hit_accuracy.cpp	constexpr int kSkills = 10	Constant expression, no writes to this object.
+weapons/shots/plane_weapons.cpp	constexpr std::pair<u32, s32> kOrder[] = {{exe::fn::armedPlane::carriesTorpedo, 2}, {exe::fn::armedPlane::carriesDepthCharge, 3}, {exe::fn::armedPlane::carriesRocket, 4},	Constant expression, no writes to this object.
+weapons/torpedo_sight.cpp	Observer observers[kMostObservers]	OPEN - reachability or exclusive access unverified
+weapons/torpedo_sight.h	Store s	OPEN - reachability or exclusive access unverified
+weapons/torpedo_sight.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/under_keel.h	const Model m	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/under_keel.h	const Model m = [] {	Const storage initialized once. Referents and initializer side effects excluded.
+weapons/under_keel.h	const Settings s = [] {	Const storage initialized once. Referents and initializer side effects excluded.

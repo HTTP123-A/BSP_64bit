@@ -5,7 +5,11 @@
                    missions made by a layer (tools/newmis) are read like stock ones
   extract  <scene-id ...> | --all [--out DIR]                          the mission as it is -> missions/orig/<id>.orig.json
   new      <scene-id> <name> [--data-only]                             start a redesign: missions/<name>.json + lua/<name>.lua
-  view     <mission.json> [--compare new.json] [--out file.html] [--png [file.png]]        map + timeline; with --compare: before and after
+  view     <mission ...> | --all | --list [--out DIR|file.html]        the mission as a page to look at: map, ranges, time line, objectives, findings (VIEW.md)
+           <mission.json> --compare new.json | --png [file.png]        before and after, the plain picture (mk_view.py)
+  check    <mission ...> | --all | --plants [--quiet MIN] [--json FILE]    plain findings: land, range, path, quiet, reach, load, text, edge
+  edit     <mission> | apply FILE [--dry] | list | show | revert <mission> | stage DIR    the page with editing on; its saved file back into the mission
+           <mission> = USN01 (menu), usn/usn_1_marshall (scene) or missions/<name>.json
   validate <mission.json> [--lua compiled.lua] [--scn compiled.scn] [--plants]
   diff     old.json new.json [--md]
   script   pack|unpack|check <mission.json>                            mission script <-> git recipe without the game's text
@@ -14,16 +18,19 @@
   stage    --stage DIR [--check] [--plant] [--revert] [--only name]    the released missions into a data stage (layer missionkit)
 """
 import importlib, inspect, os, runpy, sys
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')                              # small matrices: more threads only get in each other's way
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-CMDS = {'extract': 'mk_extract', 'new': 'mk_new', 'view': 'mk_view', 'validate': 'mk_validate', 'diff': 'mk_diff', 'compile': 'mk_compile', 'script': 'mk_script',
+CMDS = {'extract': 'mk_extract', 'new': 'mk_new', 'view': 'mk_map', 'check': 'mk_check', 'edit': 'mk_edit', 'validate': 'mk_validate', 'diff': 'mk_diff', 'compile': 'mk_compile', 'script': 'mk_script',
         'mock': 'mk_mock', 'stage': 'mk_stage'}
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    for f in (sys.stdout, sys.stderr):                                          # a Windows console: Vietnamese must not stop the command
+        if hasattr(f, 'reconfigure'): f.reconfigure(encoding='utf-8', errors='replace')
     if len(argv) > 1 and argv[0] == '--from': os.environ['MK_STAGE'] = os.path.abspath(argv[1]); argv = argv[2:]
     if not argv or argv[0] not in CMDS:
         print(__doc__); return 0 if not argv or argv[0] in ('-h', '--help', 'help') else 2

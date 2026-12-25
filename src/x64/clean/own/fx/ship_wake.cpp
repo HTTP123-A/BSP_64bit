@@ -27,6 +27,8 @@
 #include <cstring>
 #include <mutex>
 #include <vector>
+#include "own/shared/mission_end.h"
+#include "../mission/worlds_ended.h"
 #include "wake_runout.h"
 #include <unordered_map>
 #include "../exe/addresses.h"
@@ -96,7 +98,7 @@ bool readSwitch() {                                                       // cle
 struct State {
     x32::Fn next = nullptr;                                               // what ran at 0x4C40A0 before the wrap (lua_cpp or the translation)
     u32 lastFrame = ~0u, sends = 0, ships = 0, refused = 0;
-    bool told = false;
+    bool told = false, resetHost = false;
 };
 State& state() { static State s; return s; }
 
@@ -171,6 +173,9 @@ constexpr u32 kGameMission = offsetof(exe_fields::Game, mission), kMissionFile =
 void sendScene(u32 frame) {
     if (!(*x32::ring::host_caps() & seasc::kHostCapSeaScene)) return;     // a renderer without region colours: nothing to send
     static char last[sizeof(seasc::Scene::path)] = {}; static u32 lastFrame = 0;
+    static u32 sceneWorld;
+    const auto ended = ::mission_end::worldsEnded.load();
+    if (sceneWorld != ended) { last[0] = 0; sceneWorld = ended; }
     const u32 game = owners::game<u32>();
     if (!plausible(game)) return;
     const u32 mission = at<u32>(game + kGameMission);
@@ -191,8 +196,35 @@ void sendScene(u32 frame) {
     memcpy(last, sc.path, sizeof last); lastFrame = frame;
 }
 
+std::unordered_map<u32, Runout>& runouts() { static std::unordered_map<u32, Runout> m; return m; }
+// Queue at teardown, ahead of any new-world effects. Retry on the next send if the ring was full.
+bool sendReset(State& s) {
+    if (!s.resetHost) return true;
+    if (!(*x32::ring::host_caps() & (wake::kHostCapForgetWorld | wake::kHostCapShipWake))) return true;
+    x32::gfx::Lock lock;
+    const wake::Head reset{0, wake::kForgetWorld, 0, 0};
+    auto* marker = x32::ring::begin(wake::OP_SHIP_WAKE, sizeof reset, 0);
+    if (!marker) { ++s.refused; return false; }
+    memcpy(marker, &reset, sizeof reset);
+    s.resetHost = false;
+    return true;
+}
+const ::game::mission_end::Registered kMissionEnd("ship wake and blast", nullptr, +[] {
+    courses().clear();
+    runouts().clear();
+    state().lastFrame = ~0u;
+    state().resetHost = true;
+    sendReset(state());
+    { auto& snap = snapshot(); std::lock_guard lock(snap.lock); snap.ships.clear(); }
+    auto& blasts = ::fx::blast::pool;
+    std::lock_guard guard(blasts.guard);
+    blasts.calibres.clear();
+    blasts.count = 0;
+});
+
 void send() {
     State& s = state();
+    if (!sendReset(s)) return;
     sendScene(x32::ring::frame());
     if (!(*x32::ring::host_caps() & wake::kHostCapShipWake)) return;      // a renderer without the wake: nothing to send
     const u32 frame = x32::ring::frame();
@@ -205,7 +237,7 @@ void send() {
     std::vector<wake::Ship2> list;
     list.reserve(wake::kMaxShips);
     u32 guard = 0;
-    static std::unordered_map<u32, Runout> history;
+    auto& history = runouts();
     static std::vector<Near> nearby;
     nearby.clear();
     const float now = ::weapons::gameTime();

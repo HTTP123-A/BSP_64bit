@@ -2,6 +2,7 @@
 
 One file, no libraries, runs on the machine that packs (Windows or Linux) and on the player's machine (python3 of Ubuntu):
   python3 bsppkg.py verify  <folder>   layout + manifest hashes + every ELF file (glibc, libstdc++, needed libraries)
+  python3 bsppkg.py films <game data>  the 169 film files are there: every data folder of a release, before it is handed over (films-plant: its own faults)
   python3 bsppkg.py selftest <folder>  verify + what this machine must have (SDL2, Vulkan loader and driver, Pulse/ALSA, glibc)
   python3 bsppkg.py elf <file>         what the reader sees in one ELF file
   python3 bsppkg.py files <folder> [--id HEX] [--list FILE]   every file = its manifest, read from the disk, nothing else: a second or so. After EVERY copy to
@@ -569,6 +570,52 @@ def ldd_problems(root, env):
     return p
 
 
+# ---- the films of the game folder (names only; the files are the owner's game). Until L20.15 no Linux data folder had movies/, and nothing said so: the game skips a film that is not there
+FILMS_BSM = 'm0101 m0102 m0103 m0104 m0105 m0201 m0202 m0203 m0301 m0302 m0401 m0403 m0404 m0501 m0503 m0601 m0602 m0603 m0701 m0702 m0703 m0801 m0803 m0901 m0902 m1001 m1002b m1002c m1002d m1003 m1101 m1102'.split()                                # each with its subtitles, .mws
+FILMS = ['%s' % n for n in 'bsm_theme.bik fe_bg_01.bik fe_bg_02.bik fe_bg_03.bik fe_bg_04.bik fe_bg_05.bik fe_eidos.bik fe_eidos_hun.bik jp_intro.bik jp_outro.bik legalpceu.bik legalpcjap.bik legalpcusa.bik pacifictheme.bik phoenix_bsm.bik us_intro.bik us_outro.bik us_outro.mws usn_1_end.bik'.split()] + ['footage_%s%02d.bik' % (s, i) for s in ('ijn', 'usn') for i in range(1, 15)] + \
+    ['tutorials/tutorial_%02d.bik' % i for i in range(1, 60) if i != 41] + ['campaigns/bsm/%s.%s' % (n, e) for n in FILMS_BSM for e in ('bik', 'mws')]
+
+
+def game_folder(env):
+    """the folder of the game's data, as bsp.sh finds it; '' = none is set"""
+    if env.get('BSP_GAME_DIR'): return env['BSP_GAME_DIR']
+    try: rows = [l.rstrip('\n')[9:] for l in open(os.path.join(env.get('XDG_DATA_HOME') or os.path.join(env.get('HOME', ''), '.local', 'share'), 'bsp', 'bsp.conf'), encoding='utf-8') if l.startswith('game_dir=')]
+    except OSError: rows = []
+    return rows[-1] if rows else ''
+
+
+def films_missing(game):
+    """names of FILMS that are not in game/movies (capitals do not matter) or are empty"""
+    top = next((os.path.join(game, d) for d in (os.listdir(game) if os.path.isdir(game) else ()) if d.lower() == 'movies'), None); have = set()
+    for d, _, fs in os.walk(top) if top else ():
+        have |= {os.path.relpath(os.path.join(d, f), top).replace(os.sep, '/').lower() for f in fs if os.path.getsize(os.path.join(d, f))}
+    return [n for n in FILMS if n not in have]
+
+
+def films_line(game):
+    """(right, what a player reads)"""
+    miss = films_missing(game)
+    if not miss: return True, 'films: all %d files are in %s/movies' % (len(FILMS), game)
+    return False, 'FILMS ARE MISSING: %d of %d files are not in %s/movies (%s%s): the game runs, but without start films, menu background and campaign films. Copy the folder movies of the Windows game there' % (
+        len(miss), len(FILMS), game, ', '.join(miss[:3]), ' ...' if len(miss) > 3 else '')
+
+
+def films_plant():
+    """each fault put into a made-up folder has to be seen"""
+    import shutil, tempfile
+    d = tempfile.mkdtemp(prefix='films_'); at = lambda n: os.path.join(d, 'Movies', *n.split('/'))
+    try:
+        cases = [('no folder movies', not films_line(d)[0])]
+        for n in FILMS:
+            os.makedirs(os.path.dirname(at(n)), exist_ok=True); open(at(n), 'wb').write(b'x')
+        cases.append(('all there is right', films_line(d)[0]))
+        os.remove(at('campaigns/bsm/m0603.bik')); cases.append(('one film away', films_missing(d) == ['campaigns/bsm/m0603.bik'])); open(at('campaigns/bsm/m0603.bik'), 'wb').write(b'x')
+        open(at('fe_bg_01.bik'), 'wb').close(); cases.append(('one of 0 bytes', films_missing(d) == ['fe_bg_01.bik']))
+    finally: shutil.rmtree(d, ignore_errors=True)
+    for n, ok in cases: print('  %-20s %s' % (n, 'ok' if ok else 'NOT CAUGHT'))
+    return all(ok for _, ok in cases)
+
+
 def selftest(root, env=None, out=print, glibc=None):
     """prints the report, returns the number of FAIL lines"""
     env = os.environ if env is None else env
@@ -611,6 +658,9 @@ def selftest(root, env=None, out=print, glibc=None):
     for n in sysneed:
         if n not in BASE_LIBS and n not in ('libSDL2-2.0.so.0', 'libvulkan.so.1') and not has(n):
             say('FAIL', 'a package file needs %s: MISSING on this machine' % n)
+    game = game_folder(env)
+    if game:                                                     # a warning: missing films do not keep anybody from playing. A release asks 'films', which fails
+        ok, line = films_line(game); say('OK' if ok else 'WARN', line)
     if not (env.get('DISPLAY') or env.get('WAYLAND_DISPLAY')):
         say('WARN', 'no DISPLAY / WAYLAND_DISPLAY: only headless runs')
     say('SKIP', 'boot and menu picture checks (plan M1, M2): bsp_native has no boot mode yet')
@@ -642,6 +692,9 @@ def main(av):
         r = plant_files(av[2])
         print('FILES PLANT %s: one flipped bit in %s' % ('CAUGHT' if all(c for _, c in r) else 'MISSED', ', '.join('%s (%s)' % (w, 'caught' if c else 'MISSED') for w, c in r)))
         return 0 if all(c for _, c in r) else 1
+    if len(av) == 3 and av[1] == 'films' and os.path.isdir(av[2]):
+        ok, line = films_line(av[2]); print(('OK   ' if ok else 'FAIL ') + line); return 0 if ok else 1
+    if len(av) == 2 and av[1] == 'films-plant': return 0 if films_plant() else 1
     if len(av) == 3 and av[1] in ('verify', 'selftest') and os.path.isdir(av[2]):
         root = av[2]
         if av[1] == 'selftest':

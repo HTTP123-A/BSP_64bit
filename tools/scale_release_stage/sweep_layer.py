@@ -122,7 +122,11 @@ def run_checks(plant):
     checked = {k: v for k, v in inputs.items() if k not in later}; bad = problems(checked, texts, names)
     for b in bad: print('FAIL ' + b)
     print('sweepdata layer: %s (%d files%s)' % ('FAIL' if bad else 'PASS', len(EDITS), ', %d edited again by a later layer' % len(later) if later else ''))
-    rc = 1 if bad else 0; rc = mission_faults.check([OUT], GAME, plant) or rc; rc = mission_ends.check([OUT], GAME, plant) or rc
+    rc = 1 if bad else 0
+    # in the stage of a release this check sees the scripts as they were before the later layers (mislogic, waitfor, scriptnil), whose faults are not cured yet:
+    # there the finished scripts are judged, by the check mission_faults of build_release.py (25.12: 37 cured places were reported)
+    if 'mislogic' not in {l for r in csv.DictReader(open(os.path.join(STAGE, 'files.tsv'), encoding='utf-8'), delimiter='\t') for l in r['layer'].split('+')}: rc = mission_faults.check([OUT], GAME, plant) or rc
+    rc = mission_ends.check([OUT], GAME, plant) or rc
     if rc or not plant: return rc
     a, missed = next(iter(checked)), 0
     cases = {'edit_missing': ({**texts, a: inputs[a]}, names), 'other_edit': ({**texts, a: texts[a] + '\n-- x'}, names), 'no_lua': ({**texts, a: texts[a] + '\nend'}, names), 'not_listed': (texts, names - {a.lower()})}

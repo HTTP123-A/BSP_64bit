@@ -1,5 +1,6 @@
 // weapon_groups.cpp - the player's choice of weapons on a ship, bomber or boat: group 1 to 7 of the guns of his unit (and of the boats of a formation), and the screens that show them.
 // What a group is (keys, roles, sights, which guns) is the table of weapon_groups.h; this file puts its functions in the game's places.
+#include "own/shared/mission_end.h"
 #include "../../shared/owners.h"
 #include "../racks/racks_types.h"
 #include "own/shared/stock.h"
@@ -465,6 +466,11 @@ void nameOf(const PlaneType& t, char* out, size_t size) {
     out[n] = 0;
 }
 }  // namespace
+namespace {
+u32 lastAction = 0;
+float lastTime = -1.0f;
+const ::game::mission_end::Registered kPlaneKeyEnd("plane missile keys", nullptr, +[] { lastAction = 0; lastTime = -1.0f; });
+}
 bool planeMissileKeys(u32 plane) {
     auto& e = weapons::groups::memory;
     const u32 game = e.r32(calls::gameSession);
@@ -477,8 +483,6 @@ bool planeMissileKeys(u32 plane) {
         if (callAl(e, calls::wasPressed, game, {k.action})) { hit = &k; break; }
     if (!hit) return false;
     // the plane's HUD and the bomber's group screen may both ask in one frame: one press, one change
-    static u32 lastAction = 0;
-    static float lastTime = -1.0f;
     const float now = e.rf(game::exe::var::gameTime);
     if (hit->action == lastAction && now >= lastTime && now - lastTime < 0.05f) return true;
     lastAction = hit->action;

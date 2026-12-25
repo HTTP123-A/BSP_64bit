@@ -1,6 +1,7 @@
 // fs_shims.h - faultsim 17.12: g++ stand-ins for MSVC CRT words used by clean/own files (forced include of the judge build, after std_first.h).
 // Library headers that use libstdc++'s own __try/__catch must come before pre_gcc.h redefines __try (water_rounds.cpp: <iomanip>, <sstream>).
 #pragma once
+#include <bitset>
 #include <iomanip>
 #include <iostream>
 #include <locale>
@@ -30,6 +31,20 @@ inline int vsnprintf_s(char* b, size_t n, size_t count, const char* f, va_list a
 #ifndef _fsopen
 inline FILE* _fsopen(const char* name, const char* mode, int) { return std::fopen(name, mode); }   // the share flag means nothing on Linux
 #endif
+inline FILE* _wfopen(const wchar_t* name, const wchar_t* mode) {   // ASCII paths only (planes/airgroup.cpp)
+    char n[1024], m[16]; size_t i = 0; for (; name[i] && i < 1023; ++i) n[i] = (char)name[i]; n[i] = 0; for (i = 0; mode[i] && i < 15; ++i) m[i] = (char)mode[i]; m[i] = 0;
+    return std::fopen(n, m);
+}
+#ifndef _SH_DENYNO
+#define _SH_DENYNO 0x40
+#endif
+// 25.12: since the LP64 change of 23.12 (win_long.h: WinLong = int32_t) the own units call the Interlocked intrinsics with an int*, while the
+// stand-ins of rt_gcc (pre_gcc.h, intrin.h) take long*: 613 of 3216 sources did not compile for the judge, so none of their rows was judged.
+inline int _InterlockedIncrement(volatile int* p) { return __sync_add_and_fetch(p, 1); }
+inline int _InterlockedDecrement(volatile int* p) { return __sync_sub_and_fetch(p, 1); }
+inline int _InterlockedExchangeAdd(volatile int* p, int v) { return __sync_fetch_and_add(p, v); }
+inline int _InterlockedExchange(volatile int* p, int v) { return __sync_lock_test_and_set(p, v); }
+inline int _InterlockedCompareExchange(volatile int* p, int v, int c) { return __sync_val_compare_and_swap(p, c, v); }
 // strncpy_s: copies at most count chars (all with _TRUNCATE) and always ends with 0; 80 (STRUNCATE) when cut, 22 (EINVAL) on a bad buffer
 inline int strncpy_s(char* d, size_t n, const char* s, size_t count) {
     if (!d || !n) return 22; if (!s) { d[0] = 0; return 22; }

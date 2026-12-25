@@ -38,7 +38,7 @@ struct Latch {
 };
 struct Pad { bool on = false; int instance = -1; void* ctl = nullptr; uint16_t lo = 0, hi = 0; uint32_t packet = 0; uint16_t buttons = 0; uint8_t lt = 0, rt = 0; int16_t lx = 0, ly = 0, rx = 0, ry = 0; };
 std::mutex mx; Latch keys[256], btns[8]; int32_t mx_ = 0, my_ = 0, wheel_ = 0; bool front = true; int taken = 0; Pad pads[4];
-PadOpen padOpen = nullptr; int (*padInstance)(void*) = nullptr; RumbleFn rumble = nullptr; bool held = false;
+PadOpen padOpen = nullptr; int (*padInstance)(void*) = nullptr; RumbleFn rumble = nullptr; bool held = false, padEnabled = true;
 
 void active(bool on) {                                                     // lock held. Going away lifts everything
     if (on == front) return;
@@ -61,13 +61,23 @@ int buttonOf(int b) { switch (b) { case 1: return 0; case 3: return 1; case 2: r
 void focus(bool inFront) { std::lock_guard<std::mutex> l(mx); active(inFront); }
 void setPadOpen(PadOpen f, int (*instanceOf)(void*)) { padOpen = f; padInstance = instanceOf; }
 void setRumble(RumbleFn f) { rumble = f; }
+void padEnable(bool on) {
+    std::lock_guard<std::mutex> l(mx);
+    if (padEnabled == on) return;
+    padEnabled = on;
+    for (Pad& p : pads) if (p.on) {
+        ++p.packet;
+        if (rumble && p.ctl && (!on || (front && !held)))
+            rumble(p.ctl, on ? p.lo : 0, on ? p.hi : 0);
+    }
+}
 void hold(bool on) { std::lock_guard<std::mutex> l(mx); held = on; }
 uint32_t padSet(uint32_t slot, const void* vib) {
     std::lock_guard<std::mutex> l(mx);
     if (slot > 3 || !pads[slot].on) return kNotConnected;
     Pad& p = pads[slot]; uint16_t v[2]; std::memcpy(v, vib, 4);
     p.lo = v[0]; p.hi = v[1];
-    if (rumble && p.ctl && front && !held) rumble(p.ctl, p.lo, p.hi);
+    if (rumble && p.ctl && front && !held && padEnabled) rumble(p.ctl, p.lo, p.hi);
     return 0;
 }
 int events() { std::lock_guard<std::mutex> l(mx); return taken; }
@@ -149,7 +159,7 @@ uint32_t padGet(uint32_t slot, void* state) {
     if (slot > 3 || !pads[slot].on) return kNotConnected;
     const Pad& p = pads[slot];
     uint8_t* s = static_cast<uint8_t*>(state);
-    const bool hide = !front || held;                                             // like imp_live.cpp's hold: a pad in the background reaches nobody
+    const bool hide = !front || held || !padEnabled;                                             // like imp_live.cpp's hold: a pad in the background reaches nobody
     const uint32_t packet = p.packet; const uint16_t buttons = hide ? 0 : p.buttons;
     const int16_t axes[4] = {hide ? int16_t(0) : p.lx, hide ? int16_t(0) : p.ly, hide ? int16_t(0) : p.rx, hide ? int16_t(0) : p.ry};
     std::memcpy(s, &packet, 4); std::memcpy(s + 4, &buttons, 2); s[6] = hide ? 0 : p.lt; s[7] = hide ? 0 : p.rt; std::memcpy(s + 8, axes, 8);

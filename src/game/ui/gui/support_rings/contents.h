@@ -2,6 +2,7 @@
 #pragma once
 #include "../gui_common.h"
 #include "rings.h"
+#include "own/ships/unit_state.h"
 #include "own/ships/role_state.h"   // the spawn request of a unit lives in the owner of the role owner layer
 
 namespace gui::support_rings {
@@ -199,6 +200,9 @@ inline void noteLosses(HudSupportManagerScreen* self) {
     clearList(&self->lostUnits);
     for (const ListNode<Ptr32<Unit>>* node = self->lastUnits.head->next; node != self->lastUnits.head; node = node->next) {
         const Unit* const last = node->value;
+        // The previous ring outlives a destroyed ship or disbanded squadron.
+        // Only still-owned units (e.g. captured ships) can go into lostUnits.
+        if (!::units::alive(last)) continue;
         if (!anyInList(&self->units, [last](const Unit* unit) { return unit->id == last->id; })) addUnit(&self->lostUnits, &node->value);
     }
 }

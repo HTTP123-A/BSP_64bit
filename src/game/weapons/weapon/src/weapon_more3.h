@@ -1054,9 +1054,17 @@ enum : u32 {
     X_NODE_BOUNDS_98A710 = ::game::exe::fn::other::node_bounds_0098a710,        // thiscall(node, V3* a, V3* b), ret 8
     X_TORPEDO_BOT_ATTACK_RANGE = ::game::exe::fn::torpedo::botAttackRange,  // thiscall(bot, float size, bool), ret 8 -> st0
 };
+// memreview: no new round under a rack, or under a plane or ship, that is dead (+5Dh), removed (+5Eh) or about to be removed (+5Fh, +60h): it would go with
+// its parent without ever leaving the lists (gw_world.h release_node). The game asked the rack only, and in 6E3E70 only for +5Dh.
+template <class E> inline bool goes_away(E& e, u32 n) { return e.r8(n + 0x5D) != 0 || e.r8(n + 0x5E) != 0 || e.r8(n + 0x5F) != 0 || e.r8(n + 0x60) != 0; }
+template <class E> inline bool rack_goes_away(E& e, u32 p) {
+    if (goes_away(e, p)) return true;
+    const u32 owner = e.r32(p + 0x3F0);
+    return owner != 0 && goes_away(e, owner);
+}
 // 0x6E3E70 BSP_MBombPlatform_AttachNextRound (thiscall plat).
 template <class E> inline void bomb_platform_attach_next_6e3e70(E& e, u32 p) {
-    if (e.r8(p + 0x5D) != 0) return;
+    if (rack_goes_away(e, p)) return;
     if (!(e.r8(G_BOMB_NET_GATE) != 0 && e.r32(e.r32(G_GAME_PTR) + 0x1FE4) == 2)) {
         const u32 bc = e.r32(e.r32(p + 0x3F8) + 0x34);
         const u32 r = call_i(e, vfn(e, bc, 0x20), bc,
@@ -1304,7 +1312,7 @@ template <class E> inline float wc_torpedo_run_value_7bcfa0(E& e, u32 wc) {
 }
 // 0x6E5D70 BSP_MMultipleBombPlatform_GenerateRealAmmo (thiscall plat, idx; ret 4).
 template <class E> inline void mbomb_generate_real_ammo_6e5d70(E& e, u32 p, u32 idx) {
-    if (e.r8(p + 0x5E) != 0 || e.r8(p + 0x5D) != 0 || e.r8(p + 0x5F) != 0 || e.r8(p + 0x60) != 0) return;
+    if (rack_goes_away(e, p)) return;
     const u32 st = e.r32(e.r32(G_GAME_PTR) + 0x1FE4);
     if (st == 0 || st == 1) {
         call_v(e, X_DEBUG_PRINTF_4254B0, 0, {::game::exe::var::text::MultiBomb_GenerateRealAmmo_d, idx});

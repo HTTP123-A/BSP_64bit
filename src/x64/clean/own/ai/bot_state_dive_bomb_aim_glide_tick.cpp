@@ -15,6 +15,7 @@
 #include "attack_ctl_rows.h"
 #include "attack_ctl_table.h"
 #include "own/shared/attack_trace.h"
+#include "own/shared/mission_end.h"
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
 #include "own/shared/x87_copy.h"
@@ -506,6 +507,11 @@ void glideTick(DiveTask* self, float seconds, Plane* plane) {
     }
 }
 std::unordered_map<const DiveTask*, PushMemo>& pushMemos() { static std::unordered_map<const DiveTask*, PushMemo> m; return m; }
+const ::game::mission_end::Registered kMissionEnd("dive run", nullptr, +[] {
+    std::lock_guard<std::mutex> hold(memoLock);
+    memos().clear();
+    pushMemos().clear();
+});
 
 // 9C8790 (the dive task's tick: approach, transition, the state's tick) and then our push-over
 void diveTaskTick(DiveTask* self, float seconds) {

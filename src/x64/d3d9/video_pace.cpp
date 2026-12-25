@@ -10,6 +10,7 @@
 #endif
 #include <algorithm>
 #include <atomic>
+#include <cerrno>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -99,11 +100,19 @@ int probe_rates(std::vector<int>& out) {
 // it flat (sections ignored). Linux has no boot.ini until the player changes something: made here, as perf_overlay_option.cpp does.
 bool save_boot_ini(int cap, int vs) {
     const std::string path = player_root("boot.ini");
-    std::ifstream in(path, std::ios::binary);
+    FILE* in = std::fopen(path.c_str(), "rb");
 #if defined(_WIN32)
     if (!in) return false;
+#else
+    if (!in && errno != ENOENT) return false;
 #endif
-    std::stringstream ss; if (in) ss << in.rdbuf(); in.close(); std::string t = ss.str();
+    std::string t;
+    if (in) {
+        char b[4096];
+        while (const size_t n = std::fread(b, 1, sizeof b, in)) t.append(b, n);
+        const bool complete = std::feof(in) && !std::ferror(in);
+        if (std::fclose(in) || !complete) return false;
+    }
     const bool crlf = t.find("\r\n") != std::string::npos; const std::string nl = crlf ? "\r\n" : "\n";
     std::vector<std::string> lines; for (size_t a = 0; a <= t.size();) { size_t b = t.find('\n', a); if (b == std::string::npos) b = t.size(); std::string l = t.substr(a, b - a); if (!l.empty() && l.back() == '\r') l.pop_back(); if (b < t.size() || !l.empty()) lines.push_back(l); a = b + 1; }
     const auto key = [](const std::string& l) { const size_t e = l.find('='); if (e == std::string::npos || l.empty() || l[0] == ';' || l[0] == '[') return std::string(); std::string k = l.substr(0, e); while (!k.empty() && (unsigned char)k.back() <= ' ') k.pop_back(); size_t s = 0; while (s < k.size() && (unsigned char)k[s] <= ' ') ++s; return k.substr(s); };

@@ -81,6 +81,7 @@ for _, p in ipairs(MOCK.paths) do NEXT = NEXT + 1; local e = { ID = tostring(NEX
 local function kill(u, why)
 	if not u or u.Dead then return end
 	local s = ents[u.ID]
+	if s and s.x then u.LastPosition = { x = s.x, y = s.y or 0, z = s.z } end      -- the game keeps it in the table of a unit that is gone
 	u.Dead = true; if s then s.hp = 0 end               -- no ship: a script object the mission removes
 	if byname[u.Name] == u then byname[u.Name] = nil end
 	if s then DEADNAMES[u.Name] = true end
@@ -120,8 +121,10 @@ function N.GenerateObject(n, newname)
 	if not d then fail("GenerateObject", "no hidden entity " .. tostring(n)); return nil end
 	return new_ent(d, newname or n)
 end
+function N.TrulyDead(u) return u.Dead and true or false end      -- here a unit that dies is gone at once: the earliest the game can do it
 function N.GetPosition(u)
 	if u.x and u.z then return { x = u.x, y = u.y or 0, z = u.z } end
+	if u.ID and u.Dead then return nil end                           -- as the game: a unit that is gone has no place (own/lua64/dead_units.inc)
 	local s = st(u, "GetPosition")
 	if not s then fail("GetPosition", "not an entity: " .. tostring(u.Name)); return nil end
 	return { x = s.x, y = s.y, z = s.z }
@@ -335,7 +338,7 @@ function N.Scoring_SetMissionCompleted(v) MOCK.result = MOCK.result or (v and "w
 function N.EndScene() MOCK.ended = true end
 function N.GetMeasure() return "globals.kilometer" end
 function N.GetActDialogIDs() return {} end
-function N.GetCameraState() return { Position = { x = 0, y = 300, z = 0 }, Target = { x = 0, y = 0, z = 1000 } } end
+function N.GetCameraState() return { Position = { x = 0, y = 300, z = 0 }, Target = { x = 0, y = 0, z = 1000 }, Rotation = { x = 0, y = 0, z = 0 } } end
 function N.GetRotation(u) return { x = 0, y = 0, z = 0 } end
 function N.GetClosestBorderZone(p) return { x = p.x < 0 and -50000 or 50000, y = 0, z = p.z } end
 function N.IsClassChanged() return false end
@@ -385,6 +388,7 @@ if MOCK.pace then
 	function N.SetCatapultStock(u, n) local s = st(u); if s then s.cat = n end end
 	local prop = N.GetProperty
 	function N.GetProperty(u, k)
+		if k == "reconlevel" then return { [0] = KNOWN(u, 0) and 2 or 0, [1] = KNOWN(u, 1) and 2 or 0 } end		-- luaGetReconLevel: 0 unknown .. 2 seen, by side
 		if k == "TorpedoStock" then local s = st(u); return s and s.tp or 0 end
 		if k == "Stock" then return {} end
 		return prop(u, k)
@@ -750,6 +754,14 @@ if LAND then LAND.hurt = hurt end
 local function data_step(d)
 	local T = MOCK.pace and rawget(_G, "MK_Time") and MKR.started and MK_Time() or T      -- after a checkpoint load the events go on where the save was
 	for _, h in ipairs(d.hits or {}) do if T >= (h.from or 0) then hurt(byname[h.unit], (h.per_min or 0.1) / 120, h.floor, "scenario " .. MOCK.scenario) end end
+	if not LAND and d.sink then                                -- seconds at which the player's unit is lost; what lies before a loaded checkpoint is over
+		for i, at in pairs(d.sink) do
+			local me = N.GetSelectedUnit()
+			if MOCK.resume and not d.sunk0 and at < T then d.sink[i] = nil
+			elseif T >= at and me then d.sink[i] = nil; MOCK_LOG("LOST the player's unit " .. me.Name); kill(me, "scenario sink"); break end
+		end
+		d.sunk0 = true
+	end
 	for _, g in ipairs(d.go or {}) do
 		local u = byname[g.unit]
 		if u and not u.Dead and T >= (g.at or 0) and T - (g.last or -99) >= 30 then

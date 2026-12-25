@@ -30,9 +30,9 @@ def normalize(lines):
         out.append('\t'.join(p))
     return out
 def last_installed(log, done):
-    """(name, commit) of the package installed last: the name from the newest 'B10.x (exe ..)' line of install_log.txt, its commit from auto_done.txt (name commit verdict time). The commit is None when it is not known."""
+    """(name, commit) of the package installed last: the name from the newest 'B10.x (exe ..)' line of install_log.txt (since B20.8 '(g6 layout, boot.exe ..)': 25.12, U0 had stayed on B20.7), its commit from auto_done.txt (name commit verdict time). The commit is None when it is not known."""
     import re
-    names = [m[1] for l in log.splitlines() for m in [re.search(r'\b(B\d+\.\w+) \(exe [0-9a-f]{6,}', l)] if m]
+    names = [m[1] for l in log.splitlines() for m in [re.search(r'\b(B\d+\.\w+) \((?:[^()]*\bboot\.)?exe [0-9a-f]{6,}', l)] if m]
     if not names: return None, None
     commits = [l.split()[1] for l in done.splitlines() if l.split()[:1] == [names[-1]] and len(l.split()) > 1]
     return names[-1], commits[-1] if commits else None

@@ -10,6 +10,7 @@ namespace ultra { void Log(const char*, ...); }
 #endif
 #include <windows.h>   // after the game's headers: its macros reach only the code below
 #if !defined(_WIN32)
+#include <cerrno>
 #include <cstdio>
 // The native Linux player (linuxopts 23.12): the renderer's events are those of renderer/linux/win_shim_impl.cpp, where a named event is one object per
 // name in the process (as Windows' Local\ names); these two are its plain-C door. Weak: a program without the renderer (the logic host, a rows-only
@@ -143,9 +144,14 @@ bool writeBootIni(bool on) {
     std::string text;
     if (FILE* f = std::fopen(path.c_str(), "rb")) {
         char b[4096];
-        for (size_t n; (n = std::fread(b, 1, sizeof b, f)) > 0 && text.size() < (1u << 20);) text.append(b, n);
-        std::fclose(f);
-    }
+        while (text.size() < (1u << 20)) {
+            const size_t n = std::fread(b, 1, sizeof b, f);
+            if (!n) break;
+            text.append(b, n);
+        }
+        const bool complete = std::feof(f) && !std::ferror(f) && text.size() < (1u << 20);
+        if (std::fclose(f) || !complete) return false;
+    } else if (errno != ENOENT) return false;
     text = withBootLine(std::move(text), on);
     FILE* f = std::fopen(path.c_str(), "wb");
     if (!f) return false;

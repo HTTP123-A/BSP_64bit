@@ -12,6 +12,7 @@
 #include <csignal>
 #include <condition_variable>
 #include <cstdio>
+#include "../../../runtime/quit_stops.h"
 #include <cstdlib>
 #include <mutex>
 #include <thread>
@@ -20,9 +21,9 @@
 #endif
 namespace x32 {
 volatile LONG g_quit; HANDLE g_quit_ev = nullptr; __declspec(thread) bool t_low;
-static std::atomic<int32_t> g_low{0}, g_first{0}, g_stops{0}; static u32 g_code;
-static struct { const char* name; void (*fn)(); u32 ms; } g_stop[16];
-void quit_add(const char* name, void (*fn)(), u32 ms) { const int32_t k = g_stops++; if (k < 16) g_stop[k] = {name, fn, ms}; }
+static std::atomic<int32_t> g_low{0}, g_first{0}; static u32 g_code;
+static QuitStops g_stop;
+void quit_add(const char* name, void (*fn)(), u32 ms) { g_stop.add(name, fn, ms); }
 [[noreturn]] void quit_park() { for (;;) pause(); }
 #if defined(BSP_ASAN)
 // ASan flavour (asan_a40.sh): the sanitizer is told that the thread now runs on the low stack (its fiber interface), so a C++ throw / longjmp
@@ -46,7 +47,7 @@ u64 run_low(void* base, u64 size, u64 (*fn)(void*), void* arg) {   // u64 is uns
 static void lead() {
     InterlockedExchange(&g_quit, 1);
     std::thread([] { std::this_thread::sleep_for(std::chrono::seconds(20)); glog("QUIT: not finished after 20 s: _exit"); std::thread([] { alog::flush(); }).detach(); std::this_thread::sleep_for(std::chrono::seconds(5));   /* a dead disk must not keep the program */ _exit(g_code ? g_code : 97); }).detach();
-    for (int32_t k = std::min<int32_t>(g_stops.load(), 16); k--;) {
+    for (int32_t k = g_stop.size(); k--;) {
         const auto t0 = std::chrono::steady_clock::now(); struct Step { std::mutex m; std::condition_variable cv; bool done = false; }; const auto step = std::make_shared<Step>();   // the helper's, too: it may come home when this turn is over
         std::thread([step, k] { g_stop[k].fn(); std::lock_guard l(step->m); step->done = true; step->cv.notify_one(); }).detach();
         std::unique_lock l(step->m); const bool ok = step->cv.wait_for(l, std::chrono::milliseconds(g_stop[k].ms), [&] { return step->done; });

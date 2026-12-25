@@ -38,8 +38,9 @@ PLACES = {'NavPoint', 'SpawnPoint', 'LandingPoint', 'Waypoint', 'ObjectiveArea',
 # ---- the VM
 @functools.lru_cache(None)
 def vm():
-    """BSP_LUA, or lua_vm built from the sources of the tree (once for each state of the sources)"""
-    if os.environ.get('BSP_LUA'): return os.environ['BSP_LUA']
+    """lua_vm built from the sources of the tree (once for each state of the sources), or BSP_MISSION_VM. Not BSP_LUA: the data stage sets that to a
+    plain Lua 5.1 for other checks, whose debug.traceback has another form; then one fault reached on two ways counts twice (25.12: 49 false cases in waitfor)"""
+    if os.environ.get('BSP_MISSION_VM'): return os.environ['BSP_MISSION_VM']
     lua = os.path.join(CLEAN, 'own', 'lua64'); src = os.path.join(HERE, 'lua_vm.cpp'); h = hashlib.sha256(open(src, 'rb').read())
     for f in sorted(os.listdir(lua)):
         if f.endswith(('.c', '.h', '.inc')): h.update(open(os.path.join(lua, f), 'rb').read())

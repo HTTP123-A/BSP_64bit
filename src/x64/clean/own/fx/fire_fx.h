@@ -360,7 +360,7 @@ inline void forgetAll(State& s, Starts& out) {
 // the whole plan of one moment: ships (with or without fire), the camera, the wind. Returns the effects to start (at most kMostStarts)
 inline void plan(State& s, const Settings& set, const ShipView* ships, int count, const V3& eye, const Wind& w, float now, Starts& out) {
     out.count = out.endCount = out.releaseCount = 0;
-    if (now < s.lastNow - 1.0f) forgetAll(s, out);                     // the clock went back without a mission's end (its own forgetAll has emptied the state then)
+    if (now < s.lastNow) forgetAll(s, out);                     // the clock went back without a mission's end (its own forgetAll has emptied the state then)
     const float dt = s.lastNow > -1e8f ? std::clamp(now - s.lastNow, 0.0f, 5.0f) : 0.0f;
     s.lastNow = now;
     if (now - s.lastPlan < kPlanEveryS) return;

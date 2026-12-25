@@ -40,7 +40,7 @@ def build(out, plant=None, parts=None):
         if plant and plant[1] == f:
             text, n = re.subn(plant[2], plant[3], text)
             if n != 1: return None, 'the text to break is there %d times' % n
-        text = re.sub(r'#include "(\.\./)?((?:\w+/)?\w+\.h)"', lambda m: '#include "own/%s%s"' % ('' if m[1] else 'ships/', m[2]), text)
+        text = re.sub(r'#include "(\.\./)?((?:\w+/)*\w+\.h)"', lambda m: '#include "own/%s%s"' % ('' if m[1] else 'ships/', m[2]), text)
         open(out + '/own/ships/' + f, 'w', encoding='utf-8', newline='\n').write(text)
     exe = os.path.join(out, 'radar_date_test.exe'); ext = '.obj' if os.name == 'nt' else '.o'
     touched = {RULE: ('radar_date_test.cpp', CODE), DAYS: ('radar_date_test.cpp', CODE)}.get(plant[1], (plant[1],)) if plant else ('radar_date_test.cpp', CODE, DET)

@@ -2,12 +2,14 @@
 #include "guest.h"
 #include "quit.h"
 #include "async_log.h"
+#include "import_parts.h"
 #define NOMINMAX
 #include <windows.h>
 #include <dbghelp.h>
 #include <atomic>
 #include <cstdarg>
 #include <cstdio>
+#include <cstring>
 #include <map>
 #include <mutex>
 #include <string>
@@ -26,7 +28,7 @@ static std::recursive_mutex g_mx;
 static void lower(std::string& s) { for (char& ch : s) ch = (char)tolower((u8)ch); if (s.size() > 4 && s.ends_with(".dll")) s.resize(s.size() - 4); }
 
 void glog(const char* fmt, ...) {
-    char b[4096]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
+    const whose::Scope in(whose::Log); char b[4096]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
     struct File { uint32_t to; LARGE_INTEGER t0, tf; };                       // the first line opens the file (the start of main); every other line only goes into the ring (async_log.h)
     static const File g = [] { File f; f.to = alog::add_file(_fsopen("guest64.log", "w", 0x20), "guest64.log", alog::kText64) | alog::console(); QueryPerformanceFrequency(&f.tf); QueryPerformanceCounter(&f.t0); return f; }();
     LARGE_INTEGER t; QueryPerformanceCounter(&t);
@@ -37,6 +39,19 @@ static bool text(u32 v) { return v - T0 < 0x8E1000u; }
 static bool readable(u32 a) { MEMORY_BASIC_INFORMATION m; return VirtualQuery(gp(a), &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }
 volatile xlong32 g_saves_off;
 void saves_off(const char* why) { if (!InterlockedExchange(&g_saves_off, 1)) glog("saves: no profile or save is written from now on (%s)", why); }
+// the place in the PROGRAM where a guest fault happened, with its two callers: " in considerUnit [140938E9A] < ..". A guest return address alone says nothing there:
+// C++ that calls C++ leaves the constant C0DE in its place (own/shared/game.h). seh.cpp / seh_linux.cpp set t_fault_ip before the guest's handlers run.
+__declspec(thread) u64 t_fault_ip = 0;
+static std::string host_name(u64 a) {
+    alignas(8) char sb[sizeof(SYMBOL_INFO) + 400] = {}; auto* y = (SYMBOL_INFO*)sb; y->SizeOfStruct = sizeof(SYMBOL_INFO); y->MaxNameLen = 399; DWORD64 d = 0; char q[160];
+    const bool named = SymFromAddr(GetCurrentProcess(), (DWORD64)a, &d, y) && d < 0x40000 && y->Name[0]; snprintf(q, sizeof q, "%llx", (unsigned long long)a); const bool only = !strcmp(q, y->Name);   // Linux: no name = the address as text
+    snprintf(q, sizeof q, "%.90s%s%llX", named && !only ? y->Name : "", named && !only ? " " : "", (unsigned long long)a); return q;
+}
+std::string fault_place() {
+    if (!t_fault_ip) return ""; void* st[48]; const u32 n = CaptureStackBackTrace(0, 48, st, nullptr); SymInitialize(GetCurrentProcess(), nullptr, TRUE);
+    std::string s = " in " + host_name(t_fault_ip); u32 i = 0; while (i < n && (u64)st[i] != t_fault_ip) ++i;
+    for (u32 k = i + 1; k < n && k <= i + 2; ++k) s += " < " + host_name((u64)st[k]); return s;
+}
 [[noreturn]] void gstop(Cpu* c, const char* fmt, ...) {
     char b[2048]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); saves_off("STOP"); glog("STOP: %s", b);
     if (c) {
@@ -74,7 +89,10 @@ bool set_fn(u32 va, Fn fn, const char* who) {
     own[va] = who; *e->slot = fn; if (va < T1) g_dir[va - T0] = fn; else g_far[va] = fn; return true;
 }
 Fn wrap_fn(u32 va, Fn fn) { const Entry* e = entry_of(va); if (!e) return nullptr; const Fn old = *e->slot; *e->slot = fn; if (va < T1) g_dir[va - T0] = fn; else g_far[va] = fn; return old; }   // for measuring (clean/time_calls.cpp): goes round whatever runs now
-Fn find(u32 va) { if (va - T0 < T1 - T0) return g_dir[va - T0]; if (va - T1 < 0x1261000u - T1) { auto i = g_far.find(va); return i == g_far.end() ? nullptr : i->second; } const u32 k = (va - STUB0) / 8; return va - STUB0 < STUBN && k < g_host.size() ? g_host[k].second : nullptr; }
+Fn find(u32 va) { if (va - T0 < T1 - T0) return g_dir[va - T0]; if (va - T1 < 0x1261000u - T1) { auto i = g_far.find(va); return i == g_far.end() ? nullptr : i->second; }
+    // reserve keeps elements stable, but host_fn still changes size and initializes STUB0.
+    std::lock_guard l(g_mx);
+    const u32 k = (va - STUB0) / 8; return va - STUB0 < STUBN && k < g_host.size() ? g_host[k].second : nullptr; }
 static const Landing* landing(u32 va);
 void call(Cpu& c, u32 va) {
     if (va - T0 < T1 - T0) { if (Fn f = g_dir[va - T0]) { f(c); return; } }
@@ -92,7 +110,7 @@ volatile u64 g_vtime;
 // ---- imports
 static Imp* g_list;
 Imp::Imp(const char* d, const char* n, void (*f)(Cpu&)) : dll(d), name(n), fn(f), next(g_list) { g_list = this; }
-static void imports_load() { for (Imp* i = g_list; i; i = i->next) { std::string k = std::string(i->dll) + "!" + i->name; lower(k); if (g_imp.count(k)) gstop(nullptr, "two shims for %s", k.c_str()); g_imp[k] = host_fn(_strdup(k.c_str()), i->fn); } }
+static void imports_load() { for (Imp* i = g_list; i; i = i->next) { std::string k = std::string(i->dll) + "!" + i->name; lower(k); if (g_imp.count(k)) gstop(nullptr, "two shims for %s", k.c_str()); g_imp[k] = host_fn(_strdup(k.c_str()), whose::round_import(i->dll, i->name, i->fn)); } }   // round_import: whose time a call is (import_parts.h)
 static std::string key(const char* dll, const char* name) { std::string d = dll; lower(d); if (size_t q = d.find_last_of("\\/"); q != d.npos) d.erase(0, q + 1); for (char& ch : d) if (ch == '.') ch = '_'; std::string k = d + "!" + name; lower(k); return k; }
 u32 import_address(const char* dll, const char* name) { std::lock_guard l(g_mx); auto i = g_imp.find(key(dll, name)); if (i != g_imp.end()) return i->second; glog("GetProcAddress %s!%s: not there", dll, name); return 0; }
 static void missing(Cpu& c);                                         // a called import nobody wrote

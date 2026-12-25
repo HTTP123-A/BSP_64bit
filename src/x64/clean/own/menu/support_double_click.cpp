@@ -4,6 +4,7 @@
 // The second press within the player's double click time, on the same choice, gives the screen that tap flag for this one update: base, hangar and
 // catalogue then go the game's own way, with its own checks (hints, stock, free slots). One left click, the right button and Enter stay what they
 // were. A player who has bound "Launch" to the left button himself gets no second launch from here.
+#include "own/shared/mission_end.h"
 #include "menu.h"
 #include "double_click.h"
 #include "own/input/device_owner/state.h"
@@ -57,9 +58,10 @@ bool isBoundToLeft(const input::Action& action) {
     for (const input::Binding& b : action.bindings) if (b.deviceClass == input::kMouse && b.control == kLeftButton) return true;
     return false;
 }
+double_click::Presses<Choice> presses;
+const ::game::mission_end::Registered kPressEnd("support clicks", nullptr, +[] { presses = {}; });
 // the listener of the launch action, when this update has to see a tap of it
 input::Listener* tapWanted(const Screen* screen) {
-    static double_click::Presses<Choice> presses;
     const void* mouse = call<const void*>(exe::fn::menu::device, owners::inputDevices<hot::Ref<void>>().get(), {input::kMouse, 0});
     auto* manager = owners::inputManager<hot::Ref<input::InputManager>>().get();
     if (!mouse || !manager || manager->actions.count <= kLaunchAction) return nullptr;

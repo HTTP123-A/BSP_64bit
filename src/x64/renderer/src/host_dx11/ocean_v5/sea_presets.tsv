@@ -295,5 +295,6 @@ scene	missions/newmis/ww2_denmark_strait	WW2DMST	north Atlantic	day	overcast	nor
 scene	missions/newmis/ww2_river_plate	WW2RPLT	south Atlantic	day	clear	home_waters
 scene	missions/newmis/ww2_savo_island	WW2SAVO	tropical	night	clear	tropical
 scene	missions/newmis/ww2_tassafaronga	-	tropical	night	clear	tropical
+scene	missions/newmis/ww2_truk	WW2TRUK	tropical	day	clear	tropical
 scene	traininggrounds/ijn_seatraining3_all	-	unknown	day	clear	open_ocean
 scene	traininggrounds/usn_seatraining_all	-	unknown	day	clear	open_ocean

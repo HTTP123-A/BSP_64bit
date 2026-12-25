@@ -26,7 +26,10 @@ OLD_VARIANT = '__%016x' % fnv(b'v1|NORMAL0int4')   # the variants' names of befo
 
 class Host:
     """what compileCached and vsVariant do to a text, read from the C++ (latin-1 in and out: the bytes stay)"""
+    PLANE = 0x8141922018ed1739   # the code of shadowPlaneFile and shadowPlane without its texts
     KNOWN = (r'std::string source = ps \? readText\(g_analysis / "shaders_sm5" / file\) : vsText\(file\);', r'if \(ps\) source = patchAlphaTest\(std::move\(source\)\);', r'if \(skirt && !fogSkirtPatch\(source\)\) Log\(.*',
+             # shadow_plane (shimmer8, 25.12): def shadow_plane below
+             r'if \(ps && shadowPlaneFile\(file\) && source\.find\("\.SampleCmpLevelZero\("\) != std::string::npos && !shadowPlane\(source\)\)',
              r'if \(ps\) depthPackApply\(source, file\);', r'const auto at = source\.find\("OUT\.oC0 = oC0;"\);', r'if \(at == std::string::npos\) .*return \{\}; \}',
              r'source\.insert\(at, "oC0\.w = saturate\(oC0\.w\); "\);', r'(?:return|ComPtr<ID3DBlob> b =) compileByText\(ps \? "cso_v4" : "cso", file, source, target, file\);',
              # lookrender (25.12): look_smoke / look_terrain are Off by default (0 = the text below); Low / High are compiled at their first use and kept by their text
@@ -46,7 +49,7 @@ class Host:
         self.alpha = q(g(alpha)), q(g(alpha, 2))
         self.skirt = q(g(r'kSkirtAnchor = "([^"]*)"')), q(g(r's\.replace\(at, strlen\(kSkirtAnchor\), "([^"]*)"\)')); self.skirted = re.findall(r'file == "([^"]+)"', g(r'static bool fogSkirtFile\((.*?)\n'))
         self.cover = q(g(r'source\.insert\(at, "([^"]*)"\)')); self.covered = re.findall(r'file == "(airfield[^"]+)"', body)
-        self.vs = self.from_w(cpp); self.depth = None
+        self.vs = self.from_w(cpp); self.depth = None; self.plane = self.shadow_plane(cpp) if 'shadowPlane(source)' in body else None
         if 'depthPackApply' in body:   # horizonline: its check has the same rule
             sys.path.insert(0, os.path.join(REPO, 'tools/checks')); import depth_pack; rule = depth_pack.rule(cpp)
             self.depth = lambda s: (depth_pack.patch(s, rule) or s) if depth_pack.packs(s, rule) else s
@@ -67,6 +70,39 @@ class Host:
             return s[:x.end()] + ''.join(v[n] if n else t.encode().decode('unicode_escape') for t, n in parts) + s[x.end():]
         return patch
 
+    def shadow_plane(self, cpp):
+        """shadowPlaneFile + shadowPlane (shimmer8, 25.12) line by line; every text that is put in is read out of the C++, a function with other code than this one is an error"""
+        code = self.need(re.search(r'static bool shadowPlaneFile\(.*?\n\}\nstatic bool shadowPlane\(std::string& s\) \{\n.*?\n\}\n', cpp, re.S), 'shadowPlane')[0]
+        lit = re.compile(r'"((?:\\.|[^"\\])*)"'); bones = fnv(re.sub(r'\s+', ' ', lit.sub('""', re.sub(r'//[^\n"]*\n', '\n', code))).encode())
+        self.need(bones == self.PLANE or None, 'the steps of shadowPlane: %016x' % bones)
+        q = lambda s: s.encode().decode('unicode_escape'); between = lambda a, b: [q(x) for x in lit.findall(code[code.index(a):code.index(b, code.index(a))])]
+        stay = between('for (const char* k :', '})'); lin = between('line = ', ';\n'); new = between('s.replace(at, len,', ');\n')[0]
+        slopes = between('s.insert(clip,', ';\n')
+        pieces = [q(m[1]) if m[1] is not None else None for m in re.finditer(r'"((?:\\.|[^"\\])*)"|\bslot\b', code[code.index('s.insert(fn,'):code.index('    return true;', code.index('s.insert(fn,'))])]
+
+        def patch(file, s):
+            n = file.find('6T3.pso'); cmp = s.find('.SampleCmpLevelZero(S')
+            if n < 0 or re.search('[0-9]', file).start() != n or file.startswith(tuple(stay)) or '.SampleCmpLevelZero(' not in s or cmp <= 0:
+                return s
+            slot = s[cmp - 1]; line = slot.join(lin); at, clip, fun = s.find(line), s.find('    clip('), s.find('PSOUT main(')
+            if min(at, clip, fun) < 0 or fun > clip:
+                return s
+            end, p, a = [], [], s.find(' r1.yz = (v', clip)
+            while 0 <= a < at:
+                b, c = s.find(' r2.z = (v', a), s.find(' r1.w = (v', a)
+                if len(p) == 4 or b < 0 or c < 0 or b > c or c > a + 160 or s[a + 21] != ';' or s[b + 19] != ';' or s[c + 19] != ';':
+                    return s
+                p.append('float3(%s / %s, %s)' % (s[a + 9:a + 21], s[c + 8:c + 19], s[b + 8:b + 19])); end.append(c + 20); a = s.find(' r1.yz = (v', a + 1)
+            if len(p) != 4:
+                return s
+            s = s[:at] + new + s[at + len(line):]
+            for i in (3, 2, 1, 0):
+                s = s[:end[i]] + ' shc_ = %d;' % i + s[end[i]:]
+            top = '    int shc_ = 0;' + ''.join(' const float3 sh%d_ = %s;' % (i, p[i]) for i in range(4)) + ''.join(slopes)
+            s = s[:clip] + top + s[clip:]
+            return s[:fun] + ''.join(slot if x is None else x for x in pieces) + s[fun:]
+        return patch
+
     @staticmethod
     def need(m, what):
         if not m:
@@ -80,6 +116,8 @@ class Host:
                 s = self.depth(s)
             if 'oC0.w' in s:
                 s = s.replace(*self.alpha, 1)
+            if self.plane:
+                s = self.plane(file, s)
             if file in self.skirted:
                 s = s.replace(*self.skirt, 1)
             if file in self.covered:

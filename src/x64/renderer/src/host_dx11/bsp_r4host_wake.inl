@@ -49,7 +49,7 @@ struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4],
 static_assert(sizeof(Cb) == 7 * 16 + 8 * kMost * 16 + 2 * kMost * kPts * 16 && sizeof(Cb) <= 4096 * 16, "cbWake");
 constexpr int kTrailN = 128;   // WAKE_TRAIL_N
 static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
-static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
+static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0; static std::atomic<uint32_t> g_vsPatched{0};   // from the shader threads
 static bool g_have = false, g_failed = false, g_foamOk = false;
 static ComPtr<ID3D11PixelShader> g_ps, g_psNoAT; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
 static ComPtr<ID3D11ComputeShader> g_csTrail; static ComPtr<ID3D11Texture2D> g_trail; static ComPtr<ID3D11ShaderResourceView> g_trailSrv; static ComPtr<ID3D11UnorderedAccessView> g_trailUav;
@@ -140,11 +140,23 @@ static void stepPaths() {
     if (g_paths.size() > 2 * wake::kMaxShips) for (auto it = g_paths.begin(); it != g_paths.end();) it = g_lists - it->second.seen > 600 ? g_paths.erase(it) : std::next(it);
 }
 
+static void forgetSplashes();
+static void forgetRendererWorld();
 static void onRecord(const Rec* r) {
     const uint32_t n = r->size - (uint32_t)sizeof(Rec);
     const uint8_t* p = (const uint8_t*)(r + 1);
     if (n < sizeof(wake::Head)) { g_bad++; return; }
     wake::Head h; memcpy(&h, p, sizeof h);
+    if (h.version == wake::kForgetWorld && !h.count && n == sizeof h) {
+        g_paths.clear(); g_keys.clear(); g_ships.clear(); g_head = {};
+        forgetRendererWorld();
+        forgetSplashes();
+        g_have = false;
+        g_originSet = false;   // first foam dispatch shifts the whole old texture out
+        g_csRuns = 0;
+        g_csFrame = g_bufFrame = ~0u;
+        return;
+    }
     const uint32_t stride = h.version == 2 ? (uint32_t)sizeof(wake::Ship2) : (uint32_t)sizeof(wake::Ship);
     if ((h.version != 1 && h.version != 2) || h.count > wake::kMaxShips || n < sizeof h + h.count * stride) {
         g_bad++; WARN_ONCE("wakerec", "ship wake: list with unexpected layout (version %u, %u ships, %u bytes)", h.version, h.count, n); return; }
@@ -184,7 +196,7 @@ static bool patchVs(Shader& s) {
         "    return h * fade;\n"
         "}\n";
     src.insert(m, std::string(g_wakeS2Src) + "\n" + vsFn);
-    ComPtr<ID3DBlob> blob = compileSrc(src, "vs_5_0", s.name + "|wake");
+    ComPtr<ID3DBlob> blob = compileByText("cso_wake", s.name, src, "vs_5_0", s.name + "|wake");
     if (!blob) { Log("ship wake: patched %s did not compile: the sea VS is not patched", s.name.c_str()); return false; }
     s.blob = blob; s.top = 256; g_vsPatched++;
     Log("ship wake: sea VS %s patched (vertex height, %zu bytes)", s.name.c_str(), blob->GetBufferSize());
@@ -200,6 +212,7 @@ static_assert(sizeof(SpCb) == 16 + 16 * splash::kMaxSeeds, "cbSplash");
 constexpr uint32_t kSpPend = 2 * splash::kMaxSeeds, kSpStale = 30;   // seeds kept for the next foam run; frames after which a waiting seed is dropped
 struct SpPend { splash::Seed s; uint32_t frame; };
 static SpPend g_spPend[kSpPend]; static uint32_t g_spN = 0;
+static void forgetSplashes() { g_spN = 0; }   // keep g_spCbLive: the next dispatch must upload zero seeds
 static ComPtr<ID3D11Buffer> g_spCb; static bool g_spCbLive = false;   // g_spCbLive: the last upload had seeds (the next run must write count 0 once)
 static uint32_t g_spRecs = 0, g_spBad = 0, g_spIn = 0, g_spFull = 0, g_spStaleN = 0, g_spOutside = 0, g_spApplied = 0, g_spRuns = 0, g_lastSplashFrame = 0, g_spSenderDropped = 0;
 static void onSplash(const Rec* r) {
@@ -274,7 +287,7 @@ static bool init() {
     bufInit();   // wakebuf 19/12 (the only wake path): buffer, tile mask, shaders, startup self-test (needs g_cb + trail maps)
     stateApply();
     Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.2f m = %.1f MB, smooth read %d), at most %d ships, old trail %d%%, normal gain %d%%, foam %d%%, sea VS patched %u",
-        sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, 2.0 * kTex * kTex * 4 / 1048576.0, g_v.oceanV5WakeSmooth, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_vsPatched);
+        sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, 2.0 * kTex * kTex * 4 / 1048576.0, g_v.oceanV5WakeSmooth, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_vsPatched.load());
     return true;
 }
 
@@ -766,7 +779,7 @@ static void summary() {
     if (g_spRecs || g_v.oceanV5SplashFoam) Log("splash foam: %u records, %u seeds in, %u written in %u foam runs, %u outside the history, %u stale, %u queue full, %u bad, sender dropped %u (no capability / full update)",
                                               g_spRecs, g_spIn, g_spApplied, g_spRuns, g_spOutside, g_spStaleN, g_spFull, g_spBad, g_spSenderDropped);
     if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u foam runs, sea VS patched %u", g_lists, g_bad, g_draws,
-                                        g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_csRuns, g_vsPatched);
+                                        g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_csRuns, g_vsPatched.load());
     if (g_v.oceanV5Wake) Log("ship wake buffer: %u sea draws with the buffer (no per-ship loop), %u fills (%u view-culled, %u full refills for a second view), %u draws not filled / not bound / other view, %u frames whose view failed the eye test, self-test %s (worst %.3g x tol)%s",
                              g_bufDraws, g_bufFills, g_bufCulledFills, g_bufRefills, g_bufFail, g_bufVpBad, g_bufTest == 1 ? "ok" : g_bufTest == 0 ? "FAIL" : "not run", g_bufWorst,
                              g_bufFail || g_bufVpBad || g_bufTest != 1 ? " - BSPCHECK wakebuf FAIL" : "");

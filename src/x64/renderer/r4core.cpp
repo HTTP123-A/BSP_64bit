@@ -25,8 +25,10 @@ bool Close() {
 // linux_native R2, lxcache 23.12: every shader the renderer can ask for, asked for without a device (shader_sweep.inl): with BSP_SHADER_CACHE=dump the
 // Linux shader cache is made (Windows: r4test.exe --shader-dump <analysis> <log>), with read (always on Linux) it is checked. 0 = all answered.
 #include "host_dx11/shader_sweep.inl"
+#include "host_dx11/shader_prewarm_check.inl"   // ng2_hitch: BSP_SHADER_PREWARM_CHECK=1, the shaders made ahead of play are the ones the draws ask for
 namespace bsp_r4 { int ShaderDump(const wchar_t* analysis, const wchar_t* log) {
     if (analysis && *analysis) g_analysis = analysis;
     if (!g_logf && log) logOpen(_wfsopen(log, L"ab", _SH_DENYNO));
-    return sweep::run();
+    if (dev) return prewarmcheck::inPlay();
+    return getenv("BSP_SHADER_PREWARM_CHECK") ? prewarmcheck::run() : sweep::run();
 } }

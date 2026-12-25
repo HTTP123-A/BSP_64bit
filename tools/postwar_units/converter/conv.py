@@ -15,6 +15,8 @@ MESHES = ('mesh', 'matrixindexedmesh')
 
 # ------------------------------------------------------------------ vertex streams / meshes
 def enc_stream(fmt, P, N, UV, B=None):
+    """UV: [n, 2] for every texture coordinate of the format, or [n, 4] = first and second (light map / camouflage) pair"""
+    nu = 0; UV4 = np.asarray(UV)
     n = len(P); ms, dt = mmodio.stream_layout(fmt); raw = np.zeros(n, dt); cv = np.zeros((len(ms), 2, 4), '<f4'); cv[:, 0] = 1
     q = lambda a, s, o: np.clip(np.round((a - o) / s * 32767), -32767, 32767).astype('<i2')
     for i, m in enumerate(ms):
@@ -27,6 +29,7 @@ def enc_stream(fmt, P, N, UV, B=None):
             if kind == 'ubn': cv[i, 0] = [2, 2, 2, 0]; cv[i, 1] = [-1, -1, -1, 1]; raw[e] = np.c_[np.round((Nn + 1) / 2 * 255), np.zeros(n)].astype('u1')
             else: cv[i, 0] = [1, 1, 1, 0]; cv[i, 1] = [0, 0, 0, 1]; raw[e] = np.c_[Nn, np.zeros(n)][:, :nc].astype(dt[e].base)
         elif k == 'u':
+            UV = UV4[:, 2 * nu:2 * nu + 2] if UV4.shape[1] >= 2 * nu + 2 else UV4[:, :2]; nu += 1
             lo, hi = UV.min(0), UV.max(0); c = (lo + hi) / 2; h = np.maximum((hi - lo) / 2, 1e-3) * 1.0005
             if kind == 'ssn': cv[i, 0] = [*h, 1, 1]; cv[i, 1] = [*c, 0, 0]; raw[e] = q(UV, h, c)
             else: raw[e] = UV[:, :nc].astype(dt[e].base)

@@ -10,7 +10,7 @@ CHECKED=$(if $(strip $(SAN)),-DBSP_CHECK_ADDRESSES -DBSP_LISTS_MOVE)
 F+=$(SAN)   # memguard asan_build.sh: SAN=-fsanitize=address,undefined ... (empty in every other build)
 $(shell mkdir -p o/inc && touch o/inc/share.h)   # <share.h> of MSVC: Linux has no share modes (compat_gcc.h has _SH_DENYNO)
 # the Linux test host's own units are not the player's: its serve loop, snapshot loader and oracle harness (they need the oracle runtime)
-HOST_ONLY=linux/bsp_linux_sim.cpp linux/snapshot.cpp tests/writer/harness.cpp
+HOST_ONLY=linux/bsp_linux_sim.cpp linux/host_left_out.cpp linux/snapshot.cpp tests/writer/harness.cpp
 # what boot.exe has and the host does not: the row registry of the wraps (entry.cpp; the host has the oracle's). ultra_x64.cpp is in the host list
 # already. time_calls.cpp (an instrument, off without its boot\*.txt) is a no-op here: rows_weak.cpp
 # + the units that wrap a game function through wrap_fn (left_out.txt: the oracle runtime of the host has none; boot.exe's runtime has it). As in boot.exe:

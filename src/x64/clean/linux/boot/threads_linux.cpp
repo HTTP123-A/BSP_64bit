@@ -18,7 +18,7 @@
 #include <pthread.h>
 #include <sched.h>
 #include <thread>
-#define ONCE_LOG(...) do { static bool once_; if (!once_) { once_ = true; x32::glog(__VA_ARGS__); } } while (0)   // as imports/imp.h
+#define ONCE_LOG(...) do { static std::atomic_flag once_ = ATOMIC_FLAG_INIT; if (!once_.test_and_set()) { x32::glog(__VA_ARGS__); } } while (0)   // as imports/imp.h
 namespace x32 {
 __declspec(thread) GThread* t_me;
 static std::mutex g_l; static GThread* g_first; static u32 g_made;
@@ -30,7 +30,7 @@ void each_thread(void (*f)(GThread*, void*), void* p) { std::lock_guard l(g_l); 
 struct ThreadObj final : kobj::Object {
     ThreadObj() : kobj::Object("thread") {}
     u32 tid = 0, code = 259;                                            // STILL_ACTIVE until the thread ends
-    int priority = 0; bool suspended = false; std::condition_variable resume; pthread_t pt{};
+    std::atomic<int> priority{0}; bool suspended = false; std::condition_variable resume; pthread_t pt{};
 };
 static std::mutex g_tm; static std::map<u32, ThreadObj*> g_by_tid;       // tid -> object (one reference), for GetCurrentThread / ResumeThread by id
 
@@ -56,8 +56,9 @@ static HStack* host_take(u32 n) {
 static void host_give(HStack* h) { std::lock_guard l(g_hl); h->next = g_hfree; g_hfree = h; --g_hused; }
 void host_stacks_report() {
     u32 most = 0; std::lock_guard l(g_hl);
-    for (u32 k = 0; k < HN && g_pool[k].base; ++k) { const u64* p = gp<u64>(g_pool[k].base + 0x11000); u32 i = 0; const u32 n = (HS - 0x11000) / 8; while (i < n && !p[i]) ++i; most = std::max(most, HS - 0x11000 - 8 * i); }
-    glog("host stacks: %u made, %u in use, %u at most, deepest use of a pool stack %u KB of %u", g_hmade, g_hused, g_hmost, most >> 10, HS >> 10);
+    // The pool lock prevents reuse of free stacks. Running threads write their stacks without it.
+    for (HStack* h = g_hfree; h; h = h->next) if (h->size == HS) { const u64* p = gp<u64>(h->base + 0x11000); u32 i = 0; const u32 n = (HS - 0x11000) / 8; while (i < n && !p[i]) ++i; most = std::max(most, HS - 0x11000 - 8 * i); }
+    glog("host stacks: %u made, %u in use, %u at most, deepest use of a free pool stack %u KB of %u", g_hmade, g_hused, g_hmost, most >> 10, HS >> 10);
 }
 static GThread* make(const char* name, u32 size) {                    // everything that can fail, done by the creator
     size = ((size + 0xFFFF) & ~0xFFFFu) + GUARD; const u32 s = gpages(size), teb = s ? gpages(0x4000) : 0; if (!teb) { if (s) gpages_free(s); return nullptr; }
@@ -79,7 +80,7 @@ static void leave() {                                                 // FLS cal
 }
 // a host thread the guest only borrowed: its guest side ends with it (pthread key destructor; the main thread's never runs, as on Windows at exit)
 static pthread_key_t g_end_key; static std::once_flag g_end_once;
-static void host_end(void* v) { if (v && t_me == v && !g_quit) { t_me->nest = 0; leave(); } }
+static void host_end(void* v) { if (v && t_me == v && !quitting()) { t_me->nest = 0; leave(); } }
 Cpu* attach(const char* name, u32 size) {
     if (t_me) { ++t_me->nest; return t_me->c; }
     host_stacks(); static std::once_flag w; std::call_once(w, [] { std::thread(late).detach(); });
@@ -100,9 +101,15 @@ static u64 body(void* p) {                                            // on the 
 static u32 host_size(const GThread* t) { return t->size <= 0x410000 ? HS : std::min(t->size * 4, 0x1000000u); }
 static void* run(void* p) {
     auto* s = (Start*)p; HStack* const h = s->h; ThreadObj* const o = s->obj;
-    o->tid = GetCurrentThreadId();
-    { std::lock_guard l(g_tm); g_by_tid[o->tid] = o; }                    // its reference is taken by CreateThread
-    { std::unique_lock l(o->m); o->cv.notify_all(); o->resume.wait(l, [o] { return !o->suspended; }); }   // CREATE_SUSPENDED: until ResumeThread
+    {
+        std::unique_lock startup(o->m);
+        o->tid = GetCurrentThreadId();
+        expect((int64_t)o->tid, s->fn, !o->suspended);
+        o->cv.notify_all();
+        o->resume.wait(startup, [o] { return !o->suspended; });
+    }
+    // The creator may hold g_tm until CreateThread returns. Register before entering guest code.
+    { std::lock_guard l(g_tm); g_by_tid[o->tid] = o; }
     const u32 code = (u32)run_low(gp(h->base), h->size, body, p); host_give(h);
     { std::lock_guard l(o->m); o->code = code; }
     kobj::signal(o);
@@ -129,7 +136,7 @@ IMP(kernel32, CreateThread, 6) {
     pthread_attr_destroy(&at);
     if (A(5)) m32(A(5)) = o->tid;
     glog("guest CreateThread(%08X, %08X) -> %04X id %u, stack %08X+%X, called from %08X", A(2), A(3), handle, o->tid, stack, size_, m32(c.esp));
-    expect((int64_t)o->tid, A(2), !o->suspended); RET32(handle);
+    RET32(handle);
 }
 IMP(kernel32, ExitThread, 1) {
     const u32 code = A(0); GThread* t = t_me; if (t->own) throw ThreadExit{code};

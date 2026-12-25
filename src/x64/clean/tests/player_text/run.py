@@ -5,7 +5,7 @@ if os.name == 'nt': ctypes.windll.kernel32.SetErrorMode(3)
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 CXX = sys.argv[sys.argv.index('--cxx') + 1] if '--cxx' in sys.argv else None if os.name == 'nt' else 'g++'
 OWN = 'src/x64/clean/own/'
-SITES = [(OWN + 'menu/localization_resolve_key.cpp', ['appendFormatted(wideString3.localization_8.get(), wideString,', '::text::piecesOf(bytes', '::text::expand(format.data()']),
+SITES = [(OWN + 'menu/localization_resolve_key.cpp', ['appendFormatted(wideString3.localization_8.get(), wideString,', 'else reportKey(pointer<char>(value3), at<s32>(&string2, 8));', '::text::piecesOf(bytes', '::text::expand(format.data()']),
          (OWN + 'generated_effects/xeffects60abd0f_01.cpp', ['weapon_line::apart(pointer<char>(game::exe::var::ultra::ultra_1255100), 256)'])]
 
 
@@ -28,9 +28,9 @@ def main():
     lost = ['%s: lost "%s"' % (f, w) for f, want in SITES for w in want if w not in open(os.path.join(REPO, f), encoding='utf-8').read()]
     if lost: print('FAIL player_text sites:\n  ' + '\n  '.join(lost)); return 1
     if '--plant' in sys.argv:
-        for plant in (1, 2):
+        for plant in (1, 2, 3):
             if build(out, plant).returncode == 0: print('FAIL plant %d not caught' % plant); return 1
-        print('player_text: 2 plants caught')
+        print('player_text: 3 plants caught')
     return 0
 
 

@@ -17,6 +17,10 @@ def selection(all_rows, changed, impact, suspicious, hot, smoke=SMOKE):
             if v in keep and v not in out: out[v] = why
     return out
 
+def only(sel):
+    """the difference gate: what changed and its direct callers, nothing else"""
+    return {v: w for v, w in sel.items() if w in ('changed', 'impact')}
+
 def selftest():
     rows = ['00400000', '00400100', '00400200', '00400300', '00400400', '00400500']
     s = selection(rows, changed={'00400100'}, impact={'00400200'}, suspicious=['00400300'], hot=['00400400', '00400500'], smoke=1)
@@ -24,6 +28,7 @@ def selftest():
     assert '00400000' not in s, 'planted: an unchanged row (not impact, not suspicious, not smoke) must NOT be in the set: %s' % s
     assert s.get('00400200') == 'impact' and s.get('00400300') == 'suspicious' and s.get('00400400') == 'smoke' and '00400500' not in s, 'impact, suspicious and the first smoke row are in; the smoke set is cut at its size: %s' % s
     assert '00499999' not in selection(rows, {'00499999'}, set(), [], []), 'a changed row the game does not run (not in judge list) is not judged'
+    assert only(s) == {'00400100': 'changed', '00400200': 'impact'}, 'planted: the difference gate must hold the changed row and its caller, and not the suspicious or smoke rows: %s' % only(s)
     print('select_changed selftest ok: a changed row is in, an unchanged one is out (2 plants), impact / suspicious / smoke sized'); return 0
 
 if __name__ == '__main__':

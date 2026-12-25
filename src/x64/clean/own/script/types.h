@@ -382,6 +382,7 @@ struct Game {
         FIELD(0x06CC, uint8_t, unlocks);                                     // a set of names starts here
         FIELD(0x19E8, Ref<void>, atmosphere);
         FIELD(0x19EC, Ref<Clouds>, clouds);
+        FIELD(0x19F0, Ref<struct Sea>, sea);
         FIELD(0x1A0C, uint8_t, missionLua);                                  // the Lua machine of the mission starts here
         FIELD(0x21D0, Ref<void>, traffic);
         FIELD(0x21D4, Ref<void>, markers);

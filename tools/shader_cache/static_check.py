@@ -4,8 +4,10 @@
 2 options  each option or other global (g_..., [v] keys g_v.x) that a text-making function reads is in "kSwept options:" or is known not to change a text (FIXED).
 3 refusals each look text compileCached refuses ("left stock" / "not patched") is noted as failed and answered by the stock file: the sweep counts those notes, so a
            refusal that is only logged passed the sweep (look_smoke, 24.12).
+4 play     each Create..Shader call of the renderer is in a function that runs before play: with the session (START), in the pool of the shader threads (makeAll) or in
+           hh::beforePlay (shader_prewarm.inl). A pass that makes its shader at its first draw stops a picture in the middle of a mission (ng2_hitch, 25.12).
 A new call or a new option in such a function fails here, before any package is made: the sweep must ask for its shaders with every value of the option.
---selftest: the check on copies with a new call, a new option and a sweep that lost one: all must fail. Last line: SHADER STATIC PASS | FAIL (N) / SELFTEST."""
+--selftest: the check on copies with a new call, a new option, a sweep that lost one, a pass nobody makes before play: all must fail. Last line: SHADER STATIC PASS | FAIL (N) / SELFTEST."""
 import os, re, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); HOST = os.path.normpath(os.path.join(HERE, '..', '..', 'src/x64/renderer/src/host_dx11'))
@@ -13,11 +15,23 @@ CALL = re.compile(r'\b(bspCompile|compileSrc|compileByText|compileKept|compileCa
 FUNC = re.compile(r'^(?:static |inline |extern )*[\w:<>*& ]+?[\w>*&]\s+\*?(\w+)\s*\(')
 MAKERS = ('compileCached', 'vsVariant', 'patchVs', 'patchPs', 'vsFor', 'patchAlphaTest', 'patchAlphaClips')   # functions that make a text from a file
 PLUMBING = ('bspCompile', 'compileSrc', 'compileByText', 'compileKept')   # hand a text on
-THROUGH = {'prepareShader': 'compileCached', 'buildPre': 'compileCached', 'precompileAll': 'compileCached', 'onDraw': 'vsFor'}   # callers with every file / draw of a swept function
+THROUGH = {'makeShader': 'compileCached', 'precompileAll': 'compileCached', 'onDraw': 'vsFor'}   # callers with every file / draw of a swept function
 # globals that do not change a text: folders, the device, counters, logs, the caches themselves
 FIXED = {'g_analysis', 'g_createQ', 'g_createVariants', 'g_psFailed', 'g_vsFailed', 'g_psPatched', 'g_vsPatched', 'g_placeFailed', 'g_placeVs', 'g_alphaClips', 'g_specPatched', 'g_wakeS2Src', 'g_passByName', 'g_once',
          'g_lookFailMu', 'g_lookFailed',   # lookrender: a refused look text falls back to the stock text, which the sweep asks for too (a refusal fails the sweep)
          'g_fix'}   # a constant's name inside the HLSL text, no C++ global
+
+CREATE = re.compile(r'(?:->|\.)Create(?:Vertex|Pixel|Geometry|Compute|Hull|Domain)Shader\s*\(')
+# rule 4: file and function with a Create..Shader call -> (the function that runs before play, what it says there)
+H = 'bsp_r4host.cpp'; W = 'shader_prewarm.inl'
+PLAY = {(H, 'makeShader'): (W, 'makeAll', 'makeShader('), (H, 'vsVariant'): (W, 'makeAll', 'vsVariant('), ('thin_aa.inl', 'vsFor'): (W, 'makeAll', 'thin::vsFor('),
+        (H, 'initFixed'): (H, 'hostInitDevice', 'initFixed()'), ('thin_aa.inl', 'init'): (H, 'hostInitDevice', 'thin::init()'), ('bsp_r4host_flags.inl', 'init'): ('lib/bsp_r4lib_impl.inl', 'Init', 'flagsh::init()'),
+        ('bsp_r4host_temporal.inl', 'makeObjects'): ('bsp_r4host_temporal.inl', 'configure', 'makeObjects()'),
+        (H, 'latticeInit'): (H, 'init', 'latticeInit()'), (H, 'init'): (W, 'beforePlay', 'v5::init()'), ('bsp_r4host_wake.inl', 'init'): (W, 'beforePlay', 'wakeh::init()'), ('bsp_r4host_wake.inl', 'bufInit'): ('bsp_r4host_wake.inl', 'init', 'bufInit()'),
+        ('bsp_r4host_birds.inl', 'init'): (W, 'beforePlay', 'islandh::init()'), ('bsp_r4host_farmarks.inl', 'init'): (W, 'beforePlay', 'farmarksh::init()'), ('bsp_r4host_hulldecal.inl', 'make'): (W, 'beforePlay', 'hdecal::make()'),
+        ('bsp_r4host_night.inl', 'ready'): (W, 'beforePlay', 'nightl::ready()'), ('bsp_r4host_post.inl', 'init'): (W, 'beforePlay', 'r7post::init()'), ('bsp_r4host_post.inl', 'compile'): (W, 'beforePlay', 'sunpost::compile("shafts"'),
+        ('bsp_r4host_rt.inl', 'init'): (W, 'beforePlay', 'rtg::init()'), ('bsp_r4host_wrg.inl', 'init'): (W, 'beforePlay', 'wrg::init()'), ('ui_layer.inl', 'init'): (W, 'beforePlay', 'r4ui::init()'),
+        ('../shared/perf_overlay.h', 'MakeShaders'): (W, 'beforePlay', 'perfov::MakeShaders(')}
 
 
 def strip(line):   # code without strings and // comments
@@ -95,25 +109,48 @@ def scan(host):
     return bad, calls
 
 
+def play(host):
+    bad, bodies, sites, calls = [], {}, set(), 0
+    files = [f for f in sorted(os.listdir(host)) if f.endswith(('.cpp', '.inl', '.h'))] + ['lib/bsp_r4lib_impl.inl', '../shared/perf_overlay.h']
+    for f in files:
+        p = os.path.normpath(os.path.join(host, f)); p = p if os.path.exists(p) else os.path.normpath(os.path.join(HOST, f)); total = sum(len(CREATE.findall(strip(ln))) for ln in open(p, encoding='utf-8', errors='replace')); seen = 0
+        for fn, _at, lines in functions(p):
+            code = ''.join(strip(ln) for _i, ln in lines); bodies[f, fn] = bodies.get((f, fn), '') + ''.join(ln.split('//', 1)[0] for _i, ln in lines); n = len(CREATE.findall(code)); seen += n; calls += n
+            if n:
+                sites.add((f, fn))
+                if (f, fn) not in PLAY:
+                    bad.append('%s %s makes a shader and nothing calls it before play: name it in hh::beforePlay (shader_prewarm.inl) and in PLAY here' % (f, fn))
+        if total != seen:
+            bad.append('%s: %d Create..Shader calls, %d of them in functions this check can read' % (f, total, seen))
+    for site, (f, fn, word) in PLAY.items():
+        if site not in sites:
+            bad.append('PLAY names %s %s, which makes no shader any more' % site)
+        if word not in bodies.get((f, fn), ''):
+            bad.append('%s %s is not called before play any more: no "%s" in %s %s' % (*site, word, f, fn))
+    return bad, calls
+
+
 def main(a):
     host = next((x for x in a if not x.startswith('--')), HOST)
     if '--selftest' not in a:
-        bad, n = scan(host)
+        bad, n = scan(host); worse, made = play(host); bad += worse
         for b in bad:
             print('  ' + b)
-        print('SHADER STATIC %s (%d compiler calls)' % ('FAIL (%d)' % len(bad) if bad else 'PASS', n))
+        print('SHADER STATIC %s (%d compiler calls)' % ('FAIL (%d)' % len(bad) if bad else 'PASS', n))   # and every one of the Create..Shader calls runs before play
         return 1 if bad else 0
-    res = [not scan(host)[0]]; print('%s: the tree as it is' % ('ok' if res[0] else 'FAIL'))
+    res = [not scan(host)[0] and not play(host)[0]]; print('%s: the tree as it is' % ('ok' if res[0] else 'FAIL'))
     t = tempfile.mkdtemp(prefix='shstat_')
     try:
         def plant(name, f, change, word):
             d = os.path.join(t, str(len(res))); shutil.copytree(host, d, ignore=lambda _d, n: [x for x in n if os.path.isdir(os.path.join(_d, x))])
             p = os.path.join(d, f); s = open(p, encoding='utf-8', errors='surrogateescape', newline='').read(); s2 = change(s); assert s2 != s, name
             open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(s2)
-            bad = scan(d)[0]; ok = any(word in b for b in bad); res.append(ok); print('PLANT %s: %s -> %s' % ('CAUGHT' if ok else 'MISSED', name, bad[:1]))
+            bad = scan(d)[0] + play(d)[0]; ok = any(word in b for b in bad); res.append(ok); print('PLANT %s: %s -> %s' % ('CAUGHT' if ok else 'MISSED', name, bad[:1]))
         plant('a new host shader', 'bsp_r4host_flags.inl', lambda s: s + '\nstatic void newFx() {\n    ComPtr<ID3DBlob> b, e; bspCompile(kNew, 10, "new_fx", nullptr, "ps", "ps_5_0", 0, &b, &e);\n}\n', 'newFx')
         plant('a new option in the text of the game shaders', 'bsp_r4host.cpp', lambda s: s.replace('if (ps) source = patchAlphaTest(std::move(source));', 'if (ps) source = patchAlphaTest(std::move(source)); if (g_v.newLook) source += " ";', 1), 'g_v.newLook')
         plant('a refused smoke text only logged', 'bsp_r4host.cpp', lambda s: s.replace('g_lookFailed.insert(file); } return compileCached(file, target); } }', '} } }', 1), 'only logged')
+        plant('a pass that makes its shader at its first draw', 'bsp_r4host_night.inl', lambda s: s + '\nstatic void newPass() {\n    if (!g_new) dev->CreatePixelShader(g_psNew, sizeof g_psNew, nullptr, &g_new);\n}\n', 'newPass makes a shader')
+        plant('the birds not made before play', 'shader_prewarm.inl', lambda s: s.replace('islandh::init();', ';', 1), 'islandh::init()')
         plant('the sweep lost the GPU flags', 'shader_sweep.inl', lambda s: re.sub(r'(?m)^    one\(flagw.*\n', '', s), 'flags')
     finally:
         shutil.rmtree(t, ignore_errors=True)

@@ -5,13 +5,14 @@
 2 OUT/cache      r4test.exe --shader-dump with BSP_SHADER_CACHE=dump: the renderer's sweep (shader_sweep.inl) compiles every shader it can ask for.
                  Entries already there (or in --seed) and undamaged are kept, so a second run compiles only what changed.
    OUT/need.tsv  what it asked for
-3 checks         shcache.py bad (against known_bad.txt), check; then a run with BSP_SHADER_CACHE=read must find everything.
+3 checks         shcache.py bad (against known_bad.txt), check; then a run with BSP_SHADER_CACHE=read must find everything; prewarm_check.py.
 r4test.exe: of a finished build of this tree (<out>/player/tree_*/renderer/tests/r4test.exe), else build_r4test.py.
 One process, idle priority. About 1.5 to 4 minutes the first time (some 2900 D3DCompile calls), seconds with a warm OUT. Last line: SHADER DUMP PASS | FAIL."""
 import glob, json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
+import prewarm_check
 import shcache
 
 
@@ -77,7 +78,7 @@ def main(a):
         print('SHADER DUMP FAIL: no list'); return 1
     bad = shcache.known_bad(need); bad |= shcache.check(os.path.join(out, 'cache'), need)
     ok2, _ = sweep(os.path.abspath(exe), out, 'read')
-    good = ok and ok2 and not bad
+    good = ok and ok2 and not bad and not prewarm_check.main([out, os.path.abspath(exe)])   # ng2_hitch: what is made before play is what the draws ask for
     print('SHADER DUMP %s: %s' % ('PASS' if good else 'FAIL', os.path.join(out, 'cache'))); return 0 if good else 1
 
 

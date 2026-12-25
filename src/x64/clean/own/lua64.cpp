@@ -246,6 +246,7 @@ template <class R> inline void leave(Cpu& c, R r) { if constexpr (std::is_same_v
 template <class F> struct Sig; template <class R, class... P> struct Sig<R(P...)> { template <auto F> static void go(Cpu& c) {
     enter(c); In in{c, 0, c.esp + 4}; std::tuple<P...> a{in.get<P>()...};   // braces: left to right
     if constexpr (std::is_void_v<R>) std::apply(F, a); else leave(c, std::apply(F, a)); c.esp = in.at; } };
+static void call_timed(lua_State* L, int nargs, int nresults) { frameaudit::Timer timer(frameaudit::Lua); lua_call(L, nargs, nresults); }   // the game also calls Lua outside of every pcall (luaD_rawrunprotected has the other Timer)
 template <auto F> void api(Cpu& c) { Sig<std::remove_pointer_t<decltype(F)>>::template go<F>(c); }
 // a list of arguments of the exe (4-byte words, 8-byte doubles) as an x64 list
 #if defined(_MSC_VER)
@@ -284,7 +285,7 @@ static const struct { u32 va; const char* n; x32::Fn fn; } kRows[] = {
     R_(0xA67720, lua_lessthan) R_(0xA67770, lua_tonumber) R_(0xA677A0, lua_tointeger) R_(0xA677E0, lua_toboolean) R_(0xA67810, lua_tolstring) R_(0xA67880, lua_objlen) R_(0xA678F0, lua_tocfunction) R_(0xA67910, lua_touserdata) R_(0xA67930, lua_tothread)
     R_(0xA67950, lua_topointer) R_(0xA679C0, lua_pushnil) R_(0xA679D0, lua_pushnumber) R_(0xA679F0, lua_pushinteger) R_(0xA67A10, lua_pushlstring) R_(0xA67A50, lua_pushstring) R_(0xA67B20, lua_pushcclosure) R_(0xA67BC0, lua_pushboolean)
     R_(0xA67BE0, lua_pushlightuserdata) R_(0xA67C00, lua_pushthread) R_(0xA67C20, lua_gettable) R_(0xA67C40, lua_getfield) R_(0xA67CA0, lua_rawget) R_(0xA67CD0, lua_rawgeti) R_(0xA67D10, lua_createtable) R_(0xA67D50, lua_getmetatable) R_(0xA67DA0, lua_getfenv)
-    R_(0xA67E10, lua_settable) R_(0xA67E40, lua_setfield) R_(0xA67EA0, lua_rawset) R_(0xA67F00, lua_rawseti) R_(0xA67F70, lua_setmetatable) R_(0xA68010, lua_setfenv) R_(0xA68090, lua_call) R_(0xA680E0, lua_pcall) R_(0xA681C0, lua_cpcall) R_(0xA68270, lua_status)
+    R_(0xA67E10, lua_settable) R_(0xA67E40, lua_setfield) R_(0xA67EA0, lua_rawset) R_(0xA67F00, lua_rawseti) R_(0xA67F70, lua_setmetatable) R_(0xA68010, lua_setfenv) {0xA68090, "lua_call", &api<&call_timed>}, R_(0xA680E0, lua_pcall) R_(0xA681C0, lua_cpcall) R_(0xA68270, lua_status)
     R_(0xA68280, lua_gc) R_(0xA68390, lua_error) R_(0xA683A0, lua_next) R_(0xA683D0, lua_concat) R_(0xA68460, lua_setallocf) R_(0xA68480, lua_newuserdata) R_(0xA68520, lua_getupvalue) R_(0xA685B0, lua_setupvalue) R_(0xA68950, lua_newstate) R_(0xA68A90, lua_close)
     R_(0xA69170, lua_yield) R_(0xA69670, lua_resume) R_(0xA6AAB0, lua_sethook) R_(0xA6AAE0, lua_gethook) R_(0xA6AAF0, lua_gethookmask) R_(0xA6AB00, lua_gethookcount) R_(0xA6AB10, lua_getstack) R_(0xA6AC20, lua_getlocal) R_(0xA6AC70, lua_setlocal) R_(0xA6B840, lua_getinfo)
     R_(0xA69850, luaL_where) R_(0xA698F0, luaL_newmetatable) R_(0xA69950, luaL_checkstack) R_(0xA69980, luaL_getmetafield) R_(0xA699E0, luaL_callmeta) R_(0xA69A60, luaL_findtable) R_(0xA69DA0, luaL_ref) R_(0xA69E40, luaL_unref) R_(0xA6A160, luaL_loadbuffer)
@@ -359,7 +360,7 @@ extern "C" const x32::Fn k3a_00A67E40 = &::lua64::api<&lua64::lua_setfield>; ext
 extern "C" const x32::Fn k3a_00A67F00 = &::lua64::api<&lua64::lua_rawseti>; extern "C" void k3_00A67F00(x32::Cpu& c) { k3a_00A67F00(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A67F70 = &::lua64::api<&lua64::lua_setmetatable>; extern "C" void k3_00A67F70(x32::Cpu& c) { k3a_00A67F70(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A68010 = &::lua64::api<&lua64::lua_setfenv>; extern "C" void k3_00A68010(x32::Cpu& c) { k3a_00A68010(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00A68090 = &::lua64::api<&lua64::lua_call>; extern "C" void k3_00A68090(x32::Cpu& c) { k3a_00A68090(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68090 = &::lua64::api<&lua64::call_timed>; extern "C" void k3_00A68090(x32::Cpu& c) { k3a_00A68090(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A680E0 = &::lua64::api<&lua64::lua_pcall>; extern "C" void k3_00A680E0(x32::Cpu& c) { k3a_00A680E0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A68270 = &::lua64::api<&lua64::lua_status>; extern "C" void k3_00A68270(x32::Cpu& c) { k3a_00A68270(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A683A0 = &::lua64::api<&lua64::lua_next>; extern "C" void k3_00A683A0(x32::Cpu& c) { k3a_00A683A0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -28,7 +28,7 @@ The proof has four parts, all taken from the exe (no blanket waiver):
 Use (Windows PC; ssh to big from faultsim_data/bsp_big.env; never runs the game):
   python tools/faultsim/gate/lua_static_prove.py analyze VA...          A + B only (no ssh): prints static / guard / bit and the proof lines
   python tools/faultsim/gate/lua_static_prove.py build NAME             builds the judge of this worktree's HEAD on big as builds/NAME (NAME = a new dir per worker, e.g. g_luas01)
-  python tools/faultsim/gate/lua_static_prove.py judge NAME VA... [--n N] [--hosts big:6]   C + D on big (default N=300)
+  python tools/faultsim/gate/lua_static_prove.py judge NAME VA... [--n N] [--hosts local:6]   C + D on the judge machine (default N=300)
   python tools/faultsim/gate/lua_static_prove.py prove NAME VA... [--n N] [--write]         A+B+C+D; --write adds the known.tsv lines of the PROVEN rows and deletes them from
                                                                           open_baseline.tsv; the others are listed with their first non-artifact diff (real finding: do not waive)
   python tools/faultsim/gate/lua_static_prove.py sweep NAME [--n N]       U3w of the gate: every known.tsv wostatic row judged with all guard bits set (must be equal; a changed wrapper fails)
@@ -255,14 +255,7 @@ def check_known(exe=None, verbose=True):
     return probs
 
 # ---------------------------------------------------------------- big / judge
-def _big():
-    e = os.environ.get('BSP_BIG'); f = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\bsp_big.env'
-    if e: return e
-    if os.path.exists(f):
-        for l in open(f):
-            if l.startswith('BSP_BIG='): return l.split('=', 1)[1].strip()
-    return 'big'
-def ssh(cmd, timeout=None): return subprocess.run(['ssh', '-o', 'BatchMode=yes', _big(), cmd], capture_output=True, text=True, errors='replace', timeout=timeout)
+import judge_host; from judge_host import ssh, put   # 25.12: the judge machine and the hops to it
 
 def tree_root(): return subprocess.run(['git', '-C', HERE, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 
@@ -281,15 +274,15 @@ def build(name):
         elif subprocess.run(['git', '-C', root, 'archive', '--format=tar', '--prefix=' + pre + '/', '-o', p, tree]).returncode: raise SystemExit('git archive %s failed' % tree)
     bj = os.path.join(T, 'bj_%s.sh' % name); open(bj, 'wb').write(subprocess.run(['git', '-C', root, 'show', rev + ':tools/faultsim/judge/build_judge.sh'], capture_output=True).stdout)
     import disk_space
-    if not disk_space.check(ssh): raise SystemExit('disk of big full')       # 21.12
-    up = subprocess.run(['scp', '-q'] + tars + [bj, _big() + ':' + R.replace('~/', '') + '/builds/']);
-    if up.returncode: raise SystemExit('scp failed')
+    if not disk_space.check(ssh): raise SystemExit('no room on the judge machine')       # 21.12
+    up = put(tars + [bj], R + '/builds')
+    if up.returncode: raise SystemExit('upload failed: ' + up.stderr[-200:])
     cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar xf $x -C %s && rm $x; done && echo %s > %s/COMMIT.txt && echo all=1 > %s/sw.ini && bash bj_%s.sh %s 8 > /dev/null 2>&1; bash cov_build.sh %s 8 > %s/cov.log 2>&1; bash bj_%s.sh %s 8 2>&1 | tail -3; rm -f bj_%s.sh; cat %s/judge.cmd'
            % (R, name, name, name, name, rev, name, name, name, name, name, name, name, name, name, name))
     r = ssh(cmd, timeout=3600); print(r.stdout.strip()); ok = 'link exit 0' in r.stdout and 'o4fs33' in r.stdout
     print('build %s: %s' % (name, 'OK (o4fs33 judge)' if ok else 'FAILED (no "link exit 0" / not o4fs33: the tree must have judge/eps/patch_preset.py and build_judge.sh o4fs33)')); return ok
 
-def run_judge(name, vas, n, hosts='big:6', preset=None, tag=None):
+def run_judge(name, vas, n, hosts='local:6', preset=None, tag=None):
     """shard.sh on big: returns ({va: res line fields}, heap findings count, tag)."""
     tag = tag or 'lsp_%s_%d' % (name, int(time.time()) % 100000); lst = '\n'.join(vas) + '\n'
     pre = ("ORA_PRESET='%s' " % preset) if preset else ''   # o4fs33: the preset is not applied while explore()/boundary() search cases, only to the cases they keep and to the plain ones
@@ -327,10 +320,10 @@ def prove(name, vas, n, hosts, write):
         pr = proofs[va]; f = d0.get(va); preset = '%X|=%X,%s' % (pr.G, pr.M, POOL_PRESET)
         if not f: verdict[va] = (False, 'no result line in the default run'); continue
         names[va] = f[2]; art = is_artifact_diff(pr, f[5]) if f[3] != 'equal' else 'equal in the default run too'
-        d1, h1, t1 = run_judge(name, [va], n, 'big:6', preset)
+        d1, h1, t1 = run_judge(name, [va], n, 'local:6', preset)
         g = d1.get(va)
         for k_ in (4, 16):   # a row that keeps < 100 cases (giant / nocase drops): more made-up cases
-            if g and g[3] == 'equal' and g[4].isdigit() and int(g[4]) < 100: d1, h1, t1 = run_judge(name, [va], n * k_, 'big:6', preset); g = d1.get(va) or g
+            if g and g[3] == 'equal' and g[4].isdigit() and int(g[4]) < 100: d1, h1, t1 = run_judge(name, [va], n * k_, 'local:6', preset); g = d1.get(va) or g
 
         if not g: verdict[va] = (False, 'no result line in the preset run'); continue
         ncase = int(g[4]) if g[4].isdigit() else 0
@@ -410,7 +403,7 @@ def main(a):
     def opt(n, d=None):
         if n in rest: i = rest.index(n); v = rest[i + 1]; del rest[i:i + 2]; return v
         return d
-    n = int(opt('--n', '300')); hosts = opt('--hosts', 'big:6'); write = '--write' in rest; rest = [x for x in rest if x != '--write']
+    n = int(opt('--n', '300')); hosts = opt('--hosts', 'local:6'); write = '--write' in rest; rest = [x for x in rest if x != '--write']
     if c == 'analyze':
         exe = Exe(); cs = _cs(); bad = 0
         for va in read_vas(rest):

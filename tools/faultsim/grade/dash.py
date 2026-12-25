@@ -7,16 +7,10 @@ Inputs (all fetched/read, nothing written except the JSON):
 """
 _OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, sys, json, glob, subprocess, collections, time
-def _big():   # Ubuntu host: BSP_BIG env, else faultsim_data/bsp_big.env (outside git), else the ssh alias "big"
-    import os as _o; e = _o.environ.get('BSP_BIG'); f = _OPS + r'\agents\sub\faultsim_data\bsp_big.env'
-    if e: return e
-    if _o.path.exists(f):
-        for l in open(f):
-            if l.startswith('BSP_BIG='): return l.split('=', 1)[1].strip()
-    return 'big'
-FD = _OPS + r'\agents\sub\faultsim_data'; OUT = r'C:\BSP\Battlestation Pacifics\MOD\analysis\dash\faultsim.json'; BIG = _big()
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gate')); import judge_host   # 25.12: the judge machine
+FD = _OPS + r'\agents\sub\faultsim_data'; OUT = r'C:\BSP\Battlestation Pacifics\MOD\analysis\dash\faultsim.json'
 a = sys.argv[1:]; build = a[a.index('--build') + 1] if '--build' in a else None
-def ssh(cmd): return subprocess.run(['ssh', '-o', 'BatchMode=yes', BIG, cmd], capture_output=True, text=True, errors='replace').stdout
+def ssh(cmd): return judge_host.ssh(cmd).stdout
 G = [g for g in glob.glob(os.path.join(FD, 'grades', '*.tsv')) if not g.endswith('certified.tsv')]
 gfile = os.path.join(FD, 'grades', build + '.tsv') if build else (max(G, key=os.path.getmtime) if G else None)
 mods = collections.defaultdict(collections.Counter); modof = {}; tot = collections.Counter()

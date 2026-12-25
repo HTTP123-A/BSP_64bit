@@ -31,7 +31,8 @@ inline FiredByHand& firedByHand() { static FiredByHand f; return f; }
 inline void noteFiredByHand(uint32_t unit, float now) { firedByHand().until.store(now + kManualHold); firedByHand().unit.store(unit); }
 // do the anti-ship salvos of this ship wait for the player? isSteered: he steers it; hasChosen: he has given it a target that still lives
 inline bool keepsAntiShip(uint32_t unit, bool isSteered, bool hasChosen, float now) {
-    return isSteered && (hasChosen || (firedByHand().unit.load() == unit && now < firedByHand().until.load()));
+    const float until = firedByHand().until.load();
+    return isSteered && (hasChosen || (firedByHand().unit.load() == unit && now < until && until <= now + kManualHold));
 }
 
 constexpr int kSelectedUnits = 16;                                         // the units of one group screen (a formation); more are not held
@@ -70,7 +71,8 @@ inline void holdForPlayer(uint32_t unit, int32_t vehicle, float until) {
 inline void releaseHold() { playerHold().unit.store(0); }
 inline bool isHeld(uint32_t unit, int32_t vehicle, float now) {
     const PlayerHold& h = playerHold();
-    return unit != 0 && h.unit.load() == unit && h.vehicle.load() == vehicle && now < h.until.load();
+    const float until = h.until.load();
+    return unit != 0 && h.unit.load() == unit && h.vehicle.load() == vehicle && now < until && until <= now + kPressKept;
 }
 // gun_fire.h fire: may this launcher fire now? Not when the missiles of its ship are the player's now (chosen, or a press waits) and this is not his own shot
 inline bool heldFromOthers(uint32_t gun, uint32_t unit, int32_t vehicle, float now, uint32_t player) {

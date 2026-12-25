@@ -337,6 +337,7 @@
  "files_file_system": {"own": "files/file_system.cpp", "inc": []},
  "files_file_questions": {"own": "files/file_questions.cpp", "inc": []},
  "files_file_store": {"own": "files/file_store.cpp", "inc": []},
+ "files_loading_queue": {"own": "files/loading_queue.cpp", "inc": []},
  "files_packed_stream": {"own": "files/packed_stream.cpp", "inc": []},
  "files_checksum": {"own": "files/checksum.cpp", "inc": []},
  "save_storage_prompt": {"own": "save/storage_prompt.cpp", "inc": []},

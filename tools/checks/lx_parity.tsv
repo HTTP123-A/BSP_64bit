@@ -9,8 +9,6 @@ bootdef	box	-	1	the same: launcher.cpp shows the box unless box=0
 bootdef	msaa	4	-	4 on Windows, no line on Linux: a cap over the menu row Anti-aliasing. Linux leaves the choice to the row (lxmsaa 23.12); its shipped value is 4 too
 bootdef	options	-	$OPT${UOPT:+,$UOPT}	the same text: Windows takes OPT of d3d9/ring.cpp when there is no line, bsp.sh writes the same OPT and the [render] lines of bsp_user.ini itself (m7_pack.sh compares both)
 bootdef	perf_overlay	0	-	the same: overlay= is written only for 1, no line = off (d3d9/facade.cpp, overlay_lib.inl)
-bootdef	short_many	5	-	OPEN: 5 on Windows, off on Linux. The helper threads are there since 24.12 (clean/jobs.cpp), but no Linux flight has compared the short path; switch on after a flight with short_path=1 short_many=5 short_many_check=1 and 0 differences
-bootdef	short_path	1	-	OPEN: 1 on Windows, off on Linux (the long way through the exe: same picture, more processor time). Needs the flight named at short_many
 bootdef	vsync	-	$G	the same rule: vsync= falls back to sync=, that to 1; hidden test runs of Linux have no VSync
 template	game	yes	-	see bootini game: Linux writes it into bsp.conf
 template	render_thread	yes	-	both sides default to 1; the Linux file does not show the line
@@ -165,7 +163,7 @@ ifdef	src/x64/imports/imp_user32.cpp	1 blocks	1 blocks	dinput8 and user32 over S
 ifdef	src/x64/imports/imp_xlive.cpp	6 blocks	6 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
 ifdef	src/x64/imports/picker.cpp	2 blocks	2 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
 ifdef	src/x64/imports/picker.h	1 blocks	1 blocks	profile screen and frame limiter: file, key, mouse and sleep calls of each system; clean/tests/profile_screen
-ifdef	src/x64/renderer/src/host_dx11/bsp_r4host.cpp	12 blocks	12 blocks	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it)
+ifdef	src/x64/renderer/src/host_dx11/bsp_r4host.cpp	13 blocks	13 blocks	the sizes of the panel, the desktop and the window come from SDL (Windows: the game counts real pixels); PNG writer, monitor rate, folder of the shader cache, and no window of its own on Linux (the game's SDL window); off screen a frame's end waits for the frame before (Windows always has a swap chain, which does it); the picture writer thread asks for a higher priority on Windows, Linux lets no plain user raise one
 ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_flags.inl	1 blocks	1 blocks	Linux has no HLSL compiler: shaders come from the cache of the package, pack.py checks that none is missing
 ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_rt.inl	1 blocks	1 blocks	a function name that differs between the compilers' libraries
 ifdef	src/x64/renderer/src/host_dx11/bsp_r4host_temporal.inl	5 blocks	5 blocks	NVIDIA's DLSS part and its runtime have other names and places (registry, nvngx_dlss.dll beside the exe / libnvidia-ngx.so.1, lib/ of the package); Linux also asks for DXVK's NVX extensions (env DXVK_NATIVE_NVX); tools/checks/dlss_linux_check.py
@@ -186,3 +184,8 @@ env	SDL_MOUSE_RELATIVE_MODE_WARP	-	yes	X11 pointer pin: the player told SDL to m
 env	WAYLAND_DISPLAY	-	yes	X11 pointer pin: Wayland holds the pointer itself
 ifdef	src/x64/clean/own/lua64/table_cache.h	1 blocks	1 blocks	the library of the hash is named to the Windows linker
 ifdef	src/x64/d3d9/facade.cpp	2 blocks	2 blocks	on Linux the window system must be started before the monitor's sizes can be asked; Windows answers at once; who says that the sizes are the monitor's: Windows whenever it lists any, Linux only with SDL's own list and a window (d3d9p_monitorRead)
+ifdef	src/x64/renderer/src/host_dx11/shader_prewarm.inl	3 blocks	3 blocks	the same shaders are made before play; Windows compiles them, so its threads run below normal until the player waits (the Linux package brings them in its cache); libstdc++ fills a table of std::regex before the threads start
+ifdef	src/x64/runtime/frame_owner.h	7 blocks	7 blocks	the same hitch line: headers, clock, sleep, page touching and page fault counter of each system; the two segment blocks keep the variables out of the renderer reset, which only the Windows program has (as async_log.h)
+ifdef	src/x64/runtime/frame_scope.h	1 blocks	1 blocks	the header of __rdtsc of each compiler
+ifdef	src/x64/runtime/hitch_line.h	1 blocks	1 blocks	Linux can tell major page faults of this thread, Windows only counts all faults of the program; the line says which
+ifdef	src/x64/runtime/quit.h	1 blocks	1 blocks	the same atomic read of the quit flag, written for each compiler

@@ -1,0 +1,1399 @@
+{
+ "format": "missionkit/1",
+ "id": "newmis/ww2_truk",
+ "title": "FE.mtree_ww2truk_name",
+ "tree_id": "WW2TRUK",
+ "date": [1944, 2, 17],
+ "player_party": "Allied",
+ "kind": "strike",
+ "source": {"scn": "universe/scenes/missions/newmis/ww2_truk.scn", "nav": "universe/scenes/missions/newmis/ww2_truk.nav", "lua": "scripts/missions/newmis/ww2_truk.lua"},
+ "map": {"border_x": 100000, "border_y": 100000, "border_full_width": true, "nav_half": 52000, "nav_cells": 1040, "landscapes": [{"name": "usn_09_leyte/usn09_leyte", "x": -9500, "z": -3500, "entity": "Landscape 01"}, {"name": "islands/DLC_L_06_SA", "x": 3000, "z": 5000, "entity": "Landscape 02"}, {"name": "islands/m07_a", "x": 2000, "z": -3000, "entity": "Landscape 03"}, {"name": "islands/m01_s", "x": 6000, "z": 1000, "entity": "Landscape 04"}, {"name": "islands/DLC_L_03_S", "x": 10000, "z": 10000, "hdg": 180, "entity": "Landscape 05"}, {"name": "islands/l03_as_x27", "x": -600, "z": 125, "entity": "Landscape 06"}, {"name": "islands/DLC_L_03_S", "x": 7000, "z": -8000, "hdg": 270, "entity": "Landscape 07"}, {"name": "islands/l03_as_x27", "x": 5400, "z": -1000, "entity": "Landscape 08"}, {"name": "islands/l03_as_x27", "x": 5500, "z": -4250, "y": -10.0, "entity": "Landscape 09"}, {"name": "islands/DLC_L_03_S", "x": -8600, "z": -7250, "entity": "Landscape 10"}, {"name": "islands/DLC_L_03_S", "x": 0, "z": 10000, "hdg": 92, "entity": "Landscape 11"}, {"name": "islands/s02_s", "x": 5150, "z": 3500, "entity": "Shipyard_Landscape"}], "fog_end": 20000},
+ "units": [
+  {"name": "Skate", "side": "Allied", "class": "Gato", "class_id": 30, "type": "Submarine", "kind": "SubmarineGen", "cat": "ship", "x": 6450, "z": 15650, "hdg": 212, "hidden": false, "group": "Skate", "designated": true, "upgradeable": false, "ranges": {"gun": 4135, "radar": 0, "air": 0, "sight": 4500}, "removed": false, "length": 100, "command": "Cruise"},
+  {"name": "Enterprise", "side": "Allied", "class": "EnterpriseAA", "class_id": 957, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 22000, "z": 1000, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Hellcat", "class_id": 26, "count": 30}, {"slot": "PlaneStock 2", "class": "Dauntless", "class_id": 108, "count": 15}, {"slot": "PlaneStock 3", "class": "Avenger", "class_id": 113, "count": 15}], "slots": [{"slot": "Slot 1", "class": "Hellcat", "class_id": 26, "count": 3}, {"slot": "Slot 2", "class": "Dauntless", "class_id": 108, "count": 3}, {"slot": "Slot 3", "class": "Avenger", "class_id": 113, "count": 3}]}},
+  {"name": "Essex", "side": "Allied", "class": "Essex", "class_id": 256, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 22700, "z": 300, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Hellcat", "class_id": 26, "count": 30}, {"slot": "PlaneStock 2", "class": "Helldiver", "class_id": 38, "count": 15}, {"slot": "PlaneStock 3", "class": "Avenger", "class_id": 113, "count": 15}], "slots": [{"slot": "Slot 1", "class": "Hellcat", "class_id": 26, "count": 3}, {"slot": "Slot 2", "class": "Helldiver", "class_id": 38, "count": 3}, {"slot": "Slot 3", "class": "Avenger", "class_id": 113, "count": 3}]}},
+  {"name": "Intrepid", "side": "Allied", "class": "Essex", "class_id": 256, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 22700, "z": 1700, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 250, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Hellcat", "class_id": 26, "count": 30}, {"slot": "PlaneStock 2", "class": "Helldiver", "class_id": 38, "count": 15}, {"slot": "PlaneStock 3", "class": "Avenger", "class_id": 113, "count": 15}], "slots": [{"slot": "Slot 1", "class": "Hellcat", "class_id": 26, "count": 3}, {"slot": "Slot 2", "class": "Helldiver", "class_id": 38, "count": 3}, {"slot": "Slot 3", "class": "Avenger", "class_id": 113, "count": 3}]}},
+  {"name": "Cabot", "side": "Allied", "class": "Independence", "class_id": 298, "type": "MotherShip", "kind": "MotherShipGen", "cat": "ship", "x": 22000, "z": -400, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 0, "radar": 13500, "air": 20000, "sight": 9000}, "removed": false, "length": 160, "command": "Cruise", "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Hellcat", "class_id": 26, "count": 20}, {"slot": "PlaneStock 2", "class": "Avenger", "class_id": 113, "count": 9}], "slots": [{"slot": "Slot 1", "class": "Hellcat", "class_id": 26, "count": 3}, {"slot": "Slot 2", "class": "Avenger", "class_id": 113, "count": 3}]}},
+  {"name": "SanDiego", "side": "Allied", "class": "Atlanta", "class_id": 17, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 21400, "z": 1700, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "SanFrancisco", "side": "Allied", "class": "NewOrleans", "class_id": 294, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 23400, "z": 1000, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Owen", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 20900, "z": 700, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Stembel", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 21200, "z": -700, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "TheSullivans", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 22200, "z": 2600, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "StephenPotter", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 23700, "z": 2200, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Hickox", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 23500, "z": -500, "hdg": 0, "hidden": false, "group": "TF58", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "NewJersey", "side": "Allied", "class": "Iowa", "class_id": 15, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 15500, "z": 17500, "hdg": 290, "hidden": true, "group": "Hunters", "designated": true, "upgradeable": false, "ranges": {"gun": 12003, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220, "command": "Cruise"},
+  {"name": "Iowa", "side": "Allied", "class": "Iowa", "class_id": 15, "type": "BattleShip", "kind": "DestroyerGen", "cat": "ship", "x": 16300, "z": 17200, "hdg": 290, "hidden": true, "group": "Hunters", "designated": true, "upgradeable": false, "ranges": {"gun": 12003, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 220, "command": "Cruise"},
+  {"name": "Izard", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 14600, "z": 18300, "hdg": 290, "hidden": true, "group": "Hunters", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Charrette", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 14900, "z": 17000, "hdg": 290, "hidden": true, "group": "Hunters", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "Minneapolis", "side": "Allied", "class": "NewOrleans", "class_id": 294, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 8800, "z": 17000, "hdg": 270, "hidden": true, "group": "Guard", "designated": true, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "NewOrleans", "side": "Allied", "class": "NewOrleans", "class_id": 294, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 9500, "z": 16700, "hdg": 270, "hidden": true, "group": "Guard", "designated": true, "upgradeable": false, "ranges": {"gun": 8990, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Bradford", "side": "Allied", "class": "Fletcher", "class_id": 23, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 8100, "z": 17600, "hdg": 270, "hidden": true, "group": "Guard", "designated": true, "upgradeable": false, "ranges": {"gun": 5158, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 110, "command": "Cruise"},
+  {"name": "AikokuMaru", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 5200, "z": -200, "hdg": 135, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "FujikawaMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3700, "z": -1150, "hdg": 200, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "RioDeJaneiroMaru", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3800, "z": -2100, "hdg": 180, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "SanFranciscoMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 4600, "z": 500, "hdg": 130, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "NippoMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3000, "z": -1200, "hdg": 260, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "HeianMaru", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 4200, "z": 3700, "hdg": 80, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "ShinkokuMaru", "side": "Japanese", "class": "FleetOilerJ", "class_id": 85, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": -1700, "z": 3200, "hdg": 90, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "HokiMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3400, "z": 3600, "hdg": 70, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "KiyosumiMaru", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": -2500, "z": 3200, "hdg": 90, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "YamagiriMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 2500, "z": 3000, "hdg": 60, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Fumizuki", "side": "Japanese", "class": "Mutsuki", "class_id": 362, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -1200, "z": 5800, "hdg": 60, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise"},
+  {"name": "Tachikaze", "side": "Japanese", "class": "Minekaze", "class_id": 75, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 2300, "z": -3600, "hdg": 30, "hidden": false, "group": "Anchored", "designated": false, "upgradeable": false, "ranges": {"gun": 4650, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 102, "command": "Cruise"},
+  {"name": "UnkaiMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 1400, "z": 9500, "hdg": 60, "hidden": false, "group": "Runners", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "HanakawaMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 2100, "z": 9100, "hdg": 60, "hidden": false, "group": "Runners", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "ShotanMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 2800, "z": 9500, "hdg": 60, "hidden": false, "group": "Runners", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "FujisanMaru", "side": "Japanese", "class": "FleetOilerJ", "class_id": 85, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 3400, "z": 9000, "hdg": 60, "hidden": false, "group": "Runners", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "MomokawaMaru", "side": "Japanese", "class": "CargoTransJ", "class_id": 87, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": 4100, "z": 9500, "hdg": 60, "hidden": false, "group": "Runners", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "Agano", "side": "Japanese", "class": "Agano", "class_id": 71, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": 5300, "z": 12300, "hdg": 355, "hidden": true, "group": "Leaving", "designated": false, "upgradeable": false, "ranges": {"gun": 6510, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise"},
+  {"name": "Oite", "side": "Japanese", "class": "Yunagi", "class_id": 352, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": 5700, "z": 12900, "hdg": 355, "hidden": true, "group": "Leaving", "designated": false, "upgradeable": false, "ranges": {"gun": 4650, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise"},
+  {"name": "Chaser_1", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 4300, "z": 14300, "hdg": 90, "hidden": true, "group": "Chaser1", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "Chaser_2", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": 7600, "z": 13700, "hdg": 270, "hidden": true, "group": "Chaser2", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "Katori", "side": "Japanese", "class": "KatoriCR", "class_id": 964, "type": "Cruiser", "kind": "DestroyerGen", "cat": "ship", "x": -1500, "z": 20500, "hdg": 300, "hidden": true, "group": "Katori", "designated": false, "upgradeable": false, "ranges": {"gun": 5921, "radar": 13500, "air": 0, "sight": 9000}, "removed": false, "length": 162, "command": "Cruise"},
+  {"name": "Maikaze", "side": "Japanese", "class": "Kagero", "class_id": 276, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -900, "z": 19800, "hdg": 300, "hidden": true, "group": "Katori", "designated": false, "upgradeable": false, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise"},
+  {"name": "Nowaki", "side": "Japanese", "class": "Kagero", "class_id": 276, "type": "Destroyer", "kind": "DestroyerGen", "cat": "ship", "x": -2300, "z": 21100, "hdg": 300, "hidden": true, "group": "Katori", "designated": false, "upgradeable": false, "ranges": {"gun": 5704, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 118, "command": "Cruise"},
+  {"name": "AkagiMaru", "side": "Japanese", "class": "TroopTransJ_light", "class_id": 224, "type": "Cargo", "kind": "DestroyerGen", "cat": "ship", "x": -1000, "z": 20900, "hdg": 300, "hidden": true, "group": "Katori", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 180, "command": "Cruise"},
+  {"name": "ShonanMaru", "side": "Japanese", "class": "JapPT", "class_id": 77, "type": "TorpedoBoat", "kind": "TBoatGen", "cat": "ship", "x": -1900, "z": 20000, "hdg": 300, "hidden": true, "group": "Katori", "designated": false, "upgradeable": false, "ranges": {"gun": 4588, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 38, "command": "Cruise"},
+  {"name": "IBoat_1", "side": "Japanese", "class": "TypeB", "class_id": 81, "type": "Submarine", "kind": "SubmarineGen", "cat": "ship", "x": 29500, "z": 5500, "hdg": 225, "hidden": true, "group": "IBoats", "designated": false, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 4500}, "removed": false, "length": 100, "command": "Cruise"},
+  {"name": "IBoat_2", "side": "Japanese", "class": "TypeB", "class_id": 81, "type": "Submarine", "kind": "SubmarineGen", "cat": "ship", "x": 30500, "z": 500, "hdg": 280, "hidden": true, "group": "IBoats", "designated": false, "upgradeable": false, "ranges": {"gun": 4960, "radar": 0, "air": 0, "sight": 4500}, "removed": false, "length": 100, "command": "Cruise"},
+  {"name": "Sweep_1", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -2500, "hdg": 270, "hidden": true, "group": "Sweep", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1300, "wing": 5},
+  {"name": "Sweep_2", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -500, "hdg": 270, "hidden": true, "group": "Sweep", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1360, "wing": 5},
+  {"name": "Sweep_3", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": 1500, "hdg": 270, "hidden": true, "group": "Sweep", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1420, "wing": 5},
+  {"name": "Sweep_4", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": 3500, "hdg": 270, "hidden": true, "group": "Sweep", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1480, "wing": 5},
+  {"name": "Dive_1", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -1800, "hdg": 270, "hidden": true, "group": "Strike1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Bomb_1", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 300, "hdg": 270, "hidden": true, "group": "Strike1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 1000, "wing": 5, "equip": 2},
+  {"name": "Torp_1", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 2400, "hdg": 270, "hidden": true, "group": "Strike1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 600, "wing": 3, "equip": 1},
+  {"name": "Cover_1", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10300, "z": 1300, "hdg": 270, "hidden": true, "group": "Strike1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1700, "wing": 3},
+  {"name": "Dive_2", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -1800, "hdg": 270, "hidden": true, "group": "Strike2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Bomb_2", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 300, "hdg": 270, "hidden": true, "group": "Strike2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 1000, "wing": 5, "equip": 2},
+  {"name": "Torp_2", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 2400, "hdg": 270, "hidden": true, "group": "Strike2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 600, "wing": 3, "equip": 1},
+  {"name": "Cover_2", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10300, "z": 1300, "hdg": 270, "hidden": true, "group": "Strike2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1700, "wing": 3},
+  {"name": "Dive_3", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -1800, "hdg": 270, "hidden": true, "group": "Strike3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Bomb_3", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 300, "hdg": 270, "hidden": true, "group": "Strike3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 1000, "wing": 5, "equip": 2},
+  {"name": "Torp_3", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 2400, "hdg": 270, "hidden": true, "group": "Strike3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 600, "wing": 3, "equip": 1},
+  {"name": "Cover_3", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10300, "z": 1300, "hdg": 270, "hidden": true, "group": "Strike3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1700, "wing": 3},
+  {"name": "Night_1", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10200, "z": 6600, "hdg": 250, "hidden": true, "group": "NightStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 260, "wing": 3, "equip": 2},
+  {"name": "Night_2", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10200, "z": 5700, "hdg": 250, "hidden": true, "group": "NightStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 260, "wing": 3, "equip": 2},
+  {"name": "Night_3", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10200, "z": 4800, "hdg": 250, "hidden": true, "group": "NightStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 260, "wing": 3, "equip": 2},
+  {"name": "Night_4", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10200, "z": 3900, "hdg": 250, "hidden": true, "group": "NightStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 260, "wing": 3, "equip": 2},
+  {"name": "Dawn_1", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": -2600, "hdg": 270, "hidden": true, "group": "DawnStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Dawn_2", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10800, "z": 2600, "hdg": 270, "hidden": true, "group": "DawnStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Dawn_3", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": 600, "hdg": 270, "hidden": true, "group": "DawnStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 700, "wing": 5, "equip": 2},
+  {"name": "Dawn_4", "side": "Allied", "class": "Avenger", "class_id": 113, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10900, "z": -900, "hdg": 270, "hidden": true, "group": "DawnStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 600, "wing": 3, "equip": 1},
+  {"name": "Dawn_5", "side": "Allied", "class": "Hellcat", "class_id": 26, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 10400, "z": 1500, "hdg": 270, "hidden": true, "group": "DawnStrike", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1700, "wing": 5, "equip": 1},
+  {"name": "Dawn_6", "side": "Allied", "class": "Helldiver", "class_id": 38, "type": "DiveBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 11000, "z": 4200, "hdg": 260, "hidden": true, "group": "Rescued", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 1500, "wing": 5, "equip": 1},
+  {"name": "Zero_Param_1", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 57, "z": 1546, "hdg": 90, "hidden": true, "group": "ZeroA_Param", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 400, "wing": 3},
+  {"name": "Zero_Param_2", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 557, "z": 1846, "hdg": 90, "hidden": true, "group": "ZeroA_Param", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 520, "wing": 3},
+  {"name": "Zero_Param_3", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": -343, "z": 2046, "hdg": 90, "hidden": true, "group": "ZeroB_Param", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 640, "wing": 3},
+  {"name": "Zero_Param_4", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 357, "z": 1046, "hdg": 90, "hidden": true, "group": "ZeroC_Param", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 760, "wing": 3},
+  {"name": "Zero_Param_5", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 157, "z": 2246, "hdg": 90, "hidden": true, "group": "ZeroD_Param", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 880, "wing": 3},
+  {"name": "Zero_Eten_1", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 3014, "z": -2243, "hdg": 90, "hidden": true, "group": "ZeroA_Eten", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 400, "wing": 3},
+  {"name": "Zero_Eten_2", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 3514, "z": -1943, "hdg": 90, "hidden": true, "group": "ZeroA_Eten", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 520, "wing": 3},
+  {"name": "Zero_Eten_3", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 2614, "z": -1743, "hdg": 90, "hidden": true, "group": "ZeroB_Eten", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 640, "wing": 3},
+  {"name": "Zero_Eten_4", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 3314, "z": -2743, "hdg": 90, "hidden": true, "group": "ZeroC_Eten", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 760, "wing": 3},
+  {"name": "Zero_Eten_5", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 3114, "z": -1543, "hdg": 90, "hidden": true, "group": "ZeroD_Eten", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 880, "wing": 3},
+  {"name": "Zero_Moen_1", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 6057, "z": 421, "hdg": 90, "hidden": true, "group": "ZeroA_Moen", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 400, "wing": 3},
+  {"name": "Zero_Moen_2", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 6557, "z": 721, "hdg": 90, "hidden": true, "group": "ZeroA_Moen", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 520, "wing": 3},
+  {"name": "Zero_Moen_3", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 5657, "z": 921, "hdg": 90, "hidden": true, "group": "ZeroB_Moen", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 640, "wing": 3},
+  {"name": "Zero_Moen_4", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 6357, "z": -79, "hdg": 90, "hidden": true, "group": "ZeroC_Moen", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 760, "wing": 3},
+  {"name": "Zero_Moen_5", "side": "Japanese", "class": "Zero", "class_id": 150, "type": "Fighter", "kind": "PlaneSquadronGen", "cat": "plane", "x": 6157, "z": 1121, "hdg": 90, "hidden": true, "group": "ZeroD_Moen", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 11, "y": 880, "wing": 3},
+  {"name": "Kate_1", "side": "Japanese", "class": "Kate", "class_id": 162, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17500, "z": 1500, "hdg": 90, "hidden": true, "group": "Raid1", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 230, "wing": 3, "equip": 1},
+  {"name": "Kate_2", "side": "Japanese", "class": "Kate", "class_id": 162, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17350, "z": -3800, "hdg": 60, "hidden": true, "group": "Raid2", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 250, "wing": 3, "equip": 1},
+  {"name": "Kate_3", "side": "Japanese", "class": "Kate", "class_id": 162, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17200, "z": 6500, "hdg": 120, "hidden": true, "group": "Raid3", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 270, "wing": 3, "equip": 1},
+  {"name": "Kate_4", "side": "Japanese", "class": "Kate", "class_id": 162, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 17050, "z": -600, "hdg": 85, "hidden": true, "group": "Raid4", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 290, "wing": 3, "equip": 1},
+  {"name": "Kate_5", "side": "Japanese", "class": "Kate", "class_id": 162, "type": "TorpedoBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 16900, "z": 4000, "hdg": 105, "hidden": true, "group": "Raid5", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 14, "y": 310, "wing": 3, "equip": 1},
+  {"name": "Snooper", "side": "Japanese", "class": "Betty", "class_id": 167, "type": "LevelBomber", "kind": "PlaneSquadronGen", "cat": "plane", "x": 14200, "z": -2500, "hdg": 75, "hidden": true, "group": "Snooper", "designated": false, "upgradeable": false, "ranges": {"gun": 0, "radar": 0, "air": 0, "sight": 9000}, "removed": false, "length": 17, "y": 700, "wing": 1}
+ ],
+ "bases": [
+  {"name": "Field_Eten", "side": "Japanese", "type": "AirField", "x": 3014, "z": -2243, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "parent": "Landscape 03"},
+  {"name": "Field_Param", "side": "Japanese", "type": "AirField", "x": 57, "z": 1546, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "planes": {"stock": [{"slot": "PlaneStock 1", "class": "Raiden", "class_id": 151, "count": 40}, {"slot": "PlaneStock 2", "class": "Betty", "class_id": 167, "count": 40}, {"slot": "PlaneStock 3", "class": "Liz", "class_id": 385, "count": 40}]}, "parent": "Landscape 06"},
+  {"name": "Field_Moen", "side": "Japanese", "type": "AirField", "x": 6057, "z": 421, "capturable": false, "inferior": true, "ranges": {"gun": 0, "air": 20000}, "parent": "Landscape 08"},
+  {"name": "Shipyard Entity CB3", "side": "Japanese", "type": "Shipyard", "x": 5220, "z": 3446, "capturable": false, "inferior": true},
+  {"name": "Gun_Eten_3", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 2299, "z": -2776, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Eten_2", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 2265, "z": -2740, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Param_3", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 143, "z": 1801, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Param_2", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 90, "z": 1806, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Param_1", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 139, "z": 1924, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Dublon_3", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 5039, "z": 3741, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Dublon_2", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 5361, "z": 3387, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Gun_Dublon_1", "side": "Japanese", "type": "LandFort", "class": "pit_jp_460", "class_id": 1034, "x": 4932, "z": 3806, "capturable": false, "ranges": {"gun": 5495, "gun_game": 1500}},
+  {"name": "Hangar_Param", "side": "Japanese", "type": "LandFort", "x": 1, "z": 1584, "capturable": false, "class": "hangar"},
+  {"name": "Hangar_Eten", "side": "Japanese", "type": "LandFort", "x": 3091, "z": -2239, "capturable": false, "class": "hangar"},
+  {"name": "Hangar_Moen", "side": "Japanese", "type": "LandFort", "x": 6001, "z": 459, "capturable": false, "class": "hangar"},
+  {"name": "Shipyard Object CB3", "side": "Japanese", "type": "LandFort", "x": 5216, "z": 3460, "capturable": false, "class": "shipyard"},
+  {"name": "Tank_1", "side": "Japanese", "type": "LandFort", "x": 6200, "z": -2200, "capturable": false, "class": "oiltank_big"},
+  {"name": "Tank_2", "side": "Japanese", "type": "LandFort", "x": 6300, "z": -2200, "capturable": false, "class": "oiltank_big"},
+  {"name": "Tank_3", "side": "Japanese", "type": "LandFort", "x": 6200, "z": -2300, "capturable": false, "class": "oiltank_big"},
+  {"name": "Tank_4", "side": "Japanese", "type": "LandFort", "x": 6300, "z": -2300, "capturable": false, "class": "oiltank_big"},
+  {"name": "AA_Param_1", "side": "Japanese", "type": "LandFort", "x": 119, "z": 1341, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Param_2", "side": "Japanese", "type": "LandFort", "x": 276, "z": 1460, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Param_3", "side": "Japanese", "type": "LandFort", "x": 463, "z": 1375, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Eten_1", "side": "Japanese", "type": "LandFort", "x": 3137, "z": -1792, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Eten_2", "side": "Japanese", "type": "LandFort", "x": 3202, "z": -1759, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Eten_3", "side": "Japanese", "type": "LandFort", "x": 3208, "z": -1896, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Dublon_1", "side": "Japanese", "type": "LandFort", "x": 5110, "z": 3580, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Dublon_2", "side": "Japanese", "type": "LandFort", "x": 5116, "z": 3721, "capturable": false, "class": "heavy_aa"},
+  {"name": "AA_Dublon_3", "side": "Japanese", "type": "LandFort", "x": 5386, "z": 3476, "capturable": false, "class": "heavy_aa"},
+  {"name": "Raft_1", "side": "Neutral", "type": "LandFort", "x": 19300.0, "z": 3000.0, "capturable": false, "hidden": true, "class": "gumicsonak"},
+  {"name": "Raft_2", "side": "Neutral", "type": "LandFort", "x": 18200.0, "z": 1600.0, "capturable": false, "hidden": true, "class": "gumicsonak"},
+  {"name": "Raft_3", "side": "Neutral", "type": "LandFort", "x": 18300.0, "z": -300.0, "capturable": false, "hidden": true, "class": "gumicsonak"},
+  {"name": "Raft_4", "side": "Neutral", "type": "LandFort", "x": 19400.0, "z": -1700.0, "capturable": false, "hidden": true, "class": "gumicsonak"}
+ ],
+ "paths": [
+  {"name": "TRUK_Round", "points": [[22000, 1000], [22241, 1900], [22900, 2559], [23800, 2800], [24700, 2559], [25359, 1900], [25600, 1000], [25359, 100], [24700, -559], [23800, -800], [22900, -559], [22241, 100]]},
+  {"name": "TRUK_Home", "points": [[27500, 3500], [31000, 4500], [36000, 5000]]},
+  {"name": "TRUK_Agano", "points": [[5300, 13000], [5100, 15000], [4700, 18000], [4300, 23000]]},
+  {"name": "TRUK_Beat1", "points": [[4300, 14300], [6300, 14500], [6500, 14100], [4500, 13900]]},
+  {"name": "TRUK_Beat2", "points": [[7600, 13700], [6900, 15300], [6600, 15200], [7200, 13700]]},
+  {"name": "TRUK_Run1", "points": [[3000, 10700], [5200, 12000], [4800, 15000], [3500, 24000]]},
+  {"name": "TRUK_Run2", "points": [[3600, 10300], [5600, 12000], [5400, 15000], [4500, 24000]]},
+  {"name": "TRUK_West", "points": [[-3500, 21200], [-9000, 21500], [-20000, 20500]]},
+  {"name": "TRUK_NorthWest", "points": [[-3300, 22200], [-7500, 26000], [-15000, 33000]]},
+  {"name": "TRUK_North", "points": [[-2300, 22500], [-3500, 27000], [-5000, 38000]]},
+  {"name": "TRUK_Hunt", "points": [[8000, 18500], [2000, 20700], [-6000, 22500]]},
+  {"name": "TRUK_Guard", "points": [[9500, 15800], [8000, 14600], [8600, 16600]]},
+  {"name": "TRUK_Escape", "points": [[-6000, 23000], [-14000, 25500], [-26000, 28000]]}
+ ],
+ "points": [
+  {"name": "Lookout", "x": 6000, "z": 14900, "kind": "NavPoint"},
+  {"name": "NorthPass", "x": 5500, "z": 11800, "kind": "NavPoint"},
+  {"name": "Lagoon", "x": 3500, "z": 1500, "kind": "NavPoint"},
+  {"name": "FleetArea", "x": 23800, "z": 1000, "kind": "NavPoint"}
+ ],
+ "groups": [
+  {"id": "Skate", "side": "Allied", "role": "patrol", "leader": "Skate", "units": ["Skate"], "stage": 1, "spawn": "start", "path": null, "note": "the player starts here"},
+  {"id": "TF58", "side": "Allied", "role": "carrier_tf", "leader": "Enterprise", "units": ["Enterprise", "Essex", "Intrepid", "Cabot", "SanDiego", "SanFrancisco", "Owen", "Stembel", "TheSullivans", "StephenPotter", "Hickox"], "stage": 1, "spawn": "start", "path": null, "note": "one carrier group stands for three; circles east of the lagoon"},
+  {"id": "Anchored", "side": "Japanese", "role": "static", "leader": "AikokuMaru", "units": ["AikokuMaru", "FujikawaMaru", "RioDeJaneiroMaru", "SanFranciscoMaru", "NippoMaru", "HeianMaru", "ShinkokuMaru", "HokiMaru", "KiyosumiMaru", "YamagiriMaru", "Fumizuki", "Tachikaze"], "stage": 1, "spawn": "start", "path": null, "note": "in the lagoon"},
+  {"id": "Runners", "side": "Japanese", "role": "convoy", "leader": "UnkaiMaru", "units": ["UnkaiMaru", "HanakawaMaru", "ShotanMaru", "FujisanMaru", "MomokawaMaru"], "stage": 1, "spawn": "start", "path": null, "note": "run for the North Pass from stage 3 on"},
+  {"id": "Leaving", "side": "Japanese", "role": "convoy", "leader": "Agano", "units": ["Agano", "Oite"], "stage": 1, "spawn": "wave", "path": null, "note": "course and speed by the script"},
+  {"id": "Chaser1", "side": "Japanese", "role": "patrol", "leader": "Chaser_1", "units": ["Chaser_1"], "stage": 1, "spawn": "wave", "path": "TRUK_Beat1", "note": "one of two boats at the pass", "mode": "circle"},
+  {"id": "Chaser2", "side": "Japanese", "role": "patrol", "leader": "Chaser_2", "units": ["Chaser_2"], "stage": 1, "spawn": "wave", "path": "TRUK_Beat2", "note": "the other one", "mode": "circle"},
+  {"id": "Sweep", "side": "Allied", "role": "air", "leader": "Sweep_1", "units": ["Sweep_1", "Sweep_2", "Sweep_3", "Sweep_4"], "stage": 2, "spawn": "wave", "path": null, "note": "four squadrons of Hellcats"},
+  {"id": "Strike1", "side": "Allied", "role": "air", "leader": "Dive_1", "units": ["Dive_1", "Bomb_1", "Torp_1", "Cover_1"], "stage": 3, "spawn": "wave", "path": null, "note": "dive bombers, Avengers with bombs, Avengers with torpedoes, cover"},
+  {"id": "Strike2", "side": "Allied", "role": "air", "leader": "Dive_2", "units": ["Dive_2", "Bomb_2", "Torp_2", "Cover_2"], "stage": 3, "spawn": "wave", "path": null, "note": "dive bombers, Avengers with bombs, Avengers with torpedoes, cover"},
+  {"id": "Strike3", "side": "Allied", "role": "air", "leader": "Dive_3", "units": ["Dive_3", "Bomb_3", "Torp_3", "Cover_3"], "stage": 3, "spawn": "wave", "path": null, "note": "dive bombers, Avengers with bombs, Avengers with torpedoes, cover"},
+  {"id": "ZeroA_Param", "side": "Japanese", "role": "air", "leader": "Zero_Param_1", "units": ["Zero_Param_1", "Zero_Param_2"], "stage": 2, "spawn": "wave", "path": null, "note": "the first alarm: 1 / 2 / 2 by difficulty"},
+  {"id": "ZeroB_Param", "side": "Japanese", "role": "air", "leader": "Zero_Param_3", "units": ["Zero_Param_3"], "stage": 3, "spawn": "wave", "path": null, "note": "against the first strike"},
+  {"id": "ZeroC_Param", "side": "Japanese", "role": "air", "leader": "Zero_Param_4", "units": ["Zero_Param_4"], "stage": 3, "spawn": "wave", "path": null, "note": "against the later strikes, not on easy"},
+  {"id": "ZeroD_Param", "side": "Japanese", "role": "air", "leader": "Zero_Param_5", "units": ["Zero_Param_5"], "stage": 7, "spawn": "wave", "path": null, "note": "dawn"},
+  {"id": "ZeroA_Eten", "side": "Japanese", "role": "air", "leader": "Zero_Eten_1", "units": ["Zero_Eten_1", "Zero_Eten_2"], "stage": 2, "spawn": "wave", "path": null, "note": "the first alarm: 1 / 2 / 2 by difficulty"},
+  {"id": "ZeroB_Eten", "side": "Japanese", "role": "air", "leader": "Zero_Eten_3", "units": ["Zero_Eten_3"], "stage": 3, "spawn": "wave", "path": null, "note": "against the first strike"},
+  {"id": "ZeroC_Eten", "side": "Japanese", "role": "air", "leader": "Zero_Eten_4", "units": ["Zero_Eten_4"], "stage": 3, "spawn": "wave", "path": null, "note": "against the later strikes, not on easy"},
+  {"id": "ZeroD_Eten", "side": "Japanese", "role": "air", "leader": "Zero_Eten_5", "units": ["Zero_Eten_5"], "stage": 7, "spawn": "wave", "path": null, "note": "dawn"},
+  {"id": "ZeroA_Moen", "side": "Japanese", "role": "air", "leader": "Zero_Moen_1", "units": ["Zero_Moen_1", "Zero_Moen_2"], "stage": 2, "spawn": "wave", "path": null, "note": "the first alarm: 1 / 2 / 2 by difficulty"},
+  {"id": "ZeroB_Moen", "side": "Japanese", "role": "air", "leader": "Zero_Moen_3", "units": ["Zero_Moen_3"], "stage": 3, "spawn": "wave", "path": null, "note": "against the first strike"},
+  {"id": "ZeroC_Moen", "side": "Japanese", "role": "air", "leader": "Zero_Moen_4", "units": ["Zero_Moen_4"], "stage": 3, "spawn": "wave", "path": null, "note": "against the later strikes, not on easy"},
+  {"id": "ZeroD_Moen", "side": "Japanese", "role": "air", "leader": "Zero_Moen_5", "units": ["Zero_Moen_5"], "stage": 7, "spawn": "wave", "path": null, "note": "dawn"},
+  {"id": "Hunters", "side": "Allied", "role": "surface", "leader": "NewJersey", "units": ["NewJersey", "Iowa", "Izard", "Charrette"], "stage": 4, "spawn": "wave", "path": "TRUK_Hunt", "note": "Task Group 50.9, the hunting half", "mode": "simple"},
+  {"id": "Guard", "side": "Allied", "role": "surface", "leader": "Minneapolis", "units": ["Minneapolis", "NewOrleans", "Bradford"], "stage": 4, "spawn": "wave", "path": "TRUK_Guard", "note": "the half that closes the North Pass", "mode": "circle"},
+  {"id": "Katori", "side": "Japanese", "role": "convoy", "leader": "Katori", "units": ["Katori", "Maikaze", "Nowaki", "AkagiMaru", "ShonanMaru"], "stage": 4, "spawn": "wave", "path": null, "note": "one of three ways, drawn by lot; hurt by the planes of the morning"},
+  {"id": "Snooper", "side": "Japanese", "role": "air", "leader": "Snooper", "units": ["Snooper"], "stage": 5, "spawn": "wave", "path": null, "note": "reports the carriers after scout_s"},
+  {"id": "Raid1", "side": "Japanese", "role": "air", "leader": "Kate_1", "units": ["Kate_1"], "stage": 6, "spawn": "wave", "path": null, "note": "one group of torpedo planes; how many come: luaTrukRaids"},
+  {"id": "Raid2", "side": "Japanese", "role": "air", "leader": "Kate_2", "units": ["Kate_2"], "stage": 6, "spawn": "wave", "path": null, "note": "one group of torpedo planes; how many come: luaTrukRaids"},
+  {"id": "Raid3", "side": "Japanese", "role": "air", "leader": "Kate_3", "units": ["Kate_3"], "stage": 6, "spawn": "wave", "path": null, "note": "one group of torpedo planes; how many come: luaTrukRaids"},
+  {"id": "Raid4", "side": "Japanese", "role": "air", "leader": "Kate_4", "units": ["Kate_4"], "stage": 6, "spawn": "wave", "path": null, "note": "one group of torpedo planes; how many come: luaTrukRaids"},
+  {"id": "Raid5", "side": "Japanese", "role": "air", "leader": "Kate_5", "units": ["Kate_5"], "stage": 6, "spawn": "wave", "path": null, "note": "one group of torpedo planes; how many come: luaTrukRaids"},
+  {"id": "NightStrike", "side": "Allied", "role": "air", "leader": "Night_1", "units": ["Night_1", "Night_2", "Night_3", "Night_4"], "stage": 7, "spawn": "wave", "path": null, "note": "the twelve Avengers of Enterprise"},
+  {"id": "DawnStrike", "side": "Allied", "role": "air", "leader": "Dawn_1", "units": ["Dawn_1", "Dawn_2", "Dawn_3", "Dawn_4", "Dawn_5"], "stage": 7, "spawn": "wave", "path": null, "note": "the general attack"},
+  {"id": "Rescued", "side": "Allied", "role": "air", "leader": "Dawn_6", "units": ["Dawn_6"], "stage": 7, "spawn": "wave", "path": null, "note": "only when three raft crews were saved"},
+  {"id": "IBoats", "side": "Japanese", "role": "patrol", "leader": "IBoat_1", "units": ["IBoat_1", "IBoat_2"], "stage": 7, "spawn": "wave", "path": null, "note": "on the way of Intrepid; none when the base is out"}
+ ],
+ "objectives": [
+  {"level": "primary", "n": 1, "id": "TrukShips", "text": "mk_truk_obj_p1", "kind": "other", "targets": [], "stage": 1, "score": 2000, "rule": "ships_needed of 24 sunk when stage 7 ends; at most 12 can escape, so it stays possible to the end"},
+  {"level": "primary", "n": 2, "id": "TrukFields", "text": "mk_truk_obj_p2", "kind": "destroy", "targets": ["Hangar_Param", "Hangar_Eten", "Hangar_Moen"], "stage": 3, "score": 2000, "rule": "fields_needed of 3 out when stage 7 ends; a field is out when its hangar falls"},
+  {"level": "primary", "n": 3, "id": "TrukCarriers", "text": "mk_truk_obj_p3", "kind": "protect", "targets": ["Enterprise", "Essex", "Intrepid", "Cabot"], "stage": 1, "score": 1000, "rule": "failed when fewer than carriers_min are left"},
+  {"level": "primary", "n": 4, "id": "TrukBattleships", "text": "mk_truk_obj_p4", "kind": "protect", "targets": ["NewJersey", "Iowa"], "stage": 4, "score": 1000, "rule": "failed when both are lost"},
+  {"level": "secondary", "n": 1, "id": "TrukAgano", "text": "mk_truk_obj_s1", "kind": "other", "targets": [], "stage": 1, "score": 1000, "rule": "sunk when stage 1 ends"},
+  {"level": "secondary", "n": 2, "id": "TrukFuel", "text": "mk_truk_obj_s2", "kind": "destroy", "targets": ["Tank_1", "Tank_2", "Tank_3", "Tank_4"], "stage": 3, "score": 1000, "rule": "all four out, at any time"},
+  {"level": "secondary", "n": 3, "id": "TrukBase", "text": "mk_truk_obj_s3", "kind": "destroy", "targets": ["Shipyard Object CB3"], "stage": 3, "score": 1000, "rule": "out, at any time"},
+  {"level": "secondary", "n": 4, "id": "TrukKatori", "text": "mk_truk_obj_s4", "kind": "other", "targets": [], "stage": 4, "score": 1000, "rule": "sunk when stage 4 ends"},
+  {"level": "secondary", "n": 5, "id": "TrukRafts", "text": "mk_truk_obj_s5", "kind": "other", "targets": [], "stage": 5, "score": 1000, "rule": "rafts_wanted of 4 crews taken aboard in stage 5"},
+  {"level": "secondary", "n": 6, "id": "TrukIntrepid", "text": "mk_truk_obj_s6", "kind": "other", "targets": [], "stage": 6, "score": 1000, "rule": "no hit on Intrepid in stage 6"},
+  {"level": "hidden", "n": 1, "id": "TrukNowaki", "text": "mk_truk_obj_h1", "kind": "other", "targets": [], "stage": 4, "score": 2000, "rule": "Nowaki sunk"}
+ ],
+ "stages": [
+  {
+   "n": 1,
+   "title": "mk_truk_s1_title",
+   "pace": "quiet",
+   "quiet": {
+    "factor": 2,
+    "contact_range": 1200,
+    "scout_range": 1200,
+    "calm_s": 15,
+    "safety": 900
+   },
+   "start": {
+    "t": 0
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.SkateOver"
+     },
+     {
+      "t": 560
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/1"
+   ],
+   "waves": [
+    {
+     "group": "Leaving",
+     "side": "Japanese",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Chaser1",
+     "side": "Japanese",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Chaser2",
+     "side": "Japanese",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [
+    {
+     "group": "TF58",
+     "path": "TRUK_Round",
+     "mode": "circle"
+    }
+   ],
+   "texts": {
+    "start": "mk_truk_dlg_s1"
+   }
+  },
+  {
+   "n": 2,
+   "title": "mk_truk_s2_title",
+   "pace": "battle",
+   "checkpoint": 1,
+   "start": {
+    "after": 1,
+    "delay": 6
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.AirClear"
+       },
+       {
+        "t": 120
+       }
+      ]
+     },
+     {
+      "t": 260
+     }
+    ]
+   },
+   "objectives": [
+    "primary/3"
+   ],
+   "waves": [
+    {
+     "group": "Sweep",
+     "side": "Allied",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroA_Moen",
+     "side": "Japanese",
+     "at": {
+      "t": 5
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroA_Eten",
+     "side": "Japanese",
+     "at": {
+      "t": 20
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroA_Param",
+     "side": "Japanese",
+     "at": {
+      "t": 35
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s2"
+   }
+  },
+  {
+   "n": 3,
+   "title": "mk_truk_s3_title",
+   "pace": "battle",
+   "checkpoint": 2,
+   "start": {
+    "after": 2,
+    "delay": 5
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.StrikeOver"
+       },
+       {
+        "t": 240
+       }
+      ]
+     },
+     {
+      "t": 460
+     }
+    ]
+   },
+   "objectives": [
+    "primary/1",
+    "primary/2",
+    "secondary/2",
+    "secondary/3"
+   ],
+   "waves": [
+    {
+     "group": "Strike1",
+     "side": "Allied",
+     "at": {
+      "t": 2
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Strike2",
+     "side": "Allied",
+     "at": {
+      "t": 95
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Strike3",
+     "side": "Allied",
+     "at": {
+      "t": 190
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroB_Moen",
+     "side": "Japanese",
+     "at": {
+      "t": 15
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroB_Eten",
+     "side": "Japanese",
+     "at": {
+      "t": 30
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroB_Param",
+     "side": "Japanese",
+     "at": {
+      "t": 45
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroC_Param",
+     "side": "Japanese",
+     "at": {
+      "t": 130
+     },
+     "how": "GenerateObject",
+     "difficulty": [
+      1,
+      2
+     ]
+    },
+    {
+     "group": "ZeroC_Eten",
+     "side": "Japanese",
+     "at": {
+      "t": 165
+     },
+     "how": "GenerateObject",
+     "difficulty": [
+      1,
+      2
+     ]
+    },
+    {
+     "group": "ZeroC_Moen",
+     "side": "Japanese",
+     "at": {
+      "t": 200
+     },
+     "how": "GenerateObject",
+     "difficulty": [
+      1,
+      2
+     ]
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s3"
+   }
+  },
+  {
+   "n": 4,
+   "title": "mk_truk_s4_title",
+   "pace": "quiet",
+   "quiet": {
+    "factor": 3,
+    "contact_range": 3000,
+    "calm_s": 15,
+    "safety": 2500
+   },
+   "checkpoint": 3,
+   "start": {
+    "after": 3,
+    "delay": 6
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.HuntOver"
+     },
+     {
+      "t": 900
+     }
+    ]
+   },
+   "objectives": [
+    "primary/4",
+    "secondary/4",
+    "hidden/1"
+   ],
+   "waves": [
+    {
+     "group": "Hunters",
+     "side": "Allied",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Guard",
+     "side": "Allied",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Katori",
+     "side": "Japanese",
+     "at": {
+      "t": 1
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s4"
+   }
+  },
+  {
+   "n": 5,
+   "title": "mk_truk_s5_title",
+   "pace": "quiet",
+   "quiet": {
+    "factor": 3,
+    "contact_range": 4500,
+    "calm_s": 15,
+    "safety": 2500
+   },
+   "checkpoint": 4,
+   "start": {
+    "after": 4,
+    "delay": 6
+   },
+   "end": {
+    "any": [
+     {
+      "when": "Mission.RaftsOver"
+     },
+     {
+      "t": 560
+     }
+    ]
+   },
+   "objectives": [
+    "secondary/5"
+   ],
+   "waves": [
+    {
+     "group": "Snooper",
+     "side": "Japanese",
+     "at": {
+      "t": 150
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s5"
+   }
+  },
+  {
+   "n": 6,
+   "title": "mk_truk_s6_title",
+   "pace": "battle",
+   "checkpoint": 5,
+   "start": {
+    "after": 5,
+    "delay": 6
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.RaidOver"
+       },
+       {
+        "t": 90
+       }
+      ]
+     },
+     {
+      "t": 420
+     }
+    ]
+   },
+   "objectives": [
+    "primary/3",
+    "secondary/6"
+   ],
+   "waves": [
+    {
+     "group": "Raid1",
+     "side": "Japanese",
+     "at": {
+      "t": 5
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raid2",
+     "side": "Japanese",
+     "at": {
+      "t": 25
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raid3",
+     "side": "Japanese",
+     "at": {
+      "t": 45
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raid4",
+     "side": "Japanese",
+     "at": {
+      "t": 65
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Raid5",
+     "side": "Japanese",
+     "at": {
+      "t": 85
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s6"
+   }
+  },
+  {
+   "n": 7,
+   "title": "mk_truk_s7_title",
+   "pace": "battle",
+   "checkpoint": 6,
+   "start": {
+    "after": 6,
+    "delay": 6
+   },
+   "end": {
+    "any": [
+     {
+      "all": [
+       {
+        "when": "Mission.GoalsMet"
+       },
+       {
+        "t": 240
+       }
+      ]
+     },
+     {
+      "t": 480
+     }
+    ]
+   },
+   "objectives": [
+    "primary/1",
+    "primary/2"
+   ],
+   "waves": [
+    {
+     "group": "NightStrike",
+     "side": "Allied",
+     "at": {
+      "t": 3
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "IBoats",
+     "side": "Japanese",
+     "at": {
+      "t": 60
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "DawnStrike",
+     "side": "Allied",
+     "at": {
+      "t": 132
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "Rescued",
+     "side": "Allied",
+     "at": {
+      "t": 134
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroD_Param",
+     "side": "Japanese",
+     "at": {
+      "t": 150
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroD_Eten",
+     "side": "Japanese",
+     "at": {
+      "t": 165
+     },
+     "how": "GenerateObject"
+    },
+    {
+     "group": "ZeroD_Moen",
+     "side": "Japanese",
+     "at": {
+      "t": 180
+     },
+     "how": "GenerateObject"
+    }
+   ],
+   "orders": [],
+   "texts": {
+    "start": "mk_truk_dlg_s7"
+   }
+  }
+ ],
+ "timeline": [
+  {"t": 0, "event": "stage 1 (quiet): Skate at the North Pass: a look into the lagoon, then Agano", "trigger": "luaTrukBegin -> MK_Start"},
+  {"t": null, "event": "stage 2: the fighter sweep at dawn", "trigger": "Agano sunk or gone, or Skate lost; or 560 s"},
+  {"t": null, "event": "stage 3: three strikes at 2 / 95 / 190 s, targets by choice; five ships raise steam at 170 s", "trigger": "no Zero left and 120 s; or 260 s"},
+  {"t": null, "event": "stage 4 (quiet until the sighting): New Jersey hunts the Katori group, the cruisers close the pass", "trigger": "nothing left to strike and 240 s; or 460 s"},
+  {"t": null, "event": "stage 5 (quiet): dusk, four rafts, a scout plane at 150 s", "trigger": "the group and the runners outside are sunk or away; or 900 s"},
+  {"t": null, "event": "stage 6: night, one to five groups of torpedo planes", "trigger": "rafts and scout are over; or 560 s"},
+  {"t": null, "event": "stage 7: twelve Avengers in the dark, daylight at 128 s, the general attack", "trigger": "no torpedo plane left and 90 s; or 420 s"},
+  {"t": null, "event": "WON", "type": "win", "trigger": "stage 7 over with 12 ships and 2 airfields; by the clock (480 s) or 240 s after its start"},
+  {"t": null, "event": "LOST", "type": "loss", "trigger": "two carriers lost; both battleships lost; stage 7 over without the 12 ships and 2 airfields"}
+ ],
+ "strings": {
+  "mk_truk_s1_title": {
+   "en": "Stage 1: Skate at the North Pass",
+   "ja": "第1段階: 北水道のスケート",
+   "zh-TW": "第一階段：北水道的鰩魚號",
+   "th": "ขั้น|ที่ 1: สเกต|ที่|ช่องแคบ|เหนือ",
+   "vi": "Giai đoạn 1: Skate ở cửa Bắc"
+  },
+  "mk_truk_s2_title": {
+   "en": "Stage 2: The fighter sweep",
+   "ja": "第2段階: 戦闘機掃討",
+   "zh-TW": "第二階段：戰鬥機掃蕩",
+   "th": "ขั้น|ที่ 2: เครื่องบิน|ขับไล่|กวาด|น่านฟ้า",
+   "vi": "Giai đoạn 2: Tiêm kích quét sạch bầu trời"
+  },
+  "mk_truk_s3_title": {
+   "en": "Stage 3: The strikes",
+   "ja": "第3段階: 攻撃隊",
+   "zh-TW": "第三階段：空襲",
+   "th": "ขั้น|ที่ 3: การ|โจมตี|ทาง|อากาศ",
+   "vi": "Giai đoạn 3: Các đợt không kích"
+  },
+  "mk_truk_s4_title": {
+   "en": "Stage 4: The hunt",
+   "ja": "第4段階: 追撃",
+   "zh-TW": "第四階段：追獵",
+   "th": "ขั้น|ที่ 4: การ|ไล่|ล่า",
+   "vi": "Giai đoạn 4: Cuộc săn đuổi"
+  },
+  "mk_truk_s5_title": {
+   "en": "Stage 5: The rafts",
+   "ja": "第5段階: ゴムボート",
+   "zh-TW": "第五階段：橡皮艇",
+   "th": "ขั้น|ที่ 5: แพ|ยาง",
+   "vi": "Giai đoạn 5: Những chiếc xuồng cao su"
+  },
+  "mk_truk_s6_title": {
+   "en": "Stage 6: Torpedo planes in the night",
+   "ja": "第6段階: 夜の雷撃機",
+   "zh-TW": "第六階段：夜間魚雷機",
+   "th": "ขั้น|ที่ 6: เครื่องบิน|ตอร์ปิโด|ใน|ยาม|ค่ำคืน",
+   "vi": "Giai đoạn 6: Máy bay phóng lôi trong đêm"
+  },
+  "mk_truk_s7_title": {
+   "en": "Stage 7: The general attack",
+   "ja": "第7段階: 総攻撃",
+   "zh-TW": "第七階段：總攻擊",
+   "th": "ขั้น|ที่ 7: การ|โจมตี|เต็ม|กำลัง",
+   "vi": "Giai đoạn 7: Tổng tấn công"
+  },
+  "mk_truk_dlg_s1": {
+   "en": "You command the submarine Skate. Go to the marker at periscope depth and look into the lagoon. Patrol boats are near.",
+   "ja": "君は潜水艦スケートを指揮する。潜望鏡深度で印まで進み、環礁内を偵察せよ。近くに哨戒艇がいる。",
+   "zh-TW": "你指揮鰩魚號潛艦。以潛望鏡深度前往標記處，觀察潟湖內部。附近有巡邏艇。",
+   "th": "คุณ|บังคับ|เรือ|ดำน้ำ|สเกต ไป|ที่|เครื่องหมาย|ที่|ความลึก|ระดับ|กล้อง|ตา|เรือ แล้ว|ส่อง|ดู|ใน|ลากูน มี|เรือ|ตรวจการณ์|อยู่|ใกล้|ๆ",
+   "vi": "Anh chỉ huy tàu ngầm Skate. Đi tới chỗ đánh dấu ở độ sâu kính tiềm vọng và nhìn vào đầm phá. Có tàu tuần tra ở gần."
+  },
+  "mk_truk_dlg_s2": {
+   "en": "First light. The Hellcats go in ahead of the bombers. Clear the sky over Truk.",
+   "ja": "夜明けだ。ヘルキャットが爆撃機に先行する。トラック上空の敵を一掃せよ。",
+   "zh-TW": "破曉時分。地獄貓先於轟炸機出擊。肅清特魯克上空。",
+   "th": "ฟ้า|เริ่ม|สาง เฮลแคต|บิน|นำ|หน้า|เครื่องบิน|ทิ้ง|ระเบิด กวาด|น่านฟ้า|เหนือ|ทรุก|ให้|โล่ง",
+   "vi": "Trời hửng sáng. Hellcat bay trước các máy bay ném bom. Quét sạch bầu trời Truk."
+  },
+  "mk_truk_dlg_s3": {
+   "en": "Three strikes are on their way. Choose the main target. There is not time for everything.",
+   "ja": "3つの攻撃隊が向かっている。主目標を選べ。すべてを叩く時間はない。",
+   "zh-TW": "三波攻擊隊已在途中。選擇主要目標。時間不夠打擊所有目標。",
+   "th": "ฝูง|โจมตี 3 ระลอก|กำลัง|มา เลือก|เป้าหมาย|หลัก เวลา|ไม่|พอ|สำหรับ|ทุก|อย่าง",
+   "vi": "Ba đợt không kích đang trên đường tới. Chọn mục tiêu chính. Không đủ thời gian cho tất cả."
+  },
+  "mk_truk_dlg_s4": {
+   "en": "Ships have left through the North Pass. Search planes report their bearing. Find them with the battleships.",
+   "ja": "敵艦船が北水道から脱出した。索敵機が方位を知らせる。戦艦で見つけ出せ。",
+   "zh-TW": "敵艦船已從北水道離開。搜索機會回報方位。用戰艦找出它們。",
+   "th": "มี|เรือ|ออก|ไป|ทาง|ช่องแคบ|เหนือ|แล้ว เครื่องบิน|ลาดตระเวน|จะ|รายงาน|ทิศ ใช้|เรือ|ประจัญบาน|ค้นหา|ให้|พบ",
+   "vi": "Có tàu đã thoát ra qua cửa Bắc. Máy bay trinh sát sẽ báo hướng. Dùng thiết giáp hạm tìm chúng."
+  },
+  "mk_truk_dlg_s5": {
+   "en": "Flyers are down at sea, west of the carriers. Take a destroyer to the markers and stop beside each raft.",
+   "ja": "撃墜された搭乗員が空母の西の海上にいる。駆逐艦で印へ向かい、各ゴムボートの横で停止せよ。",
+   "zh-TW": "有飛行員在航空母艦以西落海。派驅逐艦前往標記處，在每艘橡皮艇旁停下。",
+   "th": "มี|นักบิน|ตก|อยู่|ใน|ทะเล ทาง|ตะวันตก|ของ|เรือ|บรรทุก|เครื่องบิน พา|เรือ|พิฆาต|ไป|ที่|เครื่องหมาย แล้ว|หยุด|ข้าง|แพ|ยาง|ทุก|ลำ",
+   "vi": "Có phi công rơi xuống biển, phía tây các tàu sân bay. Đưa một khu trục hạm tới các chỗ đánh dấu và dừng cạnh từng xuồng cao su."
+  },
+  "mk_truk_dlg_s6": {
+   "en": "It is dark. Torpedo planes are coming for the carriers. Protect Intrepid.",
+   "ja": "夜になった。雷撃機が空母を狙ってくる。イントレピッドを守れ。",
+   "zh-TW": "天黑了。魚雷機正撲向航空母艦。保護無畏號。",
+   "th": "มืด|แล้ว เครื่องบิน|ตอร์ปิโด|กำลัง|มุ่ง|ใส่|เรือ|บรรทุก|เครื่องบิน คุ้มกัน|อินเทรพิด",
+   "vi": "Trời đã tối. Máy bay phóng lôi đang nhắm vào các tàu sân bay. Hãy bảo vệ Intrepid."
+  },
+  "mk_truk_dlg_s7": {
+   "en": "Twelve Avengers of Enterprise attack in the dark. At dawn everything we have follows.",
+   "ja": "エンタープライズのアヴェンジャー12機が闇の中で攻撃する。夜明けには全戦力が続く。",
+   "zh-TW": "企業號的12架復仇者在黑暗中發動攻擊。黎明時，我軍將全力跟進。",
+   "th": "อเวนเจอร์ 12 ลำ|จาก|เอนเทอร์ไพรส์|โจมตี|ใน|ความ|มืด รุ่ง|เช้า|เรา|จะ|ส่ง|ทุก|อย่าง|ที่|มี|ตาม|ไป",
+   "vi": "Mười hai chiếc Avenger của Enterprise tấn công trong đêm tối. Rạng sáng, ta tung nốt tất cả những gì mình có."
+  },
+  "mk_truk_offer": {
+   "en": "Press #Mission.KeyName# to take command of #Mission.OfferName#",
+   "ja": "#Mission.KeyName#キーで指揮を執る: #Mission.OfferName#",
+   "zh-TW": "按 #Mission.KeyName# 鍵接管：#Mission.OfferName#",
+   "th": "กด #Mission.KeyName# เพื่อ|รับ|ช่วง|บังคับ #Mission.OfferName#",
+   "vi": "Nhấn #Mission.KeyName# để nhận quyền chỉ huy #Mission.OfferName#"
+  },
+  "mk_truk_taken": {
+   "en": "You command #Mission.OfferName#",
+   "ja": "指揮中: #Mission.OfferName#",
+   "zh-TW": "你正在指揮：#Mission.OfferName#",
+   "th": "คุณ|บังคับ #Mission.OfferName#",
+   "vi": "Anh đang chỉ huy #Mission.OfferName#"
+  },
+  "mk_truk_offer_hell": {
+   "en": "Press #Mission.KeyName# to fly with the Hellcats",
+   "ja": "#Mission.KeyName#キーでヘルキャット隊に加わる",
+   "zh-TW": "按 #Mission.KeyName# 鍵與地獄貓一同出擊",
+   "th": "กด #Mission.KeyName# เพื่อ|บิน|กับ|ฝูงบิน|เฮลแคต",
+   "vi": "Nhấn #Mission.KeyName# để bay cùng các Hellcat"
+  },
+  "mk_truk_taken_hell": {
+   "en": "You lead a squadron of Hellcats",
+   "ja": "君はヘルキャット飛行隊を率いる",
+   "zh-TW": "你率領一個地獄貓中隊",
+   "th": "คุณ|นำ|ฝูงบิน|เฮลแคต",
+   "vi": "Anh dẫn một phi đội Hellcat"
+  },
+  "mk_truk_offer_dive": {
+   "en": "Press #Mission.KeyName# to fly with the Helldivers",
+   "ja": "#Mission.KeyName#キーでヘルダイバー隊に加わる",
+   "zh-TW": "按 #Mission.KeyName# 鍵與地獄俯衝者一同出擊",
+   "th": "กด #Mission.KeyName# เพื่อ|บิน|กับ|ฝูงบิน|เฮลไดเวอร์",
+   "vi": "Nhấn #Mission.KeyName# để bay cùng các Helldiver"
+  },
+  "mk_truk_taken_dive": {
+   "en": "You lead a squadron of Helldivers",
+   "ja": "君はヘルダイバー飛行隊を率いる",
+   "zh-TW": "你率領一個地獄俯衝者中隊",
+   "th": "คุณ|นำ|ฝูงบิน|เฮลไดเวอร์",
+   "vi": "Anh dẫn một phi đội Helldiver"
+  },
+  "mk_truk_offer_aven": {
+   "en": "Press #Mission.KeyName# to fly with the Avengers",
+   "ja": "#Mission.KeyName#キーでアヴェンジャー隊に加わる",
+   "zh-TW": "按 #Mission.KeyName# 鍵與復仇者一同出擊",
+   "th": "กด #Mission.KeyName# เพื่อ|บิน|กับ|ฝูงบิน|อเวนเจอร์",
+   "vi": "Nhấn #Mission.KeyName# để bay cùng các Avenger"
+  },
+  "mk_truk_taken_aven": {
+   "en": "You lead a squadron of Avengers",
+   "ja": "君はアヴェンジャー飛行隊を率いる",
+   "zh-TW": "你率領一個復仇者中隊",
+   "th": "คุณ|นำ|ฝูงบิน|อเวนเจอร์",
+   "vi": "Anh dẫn một phi đội Avenger"
+  },
+  "mk_truk_aim_fields": {
+   "en": "Main target: airfields. #Mission.KeyName# changes it",
+   "ja": "主目標: 飛行場。#Mission.KeyName#キーで変更",
+   "zh-TW": "主要目標：機場。按 #Mission.KeyName# 鍵變更",
+   "th": "เป้าหมาย|หลัก: สนามบิน กด #Mission.KeyName# เพื่อ|เปลี่ยน",
+   "vi": "Mục tiêu chính: sân bay. Nhấn #Mission.KeyName# để đổi"
+  },
+  "mk_truk_aim_fuel": {
+   "en": "Main target: fuel tanks. #Mission.KeyName# changes it",
+   "ja": "主目標: 燃料タンク。#Mission.KeyName#キーで変更",
+   "zh-TW": "主要目標：油槽。按 #Mission.KeyName# 鍵變更",
+   "th": "เป้าหมาย|หลัก: ถัง|น้ำมัน กด #Mission.KeyName# เพื่อ|เปลี่ยน",
+   "vi": "Mục tiêu chính: bồn nhiên liệu. Nhấn #Mission.KeyName# để đổi"
+  },
+  "mk_truk_aim_base": {
+   "en": "Main target: submarine base. #Mission.KeyName# changes it",
+   "ja": "主目標: 潜水艦基地。#Mission.KeyName#キーで変更",
+   "zh-TW": "主要目標：潛艦基地。按 #Mission.KeyName# 鍵變更",
+   "th": "เป้าหมาย|หลัก: ฐาน|เรือ|ดำน้ำ กด #Mission.KeyName# เพื่อ|เปลี่ยน",
+   "vi": "Mục tiêu chính: căn cứ tàu ngầm. Nhấn #Mission.KeyName# để đổi"
+  },
+  "mk_truk_aim_ships": {
+   "en": "Main target: ships. #Mission.KeyName# changes it",
+   "ja": "主目標: 艦船。#Mission.KeyName#キーで変更",
+   "zh-TW": "主要目標：艦船。按 #Mission.KeyName# 鍵變更",
+   "th": "เป้าหมาย|หลัก: เรือ กด #Mission.KeyName# เพื่อ|เปลี่ยน",
+   "vi": "Mục tiêu chính: tàu địch. Nhấn #Mission.KeyName# để đổi"
+  },
+  "mk_truk_aim_done": {
+   "en": "This target is destroyed. The squadrons take the next one. #Mission.KeyName# changes it",
+   "ja": "この目標は破壊した。各飛行隊は次の目標へ向かう。#Mission.KeyName#キーで変更",
+   "zh-TW": "此目標已摧毀。各中隊轉向下一個目標。按 #Mission.KeyName# 鍵更改",
+   "th": "เป้าหมาย|นี้|ถูก|ทำลาย|แล้ว ฝูงบิน|ไป|ยัง|เป้าหมาย|ถัดไป กด #Mission.KeyName# เพื่อ|เปลี่ยน",
+   "vi": "Mục tiêu này đã bị phá. Các phi đội chuyển sang mục tiêu kế tiếp. Nhấn #Mission.KeyName# để đổi"
+  },
+  "mk_truk_dlg_look": {
+   "en": "The lagoon is full of ships. Their places are on the map now. Next: the cruiser that is coming out.",
+   "ja": "環礁内は艦船でいっぱいだ。位置は地図に記した。次は、出てくる巡洋艦だ。",
+   "zh-TW": "潟湖內滿是艦船。位置已標在地圖上。下一個目標：正要駛出的巡洋艦。",
+   "th": "ใน|ลากูน|มี|เรือ|เต็ม|ไป|หมด ตำแหน่ง|ของ|เรือ|อยู่|บน|แผนที่|แล้ว ต่อไป: เรือ|ลาดตระเวน|ที่|กำลัง|ออก|มา",
+   "vi": "Đầm phá đầy tàu. Vị trí của chúng đã có trên bản đồ. Tiếp theo: chiếc tuần dương hạm đang đi ra."
+  },
+  "mk_truk_dlg_seen": {
+   "en": "They have found you! Go deep and turn away.",
+   "ja": "見つかったぞ! 深く潜って離脱せよ。",
+   "zh-TW": "你被發現了！深潛並轉向脫離。",
+   "th": "ข้าศึก|พบ|คุณ|แล้ว! ดำ|ลึก|ลง แล้ว|หัน|หนี",
+   "vi": "Chúng phát hiện ra anh rồi! Lặn sâu và quay đi."
+  },
+  "mk_truk_dlg_abeam": {
+   "en": "The cruiser is passing the marker now. Get close, then fire your torpedoes.",
+   "ja": "巡洋艦が印を通過中だ。接近してから魚雷を撃て。",
+   "zh-TW": "巡洋艦正通過標記處。先靠近，再發射魚雷。",
+   "th": "เรือ|ลาดตระเวน|กำลัง|ผ่าน|เครื่องหมาย|แล้ว เข้า|ไป|ใกล้|ๆ แล้ว|ยิง|ตอร์ปิโด",
+   "vi": "Tuần dương hạm đang đi qua chỗ đánh dấu. Áp sát rồi phóng ngư lôi."
+  },
+  "mk_truk_dlg_late": {
+   "en": "Agano is drawing away. Fire now, or she is gone.",
+   "ja": "阿賀野が離れていく。今撃たなければ逃げられる。",
+   "zh-TW": "阿賀野號正在遠去。現在不開火，它就逃掉了。",
+   "th": "อากาโนะ|กำลัง|ห่าง|ออก|ไป ยิง|เดี๋ยวนี้ ไม่|เช่นนั้น|จะ|หนี|ไป|ได้",
+   "vi": "Agano đang đi xa dần. Bắn ngay, nếu không nó sẽ thoát."
+  },
+  "mk_truk_dlg_agano": {
+   "en": "Agano is sinking.",
+   "ja": "阿賀野が沈んでいく。",
+   "zh-TW": "阿賀野號正在下沉。",
+   "th": "อากาโนะ|กำลัง|จม",
+   "vi": "Agano đang chìm."
+  },
+  "mk_truk_dlg_agano_gone": {
+   "en": "Agano has slipped away to the north.",
+   "ja": "阿賀野は北へ逃れた。",
+   "zh-TW": "阿賀野號已向北逃脫。",
+   "th": "อากาโนะ|หนี|ไป|ทาง|เหนือ|ได้|แล้ว",
+   "vi": "Agano đã lẩn mất về phía bắc."
+  },
+  "mk_truk_dlg_skate": {
+   "en": "Skate does not answer any more. The carriers go on without her.",
+   "ja": "スケートからの応答が途絶えた。空母部隊はスケート抜きで進む。",
+   "zh-TW": "鰩魚號已無回應。航空母艦在沒有它的情況下繼續前進。",
+   "th": "สเกต|ไม่|ตอบ|อีก|แล้ว เรือ|บรรทุก|เครื่องบิน|เดิน|หน้า|ต่อ|โดย|ไม่|มี|สเกต",
+   "vi": "Skate không còn trả lời nữa. Các tàu sân bay tiến tiếp mà không có Skate."
+  },
+  "mk_truk_dlg_airclear": {
+   "en": "The sky over Truk is ours.",
+   "ja": "トラック上空は我々のものだ。",
+   "zh-TW": "特魯克的天空已在我軍手中。",
+   "th": "น่านฟ้า|เหนือ|ทรุก|เป็น|ของ|เรา|แล้ว",
+   "vi": "Bầu trời Truk đã thuộc về ta."
+  },
+  "mk_truk_dlg_field": {
+   "en": "An airfield is out of action. It sends no more planes.",
+   "ja": "飛行場を1つ潰した。もうそこから敵機は来ない。",
+   "zh-TW": "一座機場已癱瘓，不會再派出飛機。",
+   "th": "สนามบิน|หนึ่ง|แห่ง|ใช้|ไม่ได้|แล้ว จะ|ไม่|มี|เครื่องบิน|ขึ้น|จาก|ที่|นั่น|อีก",
+   "vi": "Một sân bay đã bị loại. Nó không tung máy bay ra được nữa."
+  },
+  "mk_truk_dlg_fuel": {
+   "en": "A fuel tank is burning. The ships that run will be slower.",
+   "ja": "燃料タンクが炎上中。逃げる艦船の速力が落ちる。",
+   "zh-TW": "一座油槽起火。逃跑的艦船會變慢。",
+   "th": "ถัง|น้ำมัน|หนึ่ง|ถัง|กำลัง|ไหม้ เรือ|ที่|หนี|จะ|แล่น|ช้า|ลง",
+   "vi": "Một bồn nhiên liệu đang cháy. Các tàu bỏ chạy sẽ chậm hơn."
+  },
+  "mk_truk_dlg_base": {
+   "en": "The submarine base is destroyed. No I-boat will wait for our carriers.",
+   "ja": "潜水艦基地を破壊した。我が空母を待ち伏せる伊号潜水艦はもういない。",
+   "zh-TW": "潛艦基地已摧毀。不會再有伊號潛艦伏擊我軍航空母艦。",
+   "th": "ฐาน|เรือ|ดำน้ำ|ถูก|ทำลาย|แล้ว จะ|ไม่|มี|เรือ|ดำน้ำ|ญี่ปุ่น|ดัก|รอ|เรือ|บรรทุก|เครื่องบิน|ของ|เรา",
+   "vi": "Căn cứ tàu ngầm đã bị phá. Sẽ không có tàu ngầm Nhật nào rình tàu sân bay của ta."
+  },
+  "mk_truk_dlg_minute": {
+   "en": "One minute left. Then the strikes turn for home.",
+   "ja": "残り1分。その後、攻撃隊は帰投する。",
+   "zh-TW": "剩下一分鐘。之後攻擊隊就會返航。",
+   "th": "เหลือ|หนึ่ง|นาที จาก|นั้น|ฝูง|โจมตี|จะ|บิน|กลับ",
+   "vi": "Còn một phút. Sau đó các phi đội sẽ quay về."
+  },
+  "mk_truk_dlg_last": {
+   "en": "One minute left. Make every bomb count.",
+   "ja": "残り1分。爆弾を1発も無駄にするな。",
+   "zh-TW": "剩下一分鐘。別浪費任何一枚炸彈。",
+   "th": "เหลือ|หนึ่ง|นาที ใช้|ระเบิด|ทุก|ลูก|ให้|คุ้ม",
+   "vi": "Còn một phút. Đừng phí quả bom nào."
+  },
+  "mk_truk_dlg_run": {
+   "en": "Ships in the north are raising steam. They run for the North Pass!",
+   "ja": "北の艦船が機関に火を入れている。北水道へ逃げるぞ!",
+   "zh-TW": "北邊的艦船正在升火。它們要逃往北水道！",
+   "th": "เรือ|ทาง|เหนือ|กำลัง|ติด|เครื่อง จะ|หนี|ออก|ทาง|ช่องแคบ|เหนือ!",
+   "vi": "Các tàu ở phía bắc đang đốt lò hơi. Chúng chạy ra cửa Bắc!"
+  },
+  "mk_truk_dlg_guard": {
+   "en": "Ships are coming out of the North Pass. Our cruisers open fire.",
+   "ja": "北水道から艦船が出てくる。味方巡洋艦が砲撃を始めた。",
+   "zh-TW": "有敵艦船駛出北水道。我方巡洋艦開火了。",
+   "th": "มี|เรือ|ออก|มา|จาก|ช่องแคบ|เหนือ เรือ|ลาดตระเวน|ของ|เรา|เปิด|ฉาก|ยิง|แล้ว",
+   "vi": "Có tàu ra khỏi cửa Bắc. Các tuần dương hạm của ta nổ súng."
+  },
+  "mk_truk_dlg_sight": {
+   "en": "Smoke on the horizon! It is Katori and her convoy.",
+   "ja": "水平線に煙! 香取とその船団だ。",
+   "zh-TW": "海平線上有煙！是香取號和它的船團。",
+   "th": "เห็น|ควัน|ที่|ขอบฟ้า! นั่น|คือ|คาโตริ|กับ|ขบวน|เรือ",
+   "vi": "Có khói ở chân trời! Đó là Katori và đoàn tàu đi cùng."
+  },
+  "mk_truk_dlg_katori": {
+   "en": "Katori is going down.",
+   "ja": "香取が沈んでいく。",
+   "zh-TW": "香取號正在下沉。",
+   "th": "คาโตริ|กำลัง|จม",
+   "vi": "Katori đang chìm."
+  },
+  "mk_truk_dlg_nowaki": {
+   "en": "Nowaki leaves the others and runs west at full speed!",
+   "ja": "野分が僚艦を離れ、全速で西へ逃げる!",
+   "zh-TW": "野分號脫離其他艦船，全速向西逃去！",
+   "th": "โนวากิ|ทิ้ง|ลำ|อื่น แล้ว|หนี|ไป|ทาง|ตะวันตก|เต็ม|ฝีจักร!",
+   "vi": "Nowaki bỏ các tàu khác, chạy hết tốc lực về phía tây!"
+  },
+  "mk_truk_dlg_escaped": {
+   "en": "A ship has escaped.",
+   "ja": "1隻に逃げられた。",
+   "zh-TW": "一艘敵艦船逃脫了。",
+   "th": "เรือ|ลำ|หนึ่ง|หนี|รอด|ไป|แล้ว",
+   "vi": "Một tàu đã chạy thoát."
+  },
+  "mk_truk_dlg_escaped_more": {
+   "en": "The hunt is over. The other ships have escaped.",
+   "ja": "追撃は終わった。残りの艦船には逃げられた。",
+   "zh-TW": "追獵結束。其餘敵艦船已逃脫。",
+   "th": "การ|ไล่|ล่า|จบ|แล้ว เรือ|ลำ|อื่น|หนี|รอด|ไป|ได้",
+   "vi": "Cuộc săn đuổi kết thúc. Những tàu còn lại đã chạy thoát."
+  },
+  "mk_truk_ct_kat": {
+   "en": "Search plane: enemy ships, bearing #Mission.CtBrg#, about #Mission.CtKm# km from your battleships",
+   "ja": "索敵機より: 敵艦船、方位#Mission.CtBrg#度、味方戦艦から約#Mission.CtKm# km",
+   "zh-TW": "搜索機回報：敵艦船，方位#Mission.CtBrg#，距我軍戰艦約#Mission.CtKm#公里",
+   "th": "เครื่องบิน|ลาดตระเวน: พบ|เรือ|ข้าศึก ทิศ #Mission.CtBrg# ห่าง|จาก|เรือ|ประจัญบาน|ของ|คุณ|ประมาณ #Mission.CtKm# กม.",
+   "vi": "Máy bay trinh sát: tàu địch, hướng #Mission.CtBrg#, cách thiết giáp hạm của anh khoảng #Mission.CtKm# km"
+  },
+  "mk_truk_ct_radar": {
+   "en": "Radar: torpedo planes, bearing #Mission.CtBrg#, about #Mission.CtKm# km from Intrepid",
+   "ja": "レーダー: 雷撃機、方位#Mission.CtBrg#度、イントレピッドから約#Mission.CtKm# km",
+   "zh-TW": "雷達：魚雷機，方位#Mission.CtBrg#，距無畏號約#Mission.CtKm#公里",
+   "th": "เรดาร์: เครื่องบิน|ตอร์ปิโด ทิศ #Mission.CtBrg# ห่าง|จาก|อินเทรพิด|ประมาณ #Mission.CtKm# กม.",
+   "vi": "Radar: máy bay phóng lôi, hướng #Mission.CtBrg#, cách Intrepid khoảng #Mission.CtKm# km"
+  },
+  "mk_truk_ct_saved": {
+   "en": "A raft crew is aboard.",
+   "ja": "ゴムボートの搭乗員を収容した。",
+   "zh-TW": "一艘橡皮艇上的機組員已獲救登艦。",
+   "th": "รับ|ลูกเรือ|จาก|แพ|ยาง|ขึ้น|เรือ|แล้ว",
+   "vi": "Đã đưa một tổ bay từ xuồng cao su lên tàu."
+  },
+  "mk_truk_ct_raft": {
+   "en": "Lookout: smoke from a raft, bearing #Mission.CtBrg#, about #Mission.CtKm# km from your ship",
+   "ja": "見張り: ゴムボートの発煙、方位#Mission.CtBrg#度、あなたの艦から約#Mission.CtKm# km",
+   "zh-TW": "瞭望員：發現橡皮艇的煙霧，方位#Mission.CtBrg#，距你的軍艦約#Mission.CtKm#公里",
+   "th": "ยาม: เห็น|ควัน|จาก|แพ|ยาง ทิศ #Mission.CtBrg# ห่าง|จาก|เรือ|ของ|คุณ|ประมาณ #Mission.CtKm# กม.",
+   "vi": "Cảnh giới: thấy khói từ xuồng cao su, hướng #Mission.CtBrg#, cách tàu của anh khoảng #Mission.CtKm# km"
+  },
+  "mk_truk_dlg_crews": {
+   "en": "Three crews are saved. They will fly again tomorrow.",
+   "ja": "3組の搭乗員を救助した。明日にはまた飛べる。",
+   "zh-TW": "已救起三組機組員。他們明天將再度升空。",
+   "th": "ช่วย|ลูกเรือ|เครื่องบิน|ได้|สาม|ชุด|แล้ว พรุ่งนี้|พวกเขา|จะ|บิน|อีก|ครั้ง",
+   "vi": "Đã cứu được ba tổ bay. Ngày mai họ sẽ lại cất cánh."
+  },
+  "mk_truk_dlg_snoop": {
+   "en": "A lone scout plane is coming. Shoot it down before it reports the carriers.",
+   "ja": "偵察機が1機来る。空母を通報される前に撃墜せよ。",
+   "zh-TW": "一架敵方偵察機單獨飛來。在它回報航空母艦位置前將其擊落。",
+   "th": "เครื่องบิน|ลาดตระเวน|ข้าศึก|มา|ลำ|เดียว ยิง|ให้|ตก|ก่อน|รายงาน|ตำแหน่ง|เรือ|บรรทุก|เครื่องบิน",
+   "vi": "Một máy bay trinh sát địch đang tới, chỉ một chiếc. Bắn rơi nó trước khi nó báo vị trí các tàu sân bay."
+  },
+  "mk_truk_dlg_told": {
+   "en": "The scout plane has reported us. More torpedo planes will come.",
+   "ja": "偵察機に通報された。雷撃機がさらに来るぞ。",
+   "zh-TW": "偵察機已回報我軍位置。會有更多魚雷機來襲。",
+   "th": "เครื่องบิน|ลาดตระเวน|รายงาน|ตำแหน่ง|เรา|แล้ว เครื่องบิน|ตอร์ปิโด|จะ|มา|เพิ่ม",
+   "vi": "Máy bay trinh sát đã báo vị trí của ta. Sẽ có thêm máy bay phóng lôi tới."
+  },
+  "mk_truk_dlg_shot": {
+   "en": "The scout plane is down. It has reported nothing.",
+   "ja": "偵察機を撃墜した。通報はされていない。",
+   "zh-TW": "偵察機已擊落，未能發出任何回報。",
+   "th": "เครื่องบิน|ลาดตระเวน|ตก|แล้ว มัน|ยัง|ไม่|ได้|รายงาน|อะไร",
+   "vi": "Máy bay trinh sát đã bị bắn rơi. Nó chưa kịp báo gì."
+  },
+  "mk_truk_dlg_near": {
+   "en": "They are inside the screen. Shoot them down before they drop!",
+   "ja": "敵機が警戒線の内側に入った。魚雷を落とす前に撃墜せよ!",
+   "zh-TW": "敵機已突入警戒圈。在它們投雷前擊落！",
+   "th": "พวก|มัน|ฝ่า|แนว|คุ้มกัน|เข้า|มา|แล้ว ยิง|ให้|ตก|ก่อน|ปล่อย|ตอร์ปิโด!",
+   "vi": "Chúng đã lọt vào trong màn chắn. Bắn rơi chúng trước khi chúng thả ngư lôi!"
+  },
+  "mk_truk_dlg_hit": {
+   "en": "A torpedo has hit Intrepid in the stern! Her rudder is jammed.",
+   "ja": "イントレピッドの艦尾に魚雷命中! 舵が動かない。",
+   "zh-TW": "無畏號艦尾中雷！舵已卡死。",
+   "th": "อินเทรพิด|โดน|ตอร์ปิโด|ที่|ท้าย|เรือ! หาง|เสือ|ติด|ขัด",
+   "vi": "Intrepid trúng ngư lôi ở đuôi! Bánh lái bị kẹt."
+  },
+  "mk_truk_dlg_steer": {
+   "en": "Intrepid steers with her engines now. She can only go slowly.",
+   "ja": "イントレピッドはエンジンで操艦中だ。低速でしか進めない。",
+   "zh-TW": "無畏號現在靠主機轉向，只能緩慢航行。",
+   "th": "ตอนนี้|อินเทรพิด|บังคับ|ทิศ|ด้วย|เครื่องยนต์ แล่น|ได้|แค่|ช้า|ๆ",
+   "vi": "Giờ Intrepid phải lái bằng động cơ. Tàu chỉ đi chậm được thôi."
+  },
+  "mk_truk_dlg_clear": {
+   "en": "The torpedo planes are gone.",
+   "ja": "雷撃機は去った。",
+   "zh-TW": "魚雷機已離去。",
+   "th": "เครื่องบิน|ตอร์ปิโด|ไป|หมด|แล้ว",
+   "vi": "Máy bay phóng lôi đã đi hết."
+  },
+  "mk_truk_dlg_dawn": {
+   "en": "Daylight! All squadrons attack. Finish the base.",
+   "ja": "夜が明けた! 全飛行隊、攻撃せよ。基地にとどめを刺せ。",
+   "zh-TW": "天亮了！所有中隊發動攻擊。徹底摧毀基地。",
+   "th": "สว่าง|แล้ว! ทุก|ฝูงบิน|เข้า|โจมตี ปิด|ฉาก|ฐาน|นี้|เสีย",
+   "vi": "Trời sáng rồi! Tất cả phi đội tấn công. Kết liễu căn cứ này."
+  },
+  "mk_truk_dlg_crewfly": {
+   "en": "The crews from the rafts are flying with us.",
+   "ja": "救助した搭乗員たちも共に飛んでいる。",
+   "zh-TW": "從橡皮艇救回的機組員正與我們並肩飛行。",
+   "th": "ลูกเรือ|ที่|ช่วย|จาก|แพ|ยาง|กำลัง|บิน|ไป|กับ|เรา",
+   "vi": "Các tổ bay được cứu từ xuồng cao su đang bay cùng ta."
+  },
+  "mk_truk_dlg_iboat": {
+   "en": "Submarines are waiting for Intrepid in the east! Send the destroyers.",
+   "ja": "東で潜水艦がイントレピッドを待ち伏せている! 駆逐艦を送れ。",
+   "zh-TW": "潛艦正在東邊等著無畏號！派出驅逐艦。",
+   "th": "เรือ|ดำน้ำ|ดัก|รอ|อินเทรพิด|อยู่|ทาง|ตะวันออก! ส่ง|เรือ|พิฆาต|ไป",
+   "vi": "Tàu ngầm đang rình Intrepid ở phía đông! Phái các khu trục hạm đi."
+  },
+  "mk_truk_dlg_goal": {
+   "en": "Twelve ships and two airfields are out. Hold on until the squadrons turn home.",
+   "ja": "艦船12隻と飛行場2か所を片付けた。飛行隊が帰投するまで持ちこたえろ。",
+   "zh-TW": "十二艘艦船與兩座機場已解決。堅守到各中隊返航為止。",
+   "th": "จัดการ|เรือ 12 ลำ|และ|สนามบิน 2 แห่ง|ได้|แล้ว ยืนหยัด|ไว้|จน|ฝูงบิน|บิน|กลับ",
+   "vi": "Đã loại mười hai tàu và hai sân bay. Cầm cự tới khi các phi đội quay về."
+  },
+  "mk_truk_score_main": {
+   "en": "Ships sunk: #Mission.Sunk# (12 needed), airfields out: #Mission.FieldsOut# (2 needed), carriers: #Mission.CvLeft# of 4",
+   "ja": "撃沈した艦船: #Mission.Sunk# (必要12)、潰した飛行場: #Mission.FieldsOut# (必要2)、空母: 4隻中#Mission.CvLeft#",
+   "zh-TW": "已擊沉艦船：#Mission.Sunk#（需12），癱瘓機場：#Mission.FieldsOut#（需2），航空母艦：#Mission.CvLeft#/4",
+   "th": "เรือ|ที่|จม: #Mission.Sunk# (ต้องการ 12) สนามบิน|ที่|ใช้|ไม่ได้: #Mission.FieldsOut# (ต้องการ 2) เรือ|บรรทุก|เครื่องบิน: #Mission.CvLeft# จาก 4",
+   "vi": "Tàu đã đánh chìm: #Mission.Sunk# (cần 12), sân bay bị loại: #Mission.FieldsOut# (cần 2), tàu sân bay: #Mission.CvLeft# trên 4"
+  },
+  "mk_truk_score_look": {
+   "en": "Look into the lagoon: periscope depth, close to the marker",
+   "ja": "環礁内を偵察せよ: 潜望鏡深度で印の近くへ",
+   "zh-TW": "觀察潟湖內部：保持潛望鏡深度，靠近標記處",
+   "th": "ส่อง|ดู|ใน|ลากูน: ความลึก|ระดับ|กล้อง|ตา|เรือ ใกล้|เครื่องหมาย",
+   "vi": "Nhìn vào đầm phá: độ sâu kính tiềm vọng, sát chỗ đánh dấu"
+  },
+  "mk_truk_score_agano": {
+   "en": "Agano: hull #Mission.AganoHp#%",
+   "ja": "阿賀野の船体: #Mission.AganoHp#%",
+   "zh-TW": "阿賀野號艦體：#Mission.AganoHp#%",
+   "th": "อากาโนะ: ตัว|เรือ #Mission.AganoHp#%",
+   "vi": "Agano: thân tàu #Mission.AganoHp#%"
+  },
+  "mk_truk_score_sweep": {
+   "en": "Enemy fighter groups left: #Mission.ZerosLeft#",
+   "ja": "残る敵戦闘機編隊: #Mission.ZerosLeft#",
+   "zh-TW": "剩餘敵戰鬥機群：#Mission.ZerosLeft#",
+   "th": "กลุ่ม|เครื่องบิน|ขับไล่|ข้าศึก|ที่|เหลือ: #Mission.ZerosLeft#",
+   "vi": "Tốp tiêm kích địch còn lại: #Mission.ZerosLeft#"
+  },
+  "mk_truk_score_fields": {
+   "en": "Main target: airfields. Tanks burning: #Mission.TanksOut# of 4. Time left: #Mission.TimeLeft# s",
+   "ja": "主目標: 飛行場。炎上中のタンク: 4基中#Mission.TanksOut#。残り#Mission.TimeLeft#秒",
+   "zh-TW": "主要目標：機場。起火油槽：#Mission.TanksOut#/4。剩餘時間：#Mission.TimeLeft#秒",
+   "th": "เป้าหมาย|หลัก: สนามบิน ถัง|น้ำมัน|ที่|ไหม้: #Mission.TanksOut# จาก 4 เหลือ|เวลา: #Mission.TimeLeft# วินาที",
+   "vi": "Mục tiêu chính: sân bay. Bồn đang cháy: #Mission.TanksOut# trên 4. Còn lại: #Mission.TimeLeft# giây"
+  },
+  "mk_truk_score_fuel": {
+   "en": "Main target: fuel tanks, burning: #Mission.TanksOut# of 4. Time left: #Mission.TimeLeft# s",
+   "ja": "主目標: 燃料タンク、炎上中: 4基中#Mission.TanksOut#。残り#Mission.TimeLeft#秒",
+   "zh-TW": "主要目標：油槽，已起火：#Mission.TanksOut#/4。剩餘時間：#Mission.TimeLeft#秒",
+   "th": "เป้าหมาย|หลัก: ถัง|น้ำมัน ที่|ไหม้: #Mission.TanksOut# จาก 4 เหลือ|เวลา: #Mission.TimeLeft# วินาที",
+   "vi": "Mục tiêu chính: bồn nhiên liệu, đang cháy: #Mission.TanksOut# trên 4. Còn lại: #Mission.TimeLeft# giây"
+  },
+  "mk_truk_score_base": {
+   "en": "Main target: submarine base. Tanks burning: #Mission.TanksOut# of 4. Time left: #Mission.TimeLeft# s",
+   "ja": "主目標: 潜水艦基地。炎上中のタンク: 4基中#Mission.TanksOut#。残り#Mission.TimeLeft#秒",
+   "zh-TW": "主要目標：潛艦基地。起火油槽：#Mission.TanksOut#/4。剩餘時間：#Mission.TimeLeft#秒",
+   "th": "เป้าหมาย|หลัก: ฐาน|เรือ|ดำน้ำ ถัง|น้ำมัน|ที่|ไหม้: #Mission.TanksOut# จาก 4 เหลือ|เวลา: #Mission.TimeLeft# วินาที",
+   "vi": "Mục tiêu chính: căn cứ tàu ngầm. Bồn đang cháy: #Mission.TanksOut# trên 4. Còn lại: #Mission.TimeLeft# giây"
+  },
+  "mk_truk_score_ships": {
+   "en": "Main target: ships. Tanks burning: #Mission.TanksOut# of 4. Time left: #Mission.TimeLeft# s",
+   "ja": "主目標: 艦船。炎上中のタンク: 4基中#Mission.TanksOut#。残り#Mission.TimeLeft#秒",
+   "zh-TW": "主要目標：艦船。起火油槽：#Mission.TanksOut#/4。剩餘時間：#Mission.TimeLeft#秒",
+   "th": "เป้าหมาย|หลัก: เรือ ถัง|น้ำมัน|ที่|ไหม้: #Mission.TanksOut# จาก 4 เหลือ|เวลา: #Mission.TimeLeft# วินาที",
+   "vi": "Mục tiêu chính: tàu địch. Bồn đang cháy: #Mission.TanksOut# trên 4. Còn lại: #Mission.TimeLeft# giây"
+  },
+  "mk_truk_score_hunt": {
+   "en": "The Katori group has not been found",
+   "ja": "香取部隊は未発見",
+   "zh-TW": "尚未發現香取號編隊",
+   "th": "ยัง|ไม่|พบ|กลุ่ม|คาโตริ",
+   "vi": "Chưa tìm thấy nhóm Katori"
+  },
+  "mk_truk_score_chase": {
+   "en": "Katori group left: #Mission.GroupLeft# of 5, escaped: #Mission.GroupAway#",
+   "ja": "残る香取部隊: 5隻中#Mission.GroupLeft#、逃走: #Mission.GroupAway#",
+   "zh-TW": "香取號編隊剩餘：#Mission.GroupLeft#/5，已逃脫：#Mission.GroupAway#",
+   "th": "กลุ่ม|คาโตริ|ที่|เหลือ: #Mission.GroupLeft# จาก 5 หนี|รอด: #Mission.GroupAway#",
+   "vi": "Nhóm Katori còn lại: #Mission.GroupLeft# trên 5, chạy thoát: #Mission.GroupAway#"
+  },
+  "mk_truk_score_rafts": {
+   "en": "Rafts left: #Mission.RaftsLeft#, crews saved: #Mission.Saved# (3 wanted)",
+   "ja": "残るゴムボート: #Mission.RaftsLeft#、救助した組: #Mission.Saved# (目標3)",
+   "zh-TW": "剩餘橡皮艇：#Mission.RaftsLeft#，已救起機組：#Mission.Saved#（需3）",
+   "th": "แพ|ยาง|ที่|เหลือ: #Mission.RaftsLeft# ลูกเรือ|ที่|ช่วย|ได้: #Mission.Saved# (ต้องการ 3)",
+   "vi": "Xuồng cao su còn lại: #Mission.RaftsLeft#, tổ bay đã cứu: #Mission.Saved# (cần 3)"
+  },
+  "mk_truk_score_night": {
+   "en": "Torpedo planes in the air: #Mission.KatesLeft#, Intrepid: hull #Mission.IntrepidHp#%",
+   "ja": "飛行中の雷撃機: #Mission.KatesLeft#、イントレピッドの船体: #Mission.IntrepidHp#%",
+   "zh-TW": "空中魚雷機：#Mission.KatesLeft#，無畏號艦體：#Mission.IntrepidHp#%",
+   "th": "เครื่องบิน|ตอร์ปิโด|บน|ฟ้า: #Mission.KatesLeft# อินเทรพิด: ตัว|เรือ #Mission.IntrepidHp#%",
+   "vi": "Máy bay phóng lôi trên trời: #Mission.KatesLeft#, Intrepid: thân tàu #Mission.IntrepidHp#%"
+  },
+  "mk_truk_win": {
+   "en": "Truk is finished as a base.",
+   "ja": "トラックは基地として終わった。",
+   "zh-TW": "特魯克作為基地已經完了。",
+   "th": "ทรุก|หมด|สภาพ|การ|เป็น|ฐานทัพ|แล้ว",
+   "vi": "Truk không còn là một căn cứ nữa."
+  },
+  "mk_truk_fail_carriers": {
+   "en": "Two carriers are lost. The task force must withdraw.",
+   "ja": "空母2隻を失った。任務部隊は撤退する。",
+   "zh-TW": "已損失兩艘航空母艦。特遣艦隊必須撤退。",
+   "th": "เสีย|เรือ|บรรทุก|เครื่องบิน|ไป 2 ลำ|แล้ว กองกำลัง|เฉพาะ|กิจ|ต้อง|ถอน|ตัว",
+   "vi": "Đã mất hai tàu sân bay. Lực lượng đặc nhiệm phải rút lui."
+  },
+  "mk_truk_fail_battleships": {
+   "en": "Both battleships are lost. The operation is called off.",
+   "ja": "戦艦を2隻とも失った。作戦は中止だ。",
+   "zh-TW": "兩艘戰艦都已損失。行動取消。",
+   "th": "เสีย|เรือ|ประจัญบาน|ไป|ทั้ง|สอง|ลำ|แล้ว ยกเลิก|ปฏิบัติการ",
+   "vi": "Đã mất cả hai thiết giáp hạm. Chiến dịch bị hủy."
+  },
+  "mk_truk_fail_base": {
+   "en": "Time is up, and the base at Truk still works.",
+   "ja": "時間切れだ。トラックの基地はまだ機能している。",
+   "zh-TW": "時間已到，特魯克的基地仍在運作。",
+   "th": "หมด|เวลา|แล้ว และ|ฐาน|ที่|ทรุก|ยัง|ใช้|งาน|ได้",
+   "vi": "Đã hết giờ, và căn cứ Truk vẫn còn hoạt động."
+  },
+  "mk_truk_obj_p1": {
+   "en": "Sink 12 of the 24 Japanese ships (patrol boats do not count)",
+   "ja": "日本の艦船24隻のうち12隻を撃沈せよ (哨戒艇は数えない)",
+   "zh-TW": "擊沉24艘日本艦船中的12艘（巡邏艇不計）",
+   "th": "จม|เรือ|ญี่ปุ่น 12 จาก 24 ลำ (ไม่|นับ|เรือ|ตรวจการณ์)",
+   "vi": "Đánh chìm 12 trong 24 tàu Nhật (không tính tàu tuần tra)"
+  },
+  "mk_truk_obj_p2": {
+   "en": "Put at least two of the three airfields out of action",
+   "ja": "飛行場3か所のうち2か所以上を使用不能にせよ",
+   "zh-TW": "三座機場至少癱瘓兩座",
+   "th": "ทำให้|สนามบิน|ใช้|ไม่ได้|อย่างน้อย 2 จาก 3 แห่ง",
+   "vi": "Loại khỏi vòng chiến ít nhất hai trong ba sân bay"
+  },
+  "mk_truk_obj_p3": {
+   "en": "Keep at least three of the four carriers afloat",
+   "ja": "空母4隻のうち3隻以上を守れ",
+   "zh-TW": "四艘航空母艦至少保住三艘",
+   "th": "รักษา|เรือ|บรรทุก|เครื่องบิน|ให้|เหลือ|อย่างน้อย 3 จาก 4 ลำ",
+   "vi": "Giữ ít nhất ba trong bốn tàu sân bay không bị chìm"
+  },
+  "mk_truk_obj_p4": {
+   "en": "Keep at least one of the two battleships afloat",
+   "ja": "戦艦2隻のうち1隻以上を守れ",
+   "zh-TW": "兩艘戰艦至少保住一艘",
+   "th": "รักษา|เรือ|ประจัญบาน|ให้|เหลือ|อย่างน้อย 1 จาก 2 ลำ",
+   "vi": "Giữ ít nhất một trong hai thiết giáp hạm không bị chìm"
+  },
+  "mk_truk_obj_s1": {
+   "en": "Sink the cruiser Agano",
+   "ja": "巡洋艦阿賀野を撃沈せよ",
+   "zh-TW": "擊沉巡洋艦阿賀野號",
+   "th": "จม|เรือ|ลาดตระเวน|อากาโนะ",
+   "vi": "Đánh chìm tuần dương hạm Agano"
+  },
+  "mk_truk_obj_s2": {
+   "en": "Burn all four fuel tanks",
+   "ja": "燃料タンク4基をすべて炎上させよ",
+   "zh-TW": "燒毀全部四座油槽",
+   "th": "เผา|ถัง|น้ำมัน|ทั้ง 4 ถัง",
+   "vi": "Đốt cháy cả bốn bồn nhiên liệu"
+  },
+  "mk_truk_obj_s3": {
+   "en": "Destroy the submarine base",
+   "ja": "潜水艦基地を破壊せよ",
+   "zh-TW": "摧毀潛艦基地",
+   "th": "ทำลาย|ฐาน|เรือ|ดำน้ำ",
+   "vi": "Phá hủy căn cứ tàu ngầm"
+  },
+  "mk_truk_obj_s4": {
+   "en": "Sink the cruiser Katori",
+   "ja": "巡洋艦香取を撃沈せよ",
+   "zh-TW": "擊沉巡洋艦香取號",
+   "th": "จม|เรือ|ลาดตระเวน|คาโตริ",
+   "vi": "Đánh chìm tuần dương hạm Katori"
+  },
+  "mk_truk_obj_s5": {
+   "en": "Pick up at least three of the four raft crews",
+   "ja": "ゴムボートの搭乗員4組のうち3組以上を救助せよ",
+   "zh-TW": "四組橡皮艇機組員至少救起三組",
+   "th": "ช่วย|ลูกเรือ|เครื่องบิน|จาก|แพ|ยาง|อย่างน้อย 3 จาก 4 ชุด",
+   "vi": "Cứu ít nhất ba trong bốn tổ bay trên xuồng cao su"
+  },
+  "mk_truk_obj_s6": {
+   "en": "Bring Intrepid through the night without a torpedo hit",
+   "ja": "イントレピッドを被雷させずに夜を乗り切れ",
+   "zh-TW": "讓無畏號整夜不中任何魚雷",
+   "th": "พา|อินเทรพิด|ผ่าน|คืน|นี้|ไป|โดย|ไม่|ถูก|ตอร์ปิโด",
+   "vi": "Đưa Intrepid qua đêm mà không trúng quả ngư lôi nào"
+  },
+  "mk_truk_obj_h1": {
+   "en": "Sink the destroyer Nowaki",
+   "ja": "駆逐艦野分を撃沈せよ",
+   "zh-TW": "擊沉驅逐艦野分號",
+   "th": "จม|เรือ|พิฆาต|โนวากิ",
+   "vi": "Đánh chìm khu trục hạm Nowaki"
+  }
+ },
+ "unit_select": {"side": "allied", "rows": [{"class_id": 15, "class": "Iowa", "type": "BattleShip", "count": 2, "kind": "designated"}, {"class_id": 17, "class": "Atlanta", "type": "Cruiser", "count": 1, "kind": "designated"}, {"class_id": 23, "class": "Fletcher", "type": "Destroyer", "count": 8, "kind": "designated"}, {"class_id": 26, "class": "Hellcat", "type": "Fighter", "count": 34, "kind": "designated"}, {"class_id": 30, "class": "Gato", "type": "Submarine", "count": 1, "kind": "designated"}, {"class_id": 38, "class": "Helldiver", "type": "DiveBomber", "count": 30, "kind": "designated"}, {"class_id": 113, "class": "Avenger", "type": "TorpedoBomber", "count": 44, "kind": "designated"}, {"class_id": 256, "class": "Essex", "type": "MotherShip", "count": 2, "kind": "designated"}, {"class_id": 294, "class": "NewOrleans", "type": "Cruiser", "count": 3, "kind": "designated"}, {"class_id": 298, "class": "Independence", "type": "MotherShip", "count": 1, "kind": "designated"}, {"class_id": 957, "class": "EnterpriseAA", "type": "MotherShip", "count": 1, "kind": "designated"}], "changeables": [], "lock": [], "src": "scripts/datatables/missiontree.lua WW2TRUK"},
+ "notes": ["Scene, menu entry and the plain script come from tools/newmis (r4_truk.py, lua/ww2_truk.lua); every wave unit is a hidden unit of that scene.", "Stand-ins and changes to history are named in the briefing (r4_truk.py MENU background).", "Every number of \"rules\" is a first guess until it was flown. The estimate of the balance (tests/estimate_truk.py) uses assumed hit chances."],
+ "mk": {"script": "lua/ww2_truk.own.lua", "runtime": "runtime/mk_stages.lua", "key_prefix": "mk_truk_", "log_id": "ww2_truk", "think": "luaTruk_think", "tick": "luaTruk_think", "hooks": {"setup": "luaTrukSetupUnit", "wave": "luaTrukWave", "units": "luaTrukWaveUnits", "save": "luaTrukSave", "load": "luaTrukLoad", "say": "luaTrukSay", "status": "luaTrukStatus", "stage": "luaTrukStage", "busy": "luaTrukBusy"}, "mock": {"want": {"idle": "lost", "win": null, "loss": "lost"}, "skip": ["loss_fleet"], "plants": {"hits_ignored": false, "wave_in_the_quiet_stage": "win_ships_first"}, "idle_max_s": 240, "recon": {"ship": 9000, "plane": 9000, "sub": 1500}, "scenarios": {"win_careful": {"want": "won", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_3", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_3", "from": 500, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_4", "from": 530, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_4", "from": 560, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_4", "from": 590, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 510, "per_min": 3, "floor": 0}, {"unit": "Hangar_Param", "from": 550, "per_min": 3, "floor": 0}, {"unit": "Tank_1", "from": 600, "per_min": 3, "floor": 0}, {"unit": "Tank_2", "from": 615, "per_min": 3, "floor": 0}, {"unit": "Tank_3", "from": 630, "per_min": 3, "floor": 0}, {"unit": "Tank_4", "from": 645, "per_min": 3, "floor": 0}, {"unit": "Shipyard Object CB3", "from": 690, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 720, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 735, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 750, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 765, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 780, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 795, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 810, "per_min": 3, "floor": 0}, {"unit": "Katori", "from": 1000, "per_min": 3, "floor": 0}, {"unit": "AkagiMaru", "from": 1025, "per_min": 3, "floor": 0}, {"unit": "ShonanMaru", "from": 1050, "per_min": 3, "floor": 0}, {"unit": "Maikaze", "from": 1075, "per_min": 3, "floor": 0}, {"unit": "Nowaki", "from": 1100, "per_min": 3, "floor": 0}, {"unit": "UnkaiMaru", "from": 1100, "per_min": 3, "floor": 0}, {"unit": "HanakawaMaru", "from": 1110, "per_min": 3, "floor": 0}, {"unit": "Snooper", "from": 1500, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 2000, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 2010, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 2020, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 2030, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 2040, "per_min": 3, "floor": 0}], "go": [{"unit": "Skate", "at": 5, "to": "Lookout", "stop": 50}, {"unit": "Owen", "at": 1180, "to": [19300, 3000], "stop": 60}, {"unit": "TheSullivans", "at": 1180, "to": [18200, 1600], "stop": 60}, {"unit": "Stembel", "at": 1180, "to": [18300, -300], "stop": 60}, {"unit": "Hickox", "at": 1180, "to": [19400, -1700], "stop": 60}]}, "win_ships_first": {"want": "won", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_3", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_3", "from": 500, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_4", "from": 530, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_4", "from": 560, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_4", "from": 590, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 450, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 475, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 500, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 525, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 550, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 575, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 600, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 625, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 650, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 675, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 700, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 725, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 2560, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 2600, "per_min": 3, "floor": 0}], "go": [{"unit": "Skate", "at": 5, "to": "Lookout", "stop": 50}]}, "win_fuel_first": {"want": "won", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Tank_1", "from": 420, "per_min": 3, "floor": 0}, {"unit": "Tank_2", "from": 430, "per_min": 3, "floor": 0}, {"unit": "Tank_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Tank_4", "from": 450, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 640, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 680, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 740, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 752, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 764, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 776, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 788, "per_min": 3, "floor": 0}, {"unit": "UnkaiMaru", "from": 900, "per_min": 3, "floor": 0}, {"unit": "HanakawaMaru", "from": 930, "per_min": 3, "floor": 0}, {"unit": "ShotanMaru", "from": 960, "per_min": 3, "floor": 0}, {"unit": "FujisanMaru", "from": 990, "per_min": 3, "floor": 0}, {"unit": "MomokawaMaru", "from": 1020, "per_min": 3, "floor": 0}, {"unit": "Katori", "from": 1100, "per_min": 3, "floor": 0}, {"unit": "AkagiMaru", "from": 1130, "per_min": 3, "floor": 0}, {"unit": "ShonanMaru", "from": 1160, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}], "go": [{"unit": "Skate", "at": 5, "to": "Lookout", "stop": 50}]}, "win_unlucky": {"want": "won", "hits": [{"unit": "Skate", "from": 120, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_3", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_3", "from": 500, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_4", "from": 530, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_4", "from": 560, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_4", "from": 590, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 510, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 560, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 580, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 600, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 620, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 640, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 660, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 680, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 700, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 720, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 740, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 760, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 780, "per_min": 3, "floor": 0}, {"unit": "NewJersey", "from": 1000, "per_min": 3, "floor": 0}, {"unit": "Owen", "from": 1200, "per_min": 3, "floor": 0}, {"unit": "Enterprise", "from": 1500, "per_min": 3, "floor": 0}, {"unit": "Intrepid", "from": 2330, "per_min": 3, "floor": 0.5}]}, "win_late": {"want": "won", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_3", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_3", "from": 500, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_4", "from": 530, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_4", "from": 560, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_4", "from": 590, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 560, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 580, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 600, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 620, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 2250, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 2255, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 2260, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 2265, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 2270, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 2275, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 2280, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 2285, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 2290, "per_min": 3, "floor": 0}], "go": [{"unit": "Skate", "at": 5, "to": "Lookout", "stop": 50}]}, "loss_carriers": {"want": "lost", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Enterprise", "from": 300, "per_min": 3, "floor": 0}, {"unit": "Essex", "from": 700, "per_min": 3, "floor": 0}]}, "loss_battleships": {"want": "lost", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "NewJersey", "from": 1000, "per_min": 3, "floor": 0}, {"unit": "Iowa", "from": 1100, "per_min": 3, "floor": 0}]}, "loss_ships": {"want": "lost", "hits": [{"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 510, "per_min": 3, "floor": 0}, {"unit": "Hangar_Param", "from": 550, "per_min": 3, "floor": 0}, {"unit": "Tank_1", "from": 600, "per_min": 3, "floor": 0}, {"unit": "Tank_2", "from": 615, "per_min": 3, "floor": 0}, {"unit": "Tank_3", "from": 630, "per_min": 3, "floor": 0}, {"unit": "Tank_4", "from": 645, "per_min": 3, "floor": 0}, {"unit": "Shipyard Object CB3", "from": 690, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 720, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 735, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 750, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 765, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 780, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 795, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 810, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 825, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 840, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 855, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 870, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}]}, "loss_fields": {"want": "lost", "hits": [{"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 560, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 580, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 600, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 620, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 640, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 660, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 680, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 700, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 720, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 740, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 760, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 780, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}]}, "win_unit_lost": {"want": "won", "hits": [{"unit": "Agano", "from": 215, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_1", "from": 330, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_2", "from": 338, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_1", "from": 346, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_2", "from": 354, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_1", "from": 362, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_2", "from": 370, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_3", "from": 440, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_3", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_3", "from": 500, "per_min": 3, "floor": 0}, {"unit": "Zero_Moen_4", "from": 530, "per_min": 3, "floor": 0}, {"unit": "Zero_Eten_4", "from": 560, "per_min": 3, "floor": 0}, {"unit": "Zero_Param_4", "from": 590, "per_min": 3, "floor": 0}, {"unit": "Hangar_Moen", "from": 470, "per_min": 3, "floor": 0}, {"unit": "Hangar_Eten", "from": 510, "per_min": 3, "floor": 0}, {"unit": "Hangar_Param", "from": 550, "per_min": 3, "floor": 0}, {"unit": "Tank_1", "from": 600, "per_min": 3, "floor": 0}, {"unit": "Tank_2", "from": 615, "per_min": 3, "floor": 0}, {"unit": "Tank_3", "from": 630, "per_min": 3, "floor": 0}, {"unit": "Tank_4", "from": 645, "per_min": 3, "floor": 0}, {"unit": "Shipyard Object CB3", "from": 690, "per_min": 3, "floor": 0}, {"unit": "AikokuMaru", "from": 720, "per_min": 3, "floor": 0}, {"unit": "FujikawaMaru", "from": 735, "per_min": 3, "floor": 0}, {"unit": "RioDeJaneiroMaru", "from": 750, "per_min": 3, "floor": 0}, {"unit": "SanFranciscoMaru", "from": 765, "per_min": 3, "floor": 0}, {"unit": "NippoMaru", "from": 780, "per_min": 3, "floor": 0}, {"unit": "HeianMaru", "from": 795, "per_min": 3, "floor": 0}, {"unit": "ShinkokuMaru", "from": 810, "per_min": 3, "floor": 0}, {"unit": "Katori", "from": 1000, "per_min": 3, "floor": 0}, {"unit": "AkagiMaru", "from": 1025, "per_min": 3, "floor": 0}, {"unit": "ShonanMaru", "from": 1050, "per_min": 3, "floor": 0}, {"unit": "Maikaze", "from": 1075, "per_min": 3, "floor": 0}, {"unit": "Nowaki", "from": 1100, "per_min": 3, "floor": 0}, {"unit": "UnkaiMaru", "from": 1100, "per_min": 3, "floor": 0}, {"unit": "HanakawaMaru", "from": 1110, "per_min": 3, "floor": 0}, {"unit": "Snooper", "from": 1500, "per_min": 3, "floor": 0}, {"unit": "Kate_1", "from": 1700, "per_min": 3, "floor": 0}, {"unit": "Kate_2", "from": 1725, "per_min": 3, "floor": 0}, {"unit": "Kate_3", "from": 1750, "per_min": 3, "floor": 0}, {"unit": "Kate_4", "from": 1775, "per_min": 3, "floor": 0}, {"unit": "Kate_5", "from": 1800, "per_min": 3, "floor": 0}, {"unit": "HokiMaru", "from": 2000, "per_min": 3, "floor": 0}, {"unit": "KiyosumiMaru", "from": 2010, "per_min": 3, "floor": 0}, {"unit": "YamagiriMaru", "from": 2020, "per_min": 3, "floor": 0}, {"unit": "Fumizuki", "from": 2030, "per_min": 3, "floor": 0}, {"unit": "Tachikaze", "from": 2040, "per_min": 3, "floor": 0}], "go": [{"unit": "Skate", "at": 5, "to": "Lookout", "stop": 50}], "sink": [30, 300, 420, 500, 760, 930, 1200, 1560, 1760, 1880]}}}, "flight": {"stand": 6000, "base_s": 99999}},
+ "release": true,
+ "effects": [
+  {"id": "air", "what": "Every airfield that is out sends no more fighters, and one group of torpedo planes fewer comes at night", "count_dead": ["Hangar_Param", "Hangar_Eten", "Hangar_Moen"], "apply": "luaTrukEffectAir"},
+  {"id": "fuel", "what": "Every fuel tank that burns takes slow_per_tank of the top speed from the ships that run and from the Katori group", "count_dead": ["Tank_1", "Tank_2", "Tank_3", "Tank_4"], "apply": "luaTrukEffectFuel"},
+  {"id": "base", "what": "No submarine waits for Intrepid in stage 7", "when_dead": ["Shipyard Object CB3"], "apply": "luaTrukEffectBase"}
+ ],
+ "rules": {"fields": {"Sunk": "ships of the 24 that are sunk (patrol boats do not count)", "EscapedN": "ships of the 24 that got away", "GroupAway": "of these, ships of the Katori group", "FieldsOut": "airfields out of action", "TanksOut": "fuel tanks burnt", "CvLeft": "carriers afloat", "SkateOver": "Agano is sunk or gone, or Skate is lost", "AganoHp": "hull of Agano in %", "ZerosLeft": "groups of Zeros in the air", "AirClear": "every first Zero group came and is gone", "StrikeOver": "nothing is left for the strikes but a few ships", "HuntOver": "the Katori group and the ships outside the pass are sunk or away", "GroupLeft": "ships of the Katori group left", "RaftsLeft": "rafts with men", "RaftsOver": "no raft left and the scout is down or has reported", "Saved": "crews aboard", "KatesLeft": "groups of torpedo planes in the air", "RaidOver": "all groups of the night came and are gone", "IntrepidHp": "hull of Intrepid in %", "GoalsMet": "ships_needed and fields_needed are reached", "TimeLeft": "seconds left of stage 3 or 7"}, "ships_needed": 12, "fields_needed": 2, "carriers_min": 3, "rafts_wanted": 3, "fleet_speed": 8, "beat_speed": 5, "look_range": 700, "look_s": 6, "hunt_s": 60, "agano_damage": 0.45, "agano_speed": 9, "agano_gone_z": 16800, "agano_abeam_z": 14200, "agano_late_z": 15600, "agano_end_s": 12, "zeros_for_less": [2, 5, 5], "strike_s": 460, "run_s": 170, "reload_wait_s": 100, "fresh_s": 25, "offer_s": 90, "no_bombs": [false, false, true], "hangar_hull": [0.35, 0.5, 0.65], "base_hull": [0.2, 0.3, 0.4], "slow_per_tank": 0.1, "katori_damage": [0.4, 0.3, 0, 0.5, 0.3], "group_speed": 5.5, "report_first_s": 12, "report_every_s": 90, "chase_every_s": 110, "report_error_deg": 15, "report_error_dist": 0.2, "sight_range": 9000, "lost_range": 13000, "nowaki_s": 150, "last_chase_s": 60, "guard_range": 6500, "pass_z": 12000, "away_z": 14000, "runner_gone_z": 22000, "rafts": [[19300.0, 3000.0], [18200.0, 1600.0], [18300.0, -300.0], [19400.0, -1700.0]], "raft_range": 150, "raft_speed": 3.5, "raft_take_s": 5, "raft_every_s": 110, "raft_help_s": [40, 80, 120], "scout_s": [340, 300, 270], "raids_more": [0, 1, 2], "raid_s": 325, "raid_near": 3000, "raid_stay_s": 120, "radar_every_s": 45, "hit_hull": 0.02, "jam_s": 40, "hit_speed": 8.2, "attack_s": 480, "dawn_s": 128, "iboats": [1, 2, 2], "screen_reach": 8000},
+ "briefing": {"hiddenHints": [{"en": "One fast ship escaped the battleships in history.", "ja": "史実では、快速の1隻が戦艦から逃げ切った。", "zh-TW": "歷史上，有一艘快速艦艇逃過了戰艦的追擊。", "th": "ใน|ประวัติศาสตร์ มี|เรือ|ความเร็ว|สูง|ลำ|หนึ่ง|หนี|รอด|จาก|เรือ|ประจัญบาน", "vi": "Trong lịch sử, có một tàu chạy nhanh đã thoát khỏi các thiết giáp hạm."}]}
+}

@@ -20,7 +20,7 @@ if [ "$SIG" = "$(cat out/night_last.txt 2>/dev/null)" ] && [ -z "$NIGHT_FORCE" ]
 # 1 selection
 python3 fastlist.py $(basename $B) > $O/selection.txt 2>&1; L=out/gate_$(basename $B | sed 's/^g_//').lst; cp $L $O/rows.lst; cp ${L%.lst}.sel $O/rows.sel 2>/dev/null; log "selection: $(tail -1 $O/selection.txt | cut -d' ' -f2-)"
 CAP=$(find ingest -name "cap_*.bin" -size +0 2>/dev/null | sort | tr '\n' ',')   # non-empty captures, cut per chunk by capsplit.py (CAPFILE): the whole 3.8 GB as ORA_CAPTURE went into every bundle (6.6 GB, 16.12)
-CAPFILE=${CAP%,} SWITCHES=$PWD/$SW N=80 T=600 CH=60 bash shard.sh sweep_$D $J $O/rows.lst a40:100,big:6,pctest:4 -- --seed $D > $O/sweep.txt 2>&1
+CAPFILE=${CAP%,} SWITCHES=$PWD/$SW N=80 T=600 CH=60 bash shard.sh sweep_$D $J $O/rows.lst local:16 -- --seed $D > $O/sweep.txt 2>&1
 cp out/sweep_$D/res.tsv $O/sweep_res.tsv 2>/dev/null; cp out/sweep_$D/res.fs $O/sweep_res.fs 2>/dev/null; log "sweep (selection): $(grep verdicts $O/sweep.txt)"
 python3 - $O/sweep_res.tsv $(basename $B) <<'PY'
 import sys, time, os

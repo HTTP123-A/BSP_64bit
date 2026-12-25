@@ -2,6 +2,7 @@
 // same text as bsp_debug.log of the 32-bit game, so the two runs can be compared line by line (tests/boot/cmp_log.py)
 #include "../runtime/guest.h"
 #include "../runtime/async_log.h"
+#include "../runtime/frame_scope.h"
 #include <cstdio>
 #ifdef _WIN32
 #define NOMINMAX
@@ -47,6 +48,7 @@ static void format(std::string& o, const char* f, u32 ap) {                  // 
     }
 }
 static void line(const char* tag, std::string s) {
+    const whose::Scope in(whose::Log);
     while (!s.empty() && (u8)s.back() < ' ') s.pop_back();
 #ifdef _WIN32
     SYSTEMTIME t; GetLocalTime(&t);

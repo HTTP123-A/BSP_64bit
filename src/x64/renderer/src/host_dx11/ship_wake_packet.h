@@ -7,10 +7,12 @@
 
 namespace wake {
 constexpr uint16_t OP_SHIP_WAKE = 0x1B2;      // Head + Ship[count], once per game update in a mission (after 0x4C40A0)
+constexpr uint32_t kHostCapForgetWorld = 0x80000;   // header-only reset even without wake drawing
 constexpr uint32_t kHostCapShipWake = 128;    // R4Header::reserved[r7s::kHostCapsIndex] (1, 2, 16, 32, 64 are taken)
 constexpr uint32_t kMaxShips = 64;            // the sender keeps the first 64 living ships that move; the renderer picks the nearest 16
 
 #pragma pack(push, 4)
+constexpr uint32_t kForgetWorld = 0;         // header only, count zero: discard paths and foam before the next world
 struct Head {
     uint32_t count, version;                  // version 1 (Ship) or 2 (Ship2)
     float waveHeight, choppy;                 // [0x109FF00], [0x109FF04]: sea state of the mission

@@ -51,6 +51,9 @@ Checks (each has a plant that must be caught):
            (PlaneSquadronGen): missions.CV / PL and class kind SubmarineGen, checked by N2 / N4 (plants cv_class, plane_class, sub_on_land).
   WW2NORM  Normandy: Omaha Beach, 6 Jun 1944, US side               -> Side Missions - Allies (group 4)
            A landing: command buildings, landing points, roads, columns of vehicles, the sky of another scene = beach.py, checked by N9 with its own plants
+  WW2TRUK  Truk: Operation Hailstone, 16-18 Feb 1944, US side       -> Side Missions - Allies (group 4)
+           A scene of twelve landscapes: MISSION['keep']['lands'] names what stays per landscape. N3: every name is there once in the whole scene and every
+           reference into a landscape leads to an entity of that landscape (plants land_twice, land_ref, land_ref2)
 """
 import argparse, collections, glob, io, math, os, re, shutil, subprocess, sys, tarfile, tempfile, unicodedata
 
@@ -358,11 +361,17 @@ def children(block):
 def undent(t): return '\n'.join(l[2:] if l.startswith('  ') else l for l in t.split('\n'))
 
 
+def land_name(block): return re.search(r'entity "([^"]*)" \(Landscape\)', block).group(1)
+
+
 def keep_plan(m, block):
     """what MISSION['keep'] leaves of the landscape's nested entities: {name in the template: (new name, party or None = as it is)}
-    keep = dict(children = {name: party | (new name, party) | None}, scenery = [(class names, x, z, radius, most)], top = {name: party | None})"""
+    keep = dict(children = {name: party | (new name, party) | None}, scenery = [(class names, x, z, radius, most)], top = {name: party | None})
+    A scene of several landscapes (bigmap2, WW2TRUK: twelve, the same child names in several of them): keep = dict(lands = {landscape: dict(children, scenery, tag = added to the names of the scenery)}, top); a landscape
+    that is not named loses all its nested entities. N3: every name of a kept entity is there once in the whole scene"""
     k = m.get('keep')
     if not k: return {}
+    if 'lands' in k: k = k['lands'].get(land_name(block), {})
     kids = children(block); plan = {}; org = scn.pos(block)
     for n, v in k.get('children', {}).items():
         if n not in {x[0] for x in kids}: raise ValueError('%s: keep: the landscape has no %s' % (m['id'], n))
@@ -375,7 +384,7 @@ def keep_plan(m, block):
             if scn.enum_of(t) not in classes or scn.prop(t, 'Party') not in (None, 'Party : Neutral'): continue
             d = math.hypot(p[0] + org[0] - x, p[2] + org[2] - z)
             if d <= radius: near.append((d, n))
-        for d, n in sorted(near)[:most]: plan[n] = (n, None)
+        for d, n in sorted(near)[:most]: plan[n] = (n + k.get('tag', ''), None)
     return plan
 
 
@@ -389,14 +398,18 @@ def retitle(t, name, party):
 
 
 def strip_children(block, plan=None):
-    """a Landscape block without its nested entities except Path and those of the plan (keep_plan)"""
+    """a Landscape block without its nested entities except Path and those of the plan (keep_plan). A child with a new name takes the references of the others along
+    ("Landscape 06\\Multi Hangar 1", written with either slash)"""
     out, pos, plan = [], 0, plan or {}
     for n, kind, a, b in children(block):
         if kind in KEEP_CHILDREN: continue
         out.append(block[pos:a]); pos = b
         if n in plan: out.append(retitle(block[a:b], *plan[n]))
     out.append(block[pos:])
-    return ''.join(out)
+    text, land = ''.join(out), land_name(block) if plan else ''
+    for n, (new, _) in plan.items():
+        if new != n: text = re.sub(r'(= R\w* "%s(?:/|\\+))%s"' % (re.escape(land), re.escape(n)), lambda x: x.group(1) + new + '"', text)
+    return text
 
 
 def kept_names(m, tmpl_text):
@@ -427,6 +440,8 @@ def scene_text(m, tmpl_text, read_scene=None):
     if m.get('command') or m.get('men'):
         wn = wl().World(wl().parse_scene(scn_rel(m), head + land + TAIL)); body = EX.nest(m, land, lambda x, z: float(wn.height([x], [z])[0]))
     top = m.get('keep', {}).get('top', {}); have = {n: (k, t) for n, k, t in ents}
+    for n in m.get('keep', {}).get('lands', {}):
+        if have.get(n, ('',))[0] != 'Landscape': raise ValueError('%s: keep: the template has no landscape %s' % (m['id'], n))
     for n, party in top.items():
         if n not in have: raise ValueError('%s: keep: the template has no %s' % (m['id'], n))
         body += retitle(have[n][1], n, party).rstrip() + '\r\n'
@@ -790,9 +805,16 @@ def check_lua(o, m):
     names.update({c['name']: 'LandConvoy' for c in m.get('columns', [])})
     if m.get('command'): names.update({n: k for n, k in nested if k == 'CommandBuilding'})   # dunkirk: the script may ask for its command building
     if m.get('keep'):
-        names.update(dict(nested))
+        names.update(dict(nested)); own_roads = {n for _, k0, b in ents if k0 == 'Landscape' for n, _, _, _ in children(b) if n in m.get('roads', {})}      # the mission's own roads for its columns (Normandy, train 8), only those that stand in the scene
         for r in sorted(set(re.findall(r'= R(?:Path|Fort|PlnShp)? "([^"]+)"', o['scn:' + m['id']]))):       # hangars and paths of the kept bases
-            if re.split(r'[\\/]', r)[-1] not in names: bad.append('N3 %s: a kept entity refers to "%s", which is not in the scene' % (m['id'], r))
+            if re.split(r'[\\/]', r)[-1] not in names and re.split(r'[\\/]', r)[-1] not in own_roads: bad.append('N3 %s: a kept entity refers to "%s", which is not in the scene' % (m['id'], r))
+    if m.get('keep'):
+        twice = collections.Counter([n for n, k, _ in ents] + [n for n, k in nested if k not in KEEP_CHILDREN])      # bigmap2: the game finds one of two, and a checkpoint gives the dead one back
+        for n in sorted(n for n, c in twice.items() if c > 1): bad.append('N3 %s: the name "%s" is there %d times in the scene' % (m['id'], n, twice[n]))
+        for land, block in [(n, b) for n, k, b in ents if k == 'Landscape']:
+            own = {n for n, _, _, _ in children(block)}
+            for n in sorted(set(re.findall(r'= R\w* "%s(?:/|\\+)([^"\\/]+)"' % re.escape(land), o['scn:' + m['id']])) - own):
+                bad.append('N3 %s: a kept entity refers to "%s" of %s, which is not there' % (m['id'], n, land))
     for n in re.findall(r'FindEntity\("([^"]+)"\)', t):
         if n not in names: bad.append('N3 %s: FindEntity("%s"): no such entity in %s' % (m['id'], n, scn_rel(m)))
     for lst, var in re.findall(r'for _, \w+ in ipairs\(\{([^{}]*)\}\) do\s[^\n]*?(?:\n[^\n]*?)?FindEntity\((\w+)\)', t):   # ng2_balance: a list of names looked up in a loop
@@ -1221,6 +1243,12 @@ def p_plane_class(o): _okin(o, 'PlaneClasses : KamikazeZero ', 'PlaneClasses : K
 def p_plane_count(o): _okin(o, 'PlaneCount : 30 ', 'PlaneCount : 36 ')
 def p_plane_count9(o): _okin(o, 'PlaneCount :" 9"', 'PlaneCount : 9 ')
 def p_sub_on_land(o): _move(o, 'WW2OKIN', 'Threadfin', 6000, 6000)
+def _truk(o, a, b):                                                          # bigmap2: a scene of twelve landscapes
+    t = o['scn:WW2TRUK']; o['scn:WW2TRUK'] = t.replace(a, b)
+    if o['scn:WW2TRUK'] == t: raise SystemExit('plant not placed: %s' % a)
+def p_land_twice(o): _truk(o, '"Hangar_Moen"', '"Hangar_Param"')             # as the three "Multi Hangar 1" of the template: one name in two landscapes, each reference right in its own
+def p_land_ref(o): _truk(o, 'Landscape 06\\Hangar_Param', 'Landscape 06\\Multi Hangar 1')
+def p_land_ref2(o): _truk(o, 'Landscape 06\\Hangar_Param', 'Landscape 06\\Hangar_Moen')   # a name of the scene, but of another island
 def _beach():                                                               # WW2NORM: the plants of beach.py, on every mission that has a beach
     return {n: (lambda o, i=m['id'], f=f: _scn(o, i, f)) for m in MS.MISSIONS if beach.has(m) for n, f in beach.plants(m).items()}
 def _r3(): return [m["id"] for m in MS.R3_MISSIONS()][:1]
@@ -1241,6 +1269,7 @@ PLANTS = {'no_unit': p_no_unit, 'no_message_map': p_no_message_map, 'no_message'
            'nobody_there': p_nobody_there, 'north_far': p_north_far, 'sharp_corner': p_sharp_corner, 'short_sight': p_short_sight,
            **({'hidden_never': p_hidden_never} if MS.R3 else {}),
            **({'kept_extra': p_kept_extra, 'kept_ref': p_kept_ref, 'cv_class': p_cv_class, 'plane_class': p_plane_class, 'plane_count': p_plane_count, 'plane_count9': p_plane_count9, 'sub_on_land': p_sub_on_land} if any(m['id'] == 'WW2OKIN' for m in MS.MISSIONS) else {}),
+           **({'land_twice': p_land_twice, 'land_ref': p_land_ref, 'land_ref2': p_land_ref2} if any(m['id'] == 'WW2TRUK' for m in MS.MISSIONS) else {}),
            **{n: (lambda o, n=n: _scn(o, 'WW2DUNK', EX.plant(n))) for n in EX.PLANTS if any(m['id'] == 'WW2DUNK' for m in MS.MISSIONS)}, **_beach()}   # B20.12 NEWMIS3: only round 3 has hidden objectives
 
 

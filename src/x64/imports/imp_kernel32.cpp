@@ -4,6 +4,7 @@
 #ifndef __linux__
 #include "../runtime/quit.h"
 #endif
+#include "../runtime/frame_scope.h"
 #include <map>
 #include <mutex>
 #pragma comment(lib, "synchronization.lib")
@@ -40,7 +41,7 @@ static bool cs_try(G_CS* s, LONG me) {
 static void cs_enter(G_CS* s) {
     const LONG me = (LONG)GetCurrentThreadId(); if (cs_try(s, me)) return;
     for (u32 k = 0; k < 200; ++k) { if (!s->owner && cs_try(s, me)) return; YieldProcessor(); }
-    _InterlockedIncrement(&s->waiters);
+    const whose::Scope in(whose::Locks); _InterlockedIncrement(&s->waiters);   // timed only here, where another thread holds it
     for (;;) { if (cs_try(s, me)) break; LONG v = s->owner; if (v) WaitOnAddress(&s->owner, &v, 4, t_low ? 200 : INFINITE); if (g_quit && t_low) { _InterlockedDecrement(&s->waiters); quit_park(); } }
     _InterlockedDecrement(&s->waiters);
 }
@@ -136,7 +137,8 @@ IMP(kernel32, TerminateProcess, 2) {
 }
 IMP(kernel32, FatalAppExitA, 2) { gstop(&c, "FatalAppExit: %s", AP(char, 1)); }
 IMP(kernel32, SetUnhandledExceptionFilter, 1) { const u32 o = g_filter; g_filter = A(0); RET32(o); }
-IMP(kernel32, UnhandledExceptionFilter, 1) { const u32 r = A(0) ? m32(A(0)) : 0; gstop(&c, "UnhandledExceptionFilter: code %08X at %08X", r ? m32(r) : 0, r ? m32(r + 12) : 0); }
+IMP(kernel32, UnhandledExceptionFilter, 1) { const u32 r = A(0) ? m32(A(0)) : 0; const u32 at = r ? m32(r + 12) : 0; char from[24] = ""; if (at != 0xC0DE) snprintf(from, sizeof from, ", guest %08X", at);
+    gstop(&c, "UnhandledExceptionFilter: code %08X address %08X%s%s", r ? m32(r) : 0, r && m32(r) == 0xC0000005u ? m32(r + 24) : 0, fault_place().c_str(), from); }
 IMP(kernel32, IsDebuggerPresent, 0) { RET32(0); }
 IMP(kernel32, DebugBreak, 0) { gstop(&c, "DebugBreak called from %08X", m32(c.esp)); }
 IMP(kernel32, OutputDebugStringA, 1) { std::string s = A(0) ? AP(char, 0) : ""; while (!s.empty() && (s.back() == '\n' || s.back() == '\r')) s.pop_back(); glog("[debug] %s", s.c_str()); }

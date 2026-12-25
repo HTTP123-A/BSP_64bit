@@ -114,7 +114,7 @@ def of_file(rel, source):
         return []
     for pattern, _ in STRUCTURE.get(rel, ()):
         source = re.sub(pattern, lambda m: re.sub(r'"[^"]*"', '""', m.group(0)), source)
-    source = re.sub(r'\bkMissionEnd\("\w+"', 'kMissionEnd(""', source)          # own/shared/mission_end.h: the name of the entry, only in the log
+    source = re.sub(r'\b(mission_end::Registered \w+)\("[^"]*"', r'\1(""', source)          # own/shared/mission_end.h: the name of the entry, only in the log
     out = []
     for line, text, calls in literals(source):
         if any(NOT_TEXT.match(c) for c in calls) or not is_text(text):

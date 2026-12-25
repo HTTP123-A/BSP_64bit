@@ -122,24 +122,6 @@ void LoadingQueue_RetireFront(LoadingQueue* self) {
     --self->field_14;
 }
 
-// 5092E0
-void LoadingQueue_StopAndWait(LoadingQueue* self, s32 extra) {
-    exe::function_4254B0(extra, kText_GIAchievements_StopLoadingThread);
-    if (self->field_14 != 0) {
-        callVirtual(g_F8D394.get(), 6);
-        pointer<u8>(part<s32>(self->jobs->items_0, 0))[4] = 1;
-        if (self->field_14 != 0) {
-            const s32 global_CE2230 = g_CE2230;
-            do {
-                call(u32(global_CE2230), 0, {100});
-                exe::VFS_TickProviders(g_109CEEC);
-                exe::LoadingQueue_Update(self);
-            } while (self->field_14 != 0);
-        }
-        callVirtual(g_F8D394.get(), 7);
-    }
-}
-
 // 5457C0
 bool Entity_IsHostileToParty(Entity* self, s32 party) {
     if (self->side != party && party != 2) return true;
@@ -160,9 +142,6 @@ bool TMPL_Vector_ConstructN(Object_18* self, u32 arg1) {
     return true;
 }
 
-// ---- functions whose arguments come in registers
-void enter_5092E0(Cpu& c) { enterPrivate(c, 0, [&] { return LoadingQueue_StopAndWait(incoming<LoadingQueue*>(c.ecx), incoming<s32>(c.eax)); }); }
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LoadingWorkVector_Append), "auto_scene", "LoadingWorkVector_Append", GAME_MEMBER(LoadingWorkVector_Append)},
     {EXE_ROW(fn::other::BSP_LoadingQueue_SubmitWork), "auto_scene", "LoadingQueue_SubmitWork", GAME_MEMBER(LoadingQueue_SubmitWork)},
@@ -171,7 +150,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_EnqueueNativeLoadingJob), "auto_scene", "EnqueueNativeLoadingJob", GAME_MEMBER(EnqueueNativeLoadingJob)},
     {EXE_ROW(fn::other::TMPL_DwordVector_ConstructN_00505750), "auto_scene", "TMPL_DwordVector_ConstructN", GAME_MEMBER(TMPL_DwordVector_ConstructN)},
     {EXE_ROW(fn::scene::LoadingQueue_RetireFront), "auto_scene", "LoadingQueue_RetireFront", GAME_MEMBER(LoadingQueue_RetireFront)},
-    {s32(game::exe::fn::other::BSP_LoadingQueue_StopAndWait), "auto_scene", "LoadingQueue_StopAndWait", enter_5092E0},
     {EXE_ROW(fn::entity::isHostileTo), "auto_scene", "Entity_IsHostileToParty", GAME_MEMBER(Entity_IsHostileToParty)},
     {EXE_ROW(fn::other::TMPL_Vector_ConstructN_00557250), "auto_scene", "TMPL_Vector_ConstructN", GAME_MEMBER(TMPL_Vector_ConstructN)},
 };
@@ -186,4 +164,3 @@ extern "C" const x32::Fn k3a_005457C0 = GAME_MEMBER(Entity_IsHostileToParty); ex
 const bool installed = install(rows);
 }  // namespace
 }
-extern "C" const x32::Fn k3a_005092E0 = &::game::xscene5048f0e::enter_5092E0; extern "C" void k3_005092E0(x32::Cpu& c) { k3a_005092E0(c); }   // K3 direct target (batch 6: adapter of this module)

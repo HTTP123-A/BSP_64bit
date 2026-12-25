@@ -4,6 +4,7 @@ all calls, all words and the way each side ended) and fails on any kind that is 
   python -B accepted.py list BUILD [ADDRESS ...]   the kinds of a build of the judge, for triage     python -B accepted.py check BUILD     python -B accepted.py selftest
 Not seen: what lies behind the first difference in a case after the 20th of a seed (three seeds), an argument of a call behind the first accepted difference (the judge keeps none there), and the place of a word inside the game's memory pool."""
 import collections, os, re, subprocess, sys
+import judge_host
 HERE = os.path.dirname(os.path.abspath(__file__)); R = '~/bsp_ci/agents/faultsim'; SEEDS = (1, 2, 3)
 
 def marked(path=None):
@@ -87,14 +88,21 @@ def core_of(build, ssh=None):
     core_pin.require(m.group(1), ssh); return m.group(1)
 def run(build, rows, seeds=SEEDS, n=60):
     commit_of(build); core_of(build)
-    cmd = ("cd %s && for v in %s; do for s in %s; do echo $v $s; done; done | xargs -P 8 -L 1 bash -c 'D=$(mktemp -d); F=$PWD; B=$F/builds/%s; cd $D; for x in dict.txt bsp_hybrid.exe cases.txt recipes.txt zdata; do ln -s $F/$x .; done; "
-           "ORA_TRAP_HOST=1 ORA_GUARD=1 ORA_GIANT=0x8000000 ORA_MOVED=$B/moved_all.tsv FS_DATA=$F/zdata ORA_SWITCHES=$B/sw.ini JUDGE=$B ORA_KINDS=1 ORA_CASE_SHOW=$0 nice -n 10 timeout 300 $B/judge test $0 --n %d --seed $1 > $F/out/acc_%s_$0_$1.txt 2>&1; rm -rf $D'; "
-           "for v in %s; do for s in %s; do grep -a -h \"^=== case\\|^call\\|^write \\*\\|^end\\|^verdict\\|^$v\" out/acc_%s_${v}_$s.txt; done; done; rm -f out/acc_%s_*.txt" % (R, ' '.join(rows), ' '.join(map(str, seeds)), build, n, build, ' '.join(rows), ' '.join(map(str, seeds)), build, build))
+    cmd = ("cd %s && for v in %s; do for s in %s; do echo $v $s; done; done | xargs -P %d -L 1 bash -c 'D=$(mktemp -d); F=$PWD; B=$F/builds/%s; cd $D; for x in dict.txt bsp_hybrid.exe cases.txt recipes.txt zdata; do ln -s $F/$x .; done; "
+           "ORA_TRAP_HOST=1 ORA_GUARD=1 ORA_GIANT=0x8000000 ORA_MOVED=$B/moved_all.tsv FS_DATA=$F/zdata ORA_SWITCHES=$B/sw.ini JUDGE=$B ORA_KINDS=1 ORA_CASE_SHOW=$0 nice -n 5 timeout 180 $B/judge test $0 --n %d --seed $1 > $F/out/acc_%s_$0_$1.txt 2>&1; rm -rf $D'; "
+           "for v in %s; do for s in %s; do grep -a -h \"^=== case\\|^call\\|^write \\*\\|^end\\|^verdict\\|^$v\" out/acc_%s_${v}_$s.txt; done; done; rm -f out/acc_%s_*.txt" % (R, ' '.join(rows), ' '.join(map(str, seeds)), min(14, judge_host.threads()), build, n, build, ' '.join(rows), ' '.join(map(str, seeds)), build, build))
     import lua_static_prove; return lua_static_prove.ssh(cmd, timeout=3600).stdout          # the host of the other steps
+LAST = []   # what the last check() found: [(address, kind)]
+def against(prev, path):
+    """25.12: report only. Writes every difference of the last check() to path and says how many of them the installed build PREV shows as well (they are not new)"""
+    if not LAST: return ''
+    old = set(faults(parse(run(prev, sorted({a for a, _ in LAST}))), load(), sorted({a for a, _ in LAST}))) if prev else set(); new = [x for x in LAST if x not in old]
+    open(path, 'w', encoding='utf-8').write(''.join('%s\t%s\t%s\n' % ('new' if x in new else 'old' if prev else '?', *x) for x in LAST))
+    return ('%d of these %d are also in %s: %d new%s' % (len(LAST) - len(new), len(LAST), prev, len(new), ''.join('; %s %s' % x for x in new[:6])) if prev else 'no installed build to compare with') + '; all in ' + path
 def check(build):
     rows = sorted(marked())
     if not rows: return True, 'no accepted rows'
-    res = parse(run(build, rows)); bad = faults(res, load(), rows); v = collections.Counter(r[0] for r in res.values())
+    res = parse(run(build, rows)); bad = faults(res, load(), rows); LAST[:] = bad; v = collections.Counter(r[0] for r in res.values())
     return not bad, '%d rows the owner accepted judged again (%s): %d difference(s) that are not the accepted ones%s' % (len(rows), ', '.join('%s %d' % x for x in v.most_common()), len(bad), ''.join('; %s %s' % x for x in bad[:8]))
 def selftest():
     """plants: the accepted difference passes; a second fault in the same row fails: in another case, in the same case behind the accepted one, as a fault, and in a row with no difference on record"""

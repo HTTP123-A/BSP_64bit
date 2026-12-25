@@ -1,16 +1,17 @@
 """auto_gate.py [--loop] [--once B10.NN] : the fault-sim pre-flight runs by itself on every new package (16.12 fault-sim agent 4; owner: the sim is the
 main gate, the Lenovo only flies 5-10 min per build). Reads lane B's g2_status.txt for package lines ("B10.NN packaged ... <tree>_wt ... <9-hex rev>"),
 and for each package not yet gated: gate.py --tree C:\\BSP\\<tree>_wt --rev <rev> --switches <pkg>\\BSP64\\bin\\clean\\replace.ini (FAST: changed rows + open
-rows + sample against the previous gated build, see fastlist.py; a40 as the main shard). Posts ONE line to g2_status.txt:
+rows against the installed build, see fastlist.py; on the judge machine, judge_host.py). Posts ONE line to g2_status.txt:
   [fault-sim gate B10.NN hh:mm] PASS|FAIL (steps) wall N s, NEW rows ..., report faultsim_data\\gate\\g_<rev>.txt
 Done builds: faultsim_data\\gate\\auto_done.txt (delete a line to gate it again). --loop: checks every 5 min; pid in faultsim_data\\gate\\auto_gate.pid (a second
 --loop refuses while it lives); stop = create faultsim_data\\gate\\auto_gate.STOP (checked every 5 min, removed on exit) or kill the pid. Runs on WINDOWS: gate.py needs the
-local trees (git archive, abi_check) and g2_status.txt; big only runs the shards. Start detached: see FAULT_SIM_PLAN.md "auto_gate"."""
+local trees (git archive, abi_check) and g2_status.txt; the judge machine only runs the shards. Start detached: see FAULT_SIM_PLAN.md "auto_gate"."""
 _OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, re, sys, time, subprocess
-HERE = os.path.dirname(os.path.abspath(__file__)); SUB = _OPS + r'\agents\sub'
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); SUB = _OPS + r'\agents\sub'
 ST = SUB + r'\g2_status.txt'; DONE = SUB + r'\faultsim_data\gate\auto_done.txt'
-HOSTS = os.environ.get('GATE_HOSTS', 'a40:84,big:14,pctest:4')
+import judge_host
+HOSTS = os.environ.get('GATE_HOSTS') or 'local:%d' % judge_host.threads()
 def packages():
     out = {}
     for l in open(ST, encoding='utf-8', errors='replace'):
@@ -55,17 +56,17 @@ def gate1(b, tree, rev):
     if not os.path.exists(sw): sw = None
     cmd = [sys.executable, '-B', os.path.join(HERE, 'gate.py'), '--tree', T, '--rev', rev, '--hosts', HOSTS] + (['--switches', sw] if sw else [])
     r = subprocess.run(cmd, capture_output=True, text=True, errors='replace')
-    head = next((l for l in r.stdout.splitlines() if l.startswith('fault sim gate')), (r.stdout.strip().splitlines() or ['INFRA: no output'])[-1])
+    head = next((l for l in r.stdout.splitlines() if l.startswith('fault sim gate')), (r.stdout.strip().splitlines() or ['no output'])[-1])
     rp = os.path.join(SUB, 'faultsim_data', 'gate', 'g_%s.txt' % rev)
     verdict = 'PASS' if r.returncode == 0 else 'INFRA' if r.returncode == 2 else 'FAIL'
     if r.returncode not in (0, 1, 2) or not os.path.exists(rp) or time.time() - os.path.getmtime(rp) > time.time() - t0 + 60:   # 16.12 agent 6: no fresh report = the gate tools broke, never a game FAIL
         verdict = 'INFRA'; open(rp[:-4] + '.err.txt', 'w', encoding='utf-8').write('exit %s\nstdout tail:\n%s\nstderr:\n%s\n' % (r.returncode, r.stdout[-3000:], r.stderr[-3000:]))
-        head = 'INFRA no report (exit %s): %s' % (r.returncode, (r.stderr.strip().splitlines() or ['?'])[-1][:200])
-    steps = re.search(r': (PASS|FAIL \([^)]*\))', head); u3 = next((l for l in r.stdout.splitlines() if l.startswith('U3')), '')
+        head = 'NOT RUN: the gate wrote no report (exit %s): %s' % (r.returncode, (r.stderr.strip().splitlines() or ['?'])[-1][:200])
+    steps = re.search(r': (PASS|FAIL \([^)]*\))', head); nr = re.search(r'NOT RUN.*?(?=, wall |$)', head)   # 25.12: 'INFRA' stays the word of auto_done.txt; people read NOT RUN, which parts and why
+    u3 = next((l for l in r.stdout.splitlines() if l.startswith('U3')), '')
     new = re.search(r'(\d+) NEW rows[^:(]*(?::([^()]*))?', u3)
-    missing = next((' ' + l for l in r.stdout.splitlines() if l.startswith('U4 NOT RUN:')), '')
-    post('[fault-sim gate %s %s] %s%s%s wall %.0f s%s, report faultsim_data\\gate\\g_%s.txt' % (b, time.strftime('%H:%M'), verdict,
-         (' ' + steps.group(1)[4:]) if steps and verdict == 'FAIL' else '', missing, time.time() - t0, (', U3 NEW rows %s%s' % (new.group(1), (':' + new.group(2)[:120]) if new.group(2) else '')) if new else '', rev))
+    post('[fault-sim gate %s %s] %s%s%s wall %.0f s%s, report faultsim_data\\gate\\g_%s.txt' % (b, time.strftime('%H:%M'), 'NOT RUN' if verdict == 'INFRA' else verdict,
+         (' ' + steps.group(1)[4:]) if steps and verdict == 'FAIL' else '', ' ' + (nr.group()[8:] if verdict == 'INFRA' else '+ ' + nr.group()).strip() if nr else '', time.time() - t0, (', U3 NEW rows %s%s' % (new.group(1), (':' + new.group(2)[:120]) if new.group(2) else '')) if new else '', rev))
     with open(DONE, 'a', encoding='utf-8') as f: f.write('%s %s %s %s\n' % (b, rev, verdict, time.strftime('%Y-%m-%d_%H:%M')))
 def once(only=None):
     d = done()

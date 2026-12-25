@@ -153,7 +153,3 @@ MENU = {'WW2NORM': dict(
 )}
 
 FLIGHT = dict(think='luaNorm_think', own=['Texas', 'Frankford', 'Ancon'], foe=['WN72', 'WN61'], prio=['WN72', 'WN61'], stand=5200, nomove=False)
-
-# 25.12: the columns lie in the landscape, four of five bots won; one flight stopped at 678 s in the support map of the HUD (guest fault 0000005C).
-# Set "release" in ww2_normandy.json again with it
-HELD = 'one flight of five stops in the support map, under search'

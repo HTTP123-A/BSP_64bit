@@ -16,6 +16,7 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/build/test_check_pool.py
 /tools/checks/guest_field_addr.py
 /tools/checks/msl_rule_drift.py
+/tools/checks/hud_lifetime.py --selftest
 /tools/checks/hud_group_dots.py --selftest
 /tools/checks/hud_group_dots.py
 /tools/checks/binoc_view.py --plant
@@ -59,6 +60,7 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/checks/sea_presets.py --selftest
 /tools/checks/readback_wait.py
 /tools/checks/frame_io_check.py
+/tools/checks/fixed_sleeps.py
 /tools/checks/windows_macros.py
 /tools/checks/insert_answers.py
 /tools/checks/insert_answers.py --plant
@@ -67,7 +69,9 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/checks/runtime_writes.py --plant
 /tools/checks/depth_pack.py --plant
 /tools/checks/cb_slots.py --plant
+/tools/scale_release_stage/groundbias_layer.py --selftest
 /tools/checks/depth_from_w.py --plant
+/tools/checks/shadow_plane.py
 /tools/shader_cache/static_check.py --selftest
 /tools/shader_cache/shcache.py selftest
 /tools/shader_cache/package_blobs.py selftest
@@ -114,6 +118,7 @@ EXPECTED = """/tools/build/tree_drift.py
 /tools/attack_ctl/table_check.py --selftest
 /tools/checks/arrest_check.py --selftest
 /tools/checks/mission_counts.py --selftest
+/tools/checks/mission_state.py --selftest
 /tools/checks/menu_maps.py --plant
 /tools/checks/data_limits.py --plant
 /tools/checks/row_import_blocks.py --selftest
@@ -248,6 +253,7 @@ EXPECTED = """/tools/build/tree_drift.py
 /src/x64/clean/tests/host_paths/run.py --plant
 /src/x64/clean/tests/profile_screen/run.py --plant
 /src/x64/tests/async_log/run.py
+/src/x64/tests/frame_owner/run.py
 /src/x64/clean/tests/jobs/run.py --plant
 /src/x64/clean/tests/video_menu/run.py
 /tools/build/test_unit_key.py

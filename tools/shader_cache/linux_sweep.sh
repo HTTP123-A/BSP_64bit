@@ -12,7 +12,7 @@ D="$(cd "$1" && pwd)"; GEN="$(cd "$2" && pwd)"; OC="$(cd "$3" && pwd)"; W="${4:-
 # each folder goes over as a tar of its own (no copy on this side)
 part() { local d="$1" t="$2"; shift 2; printf 'mkdir -p %s/%s && base64 -d <<"EOB" | tar -C %s/%s -xzmf - || { echo NOT SENT; exit 1; }\n' "$W" "$t" "$W" "$t"; tar -C "$d" -czf - "$@" | base64 -w 60000; printf 'EOB\n'; }
 send() { printf 'rm -rf %s\n' "$W"; part "$X64/renderer" x64/renderer src linux tests rt_vk r4core.cpp; part "$X64/d3d9" x64/d3d9 .; part "$X64/clean/linux/native_player" x64/clean/linux/native_player .
-  part "$X64/../shared" shared .; part "$GEN" gen .; part "$OC" ocean include src; part "$D" . analysis cache need.tsv; part "$H" shader_cache_tools shcache.py known_bad.txt; part "$H/../linux_pkg" linux_pkg bsppkg.py pack.py test_pkg.py; echo 'echo SENT'; }
+  part "$X64/runtime" x64/runtime async_log.h; part "$X64/../shared" shared .; part "$GEN" gen .; part "$OC" ocean include src; part "$D" . analysis cache need.tsv; part "$H" shader_cache_tools shcache.py known_bad.txt prewarm_check.py; part "$H/../linux_pkg" linux_pkg bsppkg.py pack.py test_pkg.py; echo 'echo SENT'; }
 send | bash -c "$SW_SSH" | tail -1 | grep -q SENT || { echo "LINUX SWEEP FAIL: could not send"; exit 1; }
 { printf 'W=%s; DXVK=%s; KEEP=%s; VK=%s\n' "$W" "$SW_DXVK" "$KEEP" "$SW_VK"; cat <<'R'
 cd "$W" || exit 1; mkdir -p o; renice -n 19 $$ > /dev/null
@@ -35,6 +35,8 @@ A=$(comm -23 <(keys need.tsv) <(keys need_real.tsv) | wc -l); B=$(comm -13 <(key
 echo "keys: Windows $(keys need.tsv | wc -l), Linux $(keys need_real.tsv | wc -l), only Windows $A, only Linux $B"
 ok=1; [ "$r" = 0 ] && [ "$A" = 0 ] && [ "$B" = 0 ] || { ok=0; grep -h 'CACHE MISS' real.log | head -10 | cut -c1-260; }
 python3 -B shader_cache_tools/shcache.py flight real.log --need need.tsv | tail -2 | grep -q 'FLIGHT PASS' && echo "judge on the program's log: PASS" || { ok=0; echo "judge on the program's log: FAIL"; }
+# the shaders made ahead of play are the ones the draws ask for, on real threads, with its plants (shader_prewarm_check.inl)
+python3 -B shader_cache_tools/prewarm_check.py "$W" ./sweep_linux || ok=0
 key() { awk -F'\t' -v n="$1" '$2 == n {print $1; exit}' need.tsv; }
 plant() { # name, what the log must say
   local r; r=$(go plant ${3:-analysis}); local l; l=$(grep -h 'CACHE MISS' plant.log | head -1 | cut -c16-190); local n; n=$(grep -c 'CACHE MISS' plant.log); local j; j=$(python3 -B shader_cache_tools/shcache.py flight plant.log | tail -1)

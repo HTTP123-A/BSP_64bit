@@ -68,7 +68,7 @@ IMPO(dsound, 2, 2) { RET32(0); }                                        // Direc
 namespace x32::input {
 u32 pad_get(u32 i, void* state) { return native::input::padGet(i, state); }
 u32 pad_set(u32 i, void* vibration) { return native::input::padSet(i, vibration); }   // XInputSetState -> SDL_GameControllerRumble
-void pad_enable(bool) {}
+void pad_enable(bool on) { native::input::padEnable(on); }
 void hold(bool on) { native::input::hold(on); }
 }
 #endif

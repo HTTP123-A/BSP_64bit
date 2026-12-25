@@ -25,6 +25,7 @@
 #include "aa_hooks.h"
 #include <atomic>
 #include <mutex>
+#include <shared_mutex>
 #include <string>
 #include <unordered_map>
 
@@ -82,8 +83,9 @@ Shell shellAgainstPlanes(const void* gun) {                                 // a
 }
 struct GunsInHand { const AiUnit* unit = nullptr; std::vector<Shell> shells; float time = -1.0f; };
 // the player's unit when he holds its AA group, else null; the guns are counted twice a second (they are shot away)
+GunsInHand heldGuns;
 const GunsInHand& gunsInHand() {
-    static GunsInHand g;
+    auto& g = heldGuns;
     const AiUnit* const own = playerUnit();
     const void* const view = owners::view<hot::Ref<void>>().get();
     const u32 screen = view ? read<u32>(view, kSelectionPlace) : 0;
@@ -217,26 +219,34 @@ void burst(const float* place) {
     g_puffs.add({place[0], place[1], place[2]}, ::weapons::gameTime(), settings().mostPuffs);
 }
 // the models of the planes marked in this picture: the walk over the scene (any thread) goes on drawing their smallest detail level where the game stops
-// (at some 10 pixels). Three lists in turn: a walk of the picture before may still read the last one
-std::vector<u32> g_models[3];
-std::atomic<const std::vector<u32>*> g_modelsShown{nullptr};
-void showModels(std::vector<u32>& models) {
-    static int turn = 0;
-    turn = (turn + 1) % 3;
-    std::sort(models.begin(), models.end());
-    g_models[turn] = models;
-    g_modelsShown.store(&g_models[turn], std::memory_order_release);
-}
+// (at some 10 pixels).
+// A reader can be descheduled. Rotating buffers alone gives no lifetime guarantee.
+class MarkedModels {
+    std::shared_mutex lock;
+    std::vector<u32> models;
+public:
+    void publish(std::vector<u32>& next) {
+        std::sort(next.begin(), next.end());
+        std::unique_lock guard(lock);
+        models.swap(next);
+    }
+    int level(const hot::Node& node) {
+        std::shared_lock guard(lock);
+        if (models.empty()) return -1;
+        int up = 0;
+        for (const hot::Node* n = &node; n && up < 16; n = n->parent.get(), ++up)
+            if (std::binary_search(models.begin(), models.end(), addressOf(n))) return up;
+        return -1;
+    }
+};
+MarkedModels g_marked;
 bool keepsLast(const hot::Node& node, float size, const ::game::MeshLevel& last) {
-    const std::vector<u32>* const models = g_modelsShown.load(std::memory_order_acquire);
-    if (!models || models->empty()) return false;
-    int up = 0;
-    for (const hot::Node* n = &node; n && up < 16; n = n->parent.get(), ++up)
-        if (std::binary_search(models->begin(), models->end(), addressOf(n))) {
-            static std::atomic<int> told{0};
-            if (settings().logSeconds > 0.0f && told.load(std::memory_order_relaxed) < 60 && told.fetch_add(1) < 60) x32::glog("aa_aids: model kept: node %08X, %d under the plane, size %.5f, its last level %.5f .. %.5f", addressOf(&node), up, size, last.from, last.to);
-            return true;
-        }
+    const int up = g_marked.level(node);
+    if (up >= 0) {
+        static std::atomic<int> told{0};
+        if (settings().logSeconds > 0.0f && told.load(std::memory_order_relaxed) < 60 && told.fetch_add(1) < 60) x32::glog("aa_aids: model kept: node %08X, %d under the plane, size %.5f, its last level %.5f .. %.5f", addressOf(&node), up, size, last.from, last.to);
+        return true;
+    }
     return false;
 }
 std::vector<u32> g_newModels;
@@ -268,7 +278,7 @@ void sendMarks() {
         eachKnownSquadron(own->side, [&](const Squadron* s) { eachPlane(s, [&](const AiUnit* p) { addPlane(marks, p); }); });
     }
     const std::size_t planes = marks.size();
-    showModels(g_newModels);
+    g_marked.publish(g_newModels);
     if (world && settings().puffShare > 0.0f) {
         const float now = ::weapons::gameTime(), life = settings().puffSeconds;
         const std::lock_guard<std::mutex> guard(g_puffLock);
@@ -298,6 +308,9 @@ s32 g_ownSide = -1;
 Warner g_warner;
 bool g_anew = true;                                                          // another mission: the wait for the next look ends
 void forgetMission() {
+    heldGuns = {};
+    g_newModels.clear();
+    g_marked.publish(g_newModels);
     { const std::lock_guard<std::mutex> guard(g_heldLock); g_held.clear(); }
     { const std::lock_guard<std::mutex> guard(g_puffLock); g_puffs = Puffs{}; }
     g_warner = Warner{}; g_ownSide = -1; g_anew = true;
@@ -311,7 +324,7 @@ void sensed(const detection::Pair& p, std::uint32_t senses) {                // 
 }
 bool heldByRadar(const void* target, float now) {
     const auto it = g_held.find(target);
-    return it != g_held.end() && now - it->second.time < 10.0f && (it->second.senses >> ::realism::kRadar & 1);
+    return it != g_held.end() && now >= it->second.time && now - it->second.time < 10.0f && (it->second.senses >> ::realism::kRadar & 1);
 }
 struct GuestText { s32 length; u32 text; };
 void say(const std::string& line) {                                         // behind what the mission says, never in its place
@@ -343,7 +356,7 @@ void warn() {
             eachPlane(s, [&](const AiUnit* p) { radar = radar || heldByRadar(p, now); });
             known.push_back({addressOf(s), placeAt(leader), velocityOf(leader), radar});
         });
-        std::erase_if(g_held, [&](const auto& h) { return now - h.second.time > 30.0f; });
+        std::erase_if(g_held, [&](const auto& h) { return now < h.second.time || now - h.second.time > 30.0f; });
     }
     const Report r = g_warner.step(now, placeAt(own), known, settings().warn);
     if (!r.any) return;

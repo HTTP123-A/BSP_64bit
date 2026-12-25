@@ -1,3 +1,4 @@
+#include "own/shared/mission_end.h"
 #include "own/camera_input/lens.h"
 // formation_view.cpp - zoom and pan of the formation screen (HudFormationScreen, Orders > Formations), B20.11 deployzoom. The math is
 // formation_view.h; this file runs it in the game:
@@ -36,6 +37,7 @@ struct State {
     std::chrono::steady_clock::time_point seen{};
 };
 State g;
+const ::game::mission_end::Registered kViewEnd("formation view", nullptr, +[] { g = {}; });
 
 u32 guiManager() { return call<u32>(::game::exe::fn::gui::managerOf, 0); }
 void cursor(float& x, float& y) { const u32 m = guiManager(); x = fld<float>(m, 0x5C); y = fld<float>(m, 0x60); }

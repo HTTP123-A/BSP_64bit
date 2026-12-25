@@ -10,6 +10,7 @@
 #include <atomic>
 #include <functional>
 #include <mutex>
+#include "own/shared/mission_end.h"
 #include "game_calls.h"
 #include "scale_fire.h"
 #include "world_ground.h"
@@ -83,6 +84,7 @@ class Memory {
     static bool isNear(const Vec3& a, const Vec3& b, float metres) { return length2(a - b) < metres * metres; }
     Kept* bucketOf(const Gun* gun) { return &rows[(std::hash<const Gun*>{}(gun) * 0x9E3779B97F4A7C15ull >> 54) * kEach]; }   // 10 bits: kGuns
 public:
+    void clear() { std::lock_guard g(lock); rows.fill(Kept{}); }
     bool find(const Gun* gun, const Vec3& from, const Vec3& to, float now, Kept* out, bool* wasUp) {
         std::lock_guard g(lock);
         Kept* const b = bucketOf(gun);
@@ -119,6 +121,7 @@ public:
     }
 };
 inline Memory& memory() { static Memory m; return m; }
+inline const ::game::mission_end::Registered kMissionEnd("gun paths", nullptr, +[] { memory().clear(); });
 
 // for the judge of a flight: the first lines of each way
 inline void tell(const Gun* gun, const ha::Choice& c, double way, float up) {

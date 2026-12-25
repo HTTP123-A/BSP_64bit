@@ -75,16 +75,18 @@ Compiler block `"mk"` (redesign files only; `mk.py new` writes it):
            //   ring road, SpawnNew; a scenario then takes "bot": seconds a player needs (tests/mock_engine.lua, LAND.bot, lists the fields)
            // "random": "damage" = the random runs hit instead of sinking at one blow (a duel of a few ships);
            // "scenarios": {"win_port": {"want": "won", "hits": [{"unit", "from": s, "per_min": 0.1, "floor": 0.5}], "go": [{"unit", "at": s, "to": name | [x, z], "stop": m}]}}
+           //   "sink": [30, 300] = seconds at which the unit the player holds is lost
            //   own scenarios: hull lost per minute from second `from` down to `floor` (0 = sunk), and courses; for rules that read the hull
   "flight": {"stand": 4500, "retire": 0.25, "prio": ["Exeter"], "prio_until": "ExeterOut", "go": {"stage": 3, "to": "OpenSea"}}   // optional: how the
            // flight tail plays a mission without bases (flights/mk_tail.lua): distance, hull at which a ship leaves, first target until Mission.<field>, the way out
 },
 "rules": {"fields": {"SpeeHp": "text for the reader"}, "break_off_hull": 0.65, "spee_band": [5500, 8000]},   // optional: every entry but "fields" goes into the
            // script as MK.rules.<name>; C3 fails when the script reads one that is not here, or never reads one that is
-"release": true,                            // mk_stage.py (layer missionkit) puts this mission into the release data
+"release": true,                            // mk_stage.py (layer missionkit) puts this mission into the release data; mk_compile.py writes LoadMessageMap("mkdlg", N) into its script, N = its place among the released ones (never by hand)
 "briefing": {"hiddenHints": [{"en": "...", ...}], "hints": [...]}   // optional; the objective lines come from "objectives"
 ```
 
+An order is given once, when its stage starts: a group that comes as a wave of that stage or a later one is not there yet and needs its own `path` and `mode` (V3 `order_before_wave`).
 Stage orders and waves beyond the example above: `orders: [{"group", "path", "mode": "circle"|"simple"} | {"group", "follow", "offset": [dx, dz]} |
 {"group", "path", "wait_for": escort group, "margin": m, "max_hold": 900, "text"}]`; waves take `difficulty: [1, 2]`, `min_enemy_dist`, `max_delay`, `on_spawn`;
 a wave still comes at its time when its stage ended earlier, unless the stage has `"call_off": true`: then its waves that have not come when it ends stay away (log

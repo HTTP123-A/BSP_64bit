@@ -1,15 +1,15 @@
-# shard.sh TAG JUDGE LIST [HOSTS] [-- orabatch options]: fault sim on several Ubuntu machines at once (runs on big, in ~/bsp_ci/agents/faultsim).
+# shard.sh TAG JUDGE LIST [HOSTS] [-- orabatch options]: fault sim on the judge machine (gate/judge_host.py; in ~/bsp_ci/agents/faultsim), and on others it can reach.
 #   TAG    name of the run: results in out/TAG/ (res.tsv = one line per row from every host, res.fs = heap findings, hosts.tsv = host, rows, threads, seconds)
-#   JUDGE  a judge binary linked -static (build_judge.sh makes one per build): the same file runs on big (glibc 2.39) and pctest / a40 (2.35)
+#   JUDGE  a judge binary linked -static (build_judge.sh makes one per build): the same file runs on every machine whatever its glibc
 #   LIST   rows, one address a line
-#   HOSTS  big:14,pctest:6,a40:24 (default). The rows are cut in parts as large as each host's threads. Rules of the hosts, kept here:
-#          big     nice 19, at most 14 threads (2 left for others)
+#   HOSTS  local:16 (default). The rows are cut in parts as large as each host's threads. Rules of the hosts, kept here:
+#          local   the machine this runs on: nice 19, at most LOCAL_MAX threads (16). 25.12: the label 'big' is refused: the owner plays there, nothing of ours runs on it
 #          pctest  nice 19, at most 4 of its 8 threads (PCTEST_MAX; the Linux host gate needs the rest), folder ~/bsp_ci/agents/faultsim_shard
 #          a40     shared server: nice 19, at most 100 threads (A40_MAX; owner 16.12), no more than (112 - load - 8) and 1 per 2 GB of free memory; only ~/bsp_farm (here ~/bsp_farm/bspfs)
 #   env    CAPFILE=flight captures (cut per chunk by capsplit.py), SWITCHES=replace.ini of the build (the judge keeps the body the game runs), GUARD=0 (no guarded heap), GIANT=N (default 0x8000000: a case where the exe asks the heap for a block of N bytes or more is dropped, counted '|giant', 18.12 heapfree: such a made-up size cannot exist in the game and the exe's malloc fails there while the judge's hook hands the C++ a block), N=cases a row (80), T=timeout a row (300 s)
 # Every host gets one bundle (judge, orabatch.py, the exe, dict, cases, recipes, zdata, the switches) by rsync from big; nothing else is touched there.
 cd ~/bsp_ci/agents/faultsim || exit 2
-TAG=$1; JUDGE=$(readlink -f "$2"); LIST=$(readlink -f "$3"); HOSTS=big:14,pctest:6,a40:24; shift 3
+TAG=$1; JUDGE=$(readlink -f "$2"); LIST=$(readlink -f "$3"); HOSTS=local:16; shift 3
 if [ $# -gt 0 ] && [ "$1" != "--" ]; then HOSTS=$1; shift; fi
 [ "$1" = "--" ] && shift
 MORE=; if [ $# -gt 0 ]; then printf -v MORE ' %q' "$@"; fi
@@ -44,7 +44,8 @@ if [ -n "$ORA_CAPTURE" ]; then
   done
   CAPS=${CAPS#,}
 fi
-dir_of() { case $1 in big) echo $HOME/bsp_ci/agents/faultsim/$O/run_big;; pctest) echo bsp_ci/agents/faultsim_shard/$TAG;; a40) echo bsp_farm/bspfs/$TAG;; esac; }
+case ",$HOSTS" in *,big:*) die "'big' is the owner's play machine: no judge runs there (use local:N)";; esac
+dir_of() { case $1 in local) echo $HOME/bsp_ci/agents/faultsim/$O/run_local;; pctest) echo bsp_ci/agents/faultsim_shard/$TAG;; a40) echo bsp_farm/bspfs/$TAG;; esac; }
 A40_SSH="${A40_SSH:-$(cat ~/.bsp_a40_alias 2>/dev/null || echo a40)}"   # ssh alias of the a40 host: kept off the tree (~/.bsp_a40_alias on big)
 ssh_of() { case $1 in pctest) echo pctest;; a40) echo "$A40_SSH";; esac; }
 # threads now: a40 by its load
@@ -53,8 +54,8 @@ for hc in ${HOSTS//,/ }; do h=${hc%%:*}; c=${hc##*:}
   if [ $h = a40 ]; then g=$(ssh -o ConnectTimeout=10 "$A40_SSH" 'bash ~/bsp_farm/bin/disk_guard.sh shard' 2>&1 < /dev/null) || { echo "a40 left out: $(echo "$g" | tail -1)"; continue; }; fi   # 23.12 disk guard (tools/a40/disk_guard.sh): bspfs/ folders untouched 2 days go, then >= 40 GB free on the A40's shared /E
   if [ $h = a40 ]; then l=$(ssh -o ConnectTimeout=10 "$A40_SSH" "cut -d' ' -f1 /proc/loadavg" 2>/dev/null | cut -d. -f1); [ -z "$l" ] && { echo "a40 not reachable: left out"; continue; }; m=$(ssh -o ConnectTimeout=10 "$A40_SSH" "awk '/MemAvailable/ {print int(\$2/1048576)}' /proc/meminfo" 2>/dev/null); f=$((112 - l - 8)); [ $f -lt $c ] && c=$f; [ $c -gt ${A40_MAX:-100} ] && c=${A40_MAX:-100}; [ -n "$m" ] && [ $((m / 2)) -lt $c ] && c=$((m / 2)); [ $c -lt 1 ] && { echo "a40 busy (load $l, $m GB free): left out"; continue; }; fi   # owner 16.12: up to 100 cores, 2 GB per judge worker, back off under the other users' load
   if [ $h = pctest ]; then ssh -o ConnectTimeout=10 pctest true 2>/dev/null || { echo "pctest not reachable: left out"; continue; }; [ $c -gt ${PCTEST_MAX:-4} ] && c=${PCTEST_MAX:-4}; fi   # 4 of 8: the Linux host gate runs there too (its CPU alarms)
-  if [ $h = big ] && [ -d ~/bsp_ci/playguard ]; then g=$(python3 -B ~/bsp_ci/playguard/playing_linux.py --quiet --ensure-watcher 2>&1); [ $? = 1 ] || { echo "big left out: $(echo "$g" | tail -1)"; continue; }; fi   # 23.12 play guard: only "nobody plays" (exit 1) lets work start on the owner's desktop
-  [ $h = big ] && [ $c -gt 14 ] && c=14
+  if [ $h = local ] && [ -d ~/bsp_ci/playguard ]; then echo "local left out: this machine has a play guard, somebody plays here"; continue; fi
+  [ $h = local ] && [ $c -gt ${LOCAL_MAX:-16} ] && c=${LOCAL_MAX:-16}
   [ $c -lt 1 ] && { echo "$h: no free threads now: left out"; continue; }
   CAP[$h]=$c; TOT=$((TOT + c)); done
 [ $TOT -gt 0 ] || { echo "shard: no host"; exit 2; }
@@ -67,7 +68,7 @@ if [ "${PLAN:-1}" = 1 ] && [ -f plan.py ]; then python3 plan.py $O $RT ${HL#,}; 
 TRAPENV=$(grep -q "trap=1" "$JUDGE.cmd" 2>/dev/null && echo ORA_TRAP_HOST=1)   # a trap judge (build_judge.sh default since 16.12 late) is armed
 ENVS="$TRAPENV ORA_GIANT=${GIANT:-0x8000000} ORA_TIMES=\$PWD/times.tsv ORA=\$PWD/judge JUDGE=\$PWD FS_DATA=\$PWD/zdata ${SWITCHES:+ORA_SWITCHES=\$PWD/sw.ini} ${CAPS:+ORA_CAPTURE=$CAPS} $([ "${GUARD:-1}" = 1 ] && echo 'ORA_GUARD=1 ORA_FS_OUT=$PWD/res.fs')"
 run_one() { h=$1; c=${CAP[$h]}; d=$(dir_of $h); s=$(ssh_of $h); a=$(date +%s); n=0; rows=0
-  if [ $h = big ]; then mkdir -p $d && cp -al $B/. $d/ 2>/dev/null || rsync -a $B/ $d/; else ssh $s "mkdir -p $d" && rsync -a $B/ $s:$d/ || return; fi
+  if [ $h = local ]; then mkdir -p $d && cp -al $B/. $d/ 2>/dev/null || rsync -a $B/ $d/; else ssh $s "mkdir -p $d" && rsync -a $B/ $s:$d/ || return; fi
   own=; [ -f $O/own_$h ] && own=$O/q/$(cat $O/own_$h)
   # 16.12 agent 7: a host takes SEVERAL chunks at once (guided: PER=10 rows a thread, at most 1/(2*hosts) of what is left) and runs them as ONE orabatch: a 120-row chunk on a40's 100 threads waited for its slowest row (100 s) every time
   NH=${#CAP[@]}; first=1
@@ -80,15 +81,16 @@ run_one() { h=$1; c=${CAP[$h]}; d=$(dir_of $h); s=$(ssh_of $h); a=$(date +%s); n
     fi
     [ ${#QS[@]} = 0 ] && break
     k=$(basename ${QS[0]})m${#QS[@]}; M=$O/m_$k.lst; cat ${QS[@]} > $M; MC=; for q in ${QS[@]}; do [ -f $q.cap ] && MC="$MC $q.cap"; done; [ -n "$MC" ] && cat $MC > $O/m_$k.cap
-    cmd="cd $d && rm -f res.tsv res.fs times.tsv && cp part_$k.lst part.lst && env $ENVS $EXTRA nice -n 19 python3 orabatch.py --list part.lst -j $c --timeout ${T:-300} --n ${N:-80} --tol 1e-5 --out res.tsv $MORE > run.log 2>&1"
+    cmd="cd $d && rm -f res.tsv res.fs times.tsv && cp part_$k.lst part.lst && env $ENVS $EXTRA nice -n ${NICE:-19} python3 orabatch.py --list part.lst -j $c --timeout ${T:-300} --n ${N:-80} --tol 1e-5 --out res.tsv $MORE > run.log 2>&1"
     CE=; [ -n "$MC" ] && CE="ORA_CAPTURE=\$PWD/part_$k.cap"; cmd=${cmd/env /env $CE }
-    if [ $h = big ]; then cp $M $d/part_$k.lst && { [ -n "$MC" ] && cp $O/m_$k.cap $d/part_$k.cap; true; } && bash -c "$cmd"; cp $d/res.tsv $O/r_$k.tsv 2>/dev/null; cp $d/res.fs $O/r_$k.fs 2>/dev/null; cp $d/times.tsv $O/r_$k.times 2>/dev/null
+    if [ $h = local ]; then cp $M $d/part_$k.lst && { [ -n "$MC" ] && cp $O/m_$k.cap $d/part_$k.cap; true; } && bash -c "$cmd"; cp $d/res.tsv $O/r_$k.tsv 2>/dev/null; cp $d/res.fs $O/r_$k.fs 2>/dev/null; cp $d/times.tsv $O/r_$k.times 2>/dev/null
     else rsync -a $M $s:$d/part_$k.lst && { [ -n "$MC" ] && rsync -a $O/m_$k.cap $s:$d/part_$k.cap; true; } && ssh $s "$cmd"; rsync -a $s:$d/res.tsv $O/r_$k.tsv 2>/dev/null; rsync -a $s:$d/res.fs $O/r_$k.fs 2>/dev/null; rsync -a $s:$d/times.tsv $O/r_$k.times 2>/dev/null; fi
     n=$((n + 1)); rows=$((rows + $(wc -l < $M))); done
   echo -e "$h\t$rows rows\t$n chunks\t$c threads\t$(( $(date +%s) - a )) s" >> $O/hosts.tsv; }
 for h in "${!CAP[@]}"; do run_one $h & done; wait
+[ -n "$KEEP_RUN" ] || rm -rf $O/b $O/run_local   # 25.12: the bundle and the run folder (a judge of 230 MB, captures) go, the results stay
 cat $O/r_*.tsv 2>/dev/null | sort > $O/res.tsv; cat $O/r_*.fs 2>/dev/null > $O/res.fs
 cat $O/r_*.times 2>/dev/null | python3 -c "import sys,os; f='$RT'; d=dict(l.split()[:2] for l in open(f)) if os.path.exists(f) else {}; d.update(l.split()[:2] for l in sys.stdin if len(l.split())>=2); open(f,'w').write(''.join('%s\\t%s\\n'%x for x in sorted(d.items())))"   # row times for the next plan
 echo "== shard $TAG: $N_ROWS rows on ${!CAP[*]} ($TOT threads), wall $(( $(date +%s) - t0 )) s"; sort $O/hosts.tsv
 echo "verdicts: $(cut -f4 $O/res.tsv | sort | uniq -c | sort -rn | awk '{printf "%s %s, ", $2, $1}')missing $((N_ROWS - $(wc -l < $O/res.tsv)))"
-echo "heap findings only in our C++: $(grep -c '	CPP	' $O/res.fs 2>/dev/null || echo 0)"
+echo "heap findings only in our C++: $(grep -c '	CPP	' $O/res.fs 2>/dev/null || true)"

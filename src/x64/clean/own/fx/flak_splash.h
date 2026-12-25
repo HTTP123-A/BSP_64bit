@@ -90,7 +90,6 @@ inline int rowFor(const Settings& s, Kind kind, const Entry& e, bool farOne) {
 // ---- the pools: fixed slots, each the start, end and effect user of one live burst / splash
 constexpr int kMostSlots = 256;
 constexpr float kStale = 90.0f;                                        // an end farther ahead than any life: a slot of an earlier mission
-constexpr float kClockBack = 1.0f;                                     // the game clock went back this far: a new mission (or a load)
 struct Slot { float start = 0.0f, end = 0.0f; uint32_t handle = 0, gen = 0; bool farOne = false; };
 struct PoolState {
     Slot slots[kMostSlots];
@@ -132,7 +131,7 @@ inline int capOf(int cap) {
 }
 inline Scan sweep(PoolState& p, int cap, float now, Released& out) {
 #if FLAK_SPLASH_PLANT != 3
-    if (p.lastNow >= 0.0f && now + kClockBack < p.lastNow) freeAll(p, out);   // the clock went back without a mission's end (forgetPool has done it then)
+    if (p.lastNow >= 0.0f && now < p.lastNow) freeAll(p, out);   // the clock went back without a mission's end (forgetPool has done it then)
 #endif
     p.lastNow = now;
     Scan c;

@@ -301,13 +301,14 @@ BaseState* stateOf(AirBase* base) {
     return &b;
 }
 size_t g_testNext = 0;
+float g_testLog = 0.0f;
 const AirBase* g_testBase = nullptr;
 const mission_end::Registered kMissionEnd("airgroup", nullptr, +[] {        // the clock runs on over RESTART MISSION, "time ran back" does not see it
     const std::lock_guard<std::recursive_mutex> hold(g_basesLock);
     g_bases.clear();
     g_testBase = nullptr;
+    g_testNext = 0; g_testLog = g_lastTime = 0.0f;
 });
-float g_testLog = 0.0f;
 void testActions(AirBase* base, BaseState& b, float t);
 void watchSlots(AirBase* base) {
     BaseState* b = stateOf(base);
@@ -397,7 +398,7 @@ int panelOf(AirBase* base, BaseState& b, std::string* lines, int most, bool* mes
     lines[n++] = playerText("Hangar %1 F / %2 B / %3 T", {std::to_string(hangar[0]), std::to_string(hangar[1]), std::to_string(hangar[2])});
     lines[n++] = playerText("Outside %1 / %2   crew %3   target %4",
                             {std::to_string(call<s32>(::game::exe::fn::planes::committed, base)), std::to_string(base->mostPlanes), crew, targetName(tk)});
-    const bool said = t - b.messageAt < 8.0f && n < most;
+    const bool said = t >= b.messageAt && t - b.messageAt < 8.0f && n < most;
     if (said) lines[n++] = b.message;
     if (message) *message = said;                                            // the last line is what happened, not the state
     return n;
@@ -424,7 +425,7 @@ void testActions(AirBase* base, BaseState& b, float t) {
         x32::glog("airgroup: TEST action %d at %.1f s", settings().test[g_testNext].second, t);
         act(base, b, settings().test[g_testNext++].second);
     }
-    if (t - g_testLog < 20.0f) return;
+    if (t >= g_testLog && t - g_testLog < 20.0f) return;
     g_testLog = t;
     std::string lines[12];
     const int n = panelOf(base, b, lines, 12);

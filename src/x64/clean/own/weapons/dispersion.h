@@ -15,6 +15,7 @@
 // All errors are clamped to +-3 sigma. [realism] dispersion=0 = the game as before.
 #pragma once
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -57,9 +58,13 @@ inline float torpedoGyroError(const Settings& s, float u1, float u2) {
 }
 // our own number stream for the torpedoes (made by the host only: gun_fire.h isMadeByHost)
 inline float nextUnit() {
-    static uint32_t state = kStreamStart;
-    state = mixed(state + kGoldenStep);
-    return unitOf(state);
+    // Host authority does not serialize gun jobs. Each draw advances the stream once.
+    static std::atomic<uint32_t> state{kStreamStart};
+    uint32_t prior = state.load(std::memory_order_relaxed), next;
+    do {
+        next = mixed(prior + kGoldenStep);
+    } while (!state.compare_exchange_weak(prior, next, std::memory_order_relaxed));
+    return unitOf(next);
 }
 #ifndef BSP_DISPERSION_NO_INI
 inline const Settings& settings() {                                            // [realism] of bsp_ultra.ini, once

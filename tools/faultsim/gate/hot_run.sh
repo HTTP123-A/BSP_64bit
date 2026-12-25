@@ -9,7 +9,7 @@ TRAPENV=$(grep -q "trap=1" "$b/judge.cmd" 2>/dev/null && echo ORA_TRAP_HOST=1)
 rm -f out/hotcov_${REV}_s*.tsv
 i=0; for s in $SEEDS; do i=$((i+1))
   env $TRAPENV ORA_GIANT=0x8000000 ORA=$b/judge JUDGE=$b FS_DATA=$PWD/zdata ORA_SWITCHES=$b/sw.ini $([ -f $b/moved_all.tsv ] && echo ORA_MOVED=$b/moved_all.tsv) ORA_GUARD=1 ORA_FS_OUT=/dev/null \
-    nice -n 19 python3 orabatch.py --list $LIST -j $JOBS --timeout 120 --n 40 --seed $s --tol 1e-5 --out out/hotcov_${REV}_s${i}_$s.tsv > /dev/null 2>&1 &
+    nice -n ${NICE:-19} python3 orabatch.py --list $LIST -j $JOBS --timeout 120 --n 40 --seed $s --tol 1e-5 --out out/hotcov_${REV}_s${i}_$s.tsv > /dev/null 2>&1 &
   [ "${PAR:-0}" = 1 ] || wait   # PAR=1 (the confirm run of a few rows): all seeds at once
 done; wait
 cat out/hotcov_${REV}_s*.tsv > out/hotcov_$REV.tsv; echo "hot_run $REV: $(wc -l < out/hotcov_$REV.tsv) lines, seeds $SEEDS"

@@ -3647,7 +3647,7 @@
 005071B0	auto_menu	function_5071B0
 005072C0	auto_mixed	TacticalLibraryPreview_OnModelLoaded
 00509190	gui_cpp	LoadingQueue_Update
-005092E0	auto_scene	LoadingQueue_StopAndWait
+005092E0	files_loading_queue	stopAndWait
 00509390	auto_menu	TMPL_Rec6CVector_InsertN
 005096B0	auto_menu	function_5096B0
 005096E0	shared_library	fillByCopy

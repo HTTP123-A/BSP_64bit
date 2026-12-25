@@ -126,19 +126,17 @@ inline const Vec3* freshWorldPosition(Entity* entity) {
 // markers of vanished units go, the others are put at their units' places
 inline void placeMarkers(HudSupportManagerScreen* self) {
     MarkerMap* const map = &self->markers;
-    for (MarkerIterator it(map); it.node != map->head; it.next()) {
-        if (it.node->unit->gone == 0) continue;
-        // the game steps behind the erased marker and then once more, so the next one is not looked at; harmless: all markers were made just now from units without gone
-        MarkerIterator behind = it;
-        behind.next();
+    for (MarkerIterator it(map); it.node != map->head;) {
+        MarkerIterator current = it;
+        it.next();  // Save the successor once, before erasing even the last node.
+        if (current.node->unit->gone == 0) continue;
         uint32_t unused[2];
-        game::eraseUnitMarker(map, &unused[0], it.map, it.node);
-        it = behind;
+        game::eraseUnitMarker(map, &unused[0], current.map, current.node);
     }
     game::hudSupportManagerSyncCursorIterators(self);
     for (MarkerIterator it(map); it.node != map->head; it.next()) {
         MarkerNode* const node = it.node;
-        setState(node->marker, node->unit == self->selectedNode->unit ? 0 : 1);
+        setState(node->marker, self->selectedNode != self->newUnits.head && node->unit == self->selectedNode->unit ? 0 : 1);
         setVisible(node->marker, 1);
         const Vec3* const place = freshWorldPosition(node->unit);
         Vec2 onMap;

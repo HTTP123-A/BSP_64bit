@@ -14,10 +14,19 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <set>
 #include <string>
+
+namespace ultra { void Log(const char*, ...); }
 
 namespace game::xmenua9da60e {
 namespace {
+// a key no table has reaches the player as it is written: one log line for each (the flight judge reads it)
+void reportKey(const char* bytes, s32 length) {
+    static std::set<std::string> told;   // the menu and the HUD resolve texts on the game thread only
+    if (length <= 0 || !::text::looksLikeKey(bytes, static_cast<size_t>(length)) || told.size() >= 200) return;
+    if (told.emplace(bytes, static_cast<size_t>(length)).second) ultra::Log("TEXT KEY without a text, shown to the player: %.*s", static_cast<int>(length), bytes);
+}
 // the node of L.<hash> in the table of texts, 0 = none (the text at node + 8, as the game's own find)
 s32 literalText(Localization* self, s32 length, s32 characters) {
     if (!self || length <= 0 || characters == 0) return 0;
@@ -100,6 +109,7 @@ void Localization_ResolveKey(Localization* self, WideString* wideString, String*
                     else if (find == 0) {
                         s32 value3 = at<s32>(&string2, 12);
                         if (value3 == 0) value3 = game::exe::var::data::data_F8BC54;
+                        else reportKey(pointer<char>(value3), at<s32>(&string2, 8));
                         exe::WideString_ConstructFromCString(&wideString2, value3);
                         exe::WideString_Append(wideString, &wideString2);
                         exe::WideString_Destruct(&wideString2);

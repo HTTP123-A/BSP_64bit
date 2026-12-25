@@ -18,6 +18,7 @@
 #include "attack_ctl_rows.h"
 #include "attack_ctl_table.h"
 #include "own/shared/attack_trace.h"
+#include "own/shared/mission_end.h"
 #include "own/shared/game.h"
 #include "own/shared/owners.h"
 #include "own/shared/exe_frame.h"
@@ -113,6 +114,10 @@ template <class T> T* fresh(T* thing) {
 struct Memo { float time, x, z, vx, vz, h0; };
 std::mutex memoLock;
 std::unordered_map<const TorpedoTask*, Memo>& memos() { static std::unordered_map<const TorpedoTask*, Memo> m; return m; }
+const ::game::mission_end::Registered kMissionEnd("torpedo run", nullptr, +[] {
+    std::lock_guard<std::mutex> hold(memoLock);
+    memos().clear();
+});
 
 struct GroundAsk { Vec3 point; float ground; };                             // planes::groundHeight's point and answer, on the game's stack
 

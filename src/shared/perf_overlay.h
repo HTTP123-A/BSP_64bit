@@ -275,7 +275,7 @@ struct Overlay::Impl {
     bool keyWas = false;
     // sampler thread
     std::mutex mu; Snapshot snap; uint32_t seenSeq = 0;
-    ProcWatch proc[2]; DWORD gpuPid = 0;
+    ProcWatch proc[2]; std::atomic<DWORD> gpuPid{0};
     HANDLE hideEv = nullptr;   // DX11 11/12: Local\BSP_PERF_HIDE (manual reset), set by screen_grab.ps1: no panel on screen grabs
     std::thread th; HANDLE wake = nullptr; std::atomic<bool> quit{false};
     Pdh pdh; bool pdhTried = false; double pdhOpenMs = 0;
@@ -330,7 +330,8 @@ struct Overlay::Impl {
         if (cfg.pdh) {
             if (!pdhTried) { pdhTried = true; pdh.open(); const long long to = qpcNow(); pdhOpenMs = 1000.0 * (to - t1) / qpcFreq(); t1 = to; }   // PdhAddCounter: ~0.8 s once
             double a = -1, b = -1, c = -1;
-            if (pdh.read(gpuPid ? gpuPid : GetCurrentProcessId(), a, b, c)) { s.gpuPct = a; s.gpu3dPct = b; s.gpuAllPct = c; }
+            const DWORD pid = gpuPid.load();
+            if (pdh.read(pid ? pid : GetCurrentProcessId(), a, b, c)) { s.gpuPct = a; s.gpu3dPct = b; s.gpuAllPct = c; }
             s.pdhOk = pdh.ok;
         }
         const long long t2 = qpcNow();

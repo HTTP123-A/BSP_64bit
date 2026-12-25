@@ -7,6 +7,7 @@ mkdir -p bin bsp_ci/agents/faultsim/zdata
 cat > bin/ssh <<'EOF'
 #!/bin/bash
 case ${!#} in
+  *disk_guard.sh*) exit 0;;   # 23.12: shard.sh asks the A40 for room first
   *loadavg*) echo 1;;
   *MemAvailable*) echo 64;;
   *) cd "$HOME" && env -i HOME="$HOME" PATH="$PATH" bash -c "${!#}";;
@@ -46,11 +47,13 @@ EOF
 export ORA_PRESET='F8791C|=1,1090AA8?=0D001FF0'
 for k in ORA_TWIN ORA_CASE_SHOW ORA_CALLMATCH ORA_FAST ORA_GIANT ORA_GUARD ORA_TRAP_HOST ORA_EDGE ORA_CMP_EDGE ORA_ABS_EPS ORA_BUDGET ORA_ALARM_MS; do export "$k=value $k"; done
 for k in ORA_MOVED ORA_ONLY ORA_SWITCHES ORA_EXE ORA_CASES ORA_CAPTURE; do export "$k=input file"; done
-for h in big pctest a40; do
+for h in local pctest a40; do
   bash "$1" "$h" judge list "$h:1" -- --seed 731 > log
   grep -qx verified "out/$h/res.tsv" || { cat log; exit 1; }
   echo "$h ORA and --seed ok"
 done
+if bash "$1" play judge list big:14 > log 2>&1; then exit 1; fi
+grep 'play machine' log
 if ORA_UNKNOWN=1 bash "$1" unknown judge list > log 2>&1; then exit 1; fi
 grep ORA_UNKNOWN log
 if ORA_MOVED=missing bash "$1" missing judge list > log 2>&1; then exit 1; fi

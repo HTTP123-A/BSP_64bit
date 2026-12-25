@@ -725,8 +725,11 @@ namespace {
 struct Tested { float start; Point goal; float best; u8 done; u16 id; s32 cls; s32 groundsAtStart; };
 std::unordered_map<const void*, Tested>& tested() { static auto& t = *new std::unordered_map<const void*, Tested>; return t; }
 float g_nextRound = 30.0f;
-const mission_end::Registered kTestEnd("helm test", nullptr, +[] { tested().clear(); });
 int g_roundOrders = 0;
+const mission_end::Registered kTestEnd("helm test", nullptr, +[] {
+    tested().clear();
+    g_nextRound = 30.0f; g_roundOrders = 0; g_nextStat = 60.0f;
+});
 void islandTest(Navigation* navigation, Memory& m) {
     Ship* ship = shipOf(navigation);
     const float t = now();

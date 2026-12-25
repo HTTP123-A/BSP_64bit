@@ -90,6 +90,7 @@ data::loadingQueue
 data::presenceInstance
 data::promptScreen
 data::registry
+data::sceneOption1
 data::shipGlobals
 data::soundRequestsSlot
 data::soundSamples

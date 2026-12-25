@@ -7,12 +7,13 @@
 #include "async_log.h"
 #include "../clean/lowstack.h"
 #include <cstdio>
+#include "quit_stops.h"
 extern "C" void home_call(void (*fn)());                             // clean/lowstack.asm: leaves the low stack for good, fn runs on the thread's own stack
 namespace x32 {
 volatile LONG g_quit; HANDLE g_quit_ev = CreateEventW(nullptr, TRUE, FALSE, nullptr); __declspec(thread) bool t_low;
 static volatile LONG g_low, g_parked, g_first; static u32 g_code;
-static struct { const char* name; void (*fn)(); u32 ms; } g_stop[16]; static volatile LONG g_stops;
-void quit_add(const char* name, void (*fn)(), u32 ms) { const LONG k = InterlockedIncrement(&g_stops) - 1; if (k < 16) g_stop[k] = {name, fn, ms}; }
+static QuitStops g_stop;
+void quit_add(const char* name, void (*fn)(), u32 ms) { g_stop.add(name, fn, ms); }
 static void sleep_here() { for (;;) Sleep(INFINITE); }
 static void home() { InterlockedIncrement(&g_parked); sleep_here(); }
 [[noreturn]] void quit_park() { if (t_low) { t_low = false; home_call(home); } sleep_here(); for (;;) {} }
@@ -34,7 +35,7 @@ static DWORD WINAPI lead(void*) {
     const ULONGLONG t = GetTickCount64(); while (g_parked < g_low && GetTickCount64() - t < 3000) Sleep(5);
     glog("QUIT: %ld of %ld guest threads on their own stack after %llu ms", g_parked, g_low, GetTickCount64() - t);
     glog("QUIT: setting a guard page moved the caller's StackLimit %ld times (last to %llX; put back each time)", low_stack_moved, low_stack_moved_to);
-    for (LONG k = (g_stops < 16 ? g_stops : 16); k--;) { const ULONGLONG a = GetTickCount64(); const HANDLE h = CreateThread(nullptr, 0, one, (void*)(size_t)k, 0, nullptr);
+    for (LONG k = g_stop.size(); k--;) { const ULONGLONG a = GetTickCount64(); const HANDLE h = CreateThread(nullptr, 0, one, (void*)(size_t)k, 0, nullptr);
         const bool ok = h && WaitForSingleObject(h, g_stop[k].ms) == WAIT_OBJECT_0; glog("QUIT: %s %s, %llu ms", g_stop[k].name, ok ? "closed" : "NOT closed in time", GetTickCount64() - a); }
     all_normal(); { char s[300]; alog::summary(s, sizeof s); glog("%s", s); } glog("QUIT: ExitProcess(%u)", g_code); alog::flush(); fflush(nullptr); ExitProcess(g_code);
 }

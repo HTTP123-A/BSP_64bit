@@ -21,6 +21,7 @@
 //   sinking   [sinking] physics=1 (needs model=1; read here, sinkingSettings): hydro.cpp no longer adds the game's flood torque but hands heel2 the
 //             list and trim the water gives (sinking.h). heel2 adds the list to phi_c and stands the hull at the trim with the game's own pitch buoyancy,
 //             as it does the sea; both are slewed (kFloodSlew) so a sudden change, a counter-flood or the start of a capsize, never kicks the hull.
+#include "own/shared/mission_end.h"
 #include "hydro.h"
 #include "green_water.h"
 #include "../ocean/sea_state.h"
@@ -300,6 +301,21 @@ bool startGreenWater(const SprayAsk& ask, int quality) {
     if (quality > 1 && ask.intensity > 0.6f) ::weapons::missile::aam::playEffect(kGreenWaterEffect, ask.place + ask.front * 3.0f + Vec3{0, ask.deck, 0}, ask.front * -1.0f);
     return isThrown;
 }
+sea::SprayRoom rooms[2];
+Tally sprays, greens;
+float lastTold = -1.0f;
+bool toldMissing[2] = {};
+const ::game::mission_end::Registered kSprayEnd("bow sprays", nullptr, +[] {
+    heelStates.clear();
+    auto& a = sprayAsks();
+    std::lock_guard guard(a.lock);
+    a.count = 0;
+    for (auto& room : rooms) room = sea::SprayRoom{};
+    sprays = {}; greens = {}; lastTold = -1.0f;
+    toldMissing[0] = toldMissing[1] = false;
+    auto& c = sprayCounts();
+    c.plunges = 0; c.headSea = 0; c.fastestBow = 0.0f;
+});
 void tellSummary(float now, const Tally& spray, const Tally& green, int greenMost) {
     const SprayCounts& c = sprayCounts();
     const float reach = setup().spray.reach;
@@ -316,9 +332,6 @@ void startBowSprays(float now) {
     const int quality = setup().greenQuality;
     if (!setup().spray.isOn && quality < 0) return;
     const int greenMost = quality < 0 ? 0 : 1 << quality;                    // ships with green water at once: 1, 2 or 4, of 1, 3 or 4 effects each
-    static Tally sprays, greens;
-    static float lastTold = -1.0f;
-    static bool toldMissing[2] = {};
     if (now + 1.0f < lastTold) {                                             // a new mission
         SprayCounts& c = sprayCounts();
         c.plunges = 0; c.headSea = 0; c.fastestBow = 0.0f; sprays = {}; greens = {}; toldMissing[0] = toldMissing[1] = false; lastTold = now;
@@ -336,7 +349,6 @@ void startBowSprays(float now) {
     }
     if (!n) return;
     const sea::SpraySettings& spray = setup().spray;
-    static sea::SprayRoom rooms[2];                                          // the main step only
     const ::effects::World* const world = owners::game<Ref<::effects::World>>().get();
     const ::effects::Target* const player = world ? world->player.get() : nullptr;
     if (!player) return;
