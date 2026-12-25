@@ -157,7 +157,8 @@ static void names() {
 
 static void carrierTypes() {
     if (carrierCapable(116) || carrierCapable(118) || carrierCapable(167) || carrierCapable(104)) fail("A8 a land plane counts as a carrier type");
-    if (carrierCapable(907) || carrierCapable(912) || carrierCapable(326)) fail("A8 LAND_ONLY not applied");
+    if (carrierCapable(907) || carrierCapable(912) || carrierCapable(329) || carrierCapable(183) || carrierCapable(151)) fail("A8 LAND_ONLY not applied");
+    if (!carrierCapable(312) || !carrierCapable(326) || !carrierCapable(322)) fail("A8 a what-if carrier type (A8M / N1K2 / A7M, owner 23.12) is missing");
     if (!carrierCapable(1025) || !carrierCapable(108) || !carrierCapable(162)) fail("A8 a carrier type is missing");
     same("A8 B-17 on a carrier is not a bomber of the preset", baseRole(116, true), kOther);
     same("A8 SBD at an airfield is a bomber", baseRole(108, false), kBomber);

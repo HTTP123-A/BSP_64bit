@@ -181,6 +181,14 @@ inline Pose sinkingPose(Fate fate, const Attitude& atDeath, float seconds, const
     return pose;
 }
 
+// fix2010 (23.12, review_b2010 item 5): the pose of a ship this step. Alive: its attitude now. Dead: the fate's pose from its attitude at death,
+// for every fate. hydro.cpp gave a dead kEven / kAfloat ship its attitude NOW (unclamped, the water still rising: leaks.cpp lifts the cap of a dead
+// ship) -> "even" sinkers rolled to ~-38 deg (Yamato -38.7, capsize 22; Fletcher -37.3; Essex -36.2), against "a small flood does not capsize".
+inline Pose poseOf(bool isDead, Fate fate, const Attitude& now, const Attitude& atDeath, float deadSeconds, const Settings& s) {
+    if (!isDead) return Pose{now.list, now.trim};
+    return sinkingPose(fate, atDeath, deadSeconds, s);
+}
+
 // damage control of one step: counter-flooding into the zone opposite the heaviest and pumping the heaviest. room = how much more water the game
 // allows (its cap by health) - the water now; water is changed in place
 inline Control damageControl(const Hull& hull, float* water, const float* side, const float* along, int count, float room, float crewSpeed,

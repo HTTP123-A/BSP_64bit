@@ -8,7 +8,6 @@ struct Muzzle { Vec3 right, up, forward; };                // axes of the barrel
 
 // A scattered shot: one random point in a cone. turn = 0 .. 2 pi around the barrel, out = how far from its axis.
 struct Scatter { float turn, out; };
-template <class Reg> inline float scatter_out(double tangentOfSpread, double random0to1) { return store(constant<Reg>(tangentOfSpread) * constant<Reg>(random0to1)); }
 
 inline Vec3 scattered_shot(const Muzzle& m, const Scatter& s) {
     const float c = static_cast<float>(std::cos(static_cast<double>(s.turn))), n = static_cast<float>(std::sin(static_cast<double>(s.turn)));

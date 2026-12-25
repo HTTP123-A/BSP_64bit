@@ -38,7 +38,10 @@ struct TraceLine {
 };
 static_assert(offsetof(TraceLine, look) == 0x184 && offsetof(TraceLine, count) == 0x190 && offsetof(TraceLine, frozen) == 0x194);
 
+}  // namespace
+
 float seaHeight(float x, float z) {
+    using namespace game;
     const u32 game = owners::game<u32>();
     const u32 world = game ? x32::m32(game + kGameWorld) : 0;
     if (!world) return 0.0f;                                              // menu, loading: sea level
@@ -46,6 +49,7 @@ float seaHeight(float x, float z) {
     return std::isfinite(h) && std::fabs(h) < 30.0f ? h : 0.0f;
 }
 
+namespace {
 // ---- where lines were cut: the bubble puffs are started later, on the thread that shows the splash (0x84B8C0), never on a particle job
 struct Cut { Vec3 place, along; };
 struct Cuts {

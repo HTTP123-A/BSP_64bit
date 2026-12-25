@@ -13,6 +13,8 @@
 //   S6 speedFactor in [0.3, 1], 1 dry, non-increasing as one side fills, at most 1 - lostSpeed share                     plant speed_gain
 //   S7 no NaN / inf: dry, negative / NaN / inf entries (= 0), tiny or zero hull, huge water                              plant bad_scale
 //   S8 cost: attitudeOf + damageControl per ship-step below 1000 ns (100 ships x 20 steps/s)                             plant slow
+//   S9 fix2010: a dead ship of fate even / afloat keeps |list| below its capsize angle while its water keeps rising (to share 3), every kind and
+//      hull; capsize / bow / stern still reach their final pose (poseOf, as hydro.cpp uses it)                         plant even_uses_now
 #define _CRT_SECURE_NO_WARNINGS
 #include "../../own/ships/sinking.h"
 #include <chrono>
@@ -417,6 +419,45 @@ static void checkCost() {
                   ns, steps, ns * 2000.0 / 1e6) + (sink == 12345.0f ? " " : ""));
 }
 
+// ---- S9 dead pose (fix2010)
+static Pose deadPoseW(Fate fate, const Attitude& now, const Attitude& atDeath, float t) {
+    if (planted("even_uses_now") && (fate == kEven || fate == kAfloat)) return Pose{now.list, now.trim};   // the B20.10 hydro.cpp rule
+    return poseOf(true, fate, now, atDeath, t, g_s);
+}
+static void s9() {
+    Check ck("S9 dead pose");
+    float side[kZones], along[kZones], worst = 0.0f;
+    int evens = 0;
+    for (const Ship& sh : kShips)
+        for (float flooded : {0.2f, 0.35f, 0.5f}) {
+            const float d = sh.tonnes / 10.0f;
+            layoutOf(kZones, sh.length, side, along);
+            const Hull h{d, flooded * d, sh.length, sh.beam, sh.kind};
+            float w[kZones] = {};
+            w[kZones - 1] = 0.01f * d;                                   // a small flood, right side, bow third: even at death
+            const Attitude atDeath = attitudeOf(h, w, side, along, kZones, g_s, true);
+            const Fate fate = fateOf(atDeath, kDefault.kinds[sh.kind]);
+            if (fate != kEven) continue;
+            ++evens;
+            const float capsize = kDefault.kinds[sh.kind].capsizeDegrees * kDegree;
+            for (int step = 1; step <= 60; ++step) {                     // the water rises on (leaks.cpp lifts the cap of the dead) to share 3
+                w[kZones - 1] = 0.01f * d + static_cast<float>(step) * 3.0f * flooded * d / 60.0f;
+                const Attitude now = attitudeOf(h, w, side, along, kZones, g_s, false);
+                const Pose p = deadPoseW(fate, now, atDeath, static_cast<float>(step) * 0.5f);
+                worst = std::fmax(worst, std::fabs(p.list) / capsize);
+                ck(std::fabs(p.list) < capsize && finite(p.list) && finite(p.trim),
+                   fmt("flooded share %.2f step %.0f: dead even list %.1f deg, capsize %.1f", flooded, step, deg(p.list), deg(capsize)) + " " + sh.name);
+            }
+        }
+    Attitude a{}; a.list = 0.1f; a.trim = -0.05f;
+    const Pose c = deadPoseW(kCapsize, a, a, 1e6f), bw = deadPoseW(kBowFirst, a, a, 1e6f), al = poseOf(false, kCapsize, a, Attitude{}, 5.0f, g_s);
+    ck(std::fabs(std::fabs(c.list) - kDefault.capsizeFinalDegrees * kDegree) < 1e-3f, fmt("capsize ends at %.1f deg", deg(c.list)));
+    ck(std::fabs(bw.trim + kDefault.plungeFinalDegrees * kDegree) < 1e-3f, fmt("bow first ends at trim %.1f deg", deg(bw.trim)));
+    ck(al.list == a.list && al.trim == a.trim, "alive: the attitude now");
+    ck(evens >= 6, fmt("only %.0f hulls with an even fate", evens));
+    ck.report(fmt("%.0f even sinkers x 60 steps, worst |list| %.2f of capsize", evens, worst));
+}
+
 int main(int argc, char** argv) {
     if (argc > 1) g_plant = argv[1];
     g_s.isOn = true;
@@ -430,6 +471,7 @@ int main(int argc, char** argv) {
     checkSpeed();
     checkNumbers();
     checkCost();
+    s9();
     std::printf("sinking%s%s: %d checks failed\n", *g_plant ? " plant " : "", g_plant, g_fail);
     return g_fail ? 1 : 0;
 }

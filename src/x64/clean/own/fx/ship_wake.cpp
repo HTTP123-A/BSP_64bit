@@ -13,6 +13,7 @@
 // alpha 0 (0x872080 SetAlpha is forced to 0 too), so the "old wake under the new one" is gone; torpedo and periscope trails are not touched.
 #include "../shared/owners.h"
 #include "ship_wake.h"
+#include "muzzle_blast.h"
 #include "../shared/game.h"
 #include "../../../d3d9/ring.h"
 #include "../../../renderer/src/host_dx11/ship_wake_packet.h"
@@ -41,6 +42,31 @@ extern "C" void ship_wake_no_unlock(void*) {}
 #pragma comment(linker, "/alternatename:?frame@ring@x32@@YAIXZ=ship_wake_no_frame")
 #pragma comment(linker, "/alternatename:??0Lock@gfx@x32@@QEAA@XZ=ship_wake_no_lock")
 #pragma comment(linker, "/alternatename:??1Lock@gfx@x32@@QEAA@XZ=ship_wake_no_unlock")
+
+#include "water_rounds.h"
+namespace ultra { int IniInt(const char*, const char*, int); }
+namespace weapons::missile::aam { bool playEffect(game::s32, const game::Vec3&, const game::Vec3&); }
+
+namespace fx::blast {
+static Pool pool;
+
+int mode() {
+    static const int level = quality(ultra::IniInt("fx", "muzzle_blast", 1));
+    return level;
+}
+
+void remember(const void* shot, float mm) {
+    std::lock_guard lock(pool.guard);
+    pool.calibres[shot] = mm;
+}
+
+void fire(float now, const void* shot, float mm, float x, float y, float z, float dx, float dy, float dz) {
+    pool.shot(mode(), now, shot, mm, x, y, z, dx, dy, dz, water_rounds::seaHeight,
+        [](int id, float x, float y, float z, float dx, float dz) {
+            weapons::missile::aam::playEffect(id, {x, y, z}, {dx, 0, dz});
+        });
+}
+}
 
 namespace fx::ship_wake {
 namespace {
@@ -268,6 +294,9 @@ namespace x32 {
 // replace_install() calls it after the last row is in the table. Twice is harmless: the second call finds its own wrap.
 void ship_wake_install() {
     using namespace fx::ship_wake;
+    static const int level = fx::blast::mode();
+    static const bool logged = (glog("fx: muzzle_blast=%d", level), true);
+    (void)logged;
     static const bool on = readSwitch();
     if (!on) { glog("ship_wake: off ([ship_wake] enabled=0 or missing in clean\\replace.ini)"); return; }
     State& s = state();

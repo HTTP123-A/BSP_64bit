@@ -10,6 +10,7 @@
 //     the carrier as that preset), F8 (launch all)
 //   - profiles\airgroup_presets.ini: the chosen preset and the three presets of every carrier class (written with the defaults the first time)
 // AI carriers keep the mission's hangar unless [airgroup] ai_presets=1. Without the switch nothing is wrapped: the game as before.
+#include <mutex>
 #include "../shared/owners.h"
 #include "air_base.h"
 #include "airgroup.h"
@@ -85,13 +86,17 @@ struct BaseState {
     Unit* owner = nullptr;
     bool player = false, launched = false;
     int carrierCls = 0, preset = 1;
-    float crewFreeAt = 0.0f, seen = 0.0f;
+    float crewFreeAt = 0.0f, seen = 0.0f, steppedAt = 0.0f;                  // steppedAt: fix2010, the last step of this base
     std::map<int, int> missionLimit;                                        // SquadLimit of each plane class as the mission gave it
     std::vector<Shadow> slots;
     char message[96] = "";
     float messageAt = -100.0f;
 };
 std::map<const AirBase*, BaseState> g_bases;
+// fix2010 (23.12): the base steps run in FrameJobPool jobs, several carriers at once (AG_F2311 JM07: four carriers made their entries at 45.19 s on
+// four threads): g_bases (a std::map), the profile file and the messages were changed by more threads at once. One lock for every entry point
+// (base step, start queue, panel, keys); our code never takes it while holding unitLock.
+std::recursive_mutex g_basesLock;
 float g_lastTime = 0.0f;
 
 void say(BaseState& b, const char* text) { std::snprintf(b.message, sizeof b.message, "%s", text); b.messageAt = now(); x32::glog("airgroup: %s", text); }
@@ -166,6 +171,7 @@ void applyPreset(AirBase* base, BaseState& b, int number, bool whole) {
             publishSlot(base, slot);
         }
     b.preset = number;
+    if (!b.player) return;                                                  // fix2010 (item 12): an AI carrier of the class must not overwrite the player's choice
     profileOf(profile(), b.carrierCls).chosen = number;
     saveProfile();
 }
@@ -233,13 +239,20 @@ BaseState* stateOf(AirBase* base) {
     if (t + 1.0f < g_lastTime) g_bases.clear();                             // time ran back: another mission
     g_lastTime = t;
     Unit* owner = base->owner.get();
-    if (!owner || owner->dead || !isKind(owner, 9)) return nullptr;         // carriers only (9 = the kind with the AirBase at +1188h)
+    // fix2010 (23.12, review_b2010 item 7): the state is kept by the base's address, and the base lives inside its carrier, so "same owner" was
+    // always true: a carrier made where a sunk one was took over its player flag, class, preset and rearm clocks. Now the entry of a dead (or
+    // non-carrier) owner is erased at once, and an entry is only reused for the same class and slot count, stepped within the last 3 s.
+    if (!owner || owner->dead || !isKind(owner, 9)) { g_bases.erase(base); return nullptr; }   // carriers only (9 = the kind with the AirBase at +1188h)
     auto it = g_bases.find(base);
-    if (it != g_bases.end() && it->second.owner == owner) return &it->second;
+    if (it != g_bases.end() && it->second.owner == owner && it->second.carrierCls == carrierClassOf(owner) && t - it->second.steppedAt <= 3.0f
+        && (it->second.slots.empty() || it->second.slots.size() == static_cast<size_t>(std::max(0, base->slotCount)))) {
+        it->second.steppedAt = t;
+        return &it->second;
+    }
     BaseState& b = g_bases[base];
     b = BaseState{};
     b.owner = owner;
-    b.seen = t;
+    b.seen = b.steppedAt = t;
     b.carrierCls = carrierClassOf(owner);
     b.player = callRegisters<bool>(::game::exe::fn::unit::isSelectableForCurrentPlayer, owner, 1);
     for (StockItem& item : base->stock) {
@@ -277,7 +290,9 @@ void watchSlots(AirBase* base) {
         const SlotLook look = lookOf(s);
         if (s.state == kSlotAway) b->launched = true;
         const bool both = isFreeState(sh.state) && isFreeState(s.state) && !s.squadron;
-        if (both && (look.cls != sh.look.cls || look.index != sh.look.index || look.planes > sh.look.planes) && !isSetup(b->launched, t, settings().setupSeconds)) {
+        // fix2010 (review_b2010 item 8): rearm time is the player's cost (design); AI carriers only with [airgroup] ai=1
+        if ((b->player || settings().ai) && both && (look.cls != sh.look.cls || look.index != sh.look.index || look.planes > sh.look.planes)
+            && !isSetup(b->launched, t, settings().setupSeconds)) {
             const float cost = rearmSeconds(sh.look, look, settings().rearmScale);
             if (cost > 0.0f) {
                 sh.readyAt = schedule(b->crewFreeAt, t, cost);
@@ -295,7 +310,7 @@ void watchSlots(AirBase* base) {
 void holdQueue(AirBase* base) {
     if (base->startQueue.count == 0) return;
     auto it = g_bases.find(base);
-    if (it == g_bases.end()) return;
+    if (it == g_bases.end() || !(it->second.player || settings().ai)) return;   // fix2010: AI queues are never held (item 8)
     const s32 number = base->startQueue.head->next->value;
     if (number < 0 || number >= base->slotCount || static_cast<size_t>(number) >= it->second.slots.size()) return;
     Slot& s = *base->slot(number);
@@ -307,12 +322,12 @@ void slotsStep(x32::Cpu& c) {                                               // 6
     AirBase* base = reinterpret_cast<AirBase*>(static_cast<uintptr_t>(c.ecx));
     g_slotsNext(c);
     const u32 eax = c.eax, ecx = c.ecx, edx = c.edx;
-    if (base) watchSlots(base);
+    if (base) { const std::lock_guard<std::recursive_mutex> hold(g_basesLock); watchSlots(base); }
     c.eax = eax; c.ecx = ecx; c.edx = edx;
 }
 void queueStep(x32::Cpu& c) {                                               // 6C64B0 thiscall(base, seconds)
     AirBase* base = reinterpret_cast<AirBase*>(static_cast<uintptr_t>(c.ecx));
-    if (base) holdQueue(base);
+    if (base) { const std::lock_guard<std::recursive_mutex> hold(g_basesLock); holdQueue(base); }
     g_queueNext(c);
 }
 AirBase* carrierBase(u32 unit) {
@@ -391,11 +406,13 @@ BaseState* playerBase(u32 unit, AirBase** base) {
     return it == g_bases.end() || !it->second.player ? nullptr : &it->second;
 }
 int airgroupPanel(u32 unit, char (*lines)[96], int most) {
+    const std::lock_guard<std::recursive_mutex> hold(g_basesLock);
     AirBase* base = nullptr;
     BaseState* b = playerBase(unit, &base);
     return b ? panelOf(base, *b, lines, most) : 0;
 }
 void airgroupKey(u32 unit, int action) {
+    const std::lock_guard<std::recursive_mutex> hold(g_basesLock);
     AirBase* base = nullptr;
     if (BaseState* b = playerBase(unit, &base)) act(base, *b, action);
 }

@@ -2,12 +2,9 @@
 # key<TAB>count; counts may only go down (python -B tools/checks/ini_keys.py --update)
 undoc:autostart.base	1
 undoc:d3d9.overlay	1
+undoc:d3d9.overlay_name	1
+undoc:hitch.hitch_ms	1
+undoc:hitch.host_lines	1
 undoc:speed.levels	1
 undoc:ultra.preset	1
 undoc:ultra.report_s	1
-unref:bsp_ultra.ini:audio64.fallback_ms	1
-unref:bsp_ultra.ini:ckpt.sample_port	1
-unref:bsp_ultra.ini:hitch.host_prewarm	1
-unref:bsp_ultra.ini:v.aa_values	1
-unref:bsp_ultra.ini:v.shadow_zbias_values	1
-unref:bsp_ultra.ini:v.tonemap_values	1

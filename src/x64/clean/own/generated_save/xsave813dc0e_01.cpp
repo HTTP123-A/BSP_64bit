@@ -61,7 +61,7 @@ s32 LuaBinding_LoadCheckpoint(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, at<s32>(&string, 8));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     exe::ProfileManager_LoadCheckpoint(exe::ProfileManager_GetSingleton(0), &luaObject);
@@ -90,7 +90,7 @@ s32 LuaBinding_SaveCheckpoint(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     exe::GamepadForce_SetEnabled(0);

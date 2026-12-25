@@ -506,14 +506,6 @@ inline bool segment_parameters_2d_with(const Vec2f& p0, const Vec2f& d, const Ve
     t = F(O::div(O::sub(O::sub(O::add(O::mul(ay, dx), O::mul(px, dy)), O::mul(ax, dy)), O::mul(py, dx)), -static_cast<R>(den)));
     return true;
 }
-template <class Rin> inline bool segment_parameters_2d(const Vec2f& p0, const Vec2f& d, const Vec2f& q0, const Vec2f& e, float& s, float& t) { using R = ::mgf::reg_t<Rin>;
-    float s1 = s, t1 = t;
-    if (!segment_parameters_2d_with<R, FastM>(p0, d, q0, e, s1, t1)) return false;
-    if (s1 != s1 || t1 != t1) segment_parameters_2d_with<R, X87M>(p0, d, q0, e, s1, t1);
-    s = s1;
-    t = t1;
-    return true;
-}
 
 struct Segment2f {   // a then b
     Vec2f a;

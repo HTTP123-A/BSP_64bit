@@ -16,10 +16,6 @@
 namespace fsb {
 
 enum Codec : uint8_t { C_PCM8, C_PCM16, C_IMA, C_MPEG, C_OTHER };
-inline const char* CodecName(Codec c) {
-    static const char* n[] = {"pcm8", "pcm16", "ima", "mpeg", "other"};
-    return n[c];
-}
 
 // FSB3/FSB4 sample mode flags (FSOUND_*)
 enum : uint32_t { S_LOOP_OFF = 0x1, S_LOOP_NORMAL = 0x2, S_LOOP_BIDI = 0x4, S_8BITS = 0x8, S_16BITS = 0x10,

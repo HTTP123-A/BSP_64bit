@@ -38,21 +38,12 @@ template <class R> inline float F(R v) { return (float)v; }       // fstp dword
 template <class R> inline R L(float v) { return (R)v; }          // fld dword
 
 // transcendentals (double, then the caller rounds with F)
-inline double xsin(double x) { return std::sin(x); }
-inline double xcos(double x) { return std::cos(x); }
 inline double xsqrt(double x) { return std::sqrt(x); }
-inline double xatan(double x) { return std::atan(x); }
-inline double xatan2(double y, double x) { return std::atan2(y, x); }
-// CRT sqrt as called by the exe: fld dword x; call _CIsqrt; fstp dword -> float
-inline float csqrt(float x) { return (float)std::sqrt((double)x); }
-template <class R> inline float csqrtR(R x) { return (float)std::sqrt((double)x); }
 
 // memory helpers over any Env
 template <class E> inline float rf(E& e, u32 a) { return e.rf(a); }
-template <class E> inline void cp32(E& e, u32 d, u32 s) { e.w32(d, xcopy(e.r32(s))); }   // fld/fstp copy
 
 struct V3 { float x, y, z; };
-template <class E> inline V3 ld3(E& e, u32 a) { return V3{e.rf(a), e.rf(a + 4), e.rf(a + 8)}; }
 template <class E> inline void st3(E& e, u32 a, const V3& v) { e.wf(a, v.x); e.wf(a + 4, v.y); e.wf(a + 8, v.z); }
 
 // children called through the exe (hybrid) / the Legacy32 image (native)

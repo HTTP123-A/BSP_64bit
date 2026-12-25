@@ -2,6 +2,7 @@
 #pragma once
 #include "../shared/owners.h"
 #include "gun.h"
+#include "../fx/muzzle_blast.h"
 #include "muzzle_flame.h"
 #include "shell_fire.h"
 #include "dispersion.h"
@@ -155,6 +156,10 @@ inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) 
     const int32_t magazine = hasMuzzles ? barrel : 0;
     const bool isLast = takeRound(gun, magazine);
     weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
+    if (const ShotClass* const fired = fx::blast::mode() && hasMuzzles ? gun->ammunition->shot : nullptr; fired && (isShell(fired->kind) || fired->kind == kFlakShot || isAaBullet(gun))) {
+        const Vec3 axis = muzzle.forward;
+        fx::blast::fire(gameTime(), isShell(fired->kind) ? fired : nullptr, aafire::calibreOf(shotNameOf(fired)), place.x, place.y, place.z, axis.x, axis.y, axis.z);
+    }
     if (isLast) gun->magazine->left[magazine] = gun->magazine->shotsPerBarrel;
 
     throwBack(gun);

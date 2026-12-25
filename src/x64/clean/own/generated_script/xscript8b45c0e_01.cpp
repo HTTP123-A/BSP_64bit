@@ -22,7 +22,7 @@ s32 LuaScoring_SetShipScore(LuaScoring* self) {
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
         }
     }
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;

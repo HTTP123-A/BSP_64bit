@@ -1,7 +1,7 @@
 #!/bin/bash
 # temporal_m5.sh - taa 22/12: copy of lxm1's m5_gpu.sh for the taa lane (options + M5_OPT_EXTRA, e.g. ",upscaler=taa"). m5_gpu.sh - plan M5 with the renderer (linux_m1, on big in x64/ through m1_run.sh with M1_EXTRA="d3d9 test"): one mission run of bsp_boot_rows built by
 # m2_build.sh, the linked test driver (G64_TEST) plays it; the DX11 renderer runs OFF SCREEN (d3d9.ini offscreen=1, no swap chain) in a private Xvfb
-# (xvfb-run -a: nothing reaches big's desktop), audio off. M2_ICD=nvidia (default here): big's RTX 3080; lvp: lavapipe.
+# (xvfb-run -a -n 200: nothing reaches big's desktop), audio off. M2_ICD=nvidia (default here): big's RTX 3080; lvp: lavapipe.
 #   m5_gpu.sh RUN MISSION PLAY_S [LIMIT_S]     env: SHOT_CLOCK (s of mission time between PNGs, default 30), SHOTS (frame numbers)
 # Result: RUN/boot.txt, RUN/shots/frame_N_clockT.png (T = mission clock x10), m5_check.py verdict + frame time lines of the ring and the driver.
 L=$HOME/bsp_ci/agents/${LB_NAME:-lxm1}; L4=$HOME/bsp_ci/agents/linux_p_l4; R=${1:?run}; M=${2:-IJN11}; P=${3:-300}; S=${4:-900}
@@ -15,7 +15,7 @@ rm -f ../bsp_r4lib.log
 t0=$(date +%s)
 env SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=x11 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/${M2_ICD:-nvidia}_icd.json LP_NUM_THREADS=8 G64_D3D9_INI=$PWD/d3d9.ini \
     G64_LIVE_window=0 G64_LIVE_sound=0 G64_LIVE_films=0 G64_INI=$L/bsp_ultra.ini G64_BASE=${M1_BASE:-$HOME/bsp_ci/game_data_b20} G64_OVERLAY=$PWD/overlay \
-    G64_ARGS="${M5_ARGS:-skipLogos skipTitle}" G64_TEST="mission=$M;play=$P;end=1" G64_LIMIT=$S nice -n 10 timeout $((S + 90)) xvfb-run -a -s "-screen 0 1280x720x24" ../bsp_boot_rows > boot.txt 2>&1
+    G64_ARGS="${M5_ARGS:-skipLogos skipTitle}" G64_TEST="mission=$M;play=$P;end=1" G64_LIMIT=$S nice -n 10 timeout $((S + 90)) xvfb-run -a -n 200 -s "-screen 0 1280x720x24" ../bsp_boot_rows > boot.txt 2>&1
 echo "exit $? after $(( $(date +%s) - t0 )) s"; cp ../bsp_r4lib.log r4lib.log 2>/dev/null
 grep -aE 'MISSION (start|loaded|RESULT|played)|STOP|guest fault|QUIT: code|SHADER CACHE MISS' boot.txt | cut -c1-240 | tail -40
 grep -a 'ring: frame .*mission clock' boot.txt | awk 'NR%5==0' | cut -c1-240 | tail -14

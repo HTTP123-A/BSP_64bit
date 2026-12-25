@@ -78,7 +78,17 @@ function luaPlateDialog(id)
 	end
 end
 
+-- skill levels by difficulty, as the game's own missions (enemy: STUN / SPNORMAL / SPVETERAN, own: ELITE / SPVETERAN / SPNORMAL)
+function luaNewmisSkills(this, own, foe)
+	this.Difficulty = GetDifficulty and GetDifficulty() or 1
+	this.SkillLevel = ({ [0] = SKILL_STUN, [1] = SKILL_SPNORMAL, [2] = SKILL_SPVETERAN })[this.Difficulty] or SKILL_SPNORMAL
+	this.SkillLevelOwn = ({ [0] = SKILL_ELITE, [1] = SKILL_SPVETERAN, [2] = SKILL_SPNORMAL })[this.Difficulty] or SKILL_SPVETERAN
+	for _, u in ipairs(own) do if not u.Dead then SetSkillLevel(u, this.SkillLevelOwn) end end
+	for _, u in ipairs(foe) do if not u.Dead then SetSkillLevel(u, this.SkillLevel) end end
+end
+
 function luaPlateSetup(this)
+	luaNewmisSkills(this, this.RN, { this.Spee })
 	for _, u in ipairs(this.RN) do
 		RepairEnable(u, true)
 		TorpedoEnable(u, true)

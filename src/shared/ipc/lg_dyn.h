@@ -70,47 +70,4 @@ struct DynModule {
     uint32_t bad = 0, libItems = 0;
 };
 
-inline void RegisterDyn(Worker& w, DynModule& m) {
-    if (!m.ops) m.ops = DynOpsCreate();
-    w.OnReset([](void* p) { auto& m = *static_cast<DynModule*>(p); DynOpsReset(m.ops); m.bad = 0; m.libItems = 0; }, &m);
-    w.RegisterOp(OP_DYN_LIB, [](void* p, const LgRec* r, RingW&) {
-        auto& m = *static_cast<DynModule*>(p);
-        if (r->flags & 1) { DynOpsClearLib(m.ops); m.libItems = 0; }
-        const uint8_t* q = reinterpret_cast<const uint8_t*>(r + 1);
-        uint32_t left = r->size - uint32_t(sizeof(LgRec));
-        for (uint32_t i = 0; i < r->count; ++i) {
-            Legacy32_DynCapChunk c;
-            if (left < sizeof c) { ++m.bad; return; }
-            std::memcpy(&c, q, sizeof c); q += sizeof c; left -= sizeof c;
-            if (c.bytes > left || (c.type != DC_HULL && c.type != DC_TERRAIN)) { ++m.bad; return; }
-            if (DynOpsLib(m.ops, c.type, q, c.bytes)) ++m.libItems; else ++m.bad;
-            q += c.bytes; left -= c.bytes;
-        }
-    }, &m);
-    w.RegisterOp(OP_DYN_STEP_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<DynModule*>(p);
-        const uint64_t have = r->size - sizeof(LgRec);
-        if (r->count != 1 || have < sizeof(Legacy32_DynCapWorld)) { ++m.bad; return; }
-        const auto* w = Payload<Legacy32_DynCapWorld>(r);
-        const uint64_t need = sizeof *w + uint64_t(w->n_body) * sizeof(Legacy32_DynCapBody) +
-                              uint64_t(w->n_shape) * sizeof(Legacy32_DynCapShape) + uint64_t(w->n_manifold) * sizeof(Legacy32_DynCapManifold);
-        if (need > have) { ++m.bad; return; }
-        DynStepView v;
-        v.w = w;
-        v.body = reinterpret_cast<const Legacy32_DynCapBody*>(w + 1);
-        v.shape = reinterpret_cast<const Legacy32_DynCapShape*>(v.body + w->n_body);
-        v.man = reinterpret_cast<const Legacy32_DynCapManifold*>(v.shape + w->n_shape);
-        DynOpsStep(m.ops, v, out, r->tick);
-    }, &m);
-    w.RegisterOp(OP_DYN_STATS, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<DynModule*>(p);
-        LgRec* res = out.Reserve(OP_DYN_STATS, sizeof(DynStatsRec), r->tick, 1);
-        if (!res) return;
-        DynStatsRec s{};
-        DynOpsStats(m.ops, s);
-        s.bad = m.bad; s.libItems = m.libItems;
-        std::memcpy(Payload<DynStatsRec>(res), &s, sizeof s);
-    }, &m);
-}
-
 }  // namespace lg

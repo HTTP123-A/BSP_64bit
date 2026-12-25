@@ -271,7 +271,7 @@ s32 function_5C2E10(Bad_alloc_std* self) {
 void HudShipScreen45_ApplyUnit(HudShipScreen45* self) {
     struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject4_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;
     exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject4), &luaObject3, kText_VehicleClass));
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};

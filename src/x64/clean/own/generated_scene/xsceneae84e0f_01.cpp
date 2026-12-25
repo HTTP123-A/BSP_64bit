@@ -46,7 +46,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
     string6.destroy();
     struct { LuaObject part; u8 rest[12]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
-    struct { LuaObject part; u8 rest[9]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[12]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&foliageTypeRecord.field_60, &luaObject2), &luaObject, kText_Foliages));
     at<s32>(&string6, 16) = 0;

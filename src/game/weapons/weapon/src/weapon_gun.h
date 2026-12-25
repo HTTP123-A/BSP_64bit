@@ -346,15 +346,6 @@ inline void unit_flip_torpedo_spread_951fc0(E& e, u32 u) {
     else e.wf(u + 0x6D4, -0.0f - v);
     if (e.rf(u + 0x6D4) > 80.0f) e.wf(u + 0x6D4, 0.0f);
 }
-// 0x728000 BSP_Gun_ClearBotFireTarget (thiscall gun): vt[30h]() cho [398h], [394h], [390h], [39Ch], [3A0h] != 0.
-template <class E>
-inline void gun_clear_bot_fire_target_728000(E& e, u32 gun) {
-    static const u32 offs[5] = {0x398, 0x394, 0x390, 0x39C, 0x3A0};
-    for (u32 o : offs) {
-        const u32 p = e.r32(gun + o);
-        if (p != 0) call_v(e, vfn(e, p, 0x30), p, {});
-    }
-}
 
 // ------------------------------------------------------------------ batch 2 (11/12)
 enum : u32 {

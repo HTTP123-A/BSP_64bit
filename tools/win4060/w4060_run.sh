@@ -40,7 +40,8 @@ fact() { printf '%s\n' "$FACTS" | sed -n "s/^$1 //p" | head -1 | tr -d '\r'; }
 FACTS=$(W "'PKG ' + (Test-Path '$RP\\BSP64\\Battlestations Pacific x64.exe'); 'MAN ' + (Get-Content $M_ROOT\\game\\_sync_manifest.txt -EA 0 | select -First 1); 'DATA ' + $( [ -n "$DATA" ] && echo "(Test-Path '$DATA\\models')" || echo "'-'" ); 'DLL ' + (Get-FileHash '$M_ROOT\\bsp_test.dll' -EA 0).Hash; 'HR ' + (Get-FileHash '$M_ROOT\\hidden_run.ps1' -EA 0).Hash; Remove-Item '$M_ROOT\\r_*.tar','$M_ROOT\\c_*.tar' -EA 0")
 [ -n "$(fact PKG)" ] || { say "INFRA: no answer from $M_NAME (preflight)"; exit 2; }
 if [ "$(fact PKG)" != True ]; then
-  T=$(mktemp -d); (cd "$PK" && tar -cf $T/p.tar BSP64) && PUT $T/p.tar "$M_RF/p_$H.tar" \
+  # 23.12: killed flights left 1.3 GB p.tar folders in the main PC's Temp (C: ran full): the tar goes on D:, and tars older than 2 h from killed runs are removed first
+  TT="${BSP_TAR_TMP:-/d/BSP_work/tmp}"; mkdir -p "$TT"; find "$TT" -maxdepth 1 -name "tmp.*" -type d -mmin +120 -exec rm -rf {} + 2>/dev/null; T=$(mktemp -d -p "$TT"); (cd "$PK" && tar -cf $T/p.tar BSP64) && PUT $T/p.tar "$M_RF/p_$H.tar" \
     && W "New-Item -ItemType Directory -Force '$RP' | Out-Null; tar -xf '$M_ROOT\\p_$H.tar' -C '$RP'; Remove-Item '$M_ROOT\\p_$H.tar'; 'unpacked'" | grep -q unpacked \
     || { rm -rf $T; say "INFRA: package copy to $M_NAME failed"; exit 2; }; rm -rf $T; say "package $PK -> $RP"
 fi

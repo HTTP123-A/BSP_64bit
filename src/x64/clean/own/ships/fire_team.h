@@ -267,6 +267,7 @@ inline void effectFrame(const Strip& s, int axis, float* m) {
 
 // ---- 6. the class's places are in the model frame: enough of its own posts stand on the model's idle points
 inline bool frameMatches(const ClassTable& c, const P3* places, int count) {
+    if (c.idleCount == 0) return true;                       // the model has no idle points (Iowa 1945): no frame to compare, the model frame is trusted
     int hit = 0;
     for (int i = 0; i < count; ++i)
         for (int j = 0; j < c.idleCount; ++j) if (dist3(places[i], c.idle[j]) < 0.3f) { ++hit; break; }

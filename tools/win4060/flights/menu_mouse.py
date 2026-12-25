@@ -22,7 +22,7 @@ if '--selftest' in sys.argv:   # plants: a cut file, a file without its end chun
     print('menu_mouse selftest: whole PNG read (also with a progress record inside the base64), 5 plants refused'); sys.exit(0)
 import os; H=os.path.dirname(os.path.abspath(__file__)).replace(chr(92),'/'); MH=H if os.path.exists(H+'/machine.sh') else os.path.dirname(H); G=os.path.abspath(H+'/../../..').replace(chr(92),'/'); M,RUN=sys.argv[1:3]; RD=H+'/menu_ref'; OUT=G+'/out/w4060/%s_look'%RUN   # machine.sh (MH): beside this file (w4t copy) or one folder up (tools/win4060)
 os.makedirs(RD,exist_ok=True); os.makedirs(OUT,exist_ok=True)
-ROOT={'lg':'C:\\BSP_hidden','win4060':'D:\\test\\w4060'}[M]
+ROOT={'lg':'C:\\BSP_hidden','win4060':'D:\\test\\w4060','lenovo':'C:\\BSP_old\\hidden'}[M]   # lenovo: B20.11b dlcmap (machines/lenovo.env)
 BASH=r'C:\Program Files\Git\bin\bash.exe'
 def sh(body): return subprocess.run([BASH,'-c','export W4060_MACHINE=%s; HERE=\"%s\"; . \"$HERE/machine.sh\"; mload; %s'%(M,MH,body)],capture_output=True,text=True,errors='replace').stdout
 def ps(t): return sh("Wr \"%s\""%t.replace('\\','\\\\').replace('$','\\$').replace('"','\\"'))

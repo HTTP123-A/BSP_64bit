@@ -4,7 +4,7 @@
 own/weapons/missiles/aam_lock.cpp	the player's jet HUD (lock reticle, tone): wraps the HUD through wrap_fn of the Windows hook table
 own/weapons/missiles/missile_map.cpp	missile symbols on the map screen: wraps the screen updates through wrap_fn
 own/planes/airgroup.cpp	carrier air group presets (wraps the air base steps through wrap_fn)
-own/menu/airgroup_panel.cpp	the air group panel of the Support Manager (wrap_fn, GetAsyncKeyState)
+own/menu/airgroup_panel.cpp	the air group panel of the Support Manager (wrap_fn; its keys are input actions since fix2311)
 own/menu/hud_readouts.cpp	the per-vehicle HUD readouts (depth, battery, O2, plane units/climb/stall, ship kn/range): wraps the HUD through wrap_fn
 own/weapons/torpedo_sight.cpp	who detects a torpedo (B20.5 [realism] torpedo_detect): wraps 0x4C40A0 through wrap_fn (the oracle runtime has none); the Linux boot builds it (rows.mk BOOT_EXTRA)
 own/menu/options/perf_overlay_option.cpp	the FPS/CPU/GPU overlay option: windows.h

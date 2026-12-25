@@ -141,9 +141,8 @@ bool sinkingPoseOf(HullBody* controller, Ship* ship, const BuildingClass& kind, 
                    state.atDeath.share, sinking::kFateNames[state.fate]);
     }
     state.wasDead = isDead;
-    if (!isDead || state.fate == sinking::kEven || state.fate == sinking::kAfloat) { pose = {state.now.list, state.now.trim}; return true; }
-    state.deadSeconds += seconds;
-    pose = sinking::sinkingPose(state.fate, state.atDeath, state.deadSeconds, s);
+    if (isDead) state.deadSeconds += seconds;
+    pose = sinking::poseOf(isDead, state.fate, state.now, state.atDeath, state.deadSeconds, s);   // fix2010: dead kEven no longer follows the rising water
     return true;
 }
 float sinkingSpeedFactor(HullBody* controller, Ship* ship) { return sinkingStateOf(controller, ship).now.speedFactor; }

@@ -312,7 +312,7 @@ void HudMovieCamera_AddPositionChecked(HudMovieCamera* self, s32 extra, LuaObjec
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Construct(&luaObject2);
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaObject_Construct(&luaObject3);
     struct { LuaObject part; u8 rest[16]; } luaObject4_{};

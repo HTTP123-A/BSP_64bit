@@ -105,11 +105,14 @@ def verify():
     restore = (OWN / 'xmenu5987f0b_01.cpp').read_text()
     help_lines = (OWN / 'xmenu5966f0c_01.cpp').read_text()
     lift = LIFT.read_text()
-    if 'kSinglePlayerKeys[] = {0, 1, 2, 3, 6, 4, 5};' not in source or 'for (int32_t k : kSinglePlayerKeys)' not in single \
+    if 'kSinglePlayerKeys[] = {0, 1, 2, 3, 7, 6, 4, 5};' not in source or 'for (int32_t k : kSinglePlayerKeys)' not in single \
             or 'case 5: game::mainMenuRequestSessionStates();' not in listener:
         raise ValueError('Missing skirmish selector')
     if 'case 6: page = kMenuSingleMissions;' not in listener or 'ebx == kTrainingRowKey ? u32(uintptr_t(kTrainingHelp))' not in help_lines:
         raise ValueError('Missing training row (B20.9 trainrow: key 6)')
+    if 'case 7: page = kMenuSingleMissions;' not in listener or 'ebx == kPostWarRowKey ? u32(uintptr_t(kPostWarHelp))' not in help_lines \
+            or 'case kKeyPostWar: return missionsOfGroup(kGroupPostWar) != 0;' not in single + source:
+        raise ValueError('Missing post-war row (B20.10 pwrow: key 7 -> group 6)')
     if re.findall(r'if \(selectedData == (\d+)\)', actions) != ['0', '3', '2', '6']:
         raise ValueError('Top actions changed')
     if 'MainMenu_BuildMultiplayerPage' in restore or 'word38 = eax == 3;' not in restore:

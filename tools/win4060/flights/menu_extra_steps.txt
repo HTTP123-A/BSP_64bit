@@ -1,7 +1,7 @@
 # extra points (21/12): scroll bars of two list boxes, drag on the battle map, EXIT GAME in the QUIT box
 main            | T_main     | w:1 | 1
 single_row      | T_single   | @315,183;CLICK | 4
-skirmish_row    | T_skirmish | @315,266;CLICK | 4
+skirmish_row    | T_skirmish | @315,286;CLICK | 4
 duel_sel        | -          | @80,223;CLICK | 2
 desc_down       | -          | @510,372;CLICK;w:0.3;CLICK;w:0.3;CLICK | 2
 desc_drag       | -          | @510,300;mdown;w:0.3;move:0:25;w:0.3;move:0:25;w:0.3;mup | 2

@@ -1115,45 +1115,4 @@ template <class E> inline void gunplat_activate_prune_7f6e50(E& e, u32 gp) {
 
 //@@FUNCS4
 
-// ------------------------------------------------------------------ dieu phoi harness (fn 147..)
-template <class E>
-inline int weapon_call_more4(int fn, E& e, u32 self, const u32* a, int n, u32* eax, float* st0) {
-    (void)st0;
-    (void)eax;
-    auto U = [&](int i) { return i < n ? a[i] : 0u; };
-    auto F = [&](int i) { return fbits(U(i)); };
-    (void)F;
-    switch (fn) {
-    case 147: *eax = gun_create_projectile_72bf10(e, self, U(0), U(1), U(2)); return 0;
-    case 148: *eax = rocket_class_create_projectile_80ade0(e, self, U(0), U(1), U(2), U(3)); return 0;
-    case 149: *eax = bomb_class_create_projectile_6e2c00(e, self, U(0), U(1), U(2), U(3)); return 0;
-    case 150: *eax = dummy_class_create_projectile_700be0(e, self, U(0), U(1), U(2), U(3)); return 0;
-    case 151: wd_visit_properties_8360c0(e, self, U(0)); return 0;
-    case 152: *eax = levelbomb_approach_ctor_9b75e0(e, self, U(0), U(1)); return 0;
-    case 153: *eax = ship_torpedo_threatens_8173e0(e, self, U(0)); return 0;
-    case 154: *st0 = hit_profile_eval_838530(e, self, F(0), F(1)); return 0;
-    case 155: *eax = gun_can_bear_at_range_85b7d0(e, self, U(0), F(1), F(2)); return 0;
-    case 156: divebomb_destruct_approach_9c70a0(e, self); return 0;
-    case 157: *eax = hud_gun_sight_status_547480(e, self, U(0), U(1), U(2), U(3), F(4), F(5)); return 0;
-    case 158: hud_layout_sights_for_kind_547a20(e, self, U(0)); return 0;
-    case 159: *eax = looped_fx_tree_lower_bound_731c10(e, self, U(0), U(1)); return 0;
-    case 160: gun_stop_looped_effect_731ef0(e, self, U(0)); return 0;
-    case 161: *eax = vfs_mount_record_ctor_bdcfc0(e, self, U(0), U(1)); return 0;
-    case 162: game_payload_lists_clear_4c7dd0(e, self); return 0;
-    case 163: *eax = bullet_stop_trail_effect_6e6940(e, self); return 0;
-    case 164: plane_set_gunfire_effect_956ee0(e, self, U(0)); return 0;
-    case 165: plane_set_gunfire_effects_7ca5f0(e, self, U(0)); return 0;
-    case 166: *eax = gunnery_trace_los_864680(e, self, F(0), F(1), F(2)); return 0;
-    case 167: torpedo_boat_class_read_lua_857f40(e, self, U(0)); return 0;
-    case 168: *eax = tree28_erase_range_4d41a0(e, self, U(0), U(1), U(2), U(3), U(4)); return 0;
-    case 169: *eax = divebomb_approach_ctor_9c3ea0(e, self, U(0), U(1)); return 0;
-    case 170: *eax = hud_map_find_icon_carrying_5a1220(e, self, U(0)); return 0;
-    case 171: artillery_bot_read_params_8fd370(e, self, U(0), U(1)); return 0;
-    case 172: divebomb_goaway_turn_heading_9c47d0(e, self); return 0;
-    case 173: gunplat_activate_prune_7f6e50(e, self); return 0;
-    //@@DISPATCH4
-    default: return 1;
-    }
-}
-
 }  // namespace weapon

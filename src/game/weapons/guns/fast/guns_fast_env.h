@@ -23,19 +23,6 @@ template <class E>
 inline bool intercept_point_fast(E& e, u32 p1, u32 p2, float s, u32 vel, u32 out) {
     return solve_intercept_point_8fbb00(e, p1, p2, s, vel, out);
 }
-// ban kernel 1 lan (de so / dung khi can): gom tu bo nho -> intercept_time_n(n = 1)
-template <class E>
-inline u32 intercept_time_fast_k(E& e, u32 p1, u32 p2, float s, u32 vel, u32 out1, u32 out2) {
-    float a[10] = {e.rf(p1), e.rf(p1 + 4), e.rf(p1 + 8), e.rf(p2), e.rf(p2 + 4), e.rf(p2 + 8), s,
-                   e.rf(vel), e.rf(vel + 4), e.rf(vel + 8)};
-    float t1 = e.rf(out1), t2 = e.rf(out2);
-    u8 ret = 0, wr = 0;
-    ItimeSoA d{&a[0], &a[1], &a[2], &a[3], &a[4], &a[5], &a[6], &a[7], &a[8], &a[9], &t1, &t2, &ret, &wr};
-    intercept_time_n(d, 1, pc_mode());
-    if (wr & 1) e.wf(out1, t1);
-    if (wr & 2) e.wf(out2, t2);
-    return ret;
-}
 
 // fn 32 goi tung nong: GIU ma khop bit, nhung ham con thuan chay tai cho thay vi goi exe:
 //   0x42B2F0 Vec3Length (x87 + _CIsqrt, 3 lan/goi), 0x415690 ClampInPlace, 0x424C40 GameTiming (getter, 2 lan -> 1).

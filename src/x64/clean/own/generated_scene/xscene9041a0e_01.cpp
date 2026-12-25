@@ -150,7 +150,7 @@ void debrief_bringup(MissionResult* self, s32 arg1) {
             while (child_4) {
                 auto* child_8 = child_4->field_8.get();
                 const u32 value_180 = child_8->field_180;
-                if (self->items_14B0[s32(value_180)] == 0 && value_180 <= 7u && g_E188A8->players[s32(value_180)]->field_8 != 0) {
+                if (value_180 <= 7u && self->items_14B0[s32(value_180)] == 0 && g_E188A8->players[s32(value_180)]->field_8 != 0) {
                     local.field_0 = callVirtual<s32>(&child_8->field_170, 0);
                     string.length = 0;
                     auto* result = exe::function_625900(exe::function_911890(advance(self, s32(value_180) * 644 + 208), &string), &local);

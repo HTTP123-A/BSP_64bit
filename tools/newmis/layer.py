@@ -3,6 +3,11 @@
   WW2RPLT  Battle of the River Plate, 13 Dec 1939, Royal Navy side  -> Side Missions - Allies (group 4)
   PW02     Post-War P02 Chumonchin Chan, 2 Jul 1950, US / RN side  -> Post-War Campaign (group 6) when the menu has the Training group 5 (branch
            trainrow), else Side Missions - Allies (group 4) for now
+  B20.11 NEWMIS2 (23.12), round 2:
+  WW2TASS  Battle of Tassafaronga, 30 Nov 1942, Japanese side       -> Side Missions - Japan & Axis (group 3)
+  WW2DMST  Battle of the Denmark Strait, 24 May 1941, German side   -> Side Missions - Japan & Axis (group 3)
+  PW04     Post-War P04 "Sitting Ducks", Wolmi-do, 13 Sep 1950     -> as PW02; shore batteries = top-level LandFort entities (missions.F, FORTS)
+           N2 checks their LandFortClasses id, N4 that they stand on land (plants fort_in_sea, unknown_fort; N7 plant tass_range)
 Designs: MOD/docs/proposals/new_missions_1222.md, postwar_campaign_1222.md. Units, paths: tools/newmis/missions.py; scripts: tools/newmis/lua/*.lua;
 menu texts: tools/newmis/texts.py; translations: tools/newmis/loc.tsv (ja, zh-TW, th, vi; empty = English shows).
 
@@ -191,12 +196,23 @@ def ship_entity(u):
           '      Command = E CommandType : Cruise  ;\r\n      CommandTarget = R "" ;\r\n'
     lines = ['entity "%s" (%s) {' % (u['name'], kind), '  ' + scn.localframe(u['x'], u['z'], u['hdg']), '  template "%s" ;' % tmpl, '',
              '  properties (Common, Command, GameUnit, Ship)  {', '    "Command" {', cmd.rstrip('\r\n'), '    }',
+             ] + (['    Crew = E CrewXPLevels : %s  ;' % u['crew']] if u.get('crew') else []) + [
              '    FireStance = E FireStances : %s  ;' % u['stance'], '    GuiName = S "%s" ;' % u['gui']]
     if u['hidden']: lines.append('    Hidden = B true ;')
     lines += ['    OwnerPlayer = E Players :"%s" ;' % ('Any Player' if u['player'] else 'AI control'), '    Party = E Party : %s  ;' % u['party'],
               '    Race = E Races : %s  ;' % u['race'], '    RepairZoneArea = R "" ;', '    StartSpeed = F %.4f ;' % u['speed']]
     if kind == 'TBoatGen': lines.append('    TorpedoDirector = B %s ;' % ('true' if u['torp'] else 'false'))
     lines += ['    Type = E ShipClasses : %s  ;' % enum, '  }', '}']
+    return '\r\n'.join(lines) + '\r\n'
+
+
+def fort_entity(f):
+    """a shore battery: top-level LandFort as bsm_06 writes them, snapped to the terrain (newmis2)"""
+    _, tmpl = MS.FORTS[f['cls']]
+    lines = ['entity "%s" (LandFort) {' % f['name'], '  ' + scn.localframe(f['x'], f['z'], f['hdg']), '  template "%s" ;' % tmpl, '',
+             '  properties (Common, LandFort, CommandBuildingInferior)  {', '    "MultiType" {', '    }',
+             '    Party = E Party : %s  ;' % f['party'], '    Race = E Races : %s  ;' % f['race'], '    RepairZoneArea = R "" ;',
+             '    Stationary = B false ;', '    Type = E LandFortClasses : %s  ;' % f['cls'], '    __SnapToTerrain = B true ;', '  }', '}']
     return '\r\n'.join(lines) + '\r\n'
 
 
@@ -256,6 +272,7 @@ def scene_text(m, tmpl_text):
         if n != 1: raise ValueError('%s: header has no %s' % (m['id'], pat))
     body = ''.join(strip_children(t) for n, k, t in ents if k == 'Landscape')               # the terrain stays where it was (the .nav is the template's)
     body += ''.join(ship_entity(u) for u in m['units'])
+    body += ''.join(fort_entity(f) for f in m.get('forts', []))
     body += ''.join(path_entity(n, p) for n, p in m['paths'].items())
     body += ''.join(point_entity(n, x, z) for n, (x, z) in m['points'].items())
     return head + body + TAIL
@@ -385,6 +402,7 @@ def edit_tree(text):
         groups = groups_of(text)
     ng = len(groups)
     for m in MS.MISSIONS:
+        if not m.get('menu', True): continue                                    # B20.11: staged (script, scene, texts) but no tree entry (menu=False)
         gi = mission_group(m, ng)
         _, _, span, ents = groups[gi]
         later = [e for e in ents if e['date'] > m['date']]
@@ -424,6 +442,15 @@ def norm(t):  # compare trees ignoring blank lines / indentation (the entries le
 
 
 # ---------------------------------------------------------------- build
+def pic_src(m):
+    """the mission's own menu picture in tools/newmis/pics (name = the picture's file name), None = it uses a stock picture"""
+    p = os.path.join(HERE, 'pics', os.path.basename(m['picture']))
+    return p if os.path.exists(p) else None
+
+
+def pic_rel(m): return 'interface/textures/' + m['picture'] if pic_src(m) else None
+
+
 def stage_paths(out):
     return os.path.join(out, 'overlay'), os.path.join(out, 'before')
 
@@ -454,6 +481,11 @@ def build(src, out, in_place=False):
         nav = stage_file(ov, 'universe/scenes/' + m['template'] + '.nav')
         wr(os.path.join(ov, nav_rel(m)), open(nav, 'rb').read())
         files.update({lua_rel(m): 'new', scn_rel(m): 'new', nav_rel(m): 'new'})
+    # menu pictures (23.12): tools/newmis/pics/<id>.dds (444x256 DXT1, 1 level, header of the stock usn_8_cape.dds) -> interface/textures/<picture>
+    for m in MS.MISSIONS:
+        rel = pic_rel(m)
+        if rel:
+            wr(os.path.join(ov, rel), open(pic_src(m), 'rb').read()); files[rel] = 'new'
     # mission tree
     wr(os.path.join(ov, MT), edit_tree(rd(os.path.join(out, INPUT, MT)))); files[MT] = 'edit'
     # English
@@ -521,7 +553,7 @@ def build(src, out, in_place=False):
         ng = len(groups_of(rd(os.path.join(ov, MT))))
         for m in MS.MISSIONS:
             f.write('\t'.join([m['id'], TX.MENU[m['id']]['name'], '%d-%02d-%02d' % m['date'], str(mission_group(m, ng)), m['side'], scn_rel(m), lua_rel(m),
-                               m['template'], ' '.join('%s=%s' % (u['name'], u['cls']) for u in m['units'])]) + '\n')
+                               m['template'], ' '.join('%s=%s' % (u['name'], u['cls']) for u in m['units'] + m.get('forts', []))]) + '\n')
     print('layer newmis: %d files (%d new, %d edited)' % (len(files), sum(v == 'new' for v in files.values()), sum(v == 'edit' for v in files.values())))
 
 
@@ -545,8 +577,8 @@ def load(out):
     return o
 
 
-def enum_ids(t):
-    a = t.find('enum ShipClasses'); b = t.find('}', a)
+def enum_ids(t, name='ShipClasses'):
+    a = t.find('enum ' + name); b = t.find('}', a)
     return {k: int(v) for k, v in re.findall(r'^\s*(\w+)\s*=\s*(\d+)', t[a:b], re.M)}
 
 
@@ -594,6 +626,7 @@ def check_lua(o, m):
     kids = [k for _, _, k in CHILD.findall(o['scn:' + m['id']]) if k not in KEEP_CHILDREN]
     if kids: bad.append('N3 %s: %d nested entities left in the landscape (%s): forts / trains of the template battle' % (m['id'], len(kids), ', '.join(sorted(set(kids)))))
     if staged_lua(m, src) != t: bad.append('N3 %s: staged script differs from tools/newmis/lua + keys' % m['id'])
+    if re.search(r'\bmath\.random\b', t): bad.append('N3 %s: math.random is nil in the game (use the global random(), flight WW2DMST R2)' % m['id'])
     return bad
 
 
@@ -608,6 +641,12 @@ def check_units(o, m):
             if ty in MS.CLASSES and MS.CLASSES[ty][0] != vid: bad.append('N2 %s %s: %s = %d, expected %d' % (m['id'], n, ty, vid, MS.CLASSES[ty][0]))
             if not re.search(r'^VehicleClass\[%d\]\s*=' % vid, o['vc'], re.M): bad.append('N2 %s %s: VehicleClass[%d] missing' % (m['id'], n, vid))
             if not re.search(r'\["VehicleClass"\]\s*=\s*%d\b' % vid, o['unitlib']): bad.append('N2 %s %s: class %d not in unitlib' % (m['id'], n, vid))
+        if k == 'LandFort':
+            fids = enum_ids(o['enums'], 'LandFortClasses'); ty = scn.enum_of(tx)
+            if ty not in fids: bad.append('N2 %s %s: fort class %s not in enum LandFortClasses' % (m['id'], n, ty)); continue
+            vid = fids[ty]
+            if ty in MS.FORTS and MS.FORTS[ty][0] != vid: bad.append('N2 %s %s: %s = %d, expected %d' % (m['id'], n, ty, vid, MS.FORTS[ty][0]))
+            if not re.search(r'^VehicleClass\[%d\]\s*=' % vid, o['vc'], re.M): bad.append('N2 %s %s: VehicleClass[%d] missing' % (m['id'], n, vid))
     return bad
 
 
@@ -623,6 +662,11 @@ def check_place(o, m):
     bz = float(re.search(r'BorderSizeY = F ([\d.]+)', o['scn:' + m['id']]).group(1)) / 2
     ships = []
     for n, k, tx in ents:
+        if k == 'LandFort':                                          # newmis2: a shore battery stands on dry land, inside the border
+            f = scn.frame(tx); x, z = f[12], f[14]; h = float(wd.height([x], [z])[0])
+            if h < 3.0: bad.append('N4 %s LandFort %s: (%.0f, %.0f) ground %.1f m, a battery needs land above 3 m' % (m['id'], n, x, z, h))
+            if abs(x) > bx - 200 or abs(z) > bz - 200: bad.append('N4 %s %s: (%.0f, %.0f) outside the border' % (m['id'], n, x, z))
+            continue
         if k not in ('DestroyerGen', 'TBoatGen', 'NavPoint', 'Path'): continue
         f = scn.frame(tx); x, z = f[12], f[14]
         pts = [(x, z)]
@@ -633,6 +677,16 @@ def check_place(o, m):
             L = 30 if k == 'TBoatGen' else 90; fx, fz = f[8], f[10]
             pts = [(x, z), (x + fx * L, z + fz * L), (x - fx * L, z - fz * L)]
         draft = -1.5 if k == 'TBoatGen' else -6.0
+        if k == 'Path':                                              # newmis2: the legs between the points too (every 100 m, 3 m of water)
+            for (ax, az), (cx, cz) in zip(pts, pts[1:]):
+                steps = max(1, int(math.hypot(cx - ax, cz - az) / 100))
+                for s in range(1, steps):
+                    qx, qz = ax + (cx - ax) * s / steps, az + (cz - az) * s / steps
+                    hq = float(wd.height([qx], [qz])[0])
+                    if hq > -3.0:
+                        bad.append('N4 %s Path %s: leg (%.0f, %.0f)-(%.0f, %.0f) crosses ground %.1f m at (%.0f, %.0f)' % (m['id'], n, ax, az, cx, cz, hq, qx, qz)); break
+                else: continue
+                break
         for px, pz in pts:
             h = float(wd.height([px], [pz])[0])
             if h > draft: bad.append('N4 %s %s %s: (%.0f, %.0f) ground %.1f m, needs water below %.1f m' % (m['id'], k, n, px, pz, h, draft)); break
@@ -675,6 +729,9 @@ def check_tree(o):
     ids = [e['id'] for _, _, _, ents in gs for e in ents]
     for m in MS.MISSIONS:
         n = ids.count(m['id'])
+        if not m.get('menu', True):                                             # B20.11: a hidden mission must not be in the tree
+            if n: bad.append('N5 %s is menu=False but in the tree %d times' % (m['id'], n))
+            continue
         if n != 1: bad.append('N5 %s in the tree %d times' % (m['id'], n)); continue
         gi = [g for g, _, _, ents in gs if any(e['id'] == m['id'] for e in ents)][0]
         if gi != mission_group(m, ng): bad.append('N5 %s in group %d, want %d' % (m['id'], gi, mission_group(m, ng)))
@@ -731,7 +788,7 @@ def check_lockit(o):
 def check_files(o):
     bad = []; rows = {l.split('\t')[0].lower(): l.split('\t') for l in o['files.tsv'][1:]}
     rels = [MT, EN_LAN] + ['lockit/%s.lan' % lf for _, lf, _ in LOC.LANGS if os.path.exists(os.path.join(o['out'], INPUT, 'lockit', lf + '.lan'))] + \
-           [r for m in MS.MISSIONS for r in (lua_rel(m), scn_rel(m), nav_rel(m))]   # B20.10: language files only when this layer edited them (else layer 22 owns them)
+           [r for m in MS.MISSIONS for r in (lua_rel(m), scn_rel(m), nav_rel(m))] + [pic_rel(m) for m in MS.MISSIONS if pic_rel(m)]   # B20.10: language files only when this layer edited them (else layer 22 owns them)
     for rel in rels:
         r = rows.get(rel.lower())
         if not r or LAYER not in r[1].split('+'): bad.append('N8 files.tsv: %s not listed for %s' % (rel, LAYER))
@@ -812,7 +869,7 @@ def p_unsorted(o):
     t = o['mt']; gs = groups_of(t); e = [e for _, _, _, ents in gs for e in ents if e['id'] == 'WW2SAVO'][0]
     o['mt'] = t[:e['span'][0]] + re.sub(r'\["date"\] = \{ 1942, 08, 09 \}', '["date"] = { 1945, 08, 09 }', e['text']) + t[e['span'][1]:]
 def p_extra_edit(o): o['mt'] = o['mt'].replace('["name"] = "FE.mtree_trn01_name"', '["name"] = "FE.mtree_trn02_name"', 1)
-def p_no_picture(o): o['mt'] = o['mt'].replace('"fe/missions/KMS04.dds"', '"fe/missions/KMS99.dds"', 1)
+def p_no_picture(o): o['mt'] = o['mt'].replace('"%s"' % MS.MISSIONS[1]['picture'], '"fe/missions/KMS99.dds"', 1)   # the River Plate entry (own picture since 23.12)
 def p_no_english(o): o['en'] = dict(o['en']); o['en'].pop('FE.mtree_ww2savo_obj_p1', None)
 def p_no_translation(o): o['langs'] = dict(o['langs']); o['langs']['vi'] = {k: v for k, v in o['langs']['vi'].items() if k != 'missionglobals.newmis_rplate_obj1'}
 def p_glyph_missing(o):
@@ -824,12 +881,21 @@ def p_stage_script(o): _scn(o, 'WW2SAVO', lambda t: t.replace('newmis\\\\ww2_sav
 def p_child_left(o):
     t = o['scn:WW2SAVO']; i = t.index('entity "Landscape'); j = t.index('\n', i) + 1
     o['scn:WW2SAVO'] = t[:j] + '  entity "Fort" (LandFort) {\n  }\n' + t[j:]
+def p_fort_in_sea(o): _move(o, 'PW04', 'Battery_4', 4000, 1000)
+def p_unknown_fort(o): _scn(o, 'PW04', lambda t: t.replace('LandFortClasses : coastal_gun_jap ', 'LandFortClasses : coastal_gun_nk ', 1))
+def p_leg_on_land(o):
+    def f(t):
+        return re.sub(r'(entity "DDRun" \(Path\).*?"Point01" \{\s*Pos = V3 )[-\d.]+ ([-\d.]+) [-\d.]+', lambda x: x.group(1) + '-3000.0000 ' + x.group(2) + ' 3500.0000', t, count=1, flags=re.S)
+    _scn(o, 'PW04', f)
+def p_math_random(o): o['lua:WW2DMST'] = o['lua:WW2DMST'].replace('(random and random())', '(math.random())', 1)
+def p_tass_range(o): _move(o, 'WW2TASS', 'Minneapolis', -9000, 0)
 def p_bad_nmt(o): o['lua:PW02'] = o['lua:PW02'].replace('NMT.fail_time', 'NMT.fail_timeout', 1)
 
 PLANTS = {'unknown_class': p_unknown_class, 'missing_entity': p_missing_entity, 'missing_objective': p_missing_objective, 'bad_nmt': p_bad_nmt, 'stage_script': p_stage_script, 'child_left': p_child_left,
           'on_land': p_on_land, 'out_of_nav': p_out_of_nav, 'overlap': p_overlap, 'in_range': p_in_range, 'dup_id': p_dup_id,
           'wrong_group': p_wrong_group, 'unsorted': p_unsorted, 'extra_edit': p_extra_edit, 'no_picture': p_no_picture,
-          'no_english': p_no_english, 'no_translation': p_no_translation, 'glyph_missing': p_glyph_missing, 'not_listed': p_not_listed}
+          'no_english': p_no_english, 'no_translation': p_no_translation, 'glyph_missing': p_glyph_missing, 'not_listed': p_not_listed,
+          'fort_in_sea': p_fort_in_sea, 'unknown_fort': p_unknown_fort, 'tass_range': p_tass_range, 'leg_on_land': p_leg_on_land, 'math_random': p_math_random}
 
 
 def run_checks(out, plant=False, remote=True, loc=True):

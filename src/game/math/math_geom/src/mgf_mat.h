@@ -73,13 +73,6 @@ template <class Rin> inline float dot4_x87(float a0, float b0, float a1, float b
 }
 }  // namespace mat_detail
 
-// ------------------------------------------------------------------ constructors
-inline Mat44f identity_matrix() {
-    Mat44f r{};
-    r.m[0] = r.m[5] = r.m[10] = r.m[15] = 1.0f;
-    return r;
-}
-
 // 004134F0 BSP_Matrix_Copy4x4X87: dst = src element by element through fld/fstp (a signalling NaN comes out quiet)
 inline void copy_matrix_x87(Mat44f& dst, const Mat44f& src) {
     for (int i = 0; i < 16; ++i) {

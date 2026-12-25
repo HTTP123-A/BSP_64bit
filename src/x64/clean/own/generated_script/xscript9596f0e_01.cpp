@@ -80,7 +80,7 @@ Scene* Scene_ClassPreloadAliasForLuaClass(Scene* self, s32 extra) {
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;

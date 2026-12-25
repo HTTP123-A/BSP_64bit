@@ -10,8 +10,9 @@
 //      fire); a plug by a destroyed mount gives no hose; a fire beyond kReachM of every plug gets none
 //   C1 a ship beyond cull_m, or past the fire_ships nearest, or fire_teams=0 gets none
 //   N1 only the classes of the table: the Fletcher family (23 48 353 381), Fubuki (73), Farragut (288), Clemson (25), Mogami / Tone / Takao
-//      (67 68 69), Kuma / Cleveland / Atlanta / Agano (70 18 17 71), the Yamato models (59 255 388), Yorktown 1944 (890), Bogue (24, 3 hoses)
-//      are there, Akizuki (14) / Iowa (15) / Elco (27) / Essex (256) / Kagero (276) / anything else is not
+//      (67 68 69), Kuma / Cleveland / Atlanta / Agano (70 18 17 71), the Yamato models (59 255 388), Yorktown 1944 (890), Bogue (24, 3 hoses), round 3: Akizuki / Kagero / Gearing (14 276 308), New York / Fuso / Iowa / South Dakota / Nagato (13 61 15 940 7 254),
+//      Essex / Kaga / Hakuryu / Zuikaku (256 51 291 257), Zuiho (57, 4 hoses)
+//      are there, Elco (27) / anything else is not
 //   F1 the frame check: the class's own posts on the model's idle points pass, shifted 1 m they fail
 //   M1 the men: the plugman within 1 m of the plug, the nozzleman under the nozzle, facing the fire; an effect frame's axis row = the strip
 //   T1 cost: a plan of 6 fires takes well under 10 microseconds
@@ -188,7 +189,11 @@ int main(int argc, char** argv) {
     check(classOf(890) != nullptr && classOf(890)->hull == Hull::kCV && classOf(890)->hoses == 5, "N1 Yorktown 1944: carrier, 5 hoses");
     for (int id : {59, 255, 388}) check(classOf(id) != nullptr && classOf(id)->hull == Hull::kBB && classOf(id)->hoses == 6, "N1 the Yamato models: battleship, 6 hoses", id);
     check(classOf(24) != nullptr && classOf(24)->hull == Hull::kCV && classOf(24)->hoses == 3, "N1 Bogue: escort carrier, 3 hoses");
-    for (int id : {14, 15, 27, 256, 276, 0, -1, 99999}) check(classOf(id) == nullptr, "N1 a class not in the table is left alone", id);
+    for (int id : {14, 276, 308}) check(classOf(id) != nullptr && classOf(id)->hull == Hull::kDD && classOf(id)->hoses == 2, "N1 Akizuki / Kagero / Gearing: destroyer, 2 hoses", id);
+    for (int id : {13, 61, 15, 940, 7, 254}) check(classOf(id) != nullptr && classOf(id)->hull == Hull::kBB && classOf(id)->hoses == 6, "N1 New York / Fuso / Iowa x2 / South Dakota / Nagato: battleship, 6 hoses", id);
+    for (int id : {256, 51, 291, 257}) check(classOf(id) != nullptr && classOf(id)->hull == Hull::kCV && classOf(id)->hoses == 5, "N1 Essex / Kaga / Hakuryu / Zuikaku: carrier, 5 hoses", id);
+    check(classOf(57) != nullptr && classOf(57)->hull == Hull::kCV && classOf(57)->hoses == 4, "N1 Zuiho: light carrier, 4 hoses");
+    for (int id : {27, 0, -1, 99999}) check(classOf(id) == nullptr, "N1 a class not in the table is left alone", id);
     check(postsOf(*fl, s) == kShipSets * 2 * kMenPerHose, "N1 Fletcher posts = 2 ships x 2 hoses x 2 men", postsOf(*fl, s));
     for (int k = 0; k < kClassCount; ++k) check(postsOf(kClasses[k], s) <= 48, "N1 posts of a class within 48", kClasses[k].id, postsOf(kClasses[k], s));
     for (int k = 0; k < postsOf(*fl, s); ++k) {

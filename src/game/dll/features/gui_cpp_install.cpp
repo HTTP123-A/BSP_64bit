@@ -4,7 +4,7 @@
 //   enabled=0        0 = translations as before | 1 = the C++ | 2 = compare: functions that only read run both ways (old result used), the others stay old
 //   skip=            packages or addresses left alone, e.g. skip=widget_colour,0x5F0730
 // Installed after every other hook and only where the jump at the address is the one of the translated module named in the row: a function taken over by
-// another part of the DLL, or by nobody, is left alone. Translated menu code calls through the game address (ui_guarded_calls.h), so it reaches the C++ too. Log: one line per package, at exit "BSPCHECK gui_cpp_..." and the calls of each function.
+// another part of the DLL, or by nobody, is left alone. Translated menu code calls through the game address, so it reaches the C++ too. Log: one line per package, at exit "BSPCHECK gui_cpp_..." and the calls of each function.
 #include "ultra.h"
 #include <cstdio>
 #include <cstdlib>

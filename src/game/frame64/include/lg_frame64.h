@@ -27,9 +27,6 @@
 #else
 #include "frame_owner.h"                                 // /I MOD\migrate\frame\include
 #endif
-#ifdef LG_FRAME64_WORKER
-#include "lg_worker.h"
-#endif
 #ifndef LG_FRAME64_MUT
 #define LG_FRAME64_MUT 0   // test builds only: 1 = one extra step, 2 = acc 1 ulp off after the last EndStep, 3 = no interpolation
 #endif
@@ -132,75 +129,5 @@ inline frameclock::State FromClock64(const FrameClock64& c) {
     s.inStep = c.inStep; s.flip = c.flip; s.prevFlip = c.prevFlip;
     return s;
 }
-// a float that is not a normal number or zero (denormal, inf, NaN): SSE may differ from the exe's x87 there
-inline bool F64Odd(float f) {
-    const uint32_t e = (F64Bits(f) >> 23) & 0xFFu;
-    return e == 0xFFu || (e == 0 && (F64Bits(f) & 0x7FFFFFu) != 0);
-}
-
-// The whole frame, exactly the sequence of frame_replace.cpp (FrRepEnterC / FrRepLoopC / Next) without a step body.
-// Same function on both sides: the worker plans with it, the offline tests replay it on x86.
-inline void Frame64Plan(const FramePlanReq& q, FramePlanRes& r) {
-    std::memset(&r, 0, sizeof r);
-    r.seq = q.seq;
-    frameowner::Owner o;                       // SSE only (no x87 reference on x64)
-    o.Sync(FromClock64(q.before));
-    const float delta = F64Float(q.deltaBits);
-    bool odd = F64Odd(delta) || F64Odd(o.st.sim) || F64Odd(o.st.acc) || F64Odd(o.st.raw);
-    o.Enter(delta);
-    r.enterSim = F64Bits(o.st.sim); r.enterAcc = F64Bits(o.st.acc); r.enterRaw = F64Bits(o.st.raw);
-    odd = odd || F64Odd(o.st.sim) || F64Odd(o.st.acc) || F64Odd(o.st.raw);
-    uint32_t n = 0;
-    while (o.Due()) {
-        if (n >= kFrame64MaxSteps) { r.flags |= FP_F_TRUNC; break; }
-        o.BeginStep();
-        if constexpr (LG_FRAME64_MUT == 1) { if (n == 0) o.st.steps += 1; }
-        FrameStep64& s = r.step[n];
-        s.sim = F64Bits(o.st.sim); s.steps = o.st.steps; s.flip = o.st.flip; s.prevFlip = o.st.prevFlip;
-        o.EndStep();
-        if constexpr (LG_FRAME64_MUT == 2) { if (!o.Due()) o.st.acc = F64Float(F64Bits(o.st.acc) + 1u); }
-        s.accEnd = F64Bits(o.st.acc); s.remEnd = F64Bits(o.st.rem);
-        odd = odd || F64Odd(o.st.sim) || F64Odd(o.st.acc);
-        ++n;
-    }
-    r.nSteps = n;
-    if (!(r.flags & FP_F_TRUNC)) {
-        bool interp = o.Leave(n != 0, delta);
-        if constexpr (LG_FRAME64_MUT == 3) { if (interp) { interp = false; o.st.rem = F64Float(q.before.rem); if (n) o.st.rem = 0.0f; } }
-        odd = odd || F64Odd(o.st.sim);
-        if (interp) r.flags |= FP_F_INTERP;
-        r.alphaBits = F64Bits(o.st.acc / frameowner::kStep);
-    }
-    if (odd) r.flags |= FP_F_DENORM;
-    r.after = ToClock64(o.st);
-}
-
-#ifdef LG_FRAME64_WORKER
-struct Frame64Module { Frame64StatsRec st{}; };
-
-inline void RegisterFrame64(Worker& w, Frame64Module& m) {
-    w.OnReset([](void* p) { static_cast<Frame64Module*>(p)->st = Frame64StatsRec{}; }, &m);
-    w.RegisterOp(OP_FRAME_PLAN_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& M = *static_cast<Frame64Module*>(p);
-        if (r->count != 1 || r->size < sizeof(LgRec) + sizeof(FramePlanReq)) { ++M.st.bad; return; }
-        LgRec* o = out.Reserve(OP_FRAME_PLAN_OUT, uint32_t(sizeof(FramePlanRes)), r->tick, 1);
-        if (!o) return;
-        FramePlanReq q;
-        std::memcpy(&q, Payload<FramePlanReq>(r), sizeof q);
-        FramePlanRes res;
-        Frame64Plan(q, res);
-        std::memcpy(Payload<FramePlanRes>(o), &res, sizeof res);
-        ++M.st.plans;
-        M.st.steps += res.nSteps;
-        M.st.interp += (res.flags & FP_F_INTERP) != 0;
-        M.st.denorm += (res.flags & FP_F_DENORM) != 0;
-        M.st.trunc += (res.flags & FP_F_TRUNC) != 0;
-    }, &m);
-    w.RegisterOp(OP_FRAME_STATS, [](void* p, const LgRec* r, RingW& out) {
-        auto& M = *static_cast<Frame64Module*>(p);
-        if (LgRec* o = out.Reserve(OP_FRAME_STATS, uint32_t(sizeof(Frame64StatsRec)), r->tick, 1)) *Payload<Frame64StatsRec>(o) = M.st;
-    }, &m);
-}
-#endif
 
 }  // namespace lg

@@ -23,10 +23,10 @@ s32 LuaBinding_IsLandscape(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
-    struct { LuaObject part; u8 rest[8]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;

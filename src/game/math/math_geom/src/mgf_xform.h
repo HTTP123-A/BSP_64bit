@@ -97,8 +97,6 @@ inline bool child_needs_invalidate(u32 flags) { return world_valid(flags); }
 inline u32 flags_after_parent_world_change(u32 flags) { return flags & ~kNodeCachesValid; }    // & 0xFFFFFFF5
 // 00B6DBE0 / 00B6DA30 / 00B6DB10: world-derived caches stale
 inline u32 derived_after_world_change(u32 derived) { return derived & ~kWorldDerivedCaches; } // & 0xFFFFFFCF
-// 00B6DBC0: bounds caches stale
-inline u32 derived_after_bounds_change(u32 derived) { return derived & ~kBoundsCaches; }      // & 0xFFFFFFC3
 // 00B6DB70: world recomputed
 inline u32 flags_after_refresh(u32 flags) { return flags | kWorldValid; }
 // 00B6DB10: every cache of the node itself dropped (the whole word is written 0)
@@ -113,20 +111,6 @@ struct TransformCacheState {
     u32 flags;
     u32 derived_flags;
 };
-// 00B6DA30 per child: returns false (nothing changed) when the child's world was not valid
-inline bool invalidate_for_parent_change(TransformCacheState& s) {
-    if (!child_needs_invalidate(s.flags)) return false;
-    s.derived_flags = derived_after_world_change(s.derived_flags);
-    s.flags = flags_after_parent_world_change(s.flags);
-    return true;
-}
-// 00B6DB10 after the copy: returns true when the group must be notified and the children invalidated
-inline bool invalidate_for_local_change(TransformCacheState& s) {
-    if (!local_change_invalidates(s.flags & 0xFFu)) return false;   // the exe tests the low byte
-    s.derived_flags = derived_after_world_change(s.derived_flags);
-    s.flags = kFlagsAfterLocalChange;
-    return true;
-}
 
 // EntityPose.world_valid / cleared_on_refresh after 00414DB0
 constexpr uint8_t kPoseWorldValidAfterRefresh = 1;
@@ -156,12 +140,6 @@ namespace xform_detail {
 template <class Rin, template <class> class Ops> inline Rin dot3(Rin a0, Rin b0, Rin a1, Rin b1, Rin a2, Rin b2) { using R = ::mgf::reg_t<Rin>;
     using O = Ops<R>;
     return O::add(O::add(O::mul(a0, b0), O::mul(a1, b1)), O::mul(a2, b2));
-}
-// 00413920 element: (((a0*b0 + a1*b1) + a2*b2) + a3*b3) for out[i][j] = row i of A . column j of B
-template <class Rin, template <class> class Ops> inline float mul44_element(const Mat44f& A, const Mat44f& B, int i, int j) { using R = ::mgf::reg_t<Rin>;
-    using O = Ops<R>;
-    const R d3 = dot3<R, Ops>(A.m[4 * i], B.m[j], A.m[4 * i + 1], B.m[4 + j], A.m[4 * i + 2], B.m[8 + j]);
-    return F(O::add(d3, O::mul(static_cast<R>(A.m[4 * i + 3]), static_cast<R>(B.m[12 + j]))));
 }
 // -0.0f - x in SSE (subss): -x, except a NaN comes back quiet with its sign kept (no compiler folding to a sign flip)
 inline float zero_minus(float x) {

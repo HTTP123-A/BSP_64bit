@@ -771,12 +771,12 @@ static int str_format (lua_State *L) {
         }
         case 'd':  case 'i': {
           addintlen(form);
-          sprintf(buff, form, (LUA_INTFRM_T)luaL_checknumber(L, arg));
+          sprintf(buff, form, (LUA_INTFRM_T)(long long)luaL_checknumber(L, arg));   /* fix2010: as the exe's _ftol2 (64-bit fistp, low 32 bits): 3e9 -> -1294967296, not INT_MIN */
           break;
         }
         case 'o':  case 'u':  case 'x':  case 'X': {
           addintlen(form);
-          sprintf(buff, form, (unsigned LUA_INTFRM_T)luaL_checknumber(L, arg));
+          sprintf(buff, form, (unsigned LUA_INTFRM_T)(long long)luaL_checknumber(L, arg));   /* fix2010: the same (_ftol2 / _ftoul2 low 32 bits) */
           break;
         }
         case 'e':  case 'E': case 'f':

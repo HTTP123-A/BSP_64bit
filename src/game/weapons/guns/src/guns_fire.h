@@ -288,16 +288,4 @@ inline void gun_fire_730160(E& e, u32 self, u8 forced, u32 forced_a, u32 forced_
     e.local_release(mark);
 }
 
-inline int guns_call_fire(int fn, HarnessEnv& e, u32 self, const u32* a, int n, u32* eax, float* st0) {
-    (void)eax; (void)st0;
-    auto A = [&](int i) { return i < n ? a[i] : 0u; };
-    switch (fn) {
-    case 20:
-        gun_fire_730160(e, self, (u8)A(0), A(1), A(2));
-        return 0;
-    default:
-        return 1;
-    }
-}
-
 }  // namespace guns

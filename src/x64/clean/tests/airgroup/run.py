@@ -16,7 +16,7 @@ SITES = [(OWN + 'planes/airgroup.cpp', ['compose(in, n, p.share, p.squad, out);'
                                         'isSetup(b->launched, t, settings().setupSeconds)', 'launchOrder(views, n, target, strike)',
                                         'parse(g_profile, text);', 'format(g_profile)', 's.seconds = 0.0f;',
                                         'baseRole(numberOf(items[i]->cls.get()), true)', 'pickSlotClass(in, leftOfItem, n, role, true)']),
-         (OWN + 'menu/airgroup_panel.cpp', ['game::planes::airgroupPanel(unit, lines, kLines)', 'write(w, i < n ? lines[i] : ""', 'game::planes::airgroupKey(unit, k == 3 ? 20 : (shift ? 11 + k : 1 + k))']),
+         (OWN + 'menu/airgroup_panel.cpp', ['game::planes::airgroupPanel(unit, lines, kLines)', 'write(w, i < n ? lines[i] : ""', 'game::planes::airgroupKey(unit, what);']),
          ('src/x64/clean/replace.cpp', ['    airgroup_install();\n', '    airgroup_panel_install();\n']),
          ('src/x64/clean/modules.json', ['"airgroup": {"own": "planes/airgroup.cpp"', '"airgroup_panel": {"own": "menu/airgroup_panel.cpp"'])]
 def sites(read):

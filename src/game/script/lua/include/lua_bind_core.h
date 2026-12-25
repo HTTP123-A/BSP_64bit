@@ -95,14 +95,4 @@ inline float RotPost(float r) {
 
 // raw engine reads (the caller guarantees e is a live entity; x86 DLL passes the real pointer, a 64-bit host a snapshot)
 struct Vec3d { double x, y, z; };
-inline Vec3d PosFromEntity(const uint8_t* e) {
-    float f[3];
-    std::memcpy(f, e + 0xFC, sizeof f);
-    return {f[0], f[1], f[2]};
-}
-inline double GameTimeFromGlobal(const uint8_t* g /* 0xF876A4 */) {
-    float f;
-    std::memcpy(&f, g, sizeof f);
-    return f;
-}
 }  // namespace luabind

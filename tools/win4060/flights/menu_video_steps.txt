@@ -3,19 +3,19 @@
 # read back from bsp_user.ini), Back by the command bar and by Escape. MENU_STEPS=tools/win4060/flights/menu_video_steps.txt bash tools/win4060/flights/MENU_MOUSE.sh PK
 main            | T_main     | w:1 | 1
 options_row     | T_options  | @315,224;CLICK | 4
-graphics_row    | -          | @80,214;CLICK | 4
+graphics_row    | -          | @80,197;CLICK | 4
 graphics_help   | -          | @200,200;w:0.5 | 2
 preset_right    | -          | @456,166;CLICK | 3
 aa_right        | -          | @456,218;CLICK | 3
 graphics_back   | T_options  | BACK | 4
-graphics_again  | -          | @80,214;CLICK | 4
+graphics_again  | -          | @80,197;CLICK | 4
 graphics_esc    | T_options  | key:27 | 4
-sea_row         | -          | @80,232;CLICK | 4
+sea_row         | -          | @80,214;CLICK | 4
 sea_back        | T_options  | BACK | 4
-realism_row     | -          | @80,249;CLICK | 4
+realism_row     | -          | @80,231;CLICK | 4
 realism_back    | T_options  | BACK | 4
-video_row       | T_videoopt | @80,197;CLICK | 4
+video_row       | T_videoopt | @80,180;CLICK | 4
 video_cancel    | T_options  | BACK | 4
-game_row        | T_gameopt  | @80,162;CLICK | 4
+game_row        | T_gameopt  | @80,145;CLICK | 4
 game_cancel     | T_options  | BACK | 4
 options_back    | T_main     | BACK | 4

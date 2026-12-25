@@ -20,4 +20,3 @@ src/x64/patches/HOOKS.tsv|tools/lifter/patches/HOOKS.tsv	2
 src/x64/patches/image/sites.tsv|tools/lifter/patches/image/sites.tsv	2
 src/x64/patches/image/stubs.cpp|tools/lifter/patches/image/stubs.cpp	2
 src/x64/patches/installers.tsv|tools/lifter/patches/installers.tsv	2
-tools/mod_tools/lib/LuaVC.cs|tools/mod_tools/scripts/LuaVC.cs	2

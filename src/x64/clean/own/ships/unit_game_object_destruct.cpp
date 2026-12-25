@@ -3,6 +3,7 @@
 #include "unit_state.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace game::planes { void forgetSelectedPlane(const void* unit); }   // planes/plane_step.cpp (memguard 24.12)
 namespace game::ships_unit_game_object_destruct {
 namespace {
 // 959940
@@ -53,6 +54,7 @@ void UnitGameObject_Destruct(UnitGameObject* self) {
     exe::function_BF7C6E(self->gunsOfCategory, 12, 12, game::exe::fn::weapons::thunk_BSP_GunCategoryList_Clear);
     exe::UnitTickableEntity_Destruct(self);
     ::units::endState(self);
+    ::game::planes::forgetSelectedPlane(self);                             // memguard 24.12: the ultra weapon selection (1255000) forgets a dead plane
 }
 
 x32::Rep rows[] = {

@@ -266,8 +266,6 @@ struct TurnIn {
 };
 // straight ahead depends on the class of the unit the player controls: its heading or 0, 10 degrees down or level
 struct UnitKinds { uint32_t k08 = 0, k0E = 0, k10 = 0, k18 = 0; };
-inline bool AheadIsHeading(const UnitKinds& u, bool moverHasOwner) { return !u.k08 && !u.k18 && moverHasOwner; }
-inline float AheadPitch(const UnitKinds& u) { return u.k0E || u.k18 || u.k10 || u.k08 ? 0.0f : -0.174532935f; }
 inline void AddPitch(Turn& t, const TurnIn& in, float d) {
     t.pitch = AddAngle(t.pitch, d);
     if (in.lowest > t.pitch) t.pitch = in.lowest;

@@ -1,1 +1,7 @@
 # ini keys that code builds from a prefix or that only the options menu text mentions: one key or prefix* per line (read by ini_keys.py)
+# [ckpt] sample_<cat>=N: ckpt.cpp builds the key from the category name
+sample_*
+# [v] *_values: option text for the owner (what each value means), read by nobody on purpose
+aa_values
+tonemap_values
+shadow_zbias_values

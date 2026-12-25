@@ -486,20 +486,21 @@ inline void __fastcall buildTopLevelPage(MainMenuScreen* self, int /*edx*/, uint
 inline const void* missionTree() { return frontEnd()->missionTree; }
 
 // Rows of the Single Player page (B20.9 trainrow 22/12, CHUA THU trong game). The exe has 6 rows (texts E087F0, usable CEF784, help E08808);
-// these tables have 7: key 6 "Training" is new. A row's key is its valueD8, the listbox's selected data and what rowOfPage1 (E194C8) keeps;
+// these tables have 8: key 6 "Training" is new, key 7 "Post-War Campaign" (B20.10 pwrow 23/12: group 6 of the newmis layer) too. A row's key is its valueD8, the listbox's selected data and what rowOfPage1 (E194C8) keeps;
 // keys 0..5 are the exe's rows, so saved keys keep their meaning. What a key opens: mainmenu_map/main_menu.h chooseSinglePlayerRow;
-// which mission group the list page shows: features/last3_list.h SelectCampaign (key 6 -> page 8 with group 5, key 4 -> page 8 with group 0).
-// Shown in kSinglePlayerKeys order: Training next to Challenges (the old "Training & Challenges" row), Skirmish last.
-// The help line of a row is chosen by its key in 5966F0 (generated_menu/xmenu5966f0c_01.cpp, key 6 there too).
+// which mission group the list page shows: features/last3_list.h SelectCampaign (key 6 -> page 8 with group 5, key 7 -> page 8 with group 6, key 4 -> page 8 with group 0).
+// Shown in kSinglePlayerKeys order: Training next to Challenges (the old "Training & Challenges" row), Post-War after the two side rows, Skirmish last.
+// The help line of a row is chosen by its key in 5966F0 (generated_menu/xmenu5966f0c_01.cpp, keys 6 and 7 there too).
 enum SinglePlayerKey : int32_t {
-    kKeyIjnCampaign = 0, kKeyUsnCampaign = 1, kKeyIjnSide = 2, kKeyUsnSide = 3, kKeyChallenges = 4, kKeySkirmish = 5, kKeyTraining = 6
+    kKeyIjnCampaign = 0, kKeyUsnCampaign = 1, kKeyIjnSide = 2, kKeyUsnSide = 3, kKeyChallenges = 4, kKeySkirmish = 5, kKeyTraining = 6, kKeyPostWar = 7
 };
-constexpr int32_t kSinglePlayerKeys[] = {0, 1, 2, 3, 6, 4, 5};
+constexpr int32_t kSinglePlayerKeys[] = {0, 1, 2, 3, 7, 6, 4, 5};
 constexpr const char* kSinglePlayerTexts[] = {"FE.main_ijn_campaign", "FE.main_usn_campaign", "FE.main_ijn_dlc", "FE.main_usn_dlc",
-                                              "FE.main_training_grounds", "FE.main_skirmish", "FE.main_training"};   // the exe's 6 (E087F0) + 1
-constexpr uint8_t kSinglePlayerUsable[] = {1, 1, 1, 1, 1, 1, 1};          // the exe's 6 (CEF784, all 1) + 1
-static_assert(sizeof kSinglePlayerTexts / sizeof kSinglePlayerTexts[0] == 7 && sizeof kSinglePlayerUsable == 7 && sizeof kSinglePlayerKeys / sizeof kSinglePlayerKeys[0] == 7);
-constexpr int32_t kGroupChallenges = 0, kGroupTraining = 5;               // missionGroups of missiontree.lua (groups 3 / 4 are read by index: they stay)
+                                              "FE.main_training_grounds", "FE.main_skirmish", "FE.main_training",
+                                              "FE.main_postwar"};   // the exe's 6 (E087F0) + 2
+constexpr uint8_t kSinglePlayerUsable[] = {1, 1, 1, 1, 1, 1, 1, 1};       // the exe's 6 (CEF784, all 1) + 2
+static_assert(sizeof kSinglePlayerTexts / sizeof kSinglePlayerTexts[0] == 8 && sizeof kSinglePlayerUsable == 8 && sizeof kSinglePlayerKeys / sizeof kSinglePlayerKeys[0] == 8);
+constexpr int32_t kGroupChallenges = 0, kGroupTraining = 5, kGroupPostWar = 6;             // missionGroups of missiontree.lua (groups 3 / 4 are read by index: they stay)
 
 // missions of group `group` of the mission tree (0 when the tree has no such group): groups at +18h / +1Ch (34h bytes each), missions at +28h / +2Ch (434h bytes)
 struct MissionGroupList {
@@ -513,13 +514,14 @@ inline uint32_t missionsOfGroup(uint32_t group) {
     return missions[0] == 0 ? 0 : (missions[1] - missions[0]) / 0x434;
 }
 // the row is there: bought missions (keys 2, 3) as the exe asks; Challenges / Training only when their group has missions
-// (a missiontree.lua without group 5 = no Training row; an empty group would stop the game when its list is built)
+// (a missiontree.lua without group 5 = no Training row, without missions in group 6 = no Post-War row; an empty group would stop the game when its list is built)
 inline bool singlePlayerRowShown(int32_t key) {
     switch (key) {
     case kKeyIjnSide: return game::missionTreeHasIjnDlcMissions(missionTree());
     case kKeyUsnSide: return game::missionTreeHasUsnDlcMissions(missionTree());
     case kKeyChallenges: return missionsOfGroup(kGroupChallenges) != 0;
     case kKeyTraining: return missionsOfGroup(kGroupTraining) != 0;
+    case kKeyPostWar: return missionsOfGroup(kGroupPostWar) != 0;
     default: return true;
     }
 }

@@ -118,7 +118,7 @@ void* STL_Map_Subscript(Object_56* self, u32* to) {
         } while (child_42->field_29 == 0);
     }
     u32 local[2]{};
-    struct { PowerupSlotRecord part; u8 rest[17]; } powerupSlotRecord_{};
+    struct { PowerupSlotRecord part; u8 rest[20]; } powerupSlotRecord_{};   // 0x18: the row reads field_14 as a word (Reset 8E3710 writes to +0x14), memguard ASan 24.12
     PowerupSlotRecord& powerupSlotRecord = powerupSlotRecord_.part;
     Object_58 local2{};
     if (child_4 == self->field_4.get() || *to < child_4->field_C) {

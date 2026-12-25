@@ -126,7 +126,7 @@ def check(over, game, plant):
                 shutil.copytree(os.path.join(over, 'scripts'), os.path.join(tmp, 'scripts'))
                 os.makedirs(os.path.join(tmp, 'particles'))
                 for p in os.listdir(os.path.join(over, 'particles')):
-                    if p.lower() != 'suboilslick.pes': shutil.copyfile(os.path.join(over, 'particles', p), os.path.join(tmp, 'particles', p))
+                    if p.lower() != 'suboilslick.pes' and os.path.isfile(os.path.join(over, 'particles', p)): shutil.copyfile(os.path.join(over, 'particles', p), os.path.join(tmp, 'particles', p))
                 caught = bool(effect_faults(game, tmp.replace('\\', '/'), dict(kept_effects.load(game))))
             finally: shutil.rmtree(tmp, ignore_errors=True)
         else: caught = bool(f())

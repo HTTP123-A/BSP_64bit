@@ -427,16 +427,6 @@ inline void gun_compute_aim_72c170(E& e, u32 unit, u32 dcls, u32 ent, u32 pa, u3
     else gun_compute_aim_t<float>(e, unit, dcls, ent, pa, pb, spd, a5);
 }
 
-// ------------------------------------------------------------------ Lua: lay truong theo ten (GetByName -> f -> Destruct)
-template <class E, class Fn> inline void lua_with_named(E& e, u32 lua, u32 name, Fn f) {
-    const u32 mk = e.local_mark();
-    const u32 tmp = e.local(0x20);
-    const u32 r = call_i(e, X_LUA_OBJECT_GET_BY_NAME, lua, {tmp, name});
-    f(r, tmp);
-    call_v(e, X_LUA_OBJECT_DESTRUCT, tmp, {});
-    e.local_release(mk);
-}
-
 // ------------------------------------------------------------------ 0x7313E0 BSP_GunClass_ReadBulletLuaFields (fn 235)
 // thiscall(rec, lua; ret 4): ban ghi dan 48h byte: Wind (nil -> 0.1) [8], Throw [4], Ammo [20h], TracerRatio [24h]
 // (GetInteger roi ghi lai bang _ftol2(GetNumber)), ReloadTime (so -> [28h] = [2Ch]; bang -> [1], [2]),

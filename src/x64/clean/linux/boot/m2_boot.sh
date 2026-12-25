@@ -1,7 +1,7 @@
 #!/bin/bash
 # m2_boot.sh - on big in x64/ (through m1_run.sh): one hidden boot of bsp_boot_rows WITH the renderer (m2_build.sh) to the main menu; the renderer
 # runs off screen (d3d9.ini offscreen=1: no swap chain), on lavapipe (never big's GPU for headless checks); M2_ICD=nvidia: the RTX 3080 (owner 22.12: off screen / hidden runs allowed), PNGs of frames SHOTS in runr/m2shots.
-# DXVK-native's SDL2 WSI cannot start under SDL's offscreen driver (segfault in the instance), so SDL runs on x11 inside a private Xvfb (xvfb-run -a):
+# DXVK-native's SDL2 WSI cannot start under SDL's offscreen driver (segfault in the instance), so SDL runs on x11 inside a private Xvfb (xvfb-run -a -n 200):
 # nothing reaches big's desktop. Audio off (dummy, live sound=0). Args: [seconds] [extra env words]. M2_PLANT=1: empty shader cache (the check must fail). M2_RES="1024 768": the game's resolution and the Xvfb screen (the Windows golden is 1024x768)
 L=$HOME/bsp_ci/agents/${LB_NAME:-lxm1}; L4=$HOME/bsp_ci/agents/linux_p_l4; S=${1:-90}; shift
 OPT="lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1"   # the Windows golden options (l4_r4.sh)
@@ -14,7 +14,7 @@ rm -f ../bsp_r4lib.log   # the renderer appends: one run per log
 [ -n "$M2_PLANT" ] && { rm -rf empty_cache; mkdir -p empty_cache; export BSP_SHADER_CACHE_DIR=$PWD/empty_cache; }
 env SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=x11 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/${M2_ICD:-lvp}_icd.json LP_NUM_THREADS=${LP:-8} G64_D3D9_INI=$PWD/m2_d3d9.ini \
     G64_LIVE_window=0 G64_LIVE_sound=0 G64_LIVE_films=0 G64_INI=$L/bsp_ultra.ini G64_BASE=${M1_BASE:-$HOME/bsp_ci/game_data_b20} G64_OVERLAY=$PWD/overlay \
-    G64_ARGS="skipLogos skipTitle" G64_LIMIT=$S "$@" nice -n 10 timeout $((S + 90)) xvfb-run -a -s "-screen 0 $(echo ${M2_RES:-1280 720} | tr " " x)x24" ../bsp_boot_rows > m2.txt 2>&1; echo "exit $?"
+    G64_ARGS="skipLogos skipTitle" G64_LIMIT=$S "$@" nice -n 10 timeout $((S + 90)) xvfb-run -a -n 200 -s "-screen 0 $(echo ${M2_RES:-1280 720} | tr " " x)x24" ../bsp_boot_rows > m2.txt 2>&1; echo "exit $?"
 grep -E 'MARK|STOP|guest fault|QUIT: code|ring: |d3d9: frame|r4|gpu' m2.txt | cut -c1-200 | tail -30; ls -la m2shots
 # M2 check: r3_check.py (L4's verdict: shots written, no shader cache miss, no blank shot; with M2_GOLDEN=<folder of Windows shots frame_N.png> the
 # picture against the Windows golden). The out file is made from this run's log: SHOT lines from the ring's saved PNGs, misses from bsp_r4lib.log.

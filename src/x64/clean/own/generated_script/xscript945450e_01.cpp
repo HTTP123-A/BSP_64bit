@@ -26,7 +26,7 @@ Object_7* lua_spawn_light(s32 value) {
     struct { Object_5 part; u8 rest[1220]; } local3_{};
     Object_5& local3 = local3_.part;
     exe::LuaStateOwner_ConstructBorrowed(&local3.field_180, value);
-    struct { LuaObject part; u8 rest[5]; } luaObject_{};
+    struct { LuaObject part; u8 rest[8]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&local3.field_180, &luaObject);
     LuaObject luaObject2{};
@@ -108,7 +108,7 @@ Object_7* SpawnManager_LuaIsIDRequested(SpawnManager* self, s32 arg1) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, arg1);
-    struct { LuaObject part; u8 rest[5]; } luaObject_{};
+    struct { LuaObject part; u8 rest[8]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     struct { LuaObject part; u8 rest[8]; } luaObject2_{};

@@ -88,7 +88,11 @@ static bool init() {
     ComPtr<ID3DBlob> a, b, e;
     if (FAILED(bspCompile(flagw::kHlsl, sizeof flagw::kHlsl - 1, "flags", nullptr, "vs", "vs_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, &a, &e)) ||
         FAILED(bspCompile(flagw::kHlsl, sizeof flagw::kHlsl - 1, "flags", nullptr, "ps", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, &b, &e))) {
+#if defined(__linux__)   // L20.10: Linux has no compiler, only the shader cache: a cache without the flag shaders = no GPU flags (the game's stay), not a fault
+        Log("flags: GPU flag shaders not in the shader cache (%s): GPU flags unavailable", e ? (const char*)e->GetBufferPointer() : "?"); return false;
+#else
         Log("BSPCHECK flags_shader FAIL: %s", e ? (const char*)e->GetBufferPointer() : "?"); return false;
+#endif
     }
     if (FAILED(dev->CreateVertexShader(a->GetBufferPointer(), a->GetBufferSize(), nullptr, &g_vs)) || FAILED(dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &g_ps))) return false;
     const D3D11_INPUT_ELEMENT_DESC ie{"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0};

@@ -147,7 +147,7 @@ s32 SamplerLoader_CreateFactoryResource(ParticleClock* self, s32 arg1, u32) {
 
 // B1B830
 void WorldParameterTable_SetString(WorldParameterTable* self, s32 arg1, s32 arg2) {
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_SetStringField(exe::LuaStateOwner_GetGlobals(&self->field_4, &luaObject), arg1, arg2));
 }

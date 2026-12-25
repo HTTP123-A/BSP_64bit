@@ -25,9 +25,6 @@
 #include <cstdint>
 #include <cstring>
 #include "lg_ipc.h"
-#ifdef LG_FXCAM64_WORKER
-#include "lg_worker.h"
-#endif
 
 // The ports live in namespace guns / camera (Codex). bsp_ultra and bsp_logic64 also link MOD\migrate\guns (namespace guns,
 // another guns_env.h): rename here so no inline / template symbol is shared between translation units.
@@ -277,57 +274,5 @@ inline bool CamChainEval(const CamChainReq& q, CamChainRes& r) {
     else CamChainEvalPc<false>(q, r);
     return (r.flags & 0x80000000u) != 0;
 }
-
-#ifdef LG_FXCAM64_WORKER
-// ---------------------------------------------------------------- worker module (stateless: OP_RESET only zeroes counters)
-#ifndef LG_FXCAM64_MUT
-#define LG_FXCAM64_MUT 0   // test builds: 1 = PC24 <-> PC53 swapped on curves, 2 = cam view flag ignored, 3 = 1 ulp on vp[0]
-#endif
-struct FxCamModule {
-    FxCamStatsRec st{};
-};
-inline void RegisterFxCam(Worker& w, FxCamModule& m) {
-    w.OnReset([](void* p) { static_cast<FxCamModule*>(p)->st = FxCamStatsRec{}; }, &m);
-    w.RegisterOp(OP_FX_CURVE_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& M = *static_cast<FxCamModule*>(p);
-        const uint32_t n = r->count;
-        if (uint64_t(n) * sizeof(FxCurveItem) > r->size - sizeof(LgRec)) { ++M.st.badItems; return; }
-        LgRec* o = out.Reserve(OP_FX_CURVE_OUT, n * 4u, r->tick, n);
-        if (!o) return;
-        const FxCurveItem* in = Payload<FxCurveItem>(r);
-        uint32_t* res = Payload<uint32_t>(o);
-        for (uint32_t i = 0; i < n; ++i) {
-            FxCurveItem it = in[i];
-            if constexpr (LG_FXCAM64_MUT == 1) it.pc = uint8_t(it.pc ^ 2);
-            bool ok = true;
-            res[i] = FxCurveEval(it, &ok);
-            if (!ok) ++M.st.badItems;
-        }
-        ++M.st.curveRecs;
-        M.st.curveItems += n;
-    }, &m);
-    w.RegisterOp(OP_CAM_CHAIN_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& M = *static_cast<FxCamModule*>(p);
-        const uint32_t n = r->count;
-        if (uint64_t(n) * sizeof(CamChainReq) > r->size - sizeof(LgRec)) { ++M.st.badItems; return; }
-        LgRec* o = out.Reserve(OP_CAM_CHAIN_OUT, n * uint32_t(sizeof(CamChainRes)), r->tick, n);
-        if (!o) return;
-        const CamChainReq* in = Payload<CamChainReq>(r);
-        CamChainRes* res = Payload<CamChainRes>(o);
-        for (uint32_t i = 0; i < n; ++i) {
-            CamChainReq q = in[i];
-            if constexpr (LG_FXCAM64_MUT == 2) q.flags &= ~uint32_t(CAM_F_WORLD);
-            if (!CamChainEval(q, res[i])) ++M.st.badItems;
-            if constexpr (LG_FXCAM64_MUT == 3) ++res[i].vp.m[0];
-        }
-        ++M.st.camRecs;
-        M.st.camItems += n;
-    }, &m);
-    w.RegisterOp(OP_FXCAM_STATS, [](void* p, const LgRec* r, RingW& out) {
-        auto& M = *static_cast<FxCamModule*>(p);
-        if (LgRec* o = out.Reserve(OP_FXCAM_STATS, sizeof(FxCamStatsRec), r->tick, 1)) *Payload<FxCamStatsRec>(o) = M.st;
-    }, &m);
-}
-#endif
 
 }  // namespace lg

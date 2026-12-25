@@ -140,7 +140,7 @@ void GameSettings_Load(GameSettings* self, MemoryStream* antialiasIndex) {
     exe::GameSettings_BuildLanguageTable();
     exe::NativeIntPairVector_Assign(game::exe::var::mission::screenSizes, exe::D3D9Renderer_GetResolutionVector(g_F8D394));
     self->settings_88.address = addressOf(exe::D3D9Renderer_GetSettingsShaderCeiling(g_F8D394));
-    struct { Object_10 part; u8 rest[36]; } local_{};
+    struct { Object_10 part; u8 rest[44]; } local_{};   // 44: the exe's SceneTokenizer at field_2C is 0x838 bytes (8D9F20 writes +0x830, +0x834; allocate(2104) of 8F5670), memguard ASan 24.12
     Object_10& local = local_.part;
     exe::Settings_BuildOptionsPath(&local.field_14);
     s32 value_18 = local.field_18;

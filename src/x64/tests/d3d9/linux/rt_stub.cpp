@@ -94,3 +94,5 @@ float sizeOnScreen(Cpu&, Camera&, const Sphere&) { L4_ABSENT("hot::sizeOnScreen"
 void drawNode(Cpu&, const Walk&, Node&, float, float, u32) { L4_ABSENT("hot::drawNode"); }
 void drawSurface(Cpu&, const Walk&, Mesh&, const Look&, Surface&) { L4_ABSENT("hot::drawSurface"); }
 }
+// B20.8 fpscap: video_pace.cpp asks the xlive stub (imports/imp_xlive.cpp, not linked into the facade test) for its frame limiter: none here
+bool BspXliveStub_SetFpsLimit(int) { return false; }

@@ -197,7 +197,7 @@ u8 PlayerProfile_CheckpointVehicleClassValid(PlayerProfile* self, s32 arg1) {
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     s32 value{};
     if (result->field_4 == value_4) {

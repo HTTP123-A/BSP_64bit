@@ -11,7 +11,7 @@ s32 SEntity_GetSavedEntityLuaData(SEntity* self, s32 arg1) {
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     auto* byName = exe::LuaObject_GetByName(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject3), &luaObject2, kText_savedata), &luaObject, kText_entities);
     exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_GetByIndex(byName, arg1, self->field_C0->field_8))));

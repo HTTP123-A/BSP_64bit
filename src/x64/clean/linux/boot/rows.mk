@@ -10,7 +10,8 @@ HOST_ONLY=linux/bsp_linux_sim.cpp linux/snapshot.cpp tests/writer/harness.cpp
 # already. The call counters time_calls.cpp, count_calls.cpp (instruments, off without their boot\*.txt) are no-ops here: rows_weak.cpp
 # + the units that wrap a game function through wrap_fn (left_out.txt: the oracle runtime of the host has none; boot.exe's runtime has it). As in boot.exe:
 # their *_install() runs from replace_install; a unit that does not compile here falls back to rows_weak.cpp's no-op (the FAIL line in rows_make.log names it)
-BOOT_EXTRA=entry.cpp own/fx/ship_wake.cpp own/fx/birds.cpp own/fx/flags.cpp own/weapons/torpedo_sight.cpp own/menu/hud_readouts.cpp own/weapons/missiles/missile_map.cpp own/weapons/missiles/aam_lock.cpp
+BOOT_EXTRA=entry.cpp own/fx/ship_wake.cpp own/fx/birds.cpp own/fx/flags.cpp own/weapons/torpedo_sight.cpp own/menu/hud_readouts.cpp own/weapons/missiles/missile_map.cpp own/weapons/missiles/aam_lock.cpp \
+           own/planes/airgroup.cpp own/menu/airgroup_panel.cpp   # L20.10: B20.x carrier air groups (wrap_fn, left_out.txt of the host)
 S=$(filter-out $(HOST_ONLY),$(shell cat linux_sources.txt)) $(BOOT_EXTRA)
 O=$(patsubst %.cpp,o/%.o,$(subst /,_,$(S)))
 # + clean/replace.cpp (replace_install: replace.ini, the rows on) and o/k3_exe.o (K3 direct calls whose target has no C++ here: the translation)

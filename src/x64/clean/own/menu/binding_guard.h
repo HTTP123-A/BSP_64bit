@@ -16,5 +16,9 @@ inline constexpr Fallback fallbacks[] = {
     {"Next shell kind", {49, 36}},            // B -> N, J
     {"Star shell", {50, 51}},                 // L -> M, comma
     {"Searchlight", {26, 52}},                // O -> [, full stop (P = 25 is FE_pc.cs_command / cs_pause)
+    {"Air group preset 1", {67, 210}},        // F5 -> F9, Insert (fix2311: the carrier air group panel, menu/airgroup_panel.cpp)
+    {"Air group preset 2", {68, 199}},        // F6 -> F10, Home
+    {"Air group preset 3", {87, 211}},        // F7 -> F11, Delete
+    {"Air group launch all", {88, 207}},      // F8 -> F12, End
 };
 }

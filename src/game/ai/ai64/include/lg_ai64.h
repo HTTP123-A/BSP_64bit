@@ -35,30 +35,3 @@ static_assert(sizeof(Ai64PairsOutHdr) == 32 && offsetof(Ai64PairsOutHdr, result)
 static_assert(sizeof(Ai64PairDist) == 16 && offsetof(Ai64PairDist, d53) == 4 && offsetof(Ai64PairDist, state) == 8, "Ai64PairDist");
 
 }  // namespace lg
-
-// ---------------------------------------------------------------- 64-bit side: op registration
-#ifdef LG_AI64_WORKER
-#include "lg_worker.h"
-#include "ai64_pairs.h"
-#define BSP_CHOICE_HOST
-#include "lg_choice.h"
-
-namespace lg {
-
-inline void RegisterAi64(Worker& w) {
-    w.RegisterOp(OP_AI64_PAIRS_IN, [](void*, const LgRec* r, RingW& out) {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(r + 1);
-        const uint32_t n = ai64::PairsCount(p, r->size - uint32_t(sizeof(LgRec)));
-        LgRec* o = out.Reserve(OP_AI64_PAIRS_OUT, uint32_t(sizeof(Ai64PairsOutHdr) + n * sizeof(Ai64PairDist)), r->tick, n);
-        if (o) ai64::PairsAnswer(p, n, reinterpret_cast<uint8_t*>(o + 1));   // ring full: no answer, the DLL computes (counted)
-    }, nullptr);
-    w.RegisterOp(OP_AI64_CHOICE_IN, [](void*, const LgRec* r, RingW& out) {          // [ai_clean] target=1
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(r + 1);
-        const uint32_t n = ChoiceGuns(p, r->size - uint32_t(sizeof(LgRec)));
-        LgRec* o = out.Reserve(OP_AI64_CHOICE_OUT, uint32_t(sizeof(ChoiceOutHdr) + n * sizeof(ChoiceAnswer)), r->tick, n);
-        if (o) ai64::AnswerChoices(p, n, reinterpret_cast<uint8_t*>(o + 1));
-    }, nullptr);
-}
-
-}  // namespace lg
-#endif

@@ -112,6 +112,7 @@ struct ClassPlan {
     const fire_team::ClassTable* fire = nullptr;
     int fireFirst = 0, fireCount = 0;
     int frame = 0;                                                         // fire teams: 0 not looked at, 1 places in the model frame, -1 not
+    float fillTryAt = -1.0f;                                               // fix2010: the next try of fillClass (once a second per class, not every tick)
     std::vector<MountPlan> mounts;
     std::vector<PostPlan> posts;
 };
@@ -513,7 +514,11 @@ bool postsBefore(u32 group, u32 ship, float t, int& posts) {
     }
     const u32 cls = at<u32>(ship + kClass);
     const ClassPlan* plan = planOf(cls);
-    if (plan && !plan->filled) fillClass(g_classes[cls], cls, ship);
+    if (plan && !plan->filled && (plan->fillTryAt < 0.0f || t >= plan->fillTryAt || t + 1.0f < plan->fillTryAt)) {   // fix2010 (review item 16)
+        ClassPlan& p = g_classes[cls];
+        p.fillTryAt = t + 1.0f;                                            // every ship of the class may have lost a gun: a scan of 256 parts a tick was the cost
+        fillClass(p, cls, ship);
+    }
     if (plan && plan->filled && !g.crewResolved) resolveCrews(g, *plan, ship);
     const ShipState& s = stateOf(ship, t);
     if (s.watch.alert && !g.gunsScanned) scanGuns(g, ship, std::min(posts, plan ? plan->native : posts));
@@ -571,6 +576,7 @@ struct FireShip {
     int effectCount[fire_team::kMostHoses] = {};
     float showAt[fire_team::kMostHoses] = {};                              // the men of a hose show from then (one tick hidden: new places)
     float lookAt = -1.0f, seenAt = -1.0f, fireSince = -1.0f;
+    u32 cls = 0;                                                           // fix2010: the class of the ship that made the entry (another class here = another ship)
 };
 std::mutex g_sectionLock;                                                  // RepairTask (setSectionEffect) notes, fireTick reads
 std::unordered_map<u32, std::array<SectionFire, 20>> g_sections;           // ship -> its section fire effects (Repair::effects slots)
@@ -689,6 +695,27 @@ void stopShip(u32 ship, u32 cls, FireShip& f) {
         f.set = -1;
     }
 }
+// fix2010 (23.12, review_b2010 item 4): the state was kept by the ship's address and never let go: a ship that a script removed (or that left
+// the map) while it burned got no last tick, its hose effects ran on and g_sections said "on"; a new ship at the same address took over its hoses.
+// Now: an entry not seen for forgetAfterS() ends (its effects stop) and is erased with its section notes; an entry of another class is a new ship.
+float forgetAfterS() { return std::max(3.0f, 3.0f * fire_team::settings().lookS); }
+void forgetSections(u32 ship) {
+    std::lock_guard<std::mutex> hold(g_sectionLock);
+    g_sections.erase(ship);
+}
+float g_sweepAt = -1.0f;
+void sweepFireShips(u32 ticking, float t) {
+    if (g_sweepAt >= 0.0f && t < g_sweepAt) return;
+    g_sweepAt = t + 1.0f;
+    for (auto it = g_fireShips.begin(); it != g_fireShips.end();) {
+        FireShip& f = it->second;
+        if (it->first != ticking && f.seenAt >= 0.0f && t - f.seenAt > forgetAfterS()) {
+            stopShip(it->first, f.cls, f);
+            forgetSections(it->first);
+            it = g_fireShips.erase(it);
+        } else ++it;
+    }
+}
 int claimSet(u32 cls, u32 ship, float t) {
     auto& sets = g_fireSets[cls];
     for (int s = 0; s < fire_team::kShipSets; ++s) if (sets[static_cast<size_t>(s)] == ship) return s;
@@ -741,7 +768,15 @@ void fireTick(u32 ship, float t) {
     const u32 cls = at<u32>(ship + kClass);
     const ClassPlan* plan = planOf(cls);
     if (!plan || !plan->fire || plan->fireCount <= 0) return;
+    sweepFireShips(ship, t);
     FireShip& f = g_fireShips[ship];
+    if (f.cls != cls || (f.seenAt >= 0.0f && t - f.seenAt > forgetAfterS())) {  // fix2010: an entry of an object that was here before (same address)
+        if (f.cls) stopShip(ship, f.cls, f);
+        const bool other = f.cls != 0;
+        f = FireShip{};
+        f.cls = cls;
+        if (other) forgetSections(ship);
+    }
     if (f.lookAt >= 0.0f && t < f.lookAt) return;
     f.lookAt = t + fs.lookS;
     f.seenAt = t;
@@ -750,6 +785,7 @@ void fireTick(u32 ship, float t) {
     const fire_team::ClassTable& c = *p.fire;
     fire_team::Fire fires[fire_team::kMostFires];
     const bool gone = !alive(ship) || at<float>(ship + kSinking) > 0.0f || p.frame < 0;
+    if (!alive(ship)) forgetSections(ship);                                // fix2010: a dead ship's fire notes must not light a later ship at its address
     const int n = gone ? 0 : firesOf(ship, c, fires);
     if (n == 0) f.fireSince = -1.0f;
     else if (f.fireSince < 0.0f) f.fireSince = t;
@@ -793,10 +829,14 @@ bool fireShown(const Group& g, const ClassPlan& plan, int i) {
     return f.set == r.set && r.hose < fire_team::kMostHoses && f.hoses[r.hose].on && now() >= f.showAt[r.hose];
 }
 void forgetFires() {                                                       // a new mission: the old effects are the old world's, let go of them
-    for (auto& [ship, f] : g_fireShips)
-        for (int h = 0; h < fire_team::kMostHoses; ++h)
-            for (int k = 0; k < f.effectCount[h]; ++k) letGoOf(f.effects[h][k]);
-    g_fireShips.clear(); g_fireSets.clear(); g_fireRanker = Ranker{};
+    {   // fix2010 (review_b2010 item 2): our last reference may be the last one, so the effect's destructor runs here: under the game's effect lock,
+        // as startOnShip / stopOnShip (a restart while ships burn let up to ~200 effects end unlocked, racing the threads that walk the effect lists)
+        const ::game::Guard guard(effectsLock());
+        for (auto& [ship, f] : g_fireShips)
+            for (int h = 0; h < fire_team::kMostHoses; ++h)
+                for (int k = 0; k < f.effectCount[h]; ++k) letGoOf(f.effects[h][k]);
+    }
+    g_fireShips.clear(); g_fireSets.clear(); g_fireRanker = Ranker{}; g_sweepAt = -1.0f;
     std::lock_guard<std::mutex> hold(g_sectionLock);
     g_sections.clear();
 }

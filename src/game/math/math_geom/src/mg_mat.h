@@ -28,7 +28,6 @@ template <class E> inline mgf::Vec3f ldv3(E& e, u32 a) {
 template <class E> inline void stv3(E& e, u32 a, const mgf::Vec3f& v) {
     e.w32(a, mgf::bits_of(v.x)); e.w32(a + 4, mgf::bits_of(v.y)); e.w32(a + 8, mgf::bits_of(v.z));
 }
-inline M4 m4_ident() { return mgf::identity_matrix(); }
 
 // 004134F0 BSP_Matrix_Copy4x4X87 (ecx = dst, [4] = src; ret 4; eax = dst): 16 x (fld/fstp dword), in order
 template <class E> inline u32 m4_copy_4134f0(E& e, u32 dst, u32 src) {
@@ -49,7 +48,6 @@ template <class R, class E> inline u32 xform_point_4142e0(E& e, u32 p, u32 out, 
     stv3(e, out, mgf::transform_point<R>(ldv3(e, p), ldm(e, M)));
     return out;
 }
-template <class R> inline V3 xform_point(const V3& p, const M4& M) { return to_v3(mgf::transform_point<R>(to_vec3f(p), M)); }
 // 00B62D10 BSP_Vector4f_Transform (ecx = v4, [4] = out, [8] = M; ret 8; eax = out): out = v4 * M
 template <class R, class E> inline u32 vec4_xform_b62d10(E& e, u32 v, u32 out, u32 M) {
     mgf::Vec4f in;
@@ -69,7 +67,6 @@ template <class R, class E> inline u32 xform_project_439820(E& e, u32 out, u32 p
     return out;
 }
 // 00B64640 / 00B646E0 / 00B64780 BSP_Matrix_BuildRotationX / Y / Z (ecx = out, edx = &angle; ret 0; eax = out)
-inline void sincos_f(float a, float& s, float& c) { s = mgf::mat_detail::x87_sin_float(a); c = mgf::mat_detail::x87_cos_float(a); }
 inline M4 rot_x(float a) { return mgf::rotation_x(a); }
 inline M4 rot_y(float a) { return mgf::rotation_y(a); }
 inline M4 rot_z(float a) { return mgf::rotation_z(a); }

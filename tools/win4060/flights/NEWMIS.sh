@@ -1,5 +1,5 @@
 #!/bin/bash
-# NEWMIS.sh PACKAGE_DIR DATA_DIR [MISSIONS="WW2SAVO WW2RPLT PW02"] [RUN=RUN]  - hidden flights of the new missions (tools/newmis, B20.8 NEWMIS).
+# NEWMIS.sh PACKAGE_DIR DATA_DIR [MISSIONS="WW2SAVO WW2RPLT PW02"; round 2 (newmis2): WW2TASS WW2DMST PW04] [RUN=RUN]  - hidden flights of the new missions (tools/newmis, B20.8 NEWMIS).
 #   PACKAGE_DIR: a game package with BSP64 (exe), e.g. C:/BSP/g2d_wt/out/package/B20.7. DATA_DIR: the stage folder of the newmis layer
 #   (D:/BSP_work/b208/data_newmis): its overlay\ becomes the package's BSP64\user overlay (the whole B20.8 data, user_folders of the package kept).
 #   Each mission script in the test package gets NMA = { think, own, foe } + tools/win4060/flights/newmis_tail.lua: auto-play for the player's side
@@ -9,19 +9,26 @@
 #   the objectives shown (p1 A/OK in an NMA line), and the auto-play WON ("NEWMIS <id> won") - else FAIL with the reason.
 main() {
 SELF=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; export G; cd "$G" || exit 2
-PK=${1:?package dir}; DATA=${2:?data dir}; MS=${3:-WW2SAVO WW2RPLT PW02}; RUN=${4:-RUN}; H=$G/tools/win4060; O=out/package_test; T=$O/newmis_pkg_$RUN; mkdir -p $O out/w4060
-rm -rf "$G/${T:?}"; cp -r "$PK" "$T" || exit 2
+PK=${1:?package dir}; DATA=${2:?data dir}; MS=${3:-WW2SAVO WW2RPLT PW02}; RUN=${4:-RUN}; H=$G/tools/win4060; O=${NEWMIS_O:-out/package_test}; T=$O/newmis_pkg_${RUN}_${MS// /_}; mkdir -p $O out/w4060   # NEWMIS_O: e.g. D:/BSP_work/x (C: full, 23.12; set TMPDIR there too)
+rm -rf "${T:?}"; cp -r "$PK" "$T" || exit 2
 cp -r "$DATA/overlay/." "$T/BSP64/user/" || exit 2
-declare -A THINK=([WW2SAVO]=luaSavo_think [WW2RPLT]=luaPlate_think [PW02]=luaP02_think)
-declare -A FILE=([WW2SAVO]=ww2_savo_island [WW2RPLT]=ww2_river_plate [PW02]=pw_p02_chumonchin_chan)
-declare -A OWN=([WW2SAVO]='"Chokai","Aoba","Kako","Kinugasa","Furutaka","Tenryu","Yubari","Yunagi"' [WW2RPLT]='"Exeter","Ajax","Achilles"' [PW02]='"Juneau","Jamaica","BlackSwan"')
+declare -A THINK=([WW2SAVO]=luaSavo_think [WW2RPLT]=luaPlate_think [PW02]=luaP02_think [WW2TASS]=luaTassa_think [WW2DMST]=luaDStrait_think [PW04]=luaP04_think)
+declare -A FILE=([WW2SAVO]=ww2_savo_island [WW2RPLT]=ww2_river_plate [PW02]=pw_p02_chumonchin_chan [WW2TASS]=ww2_tassafaronga [WW2DMST]=ww2_denmark_strait [PW04]=pw_p04_wolmido)
+declare -A OWN=([WW2SAVO]='"Chokai","Aoba","Kako","Kinugasa","Furutaka","Tenryu","Yubari","Yunagi"' [WW2RPLT]='"Exeter","Ajax","Achilles"' [PW02]='"Juneau","Jamaica","BlackSwan"'
+                [WW2TASS]='"Naganami","Makinami","Oyashio","Kuroshio","Kagero","Kawakaze","Suzukaze","Takanami"' [WW2DMST]='"Bismarck","PrinzEugen"'
+                [PW04]='"Mansfield","DeHaven","Swenson","Collett","Gurke","Henderson","Toledo","Rochester","Jamaica","Kenya"')
 declare -A FOE=([WW2SAVO]='"Canberra","Chicago","Bagley","Patterson","Vincennes","Quincy","Astoria","Helm","Wilson","Blue","RalphTalbot"' [WW2RPLT]='"GrafSpee"'
-                [PW02]='"G5_1","G5_2","G5_3","G5_4","Gunboat_1","Gunboat_2","Ammo_1","Ammo_2","Ammo_3","Ammo_4","Ammo_5","Ammo_6"')
-declare -A PRIO=([WW2SAVO]='"Canberra","Chicago","Vincennes","Quincy","Astoria"' [WW2RPLT]='' [PW02]='"G5_1","G5_2","G5_3","G5_4"')
-declare -A STAND=([WW2SAVO]=3000 [WW2RPLT]=5000 [PW02]=2500)   # a player keeps the cruisers out of point-blank range of Graf Spee's 11-inch guns
-for m in WW2SAVO WW2RPLT PW02; do
+                [PW02]='"G5_1","G5_2","G5_3","G5_4","Gunboat_1","Gunboat_2","Ammo_1","Ammo_2","Ammo_3","Ammo_4","Ammo_5","Ammo_6"'
+                [WW2TASS]='"Fletcher","Perkins","Maury","Drayton","Minneapolis","NewOrleans","Pensacola","Honolulu","Northampton","Lamson","Lardner"'
+                [WW2DMST]='"Hood","PrinceOfWales","Norfolk","Suffolk"'
+                [PW04]='"Battery_1","Battery_2","Battery_3","Battery_4","Battery_5","Battery_6","Battery_7","Battery_8"')
+declare -A PRIO=([WW2SAVO]='"Canberra","Chicago","Vincennes","Quincy","Astoria"' [WW2RPLT]='' [PW02]='"G5_1","G5_2","G5_3","G5_4"' [WW2TASS]='"Minneapolis","NewOrleans","Pensacola","Honolulu","Northampton"'
+                [WW2DMST]='"Hood","PrinceOfWales"' [PW04]='')
+declare -A NOMOVE=([PW04]=true)   # shore batteries: the ships keep the mission's course orders, auto-play only picks targets
+declare -A STAND=([WW2SAVO]=3000 [WW2RPLT]=5000 [PW02]=2500 [WW2TASS]=5000 [WW2DMST]=7000 [PW04]=3500)   # a player keeps the cruisers out of point-blank range of Graf Spee's 11-inch guns
+for m in "${!FILE[@]}"; do
   S="$T/BSP64/user/scripts/missions/newmis/${FILE[$m]}.lua"; [ -f "$S" ] || { echo "NEWMIS: no $S"; exit 2; }
-  printf '\n-- ==== NEWMIS flight tail ====\nNMA = { think = "%s", own = { %s }, foe = { %s }, prio = { %s }, stand = %s }\n' "${THINK[$m]}" "${OWN[$m]}" "${FOE[$m]}" "${PRIO[$m]}" "${STAND[$m]}" >> "$S"; cat "$SELF/newmis_tail.lua" >> "$S"
+  printf '\n-- ==== NEWMIS flight tail ====\nNMA = { think = "%s", own = { %s }, foe = { %s }, prio = { %s }, stand = %s, nomove = %s }\n' "${THINK[$m]}" "${OWN[$m]}" "${FOE[$m]}" "${PRIO[$m]}" "${STAND[$m]}" "${NOMOVE[$m]:-false}" >> "$S"; cat "$SELF/newmis_tail.lua" >> "$S"
 done
 # the package is cached on the machine by the hash of SHA256.txt: hash every overlay file (R2 of 23/12 reused the R1 package with the old scenes)
 echo "newmis $(cd "$T/BSP64/user" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16) data $(basename "$DATA")" >> "$T/SHA256.txt"
@@ -42,6 +49,6 @@ for m in $MS; do
   echo "NEWMIS $m $([ -z "$w" ] && echo PASS || echo FAIL) |${w:- $won, last: $last} | out/w4060/$N"
   [ -z "$w" ] || RC=1
 done
-rm -rf "$G/${T:?}"; exit $RC
+rm -rf "${T:?}"; exit $RC
 }
 main "$@"

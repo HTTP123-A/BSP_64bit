@@ -27,7 +27,7 @@ build() {   # $1 = base|new|san
 }
 run() {   # $1 binary  $2 tag  $3 extra options
   rm -f shot_$2_*.png
-  xvfb-run -a env SDL_VIDEODRIVER=x11 DXVK_LOG_LEVEL=none ./replay_$1 file=$TRACE analysis=analysis shots=3,6,10 shots_to=shot_$2 "options=$OPT$3" log=log_$2.txt > out_$2.txt 2>&1
+  xvfb-run -a -n 200 env SDL_VIDEODRIVER=x11 DXVK_LOG_LEVEL=none ./replay_$1 file=$TRACE analysis=analysis shots=3,6,10 shots_to=shot_$2 "options=$OPT$3" log=log_$2.txt > out_$2.txt 2>&1
   echo "$2: $(grep -h SUMMARY out_$2.txt | cut -c1-120) | $(for f in 3 6 10; do md5sum shot_$2_$f.png 2>/dev/null | cut -c1-12; done | tr '\n' ' ')"
 }
 mkdir -p o_base o_new o_san

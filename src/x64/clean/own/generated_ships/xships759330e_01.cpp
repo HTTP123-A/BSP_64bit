@@ -46,7 +46,7 @@ void Unit_GetPropertyReconLevel(UnitTickableEntity* self, LuaObject* lua, Object
     exe::Entity_GetPropertyUnitCommand(self, lua, key);
     const s32 value_4 = key->field_4;
     if (value_4 != 0 && exe::stricmp(value_4, kText_reconlevel) == 0) {
-        struct { LuaObject part; u8 rest[13]; } luaObject_{};
+        struct { LuaObject part; u8 rest[16]; } luaObject_{};
         LuaObject& luaObject = luaObject_.part;
         exe::LuaObject_NewTable(lua, &luaObject);
         auto* object = &self->field_1F0;

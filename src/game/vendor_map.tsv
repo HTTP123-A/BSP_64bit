@@ -39,12 +39,9 @@ dll/features/cam_unified.inc	src/game/dll/features/cam_unified.inc
 dll/features/camera64.cpp	src/game/dll/features/camera64.cpp
 dll/features/camera64.h	src/game/dll/features/camera64.h
 dll/features/camera64_exe.h	src/game/features/camera64_exe.h
-dll/features/camera64_exe_free.h	src/game/dll/features/camera64_exe_free.h
-dll/features/camera64_exe_input.h	src/game/dll/features/camera64_exe_input.h
 dll/features/camera64_exe_movie.h	src/game/features/camera64_exe_movie.h
 dll/features/camera64_exe_plane.h	src/game/features/camera64_exe_plane.h
 dll/features/camera64_exe_ship.h	src/game/features/camera64_exe_ship.h
-dll/features/camera64_exe_view.h	src/game/dll/features/camera64_exe_view.h
 dll/features/camera64_exe_weapon.h	src/game/features/camera64_exe_weapon.h
 dll/features/camera64_table.h	src/game/features/camera64_table.h
 dll/features/camera_input_install.cpp	src/game/dll/features/camera_input_install.cpp
@@ -254,6 +251,7 @@ dll/proxy/dinput8.def	src/game/dll/proxy/dinput8.def
 dll/proxy/dinput8_proxy.cpp	src/game/dll/proxy/dinput8_proxy.cpp
 dll/settings.cpp	src/game/features/settings.cpp
 dll/ultra.h	src/game/features/ultra.h
+entry_x64/common/acq_rel.h	src/entry_x64/common/acq_rel.h
 entry_x64/common/driven_gate.h	src/shared/entry/driven_gate.h
 entry_x64/common/entry_ipc.h	src/entry_x64/common/entry_ipc.h
 entry_x64/common/file_table.h	src/entry_x64/common/file_table.h
@@ -344,7 +342,6 @@ modules/ai64/adapter32/ai64.cpp	src/game/ai/ai64/adapter32/ai64.cpp
 modules/ai64/adapter32/ai64_api.h	src/game/ai/ai64/adapter32/ai64_api.h
 modules/ai64/adapter32/gun_choice.cpp	src/game/ai/ai64/adapter32/gun_choice.cpp
 modules/ai64/include/ai64_kern.h	src/game/ai/ai64/include/ai64_kern.h
-modules/ai64/include/ai64_pairs.h	src/game/ai/ai64/include/ai64_pairs.h
 modules/ai64/include/lg_ai64.h	src/game/ai/ai64/include/lg_ai64.h
 modules/ai64/include/lg_choice.h	src/game/ai/ai64/include/lg_choice.h
 modules/alloc/hook/alloc_sites.inc	src/game/alloc/hook/alloc_sites.inc
@@ -1139,9 +1136,7 @@ modules/scene_lod/src/slod_more.h	src/game/render/scene_lod/src/slod_more.h
 modules/scene_lod/src/slod_scene.h	src/game/render/scene_lod/src/slod_scene.h
 modules/sensor/hook/sensorshadow.cpp	src/game/units/sensor/hook/hook/sensorshadow.cpp
 modules/sensor/include/bsp_sensor.h	src/game/units/sensor/include/bsp_sensor.h
-modules/sensor/include/sensor_mirror.h	src/game/units/sensor/hook/include/sensor_mirror.h
 modules/sensor/src/sensor_eval.cpp	src/game/units/sensor/src/sensor_eval.cpp
-modules/ui_menu/include/ui_guarded_calls.h	src/game/ui_menu/include/ui_guarded_calls.h
 modules/ui_menu/lift/ui_00.cpp	src/game/ui_menu/lift/ui_00.cpp
 modules/ui_menu/lift/ui_01.cpp	src/game/ui_menu/lift/ui_01.cpp
 modules/ui_menu/lift/ui_02.cpp	src/game/ui_menu/lift/ui_02.cpp
@@ -1197,7 +1192,6 @@ modules/vfs/hook/vfs_link_client.h	src/game/vfs/hook/vfs_link_client.h
 modules/vfs/include/bspvfs.h	src/game/vfs/include/bspvfs.h
 modules/vfs/src/bspvfs.cpp	src/game/vfs/src/bspvfs.cpp
 modules/vfs/src/inflate.cpp	src/game/vfs/src/inflate.cpp
-modules/vfs64/lg_vfs64.h	src/game/vfs64/lg_vfs64.h
 modules/vfs_asset/include/vfsa_env.h	src/game/core/vfs_asset/include/vfsa_env.h
 modules/vfs_asset/src/vfsa_738360_tab.h	src/game/core/vfs_asset/src/vfsa_738360_tab.h
 modules/vfs_asset/src/vfsa_common.h	src/game/core/vfs_asset/src/vfsa_common.h
@@ -1328,13 +1322,7 @@ shared/ipc/lg_dyn.h	src/shared/ipc/lg_dyn.h
 shared/ipc/lg_flight64.h	src/shared/ipc/lg_flight64.h
 shared/ipc/lg_host.h	src/shared/ipc/lg_host.h
 shared/ipc/lg_ipc.h	src/shared/ipc/lg_ipc.h
-shared/ipc/lg_math.h	src/shared/ipc/lg_math.h
 shared/ipc/lg_mmod64.h	src/shared/ipc/lg_mmod64.h
-shared/ipc/lg_msl.h	src/shared/ipc/lg_msl.h
-shared/ipc/lg_remote.h	src/shared/ipc/lg_remote.h
-shared/ipc/lg_remote_bal.h	src/shared/ipc/lg_remote_bal.h
-shared/ipc/lg_remote_guns.h	src/shared/ipc/lg_remote_guns.h
-shared/ipc/lg_sensor.h	src/shared/ipc/lg_sensor.h
 shared/ipc/lg_vdc64.h	src/shared/ipc/lg_vdc64.h
 shared/ipc/lg_worker.h	src/shared/ipc/lg_worker.h
 shared/ipc/lift_counter.h	src/shared/ipc/lift_counter.h

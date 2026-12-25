@@ -60,7 +60,6 @@ __forceinline void EnterNoPc(int k) {
 namespace mg32raw {
 __forceinline const void* P(u32 a) { return reinterpret_cast<const void*>(static_cast<uintptr_t>(a)); }
 __forceinline float ArgF(u32 b) { return mgf::float_of(b); }
-__forceinline u32 Ld32(u32 a) { u32 v; std::memcpy(&v, P(a), 4); return v; }
 __forceinline float LdF(u32 a) { float v; std::memcpy(&v, P(a), 4); return v; }
 __forceinline mgf::Vec2f LdV2(u32 a) { mgf::Vec2f v; std::memcpy(&v, P(a), 8); return v; }
 __forceinline mgf::Vec3f LdV3(u32 a) { mgf::Vec3f v; std::memcpy(&v, P(a), 12); return v; }

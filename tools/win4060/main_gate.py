@@ -61,6 +61,9 @@ def check(name):
     for o in owner:
         o = o.lower().rstrip('\\') + '\\'
         if root.startswith(o) or o.startswith(root): return 2, 'REFUSED: %s root %s overlaps the installed game %s' % (name, v['M_ROOT'], o)
+    # 23.12 the owner said they would play soon ("tí tôi sẽ chơi"): a hold file keeps hidden flights off this machine before the game is even open
+    hold = os.environ.get('BSP_MAIN_HOLD', 'C:/BSP/g2d_wt/out/main_hold.txt')
+    if os.path.exists(hold): return 1, '%s: not now, held for the owner (%s: %s)' % (name, hold, tail(hold, 120).strip() or 'no reason')
     r = subprocess.run([sys.executable, '-B', PLAYING], capture_output=True, text=True, stdin=subprocess.DEVNULL, creationflags=0x08000000 if os.name == 'nt' else 0)
     if r.returncode != 1:
         return 1, '%s: not now, the owner plays (playing.py %d%s)' % (name, r.returncode, (': ' + (r.stdout + r.stderr).strip().splitlines()[-1][:120]) if (r.stdout + r.stderr).strip() else '')

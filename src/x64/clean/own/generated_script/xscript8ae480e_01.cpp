@@ -23,7 +23,7 @@ s32 LuaBinding_SetCloudVisibility(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[5]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[8]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject3);
     LuaObject luaObject{};

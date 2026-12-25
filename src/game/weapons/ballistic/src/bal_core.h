@@ -87,7 +87,6 @@ template <class R> inline bool jb_(R a, R b) { return !(a >= b); }      // jb  :
 template <class R> inline bool jae_(R a, R b) { return a >= b; }        // jae : CF=0
 // comiss (SSE) cùng quy tắc cờ
 inline bool f_ja(float a, float b) { return a > b; }
-inline bool f_jbe(float a, float b) { return !(a > b); }
 inline bool f_jb(float a, float b) { return !(a >= b); }
 
 constexpr double G_D = 9.8100004196167;          // 0xCF9058 (= 9.81f)
@@ -346,14 +345,6 @@ template <class R> inline void bullet_pos_6e7760(float pos[3], const float snap[
     pos[2] = st(L<R>(snap[2]) + L<R>(l2));
 }
 
-// đánh dấu pose bẩn: ent[C8] = ent[10C] = 0, gọi 0x42ED50 cho từng con (+48h, nối +44h)
-template <class M> inline void pose_dirty(const M& m, const Host& H, uint32_t ent) {
-    uint32_t c = m.ru(ent + 0x48);
-    m.wb(ent + 0xC8, 0);
-    m.wb(ent + 0x10C, 0);
-    while (c) { H.u(::game::exe::fn::entity::forgetWorld, c); c = m.ru(c + 0x44); }
-}
-
 // bản trên bộ nhớ game (rec = địa chỉ bản ghi; con trỏ 32 bit)
 template <class R, class M> inline void m_bullet_gravity(const M& m, uint32_t rec, float dt) {
     float vy = m.rf(rec + BR::V + 4);
@@ -365,26 +356,6 @@ template <class R, class M> inline void m_bullet_drag(const M& m, uint32_t rec, 
     float v[3] = {m.rf(rec + BR::V), m.rf(rec + BR::V + 4), m.rf(rec + BR::V + 8)};
     bullet_drag_6e65f0<R>(v, dt);
     m.wf(rec + BR::V, v[0]); m.wf(rec + BR::V + 4, v[1]); m.wf(rec + BR::V + 8, v[2]);
-}
-template <class R, class M> inline void m_bullet_pos_6e7670(const M& m, const Host& H, uint32_t rec, float dt) {
-    uint32_t ent = m.ru(rec + BR::ENT);
-    pose_dirty(m, H, ent);
-    float snap[3] = {m.rf(rec + BR::SNAP), m.rf(rec + BR::SNAP + 4), m.rf(rec + BR::SNAP + 8)};
-    m.wf(ent + 0xA4, snap[0]); m.wf(ent + 0xA8, snap[1]); m.wf(ent + 0xAC, snap[2]);
-    float v[3] = {m.rf(rec + BR::V), m.rf(rec + BR::V + 4), m.rf(rec + BR::V + 8)};
-    bool ng = m.rb(m.ru(rec + BR::CLS) + 0x20) != 0;
-    float p[3];
-    bullet_pos_6e7670<R>(p, snap, v, dt, ng);
-    m.wf(ent + 0xA4, p[0]); m.wf(ent + 0xA8, p[1]); m.wf(ent + 0xAC, p[2]);
-}
-template <class R, class M> inline void m_bullet_pos_6e7760(const M& m, const Host& H, uint32_t rec, float dt) {
-    uint32_t ent = m.ru(rec + BR::ENT);
-    float snap[3] = {m.rf(rec + BR::SNAP), m.rf(rec + BR::SNAP + 4), m.rf(rec + BR::SNAP + 8)};
-    float v[3] = {m.rf(rec + BR::V), m.rf(rec + BR::V + 4), m.rf(rec + BR::V + 8)};
-    float p[3];
-    bullet_pos_6e7760<R>(p, snap, v, dt);
-    m.wf(ent + 0xA4, p[0]); m.wf(ent + 0xA8, p[1]); m.wf(ent + 0xAC, p[2]);
-    pose_dirty(m, H, ent);
 }
 
 // 0x6E6490 tick của đạn (this = rec+244h). world_mode = [[E188A8]+1FE4h].
@@ -449,17 +420,6 @@ template <class R, class M> inline void bomb_air_6e1510(const M& m, uint32_t rec
     m.rd(rec + 0x74, mat, 64);
     ortho_85dc80<R>(mat);
     m.wr(rec + 0x74, mat, 48);
-}
-// 0x6E2220 vị trí bom: tịnh tiến local = cache + v·dt, đánh dấu pose bẩn
-template <class R, class M> inline void bomb_pos_6e2220(const M& m, const Host& H, uint32_t rec, float dt) {
-    float l0 = st(L<R>(m.rf(rec + BB::V)) * L<R>(dt));
-    float l1 = st(L<R>(m.rf(rec + BB::V + 4)) * L<R>(dt));
-    float l2 = st(L<R>(dt) * L<R>(m.rf(rec + BB::V + 8)));
-    float p0 = st(L<R>(m.rf(rec + BB::CACHE)) + L<R>(l0));
-    float p1 = st(L<R>(m.rf(rec + BB::CACHE + 4)) + L<R>(l1));
-    float p2 = st(L<R>(m.rf(rec + BB::CACHE + 8)) + L<R>(l2));
-    m.wf(rec + 0xA4, p0); m.wf(rec + 0xA8, p1); m.wf(rec + 0xAC, p2);
-    pose_dirty(m, H, rec);
 }
 
 template <class R, class M> void torpedo_swim_857480(const M& m, const Host& H, uint32_t rec, float dt, uint32_t ocean,
@@ -855,30 +815,5 @@ struct BulletSoA {
     const uint8_t* water;         // shot->vt[2Ch]() != 0
     uint8_t* timeout;             // ra: ft > fly
 };
-template <class R> inline void soa_tick(BulletSoA& b, uint32_t n, float step) {
-    for (uint32_t i = 0; i < n; i++) {
-        float dt = st(L<R>(b.scale[i]) * L<R>(step));
-        float ft = st(L<R>(b.ft[i]) + L<R>(dt));
-        b.ft[i] = ft;
-        if (b.water[i]) {
-            float v[3] = {b.vx[i], b.vy[i], b.vz[i]};
-            bullet_drag_6e65f0<R>(v, dt);
-            b.vx[i] = v[0]; b.vy[i] = v[1]; b.vz[i] = v[2];
-        } else {
-            bullet_gravity_6e65c0<R>(b.vy[i], dt, b.noGrav[i] != 0);
-        }
-        b.timeout[i] = ja_(L<R>(ft), L<R>(b.fly[i])) ? 1 : 0;
-    }
-}
-// 0x6E6750: dt = scale·step; nước -> vt[118h] = 0x6E7760 (thẳng), không khí -> vt[114h] = 0x6E7670
-template <class R> inline void soa_place(BulletSoA& b, uint32_t n, float step) {
-    for (uint32_t i = 0; i < n; i++) {
-        float dt = st(L<R>(b.scale[i]) * L<R>(step));
-        float s[3] = {b.sx[i], b.sy[i], b.sz[i]}, v[3] = {b.vx[i], b.vy[i], b.vz[i]}, p[3];
-        if (b.water[i]) bullet_pos_6e7760<R>(p, s, v, dt);
-        else bullet_pos_6e7670<R>(p, s, v, dt, b.noGrav[i] != 0);
-        b.px[i] = p[0]; b.py[i] = p[1]; b.pz[i] = p[2];
-    }
-}
 
 }  // namespace bal

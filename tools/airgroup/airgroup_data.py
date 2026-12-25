@@ -45,10 +45,17 @@ LAND_ONLY = {
     911: 'Boomerang: RAAF land fighter', 909: 'Beaufighter: RAF/RAAF land strike', 912: 'A-20G Havoc: USAAF land attack', 923: 'Mosquito: RAF land',
     924: 'P-61 Black Widow: USAAF night fighter', 925: 'A-26B Invader: USAAF land attack', 926: 'PBJ-1H: USMC from land fields',
     1006: 'PBJ-1H (AGM-109 copy)', 927: 'La-9: VVS land', 928: 'Yak-9: VVS land', 929: 'IL-10: VVS land', 930: 'Tu-2: VVS land', 931: 'IL-4: VVS land',
-    887: 'Su-25: land attack jet', 1004: 'Su-25 (Kh-55 copy)', 326: 'N1K2-J Shiden-Kai: IJN land-based fighter', 312: 'A8M Rikufu: land fighter project',
+    887: 'Su-25: land attack jet', 1004: 'Su-25 (Kh-55 copy)',
     324: 'J5N Tenrai: land interceptor', 329: 'J6K Jinpu: land interceptor project', 183: 'Kikka: land jet', 949: 'XP-72: USAAF prototype',
     878: 'Fw 190 A-5/U14: Luftwaffe land torpedo fighter',
 }
+# what-if types (owner 23.12: a land-only type never gets a carrier slot; a what-if type that by its design could fly from a carrier keeps them):
+#   carrier: A8M Rikufu (312; Mitsubishi's design for the 20-Shi CARRIER fighter spec of 1945, IJN short designation A = carrier fighter, successor of
+#            A7M Reppu), N1K2 Shiden-Kai (326; the line had hooked carrier versions built: N1K3-A Shiden Kai 2, 2 built, N1K4-A, 1 built, 1945),
+#            A7M Reppu (322; IJN carrier fighter, prototypes 1944-45)
+#   land:    J2M Raiden (151; CarrierBased false already: land interceptor, the game's own text says so), J6K Jinpu (329; J = land fighter,
+#            18-Shi Otsu interceptor project, no carrier version), Kikka (183; land special attack jet, folding wings for cave dispersal, no hook),
+#            J5N Tenrai (324; land interceptor). The data layer carrierfix_layer.py (scale_release_stage) moves these off every carrier hangar/slot.
 # CARRIER_EXTRA: CarrierBased = false in the tables but carrier types (F-14 Tomcat: US Navy carrier fighter)
 CARRIER_EXTRA = {1025: 'F-14 Tomcat: USN carrier fighter'}
 def carrier_capable(n, c): return (c.get('CarrierBased') is True or n in CARRIER_EXTRA) and n not in LAND_ONLY

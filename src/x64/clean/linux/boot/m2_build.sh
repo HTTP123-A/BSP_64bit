@@ -16,7 +16,7 @@ export DXVK; (cd ../l4 && { [ -d x64/clean/gen_src ] || cp -r $L4/x64/clean/gen_
 D9="$(ls ../l4/o/d3d9/*.o | tr '\n' ' ') ../l4/o/test/win_shim_impl.o"
 if [ -n "$M2_R4_TREE" ]; then [ -s ../l4/o/r4/r4core.o ] || { echo "M2 BUILD FAILED: M2_R4_TREE=1 but ../l4/o/r4/r4core.o was not built"; exit 1; }
   rm -rf ../r4 && mkdir -p ../r4 && (cd ../l4 && nice -n 10 g++ -std=c++17 -O2 -g1 -fno-strict-aliasing -w $RI -c x64/renderer/linux/r4api_linux.cpp -o $H/../r4/r4api_linux.o)
-  for n in r4core ${R4_OCEAN:-ocean_host ocean_foam}; do cp ../l4/o/r4/$n.o ../r4/; done; RID=$(cat ../l4/o/r4/r4id.txt); echo "M2 renderer of this tree: source id $RID"
+  for n in r4core ${R4_OCEAN:-ocean_host ocean_foam} rt_vk; do cp ../l4/o/r4/$n.o ../r4/; done; RID=$(cat ../l4/o/r4/r4id.txt)   # L20.10: + rt_vk.o (build_l4.sh); echo "M2 renderer of this tree: source id $RID"
   [ -n "$M2_PLANT_STALE_R4" ] && { cp $L4/o/r4/r4core.o ../r4/r4core.o; echo "M2 PLANT: L4's older r4core.o linked instead"; }
 fi
 [ -s ../r4/r4api_linux.o ] || (cd $L4 && nice -n 10 g++ -std=c++17 -O2 -g1 -fno-strict-aliasing -w $RI -c x64/renderer/linux/r4api_linux.cpp -o $H/../r4/r4api_linux.o)

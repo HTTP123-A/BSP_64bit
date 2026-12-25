@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 
+namespace game { bool inFrameJob(); }                                     // shared/frame_jobs.cpp
 namespace effects {
 using mission::ScriptGlobals;
 using mission::ScriptValue;
@@ -85,12 +86,28 @@ void tellMissing(s32 number) {                                            // in 
     const std::lock_guard<std::mutex> guard(lock);
     if (told.insert(number).second) x32::glog("effects: number %d \"%s\" is wanted, but nobody kept it and the table Effects is gone: no effect (add it to own/effects/kept_effects.h)", number, nameOfNumber(number));
 }
+// fix2010 (23.12): the kinds are wanted from FrameJobPool jobs too (air_fx ribbons in the plane step, B20.8b): two jobs found the same number missing
+// and both read the Lua table Effects at once (one Lua state, no lock in it) -> L20.10 JM05 STOP 0.1 s after "MISSION loaded" ("attempt to concatenate
+// a nil value", 3/3) and IJN01 ("attempt to index a string value", plane job in forgetLead's setBool). Now: the tree is guarded (insert / erase / find
+// from more threads), and a job never reads Lua: a number that is not loaded gives no effect there (kept_effects.h loads every number C++ wants).
+std::recursive_mutex& kindsLock() { static std::recursive_mutex lock; return lock; }
+void tellMissingInJob(s32 number) {
+    static std::mutex lock;
+    static std::set<s32> told;
+    const std::lock_guard<std::mutex> guard(lock);
+    if (told.insert(number).second) x32::glog("effects: number %d \"%s\" is wanted by a frame job but is not loaded: no effect (jobs never read Lua; add it to own/effects/kept_effects.h)", number, nameOfNumber(number));
+}
 Ref<EffectKind>* effectKind(EffectKinds* all, Ref<EffectKind>* out, s32 number, bool isSure) {                               // the caller becomes one of its users
     out->address = 0;
     if (number < 1) return out;
+    const std::lock_guard<std::recursive_mutex> hold(kindsLock());
     if (auto* found = all->kinds.find(number, ByNumber()); found != all->kinds.endNode()) {
         *out = found->value.kind;
         _InterlockedIncrement(reinterpret_cast<WinLong*>(&(*out)->users));
+        return out;
+    }
+    if (::game::inFrameJob()) {
+        tellMissingInJob(number);
         return out;
     }
     const ScriptGlobals globals;
@@ -115,6 +132,7 @@ void destroyEffectKind(EffectKind* kind) {
     tellUnused(kind->number);
     kind->table = exe::vtable::EffectKind;
     auto& all = call<EffectKinds*>(exe::fn::effects::effectKinds, 0)->kinds;
+    const std::lock_guard<std::recursive_mutex> hold(kindsLock());
     // 870D00: equal_range, then erase(first). Guard: a number that is not there erases nothing (the exe erases the next kind, or throws at the end)
     if (auto* found = all.find(kind->number, ByNumber()); found != all.endNode()) all.erase(found);
     kind->name.destroy();

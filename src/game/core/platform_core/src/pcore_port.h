@@ -827,7 +827,7 @@ u32 win32_is_admin_551cd0(E& e) {
     if (imp_v(e, ::game::exe::var::import::advapi32_AllocateAndInitializeSid, {auth, 2, 0x20, 0x220, 0, 0, 0, 0, 0, 0, psid}) == 0) return 0;   // AllocateAndInitializeSid
     e.w32(mem, 0);
     if (imp_v(e, ::game::exe::var::import::advapi32_CheckTokenMembership, {0, e.r32(psid), mem}) == 0) e.w32(mem, 0);      // CheckTokenMembership
-    imp_v(e, ::game::exe::var::import::advapi32_FreeSid, {e.r32(psid)});                                      // FreeSid
+    imp_v(e, ::game::exe::var::image::rdataFirst, {e.r32(psid)});   // FreeSid: its import slot 0xCE2000 is the first word of .rdata, named image::rdataFirst (4eccc946f)
     return e.r32(mem) != 0 ? 1u : 0u;
 }
 // 00BF1FB0 BSP_ErrorReporter_FailUnknownAssertion (ret 0): Fail("<D68E44>", 18h chars)

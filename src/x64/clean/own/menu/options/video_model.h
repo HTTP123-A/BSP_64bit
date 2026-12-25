@@ -131,6 +131,9 @@ inline const Item kItems[] = {
      {{"Off", {{"flags.flags_gpu", "0"}, {"flags.flags_quality", "2"}}}, {"GPU Low", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "1"}}},
       {"GPU Medium", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "2"}}}, {"GPU High", {{"flags.flags_gpu", "1"}, {"flags.flags_quality", "3"}}}},
      0, {-1, -1, -1, -1}, nullptr, nullptr, kNeedFlags},   // vflag: CPU cloth (Off) until its flight; presets leave it
+    {"muzzle_blast", kRealism, kRowChoice, "Muzzle blast", "Foam and spray below large guns when they fire",
+     {{"Off", {{"fx.muzzle_blast", "0"}}}, {"Low", {{"fx.muzzle_blast", "1"}}}, {"Full", {{"fx.muzzle_blast", "2"}}}},
+     1, {-1, -1, -1, -1}, nullptr, nullptr},
     {"night_lights", kSea, kRowChoice, "Night lights", "Star shells and searchlights drawn at night: how many lights at once",
      {{"Off", {{"render.night_lights", "0"}}}, {"Low", {{"render.night_lights", "2"}}}, {"Medium", {{"render.night_lights", "4"}}}, {"High", {{"render.night_lights", "8"}}}},
      3, {1, 2, 3, 3}, nullptr, nullptr},   // vlight: shipped night_lights=8 (renderer default)

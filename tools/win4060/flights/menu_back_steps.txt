@@ -1,6 +1,6 @@
 main            | T_main     | w:1 | 1
 single_row      | T_single   | @315,151;CLICK | 4
-skirmish_row    | T_skirmish | @315,266;CLICK | 4
+skirmish_row    | T_skirmish | @315,286;CLICK | 4
 list_double     | T_duel     | @80,223;click:60;w:0.06;click:60 | 5
 duel_start      | T_loading  | START | 45
 duel_battle     | !T_loading | key:13 | 10

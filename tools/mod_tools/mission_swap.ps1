@@ -16,7 +16,7 @@ $STATE = Join-Path $PSScriptRoot 'mission_swap_state.csv'
 $LOG = 'C:\BSP\Battlestation Pacifics\MOD\install_log.txt'
 $enc = [Text.Encoding]::GetEncoding(28591)
 $ShipTypes = 'BattleShip', 'Cruiser', 'Destroyer', 'MotherShip', 'Submarine', 'TorpedoBoat'
-if (-not ('LuaVC' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'lib\LuaVC.cs') }
+if (-not ('LuaVC' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'scripts\LuaVC.cs') }
 
 # ---------- data ----------
 function Load-Data {

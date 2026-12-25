@@ -34,6 +34,7 @@ __forceinline void SetTitle(u32 text) {
 // Both use the map widget +320h and the page's map point list of selector 2 (+154h). 58D9E0 (at Enter) clones the icons of +320h from
 // group 0 only: here they are made again from the group listed, and the point list is emptied, so step 4 collects the points of these icons.
 constexpr u32 kKeyTraining = 6, kGroupChallenges = 0, kGroupTraining = 5, kTrainingSelector = 2;
+constexpr u32 kKeyPostWar = 7, kGroupPostWar = 6;          // B20.10 pwrow: row "Post-War Campaign" (key 7) -> page 8 -> group 6 (newmis layer)
 __forceinline u32 MissionTreeGroups() { return M<u32>(M<u32>(::game::exe::var::menus::main) + 0x5C); }
 __forceinline u32 GroupMissionCount(u32 group) {                 // 0 when the tree has no such group
     const u32 camp = MissionTreeGroups();
@@ -45,7 +46,10 @@ __forceinline u32 GroupMissionCount(u32 group) {                 // 0 when the t
 }
 // the group mode 8 lists: 5 only when row "Training" opened the page and the tree has missions in group 5 (else the Challenges list as before)
 __forceinline u32 TrainingPageGroup() {
-    return M<u32>(::game::exe::var::data::rowOfPage1) == kKeyTraining && GroupMissionCount(kGroupTraining) != 0 ? kGroupTraining : kGroupChallenges;
+    const u32 key = M<u32>(::game::exe::var::data::rowOfPage1);
+    if (key == kKeyTraining && GroupMissionCount(kGroupTraining) != 0) return kGroupTraining;
+    if (key == kKeyPostWar && GroupMissionCount(kGroupPostWar) != 0) return kGroupPostWar;
+    return kGroupChallenges;
 }
 // "<prefix><n>_Icon" cloned from the template at +114h (point) / +118h (flag) into +320h at the mission's map place (+6Ch): 58D9E0's group 0 loop
 __forceinline void CloneMapIcon(u32 self, u32 templ, u32 prefix, u32 prefixLen, u32 n, u32 mission) {
@@ -81,6 +85,7 @@ __forceinline void SelectMapPoint(u32 self) {
 }
 // title of the list page: group 5 has its own lockit record (layer trainrow_1222, englishauthentic.lan)
 constexpr char kTrainingTitle[] = "FE.main_training_title";
+constexpr char kPostWarTitle[] = "FE.main_postwar_title";         // group 6 (newmis layer, englishauthentic.lan)
 
 __forceinline u32 SelectCampaign(u32 self) {
     switch (M<u32>(::game::exe::var::menu::menuState)) {
@@ -100,9 +105,9 @@ __forceinline u32 SelectCampaign(u32 self) {
         M<u8>(self + 0x564) = 1;
         M<u32>(self + 0x110) = M<u32>(self + 0x310);
         return 1;
-    case 8: {                                                    // Challenges (group 0) or Training (group 5), see TrainingPageGroup
+    case 8: {                                                    // Challenges (group 0), Training (group 5) or Post-War (group 6), see TrainingPageGroup
         const u32 group = TrainingPageGroup();
-        SetTitle(group == kGroupTraining ? A(kTrainingTitle) : ::game::exe::var::text::FE_training_grounds);   // "FE.main_training_title" / "FE.training_grounds"
+        SetTitle(group == kGroupTraining ? A(kTrainingTitle) : group == kGroupPostWar ? A(kPostWarTitle) : ::game::exe::var::text::FE_training_grounds);   // "FE.main_training_title" / "FE.training_grounds"
         M<u32>(::game::exe::var::data::selectedCampaign) = group;
         M<u32>(self + 0x110) = M<u32>(self + 0x320);
         ShowGroupIcons(self, group);

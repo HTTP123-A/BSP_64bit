@@ -10,7 +10,7 @@ s32 GoAroundModifier_ParseLua(GoAroundModifier* self, LuaObject* table) {
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_Construct(&luaObject);
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaObject_Construct(&luaObject3);
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};

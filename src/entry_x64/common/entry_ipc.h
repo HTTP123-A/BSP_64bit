@@ -17,6 +17,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "acq_rel.h"
 
 #if !defined(_M_IX86) && !defined(_M_X64)
 #error "entry_ipc.h: x86 / x64 only (TSO memory order is assumed by the SPSC helpers)"
@@ -288,8 +289,8 @@ static_assert(sizeof(EntryBlock) == 151552 && offsetof(EntryBlock, h) == 0 && of
 static_assert((kMsgCap & (kMsgCap - 1)) == 0 && (kInputCap & (kInputCap - 1)) == 0, "capacities are powers of two");
 
 // ---- memory order helpers (x86 / x64: plain loads are acquire, plain stores are release; only the compiler must not reorder)
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
-inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h
+using ::bspsync::StoreRelease;
 
 // ---- generic SPSC ring over free-running u32 positions. Producer: SpscPush; consumer: SpscPop. Cap = power of two.
 template <class T, uint32_t Cap>
@@ -310,8 +311,6 @@ inline bool SpscPop(const volatile uint32_t* writePos, volatile uint32_t* readPo
     StoreRelease(readPos, r + 1);
     return true;
 }
-template <uint32_t Cap>
-inline uint32_t SpscCount(const volatile uint32_t* writePos, const volatile uint32_t* readPos) { return LoadAcquire(writePos) - LoadAcquire(readPos); }
 
 // ---- window message queue (BSP.exe -> worker). MsgPush fills seq. Returns false when full (caller counts msgDropped).
 inline bool MsgPush(EntryBlock* b, uint32_t msg, uint32_t wParam, uint32_t lParam, uint64_t qpc) {

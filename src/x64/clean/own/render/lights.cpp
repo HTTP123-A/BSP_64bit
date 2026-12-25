@@ -73,7 +73,7 @@ void setAmbient(LitScene* self, Ambient* light) {
 template <u32 CHANGE> void changeLightList(LitScene* self, Node* node, bool hasResult) {
     constexpr int kIsKind = 3;
     if (!(callVirtual(node, kIsKind, {global<u32>(::game::exe::var::render::lightType)}) & 0xFF)) return;
-    u32 result[2];
+    u32 result[3];                                                        // insertUnique returns pair<iterator (2 words), bool>: 12 bytes (it writes the bool at +8; [2] was 4 short, memguard ASan 24.12)
     if (hasResult) call(CHANGE, self->lights, {result, &node}); else call(CHANGE, self->lights, {&node});
 }
 void enlistLight(LitScene* self, Node* node) { changeLightList<::game::exe::fn::sceneRegistry::insertUnique>(self, node, true); }

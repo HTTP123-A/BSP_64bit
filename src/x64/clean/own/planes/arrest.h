@@ -130,8 +130,19 @@ inline void beforeRoll(Plane* p, float seconds) {
                    t.traps.load(), t.barriers.load(), t.touchdowns.load());
     }
     ::arrest::lawHand() = {addressOf(&p->flight), decel};
+    if (::arrest::atRest(r)) { t.runs.erase(it); t.live = static_cast<int>(t.runs.size()); }   // fix2010: done and the pendant back: the run ends
 }
 inline void afterRoll() { ::arrest::lawHand() = {}; }
+// fix2010 (23.12, review_b2010 item 6): the runs were kept by the plane's address and a finished one was only dropped by flyStep or after 50 steps
+// without a roll: a plane parked after its trap (or stowed) kept its run, and a new plane at the same address on the same deck within 2.5 s took it
+// over (Engaged / Held: up to 3.4 g against its take-off run). Now a run ends at rest (beforeRoll), and with its plane (PlaneUnitInstance_Destruct).
+inline void forget(const void* plane) {
+    Table& t = table();
+    if (t.live.load(std::memory_order_relaxed) == 0) return;
+    const std::lock_guard<std::mutex> g(t.lock);
+    t.runs.erase(static_cast<u32>(reinterpret_cast<uintptr_t>(plane)));
+    t.live = static_cast<int>(t.runs.size());
+}
 // flyStep: in the air again (bolter, take-off): its run ends
 inline void airborne(const Plane* p) {
     Table& t = table();

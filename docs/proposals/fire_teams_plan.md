@@ -73,7 +73,8 @@ copies, so only the order matters.
 | 10 | Tone / Takao (52 / 51) | 68 tone, 69 Takao | CA | **in the table** (10 plugs each, all reached) | - |
 | 11 | Clemson-class (51) | 25 clemson | DD | **in the table** (8 plugs, all 6 reached) | - |
 | 12 | Cleveland / Atlanta / Agano (44 / 42 / 43) | 18 Cleveland, 17 atlanta, 71 agano | CL | **in the table** (bridge tops of 18 / 17 aloft) | - |
-| 13 | Akizuki (41), New York (37), Essex (34), Fuso, Kaga, Zuiho, Hakuryu (33 each) | ... | DD / BB / CV | | 4.0 |
+| 13 | Akizuki (41), New York (37), Essex (34), Fuso, Kaga, Zuiho, Hakuryu (33 each) | 14 akizuki2, 13 texas (New York), 256 Essex, 61 fuso, 51 kaga, 57 zuiho, 291 hakuryu | DD / BB / CV | **in the table** (fireteam3: Akizuki 8 plugs all 8 fires; New York 14, 1 deep + 1 aloft unreached; Essex 18, 3 aloft; Fuso 17, 1 deep + 1 aloft; Kaga 16 all; Zuiho 14 all, 4 hoses; Hakuryu 17, 3 plugs by OVERRIDES on the flight deck, all reached) | - |
+| 14 | Extra, same templates place them: Kagero (276), Gearing (308), Iowa 1944 / 1945 (15 / 940), South Dakota (7), Nagato (254), Zuikaku = Shokaku class (257) | 276 kagero, 308 gearing, 15 iowa, 940 Iowa45, 7 uss_south_dakota, 254 nagato, 257 Zuikaku | DD / BB / CV | **in the table** (Kagero 8, Gearing 8: all reached; Iowa 18 (1 deep, 2 aloft), Iowa 1945 17 (1 unreached, model has no idle points), South Dakota 16 (1 aloft), Nagato 18 (2 aloft), Zuikaku 17 (1 unreached)) | - |
 | - | transports, PT boats, submarines | | | not planned (no damage-control parties of this kind; Elco too small) | - |
 
 Template and VehicleClass are not the same thing: a scene entity names a template (`Japan\SEA\Fubuki-class`) and its own class

@@ -191,8 +191,9 @@ void placePlanes(Squadron* s) {                                              // 
     for (s32 i = 1; i < rosterOf(s).count; ++i) {
         Plane* p = rosterOf(s).items[i];
         Matrix pose = at<Matrix>(leader, 0x74);
-        Vec3 place;
-        call(::game::exe::fn::planes::placeInFormation, s, {p->formationIndex, &place});
+        struct { Vec3 place; float heading, pitch; } station{};             // 7F23A0 writes the whole station: place, heading, pitch (20 bytes; a Vec3 alone took 8 bytes past it, memguard ASan 24.12)
+        call(::game::exe::fn::planes::placeInFormation, s, {p->formationIndex, &station});
+        Vec3& place = station.place;
         constexpr float kLowest = 10.0f;                                     // nobody starts in the water, unless the leader flies there
         if (place.y < kLowest) place.y = std::max(place.y, std::min(placeOf(leader).y, kLowest));
         pose.place.v = place;

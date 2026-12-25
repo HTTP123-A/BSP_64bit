@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "acq_rel.h"
 
 #if !defined(_M_IX86) && !defined(_M_X64)
 #error "file_table.h: x86 / x64 only (TSO memory order is assumed)"
@@ -79,8 +80,8 @@ static_assert(offsetof(Header, state) == 16 && offsetof(Header, count) == 24 && 
 static_assert(offsetof(Entry, attributes) == 8 && offsetof(Entry, hash) == 12 && offsetof(Entry, size) == 16 &&
               offsetof(Entry, writeTime) == 24, "ftab::Entry layout");
 
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
-inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h
+using ::bspsync::StoreRelease;
 
 // FNV-1a 32 over the (already normalized) name
 inline uint32_t Hash(const char* s, uint32_t n) {
@@ -108,14 +109,6 @@ inline bool Volatile(const char* rel) {
     for (const char* t : kTop)
         if (StartsWith(rel, t)) return true;
     return false;
-}
-// a top-level folder name (no '\') that is Volatile as a folder ("profiles", "save*", ...): BSP.exe does not descend into it
-inline bool VolatileFolder(const char* top) {
-    if (top[0] == '_') return true;
-    static const char* const kTop[] = {"profiles", "analysis", "r4_capture", "loading_lists", "user_folders", "filestore", "persistent_data"};
-    for (const char* t : kTop)
-        if (!strcmp(top, t)) return true;
-    return StartsWith(top, "save") || StartsWith(top, "hook_calls");
 }
 
 inline bool HeaderValid(const Header* h, uint32_t mappedBytes) {

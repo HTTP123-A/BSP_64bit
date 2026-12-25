@@ -27984,6 +27984,10 @@ inline constexpr uint32_t findFirst = 0xCE2128;   // lifted; place in the import
 inline constexpr uint32_t findNext = 0xCE212C;   // lifted; place in the import table of the game (a pointer to the Windows function)
 inline constexpr uint32_t findClose = 0xCE2130;   // lifted; place in the import table of the game (a pointer to the Windows function)
 }  // namespace imports
+namespace image {
+inline constexpr uint32_t rdataFirst = 0xCE2000;   // first byte of .rdata (the import table): the class tables of the game lie in [rdataFirst, rdataEnd)
+inline constexpr uint32_t rdataEnd = 0xE07B24;   // end of the class tables in .rdata (fix2010 airgroup_panel: a unit whose table is outside is no unit)
+}  // namespace image
 namespace menus {
 inline constexpr uint32_t main = 0xE198AC;   // (pointer)
 inline constexpr uint32_t network = 0xE198B4;   // (pointer)
@@ -38731,7 +38735,6 @@ inline constexpr uint32_t xlive_ordinal_69 = 0xCE2720;   // ? auto: import table
 inline constexpr uint32_t xlive_ordinal_70 = 0xCE2724;   // ? auto: import table
 inline constexpr uint32_t xlive_ordinal_5276 = 0xCE2728;   // ? auto: import table
 inline constexpr uint32_t xlive_ordinal_5319 = 0xCE272C;   // ? auto: import table
-inline constexpr uint32_t advapi32_FreeSid = 0xCE2000;   // ? auto: import table
 inline constexpr uint32_t advapi32_AllocateAndInitializeSid = 0xCE2004;   // ? auto: import table
 inline constexpr uint32_t advapi32_CryptReleaseContext = 0xCE203C;   // ? auto: import table
 inline constexpr uint32_t advapi32_CryptGenRandom = 0xCE2040;   // ? auto: import table

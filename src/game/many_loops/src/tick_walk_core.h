@@ -126,28 +126,4 @@ template <Kind K> inline u32 Walk(const Env& env, Getter getter, Hints& h, Stats
     return cnt;
 }
 
-// The exe's own walk, line by line (no hints, no prefetch): reference for the offline benchmark only.
-template <Kind K> inline u32 WalkNaive(const Env& env, Getter getter) {
-    u32 cnt = 0;
-    for (u32 k = 0; k < kGroups; ++k) {
-        const uintptr_t s = env.sent0 + env.stride * k;
-        cnt = 0;
-        for (uintptr_t n = Rd<uintptr_t>(s - 0x2C); n != s; n = Rd<uintptr_t>(n + 8)) {
-            const uintptr_t e = Rd<uintptr_t>(n + 0x28);
-            const bool take = K == kInterp ? Rd<u8>(e + 0x5E) == 0
-                              : K == kWave5EFirst ? (Rd<u8>(e + 0x5E) == 0 && Rd<u8>(e + 0xBD) != 0)
-                                                  : (Rd<u8>(e + 0xBD) != 0 && Rd<u8>(e + 0x5E) == 0);
-            if (!take) continue;
-            ++cnt;
-            const uintptr_t q = env.pool() + 4;
-            const uintptr_t d = getter();
-            reinterpret_cast<FnEnq>(Rd<uintptr_t>(Rd<uintptr_t>(q) + 4))(q, d, n);
-        }
-        if (cnt) {
-            const uintptr_t q = env.pool() + 4;
-            reinterpret_cast<FnDisp>(Rd<uintptr_t>(Rd<uintptr_t>(q) + 8))(q, Rd<u8>(env.flagAddr));
-        }
-    }
-    return cnt;
-}
 }  // namespace tickwalk

@@ -187,9 +187,9 @@ void SceneClass_ReadStockLists(SceneClass* self) {
         String string6{};
         struct { Object_9 part; u8 rest[24]; } local2_{};
         Object_9& local2 = local2_.part;
-        struct { LuaObject part; u8 rest[33]; } luaObject_{};
+        struct { LuaObject part; u8 rest[36]; } luaObject_{};   // two LuaObjects: here and at +20 (GetGlobals fills it): 40 bytes, memguard ASan 24.12
         LuaObject& luaObject = luaObject_.part;
-        struct { LuaObject part; u8 rest[33]; } luaObject2_{};
+        struct { LuaObject part; u8 rest[36]; } luaObject2_{};   // as luaObject_: a second one at +20
         LuaObject& luaObject2 = luaObject2_.part;
         for (;;) {
             at<s32>(&string2, 8) = addressOf(scenePropertyBag);

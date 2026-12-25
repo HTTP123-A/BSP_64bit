@@ -70,15 +70,6 @@ template <class H> u32 CommitRecord(H& h) {
 }
 // 0x449AF0 NativeString_NotEqualCaseInsensitive / 0x435C40 NativeString_EqualsInsensitive (pure; CRT _stricmp in the
 // C locale folds A..Z only). NativeString = {len, buf}.
-inline bool StrICmpNe(const char* a, const char* b) {
-    for (;; ++a, ++b) {
-        int x = static_cast<unsigned char>(*a), y = static_cast<unsigned char>(*b);
-        if (x >= 'A' && x <= 'Z') x += 32;
-        if (y >= 'A' && y <= 'Z') y += 32;
-        if (x != y) return true;
-        if (x == 0) return false;
-    }
-}
 template <class H> bool HStrICmpNe(H& h, u32 a, u32 b) {   // the same on exe memory
     for (u32 i = 0;; ++i) {
         int x = h.U8(a + i), y = h.U8(b + i);

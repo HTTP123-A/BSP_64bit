@@ -909,7 +909,7 @@ void Game_SyncLobbySettingsFromLua() {
     String string3{};
     String string4{};
     LobbySettings lobbySettings{};
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     if (!leave) {
         g_E0C978 = g_E19584 == 0;

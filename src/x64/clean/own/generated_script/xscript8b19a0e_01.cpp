@@ -26,7 +26,7 @@ s32 LuaBinding_CountdownCancel(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, at<s32>(&string, 8));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     exe::HudCounters_CancelCountdown(g_E198C4->hudCounters_C8);

@@ -71,6 +71,22 @@ CLASSES = [
     (18, 'us/Cleveland', 'cl', 'Cleveland 1945'),
     (17, 'us/atlanta', 'cl', 'Atlanta 1942'),
     (71, 'japan/agano', 'cl', 'Agano 1945'),
+    # round 3 (fireteam3)
+    (14, 'japan/akizuki2', 'dd', 'Akizuki 1944'),
+    (13, 'us/texas', 'bb', 'New York 1942 (Texas model)'),
+    (256, 'us/Essex', 'cv', 'Essex 1944'),
+    (61, 'japan/fuso', 'bb', 'Fuso 1943'),
+    (51, 'japan/kaga', 'cv', 'Kaga 1942'),
+    # light carrier: 4 hoses, length-scaled as Bogue (5 x 205 / 246 = 4.2)
+    (57, 'japan/zuiho', 'cv', 'Zuiho 1944 (light carrier)', 4),
+    (291, 'japan/hakuryu', 'cv', 'Hakuryu 1942'),
+    (276, 'japan/kagero', 'dd', 'Kagero 1944'),
+    (308, 'us/gearing', 'dd', 'Gearing 1945'),
+    (15, 'us/iowa', 'bb', 'Iowa 1944'),
+    (940, 'us/Iowa45', 'bb', 'Iowa 1945'),
+    (7, 'us/uss_south_dakota', 'bb', 'South Dakota 1945'),
+    (254, 'japan/nagato', 'bb', 'Nagato 1944'),
+    (257, 'japan/Zuikaku', 'cv', 'Zuikaku 1942 (Shokaku class)'),
 ]
 # hand overrides: (class id, station index) -> (x, z) in the model: the plug goes on the open flat main-deck cell nearest it (within 3 m),
 # the height and the facing (inboard) are found again; (x None, z): no plug there. An index past the class's KIND count adds a plug.
@@ -78,6 +94,9 @@ OVERRIDES = {
     # Bogue: three plugs found on gun tubs / sponsons outboard of the flight deck (40 mm tub at z -25 starboard, sponsons at z -16 and +45
     # port): back on the flight deck's edge abreast of them
     (24, 4): (10.5, -25.0), (24, 5): (-10.5, -16.5), (24, 11): (-10.5, 45.5),
+    # Hakuryu: the plugs abreast of the island sit on the gallery deck (y 7.5), 3 m under the flight deck, so the flight deck's edge stops
+    # every hose; three plugs on the flight deck itself (port edge abreast of the island, starboard edge ahead of it)
+    (291, 16): (-14.5, 12.0), (291, 17): (-14.5, 20.0), (291, 18): (10.5, 3.0),
 }
 SKIP = re.compile(r'LOD4|roncs|nolod|wire|rigg|antenn|flag|zaszlo|^vls_', re.I)
 
@@ -306,7 +325,7 @@ def header(classes):
             c = (c + [(-1, 0.0, 0.0)] * 3)[:3]
             return '{{%.2ff, %.2ff, %.2ff}, {%d, %d, %d}, {%.2ff, %.2ff, %.2ff}}' % (f[0], f[1], f[2], c[0][0], c[1][0], c[2][0], c[0][1], c[1][1], c[2][1])
         L.append('inline constexpr FireSpot kFires%d[] = {%s};' % (t, ', '.join(spot(f, c) for f, c in zip(s['fires'], s['cands']))))
-        L.append('inline constexpr P3 kIdle%d[] = {%s};' % (t, ', '.join('{%.2ff, %.2ff, %.2ff}' % tuple(f) for f in s['idle'])))
+        L.append('inline constexpr P3 kIdle%d[] = {%s};' % (t, ', '.join('{%.2ff, %.2ff, %.2ff}' % tuple(f) for f in s['idle']) or '{0.0f, 0.0f, 0.0f}'))   # none: one dummy, idleCount 0
     L.append('inline constexpr ClassTable kClasses[] = {')
     for s in classes:
         t = s['id']

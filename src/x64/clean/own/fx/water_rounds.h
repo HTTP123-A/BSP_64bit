@@ -9,6 +9,7 @@
 #pragma once
 #include <algorithm>
 namespace fx::water_rounds {
+float seaHeight(float x, float z);
 constexpr float kStopSmall = 8.0f;          // metres a straight-flying round (NoGravity: MG, AA, flak) still goes under water
 constexpr float kStopShellLeast = 15.0f;    // a falling shell (artillery): 10 m + DamageMax / 20, held between these two
 constexpr float kStopShellMost = 40.0f;

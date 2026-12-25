@@ -4,6 +4,7 @@
 // out[], StoreRelease(ansSeq, n). The worker writes a new batch only when ansSeq == its last reqSeq (else BSP.exe may still be in the old one).
 #pragma once
 #include <intrin.h>
+#include "acq_rel.h"            // entry_x64/common in the build layout
 #include <stddef.h>
 #include <stdint.h>
 #include "motion_kernel.h"
@@ -47,7 +48,7 @@ struct Block {
 static_assert(sizeof(Batch) == 64 && offsetof(Block, b) == 4096 && offsetof(Block, in) == 4224, "motion block");
 static_assert(offsetof(Header, hUsSum) % 8 == 0 && offsetof(Block, shipsStart) == 4224 + kCap * 208 && sizeof(Block) == ((4224 + kCap * 208 + 8 + sizeof(ShipIn) + sizeof(ShipOut) + 7) & ~size_t{7}), "motion block: same layout x86 / x64");
 
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h (StoreRelease below stays: it has a second barrier)
 inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; _ReadWriteBarrier(); }
 
 }  // namespace wmot

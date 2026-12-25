@@ -66,16 +66,6 @@ inline Ring<uint32_t> RingInPlace32(void* ringBase, uint32_t classes) {
     return r;
 }
 
-// 0xBD0F50 / 0xBD1000: head[i] = i*stride, tail[i] = i*stride - 1 (unmasked), count = hw = 0, then tail[0] = 0x7FFFF.
-// The slots are not touched.
-template <class Slot>
-inline void RingConstruct(Ring<Slot>& r, uint32_t stride) {
-    uint32_t v = 0;
-    for (uint32_t i = 0; i < r.classes; ++i) { r.head[i] = v; r.tail[i] = v - 1u; v += stride; }
-    *r.count = 0; *r.hw = 0;
-    r.tail[0] = kRingMask;
-}
-
 inline bool RingEmpty(const uint32_t* head, const uint32_t* tail, uint32_t c) {
     if (BSPALLOC_M(7)) return tail[c] == head[c];
     return ((tail[c] + 1u) & kRingMask) == head[c];

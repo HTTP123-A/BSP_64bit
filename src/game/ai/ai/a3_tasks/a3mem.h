@@ -47,7 +47,6 @@ inline uint32_t x87_pass(uint32_t u) { return g_keep_snan ? u : x87_quiet(u); }
 inline float x87_addf(float a, float b) { float r; return x87_nan2(a, b, r, true) ? r : a + b; }
 inline float x87_subf(float a, float b) { float r; return x87_nan2(a, b, r, true) ? r : a - b; }
 inline float x87_mulf(float a, float b) { float r; return x87_nan2(a, b, r, true) ? r : a * b; }
-inline float x87_divf(float a, float b) { float r; return x87_nan2(a, b, r, true) ? r : a / b; }
 // a, b both in x87 registers (faddp st(i) after two fld)
 inline float x87_addrr(float a, float b) { float r; return x87_nan2(a, b, r, false) ? r : a + b; }
 

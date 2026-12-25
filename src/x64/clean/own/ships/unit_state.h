@@ -34,6 +34,8 @@ UnitState& stateOf(std::uint32_t unit);
 UnitState& stateOf(const void* unit);
 void startState(void* unit);                                                 // in its constructor
 void endState(void* unit);
+bool alive(std::uint32_t unit);                                              // between its constructor and its destructor (memguard 24.12: holders of a unit that may die first ask)
+bool alive(const void* unit);
 
 // The three that a save file and a mission script know, in their order there.
 inline constexpr int kSavedTimes = 3;

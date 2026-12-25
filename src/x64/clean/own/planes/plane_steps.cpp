@@ -687,3 +687,7 @@ const bool installed = game::install(rows);
 extern "C" const x32::Fn k3a_007BB9A0 = GAME_MEMBER(localInputEnabled); extern "C" void k3_007BB9A0(x32::Cpu& c) { k3a_007BB9A0(c); }   // K3 direct target: the own row of this table wins at start
 }  // namespace
 }  // namespace game::planes
+
+namespace game::planes::arrest_game {
+void forgetPlane(const void* plane) { forget(plane); }                       // fix2010: PlaneUnitInstance_Destruct (plane_unit_instance_destruct.cpp)
+}  // namespace game::planes::arrest_game

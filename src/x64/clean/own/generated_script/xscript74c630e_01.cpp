@@ -25,7 +25,7 @@ s32 LandingShipClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
     const bool booleanOrDefault2 = exe::LuaReference_GetBooleanOrDefault(exe::LuaObject_GetByName(luaObject, &luaObject2, kText_Rocketer), 0);
     self->field_809 = booleanOrDefault2;
     exe::LuaObject_Destruct(&luaObject2, booleanOrDefault2);
-    struct { LuaObject part; u8 rest[13]; } luaObject9_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject9_{};
     LuaObject& luaObject9 = luaObject9_.part;
     auto* byName = exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject9), &luaObject2, kText_LandingTroopClass);
     struct { LuaObject part; u8 rest[16]; } luaObject8_{};

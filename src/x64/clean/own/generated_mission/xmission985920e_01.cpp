@@ -160,7 +160,7 @@ void WarningManager_Init(WarningManager* self) {
     string2.destroy();
     struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject4_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;
     exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, &luaObject4), &luaObject3, kText_Warnings));
     exe::WarningManager_RebuildRoster(self);

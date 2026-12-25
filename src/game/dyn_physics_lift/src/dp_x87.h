@@ -177,7 +177,6 @@ inline unsigned short ext_status(const Extended& a, const Extended& b) {
 inline bool operator!=(const Extended& a, const Extended& b) { return ext_status(a,b) != 0x4000; }
 inline bool operator==(const Extended& a, const Extended& b) { return ext_status(a,b) == 0x4000; }
 inline bool operator<(const Extended& a, const Extended& b) { return ext_status(a,b) == 0x0100; }
-inline Extended ext_abs(Extended v) { v.bytes[9] &= 0x7f; return v; }
 inline Extended operator-(Extended v) { v.bytes[9] ^= 0x80; return v; }
 
 template<int PC> inline Extended ext_add(const Extended& a, const Extended& b) {

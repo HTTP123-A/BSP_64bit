@@ -7,7 +7,7 @@ namespace game::h5021e0 {
 namespace {
 // 5021E0
 void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) {
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[20]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;

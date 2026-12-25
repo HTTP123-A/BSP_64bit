@@ -96,18 +96,4 @@ inline bool OwnAsk(WorldHeader& h, HANDLE ev, const OwnQuestion& q, int64_t spin
     return ok;
 }
 
-// BSP.exe side: a new complete question? (last = the last question number answered or skipped)
-inline bool OwnTake(const WorldHeader& h, uint32_t last, OwnQuestion& q, uint32_t& n) {
-    n = LoadAcquire(&h.reqSeq);
-    if (!n || n == kOwnWriting || n == last) return false;
-    q.kind = h.qKind; q.key = h.qKey; q.value = h.qValue; q.hpBefore = h.qHpBefore; q.hpMax = h.qHpMax; q.armour = h.qArmour;
-    q.netMode = h.qNetMode; q.dying = h.qDying; q.fpuCw = h.qFpuCw; q.caller = h.qCaller;
-    _ReadWriteBarrier();
-    return LoadAcquire(&h.reqSeq) == n;   // rewritten while copied: the asker gave up on n, skip it
-}
-inline void OwnPut(WorldHeader& h, uint32_t n, const OwnAnswer& a) {
-    h.aStatus = a.status; h.aRequested = a.requested; h.aResult = a.result; h.aFor = n;
-    StoreRelease(&h.ansSeq, n);
-}
-
 }  // namespace wlink

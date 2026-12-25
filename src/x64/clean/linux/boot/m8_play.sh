@@ -17,7 +17,7 @@ PLAY=$((MIN * 60)); t0=$(date +%s)
 env BSP_GAME_DIR=${BSP_GAME_DIR:-$HOME/bsp_ci/game_data_b207} BSP_OFFSCREEN=1 SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=x11 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json \
     G64_LIVE_window=0 G64_LIVE_films=0 G64_LIVE_sound=${M8_SOUND:-2} XDG_DATA_HOME=$O/state BSP_RUN_DIR=$O/run BSP_SAVE_DIR=$O/save BSP_D3D9_EXTRA="shot_clock=60\nshot_dir=$O/shots${M8_D3D9_EXTRA:+\n$M8_D3D9_EXTRA}" \
     G64_ARGS="skipLogos skipTitle" G64_TEST="mission=$M;play=$PLAY;end=1" G64_INPUT=$S G64_LIMIT=$((PLAY + 600)) \
-    nice -n 10 timeout $((PLAY + 900)) xvfb-run -a -s "-screen 0 ${W}x${H}x24" $PKG/bsp.sh > $O/out.txt 2>&1; rc=$?
+    nice -n 10 timeout $((PLAY + 900)) xvfb-run -a -n 200 -s "-screen 0 ${W}x${H}x24" $PKG/bsp.sh > $O/out.txt 2>&1; rc=$?
 L="$O/out.txt $O/run/guest64.log"
 RES_LINE=$(grep -h 'MISSION RESULT' $L 2>/dev/null | head -1 | sed 's/.*MISSION RESULT //' | cut -c1-200)
 REND=$(grep -rhoE '[0-9.]+ ms a frame, slowest [0-9.]+, [0-9.]+ ms of it in the renderer.*mission clock [0-9.]+' $L $O/run 2>/dev/null | awk '$NF > 0 {f += $1; r += $7; if ($6+0 > w) w = $6+0; n++} END {if (n) printf "frame %.2f ms, slowest %.0f ms, renderer %.2f ms", f/n, w, r/n}')

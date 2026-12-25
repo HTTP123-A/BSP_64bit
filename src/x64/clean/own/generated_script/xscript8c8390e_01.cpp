@@ -46,14 +46,14 @@ s32 LuaBinding_class_enumeration(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1224]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject5_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject5_{};
     LuaObject& luaObject5 = luaObject5_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject5);
     exe::Game_PumpFrontEndFrame();
     exe::Game_DestroyWorldContainers(g_E188A8, 0);
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject6_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject6_{};
     LuaObject& luaObject6 = luaObject6_.part;
     exe::LuaObject_Destruct(&luaObject6, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, &luaObject6), &luaObject2, kText_VehicleClass));
     struct { LuaObject part; u8 rest[16]; } luaObject4_{};
@@ -70,7 +70,7 @@ s32 LuaBinding_class_enumeration(LuaBinding* self) {
         u32 value = 0u;
         struct { String part; u8 rest[4]; } string_{};
         String& string = string_.part;
-        struct { LuaObject part; u8 rest[13]; } luaObject7_{};
+        struct { LuaObject part; u8 rest[16]; } luaObject7_{};
         LuaObject& luaObject7 = luaObject7_.part;
         while (u8(addressOf(isUnbound)) == 0) {
             auto* integer = exe::LuaObject_GetInteger(&luaObject);

@@ -66,18 +66,4 @@ struct FlightExactModule {
     uint64_t calls = 0, bad = 0;
 };
 
-inline void RegisterFlightExact(Worker& w, FlightExactModule& m) {
-    w.RegisterOp(OP_FLIGHT_EXACT_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<FlightExactModule*>(p);
-        const uint64_t have = r->size - sizeof(LgRec);
-        if (r->count == 0 || r->count > 4096 || uint64_t(r->count) * sizeof(FlightExactIn) > have) { ++m.bad; return; }
-        LgRec* res = out.Reserve(OP_FLIGHT_EXACT_OUT, r->count * uint32_t(sizeof(FlightExactOut)), r->tick, r->count);
-        if (!res) return;   // ring full: the tick ends failed, the adapter computes locally
-        const FlightExactIn* in = Payload<FlightExactIn>(r);
-        FlightExactOut* o = Payload<FlightExactOut>(res);
-        for (uint32_t i = 0; i < r->count; ++i) FlightExactStep(in[i], o[i]);
-        m.calls += r->count;
-    }, &m);
-}
-
 }  // namespace lg

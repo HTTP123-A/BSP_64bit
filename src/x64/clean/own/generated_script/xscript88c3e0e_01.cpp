@@ -22,7 +22,7 @@ s32 LuaBinding_Assert(LuaBinding* self) {
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
         }
     }
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
@@ -106,7 +106,7 @@ s32 LuaBinding_SETLOG(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, at<s32>(&string, 8));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     const s32 resultCount = exe::LuaObject_ResultCount(&luaObject);
@@ -134,7 +134,7 @@ s32 LuaBinding_SupportManagerEnable(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
@@ -176,7 +176,7 @@ s32 LuaBinding_AddWatch(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     String string{};
@@ -212,7 +212,7 @@ s32 LuaBinding_LogToConsole(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, at<s32>(&string, 8));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     exe::NativeTaggedB6_ReadDword0C(&luaObject);
@@ -241,7 +241,7 @@ s32 LuaBinding_RemoveWatch(LuaBinding* self) {
     struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
     LuaStateOwner& luaStateOwner = luaStateOwner_.part;
     exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
     String string{};

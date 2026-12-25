@@ -55,9 +55,6 @@ inline void AppendTex(uint8_t*& p, G_Draw* d, uint8_t slot, uint32_t tex) { G_Te
 inline void AppendStream(uint8_t*& p, G_Draw* d, uint8_t index, uint32_t stream, uint32_t physical, uint32_t byteOffset) {
     G_Stream x{}; x.index = index; x.stream = stream; x.physical = physical; x.byteOffset = byteOffset; Put(p, x); d->streamCount++;
 }
-// material constants after the streams: VS first, then PS (registers kSysRegs.., 16 bytes each)
-inline void AppendVsConsts(uint8_t*& p, G_Draw* d, const void* regs, uint32_t n) { memcpy(p, regs, 16u * n); p += 16u * n; d->vsCount = static_cast<uint16_t>(n); }
-inline void AppendPsConsts(uint8_t*& p, G_Draw* d, const void* regs, uint32_t n) { memcpy(p, regs, 16u * n); p += 16u * n; d->psCount = static_cast<uint16_t>(n); }
 
 // GD_STATE tail (after the constants): head, then declaration elements, sampler states, render states, in this order
 inline G_StateHead* BeginState(uint8_t*& p, G_Draw* d) {
@@ -72,11 +69,6 @@ inline void AppendSS(uint8_t*& p, G_StateHead* h, uint8_t slot, const uint32_t v
 }
 inline void AppendRS(uint8_t*& p, G_StateHead* h, uint32_t state, uint32_t value) { G_RS x{state, value}; Put(p, x); h->rsCount++; }
 
-// GOP_SYS: head + VS c0..c76 + PS c0..c76
-inline void EncodeSys(uint8_t*& p, uint32_t seq, const void* vs77, const void* ps77) {
-    G_Sys h{}; h.seq = seq; h.regs = kSysRegs; Put(p, h);
-    memcpy(p, vs77, kSysRegs * 16); p += kSysRegs * 16; memcpy(p, ps77, kSysRegs * 16); p += kSysRegs * 16;
-}
 // GOP_EFFECT: head + base name with its 0
 inline void EncodeEffect(uint8_t*& p, uint32_t effect, uint8_t group, const char* base) {
     const uint32_t n = static_cast<uint32_t>(strlen(base)) + 1;

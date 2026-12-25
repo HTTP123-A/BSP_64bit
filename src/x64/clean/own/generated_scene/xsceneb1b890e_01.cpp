@@ -8,7 +8,7 @@ namespace {
 // B1B890
 void WorldParameterTable_SetRecord(WorldParameterTable* self, s32 arg1, Object_3* object) {
     auto* luaStateOwner = &self->field_4;
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_SetNewTable(exe::LuaStateOwner_GetGlobals(luaStateOwner, &luaObject2), arg1));
     struct { LuaObject part; u8 rest[16]; } luaObject_{};

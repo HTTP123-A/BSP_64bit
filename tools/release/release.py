@@ -4,7 +4,7 @@
                                                    source checks are skipped (owner 22.12); --checks runs them
                                                    --data DIR: the release's data overlay (one folder laid out as the game folder, B20.5): recorded with the md5
                                                    of every file; flights fly it in the package's user\\, install copies it after the exe with backups
-  release.py fly N [--again]                       smoke IJN12, USN10 torpedoes, TRN9 missiles, then MENU_MOUSE (4x), CHECKPOINT, SIEGE_REL; hidden; flies only what is missing
+  release.py fly N [--again]                       smoke IJN12, USN10 torpedoes, TRN9 missiles, then MENU_MOUSE (4x), MENU_SIDE (side campaign pages), CHECKPOINT, SIEGE_REL; hidden; flies only what is missing
   release.py status N
   release.py install N --note "what is new"        only when the game is closed, the three flights passed on the present game data and the judge gate says PASS
   release.py undo-data N                           puts back the game files the data overlay of N replaced (its install backup) and deletes the files it added
@@ -20,7 +20,7 @@ MSL = PICK + ';until:MISSION played 10.0 s:240;w:3;key:53;w:1;key:71;w:2;key:88;
 FLIGHTS = {'smoke': ('IJN12', 60, '', None), 'usn10': ('USN10', 170, '', grades.usn10), 'msl3': ('TRN9', 75, MSL, grades.msl3)}
 # the fixed flights of every release that are scripts of their own (tools/win4060/flights/NAME.sh: own package, own judge, one summary line "NAME PASS|FAIL ...")
 # kind: (script, its arguments after the package, W4060_SPEED unless the caller set one). W4060_BURST passes through as it is. 21.12: battles on win4060 at 4x (same verdict and sinks as 1x).
-SCRIPTED = {'menu_mouse': ('MENU_MOUSE', ['win4060'], '4'), 'checkpoint': ('CHECKPOINT', ['win4060', 'REL'], '1'), 'siege': ('SIEGE_REL', [], '1')}
+SCRIPTED = {'menu_mouse': ('MENU_MOUSE', ['win4060'], '4'), 'menu_side': ('MENU_SIDE', ['win4060'], '4'), 'checkpoint': ('CHECKPOINT', ['win4060', 'REL'], '1'), 'siege': ('SIEGE_REL', [], '1')}
 ALL = list(FLIGHTS) + list(SCRIPTED)
 
 
@@ -322,6 +322,15 @@ def published_hits(tree):
     return ['%s: %s' % x for x in sorted(new - old)], ['%s: %s' % x for x in sorted(new & old)]
 
 
+MENU_FLIGHTS = ('menu_mouse', 'menu_side')   # B20.11b dlcmap (23.12): not waivable when the release changes the menu
+MENU_PATHS = ('src/x64/clean/own/generated_menu/', 'src/game/ui/', 'src/game/ui_menu/', 'src/game/features/last3', 'tools/newmis/', 'tools/checks/menu_maps.py')
+def menu_changed(commit, dd):
+    """what of the menu this release changes: menu code against main, or a mission tree in its data overlay ([] = nothing)"""
+    r = git('diff', '--name-only', 'main', commit, ok=True) if commit else None
+    hit = [f for f in (r.stdout.split() if r and not r.returncode else []) if f.startswith(MENU_PATHS)]
+    if dd and os.path.isfile(os.path.join(dd, 'scripts', 'datatables', 'missiontree.lua')): hit.append('data overlay: scripts/datatables/missiontree.lua')
+    return hit
+
 def install(a):
     n = a.n; S = kit.State(n, a.dry); exe = meant(n); data = flights.main_manifest(a.dry); D = S.setdefault('install', {}); bad = []
     for k in ('install_pkg', 'install_bundle', 'playing'):   # 23.12 (B20.8b: tidy moved tools/mod -> tools/mod_tools; install_pkg.sh was missing AFTER the backups): every tool before any step
@@ -341,6 +350,7 @@ def install(a):
         m = missing(S, exe, data, did); w = [x for x in (a.waive or '').split(',') if x]
         if w and (not a.why or len(a.why) < 10): bad.append('--waive needs --why "the owner\'s words"')
         elif [x for x in w if x not in ALL + ['gate']]: bad.append('--waive takes gate or flights of: ' + ' '.join(ALL))
+        elif [x for x in w if x in MENU_FLIGHTS] and menu_changed(commit, dd): bad.append('--waive %s refused: the release changes the menu (%s); B20.11 went out with MENU_MOUSE waived and crashed on opening a side campaign page' % (','.join(x for x in w if x in MENU_FLIGHTS), menu_changed(commit, dd)[0]))
         elif w: m = [x for x in m if x not in w]; D['waived'] = {'flights': w, 'why': a.why}   # 21.12: the owner waives a flight (it is flown with the next big build)
         if m: bad.append('no PASS with this exe on the present game data (%s): %s -> release.py fly %s' % (data[:8], ' '.join(m), n))
     if not a.note or len(a.note) < 10: bad.append('--note "what is new" is missing')

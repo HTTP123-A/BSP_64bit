@@ -116,46 +116,6 @@ struct Rd {
 };
 }  // namespace mmodser
 
-inline void MmodSerialize(const ::mmodload::Expect& e, uint32_t seq, uint32_t status, uint32_t needLocal, uint32_t us,
-                          std::vector<uint8_t>& o) {
-    using namespace mmodser;
-    o.clear();
-    MmodExpHdr h{};
-    h.seq = seq; h.status = status; h.needLocal = needLocal; h.version = e.version;
-    h.nGeom = e.nGeom; h.nConvex = e.nConvex; h.nAux = e.nAux; h.hasRootBox = e.hasRootBox ? 1u : 0u;
-    std::memcpy(h.rootBox, e.rootBox, sizeof h.rootBox);
-    h.rootSize = e.rootSize;
-    h.nTags = uint32_t(e.resTags.size()); h.nHier = uint32_t(e.hier.size()); h.nKids = uint32_t(e.kids.size());
-    h.whyLen = uint32_t(e.why.size()); h.rootNameLen = uint32_t(e.rootName.size()); h.usParse = us;
-    Put(o, &h, sizeof h);
-    Put(o, e.why.data(), e.why.size());
-    Put(o, e.rootName.data(), e.rootName.size());
-    for (const std::string& t : e.resTags) { PutU(o, uint32_t(t.size())); Put(o, t.data(), t.size()); }
-    for (const auto& list : e.hier) {
-        PutU(o, uint32_t(list.size()));
-        for (const ::mmodload::ExpItem& x : list) {
-            MmodExpItem it{};
-            it.parent = x.parent; it.nameLen = uint32_t(x.name.size()); it.hasName = x.hasName; it.hasMatrix = x.hasMatrix;
-            std::memcpy(it.matrix, x.matrix, sizeof it.matrix);
-            it.flags = x.flags;
-            std::memcpy(it.sphere, x.sphere, sizeof it.sphere);
-            std::memcpy(it.box, x.box, sizeof it.box);
-            it.nRes = uint32_t(x.res.size());
-            Put(o, &it, sizeof it);
-            Put(o, x.name.data(), x.name.size());
-            if (!x.res.empty()) Put(o, x.res.data(), 4 * x.res.size());
-        }
-    }
-    for (const ::mmodload::RootKid& k : e.kids) {
-        MmodExpKid r{};
-        r.size = k.size; r.kind = k.kind; r.hier = k.hier; r.boxOk = k.boxOk ? 1u : 0u;
-        std::memcpy(r.box, k.box, sizeof r.box);
-        r.nameLen = uint32_t(k.name.size());
-        Put(o, &r, sizeof r);
-        Put(o, k.name.data(), k.name.size());
-    }
-}
-
 // false = malformed (the adapter then builds locally)
 inline bool MmodParse(const void* data, size_t n, MmodExpHdr& h, ::mmodload::Expect& e) {
     mmodser::Rd r{static_cast<const uint8_t*>(data), n};
@@ -204,60 +164,5 @@ inline bool MmodParse(const void* data, size_t n, MmodExpHdr& h, ::mmodload::Exp
     }
     return r.ok && r.n < 8;   // ring records are padded to 8 bytes (lg_ipc.h AlignUp)
 }
-
-inline bool MmodNaN(float f) { uint32_t u; std::memcpy(&u, &f, 4); return (u & 0x7F800000u) == 0x7F800000u && (u & 0x7FFFFFu); }
-
-#ifdef LG_MMOD64_WORKER
-// worker side (x64): mmod::parse + BuildExpect, built from mmod\mmod.cpp + mmod_hook\mmodload_core.cpp (EXPECT_ONLY)
-struct MmodModule { uint64_t calls = 0, bad = 0, tooBig = 0; };
-
-
-inline void RegisterMmod(Worker& w, MmodModule& m) {
-    w.RegisterOp(OP_MMOD_REQ, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<MmodModule*>(p);
-        const uint64_t have = r->size - sizeof(LgRec);
-        std::vector<uint8_t> blob;
-        ::mmodload::Expect e;
-        uint32_t seq = 0, status = MM_OK, needLocal = 0;
-        LARGE_INTEGER f, t0, t1;
-        QueryPerformanceFrequency(&f);
-        QueryPerformanceCounter(&t0);
-        if (r->count != 1 || have < sizeof(MmodReq)) status = MM_BADREQ;
-        else {
-            MmodReq q;
-            std::memcpy(&q, Payload<MmodReq>(r), sizeof q);
-            seq = q.seq;
-            if (uint64_t(q.bytes) > have - sizeof(MmodReq)) status = MM_BADREQ;
-            else {
-                try {
-                    const uint8_t* b = reinterpret_cast<const uint8_t*>(Payload<MmodReq>(r) + 1);
-                    mmod::Bytes bytes(b, b + q.bytes);
-                    const mmod::File file = mmod::parse(bytes);
-                    if (!file.chunked) status = MM_NOTMMOD;
-                    else {
-                        ::mmodload::Consts c;
-                        c.lo = q.lo; c.hi = q.hi;
-                        if (!::mmodload::BuildExpect(file, c, q.cw, e)) status = MM_BUILD;
-                        for (const auto& list : e.hier)
-                            for (const auto& x : list)
-                                for (float s : x.sphere) if (MmodNaN(s)) needLocal = 1;
-                    }
-                } catch (...) { status = MM_EXCEPTION; e = ::mmodload::Expect{}; }
-            }
-        }
-        QueryPerformanceCounter(&t1);
-        const uint32_t us = uint32_t((t1.QuadPart - t0.QuadPart) * 1000000 / f.QuadPart);
-        MmodSerialize(e, seq, status, needLocal, us, blob);
-        if (blob.size() + 2 * sizeof(LgRec) + 64 > out.bytes / 2) {   // keep the ring usable: answer "too big", DLL builds it
-            ++m.tooBig;
-            MmodSerialize(::mmodload::Expect{}, seq, MM_TOOBIG, 0, us, blob);
-        }
-        LgRec* res = out.Reserve(OP_MMOD_EXP, uint32_t(blob.size()), r->tick, 1);
-        if (!res) return;
-        std::memcpy(Payload<uint8_t>(res), blob.data(), blob.size());
-        if (status == MM_OK) ++m.calls; else ++m.bad;
-    }, &m);
-}
-#endif
 
 }  // namespace lg

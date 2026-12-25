@@ -6,6 +6,7 @@
 #include "flaps.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace game::planes::arrest_game { void forgetPlane(const void* plane); }   // plane_steps.cpp (arrest.h): fix2010
 namespace game::planes_plane_unit_instance_destruct {
 namespace {
 // this part is not from the game: the exe jumps here to the code of our mod at 1252476
@@ -31,6 +32,7 @@ void destroyList(PlaneUnitInstance* self, List& list) {
 void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
     modForget(self);
     planes::flaps::forget(self);                                              // its flap nodes are never touched again
+    planes::arrest_game::forgetPlane(self);                                   // fix2010: its wire run ends with it (a new plane here must not inherit it)
     self->table = game::exe::var::rdata::rdata_D05F20;
     self->table_10 = game::exe::var::rdata::rdata_D05F08;
     self->table_24 = game::exe::var::rdata::rdata_D05F00;

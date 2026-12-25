@@ -110,7 +110,7 @@ inline void __fastcall destructMainMenu(MainMenuObject* self) {
 enum MenuState : int32_t {           // page that is open; 4 to 7: the side is a guess (SelectCampaign of 597870: 4 -> group 1, 5 -> 2, 6 -> 3, 7 -> 4)
     kMenuTopLevel = 1, kMenuSinglePlayer = 2, kRetiredPage = 3, kMenuUsCampaign = 4, kMenuJapaneseCampaign = 5,
     kMenuUsExtra = 6, kMenuJapaneseExtra = 7, kMenuSingleMissions = 8, kMenuTacticalLibrary = 11, kMenuOther = 12
-};                                   // 8: Challenges (group 0) or, opened from the row "Training" (key 6 in rowOfPage1), Training (group 5)
+};                                   // 8: Challenges (group 0) or, opened from the row "Training" (key 6 in rowOfPage1), Training (group 5), from "Post-War" (key 7) group 6
 
 struct MenuListListener {            // base class of the main menu screen at +8
     uint8_t unknown000[0x54];
@@ -185,7 +185,7 @@ inline void openMission(MenuListListener* self) {
 // `row` is the key of the row (its valueD8, hints_loading_menu.h kSinglePlayerKeys), not its place in the list.
 // Key 6 "Training" (B20.9 trainrow 22/12, CHUA THU trong game) opens the same page 8 as key 4 (Challenges): every exe function of the menu
 // treats page 8 alike (A plays at once, B goes back, map widget +320h, list selector 2); which group page 8 lists comes from the key kept in
-// rowOfPage1 here: 6 -> group 5 (training ranges), else group 0 (last3_list.h SelectCampaign). A new page number would need all those
+// rowOfPage1 here: 6 -> group 5 (training ranges), 7 -> group 6 (Post-War Campaign, B20.10 pwrow), else group 0 (last3_list.h SelectCampaign). A new page number would need all those
 // functions changed (5993A0, 599DB0, 5966F0, 5987F0 test the numbers 4..8 one by one or as a range).
 inline void chooseSinglePlayerRow(MenuListListener* self) {
     const int32_t row = selectedRow(self);
@@ -199,6 +199,7 @@ inline void chooseSinglePlayerRow(MenuListListener* self) {
     case 4: page = kMenuSingleMissions; break;
     case 5: game::mainMenuRequestSessionStates(); return;
     case 6: page = kMenuSingleMissions; break;
+    case 7: page = kMenuSingleMissions; break;                     // B20.10 pwrow: Post-War Campaign (group 6)
     default: return;
     }
     game::mainMenuScreenBuildMissionListPage(screenOf(self), static_cast<int32_t>(page));

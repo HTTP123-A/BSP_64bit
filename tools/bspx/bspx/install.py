@@ -85,7 +85,12 @@ def game_processes(game):
     """processes that are the game, or run from out\\ or from the target folder: [(pid, name, path)]"""
     roots = [_norm(os.path.join(P['src'], 'out')) + os.sep, _norm(game) + os.sep]
     hit = []
+    # 23.12 (B20.10 install refused by a hidden test flight of the main PC's flight machine): a game started from the hidden flight root is a
+    # test run in its own copy (tools/win4060/machines/main.env M_ROOT), it holds no file of the target folder; anything else named like the game still counts
+    test = [_norm(r) + os.sep for r in os.environ.get('BSPX_TEST_ROOTS', r'D:\BSP_test_main').split(';') if r]
     for pid, name, path in winproc.processes():
+        if path and any(_norm(path).startswith(t) for t in test) and not any(_norm(path).startswith(r) for r in roots):
+            continue
         if name.lower() in GAME_NAMES or (path and any(_norm(path).startswith(r) for r in roots)):
             hit.append((pid, name, path))
     return hit

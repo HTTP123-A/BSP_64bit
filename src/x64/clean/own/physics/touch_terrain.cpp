@@ -1,5 +1,6 @@
 // touch_terrain.cpp - a height field against a hull: every corner of the hull below the ground is a contact. And the choice of the test for two shapes.
 #include "physics.h"
+#include <algorithm>
 
 namespace game::physics {
 namespace {
@@ -9,7 +10,8 @@ struct Ground { float height, slopeX, slopeZ; };                          // the
 bool groundAt(const Terrain& t, Vec3 at, Ground& ground) {                // at in cells along the terrain; false: beside the field
     const float x = at.x, z = at.z;
     if (x < 0.0f || x > t.columns - 1 || z < 0.0f || z > t.rows - 1) return false;
-    const s32 column = static_cast<s32>(x), row = static_cast<s32>(z);
+    // the last column / row (x == columns - 1) is the far edge of the cell before it: cell +1 would be past the field (ASan sweep 24.12, IJN12)
+    const s32 column = std::min(static_cast<s32>(x), t.columns - 2), row = std::min(static_cast<s32>(z), t.rows - 2);
     const float inX = x - static_cast<float>(column), inZ = z - static_cast<float>(row);
     const float h00 = t.height(column, row), h10 = t.height(column + 1, row), h01 = t.height(column, row + 1), h11 = t.height(column + 1, row + 1);
     const float near = h00 + (h10 - h00) * inX, far = h01 + (h11 - h01) * inX;

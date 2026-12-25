@@ -9,6 +9,16 @@
 namespace effects {
 struct KeptEffect { const char* name; const char* wantedBy; };
 inline constexpr KeptEffect kKeptEffects[] = {
+    {"MuzzleBlast1150", "Gun_Fire, number 1150"},
+    {"MuzzleBlast1151", "Gun_Fire, number 1151"},
+    {"MuzzleBlast1152", "Gun_Fire, number 1152"},
+    {"MuzzleBlast1153", "Gun_Fire, number 1153"},
+    {"MuzzleBlast1154", "Gun_Fire, number 1154"},
+    {"MuzzleBlast1155", "Gun_Fire, number 1155"},
+    {"MuzzleBlast1156", "Gun_Fire, number 1156"},
+    {"MuzzleBlast1157", "Gun_Fire, number 1157"},
+    {"MuzzleBlast1158", "Gun_Fire, number 1158"},
+    {"MuzzleBlast1159", "Gun_Fire, number 1159"},
     {"UltraReloadReady", "commandhelpers.lua ReloadCue.Effect (C++ twin lua_sys_ch.h ReloadCuePlay)"},
     {"SmokescreenShipSmoke", "commandhelpers.lua smoke screen of a ship"},
     {"Smokescreen_300m", "commandhelpers.lua smoke cloud (C++ twin lua_sys_ch.h)"},
@@ -221,7 +231,7 @@ struct EffectBlock { int first, last; const char* owner; };
 inline constexpr EffectBlock kEffectBlocks[] = {
     {950, 951, "ships/sub_realism.h"}, {952, 952, "ships/heel.cpp"}, {953, 956, "weapons/shell_visuals.h"}, {957, 1009, "weapons/shell_trails.h"},
     {1060, 1099, "fx/flak_splash"}, {1100, 1101, "ships/heel.cpp"}, {1120, 1139, "fx/fire_fx"}, {1140, 1149, "fx/night_light"},
-    {1160, 1169, "planes/air_fx"}, {1170, 1179, "ships/fire_team"},
+    {1150, 1159, "fx/muzzle_blast.h"}, {1160, 1169, "planes/air_fx"}, {1170, 1179, "ships/fire_team"},
 };
 inline constexpr int kOlderFeatureEffects[] = {714, 716, 724, 900, 901, 902, 903};   // AamCockpitTick, AamLockTone, Turbo_Jet_Flame, EFX_JetFlame_S..XL
 // asked for by stock scripts, but effects.lua never had them (checked too): nothing to load, the script gets no effect

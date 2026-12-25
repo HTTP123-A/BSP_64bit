@@ -669,34 +669,4 @@ inline u32 lead_aim_tick_902920(E& e, u32 self, float dt) {
     return call_i(e, vfn(e, g3, 0x1E8), g3, {arg});
 }
 
-inline int guns_call_aa(int fn, HarnessEnv& e, u32 self, const u32* a, int n, u32* eax, float* st0) {
-    (void)st0;
-    auto A = [&](int i) { return i < n ? a[i] : 0u; };
-    switch (fn) {
-    case 30:   // self = ecx(p1); a = {edx(p2), speed, vel, out1, out2}
-        *eax = solve_intercept_time_8fb8d0(e, self, A(0), fbits(A(1)), A(2), A(3), A(4));
-        return 0;
-    case 31:   // a = {edx(p2), speed, vel, out}
-        *eax = solve_intercept_point_8fbb00(e, self, A(0), fbits(A(1)), A(2), A(3)) ? 1u : 0u;
-        return 0;
-    case 32:   // self = ecx(p); a = {edx(tgt), speed, own_vel, out, out_d}
-        intercept_solution_901c20(e, self, A(0), fbits(A(1)), A(2), A(3), A(4));
-        return 0;
-    case 33:
-        *eax = lead_aim_tick_902920(e, self, fbits(A(0)));
-        return 0;
-    case 34:   // a = {a, b}
-        *st0 = add_wrapped_438aa0(fbits(A(0)), fbits(A(1)));
-        return 0;
-    case 40:
-        flak_tick_70c370(e, self, fbits(A(0)));
-        return 0;
-    case 41:
-        flak_detonate_70c210(e, self);
-        return 0;
-    default:
-        return 1;
-    }
-}
-
 }  // namespace guns

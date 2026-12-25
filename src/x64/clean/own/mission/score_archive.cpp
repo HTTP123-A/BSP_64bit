@@ -199,7 +199,7 @@ void ScoreRecord::read(const Archive& archive) {
         const ArchivePart part(archive, "ScoreMaps");
         for (const NamedMap& map : kScoreMapsRead) readMap(archive, map.name, this->*map.map);
     }
-    {
+    if (archive.has("trace")) {                                           // the game opened it unasked: a profile without it indexed nil (STOP)
         const ArchivePart part(archive, "trace");
         readCounts(archive, "player_kills", playerKills, {kParty, kCategory, kCategory});
         readCounts(archive, "party_kills", partyKills, {kParty, kCategory, kCategory});

@@ -53,7 +53,7 @@
 1	src/game/core/app_core/src/appc_singleton.h
 1	src/game/core/audio_port/include/aup_env.h
 2	src/game/core/b8/b8_entry.cpp
-7	src/game/core/b8/b8_entry2.cpp
+6	src/game/core/b8/b8_entry2.cpp
 26	src/game/core/b8/b8_patched.cpp
 2	src/game/core/b8/b8_ported.cpp
 1	src/game/core/platform_core/include/pcore_env.h
@@ -87,9 +87,6 @@
 9	src/game/dll/features/cam_lift_lab.inc
 116	src/game/dll/features/cam_unified.inc
 2	src/game/dll/features/camera64.cpp
-11	src/game/dll/features/camera64_exe_free.h
-34	src/game/dll/features/camera64_exe_input.h
-6	src/game/dll/features/camera64_exe_view.h
 3	src/game/dll/features/crt_param.cpp
 2	src/game/dll/features/d3d_census.cpp
 4	src/game/dll/features/dp_install.cpp
@@ -170,7 +167,7 @@
 8	src/game/dll/features/slod_install.cpp
 4	src/game/dll/features/small_calls.cpp
 3	src/game/dll/features/speed.cpp
-63	src/game/dll/features/ue_install.cpp
+62	src/game/dll/features/ue_install.cpp
 20	src/game/dll/features/ui_menu_leaf.inc
 805	src/game/dll/features/ui_menu_sites.inc
 69	src/game/dll/features/verified_lifts.cpp
@@ -256,7 +253,6 @@
 117	src/game/flight/harness/ref/corelaw_flight.inc
 330	src/game/flight/harness/ref/corelaw_steps.inc
 29	src/game/frame64/adapter32/frame64.cpp
-1	src/game/frame64/include/lg_frame64.h
 4	src/game/frontend_ui_lift/include/fu_env.h
 1	src/game/frontend_ui_lift/src/fu_core.h
 151	src/game/frontend_ui_lift/src/fu_dcall_rows.cpp
@@ -271,7 +267,7 @@
 132	src/game/hard_lift/src/ai_misc/ai_misc.h
 84	src/game/hard_lift/src/ai_sq/ai_sq.h
 54	src/game/hard_lift/src/ai_zone/ai_zone.h
-143	src/game/hard_lift/src/app/app.h
+138	src/game/hard_lift/src/app/app.h
 16	src/game/hard_lift/src/dyn_a/dyn_a.h
 42	src/game/hard_lift/src/dyn_b/dyn_b.h
 45	src/game/hard_lift/src/hl_game32.cpp

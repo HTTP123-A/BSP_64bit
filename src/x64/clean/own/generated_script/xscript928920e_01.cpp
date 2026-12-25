@@ -13,7 +13,7 @@ void ScriptEntity_Destruct(ScriptEntity* self, s32 extra) {
     self->field_170 = kTable_LuaBinding___;
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_SetNil(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject2), &luaObject, kText_thisTable), &self->field_178)));
     exe::GameEntity_Destruct(self, extra);

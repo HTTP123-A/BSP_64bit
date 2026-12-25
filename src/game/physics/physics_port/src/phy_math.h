@@ -36,7 +36,6 @@ inline float wrap_angle(float a) {
     if (a > kPi) return a - k2Pi;
     return a;
 }
-inline V3 heading_dir(float h) { return {std::sin(h), 0.0f, std::cos(h)}; }
 
 inline V3 row(const M4& a, int r) { return {a.m[r * 4], a.m[r * 4 + 1], a.m[r * 4 + 2]}; }
 inline void set_row(M4& a, int r, V3 v) { a.m[r * 4] = v.x; a.m[r * 4 + 1] = v.y; a.m[r * 4 + 2] = v.z; }

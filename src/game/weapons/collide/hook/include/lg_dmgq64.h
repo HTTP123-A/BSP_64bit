@@ -70,22 +70,11 @@ struct DmgqPlanView {
     const DmgqItem* items;
     const DmgqPart* parts;
 };
-inline bool DmgqPlanParse(const uint8_t* p, uint64_t bytes, DmgqPlanView& v) {
-    if (bytes < sizeof(DmgqPlanHdr)) return false;
-    v.h = reinterpret_cast<const DmgqPlanHdr*>(p);
-    if (v.h->magic != kDmgqPlanMagic || v.h->nItems > (1u << 20) || v.h->nParts > (1u << 22)) return false;
-    if (bytes < sizeof(DmgqPlanHdr) + uint64_t(v.h->nItems) * sizeof(DmgqItem) + uint64_t(v.h->nParts) * sizeof(DmgqPart)) return false;
-    v.items = reinterpret_cast<const DmgqItem*>(v.h + 1);
-    v.parts = reinterpret_cast<const DmgqPart*>(v.items + v.h->nItems);
-    for (uint32_t i = 0; i < v.h->nItems; ++i)
-        if (uint64_t(v.items[i].partFirst) + v.items[i].nParts > v.h->nParts) return false;
-    return true;
-}
 
 }  // namespace lg
 
 // ---- the maths, both builds (needs dmg_core.h's dmg::hull_damage / part_damage linked in: dmgq.cpp includes dmg_core.cpp,
-// the worker gets it from LG_DMGQ64_WORKER below)
+// the worker side LG_DMGQ64_WORKER was removed 23.12, tidy2: never built in the one exe)
 #include "../damage/dmg_core.h"
 namespace lg {
 inline DmgqRes DmgqCompute(const DmgqItem& it, const DmgqPart* parts) {
@@ -114,32 +103,3 @@ inline DmgqRes DmgqCompute(const DmgqItem& it, const DmgqPart* parts) {
     return o;
 }
 }  // namespace lg
-
-// ---- worker side (x64): op registration. Define LG_DMGQ64_WORKER in exactly one TU of the worker (bsp_logic64.cpp).
-#ifdef LG_DMGQ64_WORKER
-#define DMG_NO_CAPI
-#include "../damage/dmg_core.cpp"
-#include "lg_worker.h"
-namespace lg {
-struct DmgqModule {
-    uint64_t plans = 0, items = 0, bad = 0;
-};
-inline void RegisterDmgq(Worker& w, DmgqModule& m) {
-    w.RegisterOp(OP_DMGQ_PLAN, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<DmgqModule*>(p);
-        DmgqPlanView v{};
-        const bool ok = r->count == 1 && DmgqPlanParse(reinterpret_cast<const uint8_t*>(r + 1), r->size - sizeof(LgRec), v);
-        const uint32_t n = ok ? v.h->nItems : 0;
-        LgRec* res = out.Reserve(OP_DMGQ_RES, uint32_t(sizeof(DmgqResHdr) + uint64_t(n) * sizeof(DmgqRes)), r->tick, 1);
-        if (!res) return;   // ring full: the tick ends failed, the adapter computes locally
-        auto* rh = Payload<DmgqResHdr>(res);
-        *rh = DmgqResHdr{kDmgqResMagic, ok ? v.h->seq : 0u, n, ok ? 0u : 1u};
-        if (!ok) { ++m.bad; return; }
-        DmgqRes* rs = reinterpret_cast<DmgqRes*>(rh + 1);
-        for (uint32_t i = 0; i < n; ++i) rs[i] = DmgqCompute(v.items[i], v.parts);
-        ++m.plans;
-        m.items += n;
-    }, &m);
-}
-}  // namespace lg
-#endif

@@ -91,7 +91,8 @@ void rankTargets() {
     for (int gun = 0; gun < kGunCategories; ++gun) {
         for (s32& r : rank[gun]) r = 0;
         s32 next = 1;
-        for (const s32 kind : order[gun]) if (kind != 0) rank[gun][kind] = next++;
+        // kind 97 (row 0 of the exe's table) is one past the row: the exe wrote rank[gun + 1][0], which the next row's clearing undoes; skipped
+        for (const s32 kind : order[gun]) if (kind > 0 && kind < kUnitKinds) rank[gun][kind] = next++; else if (kind != 0) ++next;
     }
 }
 

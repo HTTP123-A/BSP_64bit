@@ -108,9 +108,6 @@ template<class T> inline T& inputDevices() { return slot<T>(inputDevicesPlace())
 inline constexpr std::uint32_t atlasPlace() { return slots::effects::atlas; }
 template<class T> inline T& atlas() { return slot<T>(atlasPlace()); }
 
-// Active observer notification list (shared::telling).
-template<class T> inline T& notifying() { return slot<T>(slots::shared::telling); }
-
 // Sized storage pool (shared::pool).
 inline constexpr std::uint32_t poolPlace() { return slots::shared::pool; }
 template<class T> inline T& pool() { return slot<T>(poolPlace()); }

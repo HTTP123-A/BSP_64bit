@@ -101,7 +101,6 @@ inline u32 gun_aim_msg79_construct_954a10(E& e, u32 msg, const u32* a) {
     return msg;
 }
 
-
 // ------------------------------------------------------------------ ngu loi
 enum : u32 {
     X_OBSERVER_UNREGISTER = ::game::exe::fn::entity::watchEnds,     // fastcall(ecx = doi tuong, edx = cap quan sat)
@@ -288,15 +287,6 @@ inline u32 unit_count_bomb_platforms_852350(E& e, u32 unit) {
     for (u32 c = e.r32(unit + 0x48); c != 0; c = e.r32(c + 0x44))
         if ((call_i(e, vfn(e, c, 0x5C), c, {0x25u}) & 0xFF) != 0) ++n;
     return n;
-}
-// 0x729FA0 BSP_Gun_OnActivated (thiscall gun).
-template <class E>
-inline void gun_on_activated_729fa0(E& e, u32 gun) {
-    call_v(e, X_DEVICE_ON_KILLED_LUA, gun, {});
-    const u32 u = e.r32(gun + 0x3F0);
-    if (u == 0) return;
-    if (e.r8(u + 0x5D) == 0 && e.r8(u + 0x60) == 0) call_v(e, X_UNIT_REBUILD_WEAPON_INDEX, u, {});
-    else call_v(e, X_UNIT_REMOVE_GUN, u, {gun});
 }
 // 0x810E90 BSP_Ship_CountLoadedTorpedoTubes (thiscall ship) -> eax: so nong (moi gun trong list [3ECh]) co
 // thoi gian nap < FLT_MAX.
@@ -486,29 +476,6 @@ inline void bullet_update_effects_6e7250(E& e, u32 b, u32 x) {
     e.local_release(mk);
     const u32 fx = e.r32(slot);
     if (fx != 0) call_v(e, X_EFFECT_UPDATE_CHILDREN, fx, {0u, e.r32(e.r32(G_GAME) + 0x19FC)});
-}
-
-template <class E>
-inline int weapon_call_proj(int fn, E& e, u32 self, const u32* a, int n, u32* eax, float* st0) {
-    (void)st0;
-    auto U = [&](int i) { return i < n ? a[i] : 0u; };
-    auto F = [&](int i) { return fbits(U(i)); };
-    switch (fn) {
-    case 20: *eax = solve_gravity_arc_955630(e, self, U(0), U(1), F(2), U(3), U(4)) ? 1u : 0u; return 0;
-    case 21: { u32 b[10]; for (int i = 0; i < 10; ++i) b[i] = U(i); *eax = gun_aim_msg79_construct_954a10(e, self, b); return 0; }
-    case 22: torpedo_steer_856bb0(e, self, F(0)); return 0;
-    case 23: *eax = above_depth_charge_depth_852820(e, self) ? 1u : 0u; return 0;
-    case 24: *eax = bomb_platform_has_round_6e3fe0(e, self, U(0), U(1)) ? 1u : 0u; return 0;
-    case 25: *eax = bomb_platform_loaded_ordnance_6e4060(e, self, U(0)); return 0;
-    case 26: *eax = unit_count_bomb_platforms_852350(e, self); return 0;
-    case 27: gun_on_activated_729fa0(e, self); return 0;
-    case 28: *eax = ship_count_loaded_tubes_810e90(e, self); return 0;
-    case 29: *st0 = gun_torpedo_swim_depth_72c970(e, self); return 0;
-    case 30: *st0 = plane_bomb_load_factor_7c0f40(e, self); return 0;
-    case 31: *eax = unit_count_own_torpedoes_814390(e, self, U(0)); return 0;
-    case 32: bullet_update_effects_6e7250(e, self, U(0)); return 0;
-    default: return 1;
-    }
 }
 
 }  // namespace weapon

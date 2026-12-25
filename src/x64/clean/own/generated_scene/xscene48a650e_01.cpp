@@ -3,6 +3,7 @@
 #include "own/auto/checked_iterators.h"
 #include "xscene48a650e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "own/ships/unit_state.h"
 
 namespace game::xscene48a650e {
 namespace {
@@ -11,6 +12,8 @@ namespace {
 bool TrafficRuntime_ViewGate(PathRuntime* self) {
     if (exe::Game_IsAabbInView(g_E188A8, &self->field_150)) {
         auto* child_168 = self->field_168.get();
+        // the nearest base (chosen once, 4A50D0) may be gone: then as without one (ASan sweep 24.12: child_168->field_54 of a freed base, 3 missions)
+        if (child_168 && !::units::alive(child_168)) { self->field_168.address = 0; child_168 = nullptr; }
         if (!child_168) {
             auto* game2 = g_E188A8.get();
             const bool yes = at<s32>(pointer<u8>(at<s32>(game2, game2->localPlayer * 4 + 6348)), 40) == 0;

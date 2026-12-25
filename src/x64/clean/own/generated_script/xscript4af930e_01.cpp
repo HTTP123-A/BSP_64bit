@@ -226,7 +226,7 @@ void Game_RefillScriptedNameList(Game* self) {
     struct { LuaObject part; u8 rest[12]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaObject_Construct(&luaObject3);
-    struct { LuaObject part; u8 rest[5]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[8]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaStateOwner_GetGlobals(&self->lua, &luaObject2);
     exe::LuaObject_IterateFirst(&luaObject2, &luaObject, &luaObject3);
@@ -271,7 +271,7 @@ void Game_NilScriptAddedGlobals(Game* self) {
     struct { LuaObject part; u8 rest[12]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     exe::LuaObject_Construct(&luaObject3);
-    struct { LuaObject part; u8 rest[5]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[8]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaStateOwner_GetGlobals(&self->lua, &luaObject2);
     exe::LuaObject_IterateFirst(&luaObject2, &luaObject, &luaObject3);

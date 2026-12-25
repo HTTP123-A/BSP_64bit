@@ -146,11 +146,11 @@ void destructShipyard(Shipyard* yard) {
 struct YardNote { union { FIELD(0x10, u8, kind); FIELD(0x14, s32, player); FIELD(0x20, s32, value); FIELD(0x24, u8, slot); }; };       // ? player
 bool handleOrder(Shipyard* yard, const YardNote* note) {
     enum : u8 { kShipKind = 167, kEquipment = 168, kLaunch = 169, kNewShip = 170 };
-    const u32 slot = note->slot;
+    const auto slot = [note] { return u32(note->slot); };                    // only orders carry a slot: other notes are shorter (ASan sweep 24.12)
     switch (note->kind) {
-    case kShipKind: thiscall<void, ::game::exe::fn::shipyard::changeSlotClass>(yard, note->player, note->value, slot); return true;
-    case kEquipment: thiscall<void, ::game::exe::fn::shipyard::changeSlotEquipment>(yard, note->player, note->value, slot); return true;
-    case kLaunch: thiscall<void, ::game::exe::fn::shipyard::launchSlot>(yard, note->player, note->value, slot); return true;
+    case kShipKind: thiscall<void, ::game::exe::fn::shipyard::changeSlotClass>(yard, note->player, note->value, slot()); return true;
+    case kEquipment: thiscall<void, ::game::exe::fn::shipyard::changeSlotEquipment>(yard, note->player, note->value, slot()); return true;
+    case kLaunch: thiscall<void, ::game::exe::fn::shipyard::launchSlot>(yard, note->player, note->value, slot()); return true;
     case kNewShip: thiscall<void, ::game::exe::fn::shipyard::applySpawnMessage>(yard, note); return true;
     default: return thiscall<bool, ::game::exe::fn::ship::handleMessage>(yard, note);
     }

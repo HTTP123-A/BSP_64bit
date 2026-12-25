@@ -40,7 +40,6 @@ inline unsigned short asm_cw() { return cur()->cw; }                   // fnstcw
 inline void asm_setcw(unsigned short v) { cur()->cw = v; }             // fldcw
 inline double asm_sin(double a) { x87_sin(&a); return a; }
 inline double asm_cos(double a) { x87_cos(&a); return a; }
-inline double asm_tan(double a) { x87_tan(&a); return a; }
 inline double asm_2xm1(double a) { x87_2xm1(&a); return a; }
 inline double asm_patan(double y, double x) { x87_patan(&y, &x); return y; }
 inline double asm_yl2x(double y, double x) { x87_yl2x(&y, &x); return y; }

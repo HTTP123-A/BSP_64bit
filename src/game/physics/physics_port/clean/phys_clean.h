@@ -70,14 +70,6 @@ template <class R> inline void vec4_transform(Vec4f& out, const Vec4f& v, const 
 }
 
 // ================================================================== dynamics bodies
-// 00C37F40 Dyn_Body_SetMass: the body keeps 1/mass (fld1; fdivrp; fstp)
-template <class R> inline float inverse_mass(float mass) { return F(R(1) / R(mass)); }
-
-// 00C31FC0 Dyn_Body_GetMass: fixed body (flag bit 0) -> 0, else 1 / (stored inverse mass)
-template <class R> inline float mass_from_inverse(bool fixed, float inverse_mass_value) {
-    return fixed ? 0.0f : F(R(1) / R(inverse_mass_value));
-}
-
 // 00C35360 Dyn_Body_AddForce: force accumulator += f, component by component (x: acc + f, y/z: f + acc)
 template <class R> inline void add_force(Vec3f& acc, const Vec3f& f) {
     acc.x = F(X87Ops<R>::add(acc.x, f.x));
@@ -85,36 +77,7 @@ template <class R> inline void add_force(Vec3f& acc, const Vec3f& f) {
     acc.z = F(X87Ops<R>::add(f.z, acc.z));
 }
 
-// 00401FE0 Mit_Mat33_MulVec: out[i] = (M[3i+1] vy + M[3i] vx) + M[3i+2] vz. v is copied first; out[i] is written
-// before row i+1 of M is read (out may alias M).
-template <class R, template <class> class Ops> inline float mat33_row_with(const float* row, float vx, float vy, float vz) {
-    using O = Ops<R>;
-    return F(O::add(O::add(O::mul(row[1], vy), O::mul(vx, row[0])), O::mul(row[2], vz)));
-}
-template <class R> inline float mat33_row(const float* row, float vx, float vy, float vz) {
-    const float r = mat33_row_with<R, FastOps>(row, vx, vy, vz);
-    return r == r ? r : mat33_row_with<R, X87Ops>(row, vx, vy, vz);
-}
-template <class R> inline void mat33_mul_vec(Vec3f& out, const Mat33f& M, const Vec3f& v) {
-    const float vy = x87_copy(v.y), vx = x87_copy(v.x), vz = x87_copy(v.z);
-    out.x = mat33_row<R>(M.m + 0, vx, vy, vz);
-    out.y = mat33_row<R>(M.m + 3, vx, vy, vz);
-    out.z = mat33_row<R>(M.m + 6, vx, vy, vz);
-}
-
 // ================================================================== convex hull builder (DYN_ConvexHull_*)
-// 00C482B0 DYN_ConvexHull_NormalizeVector: out = in / |in|, |in| == 0 -> divide by 0.1 (NaN length is kept).
-// in.y and in.z are read again after out.x is written (out may alias in).
-template <class R> inline void hull_normalize(Vec3f& out, const Vec3f& in) {
-    const float x = x87_copy(in.x);
-    float length = mgf::crt_sqrt_float(mgf::length_squared<R>(Vec3f{x, in.y, in.z}));
-    if (length == 0.0f) length = 0.1f;
-    const float inv = F(R(1) / R(length));
-    out.x = F(X87Ops<R>::mul(x, inv));
-    out.y = F(X87Ops<R>::mul(inv, in.y));
-    out.z = F(X87Ops<R>::mul(inv, in.z));
-}
-
 // 00C48170 DYN_ConvexHull_TriangleNormal: e1 = b - a, e2 = a - c, n = e2 x e1 stored as float, out = n / |n|;
 // |n| == 0 -> out = (1, 0, 0). All inputs are read before out is written.
 template <class R, template <class> class Ops> inline float cross_term_with(float p, float q, float r, float s) {
@@ -272,15 +235,6 @@ template <class R> inline bool near_box_contains(bool disabled, const NearBox& b
     if (!(box.extent_a >= along)) return false;
     const float across = abs_bits(F(R(dy) * R(box.axis_b.y) + R(dx) * R(box.axis_b.x)));
     return box.extent_b >= across;
-}
-
-// 009D92E0 BSP_ShipAiPathNode_LinkAlt (pure part): planar distance of two nodes, 0 when |a-b|^2 <= 1e-10 (or NaN)
-template <class R> inline float node_link_distance(const Vec2f& a, const Vec2f& b) {
-    const float dx = F(R(a.x) - R(b.x));
-    const float dy = F(R(a.y) - R(b.y));
-    const float q = F(R(dy) * R(dy) + R(dx) * R(dx));
-    if (!(static_cast<double>(q) > 1e-10)) return 0.0f;
-    return mgf::crt_sqrt_float(q);
 }
 
 }  // namespace phyc

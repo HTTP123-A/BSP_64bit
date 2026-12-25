@@ -5,12 +5,12 @@
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
-PLANTS = ['flip_side', 'no_monotone', 'small_capsize', 'same_side', 'no_room_cap', 'fate_wrong_side', 'speed_gain', 'bad_scale', 'slow']
+PLANTS = ['flip_side', 'no_monotone', 'small_capsize', 'same_side', 'no_room_cap', 'fate_wrong_side', 'speed_gain', 'bad_scale', 'slow', 'even_uses_now']
 # sides negated, free surface also on the heeling arm, leastShare 0 + ratio 0, counter-flood into the heavy side, room ignored,
 # capsize to the high side, water speeds a ship up, NaN trimScale, a 200 x dearer step
 OWN = 'src/x64/clean/own/'
 SITES = [(OWN + 'ships/hydro.h', ['#include "sinking.h"']),
-         (OWN + 'ships/hydro.cpp', ['if (!inWater.hasFlood) torque += controller->floodTorque;', 'sinking::damageControl(', 'sinking::fateOf(', 'wanted *= sinkingSpeedFactor(controller, ship)']),
+         (OWN + 'ships/hydro.cpp', ['if (!inWater.hasFlood) torque += controller->floodTorque;', 'sinking::damageControl(', 'sinking::fateOf(', 'sinking::poseOf(isDead, state.fate, state.now, state.atDeath', 'wanted *= sinkingSpeedFactor(controller, ship)']),
          (OWN + 'ships/heel.cpp', ['ultra::IniInt("sinking", "physics", 0)', 'state.seaPitch.angle + state.floodTrim']),
          ('config/game/bsp_ultra.ini', ['[sinking]'])]
 def sites(read):

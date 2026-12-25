@@ -142,18 +142,20 @@ void fireGuns(const StepParts& s) {
         if (places[number].get()[0xC] != 0) callVirtual(part, 122, {fires});  // ? a gun that fires forward
     }
 }
-struct WeaponSelection {
+struct WeaponSelection {                                                     // the ultra patch's weapon selection (1255000)
     u32 plane, table, planeClass, rackClass;
+    bool isPlane(const void* p) const { return plane == addressOf(p); }
     bool applies(const Plane* p) const {
-        return rackClass && (plane == addressOf(p) || (table == p->table && planeClass == p->cls.address));
+        return rackClass && (isPlane(p) || (table == p->table && planeClass == p->cls.address));
     }
 };
+WeaponSelection& weaponSelection() { return global<WeaponSelection>(::game::exe::var::ultra::ultra_1255000); }
 struct RackTiming {
     union { FIELD(0xE0, s32, delayBits); };
 };
 Ref<RackTiming> timingOf(const Unit* rack) { return at<Ref<RackTiming>>(rack, 0x3F4); }
 void releaseNext(Plane* p) {
-    const auto& selection = global<WeaponSelection>(::game::exe::var::ultra::ultra_1255000);
+    const auto& selection = weaponSelection();
     float delay = 0.0f;
     const Unit* load = nullptr;
     const auto matches = [&](s32 kind) { return callVirtual<bool>(load, 2, {kind}); };
@@ -322,4 +324,11 @@ x32::Rep rows[] = {
 };
 const bool installed = game::install(rows);
 }  // namespace
+
+// memguard 24.12 (ships/unit_game_object_destruct.cpp): the selection must not keep a plane that is gone: the ultra patch's weaponNameOf read
+// +900 of the freed plane (ASan sweep 24.12, 10 missions); its code takes a plane it has not met as new, as for any other plane
+void forgetSelectedPlane(const void* unit) {
+    WeaponSelection& selection = weaponSelection();
+    if (selection.isPlane(unit)) selection.plane = 0;
+}
 }  // namespace game::planes

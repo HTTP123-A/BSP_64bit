@@ -31,6 +31,11 @@ if [ "$R4" = 1 ]; then
   for n in scalar sse2 foam host; do CF="$RF" CI="$RI" c x64/clean/gen_src/modules/ocean/src/ocean_$n.cpp o/r4/ocean_$n.o & pids+=($!); done
   CF="$RF" CI="$RI" c x64/clean/gen_src/modules/ocean/src/ocean_avx2.cpp o/r4/ocean_avx2.o "-mavx2 -mfma" & pids+=($!)
   CF="$RF" CI="$RI" c x64/renderer/linux/r4api_linux.cpp o/r4/r4api_linux.o "-DR4_PREFIX=r4x_" & pids+=($!)
+  # L20.10: the tree's renderer calls rtvk::* (bsp_r4host_rt.inl, RT sun shadows; Windows links rt_vk.cpp's stubs): the real Linux side is
+  # rt_vk.cpp + the SPIR-V of rt_shade.comp (as m2_build.sh R4_OWN=1); without RT support at run time rtvk::init says "unavailable" and rt stays off
+  RV=x64/renderer/rt_vk; GV=${GV:-/mnt/bspfast/bsp_native/tools/bin/glslangValidator}
+  { [ -s $RV/rt_shadow.spv.h ] && [ $RV/rt_shadow.spv.h -nt $RV/rt_shade.comp ]; } || { $GV -V --target-env vulkan1.2 -DMODE=1 --vn spv_shadow $RV/rt_shade.comp -o $RV/rt_shadow.spv.h > /dev/null && $GV -V --target-env vulkan1.2 -DMODE=2 --vn spv_reflect $RV/rt_shade.comp -o $RV/rt_reflect.spv.h > /dev/null; } || { echo "L4 RT SPIR-V FAILED"; exit 1; }
+  CF="$RF" CI="-I$RV -I$DXVK/include/dxvk" c $RV/rt_vk.cpp o/r4/rt_vk.o & pids+=($!)
   c x64/tests/d3d9/linux/d3d9_replay.cpp o/test/d3d9_replay_r4.o "-DL4_WITH_R4" & pids+=($!)
   for p in "${pids[@]}"; do wait "$p" || fail=1; done; [ $fail = 0 ] || { echo "L4 R4 BUILD FAILED"; exit 1; }
   nice -n 10 g++ -o d3d9_replay_r4 o/test/d3d9_replay_r4.o o/test/rt_stub.o o/test/win_shim_impl.o o/d3d9/*.o o/r4/*.o -L$DXVK/lib/x86_64-linux-gnu -ldxvk_d3d11 -ldxvk_dxgi -ldl -lpthread \

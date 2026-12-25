@@ -82,10 +82,15 @@ void MissionProgress::read(const Archive& archive) {
     const ArchivePart part(archive, "missionScores");
     readMissions(archive);
 }
+// a mission without its "sum" part (a hand-made or cut profile) is left out with one log line: opening the missing part would index nil (STOP)
 void MissionProgress::readMissions(const Archive& archive) {
     for (const auto& entry : Archive::Names(archive)) {
-        PlayedMission& mission = missionOf(OwnedString(entry.name.get()));
         const ArchivePart one(archive, entry.key());
+        if (!archive.has("sum")) {
+            x32::glog("profile: mission %s has no sum part, left out", entry.name ? entry.name.get() : "?");
+            continue;
+        }
+        PlayedMission& mission = missionOf(OwnedString(entry.name.get()));
         {
             const ArchivePart sum(archive, "sum");
             mission.sum.read(archive);

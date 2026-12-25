@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5966f0c_calls.h"
 #include "../auto/plain_support.h"
+namespace ultra { void Log(const char*, ...); }
 
 namespace game::xmenu5966f0c {
 namespace {
@@ -9,6 +10,21 @@ namespace {
 // kSinglePlayerKeys). The help texts E08808 of the exe are 6: the 7th word there is the next table ("FE_pc.main_live"). Row in changes/menu_clean.tsv.
 constexpr u32 kTrainingRowKey = 6;
 const char kTrainingHelp[] = "FE.main_training_help";
+constexpr u32 kPostWarRowKey = 7;                                        // B20.10 pwrow: key 7 "Post-War Campaign"
+const char kPostWarHelp[] = "FE.main_postwar_help";
+
+// B20.11b dlcmap (23.12): the map widget whose "mission_mappoint_<n>_Icon" / "mission_mapflag_<n>_Icon" this listener looks up, by page
+// (menu state 4..8), as an offset from the listener (esi = screen + 8, so listener + 0x314 = screen + 0x31C). The exe used the MAIN campaign
+// maps for the side campaign pages too (state 6 -> listener + 0x30C, state 7 -> + 0x308), but 58D9E0 clones the icons of group 3 into
+// screen + 0x31C and of group 4 into screen + 0x318, and 597870 / 5993A0 show those maps on pages 6 / 7. With more missions in a side group
+// than in its main campaign (B20.10/11: group 4 has 35, group 2 30) findChild gave 0 for icon 31 and the next line read address 0:
+// the owner's crash on opening "Side Missions - Allies". Checked with the data by tools/checks/menu_maps.py (it reads this table).
+constexpr u32 kPageMapOffset[9] = {0, 0, 0, 0, 0x30C, 0x308, 0x314, 0x310, 0x318};   // MENU_MAPS: state 4 IJN, 5 USN, 6 IJN side, 7 USN side, 8 page 8
+u32 g_missingIcons = 0;                                                 // icons not found (logged, at most 8 lines)
+void noteMissingIcon(const char* kind, u32 n) {
+    if (g_missingIcons++ < 8)
+        ::ultra::Log("menu: 5966F0 page %u: no %s icon %u on its map (the mission is not shown there)", plain::memory<u32>(game::exe::var::menu::menuState), kind, n);
+}
 
 // 5966F0
 // to be polished: plain form, because: plain form asked for
@@ -52,7 +68,7 @@ void enter_5966F0(Cpu& c) {
     goto at59782B;
 at596762:
     if (eax != 2) goto at5967DA;
-    edx = ebx == kTrainingRowKey ? u32(uintptr_t(kTrainingHelp)) : memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);   // B20.9 trainrow: key 6
+    edx = ebx == kTrainingRowKey ? u32(uintptr_t(kTrainingHelp)) : ebx == kPostWarRowKey ? u32(uintptr_t(kPostWarHelp)) : memory<u32>(ebx * 4 + game::exe::var::data::data_E08808);   // B20.9 trainrow: key 6, B20.10 pwrow: key 7
     push(c, edx);
     ecx = esp + 0x34;
     memory<u32>(game::exe::var::data::rowOfPage1) = ebx;
@@ -554,27 +570,11 @@ at596E92:
     enter(c, esp, game::exe::fn::widget::setTextSource, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0x7B3);  // GuiText_SetLocalisedSource
     memory<u32>(esi + 0x108) = 0;
     eax = memory<u32>(game::exe::var::menu::menuState);
-    if (eax != 4) goto at596EC5;
-    eax = memory<u32>(esi + 0x30C);
-    memory<u32>(esi + 0x108) = eax;
-    goto at596F01;
-at596EC5:
-    if (eax == 5) goto at596EF5;
-    if (eax != 8) goto at596EDD;
-    edx = memory<u32>(esi + 0x318);
-    memory<u32>(esi + 0x108) = edx;
-    goto at596F01;
-at596EDD:
-    if (eax != 6) goto at596EF0;
-    eax = memory<u32>(esi + 0x30C);
-    memory<u32>(esi + 0x108) = eax;
-    goto at596F01;
-at596EF0:
-    if (eax != 7) goto at596F01;
-at596EF5:
-    ecx = memory<u32>(esi + 0x308);
-    memory<u32>(esi + 0x108) = ecx;
-at596F01:
+    if (eax >= 4 && eax <= 8) {                                          // B20.11b dlcmap: the page's own map (kPageMapOffset), was 4/6 -> +30C, 5/7 -> +308, 8 -> +318
+        edx = memory<u32>(esi + kPageMapOffset[eax]);
+        memory<u32>(esi + 0x108) = edx;
+    }
+    // (eax, ecx, edx are written again below before they are read)
     { const u32 result = u32(ebx); zero = result == 0; }
     fpu.push(1.0);
     ecx = memory<u32>(esi + 0x1B4);
@@ -835,6 +835,7 @@ at59723A:
     ecx = eax;
     enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xB74);  // SizedStoragePool_ReturnBlock
 at597264:
+    if (edi == 0) { noteMissingIcon("mission_mappoint_", ebp); goto at5972B4; }   // B20.11b dlcmap: the exe read address 0 here
     { const u32 left = edi, right = memory<u32>(esi + 0x328), result = u32(left - right); zero = result == 0; }
     fpu.push(1.0);
     push(c, ecx);
@@ -896,6 +897,9 @@ at5972CD:
     push(c, eax);
     memory<u8>(esp + 0x94) = u8(0xFu);
     enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC4E);  // GuiWidget_FindChildByName
+    if (eax == 0) {                                                      // B20.11b dlcmap: the exe read address 0 here
+        noteMissingIcon("mission_mapflag_", ebp);
+    } else {
     fpu.push(memory<float>(esp + 0x14));
     edx = memory<u32>(eax);
     push(c, ecx);
@@ -903,6 +907,7 @@ at5972CD:
     memory<float>(esp) = float(fpu.pop());
     eax = memory<u32>(edx + 0x4C);
     enter(c, esp, eax, game::exe::fn::hud::BSP_MainMenuListboxListener_Current08 + 0xC5F);
+    }
     eax = memory<u32>(esp + 0x64);
     { const u32 result = u32(eax); zero = result == 0; }
     memory<u8>(esp + 0x8C) = u8(0xEu);

@@ -39,7 +39,7 @@ run)
         G64_HOME=$R/ G64_GUEST=$P/game/bsp_guest.exe G64_D3D9_INI=$PWD/d3d9.ini G64_LIVE_window=0 G64_LIVE_sound=0 G64_LIVE_films=0 G64_INI=$P/game/bsp_ultra.ini \
         G64_BASE=$BASE G64_OVERLAY=$PWD/overlay G64_ARGS="skipLogos skipTitle" G64_TEST="mission=$M;play=$PL;end=1" G64_LIMIT=$S \
         ${RT_MCHECK:+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0 GLIBC_TUNABLES=glibc.malloc.check=3} \
-        nice -n 10 timeout $((S + 90)) xvfb-run -a -s "-screen 0 1280x720x24" \
+        nice -n 10 timeout $((S + 90)) xvfb-run -a -n 200 -s "-screen 0 1280x720x24" \
         ${RT_GDB:+gdb -q -batch -ex "set pagination off" -ex "handle all nostop noprint pass" -ex "handle SIGABRT stop print nopass" -ex run -ex "info threads" -ex "thread apply all bt 30" --args} $P/bin/bsp_native > boot.txt 2>&1
     echo "exit $?"; kill $vp 2>/dev/null
     grep -aqE "SIGABRT|invalid pointer|corrupted|double free" boot.txt && { echo "ABORT seen:"; grep -aE -m3 "SIGABRT|invalid pointer|corrupted|double free" boot.txt; awk '/^Thread [0-9]+ /,0' boot.txt > gdb_bt.txt; echo "backtraces: $(grep -c '^#' gdb_bt.txt) frames in $PWD/gdb_bt.txt"; }

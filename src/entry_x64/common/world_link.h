@@ -33,6 +33,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "acq_rel.h"
 #include "../../shared/ipc/ops.h"      // op range registry
 
 #if !defined(_M_IX86) && !defined(_M_X64)
@@ -265,8 +266,8 @@ inline void MapName(char* out, size_t n, uint32_t launcherPid) {
     out[i] = 0;
 }
 
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
-inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h
+using ::bspsync::StoreRelease;
 
 // ---- hash of the rows, computed the same way on both sides. Field by field (not the raw arrays) so that BSP.exe can compute it
 // from its OWN structs: that is the check that the 64-bit world holds what the worker sent. Floats are hashed as bits: the copy
@@ -291,13 +292,6 @@ inline void HashRow(Fnv64& f, const RowView& r) {
     f.F32(r.hp); f.F32(r.hpMax);
     for (float x : r.spin) f.F32(x);
     f.F32(r.dive[0]); f.F32(r.dive[1]);
-}
-inline RowView RowAt(const Frame& fr, uint32_t i) {
-    RowView r;
-    r.key = fr.key[i]; r.serial = fr.serial[i]; r.kindFlags = fr.kindFlags[i]; r.classId = fr.classId[i]; r.parent = fr.parent[i];
-    memcpy(r.pose, fr.pose[i], sizeof r.pose); memcpy(r.vel, fr.vel[i], sizeof r.vel); r.hp = fr.hp[i]; r.hpMax = fr.hpMax[i];
-    memcpy(r.spin, fr.spin[i], sizeof r.spin); memcpy(r.dive, fr.dive[i], sizeof r.dive);
-    return r;
 }
 inline uint64_t FrameHash(const Frame& fr, uint32_t count) {
     Fnv64 f; f.U32(count);

@@ -17,7 +17,7 @@ go() {   # NAME PKG [env words]: boot to the menu, shot of frame 600
   local n=$1 p=$2; shift 2; mkdir -p $R/$n/state/bsp $R/$n/shots
   [ $p = stock ] && : > $R/$n/state/bsp/selftest_ok_$(sha256sum $R/stock/MANIFEST.tsv | cut -c1-16)
   env XDG_DATA_HOME=$R/$n/state BSP_RUN_DIR=$R/$n/run BSP_SAVE_DIR=$R/$n/save BSP_D3D9_EXTRA="shots=600\nshot_dir=$R/$n/shots" G64_LIMIT=40 "$@" \
-      nice -n 10 timeout 160 xvfb-run -a -s "-screen 0 1280x720x24" $R/$p/bsp.sh > $R/$n.txt 2>&1; }
+      nice -n 10 timeout 160 xvfb-run -a -n 200 -s "-screen 0 1280x720x24" $R/$p/bsp.sh > $R/$n.txt 2>&1; }
 go plain patched; go plain_stock stock
 go rt patched BSP_RENDER_OPTIONS=rt=shadows; go rt_stock stock BSP_RENDER_OPTIONS=rt=shadows
 go nvx patched BSP_RENDER_OPTIONS=upscaler=dlss; go nvx_stock stock BSP_RENDER_OPTIONS=upscaler=dlss

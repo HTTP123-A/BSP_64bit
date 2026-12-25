@@ -92,7 +92,22 @@ function luaSavoDialog(id)
 	end
 end
 
+-- skill levels by difficulty, as the game's own missions (enemy: STUN / SPNORMAL / SPVETERAN, own: ELITE / SPVETERAN / SPNORMAL)
+function luaNewmisSkills(this, own, foe)
+	this.Difficulty = GetDifficulty and GetDifficulty() or 1
+	this.SkillLevel = ({ [0] = SKILL_STUN, [1] = SKILL_SPNORMAL, [2] = SKILL_SPVETERAN })[this.Difficulty] or SKILL_SPNORMAL
+	this.SkillLevelOwn = ({ [0] = SKILL_ELITE, [1] = SKILL_SPVETERAN, [2] = SKILL_SPNORMAL })[this.Difficulty] or SKILL_SPVETERAN
+	for _, u in ipairs(own) do if not u.Dead then SetSkillLevel(u, this.SkillLevelOwn) end end
+	for _, u in ipairs(foe) do if not u.Dead then SetSkillLevel(u, this.SkillLevel) end end
+end
+
 function luaSavoSetup(this)
+	-- the Japanese were trained for night fighting (one level up, as the game's "own" levels); the Allied crews, at Condition II after two
+	-- days at action stations, fight at the lowest level until they have been in action 5 minutes, then at the difficulty's level
+	local foe = {}
+	for _, g in ipairs(this.Groups) do for _, u in ipairs(g.units) do foe[#foe + 1] = u end end
+	luaNewmisSkills(this, this.IJN, foe)
+	for _, u in ipairs(foe) do SetSkillLevel(u, SKILL_STUN) end
 	-- Japanese column: every ship follows Chokai; Chokai runs the historical route if the player does not steer
 	for i, u in ipairs(this.IJN) do
 		RepairEnable(u, true)
@@ -154,22 +169,24 @@ function luaSavoWatch(this, t)
 			end
 		end
 	end
-	-- one group fighting warns the others: the northern group only slowly (history: ~10 minutes; Chicago sent no warning, here 6)
+	-- one group fighting warns the pickets; the northern group gets NO warning (history: Chicago never warned Vincennes' group, which was
+	-- caught by surprise ten minutes later): it wakes only when it sees the Japanese or is hit, so they can be beaten one group at a time
 	for _, g in ipairs(this.Groups) do
 		if g.alert and not g.told then
 			g.told = true
 			for _, o in ipairs(this.Groups) do
-				if not o.alert then luaSavoAlert(this, o, t, (g.picket and 60) or (o.name == "north" and 360) or 90) end
+				if not o.alert and o.name ~= "north" then luaSavoAlert(this, o, t, (g.picket and 60) or 90) end
 			end
 		end
 	end
 	for _, g in ipairs(this.Groups) do
 		if g.alert and not g.fighting and t >= g.fightAt then luaSavoFight(this, g) end
-		-- the first 3 minutes of a fight the Allied ships hold their course and only shoot back (history: Condition II, half the crews asleep,
+		-- the first 5 minutes of a fight the Allied ships hold their course and only shoot back (history: Condition II, half the crews asleep,
 		-- no orders from the absent Crutchley, ships blinded by the Japanese floatplanes' flares); then they turn on the nearest Japanese ship
-		if g.fighting and t >= (g.nextOrder or (g.fightT + 180)) then
+		if g.fighting and t >= (g.nextOrder or (g.fightT + 300)) then
 			g.nextOrder = t + 30
-			for _, u in ipairs(g.units) do if not u.Dead then UnitFreeAttack(u) end end
+			for _, u in ipairs(g.units) do if not u.Dead then UnitFreeAttack(u); if not g.awake then SetSkillLevel(u, this.SkillLevel) end end end
+			g.awake = true
 			for _, u in ipairs(g.units) do
 				if not u.Dead then
 					local j = luaSavoNearestIJN(u)

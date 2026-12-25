@@ -10,16 +10,6 @@ namespace l46g3 {
 using l46::u8; using l46::u32; using l46::M;
 __forceinline bool Guard() { return M<u8>(int(::game::exe::var::render::guardFlag)) != 0; }
 __forceinline u32 Dev(u32 self) { return M<u32>(self + 0x1A10); }
-template <class... T> __forceinline u32 DCall(u32 dev, u32 off, T... a) {   // IDirect3DDevice9 slot (stdcall)
-    return reinterpret_cast<u32(__stdcall*)(u32, T...)>(static_cast<uintptr_t>(M<u32>(M<u32>(dev) + off)))(dev, a...);
-}
-__forceinline void RefSet(u32 slot, u32 p) {   // ref-counted slot assign (inline in the exe, = B23710): AddRef [CE221C], Release [CE2220]
-    const u32 old = M<u32>(slot);
-    if (old == p) return;
-    M<u32>(slot) = p;
-    if (p) l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedIncrement)), p + 4);
-    if (old && !l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedDecrement)), old + 4)) l46::VCall<void>(old, 0);
-}
 }  // namespace l46g3
 
 extern "C" {

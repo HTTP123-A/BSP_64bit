@@ -127,10 +127,34 @@ static const fs::path& userCacheDir() {
     }();
     return d;
 }
-static fs::path userCache(const fs::path& shipped) {   // <analysis>/shaders_sm5/cso_thin/x.cso -> <user cache>/shaders_sm5/cso_thin/x.cso
+// fix2010 (23.12, review_b2010 item 11): the user's blobs were keyed by file name and the .hlsl's date only, so after an update that changed the
+// host's own patches (patchAlphaTest, the airfield coverage line, thin AA, variants) the old blobs were used on. Now they live in a folder of this
+// program: b_<size>_<date> of the running binary (any new build = a new folder); the folders of other builds are removed once at start.
+static const fs::path& userCacheBuildDir() {
+    static const fs::path d = [] {
+        std::error_code ec;
+#ifdef _WIN32
+        wchar_t self[32768]; const DWORD n = GetModuleFileNameW(nullptr, self, 32768); const fs::path exe = n ? fs::path(std::wstring(self, n)) : fs::path();
+#else
+        const fs::path exe = fs::read_symlink("/proc/self/exe", ec);
+#endif
+        const auto size = exe.empty() ? 0ull : static_cast<unsigned long long>(fs::file_size(exe, ec));
+        const auto when = exe.empty() ? 0ll : static_cast<long long>(fs::last_write_time(exe, ec).time_since_epoch().count());
+        char id[64]; std::snprintf(id, sizeof id, "b_%llx_%llx", size, static_cast<unsigned long long>(when));
+        const fs::path mine = userCacheDir() / id;
+        for (fs::directory_iterator it(userCacheDir(), ec), end; !ec && it != end; it.increment(ec)) {   // other builds' blobs: never valid for this one
+            const std::string f = it->path().filename().string(); std::error_code e2;
+            if (f.rfind("b_", 0) == 0 && f != id && it->is_directory(e2)) fs::remove_all(it->path(), e2);
+        }
+        ec.clear();
+        return mine;
+    }();
+    return d;
+}
+static fs::path userCache(const fs::path& shipped) {   // <analysis>/shaders_sm5/cso_thin/x.cso -> <user cache>/b_<build>/shaders_sm5/cso_thin/x.cso
     fs::path rel = shipped.lexically_relative(g_analysis);
     if (rel.empty() || *rel.begin() == "..") rel = shipped.filename();
-    return userCacheDir() / rel;
+    return userCacheBuildDir() / rel;
 }
 static fs::path g_out;
 static const char* g_outFrom = "analysis dir";
@@ -2437,15 +2461,28 @@ static UINT g_scFlags;                                   // swap chain flags (P-
 // fpscap 22/12: the sync word of the in-process renderer (r4_sync, d3d9/video_pace.cpp): low byte = DXGI sync interval 0..4,
 // 0x100 = adaptive (a frame later than its vblank budget is shown at once, with tearing where allowed, instead of waiting a whole
 // extra refresh). The host process (null device) reads the same word from R4Header.syncInterval.
+#if defined(__linux__)
+#include <dlfcn.h>   // syncpace::probe (L20.10)
+#endif
 static volatile uint32_t g_syncWord = 1;
 namespace syncpace {
 static double periodMs;   // one refresh of the monitor under the window, ms (0 = unknown: adaptive then never tears)
 static long long lastCall;
 static double qpcMs() { static const double f = [] { LARGE_INTEGER q; QueryPerformanceFrequency(&q); return (double)q.QuadPart / 1000.0; }(); LARGE_INTEGER t; QueryPerformanceCounter(&t); return (double)t.QuadPart / f; }
 static void probe(HWND w) {   // refresh of the monitor the window is on (Wine: the X screen's RandR rate)
-    periodMs = 0; HMONITOR m = MonitorFromWindow(w ? w : GetDesktopWindow(), MONITOR_DEFAULTTOPRIMARY); MONITORINFOEXW mi{}; mi.cbSize = sizeof mi;
+    periodMs = 0;
+#if defined(__linux__)   // L20.10: DXVK-native's HWND is the SDL_Window*; SDL2 is in the process (bsp_native) but not linked by the renderer: looked up,
+                         // so a program without SDL (facade tests, off screen) keeps "unknown" (adaptive then never tears) instead of failing to link
+    struct SdlMode { uint32_t format; int w, h, refresh_rate; void* driverdata; };   // SDL2's SDL_DisplayMode
+    auto idxOf = (int (*)(void*))dlsym(RTLD_DEFAULT, "SDL_GetWindowDisplayIndex");
+    auto modeOf = (int (*)(int, SdlMode*))dlsym(RTLD_DEFAULT, "SDL_GetCurrentDisplayMode");
+    int di = w && idxOf ? idxOf((void*)w) : 0; SdlMode md{};
+    if (modeOf && modeOf(di < 0 ? 0 : di, &md) == 0 && md.refresh_rate > 1) periodMs = 1000.0 / md.refresh_rate;
+#else
+    HMONITOR m = MonitorFromWindow(w ? w : GetDesktopWindow(), MONITOR_DEFAULTTOPRIMARY); MONITORINFOEXW mi{}; mi.cbSize = sizeof mi;
     DEVMODEW d{}; d.dmSize = sizeof d;
     if (m && GetMonitorInfoW(m, &mi) && EnumDisplaySettingsW(mi.szDevice, ENUM_CURRENT_SETTINGS, &d) && d.dmDisplayFrequency > 1) periodMs = 1000.0 / d.dmDisplayFrequency;
+#endif
     Log("present: monitor refresh %s", periodMs > 0 ? std::to_string((int)(1000.0 / periodMs + 0.5)).append(" Hz").c_str() : "unknown");
 }
 // interval for this Present: adaptive drops to 0 when the time since the last Present call is more than the budget of `n` refreshes
@@ -4149,7 +4186,10 @@ static int hostMain(int argc, char** argv) {
     if (g_v.oceanV5SplashFoam) H->reserved[r7s::kHostCapsIndex] |= splash::kHostCapSplashFoam;   // V6 22/12: splash foam seeds only to a host that writes them
     if (hdecal::on()) H->reserved[r7s::kHostCapsIndex] |= hulldecal::kHostCapHullDecals;   // hull damage decals: the game sends its decals only then
     if (g_v.nightLights) H->reserved[r7s::kHostCapsIndex] |= nl::kHostCapNightLight;   // night lights 22/12: lights only to a host that draws them
-    H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: this host draws the flags the module "flags" sends ([flags] flags_gpu=1)
+    // L20.10: the cap only when the flag pass is really ready (shaders from the compiler / the Linux shader cache, buffers, texture array): with the
+    // cap set the game stops its own cloth and draws no flag, so a host that cannot draw them must not ask for them (then the game's flags stay)
+    if (flagsh::init()) H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: this host draws the flags the module "flags" sends ([flags] flags_gpu=1)
+    else Log("flags: GPU flag pass NOT available on this device / shader cache: the game keeps its own cloth flags");
     H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;   // R7.3: this host expands SOP_* (r7s_ipc.h handshake); R7.4a (DX11 09/12): + SD_STATE material state
     fphost::tryOpen();   // frame packet: + fp::kHostCapFramePacket only when the DLL made "Local\bsp_fp_<pid>" (retried at frame ends)
     H->hostPid = GetCurrentProcessId(); MemoryBarrier(); H->hostReady = 1;

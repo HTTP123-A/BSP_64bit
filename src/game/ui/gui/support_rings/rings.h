@@ -23,7 +23,6 @@ struct SlotEntry {
 };
 static_assert(sizeof(SlotEntry) == 0x14);
 
-
 struct PictureMap {                      // std::map<int class, int picture of the icon>
     uint32_t proxy;
     Ptr32<void> end;
@@ -141,10 +140,8 @@ static_assert(offsetof(HudSupportManagerScreen, units) == 0x3AC);
 static_assert(offsetof(HudSupportManagerScreen, flag3D5) == 0x3D5 && offsetof(HudSupportManagerScreen, slots) == 0x3E0 && offsetof(HudSupportManagerScreen, orderCount) == 0x3F8);
 static_assert(offsetof(HudSupportManagerScreen, pictures) == 0x42C && offsetof(HudSupportManagerScreen, slotUnits) == 0x438);
 
-
 // ---------------------------------------------------------------- game functions used more than once
 inline void setGroupAlpha(const HudSupportManagerScreen* self, const GuiWidget* group, float alpha) { game::hudRadialIconSetLargeIconAlpha(self, group, alpha); }
-inline GuiWidget* childNamed(const GuiWidget* widget, const char* name) { const TempString s(name); return findChild(widget, &s); }
 inline void hideChild(const GuiWidget* widget, const char* name) { const TempString s(name); setVisible(findChild(widget, &s), 0); }
 
 // the parts of std::list the game has inlined

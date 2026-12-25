@@ -7,6 +7,10 @@
 #pragma comment(lib, "synchronization.lib")
 
 namespace game {
+// fix2010 (23.12): true while this thread runs a job of a FrameJobPool list (the main thread runs jobs too). Code that reads the Lua state asks it:
+// two jobs read the one Lua state at the same time (L20.10 JM05 / IJN01 STOPs "Lua error outside of a protected call", effect_library.cpp).
+thread_local int t_frameJobDepth = 0;
+bool inFrameJob() { return t_frameJobDepth > 0; }
 namespace {
 constexpr s32 kMostJobs = limits::kMostFrameJobs;                            // shared/limits.h: fixed by the game's JobList
 struct Job { Ref<void> target; u32 argument; };
@@ -50,6 +54,7 @@ void leaveBoard(Board& board) {
 
 void execute(JobList* list, int index) {
     Job& job = list->jobs[index];
+    struct Depth { Depth() { ++t_frameJobDepth; } ~Depth() { --t_frameJobDepth; } } const depth;
     callVirtual(job.target.get(), 0, {job.argument});
     job = {};
 }

@@ -74,27 +74,6 @@ struct FlightBatchModule {
     }
 };
 
-inline void RegisterFlightBatch(Worker& w, FlightBatchModule& m) {
-    w.OnReset([](void* p) { static_cast<FlightBatchModule*>(p)->st = FlightStatsRec{}; }, &m);
-    w.RegisterOp(OP_FLIGHT_STEP_IN, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<FlightBatchModule*>(p);
-        const uint64_t have = r->size - sizeof(LgRec);
-        if (r->count == 0 || r->count > 4096 || uint64_t(r->count) * sizeof(FlightPlaneIn) > have) { ++m.st.bad; return; }
-        const auto t0 = std::chrono::steady_clock::now();
-        LgRec* res = out.Reserve(OP_FLIGHT_STEP_OUT, r->count * uint32_t(sizeof(FlightPlaneOut)), r->tick, r->count);
-        if (!res) return;   // ring full: the tick ends with failed=1, the adapter keeps its own results
-        m.st.isa = m.Step(Payload<FlightPlaneIn>(r), Payload<FlightPlaneOut>(res), r->count);
-        const double us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
-        ++m.st.records; m.st.planes += r->count; m.st.usTotal += us;
-        if (us > m.st.usMax) m.st.usMax = us;
-        if (r->count > m.st.maxPlanes) m.st.maxPlanes = r->count;
-    }, &m);
-    w.RegisterOp(OP_FLIGHT_STATS, [](void* p, const LgRec* r, RingW& out) {
-        auto& m = *static_cast<FlightBatchModule*>(p);
-        if (LgRec* res = out.Reserve(OP_FLIGHT_STATS, sizeof(FlightStatsRec), r->tick, 1)) std::memcpy(Payload<FlightStatsRec>(res), &m.st, sizeof m.st);
-    }, &m);
-}
-
 // ------------------------------------------------------------------ adapter side (portable)
 // Calls of one tick. `mine` keeps the game's own result of each call (what the exe / the DLL wrote) for the shadow
 // comparison when the worker's answer comes back (usually during the next tick).

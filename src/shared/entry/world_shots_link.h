@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "acq_rel.h"            // entry_x64/common in the build layout
 #include <emmintrin.h>
 #if !defined(_M_IX86) && !defined(_M_X64)
 #error "world_shots_link.h: x86 / x64 only (TSO memory order is assumed)"
@@ -154,7 +155,7 @@ static_assert(sizeof(Frame) == 64 + 4 * (kShotCols * kShotStride + kGunCols * kG
 static_assert(sizeof(Block) == 4096 + 2 * sizeof(Frame) + 32 * kReloadRing + sizeof(GunOrder) + 2 * sizeof(ReloadSet) + 2 * sizeof(FlightSet) + sizeof(WeaponRing), "Block");
 static_assert(sizeof(WeaponSample) == 320 && sizeof(WeaponRing) == 192 + 320 * kWeaponRing, "weapon");
 
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h (StoreRelease below stays: it has a second barrier)
 inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; _ReadWriteBarrier(); }
 inline uint32_t GunSlice(uint32_t key, uint32_t slices) { return slices > 1 ? (((key >> 4) * 0x9E3779B1u) >> 16) % slices : 0; }
 // place of a gun in a list in walk order, looked for outwards from `from` (the caller's last place); n = not there

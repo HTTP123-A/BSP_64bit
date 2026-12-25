@@ -258,7 +258,7 @@ void AwardTracker_TriggerForcedHint(AwardTracker* self, s32 arg1) {
 void Game_ClearMissionLuaGlobals() {
     String string{};
     string.construct(pointer<char>(kText_scoring));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_SetNil(exe::LuaStateOwner_GetGlobals(&g_E188A8->field_1A0C, &luaObject), &string));
     string.destroy();
@@ -267,7 +267,7 @@ void Game_ClearMissionLuaGlobals() {
     string.destroy();
     auto* object = pointer<Object_21>(game::exe::var::data::data_E08DF0);
     String string2{};
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     for (;;) {
         const s32 value_0 = object->field_0;

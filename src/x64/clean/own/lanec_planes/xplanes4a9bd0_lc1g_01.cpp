@@ -144,7 +144,7 @@ void PlanePartClasses_LoadGlobals() {
     exe::LuaObject_Destruct(&local.field_D4, exe::LuaObject_Destruct(&local.field_E8, exe::LuaObject_Destruct(&local.field_110, 0)));
     g_E18700 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &local.field_138), &local.field_110, kText_PowerLostExplosionDelay), &local.field_D4, 1));
     exe::LuaObject_Destruct(&local.field_138, exe::LuaObject_Destruct(&local.field_110, exe::LuaObject_Destruct(&local.field_D4, 0)));
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     g_E186FC = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject), &local.field_D4, kText_PowerLostExplosionDelay), &local.field_138, 2));
     exe::LuaObject_Destruct(&local.field_48, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&local.field_D4, exe::LuaObject_Destruct(&local.field_138, 0))));

@@ -15,8 +15,8 @@ SNAP="${NP_SNAP:-../linuxhost/snaps/snap_B1040_ijn12_60s_atomic.bin.gz}"; FRAMES
 PLANT=""; EXPECT=""; PROF=${NP_PROFILE:-0}
 [ "$1" = plant ] && { PLANT="NATIVE_PLANT=blank NATIVE_PPM=plant_first_frame.ppm"; EXPECT="--expect-fail"; }
 [ "$1 $2" = "plant posix" ] && { PLANT="SERVE_POSIX=0 NATIVE_PPM=plant_first_frame.ppm"; PROF=1; }
-XV="timeout 900 xvfb-run -a -s '-screen 0 1280x720x24'"; [ "${NP_VIDEO:-sdl}" = headless ] && XV="NATIVE_VIDEO=headless timeout 900"
+XV="timeout 900 xvfb-run -a -n 200 -s '-screen 0 1280x720x24'"; [ "${NP_VIDEO:-sdl}" = headless ] && XV="NATIVE_VIDEO=headless timeout 900"
 bash "$H/../linux_sim.sh" "make -j$LH_J -f clean/linux/native_player/native.mk R=../fn_ora CORE=\"${LH_CORE:-o/core.a}\" bsp_native posix_k32_test input_test libbink64.so > native_make.log 2>&1 || { echo 'NATIVE BUILD FAILED'; grep -E 'error|undefined' native_make.log | sort -u | head -20 | cut -c1-250; }
 export LP_NUM_THREADS=4 NATIVE_GPU=\${NATIVE_GPU:-llvmpipe} $PLANT; [ -x ./bsp_native ] && SNAP=$SNAP SERVE_FRAMES=$FRAMES SERVE_PROFILE=$PROF $XV nice -n 19 setarch -R ./bsp_native serve > native_run.txt 2>&1
 grep -E '^native:|^serve:|^serve posix|^posix:|^INFRA' native_run.txt | cut -c1-300; grep -A6 '^serve translated targets' native_run.txt; python3 clean/linux/native_player/native_check.py native_run.txt $([ "$PROF" = 1 ] && echo --profile) $EXPECT
-[ -z \"$PLANT\" ] && { nice -n 19 ./posix_k32_test | tail -1; POSIX_K32_PLANT=cs_noop nice -n 19 ./posix_k32_test --expect-fail | tail -1; INPUT_DATA=clean/linux/native_player timeout 300 xvfb-run -a nice -n 19 ./input_test | tail -1; NATIVE_INPUT_PLANT=key INPUT_DATA=clean/linux/native_player timeout 300 xvfb-run -a nice -n 19 ./input_test --expect-fail | tail -1; }"
+[ -z \"$PLANT\" ] && { nice -n 19 ./posix_k32_test | tail -1; POSIX_K32_PLANT=cs_noop nice -n 19 ./posix_k32_test --expect-fail | tail -1; INPUT_DATA=clean/linux/native_player timeout 300 xvfb-run -a -n 200 nice -n 19 ./input_test | tail -1; NATIVE_INPUT_PLANT=key INPUT_DATA=clean/linux/native_player timeout 300 xvfb-run -a -n 200 nice -n 19 ./input_test --expect-fail | tail -1; }"

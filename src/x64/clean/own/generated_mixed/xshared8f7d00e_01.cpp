@@ -108,7 +108,7 @@ void Startup_ResolveLanguage(Startup* self) {
         exe::unmatched(construct->imports, 1, result, fopen);
         exe::function_BF8081(fopen);
         auto* fromBacking = exe::MemoryStream_CreateFromBacking(construct);
-        struct { SceneTokenizer part; u8 rest[36]; } sceneTokenizer_{};
+        struct { SceneTokenizer part; u8 rest[44]; } sceneTokenizer_{};   // 0x80C + 44 = 0x838, the exe's object (8D9F20 writes +0x830, +0x834), memguard ASan 24.12
         SceneTokenizer& sceneTokenizer = sceneTokenizer_.part;
         exe::SceneTokenizer_ConstructFromStream(&sceneTokenizer, fromBacking, 0);
         Object_4* object{};

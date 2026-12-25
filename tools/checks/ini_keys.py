@@ -7,7 +7,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tidy_common as T
 INIS = ('config/game/bsp_ultra.ini', 'src/x64/boot/d3d9.ini', 'src/x64/boot/live.ini')
-EXT = ('.cpp', '.h', '.inc', '.c', '.cc', '.hpp', '.py', '.hlsl', '.lua', '.json', '.cs')
+EXT = ('.cpp', '.h', '.inc', '.inl', '.c', '.cc', '.hpp', '.py', '.hlsl', '.lua', '.json', '.cs')
 WORD = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 READ = re.compile(r'GetPrivateProfile(?:Int|String)[AW]?\s*\(\s*L?"([^"]+)"\s*,\s*L?"([^"]+)"')
 

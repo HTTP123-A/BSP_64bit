@@ -24,8 +24,8 @@ build() {
     grep -c warning cc.log | sed 's/^/compiler warnings: /'
 }
 # run with the patched (MINE) or the stock DXVK libraries; RUNPATH is not set for DXVK, LD_LIBRARY_PATH picks it
-# DXVK-native 3.2.1 SDL2 WSI needs SDL video with Vulkan: a private Xvfb (xvfb-run -a, nothing on big's desktop), as m5_gpu.sh
-run() { local lib=$1; shift; ( cd $R && env DXVK_LOG_LEVEL=${DXVK_LOG_LEVEL:-warn} DXVK_STATE_CACHE=0 SDL_VIDEODRIVER=x11 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json LD_LIBRARY_PATH=$lib/lib/x86_64-linux-gnu nice -n 10 timeout 300 xvfb-run -a -s "-screen 0 640x480x24" ./rt_test "$@" ); }
+# DXVK-native 3.2.1 SDL2 WSI needs SDL video with Vulkan: a private Xvfb (xvfb-run -a -n 200, nothing on big's desktop), as m5_gpu.sh
+run() { local lib=$1; shift; ( cd $R && env DXVK_LOG_LEVEL=${DXVK_LOG_LEVEL:-warn} DXVK_STATE_CACHE=0 SDL_VIDEODRIVER=x11 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json LD_LIBRARY_PATH=$lib/lib/x86_64-linux-gnu nice -n 10 timeout 300 xvfb-run -a -n 200 -s "-screen 0 640x480x24" ./rt_test "$@" ); }
 checks() {
     echo "== availability"
     run $MINE probe; run $STOCK probe | sed 's/^RT AVAIL/RT AVAIL (stock DXVK)/'

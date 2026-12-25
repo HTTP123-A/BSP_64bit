@@ -94,7 +94,6 @@ template <class R> inline float interp_419010(float x0, float y0, float x1, floa
 // 00419260 BSP_Vector2f_ReciprocalLength (ecx = v; ret 0) -> ST0
 template <class R, class E> inline float v2_rcp_length_419260(E& e, u32 v) { return mgf::vec2_reciprocal_length<R>(ld2f(e, v)); }
 // 004193E0 / 00419440 BSP_Vector3f_LengthSquared / Length (ecx = v; ret 0) -> ST0
-template <class R> inline float len2_spill(float x, float y, float z) { return mgf::length_squared_stored<R>(mgf::Vec3f{x, y, z}); }
 template <class R, class E> inline float vec3_length_sq_4193e0(E& e, u32 v) { return mgf::length_squared_stored<R>(ld3f(e, v)); }
 template <class R, class E> inline float vec3_length_419440(E& e, u32 v) { return mgf::vec3_length<R>(ld3f(e, v)); }
 template <class R> inline float length3(const V3& v) { return mgf::vec3_length<R>(to_vec3f(v)); }
@@ -129,8 +128,6 @@ template <class E> inline u32 aabb_include_427d10(E& e, u32 box, u32 p) {
     w.store(e, box, 24);
     return box;
 }
-// 00427E30 BSP_Vector3f_LengthSquared (ecx = v; ret 0) -> ST0, no float spills
-template <class R, class E> inline float vec3_length_sq_427e30(E& e, u32 v) { return mgf::length_squared<R>(ld3f(e, v)); }
 // 0042AC60 BSP_Math_StepTowards (ecx = &cur, [4] = target, [8] = step; ret 8)
 template <class R, class E> inline void step_towards_42ac60(E& e, u32 cur, u32 target, u32 step) {
     float c = ldf(e, cur);
@@ -155,7 +152,6 @@ template <class R, class E> inline void normalize_floor_42b260(E& e, u32 v) {
 }
 // 0042B2F0 BSP_Vector3_LengthFloatThreshold (ecx = v; ret 0) -> ST0
 template <class R, class E> inline float length_thr_42b2f0(E& e, u32 v) { return mgf::vec3_length_or_zero<R>(ld3f(e, v)); }
-template <class R> inline float length_thr(const V3& v) { return mgf::vec3_length_or_zero<R>(to_vec3f(v)); }
 // 0042CF10 BSP_Geometry_AsinClamped (stdcall x; ret 4) -> ST0
 template <class R> inline float asin_clamped_42cf10(float x) { return mgf::asin_clamped<R>(x); }
 // 00438AA0 BSP_Math_AddWrappedAngle (stdcall a, b; ret 8) -> ST0. Same as the exe: +-inf loops forever.
@@ -232,11 +228,6 @@ template <class R, class E> inline u32 heading_dir_xz_7ba2e0(E& e, u32 out, floa
     st3f(e, out, mgf::heading_to_direction_xz<R>(h));
     return out;
 }
-// 00709AC0 BSP_Vector3f_Sub (ecx = out, edx = a, [4] = b; ret 4): tmp = a - b; out = tmp. eax = b (left from mov eax,[esp+10h])
-template <class R, class E> inline u32 vec3_sub_709ac0(E& e, u32 out, u32 a, u32 b) {
-    st3f(e, out, mgf::vec3_difference<R>(ld3f(e, a), ld3f(e, b)));
-    return b;
-}
 // 00722C20 BSP_Vector3f_AccumulateAbsScaled (ecx = v, s, x, y, z; ret 10h): v += (|s|, |x|, |y|) * z
 template <class R, class E> inline void accum_abs_722c20(E& e, u32 v, u32 s, u32 x, u32 y, u32 z) {
     mgf::Vec3f a = ld3f(e, v);
@@ -285,9 +276,6 @@ template <class R, class E> inline u32 m4_add_b6d630(E& e, u32 a, u32 out, u32 b
     mgf::mat44_add_to<R>(w.ref<mgf::Mat44f>(out), w.ref<mgf::Mat44f>(a), w.ref<mgf::Mat44f>(b));
     w.store(e, out, 64);
     return out;
-}
-template <class R, class E> inline u32 add_n(E& e, u32 a, u32 out, u32 b, u32 n) {
-    return n == 16 ? m4_add_b6d630<R>(e, a, out, b) : vec4_add_b50020<R>(e, a, out, b);
 }
 // 0046FDD0 BSP_Vector3_ProjectOntoAxis (ecx = out, edx = v, [4] = axis; ret 4; eax = out); inputs all read first
 template <class R, class E> inline u32 project_axis_46fdd0(E& e, u32 out, u32 v, u32 axis) {

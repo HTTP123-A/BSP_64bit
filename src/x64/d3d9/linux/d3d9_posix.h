@@ -3,6 +3,7 @@
 // ini files, strings) + this file (MSVC words, the few user32/kernel32 calls of the facade). Nothing in here pretends: a call that has no Linux answer
 // fails and says so once (winshim::absent).
 #pragma once
+#include <dlfcn.h>
 #include "../../renderer/linux/win_shim.h"
 #include <sched.h>
 #include <sys/mman.h>
@@ -82,23 +83,37 @@ inline bool d3d9p_mapped(const void* p) { const uintptr_t a = (uintptr_t)p & ~(u
 struct DEVMODEW { WORD dmSize; DWORD dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency; };
 // M8 (22.12): the modes of the display SDL sees (a 4K monitor: its own list; Xvfb: the screen size) + the usual window sizes up to 3840x2160,
 // so a Resolution of options.txt such as 2560 1440 is a mode the game accepts (before: a fixed list up to 1920x1080, anything else -> 640x480).
-// SDL by weak names: a program without SDL (d3d9_replay) gets the usual sizes only. ENUM_CURRENT_SETTINGS = SDL's current mode, else the largest.
+// fix2010 (23.12, review_b2010 item 9): SDL is dlopen'ed (user_sdl.cpp, RTLD_GLOBAL; the native player RTLD_LOCAL), so weak names stayed null for
+// good: every screen looked like 3840x2160@60 (B20.8b 1920x1080). Now the names are looked up at the call (dlopen NOLOAD of the loaded SDL, then
+// the global scope); a program without SDL (d3d9_replay) still gets the usual sizes only. A list without SDL's modes is not kept (SDL may come later).
 struct D3d9pSdlMode { unsigned format; int w, h, refresh_rate; void* driverdata; };
-extern "C" { int SDL_GetNumDisplayModes(int) __attribute__((weak)); int SDL_GetDisplayMode(int, int, D3d9pSdlMode*) __attribute__((weak));
-             int SDL_GetCurrentDisplayMode(int, D3d9pSdlMode*) __attribute__((weak)); }
+template <class F> inline F d3d9p_sdl(const char* name) {
+    void* lib = dlopen("libSDL2-2.0.so.0", RTLD_LAZY | RTLD_NOLOAD);
+    void* f = lib ? dlsym(lib, name) : nullptr;
+    if (!f) f = dlsym(RTLD_DEFAULT, name);
+    return reinterpret_cast<F>(f);
+}
+inline std::vector<D3d9pSdlMode> d3d9p_read_modes(bool& fromSdl) {
+    std::vector<D3d9pSdlMode> r;
+    const auto count = d3d9p_sdl<int (*)(int)>("SDL_GetNumDisplayModes");
+    const auto get = d3d9p_sdl<int (*)(int, int, D3d9pSdlMode*)>("SDL_GetDisplayMode");
+    const int n = count && get ? count(0) : -1;
+    for (int i = 0; i < n; ++i) { D3d9pSdlMode m{}; if (get(0, i, &m) == 0 && m.w > 0 && m.h > 0) r.push_back(m); }
+    fromSdl = !r.empty();
+    for (auto s : std::initializer_list<std::pair<int, int>>{{800, 600}, {1024, 768}, {1280, 720}, {1280, 1024}, {1366, 768}, {1600, 900}, {1920, 1080}, {1920, 1200}, {2560, 1080}, {2560, 1440}, {3440, 1440}, {3840, 2160}})
+        if (std::none_of(r.begin(), r.end(), [&](const D3d9pSdlMode& m) { return m.w == s.first && m.h == s.second; })) r.push_back({0, s.first, s.second, 60, nullptr});
+    return r;
+}
 inline const std::vector<D3d9pSdlMode>& d3d9p_modes() {
-    static const std::vector<D3d9pSdlMode> v = [] {
-        std::vector<D3d9pSdlMode> r;
-        const int n = SDL_GetNumDisplayModes ? SDL_GetNumDisplayModes(0) : -1;
-        for (int i = 0; i < n; ++i) { D3d9pSdlMode m{}; if (SDL_GetDisplayMode(0, i, &m) == 0 && m.w > 0 && m.h > 0) r.push_back(m); }
-        for (auto s : std::initializer_list<std::pair<int, int>>{{800, 600}, {1024, 768}, {1280, 720}, {1280, 1024}, {1366, 768}, {1600, 900}, {1920, 1080}, {1920, 1200}, {2560, 1080}, {2560, 1440}, {3440, 1440}, {3840, 2160}})
-            if (std::none_of(r.begin(), r.end(), [&](const D3d9pSdlMode& m) { return m.w == s.first && m.h == s.second; })) r.push_back({0, s.first, s.second, 60, nullptr});
-        return r; }();
-    return v;
+    static std::vector<D3d9pSdlMode> kept;
+    static bool keptFromSdl = false;
+    if (!keptFromSdl) { bool fromSdl = false; std::vector<D3d9pSdlMode> v = d3d9p_read_modes(fromSdl); if (fromSdl || kept.empty()) { kept = std::move(v); keptFromSdl = fromSdl; } }
+    return kept;
 }
 inline BOOL EnumDisplaySettingsW(const wchar_t*, DWORD i, DEVMODEW* m) {
     const auto& v = d3d9p_modes(); D3d9pSdlMode d{};
-    if (i == ENUM_CURRENT_SETTINGS) { if (!(SDL_GetCurrentDisplayMode && SDL_GetCurrentDisplayMode(0, &d) == 0 && d.w > 0)) d = *std::max_element(v.begin(), v.end(), [](auto& a, auto& b) { return a.w * a.h < b.w * b.h; }); }
+    const auto current = d3d9p_sdl<int (*)(int, D3d9pSdlMode*)>("SDL_GetCurrentDisplayMode");
+    if (i == ENUM_CURRENT_SETTINGS) { if (!(current && current(0, &d) == 0 && d.w > 0)) d = *std::max_element(v.begin(), v.end(), [](auto& a, auto& b) { return a.w * a.h < b.w * b.h; }); }
     else if (i < v.size()) d = v[i]; else return FALSE;
     m->dmBitsPerPel = 32; m->dmPelsWidth = (DWORD)d.w; m->dmPelsHeight = (DWORD)d.h; m->dmDisplayFlags = 0; m->dmDisplayFrequency = d.refresh_rate > 0 ? (DWORD)d.refresh_rate : 60; return TRUE;
 }

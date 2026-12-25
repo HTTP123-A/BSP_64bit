@@ -53,6 +53,9 @@
   "native64": {"root": "g2d", "path": "tools/checks/native64_ratchet.py", "run": "py", "help": "native64 ratchet"},
   "word-watch": {"root": "g2d", "path": "tools/checks/word_watch_check.py", "run": "py", "help": "word watch"},
   "ops": {"root": "g2d", "path": "tools/checks/ops_check.py", "run": "py", "help": "ops check"},
+  "dead-code": {"root": "g2d", "path": "tools/checks/dead_code.py", "run": "py", "help": "tidy: headers nobody includes, functions nobody calls, #ifdef on macros nobody defines (WARN, baseline)"},
+  "dup-helpers": {"root": "g2d", "path": "tools/checks/dup_helpers.py", "run": "py", "help": "tidy: the same helper written out in more than one file (WARN, baseline)"},
+  "ini-keys":  {"root": "g2d", "path": "tools/checks/ini_keys.py", "run": "py", "help": "tidy: ini keys no code reads / code reads but no ini lists (WARN, baseline)"},
   "hook-install": {"root": "g2d", "path": "tools/hooks/install.py", "run": "py", "help": "install the git hooks"},
   "bounds": {"root": "g2d", "path": "tools/mod/bounds/bounds.py", "run": "py", "help": "model bounds"}
  },

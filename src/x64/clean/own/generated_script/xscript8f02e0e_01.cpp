@@ -31,7 +31,7 @@ void SceneEnum_DeclareSymbolsFromLua(SceneEnum* self, s32 arg1, char* to) {
     if (characters3) std::memcpy(characters3, pointer<void>(kText_LUA_S), u32(string2->length));
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject4_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject4_{};
     LuaObject& luaObject4 = luaObject4_.part;
     exe::LuaObject_Destruct(&luaObject4, exe::LuaObject_GetByNativeString(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject4), &luaObject2, &string));
     s32 isTable = exe::LuaObject_IsTable(&luaObject2);

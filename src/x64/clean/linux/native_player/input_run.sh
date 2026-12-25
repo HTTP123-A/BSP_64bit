@@ -11,7 +11,7 @@ ssh -o BatchMode=yes "$HOST" bash -s "$D" <<'REMOTE'
 cd ~/$1 || exit 2
 N="nice -n 10"; G="g++ -std=c++20 -O2 -g1 -Wall -Wno-unused-variable -pthread -Iclean/linux/native_player -Iimports/linux"
 $N $G -c clean/linux/native_player/native_input.cpp -o ni.o && $N $G -c imports/linux/user_sdl.cpp -o us.o && $N $G -o input_test clean/linux/native_player/input_test.cpp ni.o us.o -ldl || { echo "INPUT_RUN FAIL build"; exit 1; }
-export INPUT_DATA=clean/linux/native_player; XV="timeout 300 xvfb-run -a"
+export INPUT_DATA=clean/linux/native_player; XV="timeout 300 xvfb-run -a -n 200"
 $N $XV ./input_test > run.txt 2>&1; rc=$?; cat run.txt | cut -c1-300
 bad=""; [ $rc -eq 0 ] || bad="$bad real($rc)"
 for p in key text grab keyup keyname; do

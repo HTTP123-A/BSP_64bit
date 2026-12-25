@@ -368,6 +368,5 @@ inline StepDiff CompareStep(const std::vector<Cmd>& c, const std::vector<Cmd>& l
     }
     return r;
 }
-inline bool StepDiffAny(const StepDiff& d) { return d.cmdCount || d.cmdKind || d.cmdNum || d.logText || d.field; }
 
 }  // namespace msl

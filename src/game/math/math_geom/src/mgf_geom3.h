@@ -157,28 +157,6 @@ struct WeightedScoreIn {
     Vec3f velocity;        // owner168 vcall +0x34 (returns a vec3 pointer)
     Vec3f row;             // owner168 +0xDC, +0xE0, +0xE4 (pose row 1, after RefreshWorld)
 };
-template <class Rin> inline float weighted_score(const WeightedScoreIn& a) {
-    using R = ::mgf::reg_t<Rin>;
-    float s = 0.0f;
-    if (a.has_child) {
-        const float ratio = F(R(a.num) / R(a.den));
-        s = F(R(interpolate_clamped<R>(0.899999976f, 0.0f, 1.0f, 1.0f, ratio)) + R(0.0));
-    }
-    if (0.0f > a.b54) {
-        const float t = interpolate_clamped<R>(-0.0174532924f, 0.0f, 0.0872664675f, 1.0f, a.b54);
-        s = x87_exact<R>([&](auto o) { using O = decltype(o); return F(O::add(R(t), R(s))); });
-    }
-    if (a.speed > 1.0) {
-        const Vec3f u = geom3_detail::scaled_by_inverse<R>(a.velocity, vec3_inverse_length<R>(a.velocity));
-        const float d = x87_exact<R>([&](auto o) {
-            using O = decltype(o);
-            return F(O::add(O::add(O::mul(R(a.row.y), R(u.y)), O::mul(R(a.row.x), R(u.x))), O::mul(R(a.row.z), R(u.z))));
-        });
-        const float t = interpolate_clamped<R>(0.00999999978f, 0.0f, 0.0500000007f, 1.0f, d);
-        s = x87_exact<R>([&](auto o) { using O = decltype(o); return F(O::add(R(t), R(s))); });
-    }
-    return s;
-}
 
 // ------------------------------------------------------------------ 0092D000 BSP_GroundRayMarch (value core)
 // Walks out = start + step, + step, ... while the ground query hits with height h and out.y <= h (prev = the last such

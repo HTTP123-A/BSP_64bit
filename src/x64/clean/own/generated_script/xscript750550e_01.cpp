@@ -124,7 +124,7 @@ s32 Unit_LuaThisTableEntry(Unit* self, s32 arg1) {
     const s32 fromInt = exe::NativeString_FromInt(&string, self->paletteRetains);
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_GetByNativeString(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject2), &luaObject, kText_thisTable), arg1, fromInt)));
     string.destroy();

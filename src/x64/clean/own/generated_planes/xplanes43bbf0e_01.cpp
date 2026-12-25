@@ -26,7 +26,7 @@ void WeatherConfig_LoadGlobals(WeatherConfig* self) {
     string.construct(pointer<char>(kText_Scripts_datatables_Globals_lua));
     exe::LuaStateOwner_RunScriptWithOverrides(&luaStateOwner, &string, 0);
     string.destroy();
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
     exe::LuaObject_Destruct(&luaObject, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, &luaObject), advance(&string, 196), kText_Globals));
     exe::LuaObject_GetByName(advance(&string, 196), advance(&string, 76), kText_DayTime);

@@ -12,7 +12,7 @@ lk replay_before; cp ../st/r4core.o o/r4/r4core.o; lk replay_after
 run() {   # run NAME BINARY EXTRA_OPTIONS FRAMES
     local D="$H/run_$1"; rm -rf "$D"; mkdir -p "$D"; cd "$D"
     SDL_AUDIODRIVER=dummy VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json R4=1 L4_ANALYSIS="$L4/analysis" L4_OPTIONS="$OPT$3" L4_MSAA=1 L4_SHOTS=3,10 L4_SHOT_DIR="$D" LP_NUM_THREADS=4 \
-        timeout 1200 xvfb-run -a -s '-screen 0 1280x720x24' nice -n 10 "$H/$2" "$TRACE" /dev/null "${4:-12}" "$D/replay.log" > "$D/replay.txt" 2>&1
+        timeout 1200 xvfb-run -a -n 200 -s '-screen 0 1280x720x24' nice -n 10 "$H/$2" "$TRACE" /dev/null "${4:-12}" "$D/replay.log" > "$D/replay.txt" 2>&1
     echo "$1: exit $?, $(grep -c . "$D/replay.txt") lines; $(cd "$D" && sha256sum frame_*.png 2>/dev/null | cut -c1-16 | tr '\n' ' ')"
     grep -a "temporal\|frametime session" "$D/bsp_r4lib.log" 2>/dev/null | cut -c1-300 | tail -6; cd "$H"
 }

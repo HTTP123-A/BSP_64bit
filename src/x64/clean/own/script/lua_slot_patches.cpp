@@ -5,6 +5,7 @@
 // Everything here keeps the registers the exe's own callers expect (the patches are reached by calls that were laid into the exe's code).
 #include "own/shared/game.h"
 #include "own/shared/exe_frame.h"
+#include <algorithm>
 #include <atomic>
 
 namespace script_lua_slot_patches {
@@ -39,13 +40,48 @@ Records recordsOf(Owner* owner) {
     return {x32::gp<SlotRecord>(blockOf(owner) + kBlockHeader), kBlockSlots};
 }
 
-// 122F4BE: the owner goes away; its block is free again
-void releaseBlock(Owner* owner) {
-    if (!inBlock(owner)) return;
-    const u32 offset = blockOf(owner) - exe::var::ultra::ultra_1231000;
-    if (offset >= kBlockCount * kBlockSize || offset % kBlockSize) return;
-    if (blockOwner(exe::var::ultra::ultra_1231000 + offset) != addressOf(owner)) return;
-    blockOwner(exe::var::ultra::ultra_1231000 + offset) = 0;
+// ---- memguard 24.12: the owners that hold trackers, for a Lua error that leaves frames with tracked objects (endDyingTrackers, lua64.cpp)
+constexpr u32 kOwnersKept = 64;
+struct OwnerList { std::atomic<u32> lock{0}; std::atomic<u32> epoch{1}; u32 count = 0; u32 at[kOwnersKept]{}; Owner* owner[kOwnersKept]{}; bool full = false; };
+OwnerList& ownerList() { static OwnerList list; return list; }
+struct LockOwners {
+    LockOwners() { while (ownerList().lock.exchange(1, std::memory_order_acquire)) {} }
+    ~LockOwners() { ownerList().lock.store(0, std::memory_order_release); }
+};
+thread_local u32 t_lastOwner = 0, t_lastEpoch = 0;                              // this thread's last owner noted, valid while no owner went away
+void noteOwner(Owner* owner, u32 address) {
+    OwnerList& list = ownerList();
+    const u32 epoch = list.epoch.load(std::memory_order_acquire);
+    if (address == t_lastOwner && epoch == t_lastEpoch) return;
+    {
+        LockOwners lock;
+        u32 i = 0;
+        while (i < list.count && list.at[i] != address) ++i;
+        if (i == list.count) { if (list.count < kOwnersKept) { list.owner[list.count] = owner; list.at[list.count++] = address; } else list.full = true; }
+    }
+    t_lastOwner = address; t_lastEpoch = epoch;
+}
+void forgetOwner(u32 address) {
+    OwnerList& list = ownerList();
+    LockOwners lock;
+    for (u32 i = 0; i < list.count; ++i)
+        if (list.at[i] == address) { --list.count; list.at[i] = list.at[list.count]; list.owner[i] = list.owner[list.count]; list.epoch.fetch_add(1, std::memory_order_acq_rel); break; }
+}
+
+// the block the owner at `address` holds: one of ours and given to it; 0 = none (its records are inline, or the block is not its own)
+u32 ownBlockOf(const Owner* owner, u32 address) {
+    if (!inBlock(owner)) return 0;
+    const u32 block = blockOf(owner), offset = block - exe::var::ultra::ultra_1231000;
+    if (offset >= kBlockCount * kBlockSize || offset % kBlockSize) return 0;
+    return blockOwner(block) == address ? block : 0;
+}
+
+// 122F4BE: the owner (at `address`) goes away; its block is free again
+void releaseBlock(Owner* owner, u32 address) {
+    forgetOwner(address);
+    const u32 block = ownBlockOf(owner, address);
+    if (!block) return;
+    blockOwner(block) = 0;
     ++stats().released;
 }
 
@@ -84,7 +120,7 @@ u32 moveToBlock(Owner* owner, u32 sp) {
 }
 
 // 122F5E7: `object` starts looking at slot `slot`. No room (or a bad slot): the object is told it is not listed and the failure is counted.
-void registerTracked(Owner* owner, s32 slot, Tracked* object, u32 sp) {
+void registerTracked(Owner* owner, u32 ownerAddress, s32 slot, Tracked* object, u32 sp) {
     if (slot >= 0) {
         for (;;) {
             const Records table = recordsOf(owner);
@@ -93,6 +129,7 @@ void registerTracked(Owner* owner, s32 slot, Tracked* object, u32 sp) {
                 if (static_cast<u32>(record.count) >= kTrackersPerSlot) break;
                 record.trackers[record.count] = addressOf(object);
                 ++record.count;
+                noteOwner(owner, ownerAddress);
                 if (slot + 1 > owner->slotsInUse) owner->slotsInUse = slot + 1;
                 return;
             }
@@ -103,6 +140,52 @@ void registerTracked(Owner* owner, s32 slot, Tracked* object, u32 sp) {
     ++stats().failures;
 }
 
+}  // namespace
+
+// memguard 24.12 (lua64.cpp lua64_throw): a Lua error leaves the frames in [guestLo, guestHi) of the guest stack and [hostLo, hostHi) of the
+// host stack; every LuaObject there that its owner still tracks is ended with the exe's destructor (B67700), deepest first, as the exe's unwind
+// ended them. An owner that lies there itself is forgotten (it dies with the frames). Answers how many were ended.
+int endDyingTrackers(u32 guestLo, u32 guestHi, u32 hostLo, u32 hostHi) {
+    const auto dying = [&](u32 a) { return (a >= guestLo && a < guestHi) || (a >= hostLo && a < hostHi); };
+    struct Tracker { u32 owner, kind, index, value, listed; };                    // a LuaObject: its owner, its kind (0 = ended), ..., listed (+10h)
+    static_assert(offsetof(Tracker, listed) == 0x10);
+    int ended = 0;
+    for (int guard = 0; guard < 4096; ++guard) {
+        u32 deepest = 0;
+        const Tracker* deepestObject = nullptr;
+        {
+            OwnerList& list = ownerList();
+            LockOwners lock;
+            for (u32 i = 0; i < list.count;) {
+                const u32 at = list.at[i];
+                if (dying(at)) { --list.count; list.at[i] = list.at[list.count]; list.owner[i] = list.owner[list.count]; list.epoch.fetch_add(1, std::memory_order_acq_rel); continue; }
+                Owner* const owner = list.owner[i];
+                if (inBlock(owner) && !ownBlockOf(owner, at)) { ++i; continue; }  // its block must be one of ours and given to it
+                const Records table = recordsOf(owner);
+                const u32 used = std::min(static_cast<u32>(owner->slotsInUse), table.capacity);
+                for (u32 slot = 0; slot < used; ++slot) {
+                    const SlotRecord& record = table.first[slot];
+                    const u32 n = std::min(static_cast<u32>(record.count), static_cast<u32>(kTrackersPerSlot));
+                    for (u32 k = 0; k < n; ++k) {
+                        const u32 t = record.trackers[k];
+                        if (!dying(t) || (deepest && t >= deepest)) continue;
+                        const Tracker* const o = x32::gp<Tracker>(t);
+                        if (o->owner == at && o->kind != 0 && (o->listed & 0xFF)) { deepest = t; deepestObject = o; }
+                    }
+                }
+                ++i;
+            }
+        }
+        if (!deepest) break;
+        if (!ended && ownerList().full) x32::glog("lua64: more than %u Lua state owners: the frames a Lua error leaves are looked at only in the first", kOwnersKept);
+        call(exe::fn::lua::end, deepest);                                          // releaseTracked with pop, then kind 0
+        ++ended;
+        if (deepestObject->kind != 0) { x32::glog("lua64: tracked LuaObject %08X did not end", deepest); break; }
+    }
+    return ended;
+}
+
+namespace {
 // ---- the register entries (these are called from exe-style code that expects its registers back)
 void rowRecordsOf(Cpu& c) {                      // ebx = owner; answers esi, eax
     const Records table = recordsOf(x32::gp<Owner>(c.ebx));
@@ -111,7 +194,7 @@ void rowRecordsOf(Cpu& c) {                      // ebx = owner; answers esi, ea
     c.esp += 4;
 }
 void rowReleaseBlock(Cpu& c) {                   // ecx = owner; keeps everything
-    releaseBlock(x32::gp<Owner>(c.ecx));
+    releaseBlock(x32::gp<Owner>(c.ecx), c.ecx);
     c.esp += 4;
 }
 void rowMoveToBlock(Cpu& c) {                    // ebx = owner; eax = block or 0; keeps ecx edx esi edi ebp
@@ -121,7 +204,9 @@ void rowMoveToBlock(Cpu& c) {                    // ebx = owner; eax = block or 
 }
 void rowRegister(Cpu& c) {                       // stdcall (owner, slot, object); the exe keeps every register (pushal)
     const u32 entry = c.esp;
-    registerTracked(x32::gp<Owner>(global<u32>(entry + 4)), static_cast<s32>(global<u32>(entry + 8)), x32::gp<Tracked>(global<u32>(entry + 12)), entry - 56);
+    struct Arguments { u32 returnTo, owner, slot, object; };
+    const Arguments& a = global<Arguments>(entry);
+    registerTracked(x32::gp<Owner>(a.owner), a.owner, static_cast<s32>(a.slot), x32::gp<Tracked>(a.object), entry - 56);
     c.esp = entry + 16;
 }
 
@@ -148,7 +233,7 @@ bool memoryReadable(u32 address) {
 int unitReadable(u32 unit) {
     constexpr u32 kEndOffset = 264, kAliveOffset = 200, kVtableRegion = 1204224;
     if (memoryReadable(unit) && memoryReadable(unit + kEndOffset) &&
-        (global<u8>(unit + kAliveOffset) || global<u32>(unit) - exe::var::import::advapi32_FreeSid < kVtableRegion))
+        (global<u8>(unit + kAliveOffset) || global<u32>(unit) - exe::var::image::rdataFirst < kVtableRegion))
         return 1;
     global<u32>(exe::var::ultra::unitUnreadable) = 1;
     return 0;

@@ -1,6 +1,6 @@
 #!/bin/bash
 # m7_run.sh - plan M7 on big in x64/ (m7_pack.sh): the package of m7_build.sh ($L/pkg) copied to a CLEAN folder ($L/pkgrun: new package copy, new
-# HOME-like state folder), verify + selftest, then the game started ONLY through bsp.sh, hidden: private Xvfb (xvfb-run -a), SDL audio dummy, live
+# HOME-like state folder), verify + selftest, then the game started ONLY through bsp.sh, hidden: private Xvfb (xvfb-run -a -n 200), SDL audio dummy, live
 # sound/window/films 0, renderer off screen on the RTX 3080 (BSP_OFFSCREEN=1). Game data: ~/bsp_ci/game_data_b20 read only (BSP_GAME_DIR).
 #   1) IJN11 60 s through the linked test driver (G64_TEST)   -> m5_check.py
 #   2) the M3 input scenario (G64_INPUT m3_scenario.txt)       -> m3_check.py
@@ -14,7 +14,7 @@ python3 -B $R/pkg/check/bsppkg.py verify $R/pkg | tail -2
 $R/pkg/bsp.sh --selftest | grep -v '^OK' ; echo "selftest exit ${PIPESTATUS[0]}"
 go() {   # NAME LIMIT [env words]: one hidden start through bsp.sh, own run + save folder
   local n=$1 s=$2; shift 2
-  env BSP_RUN_DIR=$R/$n BSP_SAVE_DIR=$R/$n/save G64_LIMIT=$s "$@" nice -n 10 timeout $((s + 90)) xvfb-run -a -s "-screen 0 1280x720x24" $R/pkg/bsp.sh > $R/$n.txt 2>&1
+  env BSP_RUN_DIR=$R/$n BSP_SAVE_DIR=$R/$n/save G64_LIMIT=$s "$@" nice -n 10 timeout $((s + 90)) xvfb-run -a -n 200 -s "-screen 0 1280x720x24" $R/pkg/bsp.sh > $R/$n.txt 2>&1
   echo "$n: exit $?"; }
 [ -n "$M7_SKIP_IJN" ] || go ijn11 300 G64_ARGS="skipLogos skipTitle" G64_TEST="mission=IJN11;play=60;end=1"
 [ -n "$M7_SKIP_IJN" ] || python3 $X/clean/linux/boot/m5_check.py $R/ijn11/../ijn11.txt --play 60 --frames 780 | tail -1

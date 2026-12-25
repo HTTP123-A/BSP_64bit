@@ -9,6 +9,8 @@ __attribute__((weak)) void missile_map_install() {}
 __attribute__((weak)) void aam_lock_install() {}
 __attribute__((weak)) void hud_readouts_install() {}
 __attribute__((weak)) void torpedo_sight_install() {}
+__attribute__((weak)) void airgroup_install() {}           // L20.10: own/planes/airgroup.cpp (rows.mk BOOT_EXTRA); no-op if it does not compile here
+__attribute__((weak)) void airgroup_panel_install() {}     // own/menu/airgroup_panel.cpp
 __attribute__((weak)) void lua_scan_install() {}
 __attribute__((weak)) void capture_calls_install() {}
 __attribute__((weak)) void time_calls_install() {}             // clean/time_calls.cpp, count_calls.cpp: instruments, not on Linux yet

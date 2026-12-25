@@ -11,15 +11,6 @@ namespace bspe::pad {
 constexpr uint32_t kNotConnected = 1167;         // ERROR_DEVICE_NOT_CONNECTED, what XInputGetState returns for an empty slot
 constexpr int kTrigTol = 2, kThumbTol = 600;     // compare mode: the two reads are a few ms apart
 
-// writer: one XInputGetState result -> the snapshot slot
-inline void FromXInput(uint32_t rc, const XINPUT_STATE& x, PadState* p) {
-    *p = PadState{};
-    if (rc != ERROR_SUCCESS) return;
-    p->connected = 1; p->packet = x.dwPacketNumber; p->buttons = x.Gamepad.wButtons;
-    p->leftTrigger = x.Gamepad.bLeftTrigger; p->rightTrigger = x.Gamepad.bRightTrigger;
-    p->thumbLX = x.Gamepad.sThumbLX; p->thumbLY = x.Gamepad.sThumbLY; p->thumbRX = x.Gamepad.sThumbRX; p->thumbRY = x.Gamepad.sThumbRY;
-}
-
 // reader: seqlock read of one pad (retries; false = the writer was always busy, keep the last answer)
 inline bool Read(const InputSnapshot* s, uint32_t i, PadState* out) {
     SnapshotData d;
@@ -53,6 +44,5 @@ inline bool Same(uint32_t rcReal, const XINPUT_STATE& r, uint32_t rcSnap, const 
 }
 
 inline uint32_t PackVib(uint16_t left, uint16_t right) { return static_cast<uint32_t>(left) << 16 | right; }
-inline void UnpackVib(uint32_t v, XINPUT_VIBRATION* out) { out->wLeftMotorSpeed = static_cast<WORD>(v >> 16); out->wRightMotorSpeed = static_cast<WORD>(v & 0xFFFF); }
 
 }  // namespace bspe::pad

@@ -33,7 +33,7 @@ bsp_native_a40: $(O) o/k3_exe.o o/host_assets.o o/host_mmod.o o/host_hull.o $(LU
 # posix_k32_test: unit test of linux/posix_k32.h (plan P1; no guest, no oracle): ./posix_k32_test, and POSIX_K32_PLANT=cs_noop ./posix_k32_test --expect-fail
 posix_k32_test: $(NP)/posix_k32_test.cpp clean/linux/posix_k32.h
 	g++ -std=c++20 -O2 -g1 -Wall -pthread -o $@ $<
-# input_test: plan P2, SDL2 events -> DirectInput / XInput answers through the player's platform (xvfb-run -a ./input_test; NATIVE_INPUT_PLANT=key ... --expect-fail)
+# input_test: plan P2, SDL2 events -> DirectInput / XInput answers through the player's platform (xvfb-run -a -n 200 ./input_test; NATIVE_INPUT_PLANT=key ... --expect-fail)
 # L5: the window / message / grab layer (imports/linux/user_sdl.cpp) is part of the test; native_player.cpp is not (the test makes its own window)
 o/np_user_sdl.o: imports/linux/user_sdl.cpp imports/linux/user_sdl.h $(NP)/native_input.h
 	@mkdir -p o

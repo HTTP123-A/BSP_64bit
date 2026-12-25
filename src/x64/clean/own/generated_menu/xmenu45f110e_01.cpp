@@ -110,7 +110,7 @@ void EngineMovie_Stop(EngineMovie* self) {
     exe::Game_BuildLocalPlayerUnitLists(game2);
     struct { LuaObject part; u8 rest[16]; } luaObject_{};
     LuaObject& luaObject = luaObject_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject2_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     const bool isFunction = exe::LuaObject_IsFunction(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&g_E188A8->lua, &luaObject2), &luaObject, kText_luaStageInit));
     const bool yes = isFunction && g_E18680;

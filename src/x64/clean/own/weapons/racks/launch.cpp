@@ -5,6 +5,7 @@
 #include "../../shared/strings.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "saved_table.h"
+#include "../../fx/muzzle_blast.h"
 #include "../shell_kinds.h"
 #include "../scale_fire.h"
 #include "../realism.h"
@@ -293,6 +294,7 @@ void readTorpedoSetting(s32 id, CountedObject* fast) {
 void readShell(s32 id, CountedObject* object) {
     auto* const cls = reinterpret_cast<ShotClass*>(object);
     if (cls->kind < kArtilleryShell || cls->kind > 7) return;                  // shells: 4 as loaded, 5..7 after deriveRange (game_types.h kShellFirst..kShellLast)
+    if (fx::blast::mode()) fx::blast::remember(cls, 0);
     LuaValue globals, bullets, entry, shell;
     call(exe::fn::lua::globals, owners::game<u32>() + 0x1A0C, {&globals});
     call(exe::fn::lua::byName, &globals, {&bullets, "Bullets"});
@@ -306,11 +308,14 @@ void readShell(s32 id, CountedObject* object) {
         call(exe::fn::lua::byName, &shell, {&value, key});
         return static_cast<double>(callFloat(exe::fn::scriptArgs::toNumber, &value));
     };
+    const double calibre = number("CalibreMm");
+    if (fx::blast::mode()) fx::blast::remember(cls, static_cast<float>(calibre));
+    if (!damage_model::settings().enabled) return;
     LuaValue kind;
     call(exe::fn::lua::byName, &shell, {&kind, "Kind"});
     damage_model::Shell s;
     s.kind = damage_model::kindNamed(call<const char*>(exe::fn::lua::text, &kind));
-    s.calibre = number("CalibreMm"), s.mass = number("MassKg"), s.pen0 = number("PenMm0"), s.fuse = number("FuseDelay"), s.v0 = number("V0");
+    s.calibre = calibre, s.mass = number("MassKg"), s.pen0 = number("PenMm0"), s.fuse = number("FuseDelay"), s.v0 = number("V0");
     if (!(s.v0 > 0)) s.v0 = cls->speed;                                          // old overlay without Shell.V0: the speed of the class
     if (damage_model::remember(cls, s))
         x32::glog("damage model: bullet %d %s %.0f mm %.0f kg pen %.0f mm fuse %.3f s V0 %.0f", id, damage_model::kKindNames[s.kind], s.calibre, s.mass, s.pen0, s.fuse, s.v0);
@@ -381,7 +386,7 @@ CountedClass* classOfId(CountedClass* out, s32 id) {                      // nul
         if (::scale_fire::settings().shells) readFamily(id, cls);
         if (realism::settings().any() || sub_realism::settings().any()) readRealismTables();
         if (realism::settings().torpedoSettings) readTorpedoSetting(id, cls);
-        if (damage_model::settings().enabled) readShell(id, cls);
+        if (damage_model::settings().enabled || fx::blast::mode()) readShell(id, cls);
         if (damage_model::settings().enabled && reinterpret_cast<ShotClass*>(cls)->kind == kTorpedoShot) damage_model::rememberTorpedo(classAt, id);   // slice 5: warhead
         if (shell_trails::settings().enabled) readTrail(id, cls);
         if (flak_splash::settings().enabled) readFlakSplash(id, cls);

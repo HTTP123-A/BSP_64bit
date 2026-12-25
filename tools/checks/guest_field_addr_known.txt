@@ -60,7 +60,7 @@ mission/objectives.cpp:159: via local objective: for (const Ref<Unit> unit : uni
 mission/record_assign_provisional.cpp:60: via local child_A0: if (child_A0 && call<s32>(imported(game::exe::var::imports::interlockedDecrement), 0, {&child_A0->field_4}) == 0) callVirtual(child_A0, 0);
 mission/scoring_combat.cpp:186: via local shooter: const u32 gunner = (&shooter->commander)[call<s32>(exe::fn::mission::weaponSlot, shot->kind.get())];
 mission/support_sites_build_with_icons.cpp:62: via local unit: auto* from = &unit->sites;
-mission/warnings.cpp:214: via local effect: if (_InterlockedDecrement(reinterpret_cast<long*>(&effect->users)) == 0) callVirtual(effect, 0);
+mission/warnings.cpp:218: via local effect: if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&effect->users)) == 0) callVirtual(effect, 0);
 net/multi_chat_screen_add_message.cpp:118: via local child_02: auto* string10 = as<String>(&child_02->field_8.characters);
 net/multi_chat_screen_add_message.cpp:153: via local child_04: auto* string11 = &child_04->field_8;
 net/multi_session_browser_screen_join_session.cpp:44: via local child_207C: std::memcpy(&child_207C->field_974, sessionSearchResult.options, 36u);
@@ -85,8 +85,8 @@ planes/native_vector_10_push_back.cpp:29: via Ref member self->field_0: auto* ob
 render/renderer_draw_debug_sphere_records.cpp:77: via local child_0: auto* object2 = as<Object_6>(&child_0->items_0[value2]);
 render/renderer_draw_debug_sprite_records.cpp:67: via local child_0: auto* object2 = as<Object_11>(&child_0->items_0[value]);
 render/renderer_draw_debug_sprite_records.cpp:102: via local child_02: auto* p = as<s32>(&child_02->items_0[value]);
-scene/mesh.cpp:119: via local used: if (_InterlockedDecrement(reinterpret_cast<long*>(&used->users)) == 0) callVirtual(used.get(), 0);
-scene/resources.cpp:135: via local resource: _InterlockedIncrement(reinterpret_cast<long*>(&resource->users));
+scene/mesh.cpp:133: via local used: if (_InterlockedDecrement(reinterpret_cast<WinLong*>(&used->users)) == 0) callVirtual(used.get(), 0);
+scene/resources.cpp:135: via local resource: _InterlockedIncrement(reinterpret_cast<WinLong*>(&resource->users));
 scene/resources.cpp:169: via local owner: findType(&owner->byType, &self->place, &type);
 scene/resources.cpp:172: via local owner: if (!self->place.tree || self->place.tree.get() != &owner->byType) complain();
 scene/step_jobs.cpp:39: via local pose: callRegisters(exe::fn::math::invertAffine, &pose->inverse, &pose->world);   // fastcall: out, world

@@ -35,7 +35,7 @@ NATIVE_VIDEO=headless NATIVE_GPU=A40 $PLANT timeout 900 nice -n 19 setarch -R ./
 grep -E '^native:|^serve: [0-9]+ frames reached|^INFRA' run_gpu.txt | cut -c1-260; \$PY clean/linux/native_player/native_check.py run_gpu.txt $EXPECT
 if [ -z "$EXPECT" ]; then
   echo "== xvfb (SDL2 window, lavapipe)"
-  NATIVE_GPU=llvmpipe NATIVE_PPM=xvfb_first_frame.ppm timeout 900 xvfb-run -a -s '-screen 0 1280x720x24' nice -n 19 setarch -R ./bsp_native serve > run_xvfb.txt 2>&1
+  NATIVE_GPU=llvmpipe NATIVE_PPM=xvfb_first_frame.ppm timeout 900 xvfb-run -a -n 200 -s '-screen 0 1280x720x24' nice -n 19 setarch -R ./bsp_native serve > run_xvfb.txt 2>&1
   grep -E '^native: (boot|first|end)|^INFRA' run_xvfb.txt | cut -c1-260; \$PY clean/linux/native_player/native_check.py run_xvfb.txt
 fi
 A40

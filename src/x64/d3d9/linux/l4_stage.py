@@ -17,7 +17,7 @@ def closure(files):
                 if os.path.isfile(p): todo.append(p); break
     return seen
 roots = glob.glob('d3d9/*.cpp') + glob.glob('d3d9/linux/*') + glob.glob('tests/d3d9/linux/*') + ['tests/d3d9/pic_dump.cpp'] + glob.glob('renderer/linux/*.*') + ['clean/linux/r4null.cpp', 'clean/own/exe/addresses.h', 'clean/linux/r4null_expected.txt',
-        'renderer/r4core.cpp', 'renderer/r4dll.cpp', 'renderer/linux/r4api_linux.cpp', 'clean/linux/native_player/gpu_pick.h', 'clean/linux/native_player/render_vulkan.cpp', 'renderer/r4session.cpp', 'renderer/linux/wrl/client.h'] + glob.glob('renderer/src/host_dx11/**/*.*', recursive=True) + glob.glob('renderer/src/shared/*.*') \
+        'renderer/r4core.cpp', 'renderer/r4dll.cpp', 'renderer/linux/r4api_linux.cpp', 'clean/linux/native_player/gpu_pick.h', 'clean/linux/native_player/render_vulkan.cpp', 'renderer/r4session.cpp', 'renderer/linux/wrl/client.h', 'renderer/rt_vk/rt_vk.cpp', 'renderer/rt_vk/rt_shade.comp'] + glob.glob('renderer/src/host_dx11/**/*.*', recursive=True) + glob.glob('renderer/src/shared/*.*') \
         + glob.glob('clean/gen_src/modules/ocean/**/*.*', recursive=True)
 files = closure(roots) | {os.path.abspath(r) for r in roots if os.path.isfile(r)}
 with open(sys.argv[1], 'w', newline='\n') as o:

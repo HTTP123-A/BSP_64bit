@@ -71,6 +71,10 @@ inline u32& deleteCriticalSection() { return variable<u32>(0xCE2214); }   // imp
 inline u32& getSystemMetrics() { return variable<u32>(0xCE230C); }   // import slot
 inline u32& getDoubleClickTime() { return variable<u32>(0xCE2308); }   // import slot
 }  // namespace imports
+namespace image {
+inline u32& rdataFirst() { return variable<u32>(0xCE2000); }   // first byte of .rdata (the import table): the class tables of the game lie in [rdataFirst, rdataEnd)
+inline u32& rdataEnd() { return variable<u32>(0xE07B24); }   // end of the class tables in .rdata (fix2010 airgroup_panel: a unit whose table is outside is no unit)
+}  // namespace image
 namespace menus {
 inline u32& main() { return variable<u32>(0xE198AC); }   // (pointer)
 inline u32& network() { return variable<u32>(0xE198B4); }   // (pointer)

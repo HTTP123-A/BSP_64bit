@@ -268,7 +268,7 @@ def selftest(d):
         ('a feature row 960 that is not kept', {'defs': {**d['defs'], 960: ('PlantFeatureFx', [], [])}}, 'Effects[960] "PlantFeatureFx" is in the feature range but not kept'),
         ('a C++ row range that holds reserved rows (1143)', {'more cpp': {'plant.h': 'constexpr int kFirstEffect = 1140, kLastEffect = 1143;\n'}}, '"number 1143" is not in effects.lua'),
         ('a feature takes another feature\'s reserved row (1131)', {'more cpp': {'src/x64/clean/own/ships/plant_team.h': 'constexpr int kHoseRow = 1131;\n'}}, 'Effects[1131] (src/x64/clean/own/ships/plant_team.h) is in the block of fx/fire_fx'),
-        ('a row in no block (1155)', {'more cpp': {'src/x64/clean/own/fx/plant_fx.h': 'constexpr int kPlantRow = 1155;\n'}}, 'Effects[1155] (src/x64/clean/own/fx/plant_fx.h) is in no block'),
+        ('a row in no block (1110)', {'more cpp': {'src/x64/clean/own/fx/plant_fx.h': 'constexpr int kPlantRow = 1110;\n'}}, 'Effects[1110] (src/x64/clean/own/fx/plant_fx.h) is in no block'),
         ('a flak_splash row 1061 that is not kept', {'defs': {**d['defs'], 1061: ('PlantFlakSplash', ['flaksplash/plant.pes'], [])}}, 'Effects[1061] "PlantFlakSplash" is in the feature range but not kept')]
     original = set(judge(d)[0])
     ok = True

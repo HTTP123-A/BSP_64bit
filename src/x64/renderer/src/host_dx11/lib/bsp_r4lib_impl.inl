@@ -38,7 +38,8 @@ bool Init(const InitDesc& d) {
     if (g_v.oceanV5SplashFoam) H->reserved[r7s::kHostCapsIndex] |= splash::kHostCapSplashFoam;   // V6 22/12: splash foam seeds (bsp_r4host_wake.inl wakeh::onSplash)
     if (hdecal::on()) H->reserved[r7s::kHostCapsIndex] |= hulldecal::kHostCapHullDecals;   // hull damage decals (bsp_r4host_hulldecal.inl)
     if (g_v.nightLights) H->reserved[r7s::kHostCapsIndex] |= nl::kHostCapNightLight;   // night lights 22/12 (bsp_r4host_night.inl)
-    H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: GPU flags (bsp_r4host_flags.inl); B20.8: the linked-in renderer of boot.exe says so too
+    if (flagsh::init()) H->reserved[r7s::kHostCapsIndex] |= flagpk::kHostCapFlags;   // vflag: GPU flags (bsp_r4host_flags.inl); B20.8: the linked-in renderer of boot.exe says so too
+    else Log("flags: GPU flag pass NOT available on this device / shader cache: the game keeps its own cloth flags");   // L20.10: no cap without a ready pass
     fphost::tryOpen();   // frame packet "Local\bsp_fp_<own pid>": + fp::kHostCapFramePacket only if a caller made it
     H->hostPid = GetCurrentProcessId(); H->hostReady = 1;
     #ifdef _WIN32

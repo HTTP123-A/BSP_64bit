@@ -104,7 +104,6 @@ inline const Region* Find(const Ctx& c, u32 a, int n) {
     for (int i = 0; i < n; ++i) if (a - c.reg[i].lo < c.reg[i].hi - c.reg[i].lo) return &c.reg[i];
     return nullptr;
 }
-inline u32 WatchBytes(const Ctx& c) { u32 n = 0; for (int i = 0; i < c.nwatch; ++i) n += c.reg[i].hi - c.reg[i].lo; return n; }
 
 // game memory read, SEH guarded (0 when unreadable)
 inline u32 Rd32(u32 a) { u32 v = 0; ++::ultra::t_safeProbe; __try { v = *reinterpret_cast<volatile const u32*>(static_cast<uintptr_t>(a)); } __except (EXCEPTION_EXECUTE_HANDLER) {} --::ultra::t_safeProbe; return v; }

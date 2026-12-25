@@ -377,6 +377,8 @@ fn	0x72AA80	effect::moveEffect	-	lifted
 fn	0x42C3D0	effect::shakeCamera	-	lifted	
 fn	0x72B740	effect::lockOwner	-	lifted	the critical section of the effects
 var	0xCE2218	imports::enterCriticalSection	u32		import slot
+var	0xCE2000	image::rdataFirst	u32		first byte of .rdata (the import table): the class tables of the game lie in [rdataFirst, rdataEnd)
+var	0xE07B24	image::rdataEnd	u32		end of the class tables in .rdata (fix2010 airgroup_panel: a unit whose table is outside is no unit)
 var	0xCE2210	imports::leaveCriticalSection	u32		import slot
 var	0xCE2154	imports::initializeCriticalSectionAndSpinCount	u32		import slot
 var	0xCE2214	imports::deleteCriticalSection	u32		import slot
@@ -35894,7 +35896,6 @@ var	0xCE1FC8	rdata::rdata_CE1FC8	-	-	? auto: no name
 var	0xCE1FD0	rdata::rdata_CE1FD0	-	-	? auto: no name
 var	0xCE1FD4	rdata::rdata_CE1FD4	-	-	? auto: no name
 var	0xCE1FD8	rdata::rdata_CE1FD8	-	-	? auto: no name
-var	0xCE2000	import::advapi32_FreeSid	-	-	? auto: import table
 var	0xCE2004	import::advapi32_AllocateAndInitializeSid	-	-	? auto: import table
 var	0xCE203C	import::advapi32_CryptReleaseContext	-	-	? auto: import table
 var	0xCE2040	import::advapi32_CryptGenRandom	-	-	? auto: import table

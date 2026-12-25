@@ -12,7 +12,10 @@ struct EGrp { std::string name; std::vector<int> g, e; };
 struct EWave { std::string bank; u32 index, weight; }; struct ESet { u32 prop; std::vector<EWave> w; };
 struct Voice { u32 ch = 0; bool in = false; float vol = 1, pitch = 1; };
 struct EInst { int def; bool info, playing = false, paused = false; float vol = 1, pitch = 0, pos[3] = {}, vel[3] = {}; std::vector<float> par; std::vector<u32> held; std::vector<std::vector<Voice>> v; u32 group = 0; float rvol = 1, roct = 0, cut = 0; u32 dsp = 0; double t = 0; bool began = false, sounded = false; int quiet = 0; u32 self = 0, aaLp = 0; float aaCut = 0; bool aaOn = false; bool active() { for (auto& l : v) for (Voice& x : l) if (x.ch) return true; return false; } };
-struct Project { u32 obj = 0; std::string name, dir; std::vector<EGrp> g; std::vector<int> top; std::vector<EDef> e; std::vector<std::array<float, 15>> prop; std::vector<ESet> set; std::map<std::string, u32> bank; std::map<u32, int> grpObj; } P_;
+// fix2010 (23.12, review_b2010 item 3/6): e and set are deques. find_event appends an alias ("event~tag", SFX_1223) after the project is loaded, while
+// callers hold EDef& / ESet& into them (ev_get, load_banks, the event update); a vector moved its elements on growth (use after free). A deque's
+// push_back keeps every element where it is.
+struct Project { u32 obj = 0; std::string name, dir; std::vector<EGrp> g; std::vector<int> top; std::deque<EDef> e; std::vector<std::array<float, 15>> prop; std::deque<ESet> set; std::map<std::string, u32> bank; std::map<u32, int> grpObj; } P_;
 std::map<u32, EInst> g_ev; u32 g_nev, g_vtProj, g_vtGrp; float g_ear[3];
 const u32 EVT = 0xED000000u, PAR = 0xEE000000u;   // instance = EVT + 32 * n, its parameters PAR + 32 * n + index
 

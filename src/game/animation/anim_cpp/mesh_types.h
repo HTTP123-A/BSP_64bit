@@ -105,7 +105,6 @@ struct SkinModel {                   // a model with bones: a Model up to +184
 static_assert(offsetof(SkinModel, boneNodes) == 0x184 && offsetof(SkinModel, boneMatrices) == 0x190);
 
 // ------------------------------------------------------------------------------------------------ game functions
-inline void* allocateModel() { return game::nativeModelPoolAllocateCanonicalSlot(); }                                          // pool slot, nullptr = none
 inline Model* constructModel(void* memory, const NativeString* name) { return game::generatedModelConstruct<Model*>(memory, name); }
 inline void setModelMesh(Model* model, uint32_t value, Mesh* mesh, float from, float to) { game::generatedModelSetGeometry(model, value, mesh, from, to); }   // takes a reference; -1 = leave the distance
 inline void setNodeParent(Model* node, void* parent) { game::nodeSetParent(node, parent); }
@@ -131,7 +130,6 @@ inline Colour4* materialDiffuse(const void* material, int32_t index) { return ga
 // the render device: creates declarations and streams, each with one reference
 inline void* renderDevice() { return global<Ptr32<void>>(game::kRenderDevice); }
 inline RefCounted* vertexDeclaration(const NativeString* fileName) { return vcall<RefCounted*, 0x38>(renderDevice(), fileName); }
-inline VertexStream* createVertexStream(uint32_t count, uint32_t flags, RefCounted* declaration) { return vcall<VertexStream*, 0x5C>(renderDevice(), count, flags, declaration); }
 inline IndexStream* createIndexStream(uint32_t count, uint32_t flags, uint32_t format) { return vcall<IndexStream*, 0x60>(renderDevice(), count, flags, format); }
 
 }  // namespace anim

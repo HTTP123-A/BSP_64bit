@@ -7,11 +7,13 @@
 #   PASS = the carrier was seen as the player's, the preset went on at the start, a launch all queued squadrons, an in-battle change rearmed
 #   (a "rearming, ready in" line) and a rearming slot was seen "rearm m:ss" then airborne later, no STOP. Log: out/w4060/AG_<RUN>/guest64.log
 main() {
-G=$(cd "$(dirname "$0")/../.." && pwd); cd "$G" || exit 2; export G; PK=${1:?package dir}; M=${2:-win4060}; RUN=${3:-RUN}; MIS=${4:-JM07}; H=tools/win4060; N=AG_$RUN; O=out/package_test; T=$O/ag_pkg_$RUN; mkdir -p $O out/w4060
+G=$(cd "$(dirname "$0")/../.." && pwd); cd "$G" || exit 2; export G; PK=${1:?package dir}; M=${2:-win4060}; RUN=${3:-RUN}; MIS=${4:-JM07}; H=tools/win4060; N=AG_$RUN; O=out/package_test; T=${AG_PKG_TMP:-$O}/ag_pkg_$RUN; mkdir -p $O out/w4060
 python -B tools/airgroup/layout_stage.py >/dev/null || exit 2
-rm -rf "$G/${T:?}"; cp -r "$PK" "$T" || exit 2
+rmT() { case "$T" in /*|?:*) rm -rf "${T:?}";; *) rm -rf "$G/${T:?}";; esac; }
+rmT; mkdir -p "$(dirname "$T")"; cp -r "$PK" "$T" || exit 2
 mkdir -p "$T/BSP64/user/interface"; cp out/airgroup_stage/overlay/interface/gui_support_full.lua "$T/BSP64/user/interface/"
-INI="$T/BSP64/bin/config/game/bsp_ultra.ini"; grep -q '^\[airgroup\]' "$INI" || { echo "no [airgroup] in $INI (package without the module?)"; exit 2; }
+INI="$T/BSP64/bin/bsp_ultra.ini"; [ -f "$INI" ] || INI="$T/BSP64/bin/config/game/bsp_ultra.ini"   # g6 package layout (pack_player.py): bin\bsp_ultra.ini
+grep -q '^\[airgroup\]' "$INI" || { echo "no [airgroup] in $INI (package without the module?)"; rmT; exit 2; }
 sed -i 's/^\[airgroup\]$/[airgroup]\ntest_actions=30:2,60:20,100:3,110:20,130:11/' "$INI"
 echo "airgroup $(sha256sum < "$INI" | cut -c1-16)" >> "$T/SHA256.txt"
 STEPS="until:profile: screen open:120;w:2;key:13;until:signed in as:30;w:4;key:13;until:MISSION start:120;w:5;key:13;w:3;key:13;w:${AG_WAIT:-360};end"
@@ -26,6 +28,6 @@ grep -aq "rearming, ready in" $L || w="$w no rearm in battle;"
 grep -aq "PANEL .*rearm [0-9]" $L || w="$w panel never showed a rearm;"
 case "$V" in *STOP*|*CRASH*) w="$w runner: $V";; esac
 echo "AIRGROUP $([ -z "$w" ] && echo PASS || echo FAIL) $(basename "$PK") |${w:- presets, launch all, rearm hold seen} | runner: $V | log $L"
-rm -rf "$G/${T:?}"
+rmT
 }
 main "$@"

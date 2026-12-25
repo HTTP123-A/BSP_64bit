@@ -1021,7 +1021,7 @@ void ShipExplosion_LoadGlobals() {
     LuaObject& luaObject4 = luaObject4_.part;
     struct { LuaObject part; u8 rest[16]; } luaObject5_{};
     LuaObject& luaObject5 = luaObject5_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject6_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject6_{};
     LuaObject& luaObject6 = luaObject6_.part;
     g_E187C8 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject6), &luaObject5, kText_DeviceExplosionChanceDistMul), &luaObject4, 2));
     exe::LuaObject_Destruct(&luaObject6, exe::LuaObject_Destruct(&luaObject5, exe::LuaObject_Destruct(&luaObject4, 0)));

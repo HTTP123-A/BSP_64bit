@@ -1115,20 +1115,6 @@ enum : u32 {
     X_BOTTASK_TORPEDO_SET_STATE = ::game::exe::fn::network::BotTaskTorpedo_SetState,      // thiscall(task, state*), ret 4
     G_TORPEDO_ENTRY_FLAG = ::game::exe::var::ai::squadronsStayValue,             // byte
 };
-// 0x9C7FF0 BSP_BotTaskDiveBomb_DumpRemainingRounds (thiscall t): tha het [424h] qua 0x7BBBA0 neu [u+72Ch].vt[38h]();
-// [424h] = 0; tail vt[8] cua trang thai [310h].
-template <class E> inline u32 bot_dive_bomb_dump_rounds_9c7ff0(E& e, u32 t) {
-    const u32 u = e.r32(t + 0x3FC);
-    if (u != 0 && (call_i(e, vfn(e, u + 0x72C, 0x38), u + 0x72C, {}) & 0xFF) != 0 && (i32)e.r32(t + 0x424) > 0) {
-        do {
-            call_v(e, X_UNIT_REQUEST_ORDNANCE_RELEASE, e.r32(t + 0x3FC), {});
-            e.w32(t + 0x424, e.r32(t + 0x424) - 1);
-        } while ((i32)e.r32(t + 0x424) > 0);
-    }
-    const u32 c = e.r32(t + 0x310);
-    e.w32(t + 0x424, 0);
-    return c != 0 ? call_i(e, vfn(e, c, 8), c, {}) : 0u;
-}
 // 0x7B6C00 BSP_BotStateRocketGoTowards_Ready (thiscall s) -> eax = byte[20h] && 2*cls[188h] + a[38h] > [18h]
 template <class E> inline u32 bot_rocket_go_towards_ready_7b6c00(E& e, u32 s) {
     if (e.r8(s + 0x20) == 0) return 0;
@@ -1158,48 +1144,6 @@ template <class E> inline void bot_torpedo_choose_entry_9d3f60(E& e, u32 t) {
         return;
     }
     bot_switch_state(e, t, e.r8(t + 0x529) != 0 ? t + 0x710 : t + 0x6B4);
-}
-
-// ------------------------------------------------------------------ dieu phoi harness (fn 52..)
-template <class E>
-inline int weapon_call_more(int fn, E& e, u32 self, const u32* a, int n, u32* eax, float* st0) {
-    (void)st0;
-    (void)eax;
-    auto U = [&](int i) { return i < n ? a[i] : 0u; };
-    auto F = [&](int i) { return fbits(U(i)); };
-    switch (fn) {
-    case 52: gun_set_barrel_reload_timer_72cf00(e, self, U(0), F(1), U(2)); return 0;
-    case 53: gun_spawn_shot_and_effects_72f830(e, self, U(0), U(1), U(2), U(3)); return 0;
-    case 54: *st0 = unit_rate_expected_damage_95eb40(e, self, U(0)); return 0;
-    case 55: rocket_air_step_80a000(e, self, F(0)); return 0;
-    case 56: unit_apply_gun_aim_msg_959c20(e, self, U(0)); return 0;
-    case 57: unit_gunnery_ai_tick_864fe0(e, self, F(0)); return 0;
-    case 58: *eax = bullet_block_6e7c40(self); return 0;
-    case 59: *st0 = bullet_weapon_scale_6e7c90(e, self); return 0;
-    case 60: *st0 = pilot_aim_throw_mul_999610(e, self); return 0;
-    case 61: *eax = bot_task_flikflak_name_9bb9f0(); return 0;
-    case 62: *st0 = gunbot_default_slot24_72bcb0(); return 0;
-    case 63: *eax = weapon_director_fire_target_71f150(e, self); return 0;
-    case 64: *eax = weapon_director_detected_target_835840(e, self); return 0;
-    case 65: *eax = device_class_registry_clear_442170(e); return 0;
-    case 66: *eax = hud_weapon_group_engaged_518f30(e, self); return 0;
-    case 67: *eax = weapon_kind_is_artillery_6d1e50(self); return 0;
-    case 68: weapon_director_set_avoidance_720e50(e, self, U(0), U(1), U(2)); return 0;
-    case 69: firing_gun_registry_unwind_7b98a0(e, self); return 0;
-    case 70: *eax = weapon_director_active_target_71eda0(e, self); return 0;
-    case 71: weapon_director_clear_all_slots_720ca0(e, self); return 0;
-    case 72: *eax = gunbot_angle_within_tol_6dee40(F(0), F(1), F(2)); return 0;
-    case 73: *eax = gunbot_construct_ballistic_8fefd0(e, self); return 0;
-    case 74: *eax = set_torpedo_boat_input_contexts_689fe0(e); return 0;
-    case 75: hud_bomber_observer_released_5190a0(e, self, U(0)); return 0;
-    case 76: *eax = unit_aim_msg_accepts_device_954210(e, self, U(0), U(1)); return 0;
-    case 77: bot_dive_bomb_dump_rounds_9c7ff0(e, self); return 0;
-    case 78: *eax = bot_rocket_go_towards_ready_7b6c00(e, self); return 0;
-    case 79: *eax = bot_task_make_rocket_7b7fd0(e, self, U(0)); return 0;
-    case 80: bot_torpedo_choose_entry_9d3f60(e, self); return 0;
-    //@@DISPATCH
-    default: return 1;
-    }
 }
 
 }  // namespace weapon

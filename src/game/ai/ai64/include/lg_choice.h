@@ -24,15 +24,6 @@ struct ChoiceAnswer { uint32_t state, unit; float score; uint8_t flag, _pad[3]; 
 #pragma pack(pop)
 static_assert(sizeof(ChoiceHdr) == 40 && sizeof(ChoiceRow) == 20 && sizeof(ChoiceGun) == 48 && sizeof(ChoiceOutHdr) == 32 && sizeof(ChoiceAnswer) == 16, "lg_choice.h layouts");
 
-// number of guns of a well-formed question, 0 = refuse it
-inline uint32_t ChoiceGuns(const uint8_t* p, uint32_t size) {
-    ChoiceHdr h;
-    if (size < sizeof h) return 0;
-    std::memcpy(&h, p, sizeof h);
-    if (h.magic != kChoiceMagic || h.rows > kChoiceMaxRows || h.guns > kChoiceMaxGuns ||
-        size - sizeof h < uint64_t(h.rows) * sizeof(ChoiceRow) + uint64_t(h.guns) * sizeof(ChoiceGun)) return 0;
-    return h.guns;
-}
 }  // namespace lg
 
 #ifdef BSP_CHOICE_HOST                                // BSP.exe only
@@ -81,25 +72,5 @@ public:
         return a;
     }
 };
-// p = payload of OP_AI64_CHOICE_IN, guns = ChoiceGuns(p), dst = room for ChoiceOutHdr + guns x ChoiceAnswer
-inline void AnswerChoices(const uint8_t* p, uint32_t guns, uint8_t* dst) {
-    lg::ChoiceHdr h{};
-    if (guns) std::memcpy(&h, p, sizeof h);
-    struct Work { const lg::ChoiceHdr& h; const uint8_t* rows; uint32_t guns; uint8_t* out; uint32_t ns; } work{h, p + sizeof h, guns, dst + sizeof(lg::ChoiceOutHdr), 0};
-    if (guns) std::memset(work.out, 0, guns * sizeof(lg::ChoiceAnswer));
-    const wacc::FrameWait f = wacc::ReadFrame(h.frame, h.waitUs, [](const w64::World& world, void* ctx) {
-        Work& w = *static_cast<Work*>(ctx);
-        const auto start = std::chrono::steady_clock::now();
-        const ChoiceTable table(world, w.h, w.rows);
-        const uint8_t* const gunsAt = w.rows + size_t(w.h.rows) * sizeof(lg::ChoiceRow);
-        for (uint32_t i = 0; i < w.guns; ++i) {
-            const lg::ChoiceAnswer a = table.Answer(ReadAt<lg::ChoiceGun>(gunsAt, i));
-            std::memcpy(w.out + i * sizeof a, &a, sizeof a);
-        }
-        w.ns = uint32_t(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now() - start).count());
-    }, &work);
-    const lg::ChoiceOutHdr o{lg::kChoiceMagic, guns, h.step, f.result, f.haveFrame, f.waitedUs, work.ns, 0};
-    std::memcpy(dst, &o, sizeof o);
-}
 }  // namespace ai64
 #endif

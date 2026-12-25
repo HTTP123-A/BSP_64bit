@@ -31,7 +31,65 @@ ROWS = [
     ('Next shell kind', 'IC_SHELL_CYCLE', 'KC_B', 48),            # branch scale_cpp (21.12): only when Inputs.lua has the row (WoWs: ammo type)
     ('Star shell', 'IC_STAR_SHELL', 'KC_L', 38),                  # branch vlight (22.12, fx/night_light.cpp): only when Inputs.lua has the row
     ('Searchlight', 'IC_SEARCHLIGHT', 'KC_O', 24),                # branch vlight: the own ship's searchlight on / off
+    ('Air group preset 1', 'IC_AG_PRESET_1', 'KC_F5', 63),        # fix2311: the carrier air group panel (menu/airgroup_panel.cpp); rows from AG_ACTIONS
+    ('Air group preset 2', 'IC_AG_PRESET_2', 'KC_F6', 64),
+    ('Air group preset 3', 'IC_AG_PRESET_3', 'KC_F7', 65),
+    ('Air group launch all', 'IC_AG_LAUNCH_ALL', 'KC_F8', 66),
 ]
+# ---- fix2311 (23.12): the keys of the carrier air group panel (src/x64/clean/own/menu/airgroup_panel.cpp). The first version read F5..F8 with
+# GetAsyncKeyState, which the 64-bit exe does not import ("GetProcAddress user32!GetAsyncKeyState: not there"): the keys did nothing. Now they
+# are input actions like the Support Manager's own (IG_INGAMEALWAYS). Numbers: unnamed in the stock Inputs.lua and no exe call of
+# input::wasPressed / isHeld / wasReleased / wentDown / actionRepeats with them (capstone scan of bsp_hybrid.exe 23.12: 104..110 free).
+# Preset 1..3 and launch all are Controls menu rows (ROWS); the saves are Shift + the preset's built-in key (a menu row has one key, no Shift),
+# not rows of the menu. airgroup_panel.cpp names the same numbers (check_airgroup).
+AG_PANEL = os.path.join(REPO, 'src', 'x64', 'clean', 'own', 'menu', 'airgroup_panel.cpp')
+def _kb(key, shift=None):
+    if shift is None: return '{ ["press"] = { IDT_KEYBOARD, %s }, },' % key
+    return '{ ["press"] = { IDT_KEYBOARD, %s }, ["and"] = { { IDT_KEYBOARD, %s }, }, },' % (key, shift)
+AG_ACTIONS = [   # (name, number, keyboard inputs)
+    ('IC_AG_PRESET_1', 104, [_kb('KC_F5')]), ('IC_AG_PRESET_2', 105, [_kb('KC_F6')]), ('IC_AG_PRESET_3', 106, [_kb('KC_F7')]),
+    ('IC_AG_SAVE_1', 107, [_kb('KC_F5', 'KC_LSHIFT'), _kb('KC_F5', 'KC_RSHIFT')]),
+    ('IC_AG_SAVE_2', 108, [_kb('KC_F6', 'KC_LSHIFT'), _kb('KC_F6', 'KC_RSHIFT')]),
+    ('IC_AG_SAVE_3', 109, [_kb('KC_F7', 'KC_LSHIFT'), _kb('KC_F7', 'KC_RSHIFT')]),
+    ('IC_AG_LAUNCH_ALL', 110, [_kb('KC_F8')]),
+]
+AG_MARK = '-- keys_patch.py airgroup'
+def patch_inputs_airgroup(text):
+    if '[IC_AG_PRESET_1] =' in text: return text
+    n = nl(text)
+    m = re.search(r'(?m)^IC_MSL_ASM = 275[^\n]*\n', text)
+    if not m: sys.exit('keys_patch: Inputs.lua has no line IC_MSL_ASM = 275 (the anchor of the air group numbers)')
+    names = ''.join('%s = %d\t%s%s' % (ic, num, AG_MARK, n) for ic, num, _ in AG_ACTIONS)
+    text = text[:m.end()] + names + text[m.end():]
+    span = row_span(text, 'IC_MSL_CYCLE')
+    if not span: sys.exit('keys_patch: Inputs.lua has no row [IC_MSL_CYCLE] (the anchor of the air group rows)')
+    end = span[1] + (1 if text[span[1]:span[1] + 1] == ',' else 0)
+    rows = ''.join(n + '\t[%s] =\t%s%s\t{%s\t\t["comment"] = "%s",%s\t\t["groups"] = { IG_INGAMEALWAYS },%s\t\t["inputs"] = PlatformCompatibility(%s\t\t{%s%s\t\t},%s\t\t{}),%s\t},' % (
+        ic, AG_MARK, n, n, ic, n, n, n, n, ''.join('\t\t\t%s%s' % (i, n) for i in inputs), n, n) for ic, _, inputs in AG_ACTIONS)
+    return text[:end] + rows + text[end:]
+def check_airgroup(tables, panel=None):
+    """the air group actions: numbers unique in Inputs.lua, rows in IG_INGAMEALWAYS with their keys, and airgroup_panel.cpp asks the same numbers"""
+    out = []; inputs = code(tables['Inputs.lua']); known = constants(tables['Inputs.lua'])
+    by = {}
+    for k, v in known.items():
+        if k.startswith(('IC_', 'MP_')): by.setdefault(v, []).append(k)
+    for ic, num, ins in AG_ACTIONS:
+        if known.get(ic) != num: out.append('Inputs.lua: %s = %s, want %d' % (ic, known.get(ic), num)); continue
+        if len(by.get(num, [])) > 1: out.append('Inputs.lua: %d is %s' % (num, ', '.join(by[num])))
+        span = row_span(inputs, ic)
+        if not span: out.append('Inputs.lua: no row [%s]' % ic); continue
+        row = inputs[span[0]:span[1]]
+        if 'IG_INGAMEALWAYS' not in row: out.append('Inputs.lua %s: not in IG_INGAMEALWAYS (dead while the Support Manager shows)' % ic)
+        for i in ins:
+            if i not in row: out.append('Inputs.lua %s: input %s missing' % (ic, i))
+    src = open(AG_PANEL, encoding='utf-8').read() if panel is None else panel
+    want = {'kPresetAction': [104, 105, 106], 'kSaveAction': [107, 108, 109], 'kLaunchAllAction': [110]}
+    for name, nums in want.items():
+        m = re.search(r'constexpr u32 %s(?:\[3\])? = \{?([\d, ]+)\}?;' % name, src)
+        got = [int(x) for x in m.group(1).split(',')] if m else None
+        if got != nums: out.append('airgroup_panel.cpp %s = %s, the rows have %s' % (name, got, nums))
+    if re.search(r'\bGet(?:Async)?KeyState\s*\(', re.sub(r'//[^\n]*', '', src)): out.append('airgroup_panel.cpp calls GetAsyncKeyState / GetKeyState (no such import in the 64-bit exe)')
+    return out
 def rows_for(inputs):
     """the rows whose action Inputs.lua has (IC_SHELL_CYCLE comes with another branch)"""
     return [r for r in ROWS if re.search(r'\[%s\] =' % r[1], inputs)]
@@ -107,20 +165,23 @@ def patch_setup_air(text):
     return text[:g.end()] + members + text[g.end():]
 
 def patch_setup(text, rows_):
-    if MARK in text: return text
     n = nl(text)
+    rows_ = [r for r in rows_ if '\t\t\t{ "%s", { %s, }, },' % (r[0], r[1]) not in text]      # per row: tables patched before keep their rows (fix2311)
+    if not rows_: return text
     anchor = '\t\t\t{ "Sub decoy", { IC_SUB_DECOY, }, },' + n
     if anchor not in text: sys.exit('keys_patch: keyboardsetup.lua: the row "Sub decoy" is gone')
     rows = ''.join('\t\t\t{ "%s", { %s, }, },\t%s%s' % (name, ic, MARK, n) for name, ic, _, _ in rows_)
     text = text.replace(anchor, anchor + rows, 1)
     g = re.search(r'\t\[%d\] =%s\t\{%s' % (WEAPON_GROUP, re.escape(n), re.escape(n)), text)
     if not g: sys.exit('keys_patch: keyboardsetup.lua: Conflicts group %d not found' % WEAPON_GROUP)
-    members = ''.join('\t\t{ "%s", "%s" },\t%s%s' % (SEA, name, MARK, n) for name in [r[0] for r in rows_] + list(STOCK_SHIP_ROWS))
+    members = ''.join('\t\t{ "%s", "%s" },\t%s%s' % (SEA, name, MARK, n) for name in [r[0] for r in rows_] + list(STOCK_SHIP_ROWS)
+                      if '\t\t{ "%s", "%s" },' % (SEA, name) not in text)
     return text[:g.end()] + members + text[g.end():]
 
 def patch_presets(text, rows_):
-    if MARK in text: return text
     n = nl(text)
+    rows_ = [r for r in rows_ if '\t\t\t["%s"] = {' % r[0] not in text]
+    if not rows_: return text
     anchor = '\t["%s"] = {%s\t\t["inputSettings"] = {%s' % (SEA, n, n)
     if anchor not in text: sys.exit('keys_patch: controlpresets.lua: section %s not found' % SEA)
     rows = ''.join(('\t\t\t["%s"] = {\t%s%s\t\t\t\t[0] = {%s\t\t\t\t\t["deviceType"] = 0,%s\t\t\t\t\t["deviceIdx"] = 0,%s'
@@ -134,6 +195,7 @@ def add_toggle(text, anchor, row):
     return text[:i] + row + '  ' + MARK + nl(text) + '\t\t\t' + text[i:]
 
 def patched(tables):
+    tables = dict(tables, **{'Inputs.lua': patch_inputs_airgroup(tables['Inputs.lua'])})
     rows_ = rows_for(tables['Inputs.lua'])
     setup = patch_setup(tables['keyboardsetup.lua'], rows_)
     presets = patch_presets(tables['controlpresets.lua'], rows_)
@@ -293,12 +355,31 @@ def check_mslgroups(tables):
         if ic in MSL_ACTIONS and (SEA, name) not in groups.get(AIR_GROUP, []):
             out.append('%s / %s: not in the Conflicts group %d of the flight keys' % (SEA, name, AIR_GROUP))
     return out
+CLEAN_OWN = os.path.join(REPO, 'src', 'x64', 'clean', 'own')
+def check_keystate(files=None):
+    """game code (src/x64/clean/own) reads keys through the game's input actions, never GetAsyncKeyState / GetKeyState: the guest exe asks
+    GetProcAddress for them and the 64-bit host has no such import ("user32!GetAsyncKeyState: not there"), the Linux host's shim gives 0, and the
+    raw key ignores the Controls menu. The guest's own import (memory of import::user32_GetKeyState) is not a call of ours and is allowed.
+    files: {path: text} (a plant), else every .cpp / .h under CLEAN_OWN"""
+    if files is None:
+        files = {}
+        for root, _, fs in os.walk(CLEAN_OWN):
+            for f in fs:
+                if f.endswith(('.cpp', '.h')): files[os.path.join(root, f)] = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+    out = []
+    for path, text in files.items():
+        body = re.sub(r'/\*.*?\*/', '', re.sub(r'//[^\n]*', '', text), flags=re.S)
+        for m in re.finditer(r'(?<![\w:.>])(?:::)?(Get(?:Async)?KeyState)\s*\(', body):
+            out.append('%s:%d calls %s (no such import in the 64-bit exe; use an input action)' % (os.path.relpath(path, REPO), body.count('\n', 0, m.start()) + 1, m.group(1)))
+    return out
 def check(tables, mod_actions=None, fb=None):
     """the problems of a set of tables: a key bound twice in one group or a pair of groups; a mod action that the menu does not list"""
     if mod_actions is None: mod_actions = [ic for _, ic, _, _ in rows_for(tables['Inputs.lua'])]
     keys = defaults(tables['controlpresets.lua']); groups, pairs = conflicts(tables['keyboardsetup.lua']); rows = menu_rows(tables['keyboardsetup.lua'])
     problems = list(check_toggle(tables)) + check_rows(tables, mod_actions) + check_fallbacks(tables, fallbacks() if fb is None else fb)
     problems += check_mslgroups(tables)
+    problems += check_airgroup(tables)
+    problems += check_keystate()
     listed = {ic for ics in rows.values() for ic in ics}
     problems += ['%s is not a row of the Controls menu (not rebindable)' % ic for ic in mod_actions if ic not in listed]
     problems += ['%s / %s: a Conflicts row that the menu does not have' % m for ms in groups.values() for m in ms if m not in rows]
@@ -370,8 +451,19 @@ def main():
         caught('missile cycle not in planes', 'Inputs.lua', MSL_GROUPS, '{ IG_SHIP, IG_SUBMARINE, IG_BOMBER }', 'not in IG_PLANE')
         caught('no pad B', 'Inputs.lua', PAD_B, '{}', 'no pad input')
         caught('missile keys unseen in a plane', 'keyboardsetup.lua', '\t\t{ "%s", "Next missile type" },\t%s' % (SEA, AIR_MARK), '', 'flight keys')
+        # fix2311 plants: the panel asks another number / still reads raw keys; a save row out of IG_INGAMEALWAYS; a raw key read anywhere in own/
+        panel = open(AG_PANEL, encoding='utf-8').read()
+        if not any('kLaunchAllAction' in p for p in check_airgroup(after, panel.replace('kLaunchAllAction = 110;', 'kLaunchAllAction = 111;', 1))):
+            sys.exit('keys_check: FAIL the plant (air group panel number not the row\'s) was not caught')
+        if not any('GetAsyncKeyState' in p for p in check_airgroup(after, panel + '\nbool down(int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; }\n')):
+            sys.exit('keys_check: FAIL the plant (raw key in the air group panel) was not caught')
+        caught('air group save not in game', 'Inputs.lua', '["comment"] = "IC_AG_SAVE_2",\r\n\t\t["groups"] = { IG_INGAMEALWAYS }' if '\r\n' in after['Inputs.lua'] else
+               '["comment"] = "IC_AG_SAVE_2",\n\t\t["groups"] = { IG_INGAMEALWAYS }', '["comment"] = "IC_AG_SAVE_2", ["groups"] = { IG_MAINMENU }', 'IC_AG_SAVE_2: not in IG_INGAMEALWAYS')
+        planted = {os.path.join(CLEAN_OWN, 'menu', 'plant.cpp'): '// GetKeyState(1) in a comment is fine\nbool f() { return ::GetKeyState(VK_SHIFT) < 0 || GetAsyncKeyState(0x74); }\n',
+                   os.path.join(CLEAN_OWN, 'x.cpp'): 'u32 a = memory<u32>(game::exe::var::import::user32_GetKeyState);\n'}
+        if len(check_keystate(planted)) != 2: sys.exit('keys_check: FAIL the plant (GetKeyState / GetAsyncKeyState calls) gave %s' % check_keystate(planted))
         got = load_rule(after, fb, {(SEA, 'Smokescreen / Sub missile salvo'): 20, (SEA, 'Sub decoy'): 48})
-        msg += '; 15 plants caught; old save T/B taken -> Target lock %s, Next shell kind %s' % (got[(SEA, 'Target lock (crosshair)')], got.get((SEA, 'Next shell kind')))
+        msg += '; 19 plants caught; old save T/B taken -> Target lock %s, Next shell kind %s' % (got[(SEA, 'Target lock (crosshair)')], got.get((SEA, 'Next shell kind')))
     print(msg)
 
 if __name__ == '__main__':

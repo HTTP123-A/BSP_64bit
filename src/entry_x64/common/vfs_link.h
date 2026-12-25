@@ -40,6 +40,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "acq_rel.h"
 #include "../../shared/ipc/lg_ipc.h"   // lg::LgRec (16 B record header, lg_ipc v3)
 #include "../../shared/ipc/ops.h"      // op range registry
 
@@ -230,8 +231,8 @@ static_assert((kHintCap & (kHintCap - 1)) == 0 && (kDirMax & (kDirMax - 1)) == 0
 static_assert(kProbe <= kDirMax, "probe length");
 
 // ---- memory order helpers (x86 / x64: plain loads are acquire, plain stores are release; only the compiler must not reorder)
-inline uint32_t LoadAcquire(const volatile uint32_t* p) { const uint32_t v = *p; _ReadWriteBarrier(); return v; }
-inline void StoreRelease(volatile uint32_t* p, uint32_t v) { _ReadWriteBarrier(); *p = v; }
+using ::bspsync::LoadAcquire;    // acq_rel.h
+using ::bspsync::StoreRelease;
 
 // ---- key of a file / entry: FNV-1a 64 over the path (ASCII letters lower case, '/' as '\') + for an entry its offset.
 // The same function on both sides; BSP.exe rejects a hint whose key does not match its path (corrupt record).
@@ -314,14 +315,6 @@ inline bool HintPush(HintRing* r, const HintSlot& s) {
     StoreRelease(&r->writePos, w + 1);
     return true;
 }
-inline bool HintPop(HintRing* r, HintSlot* out) {
-    const uint32_t rd = r->readPos;
-    const uint32_t w = LoadAcquire(&r->writePos);
-    if (w == rd) return false;
-    memcpy(out, const_cast<const HintSlot*>(&r->items[rd & (kHintCap - 1)]), sizeof *out);
-    StoreRelease(&r->readPos, rd + 1);
-    return true;
-}
 // Fills a hint record. Returns false when the path does not fit (the caller counts hintsDropped).
 inline bool MakeHint(HintSlot* s, uint16_t op, uint16_t flags, uint32_t seq, const char* path, uint32_t pathBytes, uint64_t fileSize,
                      uint64_t writeTime, uint64_t entryOffset, uint32_t packedBytes, uint32_t entrySize) {
@@ -335,15 +328,6 @@ inline bool MakeHint(HintSlot* s, uint16_t op, uint16_t flags, uint32_t seq, con
     const Key k = MakeKey(path, pathBytes, op, entryOffset);
     s->body.keyLo = k.lo; s->body.keyHi = k.hi;
     return true;
-}
-// BSP.exe: a record is used only when all of this holds (else hintsBad).
-inline bool HintValid(const HintSlot& s) {
-    if (s.rec.op != kOpHintOpen && s.rec.op != kOpHintEntry) return false;
-    if (s.rec.count != 1 || s.body.pathBytes == 0 || s.body.pathBytes > kHintPathMax) return false;
-    if (s.rec.size != ((16 + offsetof(HintBody, path) + s.body.pathBytes + 7) & ~size_t(7))) return false;
-    if (s.rec.op == kOpHintEntry && (s.body.entrySize == 0 || s.body.packedBytes == 0)) return false;
-    const Key k = MakeKey(s.body.path, s.body.pathBytes, s.rec.op, s.body.entryOffset);
-    return k.lo == s.body.keyLo && k.hi == s.body.keyHi;
 }
 
 // ---- directory slot seqlock. Writer (BSP.exe, one lock on its side): SlotBegin, change fields, SlotEnd.
@@ -381,23 +365,6 @@ inline bool SlotBeginUnheld(LinkBlock* b, uint32_t slot) {
     return false;
 }
 
-// Fills a fresh header (BSP.exe). The mapping memory is zero from CreateFileMapping.
-inline void InitHeader(LinkBlock* b, uint32_t hostPid, uint32_t dirCap, uint32_t pageCount, uint32_t maxFileBytes, uint32_t waitMs,
-                       uint32_t staleMs, uint32_t maxFails, const char* dataName) {
-    LinkHeader& h = b->h;
-    h.version = kVersion; h.headerBytes = kHeaderBytes; h.totalBytes = static_cast<uint32_t>(sizeof(LinkBlock));
-    h.hostPid = hostPid;
-    h.hintOffset = static_cast<uint32_t>(offsetof(LinkBlock, hints)); h.hintCap = kHintCap; h.hintSlotBytes = kHintSlotBytes;
-    h.dirOffset = static_cast<uint32_t>(offsetof(LinkBlock, dir)); h.dirCap = dirCap; h.dirSlotBytes = kDirSlotBytes;
-    h.pageBytes = kPageBytes; h.pageCount = pageCount; h.maxFileBytes = maxFileBytes;
-    h.waitMs = waitMs; h.staleMs = staleMs; h.maxFails = maxFails;
-    h.partBytes = 0;
-    size_t i = 0;
-    for (; dataName && dataName[i] && i + 1 < sizeof h.dataName; ++i) h.dataName[i] = dataName[i];
-    h.dataName[i] = 0;
-    _ReadWriteBarrier();
-    h.magic = kMagic;                                // last: a reader that sees the magic sees the rest
-}
 // Worker side check after MapViewOfFile (every field the reader relies on).
 inline bool HeaderValid(const LinkBlock* b) {
     if (!b) return false;

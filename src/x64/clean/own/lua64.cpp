@@ -69,6 +69,7 @@ struct lua_State;
 // Ultra after "math" and the sandbox stubs to os / io / package, as the 32-bit DLL's hook on 0xA6AA00 did. Pointers are guest addresses (< 4 GB).
 extern "C" void (*lua64_register_hook)(void* L, const char* libname, const void* l);
 namespace x32 { void glog(const char* format, ...); }
+namespace script_lua_slot_patches { int endDyingTrackers(unsigned guestLo, unsigned guestHi, unsigned hostLo, unsigned hostHi); }   // script/lua_slot_patches.cpp (memguard 24.12)
 namespace lua64 {
 using x32::Cpu; using x32::u32; using x32::m32;
 struct lua_State; struct lua_Debug;
@@ -146,15 +147,34 @@ static_assert(sizeof(lua_State) == 0x78 && sizeof(global_State) == 0x100 && offs
 // C++ throw of a type of its own, which takes away the x64 frames. The block that waits for it lies on the guest stack, L->errorJmp holds its address as in the exe
 struct lua_longjmp { P32P(lua_longjmp) previous; int status; u32 fs, esp, ebp, ebx, esi, edi, top, df; unsigned short cw; };
 struct LuaError { lua_longjmp* to; };
+// memguard 24.12: the exe's unwind ends the LuaObjects of every frame it leaves (destructors in the frames' EH tables). The C++ throw runs only the
+// destructors C++ knows of: an object in a plain frame block (a generated row's struct { LuaObject part; u8 rest[n]; } v_{}, a port's Env locals)
+// stayed in its owner's tracker list with the address of a dead frame, and the next release in that owner moved it (slot -= 1): a write into
+// another frame (ASan, CHG01: PrepareClass(317) -> 964790 -> GetByName of nil). So, after the game frames' handlers ran, every object still
+// tracked in the frames this error leaves is ended, deepest first, as the exe's unwind would (script/lua_slot_patches.cpp endDyingTrackers).
+// The frames left: on the guest stack below the catcher's block j, on the host stack below the catcher's frame (Catcher.host).
+struct Catcher { const lua_longjmp* j; uintptr_t host; };
+constexpr int kCatchers = 64;
+static thread_local Catcher t_catchers[kCatchers];
+static thread_local int t_catching;
 static void lua64_throw(lua_State* L, int code) {
     Cpu& c = *x32::cur(); lua_longjmp* j = L->errorJmp; j->status = code;
     if (m32(x32::g_fs) != j->fs) { static const u32 unwind = x32::import_address("kernel32", "RtlUnwind"); x32::gcall(c, unwind, {j->fs, 0, 0, 0}); m32(x32::g_fs) = j->fs; }
+    volatile char here = 0; uintptr_t host = 0;
+    for (int i = (t_catching < kCatchers ? t_catching : kCatchers) - 1; i >= 0 && !host; --i) if (t_catchers[i].j == j) host = t_catchers[i].host;
+    const uintptr_t low = reinterpret_cast<uintptr_t>(&here); const bool onLow = host && host <= 0xFFFFFFFFu && low < host;
+    const u32 guestHi = static_cast<u32>(reinterpret_cast<uintptr_t>(j));
+    if (const int ended = ::script_lua_slot_patches::endDyingTrackers(c.esp < guestHi ? c.esp : guestHi, guestHi, onLow ? u32(low) : 0, onLow ? u32(host) : 0))
+        x32::glog("lua64: Lua error %d: %d tracked LuaObject(s) in the frames it leaves ended, as the exe's unwind does", code, ended);
     throw LuaError{j};
 }
 static int luaD_rawrunprotected(lua_State* L, Pfunc f, void* ud) {
     frameaudit::Timer timer(frameaudit::Lua);
     Cpu& c = *x32::cur(); const u32 sp = c.esp; c.esp = (sp - (u32)sizeof(lua_longjmp) - 16) & ~15u; lua_longjmp* const j = x32::gp<lua_longjmp>(c.esp);
     j->previous = L->errorJmp; j->status = 0; j->fs = m32(x32::g_fs); j->esp = sp; j->ebp = c.ebp; j->ebx = c.ebx; j->esi = c.esi; j->edi = c.edi; j->top = c.top; j->df = c.df; j->cw = c.cw; L->errorJmp = j; const int pc = vm64_pc;
+    volatile char frame = 0; const int depth = t_catching++;                 // this frame: the host stack below it is the error's (lua64_throw)
+    if (depth < kCatchers) t_catchers[depth] = {j, reinterpret_cast<uintptr_t>(&frame)};
+    struct Leave { int depth; ~Leave() { t_catching = depth; } } leave{depth};
     try { f(L, ud); } catch (const LuaError& e) {
         if (e.to != j) throw;                                              // of another Lua state further out
         c.ebp = j->ebp; c.ebx = j->ebx; c.esi = j->esi; c.edi = j->edi; c.top = j->top; c.df = j->df; c.cw = j->cw; vm64_pc = pc;

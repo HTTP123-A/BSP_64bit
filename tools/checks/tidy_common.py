@@ -1,4 +1,4 @@
-# tidy_common.py - shared part of the tidy-up checks (tidy1, 22.12): ini_keys, tracked_but_ignored, dup_files, tidy_markers, doc_age, retired_readers, dead_functions.
+# tidy_common.py - shared part of the tidy-up checks (tidy1 22.12, tidy2 23.12): ini_keys, tracked_but_ignored, dup_files, tidy_markers, doc_age, retired_readers, dead_code, dup_helpers.
 # Each check computes {key: count}; tools/checks/<name>_baseline.tsv holds the numbers of the day it was added. A key above its baseline (or a new key) is a WARN.
 # Owner rule: bookkeeping checks warn, never block: exit 0 even with warnings; --strict makes warnings exit 1; --selftest exits 1 only if the plants are not caught.
 #   python -B tools/checks/<name>.py [--root WT] [--update] [--init] [--list] [--strict] [--selftest]

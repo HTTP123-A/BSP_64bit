@@ -24,7 +24,7 @@ function MSLPTick()
 		local p = okU and u and GetPosition(u) or { x = 0, y = 0, z = 0 }
 		local ok, e = pcall(SpawnNew, {
 			["party"] = PARTY_ALLIED,
-			["groupMembers"] = { { ["Type"] = 1024, ["Name"] = "MSLP Eagle", ["Crew"] = 1, ["Race"] = USA, ["WingCount"] = 1, ["Equipment"] = 1 } },
+			["groupMembers"] = { { ["Type"] = 1024, ["Name"] = "MSLP Eagle", ["Crew"] = 1, ["Race"] = USA, ["WingCount"] = 1, ["Equipment"] = 8 } },
 			["area"] = { ["refPos"] = { ["x"] = p.x, ["y"] = 1500, ["z"] = p.z }, ["angleRange"] = { 0, DEG(10) } },
 			["callback"] = "luaMSLPSpawned",
 		})

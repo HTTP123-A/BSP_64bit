@@ -256,7 +256,7 @@ u8 Shipyard_ReadStockProperties(Shipyard* self, LuaObject* luaObject, Object_14*
     String string2{};
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
-    struct { LuaObject part; u8 rest[13]; } luaObject3_{};
+    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
     LuaObject& luaObject3 = luaObject3_.part;
     if (value_4 != 0) {
         value_4 = exe::stricmp(value_4, kText_stock) == 0;

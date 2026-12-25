@@ -89,7 +89,6 @@ inline void deleteEffectNow(PointEffect* effect) { vcall<void, 4>(effect, 1); }
 inline bool isWorthShowingAt(EffectTemplate* definition, const Vec3* point, Camera* camera) { return thiscall<bool, ::game::exe::fn::effects::isNearEnough>(definition, point, camera); }
 inline void stopParts(PointEffect* effect) { thiscall<void, ::game::exe::fn::pointEffect::stopAllParts>(effect); }
 inline void restartParts(PointEffect* effect) { thiscall<void, ::game::exe::fn::other::BSP_PointEffect_RestartGatedRows>(effect); }
-inline void updateParts(PointEffect* effect, float dt, Camera* camera) { thiscall<void, ::game::exe::fn::other::BSP_Effect_UpdateChildren>(effect, dt, camera); }
 inline void advanceEffect(PointEffect* effect, float dt, Camera* camera) { thiscall<void, ::game::exe::fn::other::BSP_Effect_AdvanceTransform>(effect, dt, camera); }
 inline void startJobs(LiveEffects* all, float dt, Camera* camera) { thiscall<void, ::game::exe::fn::other::BSP_EffectManager_DispatchEntries>(all, dt, camera); }
 inline void deleteDeferred(LiveEffects* all) { thiscall<void, ::game::exe::fn::effects::EffectManager_FlushPendingDeletes>(all); }

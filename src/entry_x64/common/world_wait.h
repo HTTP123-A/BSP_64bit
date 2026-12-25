@@ -15,27 +15,6 @@ namespace wacc {
 enum : uint32_t { kFrameOk = 0, kFrameNoMirror = 1, kFrameLate = 2, kFrameNewer = 3 };
 struct FrameWait { uint32_t result = kFrameNoMirror, haveFrame = 0, haveStep = 0, waitedUs = 0; };
 
-// visit runs under the mirror's shared lock, only when the world holds frame `want`
-inline FrameWait ReadFrame(uint32_t want, uint32_t maxUs, Visit visit, void* ctx) {
-    struct C { uint32_t want; Visit visit; void* ctx; FrameWait* w; } c{want, visit, ctx, nullptr};
-    FrameWait w;
-    c.w = &w;
-    const auto t0 = std::chrono::steady_clock::now();
-    for (;;) {
-        const bool have = Read([](const w64::World& world, void* p) {
-            C& c = *static_cast<C*>(p);
-            c.w->haveFrame = world.applied ? world.frameNo : 0;
-            c.w->haveStep = world.applied ? world.gameStep : 0;
-            if (world.applied && world.frameNo == c.want) { c.w->result = kFrameOk; c.visit(world, c.ctx); }
-            else c.w->result = world.applied && world.frameNo > c.want ? kFrameNewer : kFrameLate;
-        }, &c);
-        w.waitedUs = uint32_t(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count());
-        if (!have) { w.result = kFrameNoMirror; return w; }
-        if (w.result != kFrameLate || w.waitedUs >= maxUs) return w;
-        std::this_thread::yield();   // the mirror thread needs the exclusive lock: do not hammer the shared one
-    }
-}
-
 // one unit's row in the frame of `world`: nullptr + why when the reader must ask the old way
 enum : uint32_t { kRowOk = 0, kRowMissing = 1, kRowStalePose = 2 };
 inline const float* RowPos(const w64::World& w, uint32_t key, uint32_t& why) {

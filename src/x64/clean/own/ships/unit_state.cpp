@@ -64,4 +64,6 @@ void startState(void* unit) {                                                // 
     state.launch.launching = shell->launching;
 }
 void endState(void* unit) { Record::owners().drop(Record::key(unit)); }
+bool alive(std::uint32_t unit) { return unit && Record::owners().of(unit) != nullptr; }
+bool alive(const void* unit) { return unit && alive(Record::key(unit)); }
 }
